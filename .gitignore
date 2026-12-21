@@ -1,0 +1,9 @@
+/lean/.lake/
+/tmp/
+__pycache__/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz

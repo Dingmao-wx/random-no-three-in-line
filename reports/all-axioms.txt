@@ -1,0 +1,3 @@
+Checked 274 modules including the root, 3153 safe declarations, 2267 theorem constants including generated proofs. Skipped 795 unsafe compiler records as roots. Axioms [propext,
+ Quot.sound,
+ Classical.choice]

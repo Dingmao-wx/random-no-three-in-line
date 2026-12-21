@@ -1,0 +1,161 @@
+RandomGrid.Paper.maximum.{u_1} {p : ℕ → ℝ} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {R : (n : ℕ) → Ω → Finset (Point n)} (h : Regime p)
+  (law : BernLaw μ p R ∨ ∃ b, FixedSize p b ∧ FixedLaw μ b R) :
+  ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => ↑(M (R n ω)) / scale p n) Filter.atTop (nhds (threshold Directions.gamma))
+RandomGrid.Paper.sample_n.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {R : (n : ℕ) → Ω → Finset (Point n)} (law : FixedLaw μ id R) :
+  ∀ᵐ (ω : Ω) ∂μ,
+    Filter.Tendsto (fun n => ↑(M (R n ω)) / (↑n * √(Real.log (Real.log ↑n) / (2 * Real.log ↑n)))) Filter.atTop
+      (nhds (threshold Directions.gamma))
+RandomGrid.Paper.below.{u_1} {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {R : (n : ℕ) → Ω → Finset (Point n)}
+  (h : Regime p) (law : BernLaw μ p R ∨ ∃ b, FixedSize p b ∧ FixedLaw μ b R) (hs : 0 < s)
+  (ht : s < threshold Directions.gamma) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  (∀ᵐ (ω : Ω) ∂μ,
+      (∀ᶠ (n : ℕ) in Filter.atTop, 0 < Z (R n ω) (k n)) ∧
+        Filter.Tendsto (fun n => Real.log ↑(Z (R n ω) (k n)) / speed p n) Filter.atTop
+          (nhds (rate Directions.gamma s))) ∧
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∃ c,
+          0 < c ∧
+            ∀ᵐ (ω : Ω) ∂μ,
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                0 < Z (R n ω) (k n) ∧
+                  (pairProb (layer (R n ω) (k n)) fun r => δ * ↑(k n) ≤ ↑r) ≤ Real.exp (-(c * speed p n))
+RandomGrid.Paper.tail {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} (h : Regime p) (ht : threshold Directions.gamma ≤ s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, 0 < tailProb p k n) ∧
+    Filter.Tendsto (fun n => Real.log (tailProb p k n) / speed p n) Filter.atTop (nhds (rate Directions.gamma s))
+RandomGrid.Paper.fixed_tail {p : ℕ → ℝ} {b k : ℕ → ℕ} {s : ℝ} (h : Regime p) (hf : FixedSize p b)
+  (ht : threshold Directions.gamma ≤ s) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, 0 < fixedTail b k n) ∧
+    Filter.Tendsto (fun n => Real.log (fixedTail b k n) / speed p n) Filter.atTop (nhds (rate Directions.gamma s))
+RandomGrid.Paper.diameter {p : ℕ → ℝ} {k : ℕ → ℕ} {s δ : ℝ} (h : Regime p) (ht : threshold Directions.gamma < s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) (hd : 0 < δ) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        0 < tailProb p k n ∧
+          0 < Coupling.layerMoment p k 1 n ∧
+            wideMass p k δ n / tailProb p k n ≤ Real.exp (-(c * speed p n)) ∧
+              sizeMass (p n) (k n) (wide (k n) δ) / Coupling.layerMoment p k 1 n ≤ Real.exp (-(c * speed p n))
+RandomGrid.Paper.fixed_diameter {p : ℕ → ℝ} {b k : ℕ → ℕ} {s δ : ℝ} (h : Regime p) (hf : FixedSize p b)
+  (ht : threshold Directions.gamma < s) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s))
+  (hd : 0 < δ) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        0 < fixedTail b k n ∧
+          0 < fixedMean b k n ∧
+            fixedProb (b n) (wide (k n) δ) / fixedTail b k n ≤ Real.exp (-(c * speed p n)) ∧
+              fixedSizeMass (b n) (k n) (wide (k n) δ) / fixedMean b k n ≤ Real.exp (-(c * speed p n))
+RandomGrid.Paper.large_deviations {p : ℕ → ℝ} (h : Regime p) :
+  GoodLDP (maximumLaw p) (speed p) Directions.gamma (threshold Directions.gamma) ∧
+    ∀ (b : ℕ → ℕ), FixedSize p b → GoodLDP (fixedMaximumLaw p b) (speed p) Directions.gamma (threshold Directions.gamma)
+RandomGrid.Paper.small_moments {p : ℕ → ℝ} {k : ℕ → ℕ} {s q : ℝ} (h : Regime p) (hs : 0 < s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) (hq : 0 ≤ q) (hq' : q ≤ 1) :
+  Paper.MomentLimit p k q (min (q * rate Directions.gamma s) (rate Directions.gamma s))
+RandomGrid.Paper.large_moments {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} (h : Regime p) (hs : 0 < s)
+  (ht : s ≠ threshold Directions.gamma) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  ∀ᶠ (q : ℝ) in nhdsWithin 1 (Set.Ioi 1),
+    (∀ᶠ (n : ℕ) in Filter.atTop, 0 < countMoment p k q n) ∧
+      Filter.Tendsto (fun n => Real.log (countMoment p k q n) / speed p n) Filter.atTop
+        (nhds (max (q * rate Directions.gamma s) (rate Directions.gamma s)))
+RandomGrid.Paper.fixed_large_moments {p : ℕ → ℝ} {b k : ℕ → ℕ} {s : ℝ} (h : Regime p) (hf : FixedSize p b) (hs : 0 < s)
+  (ht : s ≠ threshold Directions.gamma) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  ∀ᶠ (q : ℝ) in nhdsWithin 1 (Set.Ioi 1),
+    (∀ᶠ (n : ℕ) in Filter.atTop, 0 < fixedMoment b k q n) ∧
+      Filter.Tendsto (fun n => Real.log (fixedMoment b k q n) / speed p n) Filter.atTop
+        (nhds (max (q * rate Directions.gamma s) (rate Directions.gamma s)))
+RandomGrid.Paper.symmetric_KL {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} (h : Regime p) (ht : threshold Directions.gamma ≤ s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  Filter.Tendsto (fun n => divergence p k n / speed p n) Filter.atTop (nhds 0) ∧
+    ∀ (b : ℕ → ℕ), FixedSize p b → Filter.Tendsto (fun n => fixedDivergence b k n / speed p n) Filter.atTop (nhds 0)
+RandomGrid.Paper.lemma3 {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} (h : Regime p) (hs : 0 < s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) : ScanLower Directions.gamma p k s
+RandomGrid.lemma4 {p : ℕ → ℝ} {k : ℕ → ℕ} {x q a : ℝ} {A : Set ℝ} (h : Regime p) (hx : 0 < x)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds x)) (hq : 1 < q) (hu : q ≤ 2) (ha : IsClosed A)
+  (hb : ∀ z ∈ Set.Icc 0 x, z / x ∈ A → Phi Directions.gamma x q z ≤ a) :
+  UpperRate (speed p) (restrictedMoment p k A q) a
+RandomGrid.lemma4_fixed {p : ℕ → ℝ} {k b : ℕ → ℕ} {x q a : ℝ} {A : Set ℝ} (h : Regime p) (hf : FixedSize p b)
+  (hx : 0 < x) (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds x)) (hq : 1 < q) (hu : q ≤ 2)
+  (ha : IsClosed A) (hb : ∀ z ∈ Set.Icc 0 x, z / x ∈ A → Phi Directions.gamma x q z ≤ a) :
+  UpperRate (speed p) (fixedRestricted b k A q) a
+RandomGrid.Coupling.lemma5.{u_1} {V : Type u_1} [DecidableEq V] (S : Finset V) (p q : V → ℝ) {u : ℝ} (hu : 2 ≤ u)
+  (hr : ∀ i ∈ S, 0 < p i ∧ p i < q i ∧ q i ≤ 1 ∧ Real.exp (2 * u) ≤ q i / p i) (A B : Finset V → Prop)
+  (hA : 0 < Coupling.mass p S A) (hB : 0 < Coupling.mass q S B) :
+  ∃ K,
+    Coupling.Supported K S A B ∧
+      (∀ (f : Finset V → ℝ), (K.eval fun X x => f X) = Coupling.cond p S A f) ∧
+        (∀ (f : Finset V → ℝ), (K.eval fun x Y => f Y) = Coupling.cond q S B f) ∧
+          K.eval Coupling.loss ≤
+            Real.log (1 / Coupling.mass p S A) / (u - 1) + 3 * Real.exp (-u) * Real.log (1 / Coupling.mass q S B)
+RandomGrid.Paper.equation12 {p : ℕ → ℝ} {k : ℕ → ℕ} {s : ℝ} (h : Regime p) (hs : 0 < s)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds s)) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, 0 < fullCount k n) ∧
+    Filter.Tendsto (fun n => (freeLog n (k n) - Real.log (fullCount k n)) / speed p n) Filter.atTop
+        (nhds (Directions.gamma * s ^ 3)) ∧
+      ExactRate (speed p) (Coupling.layerMoment p k 1) (rate Directions.gamma s) ∧
+        ∀ (b : ℕ → ℕ), FixedSize p b → ExactRate (speed p) (fixedMean b k) (rate Directions.gamma s)
+RandomGrid.Scan.Params.counts : CountInputs Directions.gamma
+RandomGrid.Directions.finite_dual_formula (μ : MeasureTheory.Measure Directions.Box) [MeasureTheory.IsFiniteMeasure μ]
+  (c : ℝ) :
+  (∀ (T : Directions.Test) (B K : ℝ), Directions.Admissible T B K → Directions.functional μ T ≤ c) ↔
+    Directions.J μ ≠ ⊤ ∧ (Directions.J μ).toReal ≤ c
+RandomGrid.Directions.energy_lsc : LowerSemicontinuous fun μ => Directions.J ↑μ
+RandomGrid.Directions.energy_minimizer :
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Directions.J μ ≠ ⊤ ∧
+        Directions.J μ = Directions.minimumEnergy ∧
+          Directions.constant * (Directions.J μ).toReal = Directions.dualConstant
+RandomGrid.Directions.unique_minimizer :
+  ∃! μ, MeasureTheory.IsProbabilityMeasure μ ∧ Directions.J μ = Directions.minimumEnergy
+RandomGrid.Directions.interior_infimum : sInf Directions.interiorEnergies = Directions.minimumEnergy
+RandomGrid.Directions.Interior.equation3 {μ : MeasureTheory.Measure Directions.Box}
+  [MeasureTheory.IsProbabilityMeasure μ] {f : Directions.Plane → ℝ} (hf : Directions.Interior μ f) :
+  Filter.Tendsto (fun n => ↑n ^ 2 * Directions.tripleWeight (Directions.weight f) / logN n) Filter.atTop
+    (nhds (Directions.constant * (Directions.J μ).toReal))
+RandomGrid.Directions.extract_grid {p : ℕ → ℝ} {k φ r : ℕ → ℕ} {x q t : ℝ} (h : Regime p) (hx : 0 < x)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds x)) (hφ : StrictMono φ) (ht : t ∈ Set.Icc 0 1)
+  (ht' : Filter.Tendsto (fun i => ↑(r i) / ↑(k (φ i))) Filter.atTop (nhds t)) (hq : 1 < q)
+  (H : ∀ (i : ℕ), 0 < fibreSum k q (φ i) (r i)) :
+  ∃ ψ ν, StrictMono ψ ∧ MeasureTheory.IsFiniteMeasure ν ∧ Directions.GridLimit p k (φ ∘ ψ) (r ∘ ψ) hq ⋯ ν
+RandomGrid.Directions.GridLimit.equation10 {p : ℕ → ℝ} {k φ r : ℕ → ℕ} {x q t C : ℝ}
+  {ν : MeasureTheory.Measure Directions.Box} {hq : 1 < q} {H : ∀ (i : ℕ), 0 < fibreSum k q (φ i) (r i)}
+  [MeasureTheory.IsFiniteMeasure ν] (hw : Directions.GridLimit p k φ r hq H ν) (h : Regime p) (hx : 0 < x)
+  (hk : Filter.Tendsto (fun n => ↑(k n) / scale p n) Filter.atTop (nhds x)) (h2 : q ≤ 2) (hφ : StrictMono φ)
+  (hr : ∀ (i : ℕ), r i ≤ k (φ i)) (ht : t ∈ Set.Icc 0 1)
+  (ht' : Filter.Tendsto (fun i => ↑(r i) / ↑(k (φ i))) Filter.atTop (nhds t))
+  (hc : ∃ᶠ (i : ℕ) in Filter.atTop, Directions.infoAt k φ r hq H i ≤ C * speed p (φ i)) :
+  Directions.J ν ≠ ⊤ ∧
+    q * Directions.constant * (Directions.J ν).toReal ≤ C ∧
+      cost Directions.gamma x q (t * x) ≤ q * Directions.constant * (Directions.J ν).toReal
+RandomGrid.Scan.Params.mixed {n : ℕ} (c : Scan.Params n) (S : Finset (Point n)) (m : Point n → Scan.Mode n) :
+  (c.expect fun t => ∏ x ∈ S, c.actual t x (m x)) ≤ Real.exp (Scan.pairBudget S (c.cost m))
+RandomGrid.Scan.Params.global_stop :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (c : Scan.Params n), c.Tuning → (c.chance fun s => ¬c.safe s) ≤ 10 / ↑n ^ 6
+RandomGrid.Scan.Params.equation6 {n : ℕ} {s : Scan.State n} (c : Scan.Params n) (x : Point n)
+  (hs : c.process.Reach (Scan.Params.order n) (Scan.initial n) s) :
+  Real.log (s.Z x) ∈ Set.Icc 0 ((1 + 2 * c.β) * Scan.Params.history s x)
+RandomGrid.Scan.Params.retirement : Scan.Params.Retirement
+RandomGrid.Scan.Params.equation7 :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (c : Scan.Params n),
+      c.Prepared →
+        ∀ (x : Point n),
+          ((1 - 2 / logN n ^ 16) * c.u x ≤ c.expect fun t => Scan.Params.hit t x) ∧
+            ((c.expect fun t => Scan.Params.hit t x) = c.expect fun t => t.trial x) ∧
+              (c.expect fun t => Scan.Params.hit t x) ≤ c.u x
+RandomGrid.Scan.Params.entropy_scaled {n : ℕ} {c : Scan.Params n} {a b : ℝ} (ha : 0 ≤ a)
+  (hu : ∀ (d : Scan.Dir n) (i : Point n), Scan.lineLoad c.u d i ≤ a)
+  (hb : ∀ (x : Point n), 0 < c.u x → b ≤ -Real.log (c.u x)) {W : ℝ} {w : Point n → ℝ} (hw : c.u = fun i => W * w i) :
+  c.output.mean * b - c.riskFactor a * W ^ 3 * Directions.tripleWeight w ≤ c.output.entropy
+RandomGrid.phi_deriv (γ s q z : ℝ) (hq : 1 < q) :
+  deriv (Phi γ s q) z / (q - 1) = -1 + 3 * γ * ((q - q ^ (2 / 3)) / (q - 1)) * (s - (1 - q ^ (-(1 / 3))) * z) ^ 2
+RandomGrid.phi_uniform {γ s : ℝ} (hg : 0 ≤ γ) (hs : 0 ≤ s) :
+  TendstoUniformlyOn (fun q z => deriv (Phi γ s q) z / (q - 1)) (fun x => γ * s ^ 2 - 1) (nhdsWithin 1 (Set.Ioi 1))
+    (Set.Icc 0 s)
+'RandomGrid.phi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.phi_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,633 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{28,65,89}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Counting and overlap in the random no-three-in-line problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Random grids and collinearity}
+\fancyhead[R]{\small\color{ink}Research draft}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[1]\raggedbottom
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Probabilistic combinatorics \quad / \quad Draft for verification}}\par
+\vspace{1em}
+{\LARGE\bfseries Counting and overlap in the random\\[3pt] no-three-in-line problem\par}
+\end{center}
+\begin{abstract}
+Retain points of the square integer grid independently with probability $p$.
+Write $d=\log(n\sqrt{\log n}\,p)$ and assume $1\ll d\ll\log n$ in the sense
+that $d\to\infty$ and $d=o(\log n)$.
+On the scale $m=n\sqrt{d/\log n}$ we obtain a threshold $s_*$ given
+by a cubic projection integral. For $k/m\to s\in(0,s_*)$, the logarithm of
+the number of collinearity-free $k$-sets is typically
+$(s-s^3/s_*^2+o(1))md$. Two independent uniform solutions share $o(k)$ points
+in probability. Above the threshold the same exponent describes the
+probability of existence. Conditional on existence, every two solutions
+then differ in $o(k)$ places with high probability. The two conclusions
+follow from retaining the intersection size in a fractional moment bound.
+\end{abstract}
+
+\section{The question and results}
+Choose exactly $n$ points uniformly from an $n$ by $n$ grid. How many
+can one keep if no three kept points may be collinear? If one asks for
+more than the typical maximum and succeeds, how much freedom remains in
+the choice of points? We treat these questions together.
+
+Let $N=n^2$, $L=\log n$ and use natural logarithms. Map the grid to the
+centres of the $n^2$ equal cells of $[-1,1]^2$. Call a set legal if it
+contains no three distinct collinear points. Write $\F_k$ for the family
+of legal $k$-sets and $\F_k(R)$ for its restriction to the random set $R$.
+Write $Z_k=|\F_k(R)|$ and $M=\max\{k:Z_k>0\}$. We consider independent
+retention with probability $p$ and uniform sampling of $b=Np$ points when
+$b$ is integral. Throughout,
+\[
+ d=\log(n\sqrt L\,p)\to\infty,\qquad d=o(L),\qquad
+ m=n\sqrt{d/L},\qquad v=md .
+\]
+Let $\omega$ choose one of the four forms
+$(1-y)x_1\pm yx_2,\ yx_1\pm(1-y)x_2$ uniformly and choose $y$
+uniformly in $[0,1/2]$. Denote this labelled choice by $\alpha$ and its
+form by $\ell_\alpha$. For a finite positive measure $\mu$ on the square,
+let $\rho_\mu$ be the image of $\omega\otimes\mu$ under
+$(\alpha,x)\mapsto(\alpha,\ell_\alpha x)$. Put
+\[
+ \xi=\omega\otimes\frac{\dd z}{2}\quad(-1\le z\le1),\quad
+ J(\mu)=\int(\mathrm d\rho_\mu/\mathrm d\xi)^3\dd\xi,\qquad
+ \gamma=\frac2{\pi^2}\min_{\mu\ {\rm probability}} J(\mu).
+\]
+The energy is infinite if the density does not exist. Set
+$s_*=\gamma^{-1/2}$ and $B(s)=s-\gamma s^3$.
+
+\begin{thm}\label{main}
+In both models $M/m\to s_*$ almost surely. Fix a sequence $k/m\to s>0$.
+\begin{enumerate}
+\item If $s<s_*$, then $\log Z_k/v\to B(s)$ almost surely. For each
+$\delta>0$, almost surely for all sufficiently large $n$, two independent
+uniform members $X,Y$ of $\F_k(R)$ satisfy
+$\Prob(|X\cap Y|\ge\delta k\mid R)\le e^{-cv}$.
+\item If $s\ge s_*$, then $\log\Prob(M\ge k)/v\to B(s)$.
+If $s>s_*$ and $\delta>0$, conditional on $M\ge k$, the probability
+that some $X,Y\in\F_k(R)$ have $|X\setminus Y|\ge\delta k$ is at most
+$e^{-cv}$ for all sufficiently large $n$.
+\end{enumerate}
+Here $c>0$ may depend on $s,\delta$. No independence between grid sizes is required.
+\end{thm}
+
+\begin{thm}\label{ldp}
+The variables $M/m$ satisfy a large deviation principle at speed $v$
+with rate $+\infty$ below $s_*$ and $\gamma s^3-s$ on $[s_*,\infty)$.
+For $k/m\to s>0$ and $0\le q\le1$,
+\[
+ v^{-1}\log\E Z_k^q\longrightarrow\min(qB(s),B(s)),
+ \qquad Z_k^0=\ind_{\{Z_k>0\}} .
+\]
+For $s\ne s_*$ and all fixed $q>1$ sufficiently close to one the limit
+is $\max(qB(s),B(s))$.
+\end{thm}
+
+For $b=n$, the answer to the first question is asymptotic to
+$s_* n\sqrt{\log\log n/(2\log n)}$. The second assertion of
+Theorem~\ref{main} concerns all pairs in the same layer. It does not assert
+uniqueness, or that there is a large set common to every solution.
+
+Related problems include the random finite-field model of Chen, Liu,
+Nie and Zeng~\cite{clnz} and the construction of an infinite legal
+lattice set in the extensible problem~\cite{ghosal}. Reduction modulo
+a prime can introduce collinearities. Here the multiplicities of
+primitive integer directions determine the energy. Our estimates stop
+short of the full-grid extremal problem.
+
+\section{Projection estimates}
+Write $a=2/\pi^2$. Pointwise optimization gives
+\begin{equation}\label{dual}
+ J(\mu)=\sup_{T\ge0}\left(3\int T^2\dd\rho_\mu-2\int T^3\dd\xi\right)
+\end{equation}
+over functions Lipschitz on each labelled component. Indeed, truncate
+the density and approximate it by uniformly bounded Lipschitz functions
+in $L^1(\xi+\rho_\mu)$. A singular part is detected by arbitrarily high
+plateaux on a null compact set of positive mass with support of arbitrarily
+small $\xi$-measure. Thus $J$ is lower semicontinuous. Jensen gives
+$J\ge1$ on probabilities and the uniform law has bounded projection
+densities. Compactness gives a minimizer. Strict convexity of the cube
+gives uniqueness since agreement of projections almost everywhere
+implies agreement of characteristic functions by continuity.
+Shrinking the square about its centre by a factor $1-\epsilon$ and
+convolving with smooth noise supported in the ball of radius $\epsilon/2$
+increases the energy by at most a factor $(1-\epsilon)^{-2}$.
+This follows by scaling and convolution on each projection line.
+We may therefore minimize over smooth interior densities using an infimum.
+
+For each label use primitive normals with absolute coordinates $h>j>0$
+in the indicated order, $y=j/(h+j)$. For a Lipschitz $F$ on $[0,1/2]$,
+\begin{equation}\label{arith}
+ \sum_{\substack{1\le j<h\le H\\(j,h)=1}}
+ \frac{F(j/(h+j))}{(h+j)^2}
+ =\frac{6\log H}{\pi^2}\int_0^{1/2} F(y)\dd y+O_F(1).
+\end{equation}
+Without coprimality the sum at height $h$ is $h^{-1}\int F+O_F(h^{-2})$
+by the substitution $y=t/(1+t)$. Apply M\"obius inversion, using
+$\sum_{r\ge1}\mu_{\rm Mob}(r)/r^2=6/\pi^2$ and
+$\sum r^{-2}\log r<\infty$. The constant in the error is uniform for
+bounded Lipschitz norms. Summing the four labels replaces the integral
+on the right by twice the $\omega$-average.
+
+For a smooth compactly supported interior probability density relative
+to uniform area, normalize its grid values to probabilities $w_i$.
+Write $G(\alpha,z)=\mathrm d\rho_\mu/\mathrm d\xi$.
+For a projection line with value $z$, its mass is
+$G(\alpha,z)/(n(h+j))+O_\mu(n^{-2})$.
+Indeed the free coordinate has step $2h/n$ and the Jacobian is
+$(h+j)/h$. The one-dimensional Riemann error is uniform by bounded
+variation. This also applies to missing lines of the translated projection
+lattice in $[-1,1]$. The spacing in $z$ is $2/(n(h+j))$.
+Consequently the sum of cubed line masses in this direction equals
+\[
+ \frac{1}{n^2(h+j)^2}\int G(\alpha,z)^3\,\frac{\dd z}2
+     +O_\mu(1/(n^3h)).
+\]
+Repeated sites cost at most three times $\max_i w_i$ times the sum of
+squared masses, also $O_\mu(1/(n^3h))$. There are $O(h)$ directions
+at height $h$. Axes and diagonals contribute $O_\mu(n^{-2})$.
+By \eqref{arith}, dividing ordered triples by six gives
+\begin{equation}\label{triple}
+ T(w):=\sum_{\{i,j,k\}\ {\rm collinear}}w_iw_jw_k
+       =(aJ(\mu)+o(1))L/n^2 ,
+\end{equation}
+where the sites are distinct.
+
+We next prove a lower bound for the full layer. The matching upper
+bound will follow from the intersection estimate without any assumption
+on a limiting density.
+
+\section{A sequential construction}
+\begin{lem}\label{low}
+If $k/m\to s>0$, then
+\[
+ \log|\F_k|\ge k\log N-\log k!-\gamma s^3v-o(v).
+\]
+\end{lem}
+\begin{proof}
+Fix the weights in \eqref{triple} with $\max w_i\le C/N$, skipping
+zero weights. Order sites arbitrarily, write $t=k/n=o(1)$ and set
+\[
+ W=k(1+2L^{-3}),\quad u_i=Ww_i,\quad
+ A_D=\sum_{i\in D}u_i,\quad R_x=\sum_{j<i<x:\ j,i,x\ {\rm collinear}}u_ju_i .
+\]
+A grid line $D$ of primitive height $h_D$ has at most $2n/h_D$ sites.
+Thus $A_D=O(t/h_D)$ and $R_x=O(t^2 L)=o(L)$.
+Only lines determined by pairs of grid sites are used.
+
+\paragraph{Trials.}
+Set $\beta=L^{-32},\ \tau=L^{-12},\ \rho=L^{-30},\
+E=\lceil L^3\rceil$.
+Start every weight at one. At an active site $i$ take a Bernoulli trial
+$X_i$ with conditional probability $p_i=u_i$ times its current weight.
+On every line through $i$ already containing one success, multiply each
+later active weight on that line by $(1-X_i)/(1-p_i)$.
+Freeze a site upon removal at zero, retirement at weight at least
+$T_0=n\beta/(2C)$, its own trial or global stopping, whichever comes first.
+Skipped trials have $p_i=X_i=0$. Then $p_i\le\beta$ and the successes
+are legal. For fixed $x$ at most one multiplier acts per step and its
+conditional mean is one. Thus the frozen weight $Z_x'$ satisfies
+\[
+ \E Z_x'=1,\qquad 0\le Z_x'\le2T_0,\qquad
+ \mathrm d\Prob_x=Z_x'\dd\Prob .
+\]
+
+Let $F_D(i)$ be the product of the line multipliers before step $i$.
+After two successes no further trials on $D$ contribute. Write $D_{xi}$
+for the joining line and $B_{xi}$ for the predictable indicator that
+$h_{D_{xi}}\le E$ or a site other than $x$ on this line has already
+succeeded. Stop globally just after the first violation of any running bound
+\[
+ S_D=\sum_{i\in D}p_i/F_D(i)\le A_D+\tau,\qquad
+ Q_{xy}=\sum_{i\notin D_{xy}}p_i B_{xi}B_{yi}\le\rho\quad(x\ne y).
+\]
+Omit zero terms. Until saturation $1/F_D$ drops by $p_i/F_D(i)$ on
+a failure after the first success. Thus before each contributing trial
+$1/F_D\ge1-A_D-\tau\ge1/2$. Overshoots are at most $\beta$, so pathwise
+\begin{equation}\label{caps}
+ P_D:=\sum_{i\in D}p_i\le P_D^*:=2(A_D+\tau+\beta),\qquad Q_{xy}\le2\rho .
+\end{equation}
+
+\paragraph{Mixed moments.}
+At each prescribed site $i$ choose a factor
+\[
+ M_i\in\{Z_i',\ p_i/u_i,\ X_i/u_i,\ p_i/(u_i F_D(i))\}.
+\]
+The sites must be distinct. The last choice omits a specified incident
+line. The last three choices vanish on skipped trials.
+Then
+\begin{equation}\label{mixed}
+ \E\prod_i M_i\le
+ \exp\left(4\sum_{i<j}\left[2\rho+
+ \ind_{\{\text{neither omits }D_{ij}\}}P_{D_{ij}}^*\right]\right).
+\end{equation}
+Track each factor as its running weight, disregarding the omitted
+multipliers and killing the last three types if skipped.
+If $r$ future factors update simultaneously, their product multiplier
+has conditional mean one for $r\le1$ and at most
+$(1-p)^{-r}\le\exp(4p\binom r2)$ otherwise.
+For a current factor of type $X_i/u_i$, only a success contributes
+and this kills any simultaneously updating factors. Dividing by
+the predictable exponential compensation therefore gives a nonnegative
+supermartingale. Each pair incurs off-line cost bounded by $Q_{ij}$ and
+on-line cost bounded by $P_{D_{ij}}$ unless the joining line is omitted.
+This proves \eqref{mixed}.
+
+\paragraph{Stopping probability.}
+For $l=\lceil L^{14}\rceil$, expand $S_D^l$, bounding each repeated
+factor by $\beta$ and using \eqref{mixed} on the distinct indices.
+Successive new indices have total base mass at most $A_D$, while old
+indices cost at most $l\beta$. Hence
+$\E S_D^l\le e^{4l^2\rho}(A_D+l\beta)^l$.
+The probability of a violation is $e^{-\Omega(L^2)}$ by Markov's inequality.
+
+For $Q_{xy}$ use $l=36$. On a violation, form ordered lists of $l$
+contributing trials $i$, marking on each side of height above $E$ a
+previously successful witness other than the endpoint. A new trial
+must avoid all earlier trials and marks. The excluded mass is at most
+$3l\beta$ per step, so the sum of products of trial probabilities over
+such lists is at least $(\rho/2)^l$. To upper bound its expectation sum
+over all possible marks with their success indicators. Merge repeated
+indicators and bound $p_iX_i$ by $p_i$. By \eqref{mixed} each fixed
+configuration costs at most a constant times the product of $u_i$ over
+its distinct sites.
+
+Given the preceding choices, give lines through $x$ or $y$ of height
+at most $E$, or passing through an earlier trial or mark, temporary
+height one. All other lines keep their height. No old site is $x$ or
+$y$ since the trial lies off $D_{xy}$ and its marks exclude the respective
+endpoint. On either side there are $O((E^2+l)h)$ lines of temporary
+height $h$. For trial $i$ with heights $h_i,h'_i$ the costs of marks
+are $O(1/h_i)$ and $O(1/h'_i)$ by the line mass bound, counting reused
+marks at constant cost. New marks cannot coincide across sides.
+For $h_i=h\le h'_i$, the $r\le2n/h$ trials on a fixed line through $x$
+use distinct lines through $y$. Splitting at $\sqrt r$ gives
+$\sum 1/h'_i=O((E^2+l)\sqrt r)$, also at most $r/h$.
+Including the symmetric case, one extension costs at most
+\[
+ \sum_{i\notin D_{xy}}\frac{O(u_i)}{h_i h'_i}
+ \le \frac{L^{O(1)}}n\sum_{h=1}^n\min\{\sqrt{n/h},n/h^2\}
+ \le L^{O(1)}n^{-1/3}.
+\]
+The last split is at $n^{1/3}$. Iteration, division by $(\rho/2)^l$ and
+a union bound over $O(n^4)$ pairs and lines show that the global stop
+event has probability $O(n^{-6})$.
+
+\paragraph{Retirement.}
+Under $\Prob_x$ the frozen weight is positive, so
+\begin{equation}\label{risk}
+ 0\le\log Z_x'\le(1+2\beta)
+ \sum_{j<i<x:\ j,i,x\ {\rm collinear}} X_j p_i .
+\end{equation}
+For heights at most $D_0=\lceil L^8\rceil$ the sum is bounded by
+$Y=\sum_{j<x:\ h_{D_{jx}}\le D_0} P_{D_{jx}}^* X_j$.
+Using \eqref{mixed} with $Z_x'$ and up to 24 distinct successes gives
+$\E_x Y^{24}=O((1+\log L)^{24})$, since repeated indicators merge,
+$P_D^*=O(1)$ and
+$\sum_{h_D\le D_0,D\ni x} P_D^* A_D=O(1+\log L)$.
+
+Let $I$ be the sum at higher heights and take $l=\lceil30\log L\rceil$.
+Choose ordered pairs $(j,i)$ from this sum requiring each endpoint to be
+distinct from, and joined at height above $E$ to, every old endpoint $u$.
+Pairs on $D_{xu}$ cost at most $2P_{D_{xu}}$ and contribute only above
+$D_0$. Off this line, $h_{D_{iu}}\le E$ costs at most $2Q_{xu}$
+because $j$ witnesses $B_{xi}$ and each line contains at most two successes.
+There are $O(E^2)$ successful $j$ on low lines through $u$,
+each costing $O(1/D_0+\tau)$ in later trials. Thus the loss per choice
+is $O(l L^{-2})$. On $I>L/4$ the sum of the resulting products is at
+least $(L/5)^l$. Its $\Prob_x$-expectation by \eqref{mixed} is at most
+$\exp(O(l^2(\rho+1/E+\tau)))R_x^l$.
+Since $R_x=o(L)$, both $\Prob_x(I>L/4)$ and $\Prob_x(Y>L/4)$ are
+$O(L^{-16})$. As $\log T_0\sim L$, and the tilted global stopping
+probability is at most $2T_0 O(n^{-6})$, we obtain
+\begin{equation}\label{first}
+ (1-O(L^{-16}))u_x\le\E X_x=\E p_x\le u_x .
+\end{equation}
+
+\paragraph{Size and entropy.}
+By \eqref{mixed} and \eqref{first}, the variance of $\sum X_i$ is
+$O(W+Wt^2L+W^2L^{-12})=O(k^2L^{-12})$.
+Indeed for fixed $i$ at most $O(n)$ sites have each joining height, so
+$\sum_{j\ne i}u_j/h_{D_{ij}}=O(tL)$. The output size is therefore in
+$[k,k+3kL^{-3}]$ except with probability $O(L^{-6})$.
+Applying \eqref{mixed} to the three sites in \eqref{risk}, whose joining
+line is common, gives $\E_x\log Z_x'\le(1+o(1))R_x$ uniformly by
+$\max_D A_D=o(1)$. The entropy chain rule for the successive trials,
+using the binary entropy bound $H_2(p)\ge p\log(1/p)$, now yields
+\[
+ H((X_i)_i)\ge(1-O(L^{-16}))W(H(w)-\log W)
+       -(1+o(1))W^3T(w).
+\]
+Here $p_x=u_x Z_x'$ on actual trials and $\sum_x u_x R_x=W^3T(w)$.
+Bad sizes cost $O(n L^{-5})=o(v)$ in entropy since legal sets have at
+most $2n$ points. Good outputs can be encoded by a legal $k$-set and
+at most $3kL^{-3}$ extra sites, costing $\log|\F_k|+o(v)$.
+Using $H(w)\ge\log N-O(1)$, $k=o(v)$, \eqref{triple} and then smooth
+approximation of a minimizer proves the lemma.
+\end{proof}
+
+\section{An intersection estimate}
+For a closed $A\subseteq[0,1]$ let $Z_A(X,R)$ count the members $Y$ of
+$\F_k(R)$ with $|X\cap Y|/k\in A$. For $1<q\le2$ set $\theta=q-1$ and
+\[
+ U_A=\sum_{X\in\F_k(R)}Z_A(X,R)^\theta,\qquad
+ \Phi_q(s,z)=qs-\theta z-q\gamma[s-(1-q^{-1/3})z]^3 .
+\]
+\begin{lem}\label{moment}
+In both models for $k/m\to s>0$,
+\[
+ \limsup_n v^{-1}\log\E U_A\le\sup_{z/s\in A}\Phi_q(s,z).
+\]
+\end{lem}
+\begin{proof}
+Let $W(C)$ count the full-grid members containing $C$, and
+$S_r=\sum_{|C|=r}W(C)^q$. Given $X\subseteq R$, a set $Y$ meeting it
+in $r$ points occurs with probability at most $p^{k-r}$, also in
+the fixed size model by sampling without replacement. Conditional Jensen,
+grouping by exact intersections, relaxing equality to containment, and
+subadditivity of the power $\theta$ give
+\begin{equation}\label{expansion}
+ \E U_A\le \sum_{r/k\in A}p^{qk-\theta r}S_r .
+\end{equation}
+In detail each $X$ contributes at most
+$p^k\sum_{C\subseteq X,\,|C|/k\in A}(p^{k-|C|}W(C))^\theta$.
+
+\paragraph{Two entropy coefficients.}
+Along a subsequence take a nonzero term with $r/m\to z$. Give each pair
+$C\subseteq X\in\F_k$ with $|C|=r$ probability $W(C)^\theta/S_r$.
+Order $X$ uniformly, marking $C$ red and the rest blue. Put
+$\pi=(r/k,1-r/k)$, $c_R=1,c_B=q$, and let $p_i(b,x)$ be the next
+marked site law given the first $i$ entries. Omit zero tags.
+Define
+\[
+ G_i=\E\sum_{b,x}c_b p_i(b,x)\log\frac{N p_i(b,x)}{\pi_b},
+ \qquad f_i(x)=p_i(B,x)+q^{-1/3}p_i(R,x).
+\]
+The ordered entropy is $H(X,C)+\log k!$. Replacing blue entries by a
+blank gives entropy $H(C)+\log(k)_r$, with $(k)_r=k!/(k-r)!$.
+This is at least the sum of the red contributions to the next-entry
+entropies conditional on the full past, by conditioning and dropping
+the nonnegative blank contributions. Hence
+\begin{equation}\label{entropy}
+\begin{aligned}
+ \log S_r&=qH(X,C)-\theta H(C)\\
+ &\le q(k\log N-\log k!)-\theta r\log(N/k)+O_q(k)-\sum_{i<k} G_i .
+\end{aligned}
+\end{equation}
+Here $\log(k)_r\le r\log k$ and tag entropies cost $O_q(k)$.
+By exchangeability $p_i$ is a vector martingale. With
+$D(a,b)=a\log(a/b)-a+b$ and the usual zero conventions,
+\[
+ G_{i+1}-G_i=\E\sum_{b,x}c_b D(p_{i+1}(b,x),p_i(b,x))\ge0 .
+\]
+Also $G_i$ dominates the expected unweighted divergence from $\pi_b/N$
+by Jensen separately on each tag.
+Write $b_i=\E\KL(p_{i+1}\Vert p_i)$. Telescoping unweighted entropies
+gives $\sum_{i=0}^{k-2} b_i\le\log(2N)$.
+
+Pass to a further subsequence with
+$\nu_n=(k/m)\sum_x f_0(x)\delta_x\Rightarrow\nu$.
+We claim
+\begin{equation}\label{cost}
+ \liminf_n v^{-1}\sum_{i<k} G_i\ge q aJ(\nu)
+                         \ge q\gamma[s-(1-q^{-1/3})z]^3 .
+\end{equation}
+The second inequality uses the total mass. For the first we may assume
+$\sum G_i=O(v)$ by passing to a subsequence realizing a finite lower limit.
+
+\paragraph{Blocking a third point.}
+Take $1\le i\le k-2$. Given the first $i-1$ entries let $P=p_{i-1}$
+and let $P^x$ be the next law after revealing $x$. Here $x,y,z'$ include
+tags and a star denotes collinearity at distinct spatial sites.
+A candidate forced to zero incurs $D(0,b)=b$. For two positive candidates
+at distinct sites at most one past point lies on their line, since two
+would already forbid them. By symmetry of the first $i$ places,
+\[
+ G_{i+1}-G_i\ge i\,\E\sum_{x,y,z'}^{*}
+          P_x P^x_y P^x_{z'} c_{b(z')}.
+\]
+Indeed after $x$ is revealed, drawing $y$ forbids $z'$.
+Fix $0<\delta<1/4$ and $0<\eta<1$. For $i\le(1-\delta)k$ monotonicity
+gives $G_{i-1}=O_\delta(d)$. Discard atoms of $P$ above
+$P_0=n^{-2+\delta}$. Their expected mass is at most
+$(G_{i-1}+1/e)/(\delta L)=o(1)$ by bounding the negative part of
+relative entropy. Call an ordered pair bad if $P^x_y/P_y$ is outside
+$[1-\eta,1+\eta]$ on positive atoms. This is symmetric by exchangeability.
+On triples with all pairs good, replace the two conditionals by
+$(1-\eta)$ times their original masses. Averaging over the six orders,
+the arithmetic mean of the three coefficients is at least their geometric
+mean. Thus after removing $iq(1-\eta)^2$ we can lower bound using products
+of the retained weights $P_x(c_{b(x)}/q)^{1/3}$.
+
+On one line write $S$ for the total retained weight and $B_D$ for
+the sum of ordered bad pair products at distinct sites. The admissible
+ordered triple mass is at least $S^3-6P_0S^2-3SB_D$. For any $u\ge0$
+it is at least
+\begin{equation}\label{line}
+ 3u^2 S-2u^3-144(2P_0u^2+u B_D).
+\end{equation}
+For $S\le4u$ use the cubic tangent. For $S>4u$, if
+$2P_0\le S/12$ and $B_D\le S^2/12$ the available mass is at least
+$S^3/2$. If either fails, the right hand side is nonpositive.
+Distinct sites determine one line, and $D(t,1)$ is bounded below off
+$[1-\eta,1+\eta]$. Hence $\E\sum_D B_D=O_\eta(b_{i-1})$ by averaging
+$\KL(P^x\Vert P)$ over $x$.
+
+\paragraph{Summing over directions.}
+Fix a nonnegative Lipschitz test $T$ as in \eqref{dual}, and keep heights
+$n^\delta<h\le n^{1-2\delta}$. On a line with projection $z_D$ use
+$u=T(\alpha,z_D)/(s n(h+j))$ in \eqref{line}. Include all translated
+projection levels in $[-1,1]$, with zero mass when empty. There are
+$O(nh^2)$ levels per height, giving $\sum P_0u^2=O_T(n^{-2-\delta})$
+for fixed $s$. The expected bad pair error is $O_{T,\eta}(n^{-1-\delta}b_{i-1})$.
+Set $V_T(x)=3a\int T(\alpha,\ell_\alpha x)^2\dd\omega$.
+By \eqref{arith} applied at each site to $T^2$, and projection Riemann
+summation followed by \eqref{arith} for $T^3$, the bound becomes
+\begin{align*}
+ G_{i+1}-G_i\ \ge\ &
+ \frac{6q iL}{n^2}(1-\eta)^2(1-3\delta)
+ \left[\frac{m}{ks^2}\int V_T\dd\nu_n-\frac{2a}{s^3}\int T^3\dd\xi\right]\\
+ &-o(iL/n^2)-O_{T,\eta}(i n^{-1-\delta} b_{i-1}).
+\end{align*}
+Indeed the linear term sums $3u^2$ against the retained site masses.
+The direction sum of $(h+j)^{-2}$ against a test has leading coefficient
+$12(1-3\delta)L/\pi^2$ times its $\omega$-average. The omitted mass
+costs $o(L/n^2)$ before multiplying by $i$, uniformly in the stated
+range, and $\E f_{i-1}=f_0$. The constant term has projection mesh
+$2/(n(h+j))$ with total Riemann error $O_T(n^{-2})$ or smaller.
+
+Multiply by $k-1-i$ and sum, using nonnegative omitted increments.
+The bad pair error is $O_{T,\eta}(k^2 n^{-1-\delta}L)=o(v)$.
+The full sum of $i(k-1-i)$ is $\binom k3$ and the missing tail costs
+$O_T(\delta^2 v)+o(v)$ in the main term. Since $k^3 L/n^2\sim s^3 v$,
+taking limits and then $\delta,\eta\downarrow0$ gives
+\[
+ \liminf_n v^{-1}\sum_{i<k}G_i\ge
+ q\left(\int V_T\dd\nu-2a\int T^3\dd\xi\right).
+\]
+Now \eqref{dual} proves \eqref{cost}. Finally
+$\log(Np/k)=d-\frac12\log d-\log s+o(1)$.
+Apply \eqref{cost} in \eqref{entropy} and \eqref{expansion} to a largest
+term. Closedness of $A$ and $\log(k+1)=o(v)$ finish the proof.
+\end{proof}
+
+In particular taking $r=0$ directly in \eqref{entropy} and \eqref{cost}
+uses $S_0=|\F_k|^q$. Together with Lemma~\ref{low} this gives
+\begin{equation}\label{mean}
+ \log|\F_k|=k\log N-\log k!-\gamma s^3v+o(v),\qquad
+ \log\E Z_k=B(s)v+o(v).
+\end{equation}
+For the fixed size model $\log((b)_k/(N)_k)=k\log p+O(k^2/b)$
+with $b/v=e^d/d^{3/2}\to\infty$.
+
+\section{Typical counts and upper tails}
+At the two ends $\Phi_q(s,0)=qB(s)$ and $\Phi_q(s,s)=B(s)$, while
+\[
+ \frac{\partial_z\Phi_q(s,z)}{q-1}
+ =-1+3\gamma\frac{q-q^{2/3}}{q-1}[s-(1-q^{-1/3})z]^2
+ \longrightarrow \gamma s^2-1
+\]
+uniformly on $[0,s]$ as $q\downarrow1$. For $s\ne s_*$ and fixed $q>1$
+sufficiently near one this gives strict monotonicity.
+Taking $A=[0,1]$ in Lemma~\ref{moment} and using
+$\E Z_k^q\ge\max((\E Z_k)^q,\E Z_k)$ proves the claim for $q>1$.
+
+\begin{lem}\label{couple}
+Let $P,Q$ be product Bernoulli laws of parameters $0<p_i<q_i\le1$
+with $q_i/p_i\ge e^{2u}$, $u\ge2$. Given positive probability events
+$A,B$ respectively, the conditioned laws can be coupled so that
+\[
+ \E|X\setminus Y|\le\frac{\log(1/P(A))}{u-1}
+                  +3e^{-u}\log(1/Q(B)).
+\]
+\end{lem}
+\begin{proof}
+Expose both in the same order using a common uniform random variable
+at each step. Write $a_i,b_i$ for the respective conditional probabilities.
+The mismatch is $(a_i-b_i)_+$. If $a_i\ge e^u p_i$, binary relative
+entropy against $p_i$ is at least $(u-1)a_i$. Otherwise a positive
+mismatch implies $b_i\le e^{-u}q_i$. Binary relative entropy against
+$q_i$ is then at least $q_i[1-(1+u)e^{-u}]\ge q_i/3$, and mismatch
+is at most $e^{-u}q_i$. Sum by the relative entropy chain rule.
+\end{proof}
+
+\paragraph{Counting below the threshold.}
+First consider independent retention. Fix $0<s<y<s_*$ and small
+$\epsilon>0$ with $y<s_*\sqrt{1-\epsilon}$. At density
+$p^-=p e^{-\epsilon d}$, let $j=\lceil ym\rceil$ and $Z^-=Z_j(R^-)$.
+The new scales are $\sqrt{1-\epsilon}\,m$ and $(1-\epsilon)^{3/2}v$.
+By \eqref{mean} and the moment estimate just proved,
+\[
+ \log\E Z^-=(B(y)-\epsilon y+o(1))v,\qquad
+ \log\E(Z^-)^q\le q\log\E Z^-+o(v)
+\]
+for some fixed $q>1$. H\"older gives probability at least $e^{-o(v)}$
+to $A=\{Z^-\ge\E Z^-/2\}$.
+For fixed $\eta>0$ let $B_0$ be the event
+\[
+ |R|\le 2Np,\qquad \log Z_k(R)/v<B(y)-\epsilon y-(y-s)-\eta .
+\]
+If $\Prob(B_0)\ge e^{-Kv}$ along a subsequence for fixed $K>0$,
+Lemma~\ref{couple} with $u=\epsilon d/2$ gives a pair of realizations
+in $A,B_0$ with $|R^-\setminus R|=o(m)$.
+Delete lost sites from each $j$-set, then delete down to $k$. Each image
+has at most $\binom{\lfloor3Np\rfloor}{j-k}$ preimages, with logarithm
+at most $(y-s+o(1))v$ because $Np/m=e^d/\sqrt d$.
+This contradicts $B_0$. The size exception has probability $e^{-\Omega(Np)}$.
+Let $\eta,\epsilon\downarrow0$ and $y\downarrow s$ through countable
+sequences. The lower deviation probabilities for every fixed positive
+error are superexponentially small at speed $v$. Markov and
+\eqref{mean} give the upper bound. These probabilities are summable,
+proving the almost sure layer statement.
+
+\paragraph{Existence at and above the threshold.}
+For $s\ge s_*$ take fixed $\alpha>(s/s_*)^2$. Generate a denser grid
+with $p'=pe^{(\alpha-1)d}$, whose size scale is $\sqrt{\alpha}\,m$.
+It has a legal $k$-set with probability tending to one. Select one by
+a fixed ordering, then thin independently by $p/p'$. The chosen set
+survives with probability $(p/p')^k$. Thus
+\[
+ \liminf v^{-1}\log\Prob(M\ge k)\ge -s(\alpha-1).
+\]
+Letting $\alpha\downarrow(s/s_*)^2$ gives $B(s)$, matching \eqref{mean}
+by downward closure. At $s=s_*$ this only says the log probability is
+$o(v)$. Taking countably many levels on both sides proves $M/m\to s_*$
+almost surely by summability and monotonicity.
+
+\paragraph{Fixed sample size and deviations.}
+Uniform independent marks couple the smallest $b$ marks between the
+sets of marks below $p/2$ and $2p$ except with probability $e^{-\Omega(b)}$.
+The scales change by factors tending to one and $b/v\to\infty$.
+This transfers the layer counts and tail estimates by inclusion.
+For any $x<s_*$ the event $M/m\le x$ is superexponentially unlikely
+by the lower layer bound at an intermediate level.
+For closed sets separated from $s_*$ use this estimate below and the
+leftmost point above. For an open interval above $s_*$ subtract the
+tails at two interior points and use strict increase of $\gamma s^3-s$.
+Open sets containing $s_*$ use almost sure convergence. This proves
+the large deviation claim, with compact rate sublevel sets.
+
+For $0\le q\le1$, Jensen and integrality give the upper bound in
+Theorem~\ref{ldp}, with the trivial probability bound at zero.
+Below $s_*$ the high probability count provides the lower bound.
+At and above $s_*$ use $Z_k^q\ge\ind_{\{M\ge k\}}$.
+
+\section{Overlap and conditioning}
+For $s<s_*$ choose $q$ making $\Phi_q$ strictly decreasing.
+For $A=[\delta,1]$, $0<\delta<1$, Lemma~\ref{moment} gives
+$\E U_A\le e^{(qB(s)-c_0)v}$ for some $c_0>0$. On a nonempty layer
+the conditional probability of the specified intersection is
+\[
+ \frac1{Z_k}\sum_{X\in\F_k(R)}\frac{Z_A(X,R)}{Z_k}
+ \le \frac{U_A}{Z_k^q}.
+\]
+Apply Markov with threshold $e^{(qB(s)-c_0/2)v}$ and the almost sure
+count estimate. This proves the first overlap claim.
+
+For $s>s_*$ choose $q$ making $\Phi_q$ strictly increasing and take
+$A=[0,1-\delta/2]$. Now $\E U_A\le e^{(B(s)-c_0)v}$.
+If some pair differs by at least $\delta k$ sites on one side, every
+solution differs from at least one of the two by $\delta k/2$ or more
+by the triangle inequality. Thus $U_A\ge Z_k\ge1$ on this event.
+Divide by $\Prob(M\ge k)$ to finish Theorem~\ref{main}.
+
+There is also a comparison with planting. Let $Q$ denote the environment
+law and $Q^+$ its conditioning on $Z_k>0$. Choose a uniform full-grid
+solution of size $k$ and sample the environment conditional on containing it.
+The resulting marginal $\widehat Q$ has density $Z_k/\E Z_k$ against $Q$.
+The preceding diameter conclusion holds for $\widehat Q$ by the same
+inequality $U_A\ge Z_k$ on failure. For $s\ge s_*$,
+\[
+ \KL(Q^+\Vert\widehat Q)+\KL(\widehat Q\Vert Q^+)=o(v).
+\]
+Indeed the first term is at most $\log\E_{Q^+}Z_k=o(v)$ and the second
+is at most $(\log\E Z_k^q-\log\E Z_k)/(q-1)$ by Jensen. Above $s_*$
+use Theorem~\ref{ldp}. At equality the derivative formula gives
+$\sup_z\Phi_q(s_*,z)=O((q-1)^2)$ for $0\le z\le s_*$. Apply
+Lemma~\ref{moment} before letting $q\downarrow1$.
+
+\paragraph{Open questions.}
+The derivative loses its strict sign at the threshold in the limit
+$q\downarrow1$. The overlap distribution there and the width of the
+transition remain undetermined. The entropy proof also uses $d=o(L)$
+to discard heavy atoms. At fixed positive $d/L$ that loss can be of
+leading order, so the present argument does not settle linear layers.
+
+\begin{thebibliography}{9}
+\bibitem{clnz} Y. Chen, X. Liu, J. Nie and J. Zeng.
+Random Tur\'an and counting results for general position sets over finite fields.
+\href{https://arxiv.org/abs/2309.07744}{arXiv:2309.07744}.
+\bibitem{ghosal} A. Ghosal.
+A note on the extensible no-three-in-line problem.
+\href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
+\end{thebibliography}
+\end{document}
