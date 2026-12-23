@@ -1,0 +1,439 @@
+\section{Completing partial colourings on random vertex sets}\label{sec:completion}
+
+Suppose that on every predetermined part of the ground set one can
+colour almost all sampled vertices. The omissions might include
+every sampled vertex of a dense subgraph chosen after sampling.
+We use the omissions in one round to decide which vertices receive
+priority in the next. The price of priority is paid in the
+\emph{number of rounds}, not in a separate main palette per priority
+level.
+
+\begin{theorem}[Completion from mean loss]\label{cp:abstract}
+Let $\mathcal H$ be a simple $r$-uniform hypergraph on $N$ vertices,
+$r\ge3$ fixed, $h=r-1$. Let $\Delta_j$ be its maximum $j$-degree.
+For fixed $c,\xi>0$, suppose $0<p<1$ and
+\[
+ \Delta_1p^h\le A,\qquad p\le N^{-\xi},\qquad
+ \Delta_jp^{r-j}\le N^{-\xi}\quad(2\le j<r).
+\]
+Let $A\to\infty$ and take positive integers $t$ satisfying
+\[
+       \log t=o(\log A),\qquad t\log A=o(\log N).
+\]
+Put $q=1-(1-p)^{1/t}$. Write $R_u$ for an independent vertex
+sample at rate $u$. Suppose that for every deterministic vertex
+set $U$,
+\begin{equation}\label{cp:loss}
+ \mathbb E\min\{|Z|:Z\subseteq R_q\cap U,\
+      \chi(\mathcal H[(R_q\cap U)\setminus Z])\le b\}
+       \le q|U|N^{-c}.
+\end{equation}
+Then with probability tending to one,
+\[
+   \chi(\mathcal H[R_p])\le tb+O_{r,\xi,c}((A/t)^{1/h}).
+\]
+\end{theorem}
+
+There is no prescribed law on the colours in \eqref{cp:loss}.
+The minimum may be selected with arbitrary fixed tie breaking.
+For instance, if $(\log A)^3=o(\log N)$, take
+$t=\lceil(\log A)^2\rceil$. The additive term is then
+$o((A/\log A)^{1/h})$. This scale matters when the main term
+saves a logarithm over the elementary maximum degree estimate.
+
+\subsection{One palette for ordered batches}
+
+The following deterministic lemma explains why it suffices to
+count edges going back to earlier omissions. A degeneracy bound
+alone would be insufficient, as shown by Wood~\cite{Wood}.
+An edge is counted at \emph{each} of its vertices in its last batch.
+
+\begin{lemma}\label{cp:batch}
+Partition the vertices of a simple $r$-uniform hypergraph into
+$t$ ordered batches. Suppose each vertex belongs to at most $K$
+edges entirely in its own and earlier batches. Put $h=r-1$. Let $K\to\infty$,
+let the maximum degree be $K^{O(1)}$ or smaller and let the maximum
+pair degree be at most $L\ge1$. If
+\[
+                 t^r L\log^2 K=o(K^{1/h}),
+\]
+then arbitrary lists of $\lceil C_r K^{1/h}\rceil$ colours per
+vertex admit a proper colouring, for a constant $C_r$.
+\end{lemma}
+
+\begin{proof}
+Write $a=\lceil C_r K^{1/h}\rceil$, $u=2/a$ and $F=\log^2 K$.
+For each vertex $x$, group its at most $K$ counted edges by the
+sorted list of their $r$ batch indices. There are at most $t^r$
+groups. Until the batch of $x$, keep an edge viable if the colours
+already seen on it agree. For a group of initial size $m$, after
+$\ell\ge1$ of the $r$ positions have been exposed, we maintain
+the bound
+\begin{equation}\label{cp:invariant}
+         C_1(m u^{\ell-1}+LF)
+\end{equation}
+on its viable size. Here $C_1$ depends only on $r$.
+
+At the current batch, delete from each list the colours forced
+to be avoided by edges ending with just that one current vertex.
+By \eqref{cp:invariant} with $\ell=h$, at most
+$C_1(Ku^{h-1}+t^r LF)\le a/2$ colours are lost if $C_r$ is
+large enough. Choose independently and uniformly from the remaining
+lists. For an edge with $j\ge1$ current positions and $\ell$ earlier
+positions, the conditional probability of continued agreement, if
+viable, is bounded by
+\[
+            z=u^{j-1}\quad(\ell=0),\qquad
+            z=u^j\quad(\ell>0).
+\]
+In the first case expose one colour before testing the others.
+
+For every viable edge ending now with $j\ge2$, make agreement a bad
+event of weight $2^j z$. At any current vertex the sum of these
+weights is at most
+\[
+             C_2(Ku^h+t^r LF u^2).
+\]
+Indeed, when $\ell>0$ use \eqref{cp:invariant} at that vertex
+and $\ell+j=r$. For $\ell=0$ use the original group size.
+Choose $C_r$ to make this sum below $1/8$ for all large $K$.
+
+For each group at a future vertex $x$ touched now, split the viable
+edges greedily into at most $rL+1$ classes having disjoint current
+vertices within each class. Each current vertex occurs with $x$
+in at most $L$ edges. In a class of size $m'$ let
+$k=\lceil C_3 z m'+F\rceil$, where $C_3\ge 2^{r+1}e$.
+For every $k$-subset of the class make joint agreement on all its
+edges a bad event of weight $(2^j z)^k$. If $k>m'$ there are none.
+The sum of weights for the entire class is at most
+\[
+      \binom{m'}k(2^j z)^k\le 2^{-k}.
+\]
+A current vertex touches at most $r$ times its degree many such
+classes, since each incident edge has at most $r$ future roots.
+Their contribution is therefore $K^{O(1)}2^{-F}=o(1)$.
+
+For clarity, two events are neighbours if they share a variable.
+The sum of incident weights at a variable is less than $1/4$.
+Thus for an event on $s$ variables the product of one minus the
+weights over its neighbours is at least $2^{-s}$, by multiplying
+the bounds for the individual variables. Its probability is at most
+its weight times $2^{-s}$, using disjointness within each class.
+The asymmetric Lov\'asz local lemma gives a choice avoiding all
+events. Indeed, by induction the conditional probability of an event
+given avoidance of any set of others is at most its weight. First
+condition on avoiding the non-neighbours, which leaves its probability
+unchanged, then divide by the conditional probability of avoiding the
+neighbours, bounded below by the product just used by the chain rule.
+This proves positivity as well.
+
+For a future group the update thus multiplies its previous viable
+size by at most $C_3z$ and adds at most $(rL+1)(F+1)$.
+There are at most $r$ nontrivial updates and the product of the
+$z$ factors through position $\ell$ equals $u^{\ell-1}$.
+This proves \eqref{cp:invariant} with $C_1$ fixed before choosing
+$C_r$. Edges ending at this step are proper, so induction over
+the batches completes the proof.
+\end{proof}
+
+\subsection{Weighted counts of partial edges}
+
+We use the hypotheses and notation of Theorem~\ref{cp:abstract}.
+Write $R=R_p$, $P=Np$, and decrease $\xi$ to at most $1/2$ if
+necessary. All statements of high probability in the next two
+subsections refer to this sample, possibly with independent marks.
+Define
+\[
+ w(J)=p^{r-|J|}\deg_{\mathcal H}(J),\qquad
+ T_j(S)=\sum_{J\in\binom Sj}w(J),\qquad
+ D_j(I,S)=\sum_{J\in\binom{S\setminus I}{j-|I|}}w(I\cup J).
+\]
+For a singleton write $D_j(x,S)$. For $j=r$ these count completed
+edges. Constants below can depend on $r,\xi$. All the following
+bounds hold simultaneously with high probability:
+\begin{align}
+ D_r(I,R)&\le C &&(2\le |I|\le r),\label{cp:cap}\\
+ D_j(x,R)&\le CA &&(1\le j<r),\label{cp:one}\\
+ D_j(I,R)&\le N^{-\xi/2} &&(2\le |I|\le j<r).\label{cp:two}
+\end{align}
+For \eqref{cp:cap} descend from $r$. For each $I$ of size at least
+two and less than $r$, the expected number of families of $k$
+edges through $I$ with pairwise disjoint remainders in $R$ is
+at most $w(I)^k/k!$. Take $k>(r+2)/\xi$ fixed and sum over $I$.
+A maximal disjoint family then has at most $rk$ sites off $I$
+and every remainder meets one of them. Sum the bounds for $I$
+enlarged by one such site.
+
+For $j<r$, the expectation of $D_j(I,R)$ is
+$\binom{r-|I|}{j-|I|}w(I)$. In the expansion of its $k$th moment
+for any fixed $k$, given a prefix of terms with union $W$ off $I$,
+the sum of weights of the next term including sampling probabilities
+only for new sites is at most
+\[
+ \sum_{\substack{J\subseteq W\\ |I|+|J|\le j}}
+       \binom{r-|I|-|J|}{j-|I|-|J|} w(I\cup J).
+\]
+This is $O_{r,k}(N^{-\xi})$ for $|I|\ge2$. Taking $k$ sufficiently
+large and using Markov proves \eqref{cp:two}. For $I=\{x\}$ use
+the centred moment of even order $2k$. A tuple of terms with an
+isolated remainder (disjoint from all the others) contributes zero.
+Every other tuple can be reordered so that at least $k$ terms meet
+their preceding union, by traversing the intersection components.
+The absolute expectation of the product of centred indicators is
+at most $2^{2k}p^{|\cup W_i|}$ for remainders $W_i$, by expansion.
+For a meeting term omit $J=\varnothing$ from the display, gaining
+$O_{r,k}(N^{-\xi})$ in place of $O_{r,k}(A)$. The finitely many
+orders and patterns cost a constant. The moment is therefore at most
+$C_{r,k}A^{2k}N^{-k\xi}$. This gives \eqref{cp:one} by a union
+bound, the case $j=1$ being deterministic.
+
+\begin{lemma}\label{cp:sparse}
+With high probability every $E\subseteq R$ satisfying
+\begin{equation}\label{cp:pair}
+        T_2(S)\le |S|A^{-8}\qquad(S\subseteq E)
+\end{equation}
+induces a hypergraph of bounded degeneracy.
+\end{lemma}
+
+\begin{proof}
+If $P<N^{\xi/4}$, the expected number of edges is at most
+$\binom N2 p^2 N^{-\xi}=o(1)$ by counting pairs. Hence assume
+$P\ge N^{\xi/4}$, and restrict to the high probability event $|R|\le2P$ and
+\eqref{cp:cap}--\eqref{cp:two}.
+Call $S$ eligible if every subset satisfies \eqref{cp:pair}.
+
+First, simultaneously for all eligible $S\subseteq R$,
+\begin{equation}\label{cp:lift}
+            T_j(S)\le C_j |S|A^{-8}\qquad(2\le j<r)
+\end{equation}
+with high probability. Induct from $j=2$. By successive deletion
+it suffices to rule out an eligible $S$ of size $s$ with
+$D_j(x,S)>M A^{-8}$ for all $x\in S$, for a large constant $M$.
+Take a seed $U\subseteq S$ by independent sampling at rate
+$\rho=N^{-\xi/(16r)}$. For each $x$ the mean of $D_j(x,U)$
+is $\rho^{j-1}D_j(x,S)$. Its variance is at most
+$C_r D_j(x,S)N^{-\xi/2}$, since disjoint terms have zero covariance
+and the sum of weights meeting any given remainder is at most
+$(j-1)N^{-\xi/2}$ by \eqref{cp:two} on pairs.
+The probability of falling below half the mean is $o(\rho)$
+by Chebyshev and $A=N^{o(1)}$. Markov's inequality and the induction
+hypothesis give a seed with
+\[
+       |U|\le 4\rho s,\qquad
+       T_{j-1}(U)\le 4 C_{j-1}\rho^{j-1}sA^{-8},
+\]
+and at most $\rho s$ failing sites. Keep these sites as exceptions
+without adding them to the seed.
+
+Conditional on the sample size, expose a uniform ordered sample.
+For fixed indices of $S$, its seed and exceptions, expose only
+the seed first. For any seed satisfying the displayed numerical
+bounds the identity
+\[
+       p\sum_{x\notin U}D_j(x,U)\le(r-j+1)T_{j-1}(U)
+\]
+shows that at most $Cs/(pM)$ sites can meet the half-mean threshold
+$\rho^{j-1} M A^{-8}/2$. The probability for the remaining specified
+nonexceptional indices is thus at most
+$(Cs/(PM))^{(1-5\rho)s}$, adjusting $C$ since $2P=o(N)$.
+A union bound costs at most
+\[
+       \sum_s\left[\frac{8eP}{s}
+                   \left(\frac{Cs}{PM}\right)^{1-5\rho}\right]^s .
+\]
+The base is below $1/2$ for large $M$ since $N^{5\rho}=1+o(1)$.
+Only polynomially large $s$ need be considered by
+$D_j(x,S)\le s^{j-1}N^{-\xi}$, so the sum is $o(1)$.
+This proves \eqref{cp:lift}.
+
+It remains to exclude an eligible connected set $S$ of large
+constant minimum $r$-degree. Connectivity here uses adjacency
+inside edges of $\mathcal H[S]$. For any sufficiently small constant
+$\alpha>0$ there is a seed $U\subseteq S$ with $|U|\le\alpha s$
+such that every point outside it in $S$ completes an edge on
+$r-1$ points of $U$. Indeed by \eqref{cp:cap} a fixed fraction of
+the edges at a point have disjoint remainders. Sample at rate
+$\alpha/2$ and add failing sites, making their expected number at
+most $\alpha s/2$ by increasing the minimum degree threshold.
+
+For $s\le N^\gamma$, $\gamma=\xi/(4r)$, use
+$T_{r-1}(U)\le s^{r-1}N^{-\xi}$. At most $T_{r-1}(U)/p$ outside
+sites complete such edges. As before, the union bound is at most
+\[
+   \sum_{s\le N^\gamma}
+       \left[\frac{4eP}{s}
+           \left(\frac{C s^{r-1} N^{-\xi}}P\right)^{1-\alpha}\right]^s
+       =o(1)
+\]
+for $\alpha<\xi/8$, since $(P/s)^\alpha\le N^\alpha$.
+
+For larger $s$, join the seed inside $S$ by a connected union $V$
+of edges of size $n=|V|\le s/2$, allowing a single root. Indeed,
+map each vertex to a neighbouring seed vertex, fixing the seed.
+The graph on the seed joining vertices at distance at most three
+in $S$ is connected. Realize its spanning tree by paths of at most
+three edges per step, so $n\le1+3h|U|$. Choose $\alpha$ accordingly.
+
+The total sampling weight $p^n$ summed over possible $V$ satisfying
+\eqref{cp:one} with $V$ in place of $R$ is at most $P(CA)^n$.
+Explore from a root in queue order, recording the ordered discovery
+tree and the cuts between sibling groups discovered by distinct
+edges. There are at most $4^n2^n$ records. At parent $x$ with
+discovered set $W$, an edge using exactly $j$ old vertices, including
+$x$, introduces $r-j\ge1$ children. Its choices with the new
+sampling weights, including child order, cost at most
+$r!D_j(x,W)\le CA$. This prefix bound follows by monotonicity,
+and the root costs $P$.
+
+There are at most $2^n$ choices of $U$ in $V$. By
+\eqref{cp:lift} the possible completing sites outside $V$ number
+at most $Cs A^{-8}/p$. Summing over $s-n$ such sites with sampling
+weights costs at most $(C A^{-8})^{s-n}$. We have used only
+numerical restrictions on sets already specified. The unconditional
+sum of sample probabilities is bounded by
+\[
+       \sum_{s>N^\gamma}\sum_{n\le s/2}
+              P(2CA)^n(C A^{-8})^{s-n}=o(1).
+\]
+Any subgraph of high minimum degree would yield such a connected
+component after taking induced edges. This proves the lemma.
+\end{proof}
+
+\subsection{Vertices with many simultaneous conflicts}
+
+Mark the points of $R$ independently with labels in $[t]$, from
+a common distribution with maximum atom at most $2/t$.
+Let $E$ consist of sampled vertices $y$ with either more than
+$C A$ incident sampled edges, or more than $C A/t$ incident
+sampled edges containing another point with the label of $y$.
+
+\begin{lemma}\label{cp:exception}
+For a sufficiently large fixed $C$, with high probability
+$\mathcal H[E]$ has bounded degeneracy.
+\end{lemma}
+
+\begin{proof}
+Work on the event \eqref{cp:cap}. A greedy selection at $y$
+retains a constant fraction of any incident family with pairwise
+disjoint remainders. For fixed $y$ the expected count of families
+of $l$ such remainders in $R$ is at most $A^l/l!$. Hence,
+with high probability, even the maximum sampled degree is
+$O(A+\log N)=N^{o(1)}$, by choosing $l$ a sufficiently large
+multiple of $A+\log N$ and summing over $y$. For the second type
+of conflict, conditional on a label of $y$, the same bound is
+$(2h A/t)^l/l!$ by independence across the disjoint remainders.
+Thus membership in $E$ requires a certificate consisting of the
+sampled centre and a disjoint family of size $\lceil 10A\rceil$
+of the first kind or $\lceil 20h A/t\rceil$ of the second kind.
+At a specified centre the sum of probabilities of such certificates
+is at most $p\exp(-c_0 A/t)$ for some constant $c_0>0$.
+This is an unconditional estimate.
+
+We claim that with high probability, for every $x$,
+\[
+             \sum_{y\in E\setminus\{x\}}w(\{x,y\})\le A^{-8}.
+\]
+Indeed, if the sum exceeds this threshold, draw $k=\lceil\log N\rceil$
+centres independently with probabilities proportional to their
+weights in the sum. With probability $1-o(1)$ their closed
+neighbourhoods in the graph of sampled hyperedge adjacency are
+pairwise disjoint. For each draw, a distance-two ball carries
+probability at most $N^{o(1)}N^{-\xi} A^8$ by the degree bound.
+Consequently the sum of products of weights over ordered $k$-tuples
+admitting disjoint certificates is at least $A^{-8k}/2$.
+On the other hand, independence on disjoint sites and summation
+over certificates bound its expectation by
+\[
+    \left(p e^{-c_0 A/t}\sum_{y\ne x}w(\{x,y\})\right)^k
+           \le (h A e^{-c_0 A/t})^k .
+\]
+Markov and the union bound suffice since $A/t\gg\log A$.
+This proves \eqref{cp:pair} for all subsets of $E$, so
+Lemma~\ref{cp:sparse} applies.
+\end{proof}
+
+\subsection{Giving priority to vertices at risk}
+
+\begin{proof}[Proof of Theorem~\ref{cp:abstract}]
+Generate $t$ independent layers $Q_1,\ldots,Q_t$ at rate $q$.
+Write $S_i=\bigcup_{a\le i}Q_a$ and $S_0=\varnothing$.
+Then $S_t$ has the law of $R_p$, and $tq\le2p$ eventually.
+Assign each sampled site to its first layer. Conditional on $S_t$,
+the first indices are independent marks with probabilities
+$q(1-q)^{i-1}/p\le 2/t$.
+
+Maintain a nondecreasing integer priority at each ground vertex,
+initially zero. At step $i$ use its priority just before the step.
+On each exact priority class apply \eqref{cp:loss} to the full
+fresh sample of that class, using a common palette of $b$ colours
+for this step and different palettes for different steps.
+The classes are fixed given the past. From every monochromatic
+edge crossing classes delete one vertex of minimum priority,
+taking the union of these deletions. Record all omissions, including
+the original losses and even those at sites seen in previous
+layers. For the final partial colouring retain only assignments
+at first appearances. It is proper on its domain.
+
+Write $n_j(i)$ for the number of ground vertices of priority at
+least $j$ after step $i$. Let $Z_i(j)$ count the omissions in
+layer $i$ at priorities at least $j$ before updating. Given the past
+$\mathcal F_{i-1}$, for every $j\ge0$ we have
+\begin{equation}\label{cp:cross}
+ \mathbb E[Z_i(j)\mid\mathcal F_{i-1}]
+ \le qN^{-c}n_j(i-1)+q A n_{j+1}(i-1).
+\end{equation}
+Indeed every mixed edge causing such a loss contains a vertex
+of priority at least $j+1$. Counting all fresh sampled edges there
+costs at most $q^r\Delta_1\le q A$ per vertex. No assumption on
+joint colour probabilities enters this step.
+
+Here is the update. Let $O_i(j)$ be the union of omitted sites
+recorded through step $i$ at priority at least $j$ at the time of
+omission. For every $j\ge1$ raise the priority of $y$ to at least
+$j$ if more than $A/t$ edges through $y$ have their other $h$
+points in $S_i$ with at least one in $O_i(j-1)$. Use simultaneous
+updates, taking the largest applicable priority. If the bound
+\eqref{cp:one} for $D_{r-1}(x,S_i)$ fails at any $x$, freeze updates
+from this step onwards. This check is measurable at step $i$ and
+with high probability never intervenes.
+
+For a recorded omission $x$, the number of pairs of a root $y\ne x$
+and an edge counted because of $x$ is at most
+$D_{r-1}(x,S_i)/p\le CA/p$ at an unfrozen step. Indeed choose the
+$r-1$ sites other than the root, including $x$, and then the
+completing vertex. The tests are monotone up to freezing, so
+even if priorities jump several levels,
+\[
+         n_j(i)\le (Ct/p)\sum_{a\le i}Z_a(j-1)\qquad(j\ge1).
+\]
+After freezing use the bound at the last successful update.
+Set $f_j(i)=\mathbb E n_j(i)$. By \eqref{cp:cross} and monotonicity,
+\[
+     f_j(i)\le C'tN^{-c} f_{j-1}(t)
+                    +C'A\sum_{a=0}^{i-1} f_j(a).
+\]
+Iteration gives
+\begin{equation}\label{cp:growth}
+    f_j(t)\le C'tN^{-c}(1+C'A)^t f_{j-1}(t)
+                     \le N^{-c/2}f_{j-1}(t).
+\end{equation}
+The last inequality uses $t\log A=o(\log N)$. Bounding the sum
+by $t f_j(t)$ at the outset would not give this conclusion.
+Since $f_0(t)=N$, with high probability no priority reaches a
+fixed integer $J>2/c$.
+
+Finally colour the omitted first appearances. Use a bounded fresh
+palette for those in $E$ of Lemma~\ref{cp:exception}, by greedy
+colouring in reverse deletion order. Split the rest by priority
+at first appearance, using a separate fresh palette per priority.
+Within one such part use the first indices as ordered batches.
+At $y$ of priority $j$ in batch $i$, at most $A/t$ incident edges
+have all other vertices in earlier batches of this part. Otherwise
+the test for priority $j+1$ would have fired by step $i-1$.
+Edges ending at $y$ with another site in batch $i$ contribute at
+most $CA/t$ by removal of $E$. The maximum degree is at most $CA$,
+and the pair degree is bounded by \eqref{cp:cap}. Thus
+Lemma~\ref{cp:batch} applies with $K=(1+C)A/t$, since
+$t=A^{o(1)}$. The bounded number of parts costs in total
+$O_{r,\xi,c}((A/t)^{1/h})$ colours, as required.
+\end{proof}

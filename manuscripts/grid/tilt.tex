@@ -1,0 +1,103 @@
+\section{A spatial correction to the first moment}\label{sec:tilt}
+
+We keep the hypothesis $k/m$ in a fixed compact subinterval of $(0,\infty)$ and put $D=D_k$. We first complete the count in Theorem~\ref{thm:count}. In Lemma~\ref{lem:entropy} take the uniform law on $\mathcal F_k$. Proposition~\ref{scan:lower} gives $S=O(d)$ since $\Psi(D)\le aD J(U)$. The entropy bound and Stirling's formula then give the upper estimate in \eqref{eq:count}. The lower estimate is Proposition~\ref{scan:lower} itself.
+
+For the rest of this section assume $d\le (1-\delta)\log L$ for fixed $\delta>0$. Write $B_k=k^2/P$, $q=k/P$ and $G=\|g_D\|_\infty$. Then
+\[
+ q\asymp\sqrt d\,e^{-d},\qquad G=e^{o(d)},\qquad
+ k L^{-1+o(1)}=o(B_k).
+\]
+Here and below an estimate with $L^{-1+o(1)}$ absorbs fixed powers of $\log L$. Constants in $o(B_k)$ will be uniform over all parameters of the auxiliary tilts used below.
+
+\subsection{A test of the spatial distribution}
+
+Let $\mathcal S$ be the smooth contraction in Lemma~\ref{lem:entropy}. Define a function on the grid by
+\[
+ w_i=\int_Q g_D\,d(\mathcal S\delta_i),\qquad
+ \bar w=\frac{1}{N}\sum_i w_i .
+\]
+This averaging is useful even if an individual point value of the minimizing density is unspecified. The density of $\mathcal S U_N$ relative to $U$ is bounded above by $1+O(L^{-3})$ by the quadrature estimate in Section~\ref{sec:entropy}. Since it integrates to one, its total variation distance from $U$ is $O(L^{-3})$. Consequently
+\begin{equation}\label{eq:w}
+ 0\le w_i\le G,\qquad
+ \bar w=1+O(GL^{-3}),\qquad
+ N^{-1}\sum_i w_i^2\le (1+O(L^{-3}))\chi_D .
+\end{equation}
+The last inequality is Jensen's inequality.
+
+\begin{lemma}\label{lem:weighted}
+For $0\le s\le 2q$,
+\begin{equation}\label{eq:weighted}
+ \log \sum_{X\in\mathcal F_k}\exp\left(-s\sum_{i\in X}w_i\right)
+ \le k[\log(N/k)+1-\Psi(D)]-s k\chi_D+o(B_k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the probability on $\mathcal F_k$ proportional to the displayed weights. The left side is $H(X)-s k\int w\,dp_0$, where $p_0(i)=\Pr(i\in X)/k$. The entropy is at least $\log|\mathcal F_k|-s kG$, so $S=O(d)$. By Lemma~\ref{lem:entropy} there exists a probability $\sigma$ such that
+\[
+ S\ge\Psi(D)+\mathrm{KL}(\sigma\Vert\mu_D)-O(d\log L/L),\qquad
+ \int w\,dp_0=\int g_D\,d\sigma+O(Gd/L).
+\]
+Here the first estimate uses \eqref{var:gap}. By Pinsker's inequality,
+$\big|\int g_D\,d\sigma-\chi_D\big|\le G\sqrt{2\,\mathrm{KL}(\sigma\Vert\mu_D)}$.
+Minimizing $x^2-sG\sqrt{2}\,x$ over $x\ge0$ costs at most $s^2G^2/2$. The total error is
+\[
+ O\bigl(\log k+k d\log L/L+kqGd/L+k q^2 G^2\bigr)=o(B_k).
+\]
+Substitution proves \eqref{eq:weighted}.
+\end{proof}
+
+\subsection{Two sampling laws}
+
+Let $b=0$ for independent retention and $b=1$ for the uniform $P$-subset. Put $V=\chi_D-b$ and $W(R)=\sum_{i\in R}w_i-P\bar w$. For $|s|\le q$ the following estimates hold:
+\begin{align}
+ \log\mathbb E e^{sW(R)}&\le\tfrac12s^2 P V+o(B_k),\label{eq:null}\\
+ \log\mathbb E[Z_k e^{-sW(R)}]&\le
+ F_p(k)-\tfrac12 b B_k-skV+\tfrac12s^2 PV+o(B_k)
+ \qquad(0\le s\le q).\label{eq:forced}
+\end{align}
+To check them, the logarithmic moment generating function of a centered Bernoulli sum with weights bounded by $G$ is at most
+$\tfrac12s^2 p\sum_i w_i^2+O(P|s|^3 G^3)$, by $\log(1+u)\le u$ and Taylor's formula. For sampling without replacement use the same bound with the population variance in place of its second moment. Indeed, the expectation of a product of $P$ positive weights sampled without replacement is at most their mean to the power $P$ by the elementary symmetric mean inequality. Apply this to the exponentials of the centered weights and expand. The cubic error is $o(B_k)$, since $qG^3\to0$. This proves \eqref{eq:null}.
+
+Conditional on $X\subseteq R$, the remaining sites are sampled on the complement. In the independent case the conditional mean of $W$ is $(1-p)\sum_{i\in X}w_i$. In the uniform case it is
+\[
+ \frac{N-P}{N-k}\left(\sum_{i\in X}w_i-k\bar w\right).
+\]
+In the two cases these means equal $\sum_{i\in X}w_i-b k+o(k)$ uniformly in $X$, by \eqref{eq:w} and $pG=o(1)$. The conditional bound for the centered logarithmic moment generating function is unchanged to within $o(B_k)$. Indeed the removal of $k$ sites changes the population variance by at most $O(kG^2/N)$, and the remaining sample size in the uniform model is smaller. The log probability of inclusion is
+\[
+ k\log p-\tfrac12 b B_k+o(B_k)
+\]
+by expanding $\log((P)_k/(N)_k)$ when $b=1$, where the parentheses denote falling factorials. Sum the conditional estimates over $X$ and use \eqref{eq:weighted} to get \eqref{eq:forced}.
+
+For $0<\theta<1$, apply H\"older's inequality to
+\[
+ Z_k^\theta =
+ (Z_k e^{-(1-\theta)qW})^\theta
+ (e^{\theta qW})^{1-\theta}.
+\]
+Combining \eqref{eq:null} and \eqref{eq:forced} yields
+\begin{equation}\label{eq:quad}
+ \log\mathbb E Z_k^\theta\le
+ \theta F_p(k)-\frac{B_k}2
+ \bigl[\theta b+\theta(1-\theta)(\chi_D-b)\bigr]+o(B_k).
+\end{equation}
+Both endpoints hold directly, with $Z_k^0=\mathbf 1_{\{Z_k>0\}}$. In particular, taking $\theta=1/2$ and rounding $k_0$ to an adjacent integer gives \eqref{eq:root}. The rounding changes $F_p$ by $O(d)=o(B_k)$. It changes $D$ by $O(d/k_0)$, so the comparison of minimizers below changes $\chi_D$ by $o(1)$, and $\chi_D|B_k-B_{k_0}|=o(B_k)$.
+
+\subsection{The displacement of the maximum}
+
+The bracket in $F_p(x)/x$ is strictly decreasing from a positive to a negative value, and $k_0\sim s_*m$ by \eqref{var:remainder}. By concavity, $0\le R'_\pm(D)\le R(D)/D$. At $x\sim k_0$ this gives $F'_{p,\pm}(x)=-(2+o(1))d$. For a fixed $0<\eta<1$ set
+\[
+ j=\left\lceil k_0-(1-\eta)\frac{\chi_{D_0} B_{k_0}}{4d}\right\rceil ,
+ \qquad D_0=k_0^2L/N.
+\]
+Here $D_j-D_0=O(\chi_{D_0} k_0/P)=e^{-d+o(d)}$. Applying \eqref{var:gap} to each of the two minimizers at the other's parameter and adding shows
+\[
+ \mathrm{KL}(\mu_{D_j}\Vert\mu_{D_0})+
+ \mathrm{KL}(\mu_{D_0}\Vert\mu_{D_j})
+ \le a|D_j-D_0|\,|J(\mu_{D_j})-J(\mu_{D_0})|.
+\]
+The energies are bounded. Pinsker's inequality and \eqref{var:density} therefore imply
+$|\chi_{D_j}-\chi_{D_0}|=o(1)$. In particular,
+$F_p(j)=(1-\eta+o(1))\chi_{D_j} B_j/2$.
+Taking $\theta=\eta/2$ in \eqref{eq:quad} bounds $\Pr(M\ge j)$ by $\exp(-c_\eta B_j)$, since $V\le\chi_{D_j}$. These bounds are summable. Borel--Cantelli and a countable sequence $\eta\downarrow0$ give \eqref{eq:displace}.
+
+The estimate uses the spatial variance of a statistic of the sampled set. With a fixed sample size its constant component vanishes, which explains the subtraction of one from $\chi_D$. The argument does not give a matching lower tail estimate for $M$.

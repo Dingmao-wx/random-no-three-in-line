@@ -1,0 +1,241 @@
+\section{The entropy cost of blocking}\label{sec:single}
+
+We first count individual legal sets. The argument uses only regularity
+and the assumption that a pair of vertices lies in at most one block.
+Throughout this section $k/m$ belongs to a fixed compact subinterval of
+$(0,\infty)$. Put
+\[
+ \kappa=\frac{\zeta}{4(r-1)},\qquad \lambda=ku .
+\]
+The blocks through a vertex are disjoint off that vertex, so
+$D(B-1)\le N-1$. In particular $Du\le 2$, and hence
+$m_0\ge D^{(r-2)/(r-1)}/2$. For all sufficiently large $N$ we have
+\begin{equation}\label{sing:scales}
+ k\ge N^{2\kappa},\qquad \lambda\le N^{-2\kappa},\qquad
+ D\lambda^{r-1}\asymp d,\qquad D\lambda^{r-2}\ge N^{2\kappa}.
+\end{equation}
+Indeed, $mu=(d/D)^{1/(r-1)}$, and $D\ge N^\zeta$.
+
+\begin{lemma}\label{lem:single}
+Let $S$ have any law on legal $j$-sets, where $1\le j\le k$.
+Order $S$ uniformly at random, and let $p_i$ be the conditional law of
+the next vertex given the first $i$ vertices, for $0\le i<j$.
+Assume that
+\begin{equation}\label{sing:sparse}
+ \mathbb E\|p_{j-1}\|_\infty\le N^{-1+o(1)},\qquad
+ \Pr(W\subseteq S)\le (k/N)^{|W|}N^{o(1)}
+\end{equation}
+uniformly over specified sets $W$ of each fixed size.
+Write $U_N$ for the uniform vertex law and
+$J_i=\mathbb E\operatorname{KL}(p_i\Vert U_N)$.
+For some $\alpha>0$ depending only on $r$ and $\zeta$,
+\begin{equation}\label{sing:entropy}
+ \sum_{i=0}^{j-1}J_i\ge jJ_0+jA_j-O(kN^{-\alpha}).
+\end{equation}
+Consequently the Shannon entropy of the unordered set satisfies
+\[
+ \operatorname{Ent}(S)
+ \le j\log N-\log j!-jA_j-jJ_0+O(kN^{-\alpha}).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $X_{i+1}$ for the next vertex and $S_i$ for the set of the
+first $i$ vertices. Exchangeability of the remaining order gives
+$\mathbb E[p_{i+1}\mid X_1,\dots,X_i]=p_i$.
+In particular $\mathbb E\|p_i\|_\infty\le N^{-1+o(1)}$ at every step.
+For $0\le i\le j-2$ put
+\[
+ b_i=J_{i+1}-J_i
+ =\mathbb E\operatorname{KL}(p_{i+1}\Vert p_i).
+\]
+The equality follows by conditioning on the prefix. We have
+$\sum_i b_i\le L$ and
+\begin{equation}\label{sing:chain}
+ \sum_{i<j}J_i=jJ_0+\sum_{i=0}^{j-2}(j-1-i)b_i
+             =j\log N-\log j!-\operatorname{Ent}(S),
+\end{equation}
+where the last equality is the entropy chain rule for the random order.
+
+\paragraph{Local block counts.}
+Fix $\varepsilon=\zeta/8$. For each vertex $x$ and $0\le h\le r-2$
+let $L_h(x)$ count the blocks $E$ through $x$ for which
+$|(E\setminus\{x\})\cap S|\ge h$. With probability at least $1-N^{-12}$
+we have simultaneously
+\begin{equation}\label{sing:local}
+ L_h(x)\le D\lambda^h N^\varepsilon .
+\end{equation}
+For $h=0$ this is deterministic. Otherwise choose a fixed integer
+$a>30/\varepsilon$ and expand the falling factorial
+$(L_h(x))_a$ over ordered tuples of distinct blocks through $x$.
+Choosing $h$ witnesses off $x$ in each block specifies $ah$ distinct
+vertices. By \eqref{sing:sparse},
+\[
+ \mathbb E(L_h(x))_a
+ \le D^a B^{ah}(k/N)^{ah}N^{o(1)}
+ =(D\lambda^h)^aN^{o(1)}.
+\]
+The threshold in \eqref{sing:local} grows polynomially by
+\eqref{sing:scales}. Markov's inequality for the falling factorial
+and a union bound give the claim.
+
+Let $L_{h,i}(x)$ denote the same count with $S_i$ in place of $S$.
+We shall use
+\begin{equation}\label{sing:collision}
+ \mathbb E\sum_x p_i(x)^2 L_{h,i}(x)
+ \le D\lambda^h N^{-1+\varepsilon+o(1)}+DN^{-12}=:R_h .
+\end{equation}
+Indeed, on the event in \eqref{sing:local} we have the pathwise bound
+$L_{h,i}(x)\le L_h(x)$ and $\sum_xp_i(x)^2\le\|p_i\|_\infty$.
+On the exceptional event the sum is at most $D$. This argument allows
+the event in \eqref{sing:local} to depend on the entire sample.
+
+\paragraph{Blocking the next vertex.}
+For a block $E$ let $a_i(E)=|E\cap S_i|$ and
+$p_i(E)=\sum_{x\in E}p_i(x)$. We write the relative entropy as a sum
+of nonnegative terms
+\[
+ D_0(z,t)=z\log(z/t)-z+t,
+ \qquad D_0(0,t)=t .
+\]
+If $x,y$ are distinct vertices of positive predictive mass and their
+common block already contains $r-2$ revealed vertices, then revealing
+$x$ forces the new mass of $y$ to be zero. There is at most one
+such block. A block containing $r-1$ revealed vertices already has
+zero predictive mass. Thus, with $w_{h,i}(E)=\binom{a_i(E)}h$,
+\[
+ b_i\ge
+ \mathbb E\sum_E w_{r-2,i}(E)
+       \left(p_i(E)^2-\sum_{x\in E}p_i(x)^2\right).
+\]
+The diagonal term is at most $O_r(R_{r-2})$ by
+\eqref{sing:collision}, since $p_i$ vanishes on $S_i$.
+
+For $2\le l\le r$ introduce the convex function
+\[
+ \Phi_l(t)=
+ \begin{cases}
+ t^l,&0\le t\le u,\\
+ lu^{l-1}t-(l-1)u^l,&t>u.
+ \end{cases}
+\]
+For $0\le h\le r-2$ set
+\[
+ T_h(i)=\mathbb E\sum_E w_{h,i}(E) \Phi_{r-h}(p_i(E)).
+\]
+Since $\Phi_2(t)\le t^2$, the preceding bound gives
+\begin{equation}\label{sing:block}
+ b_i\ge T_{r-2}(i)-O_r(R_{r-2}).
+\end{equation}
+At the other end, $\sum_E p_i(E)=D$ for every history.
+Jensen's inequality over the $T=D/u$ blocks yields
+\begin{equation}\label{sing:base}
+ T_0(i)\ge T \Phi_r(u)=D u^{r-1}.
+\end{equation}
+
+\paragraph{Passing from one order to the next.}
+For $1\le h\le r-2$, $l=r-h$, and $0<\eta<1/2$, we claim that
+\begin{equation}\label{sing:step}
+ T_h(i+1)-T_h(i)
+ \ge (1-\eta)^l T_{h-1}(i)
+      -O_r\bigl(\eta^{-2}u^{l-1}(b_i+R_{h-1})\bigr).
+\end{equation}
+To see this, write $x=X_{i+1}$. Pascal's identity gives
+\[
+ w_{h,i+1}(E)=w_{h,i}(E)+
+       \mathbf 1_{\{x\in E\}}w_{h-1,i}(E).
+\]
+For the first term, conditional Jensen applied to $\Phi_l(p_{i+1}(E))$
+recovers the old contribution. For the second term write
+$t=p_i(E)$ and call $E\ni x$ bad if $p_{i+1}(E)<(1-\eta)t$.
+On the other blocks the new value is at least $(1-\eta)^l \Phi_l(t)$,
+since $\Phi_l$ is increasing and $\Phi_l(t)/t^l$ is nonincreasing for $t>0$.
+Including all blocks at this lower value and averaging over $x$
+gives at least $(1-\eta)^l T_{h-1}(i)$, as
+$t\Phi_l(t)\ge \Phi_{l+1}(t)$. The difference in this last inequality
+is zero below $u$ and $lu^{l-1}(t-u)^2$ above $u$.
+
+It remains to deduct the bad blocks. Since $\Phi_l(t)\le lu^{l-1}t$
+and $w_{h-1,i}(E)=O_r(1)$, we need only bound the sum of $t$ over
+bad blocks with $w_{h-1,i}(E)>0$. Those with
+$p_i(x)\ge\eta t/2$ have total mass at most
+$2p_i(x)L_{h-1,i}(x)/\eta$. Its expectation is at most
+$2R_{h-1}/\eta$ by conditioning on the prefix in
+\eqref{sing:collision}. On every other bad block the mass lost off
+$x$ is at least $\eta t/2$. The bound
+$D_0(z,s)\ge (s-z)_+^2/(2s)$ for $s>0$ follows by integrating the
+second derivative $1/z$ on $0<z\le s$. Cauchy--Schwarz now gives
+\[
+ \sum_{y\in E\setminus\{x\}}D_0(p_{i+1}(y),p_i(y))
+ \ge \eta^2t/8 .
+\]
+Zero old masses contribute zero almost surely by the martingale
+property. The blocks through $x$ are disjoint off $x$, so their
+total mass in this second case is at most
+$8\operatorname{KL}(p_{i+1}\Vert p_i)/\eta^2$.
+Taking expectations proves \eqref{sing:step}.
+
+\paragraph{Summing the recursion.}
+Iterate \eqref{sing:step} from \eqref{sing:base}, using
+$T_h(0)=0$ for $h>0$, and then apply \eqref{sing:block} and
+\eqref{sing:chain}. The main term beyond $jJ_0$ is at least
+\[
+ (1-\eta)^{2+\cdots+(r-1)}D u^{r-1}
+ \sum_{i=0}^{j-2}(j-1-i)\binom{i}{r-2}
+ =(1-\eta)^{2+\cdots+(r-1)}D u^{r-1}\binom jr .
+\]
+An error at order $h$ is summed $r-2-h$ more times before the
+final weighted sum, so its multiplier is at most $O_r(k^{r-h})$.
+As $\sum_i b_i\le L$, the total error is bounded by a constant times
+\[
+ k^2R_{r-2}+
+ \eta^{-2}\sum_{h=1}^{r-2}k^{r-h}u^{r-h-1}(L+kR_{h-1})
+ \ll_r
+ \eta^{-2}\bigl(k\lambda L+kdN^{-\zeta+\varepsilon+o(1)}
+                     +k^2DN^{-12}\bigr).
+\]
+Here the local terms use
+$k^2D\lambda^{r-2}/N=kD\lambda^{r-1}/B$, and $\lambda<1$.
+Replacing the main term by $jA_j$ costs $O_r(kd\eta+d)$.
+Taking $\eta=N^{-\kappa/10}$ and using \eqref{sing:scales} proves
+\eqref{sing:entropy}, for instance with $\alpha=\kappa/20$.
+The entropy bound follows from \eqref{sing:chain}.
+\end{proof}
+
+\begin{proposition}\label{sing:upper}
+For the number $C_k$ of legal $k$-sets, uniformly in the stated range,
+\[
+ \log C_k\le k\log(N/k)+k-kA_k+O(kN^{-\alpha})
+\]
+for some $\alpha>0$.
+\end{proposition}
+
+\begin{proof}
+Choose $0\le j\le k$ maximizing
+\[
+ \log C_j-j\log N+\log j!+jA_j ,
+\]
+with $C_0=1$ and $\log 0=-\infty$. If $j=0$ the maximum is zero.
+Otherwise take $S$ uniform on the legal $j$-sets. For $1\le a\le j$,
+maximality gives
+\[
+ \frac{C_{j-a}}{C_j}\le \frac{(j)_a}{N^a}
+ \exp\bigl(jA_j-(j-a)A_{j-a}\bigr)
+ \le (j/N)^a\exp(raA_k),
+\]
+since the derivative of $xA_x$ is at most $rA_k$ on $[0,k]$.
+Deleting $a$ specified vertices from sets containing them is injective,
+so the ratio bounds their inclusion probability. For the last
+prediction, each extendible ordered prefix has probability equal
+to its number of completions divided by $j!C_j$, and the last vertex
+is uniform among its completions. Hence
+\[
+ \mathbb E\|p_{j-1}\|_\infty
+ \le \frac{(j-1)!C_{j-1}}{j!C_j}
+ \le N^{-1}\exp(rA_k).
+\]
+As $A_k=O(d)=o(L)$, both conditions in \eqref{sing:sparse} hold.
+Lemma~\ref{lem:single} and $J_0\ge0$ bound the maximum by
+$O(kN^{-\alpha})$. Evaluating at $k$ and using
+$\log k!\ge k\log k-k$ proves the assertion.
+\end{proof}

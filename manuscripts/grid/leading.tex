@@ -1,0 +1,275 @@
+\section{The leading constant and the typical count}\label{sec:leading}
+
+We prove a lower bound without assuming \eqref{cell:target} or any estimate on the insertion response. The main issue is the cost of counting a forbidden triple twice when two solutions overlap. We bound this cost by a sum over the common points. The coefficient at a point is a discrete version of the potential in \eqref{var:euler}. This gives a useful estimate even when the common points have a very different spatial distribution from the two solutions.
+
+\begin{theorem}\label{thm:typgrid}
+Let $d\to\infty$, $d\le C_0\log L$ with fixed $C_0>0$. Fix $0<\sigma<\Sigma<s_*$. For some $c>0$ in either sampling model, except with probability at most $\exp(-n^c)$, simultaneously for all integers $\sigma m\le j\le\Sigma m$,
+\begin{equation}\label{lead:typical}
+                  Z_j>0,\qquad |\log Z_j-F_p(j)|\le j e^{-cd}.
+\end{equation}
+In particular, under any coupling of the samples across $n$,
+\begin{equation}\label{lead:max}
+                M\sim s_* n\sqrt{d/L}\quad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+The constant in the error exponent can depend on both endpoints of the interval. We make no assertion that it stays positive as $\Sigma\uparrow s_*$. Below, $k/m$ lies in a fixed compact subinterval of $(0,s_*)$ and $D=D_k$. In particular $k=n^{1+o(1)}$, $k=o(n)$ and
+\begin{equation}\label{lead:slack}
+           \log(P/k)-\gamma D\ge c_0 d
+\end{equation}
+for some $c_0>0$. All constants may depend on the compact interval and $C_0$.
+
+\subsection{The potential on a set of typical solutions}
+
+Let $w=w^{\rm sc}$ be the probability vector from \eqref{scan:grid}, obtained from the smooth density $g$. Use only the lines $\ell$ with primitive heights in
+\[
+                  L^A<h_\ell\le n/L^A ,
+\]
+where $A$ is a sufficiently large fixed constant specified below. Write
+\[
+ m_\ell=(nh_\ell)^{-1},\qquad w_\ell=\sum_{x\in\ell}w_x,\qquad
+ V_x=\frac{N}{6aL}\sum_{\ell\ni x}w_\ell^2,\qquad
+ H_D=\mathrm{KL}(\mu_D\Vert U).
+\]
+The symbol $V_x$ in this section always refers to this discrete potential. We have $w_\ell\le L^{o(1)}m_\ell$, $\max V_x\le L^{o(1)}$ and
+\begin{equation}\label{lead:pot}
+ \frac{N}{6aL}\sum_\ell w_\ell^3=J(\mu_D)+O(L^{-1/2+o(1)}),\qquad
+ \sum_xw_x(V_x-J_*-\epsilon)_+\le e^{-c_\epsilon d}
+\end{equation}
+for each fixed $\epsilon>0$ and some $c_\epsilon>0$.
+
+Indeed, uniformly in $x$, $V_x=V_{gU}(x)+O(L^{-1+o(1)})$. To see this, insert the line approximation in the proof of \eqref{scan:triples}. In the sum of squares at one point the error before the factor $N/(6aL)$ is
+$O(L^{5+o(1)}n^{-2}L^{-A}+L^{10}n^{-2}L^{-2A})$, by summing over $O(h)$ normals at each height $h$. For the main term use \eqref{ent:primitive} on each chart with test $f_{gU}(\alpha,\ell_\alpha x)^2$. The four chart integrals sum to $2 V_{gU}(x)$ and the logarithmic length is $L-2A\log L$. The Lipschitz bounds in Section~\ref{sec:scan} give negligible quadrature errors for $A>100$.
+
+The grid average against $w$ of either the potential or its positive part above a fixed level can therefore be replaced by the integral against $gU$ with error $O(L^{-1+o(1)})$, by the same Lipschitz bounds. We have $\|g-g_D\|_{L^1(U)}=O(\sqrt{D/L})$ as in Section~\ref{sec:profile}. Projection contracts $L^1$, and the two projected densities are bounded by $L^{o(1)}$. Hence
+\[
+ \int |V_{gU}-V_{\mu_D}|\,dU
+ \le 2\int |f_{gU}^2-f_{\mu_D}^2|\,d\xi
+ \le L^{-1/2+o(1)}
+\]
+using $f_U\le2$. The same replacements in the weighted integrals cost $L^{-1/2+o(1)}$. Now $\int V_{\mu_D}\,d\mu_D=J(\mu_D)$. On $\{V_{\mu_D}>J_*+\epsilon\}$ the Euler equation gives $g_D\le\exp(-c D)$ since $H_D=o(D)$ and $J(\mu_D)\to J_*$. The supremum of the potential is $e^{o(D)}$. This proves \eqref{lead:pot}, using $D\asymp d$ and $d\le C_0\log L$.
+
+Fix $\epsilon>0$, to be chosen using \eqref{lead:slack}, and put $l_x=\log\max(Nw_x,L^{-2})$. Given any deterministic family of bounded tests of cardinality at most $\exp(kL^{-4})$, each of supremum norm at most $L^{o(1)}$ uniformly, there is a subfamily $\mathcal B_k$ of legal $k$-sets with $|\mathcal B_k|\ge|\mathcal F_k|/2$ on which
+\begin{align}
+ \bigg|\sum_{x\in X}f_x-k\sum_x w_x f_x\bigg|&\le kL^{-1/4}
+                       &&\text{for all the tests},\label{lead:balance}\\
+ \sum_{x\in X} l_x&=k H_D+O(kL^{-1/4}),&
+ \sum_{x\in X}(V_x-J_*-\epsilon)_+&\le k e^{-c_1d} .\label{lead:row}
+\end{align}
+Indeed include $l$ and the excess potential among the tests. For $l$ use \eqref{scan:grid}, the entropy estimate there, and $\mathrm{KL}(gU\Vert U)=H_D+O(L^{-1/2+o(1)})$ from \eqref{scan:smooth}, \eqref{var:gap} and the energy comparison just proved. Clipping changes the weighted sum by at most $L^{-2}/e$. By \eqref{pr:scan} and \eqref{pr:mesh}, $\|w-h/N\|_1\le L^{-1/2+o(1)}$. Apply \eqref{pr:mesh} to the uniform law conditioned on either sign of a violation. Its entropy deficit per point is at least $L^{-1/2-o(1)}$, so the union bound suffices. Here the mesh estimate, if $d$ exceeds the range of Theorem~\ref{thm:profile}, is applied with the auxiliary parameter $\min(d,\tfrac12\log L)$. This keeps $k/m$ in a compact subinterval of $(0,\infty)$ for that application, and $h$ depends only on $k,n$.
+
+\subsection{Tests for line deficits}
+
+We describe the tests in \eqref{lead:balance}. Choose a fixed deletion price $J_0d$ per point, where $J_0$ will be taken sufficiently large in terms of $C_0$, the chosen compact interval and $\epsilon$ only. Fix
+\[
+ B>J_0 C_0+40,\qquad A>10B+300 .
+\]
+Here $B$ denotes an exponent only in this section. All choices are made before the tests are specified. For $k/2\le K\le2k$ put $\rho=k/K$. For every nonnegative vector $v$ of mass at most one with $\|v\|_\infty\le L^B/N$, the tests will satisfy
+\begin{equation}\label{lead:deficit}
+ \frac{N}{6aL}\sum_\ell w_\ell^2(\rho w_\ell-v(\ell))_+
+ \le \max_f \sum_x f_x(\rho w_x-v_x)+O(L^{-4}),
+ \qquad 0\le f_x\le V_x .
+\end{equation}
+Here $v(\ell)=\sum_{x\in\ell}v_x$. The number of tests fits \eqref{lead:balance}.
+
+For the proof write $a_\ell$ for the line indicator column and consider
+\[
+             T=\frac{1}{L}\sum_\ell m_\ell a_\ell a_\ell^\top .
+\]
+The diagonal is $O(L^{-A-1})$ since there are $O(h)$ normals of height $h$. The sum of squares of the off-diagonal entries is $O(nL^{-A-2})$. Indeed distinct points share at most one line, and each normal gives at most $2Nn/h$ ordered pairs of distinct points on its lines. Their entries are $1/(nLh)$. Let $\Pi$ project onto eigenspaces with eigenvalue at least $L^{-B-20}$. Removing the diagonal changes the action on each unit vector by $O(L^{-A-1})$ in Euclidean norm. Applying the squared Frobenius bound for the off-diagonal part to an orthonormal basis of the range gives
+\[
+                   \operatorname{rank}\Pi=O(nL^{2B+38-A}).
+\]
+Take an $n^{-10}$-net in Euclidean norm of the unit ball of that range. It has log size $O(L\operatorname{rank}\Pi)$ by volume comparison. For each net vector $z$ and each $K$, include the test
+\[
+ f_x=\frac{N}{6aL}\sum_{\ell\ni x} w_\ell^2
+                      \mathbf1_{\{z(\ell)<\rho w_\ell\}},
+\]
+and include zero. For $z$ approximating $\Pi v$,
+\[
+ \frac NL\sum_\ell m_\ell (v(\ell)-z(\ell))^2
+ =N(v-z)^\top T(v-z)=O(L^{-20}).
+\]
+This uses $\|v\|_2^2\le L^B/N$ in Euclidean norm and $\|T\|_{\rm op}=O(1)$ by the row sums. The cost of choosing the wrong sign on any line is bounded by its weight times $|v(\ell)-z(\ell)|$. Cauchy--Schwarz gives \eqref{lead:deficit}, since
+$(N/L)\sum_\ell w_\ell^4/m_\ell\le L^{o(1)}$ by \eqref{lead:pot} and the line bound. The stated rank bound allows the union over $K$.
+
+\subsection{A coloured entropy estimate}
+
+Let $W_0$ be the number of ordered pairs $X,Y\in\mathcal B_k$ with $|X\cap Y|=z$, and let $K_0=2k-z$. We claim that for some $c_2>0$,
+\begin{equation}\label{lead:pair}
+ \log(W_0p^{K_0})-2F_p(k)
+ \le z\left[\log(k/z)-c_2d\right]+O(k e^{-c_2d}).
+\end{equation}
+Use $0\log(k/0)=0$, and assume $W_0>0$.
+
+Colour the points by $U=X\setminus Y$, $V=Y\setminus X$, $C=X\cap Y$. Take all subsets of these coloured unions, preserving the colours and counting each resulting configuration once. Among layers of fixed three colour counts maximize
+\[
+              \log W-K\log(N/k)+J_0 d K ,
+\]
+where $W$ is the layer size and $K$ its number of points. Write $t=K_0-K$. Thus
+\begin{equation}\label{lead:price}
+       \log(W_0p^{K_0})\le \log W+K\log p+
+                       t\log(P/k)-J_0dt .
+\end{equation}
+If $K<k/2$ use $W\le\binom NK3^K$, $t\ge k/2$ and $F_p(k)>0$ to obtain \eqref{lead:pair} for large $J_0$. Otherwise let $X',Y'$ be the surviving sets in a uniform draw from this layer. In each draw choose one extension $X,Y$ to the original family.
+
+Uniformly order the $K$ coloured points. Write $r_i$ for the conditional law of the next coloured point after $i$ reveals, $p_i$ for its spatial marginal and $b_i$ for the expected divergence of the conditional law of the next two coloured points from $r_i\otimes r_i$. As in \eqref{ent:chain}, $\sum b_i\le\log(3N)$, and, with $n_U,n_V,n_C$ the three layer counts, the entropy bound is
+\begin{align}
+ \log W\le{}& K\log N-\sum_{j=U,V,C}\log(n_j!)
+       -\mathbb E\sum_{x\in X'\cup Y'}l_x
+       -\sum_{i=0}^{K-2}(K-1-i)b_i
+       +O(KL^{-2}+\log N).                     \label{lead:chain}
+\end{align}
+Indeed the ordered entropy is $\log W+\log K!$. For the first point use the entropy of its colour, then bound the spatial entropy given the colour by cross entropy against $e^{l_x}/\sum e^{l_y}$, where $\sum e^{l_y}\le N(1+L^{-2})$. Apply Stirling to the colour entropy. By \eqref{lead:row} and $\max l_x=o(d)$,
+\begin{equation}\label{lead:site}
+ \mathbb E\sum_{x\in X'\cup Y'}l_x
+ \ge 2kH_D-o(d)(z+t)-O(kL^{-1/4}).
+\end{equation}
+The difference counts the original shared points once and the deleted union sites once.
+
+For any $i<K$ we have
+\begin{equation}\label{lead:atom}
+ \mathbb E\|p_i\|_\infty\le\frac{3ke^{J_0d}}{KN},
+ \qquad \Pr(\|p_i\|_\infty>L^B/N)=O(L^{-30}).
+\end{equation}
+It suffices by conditional exchangeability and convexity to consider the last prediction. Each prefix fixes the missing colour and its maximum joint mass with one last location is at most $1/(WK!)$. There are at most $(K-1)!$ orders per member of each of the at most three predecessor layers, each of size at most $Wke^{J_0d}/N$ by maximality. Markov's inequality gives the second assertion.
+
+
+\paragraph{The charge from forbidden triples.}
+For $1\le i\le K-2$ condition on the first $i-1$ reveals. Put $r=r_{i-1}$, and let $x_\ell,y_\ell,c_\ell$ be its masses on line $\ell$ in colour groups $U\cup C,V\cup C,C$ respectively. On the event $G=\{\|p_{i-1}\|_\infty\le L^B/N\}$ we will use
+\begin{equation}\label{lead:anchor}
+ b_i\ge i(1-L^{-6})^2\mathbb E\left[
+ \mathbf1_G\sum_\ell (x_\ell^3+y_\ell^3-c_\ell^3)\right]
+ -O\left(\frac{iL^{-10}}N+
+            \frac{iL^{B+12-A}}n b_{i-1}\right).
+\end{equation}
+
+To prove this, at time $i$ consider two independent predictions from $r_i$. If their locations are distinct and together with a revealed point form a collinear triple in either group, this ordered pair has true conditional probability zero. The divergence at time $i$ is at least the product probability of this event, by conditioning the product law on the complement. Count only lines with exactly one revealed point. Then distinct candidate locations determine a unique line and a unique revealed anchor. By symmetry of the prefix all $i$ anchors give the same expected contribution. Use the last one and return to the conditioning at time $i-1$.
+
+For a possible coloured anchor $a'$ write $q^{a'}$ for the updated prediction. The product for an ordered triple $(a',b',c')$ is $r(a')q^{a'}(b')q^{a'}(c')$. Where both ratios to the corresponding $r$-masses are within $L^{-6}$ of one, this is at least $(1-L^{-6})^2$ times the product of the three $r$-masses. The expected product mass of bad ordered pairs of colours and sites is $O(L^{12} b_{i-1})$ by the divergence argument of \eqref{ent:bad}. For distinct locations the third point has mass at most $2L^B/(nh_\ell)$ on their unique line on $G$, giving the second error in \eqref{lead:anchor}. Inclusion and exclusion of the two colour groups gives exactly the displayed cubic before omitting the following terms.
+
+For repeated locations the total product mass is at most a constant times
+\[
+ \frac{L^B}{N}\sum_\ell p_{i-1}(\ell)^2
+ \le O(L^{2B-A}/N).
+\]
+Indeed for each normal the line masses sum to one and are at most $2L^B/(nh)$, with $O(h)$ normals of height $h$. For lines already containing a revealed point before the anchor the cost is at most
+\[
+ O\left(K\sum_{h>L^A}h\left(\frac{2L^B}{nh}\right)^3\right)
+ =O(L^{3B-A}/N).
+\]
+These estimates prove \eqref{lead:anchor}. In particular no independence of the two surviving sets is used.
+
+\paragraph{Replacing the line masses.}
+Write $\rho=k/K$, $u_\ell=\rho w_\ell$. The following elementary inequality is useful even when the two private colours are distributed very differently. For $0\le c\le\min(x,y)$ and $u\ge0$,
+\begin{equation}\label{lead:cubic}
+ x^3+y^3-c^3
+ \ge 2u^3-u^2c-3u^2\big((u-x)_++(u-y)_+\big).
+\end{equation}
+When $c\le u$, use $c^3\le u^2c$ and the tangent bound for the two positive cubes. When $c>u$, the left side is at least $c^3$.
+
+Each point in the surviving union is equally likely to occupy position $i$. Thus
+\[
+ \frac{N}{6aL}\mathbb E\sum_\ell w_\ell^2 c_\ell
+ \le K^{-1}\mathbb E\sum_{x\in X\cap Y}V_x
+ \le K^{-1}\big((J_*+\epsilon)z+k e^{-c_1d}\big)
+\]
+by \eqref{lead:row}. For $K-i+1\ge k L^{-2}$,
+\begin{equation}\label{lead:minus}
+ \frac{N}{6aL}\mathbb E\left[\mathbf1_G\sum_\ell w_\ell^2
+                           (u_\ell-x_\ell)_+\right]
+ \le \frac{(J_*+\epsilon)t}{K}+O(e^{-c_3d})
+\end{equation}
+for some $c_3>0$, and the same holds for $y_\ell$.
+
+Here are details to justify tests chosen after seeing the prefix. Given the entire unordered configuration, the remaining $K-i+1$ points are a uniform subset. For each test in \eqref{lead:deficit}, use value $f_x$ on $U\cup C$ and zero on the other colour. The mean on the remaining points differs from $K^{-1}\sum_{x\in X'}f_x$ by more than $L^{-1/4}$ with probability at most
+$2\exp(-k L^{-5/2-o(1)})$. Indeed one may reveal the subset in order, since exchanging two locations changes its sum by at most $2\|f\|_\infty$. The bounded difference martingale inequality gives the stated bound. This estimate survives the union over all tests. The conditional mean of the remaining average given the prefix is the next prediction applied to the test. By conditional Jensen, the expected maximum absolute discrepancy from the conditional mean of $K^{-1}\sum_{x\in X'}f_x$ is $O(L^{-1/4})$. On every extension the original sum is within $k L^{-1/4}$ of $k\sum w_x f_x$. Deletion loses at most $(J_*+\epsilon)t+k e^{-c_1d}$ by $0\le f_x\le V_x$ and \eqref{lead:row}. Apply \eqref{lead:deficit} to the spatial subvector of $r$ in group $U\cup C$ on $G$. This proves \eqref{lead:minus}.
+
+Combining \eqref{lead:pot}, \eqref{lead:atom}, \eqref{lead:anchor}, \eqref{lead:cubic} and \eqref{lead:minus} gives
+\begin{align}
+ \sum_{i=0}^{K-2}(K-1-i)b_i
+ &\ge 2kaD J(\mu_D)-aD(J_*+\epsilon)(z+6t)
+             -O(k e^{-c_4 d}) .                    \label{lead:cost}
+\end{align}
+For the constants, the expected cubic on $G$ has lower bound
+\[
+ \frac{6aL}{N}\left[
+ 2\rho^3 J(\mu_D)-\frac{\rho^2}{K}(J_*+\epsilon)(z+6t)
+ -O(e^{-c_3' d})\right].
+\]
+The anchor weights sum to $\sum i(K-1-i)=\binom K3$. Omitting the last $k L^{-2}$ positions costs $O(K^3L^{-4})$ in this sum. The errors from \eqref{lead:anchor} total
+$O(K^3L^{-10}/N+K^2 L^{B+13-A}/n)$ by the bound on $\sum b_i$. These and the factors polynomial in $d$ are absorbed by reducing the positive exponent $c_4$.
+
+\paragraph{Finishing the pair estimate.}
+The factorial terms in \eqref{lead:chain} after adding $K\log p$ and $t\log(P/k)$ have upper bound
+\[
+ K_0(\log(P/k)+1)+
+       2(k-z)\log\frac{k}{k-z}+z\log\frac{k}{z}.
+\]
+Indeed the entropy expression is $K(\log(P/k)+1)+\sum_j n_j\log(k/n_j)$ before the addition, and decreasing the original counts by a total of $t$ increases the sum by at most $t$, by differentiation. Use $2(k-z)\log(k/(k-z))\le 2z$. Substituting \eqref{lead:site} and \eqref{lead:cost} into \eqref{lead:price}, and using $\Psi(D)=H_D+aD J(\mu_D)$, gives the bound
+\begin{align*}
+ \log(W_0p^{K_0})-2F_p(k)
+ &\le z\left(\log(k/z)+1-\log(P/k)+aD(J_*+\epsilon)+o(d)\right)\\
+ &\quad+t\left(6aD(J_*+\epsilon)-J_0 d+o(d)\right)
+        +O(k e^{-c_5d}).
+\end{align*}
+Choose $\epsilon$ small by \eqref{lead:slack} and then choose $J_0$ large. The constants in the two positive terms involving $J_*+\epsilon$ are independent of the deletion price. This proves \eqref{lead:pair}.
+
+\subsection{From pairs to counts with high probability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:typgrid}]
+In the independent sample let $W$ now count the sampled members of $\mathcal B_k$. By Theorem~\ref{thm:count} and the size of $\mathcal B_k$,
+\[
+ \log\mathbb E W=F_p(k)+O(kL^{-1+o(1)}).
+\]
+The second moment is the sum of $W_0p^{K_0}$ over intersections $z$. The maximum of $x(\log(k/x)-c_2d)$ over positive $x$ is $k\exp(-1-c_2d)$. Consequently, for some $c_6>0$,
+\[
+ \log\frac{\mathbb E W^2}{(\mathbb E W)^2}\le k e^{-c_6d}.
+\]
+Cauchy--Schwarz gives a probability at least $\tfrac14\exp(-k e^{-c_6d})$ of obtaining at least $\mathbb E W/2$ solutions.
+
+Apply this estimate with $p_-=(1-\lambda)p$, $\lambda=e^{-bd}$, and $k=j+t$ where $t=\lceil j e^{-bd}\rceil$. We may use a slightly larger compact interval inside $(0,s_*)$ before choosing $0<b<c_6/4$, since $d_- =d+\log(1-\lambda)$ and $t/j$ differs from $\lambda$ by at most $1/j$. By a binomial tail bound we may additionally require the sample size to be at most $2P$, reducing the probability by at most a factor of two for large $n$. Let $\mathcal A$ denote this event together with the count lower bound, and let $z_0$ be half the expectation at this new level and rate.
+
+If $R_-\in\mathcal A$ and at most $t$ points are lost in passing to $R$, each of the $k$-sets gives a legal $j$-set in $R$. Any such image has at most $\binom{\lfloor2P\rfloor}{t}$ preimages. Thus with $\mathcal D=\{Z_j<z_0/\binom{\lfloor2P\rfloor}{t}\}$, the directed coupling in the proof of Proposition~\ref{prop:criterion} gives
+\[
+ \Pr_{p_-}(\mathcal A)\Pr_p(\mathcal D)\le e^{-\lambda t}.
+\]
+The proof there uses only the number of losses forced by the two events. Since $-\log\Pr_{p_-}(\mathcal A)=o(\lambda t)$, the second probability is at most $\exp(-\lambda t/2)$. Moreover
+\[
+ F_{p_-}(k)=F_p(j)+O(dt+j\lambda),\qquad
+ \log\binom{\lfloor2P\rfloor}{t}=O(dt).
+\]
+The first estimate follows from $\Psi(D)=O(d)$ and its bounded slope on this range by the variational formula. Both errors are $O(j e^{-bd/2})$. This proves the lower estimate in \eqref{lead:typical}. The upper estimate follows by Markov's inequality and Theorem~\ref{thm:count}. All failure probabilities are at most $\exp(-n^{c'})$ for some $c'>0$, even after taking a union over $j$ and paying a factor $N+1$ to condition on an integral mean.
+
+For $k=\lceil(s_*+\eta)m\rceil$ with any fixed $\eta>0$, Theorem~\ref{thm:count} gives $\log\mathbb E Z_k\le-c_\eta kd$ in the independent model since $\Psi(D)=\gamma D+o(d)$. The same upper bound works at fixed size by the inclusion probability. Apply Borel--Cantelli for a countable sequence of intervals approaching $s_*$ from below and a countable sequence $\eta\downarrow0$ from above. This proves \eqref{lead:max}.
+\end{proof}
+
+At $p=1/n$ this yields $M\sim s_* n\sqrt{\log\log n/(2\log n)}$. The cost in \eqref{lead:cubic} assigns the full linear price $u^2c$ to the overlap. This is where precision is lost for small $c$. At $k/k_0\to1$, the slack in \eqref{lead:slack} divided by $d$ tends to zero. The argument therefore leaves the finer question in \eqref{flow:iff} open.
+
+\subsection{The shape of all near-maximizers}
+
+The same variational problem controls the shape of extremal solutions. In fact every limit of sampled legal sets satisfies a family of inequalities indexed by its submeasures. Here $J$ on finite measures uses the same cubic integral, so $J(t\nu)=t^3 J(\nu)$ for $t>0$.
+
+\begin{corollary}\label{cor:shape}
+Under the hypotheses of Theorem~\ref{thm:typgrid}, almost surely the following holds simultaneously for every choice of legal subsets $X$ of the samples. For every subsequential weak limit $\lambda$ of $m^{-1}\sum_{x\in X}\delta_x$,
+\begin{equation}\label{lead:capacity}
+                 aJ(\nu)\le \nu(Q)\qquad(0\le\nu\le\lambda).
+\end{equation}
+In particular, whenever $|X|/M\to1$, the empirical probabilities $|X|^{-1}\sum_{x\in X}\delta_x$ converge weakly to the unique minimizer $\mu_*$ of $J$. The assertion includes arbitrary choices among tied optima.
+\end{corollary}
+\begin{proof}
+First exclude limits violating \eqref{lead:capacity} for $\nu=\lambda$. For each positive integer $r$, consider measures of mass in $[1/r,r]$. On this compact space the violating set is open by lower semicontinuity. Cover it by countably many convex weak neighbourhoods whose relative closures lie in the violating set. Such a cover exists by metrizability and the basis of finite systems of strict linear inequalities on continuous test integrals.
+
+Fix one such neighbourhood. For $m/r\le k\le rm$, let $\mathcal D_k$ be the legal $k$-sets whose measures at scale $m$ lie in it. Uniformly in these $k$ there exists $c>0$ such that $p^k|\mathcal D_k|\le e^{-ckd}$ for large $n$. Otherwise pass to a sequence with $\log(p^k|\mathcal D_k|)\ge-o(kd)$ and $k/m\to s>0$. For the uniform law on $\mathcal D_k$ the entropy deficit $S$ of Lemma~\ref{lem:entropy} is at most
+$\log(P/k)+1+o(d)=d+o(d)$. Its first-point law $p_0$ satisfies $(k/m)p_0$ in the chosen neighbourhood by convexity. On a further subsequence let $p_0$ converge weakly to $\mu$. The smoothed probabilities $\sigma$ in \eqref{ent:claim} have the same limit, since the smoothing displacements vanish and $d/L\to0$. As $D_k/d\to s^2$, nonnegativity of relative entropy and lower semicontinuity give
+\[
+                     1\ge a s^2 J(\mu).
+\]
+Thus $aJ(s\mu)\le s$, contrary to the choice of the relative closure. This proves the exponential estimate.
+
+The probability of sampling any member of $\mathcal D_k$ is at most $p^k|\mathcal D_k|$ under either law. Sum over $k$, use Borel--Cantelli and intersect the probability-one events over the countable covers and $r$. Any violating limit of positive mass would belong to one of these neighbourhoods for $r$ with its mass strictly between the endpoints. Zero mass is harmless.
+
+For a realized converging subsequence and $0\le\nu\le\lambda$, one can select subsets of the same sets converging to $\nu$ at scale $m$. Indeed partition the square into finitely many cells of small diameter with $\lambda$-null boundaries relative to $Q$. In each cell $E$ keep $\lfloor m\nu(E)\rfloor$ points or all available points if fewer. The scaled counts converge to $\nu(E)$ since $\nu(E)\le\lambda(E)$. Take successively finer partitions and diagonalize. Heredity gives \eqref{lead:capacity} with no further probability exceptional set.
+
+Finally \eqref{lead:max} gives mass $s_*$ at every limit of near-maximizers. Hence $J(\lambda/s_*)\le1/(a s_*^2)=J_*$. Uniqueness and weak compactness give the assertion.
+\end{proof}

@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Detection at fixed sample size}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\hypersetup{pdftitle={Detection at fixed sample size}}
+\begin{document}
+\paperheading{Detecting planted hyperedges at fixed sample size}
+\begin{abstract}
+A collection of random hyperedges is forced into an otherwise
+uniform set of prescribed size. How many draws can be detected?
+How well can two planting mechanisms be distinguished from each
+other? We use a variance after projection to identify the critical
+scale and give a Gaussian distance formula for two alternatives.
+Bounds on weighted degrees and codegrees extend the testing curve
+to strong detection. For a graph motif, fixing the edge count
+removes the single-edge term from the subgraph minimum governing
+the scale. In a range of sparse graphs, adding a four-clique has
+the same asymptotic effect per draw as adding four independent
+triangles. On a square grid, planting collinear triples can be
+indistinguishable from planting sites independently with the same
+one-site marginal.
+\end{abstract}
+
+\section{Which features of a planting can be detected?}
+
+Consider two ways of generating an $m$-edge graph on $n$ labelled
+vertices. In the first, draw $k$ uniform four-cliques. In the
+second, draw $4k$ uniform triangles. In both cases draw independently
+with replacement and complete the union of the prescribed edges
+uniformly to $m$ edges. The total edge count contains no information.
+Even the numbers of edges prescribed before completion can be
+very different. Which statistic can reveal the source?
+
+Here is a consequence of Corollaries~\ref{cliques} and
+\ref{imitate}. Put $p=m/\binom n2$ and suppose
+$n^{-2/3}=o(p)$ and $p=o(n^{-1/5})$. Write
+\[
+             A_n=\sqrt{\frac{\binom n4p^6}{1+4np^3}} .
+\]
+If $k/A_n\to\tau\in(0,\infty)$ and $np^3\to u\in[0,\infty]$,
+the total variation distances have limits
+\[
+ \begin{array}{ll}
+ \text{four-cliques versus the uniform graph}
+                 &2\Phi(\tau/2)-1,\\[3pt]
+ \text{four-cliques versus four times as many triangles}
+                 &2\Phi(\tau/(2\sqrt{1+4u}))-1 .
+ \end{array}
+\]
+Here $\Phi$ is the standard normal distribution function. When
+$u=\infty$ the planted signal remains detectable but its two
+sources are asymptotically indistinguishable. The reason is an
+exact cancellation. A four-clique contains twelve two-edge paths
+and four triangles. Four triangles supply exactly the same totals
+when counted within each draw. After removing the single-edge
+component, the difference of the likelihoods is governed by
+subgraphs on four vertices. Their combined effect vanishes in this
+regime. The calculation compares full distributions on labelled
+graphs.
+
+\paragraph{The general experiment.}
+Let $X$ be the sum of weights of complete edges in a uniform
+hypergraph observed through a random set of vertices. Use
+independent vertices of probability $p=m/N$ as a reference, write
+$J$ for the sample size, and put
+\[
+ v=\E X,\qquad \sigma^2=\operatorname{Var}X,\qquad
+ s^2=\min_b \operatorname{Var}(X-bJ).
+\]
+The independent experiment adds a random list of edges to this
+sample. The fixed-size experiment first draws the list, then
+takes a uniform $m$-set containing its union. Conditioning the
+first experiment on its final size can reweight the list and is
+not used here. Theorems~\ref{lan} and \ref{nextT} give critical
+scales $v/\sigma$ and $v/s$ under explicit third moment conditions.
+Their ratio can diverge. Theorem~\ref{sharedT} treats the full
+curve, including signals larger than the critical scale. In this
+range we do not assume monotonicity of power at fixed size.
+
+\paragraph{Two alternatives.}
+Theorem~\ref{direct} associates to each mechanism a vector indexed
+by vertex subsets. Its entries are the orthogonal coefficients
+of the residual count, multiplied by the number of draws divided
+by $v$ and by the norms of the basis functions. If the two vectors
+are bounded in Euclidean norm and have mutual distance $D$, the
+distance of the two observed laws is $2\Phi(D/2)-1+o(1)$.
+For patterns in graphs the coordinates can be grouped by isomorphism
+type. For collinear triples, Corollary~\ref{sitesim} compares the
+triple mechanism with three times as many single-site draws. At
+sample size proportional to the side length the singleton terms
+capture the signal. Uniform sampling of sites would erase the
+spatial bias and give a different answer.
+
+\paragraph{Relation to previous work.}
+Javadi and Montanari \cite[Section 4]{JM} study independent
+uniform copies of a graph motif in a Bernoulli graph. Janson
+\cite{Jan} studies how the graph sampling model affects fluctuations
+of subgraph statistics. The distinction between detection and
+reconstruction also occurs for other planting priors. For example,
+Wee and Mao \cite{WM} analyze a prior constrained to be a matching
+on graph vertices. The present mechanism allows shared vertices,
+shared edges and repeated draws. We focus on comparing the induced
+likelihoods, including after fixing sample size.
+
+\paragraph{Proof strategy.}
+Reverse a proposed insertion and sum over compatible histories.
+Two draws sharing a vertex create a correction to the likelihood.
+A third moment bound controls the error in replacing the whole
+list by its pair contribution. On a fixed slice the normalization
+for the union creates a second, opposing correction. Each may
+diverge, so Lemma~\ref{loglem} estimates the logarithm via
+successive relative losses. To prove strong detection we first
+calibrate an independent background, then fix the number of
+draws and the final size separately. The projection that appears
+in the likelihood also controls the fluctuation cost of these
+changes.
+
+\input{planting}
+
+\section*{Scope and reproducibility}
+This focused reading edition uses the same proof source as
+Sections 4--6 of \emph{Detecting planted hyperedges and recovering
+vertex laws}. It is a single research project. The other version
+also studies signed Poisson perturbations and boundary isolation.
+The script \texttt{check\_transfer.py} verifies finite examples
+and identities, including the graph and grid projections.
+No limiting assertion relies on those tests.
+OpenAI Codex was used in mathematical exploration, proof development,
+drafting and testing. Independent review and a priority check are
+pending.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{BGP} G. Bresler, C. Guo and Y. Polyanskiy,
+Algorithmic decorrelation and planted clique in dependent random graphs:
+the case of extra triangles, \href{https://arxiv.org/abs/2305.09995}{arXiv:2305.09995}.
+\bibitem{Ruc} A. Ruci\'nski, When are small subgraphs of a random graph normally distributed?
+\emph{Probab. Theory Related Fields} \textbf{78} (1988), 1--10.
+\href{https://doi.org/10.1007/BF00718031}{doi:10.1007/BF00718031}.
+\bibitem{JM} H. Javadi and A. Montanari, A statistical model for motifs detection,
+\href{https://arxiv.org/abs/1511.05254}{arXiv:1511.05254}.
+\bibitem{WM} T. L. H. Wee and C. Mao,
+Cluster expansion of the log-likelihood ratio: Optimal detection of planted matchings,
+\href{https://arxiv.org/abs/2512.14567}{arXiv:2512.14567}.
+\bibitem{Jan} S. Janson, A functional limit theorem for random graphs with applications to subgraph count statistics,
+\emph{Random Structures Algorithms} \textbf{1} (1990), 15--37.
+\href{https://doi.org/10.1002/rsa.3240010103}{doi:10.1002/rsa.3240010103}.
+\end{thebibliography}
+\endgroup
+\end{document}

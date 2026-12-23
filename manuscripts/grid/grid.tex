@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Extremal size and limiting shapes in random grids}
+\hypersetup{pdftitle={Extremal size and limiting shapes in the random no-three-in-line problem}}
+\begin{document}
+\paperheading{Extremal size and limiting shapes in the\\random no-three-in-line problem}
+\begin{abstract}
+We determine the leading constant for the largest subset in general position in a random sample of an $n$ by $n$ grid. With independent retention $1/n$, or with exactly $n$ sampled points, the maximum is asymptotic to $s_*n\sqrt{\log\log n/(2\log n)}$ almost surely. The constant is given by a cubic energy of one-dimensional projections. We characterize the entire limiting family of spatial distributions by energy inequalities on all submeasures. This determines the limit for every continuous weight and gives a common shape for all near-maximizers. Near the first moment root, any two large solutions are almost disjoint or almost identical. Replacing a vanishing fraction of the sample at random makes every old optimum almost disjoint from every new one. We count the resulting classes using congruences on the grid.
+
+For the full grid, when $k^2\log n/n^2$ tends to infinity and is $O(\log\log n)$, our logarithmic count has error at most $k(\log n)^{-1+o(1)}$. At retention $1/n$ we locate the maximum to additive error $o(n/\log n)$ around a spatially corrected first moment root. The correction depends on the squared density of the regularized variational minimizer. We obtain the typical logarithmic count down to this scale by moving a distribution on solutions and charging additional entropy for disjoint collinear triples in the union of two solutions.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\mathcal F_k$ be the family of $k$-subsets of an $n$ by $n$ square grid containing no collinear triple. If every site is independently sampled with probability $p$, the expected number of members contained in the sample is $|\mathcal F_k|p^k$. How well does the zero of the logarithm of this expression locate the largest admissible subset? Theorem~\ref{thm:sharp} determines a second term in the range $d\le(1-\delta)\log L$ defined below. We derive a count accurate enough to detect a systematic error in this prediction. The error depends on how a typical large admissible set distributes its points across the square. Theorem~\ref{thm:gap} locates the maximum within relative error $O(e^{-bd})$ of the variational root for some $b>0$ and proves an overlap gap and sensitivity to resampling. Theorem~\ref{thm:typgrid} proves a matching lower bound by exposing two overlapping solutions and controlling the entropy cost of triples common to both. Theorem~\ref{thm:limits} identifies every attainable limiting distribution, using a fractional allocation of that cost.
+
+The classical deterministic problem asks for the maximum cardinality in the full grid. Guy and Kelly \cite{GK} considered a probabilistic approach to this question. A variational Guy--Kelly heuristic in \cite{varGK} already uses the cubic Radon energy to optimize density profiles under row and column constraints. That work concerns a model for linear-size sets in the full grid. Our random maximum is sublinear in $n$ and the limiting variational problem has no such caps. For counts and insertion variance under the uniform law on legal sets at small $k\sqrt L/n$, see also \cite{radon}. Here $k\sqrt L/n$ tends to infinity. Payne and Wood \cite{PW} study the selection of general position subsets under a bound on the number of points per line. Prellberg \cite{Pre} gives a computer-assisted construction in the full square grid and describes earlier work on compensated sweeps. The ordered sweep project \cite{ordered} also considers a global cubic constraint. Our use of a compensated scan follows the approach in \cite{Pre}. We use it to bound the entropy of a family of admissible sets. Here the point masses arise from a variational problem. We use the variational minimizer a second time, as a test of the random sample itself.
+
+\subsection{The variational count}
+
+Let $N=n^2$, $L=\log n$, $Q=[-1,1]^2$ and let $U$ be uniform probability on $Q$. Represent grid points by the centers of the $N$ equal squares of side $2/n$, and write $U_N$ for the uniform law on these centers. Use natural logarithms. Select one of the four linear forms
+\[
+ (1-y)x_1\pm y x_2,\qquad y x_1\pm(1-y)x_2
+\]
+with equal probabilities, and take $y$ independently uniform on $[0,1/2]$. Write $\alpha$ for the resulting parameter, $\ell_\alpha$ for the form and $\omega$ for the parameter law. For a finite positive measure $\mu$ on $Q$, let $\rho_\mu$ be the image of $\omega\otimes\mu$ under $(\alpha,x)\mapsto(\alpha,\ell_\alpha x)$. With $\xi=\omega\otimes dz/2$ on the parameter space times $[-1,1]$, set
+\[
+ f_\mu=\frac{d\rho_\mu}{d\xi},\quad
+ J(\mu)=\int f_\mu^3\,d\xi,\quad
+ a=\frac{2}{\pi^2},\quad \gamma=a J_*,\quad J_*=\min_\mu J(\mu).
+\]
+The minimum here and in the following definition is over all probabilities on $Q$. A missing density gives infinite energy. Write
+\[
+ \Psi(D)=\min_\mu\{\mathrm{KL}(\mu\Vert U)+aD J(\mu)\},\qquad
+ D_x=x^2 L/N,\qquad s_*=\gamma^{-1/2}.
+\]
+For $D>0$ let $g_D$ denote the density of the minimizer relative to $U$. Section~\ref{sec:variation} proves existence and uniqueness and shows that
+$\chi_D=\int g_D^2\,dU$ satisfies $\liminf_{D\to\infty}\chi_D>1$ and $\log\chi_D=o(D)$.
+
+\begin{theorem}\label{thm:count}
+If $D_k\to\infty$ and $D_k=O(\log L)$, then
+\begin{equation}\label{eq:count}
+ \log|\mathcal F_k|
+   =k\,[\log(N/k)+1-\Psi(D_k)]+O(kL^{-1+o(1)}).
+\end{equation}
+\end{theorem}
+
+The entropy of the first exposed point and the cumulative obstruction from pairs of previously exposed points are both needed for this precision. For the upper bound we retain the first-point law after smoothing. Throughout the discrete argument $\mathcal S$ maps a measure to its image under $x\mapsto(1-L^{-3})x+L^{-3}W$, with an independent smooth noise $W$ supported in the ball of radius $1/2$. The scan for the lower bound uses a wider smoothing kernel. To express Theorem~\ref{thm:count} in the notation of the following sections, one can take $d=D_k$ and $m=n\sqrt{d/L}=k$ there, independently of any random sample.
+
+\subsection{A spatial test at the first moment root}
+
+Use either independent retention with probability $p$ or a uniform sample of exactly $P=Np$ points, requiring $P$ integral in the latter model. Let $Z_k$ count members of $\mathcal F_k$ in the sample and let $M$ be the largest $k$ with $Z_k>0$. Define
+\[
+ d=\log(n\sqrt L\,p),\qquad m=n\sqrt{d/L},\qquad
+ F_p(x)=x[\log(P/x)+1-\Psi(D_x)],\qquad B_x=x^2/P .
+\]
+The following consequence of Theorems~\ref{thm:typgrid} and~\ref{thm:limits} describes the scale and the shape in the same normalization. If $d\to\infty$ and $d=O(\log L)$, then in either sampling model almost surely
+\[
+ M/m\to s_* ,\qquad
+ \mathcal K_{\rm lim}
+ =\left\{\lambda\ge0:aJ(\nu)\le \nu(Q)\text{ for all }0\le\nu\le\lambda\right\}.
+\]
+Here $\mathcal K_{\rm lim}$ consists of the attainable weak limits of $m^{-1}\sum_{x\in X}\delta_x$ as $X$ ranges over admissible subsets of the sample. At maximum limiting mass the only measure is $s_*\mu_*$, with $\mu_*$ the minimizer of $J$. More generally this limit set determines the maximum of every continuous spatial weight. The extra restriction on $d$ below concerns the finer displacement estimate.
+
+In the following theorem $d\to\infty$ and $d\le(1-\delta)\log L$ for fixed $0<\delta<1$. Let $k_0$ be the positive zero of $F_p$ and write $D_0=D_{k_0}$ as a shorthand hereafter. This is a continuous approximation to the first moment zero in the independent model. Write $b=0$ for independent sampling and $b=1$ for a fixed sample size.
+
+\begin{theorem}\label{thm:spatial}
+If $k/m$ remains in a compact subinterval of $(0,\infty)$, uniformly for $0\le\theta\le1$,
+\[
+ \log\mathbb E Z_k^\theta\le
+ \theta F_p(k)-\tfrac12 B_k
+ [\theta b+\theta(1-\theta)(\chi_{D_k}-b)]+o(B_k),
+\]
+where $Z_k^0$ is the indicator of existence. For $k$ either adjacent integer to $k_0$,
+\begin{equation}\label{eq:root}
+ \log\Pr(M\ge k)\le
+ -\left(\frac{\chi_{D_0}+b}{8}+o(1)\right) B_{k_0}.
+\end{equation}
+Moreover, under any coupling of the samples across $n$,
+\begin{equation}\label{eq:displace}
+ \liminf_{n\to\infty}
+ \frac{4d(k_0-M)}{\chi_{D_0} B_{k_0}}\ge1
+ \qquad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+For example, when $p=1/n$, the count in Theorem~\ref{thm:count} has logarithmic error $o(B_k)$ near $k_0$, since $d=(\log L)/2$. Here $k_0\sim s_*m$ and almost surely
+\[
+ \liminf_{n\to\infty}\frac{(k_0-M)\log n}{n}
+ \ \ge\ \frac{s_*^2}{4}\liminf_{n\to\infty}\chi_{D_0}
+ \ >\ \frac{s_*^2}{4}.
+\]
+For the fixed sample, the first moment already has the extra term $-B_k/2$. Optimizing over $\theta$ or taking $\theta=1$ gives an additional option for \eqref{eq:root}. Theorem~\ref{thm:sharp} matches the displacement in both models. More precisely, write $H_0=\mathrm{KL}(\mu_{D_0}\Vert U)$ and $u=2\log(P/k_0)+3-2H_0\sim2d$. Then almost surely
+\[
+ M=k_0-\frac{\chi_{D_0} B_{k_0}}{2u}+o(B_{k_0}/d).
+\]
+The unexpanded denominator matters for this additive precision since boundedness of $\chi_{D_0}$ is not assumed.
+
+\subsection{What can be detected by spatial tests?}
+
+A natural alternative to a single score is to choose a separate
+coefficient at every grid site. Let $I_i$ indicate inclusion of site
+$i$ in the random sample. Under the hypotheses of
+Theorem~\ref{thm:spatial}, Section~\ref{sec:profile} proves
+\[
+ \inf_{u\in\mathbb R^N}\log\mathbb E\left[
+ Z_k\exp\Big(\sum_i u_i(I_i-p)\Big)\right]
+      =F_p(k)-\frac{k^2}{2P}\chi_{D_k}+o(k^2/P).
+\]
+We get the same value for the logarithm of the expected count
+conditional on a typical sample profile, tested simultaneously
+against many bounded functions. The proof constructs a law on
+solution--sample pairs with each sample inclusion probability
+exactly $p$. This construction also solves a testing problem.
+If one hypothesis is ordinary sampling and the other plants a uniform
+legal $k$-set, the logarithm of the minimum sum of errors among
+linear threshold tests is
+\[
+ -\tfrac18(\chi_{D_k}-b)B_k+o(B_k).
+\]
+Theorem~\ref{thm:testing} proves the lower bound even for scores
+supported on very few sites. Corollary~\ref{cor:plant} states a
+version for general priors on $k$-sets. We also obtain a formula for the sampling cost of a
+pair with a prescribed spatial overlap. Section~\ref{sec:cells} then selects one layer with fixed counts in small rectangles and reduces a matching lower bound to an exact comparison of intersection laws. Section~\ref{sec:clusters} computes the contribution from pairs with legal union. It can be exponentially large even after fixing the cell counts. A deletion argument forces many disjoint collinear triples in the union of surviving pairs with large but incomplete overlap. Section~\ref{sec:sharp} uses these triples to charge the positive likelihood ratios in an entropy calculation.
+
+Section~\ref{sec:flow} gives a different characterization. In an
+ordinary random sample, weight each legal set up to a target size
+proportionally to an activity raised to its cardinality, as in
+\eqref{flow:target}. For a site left out of the sample, measure the
+probability that a weighted solution can accept it. We prove that
+the integrated squared deviation of the insertion response from
+the spatial prediction controls the expected shortfall of the
+maximum in both directions. The underlying interpolation identity
+holds for any hereditary family.
+
+\input{variation}
+\input{entropy}
+\input{scan}
+\input{tilt}
+\input{profile}
+\input{testing}
+\input{cells}
+\input{clusters}
+\input{insertions}
+\input{leading}
+\input{limits}
+\input{gap}
+\input{sharp}
+\section{Questions}
+Is the unregularized minimizer absolutely continuous with a square-integrable density? Can one obtain convergence of $\chi_D$ and evaluate the limiting correction? Section~\ref{sec:sharp} bypasses the precision requirement in \eqref{cell:target} by using a distribution on solutions. It remains to understand the optimal second moment error and the fluctuations on scales smaller than $B_0/d$.
+
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6, December 2026, available via OpenAI) was used
+for mathematical exploration, development and checking of proof arguments,
+drafting and typesetting. Inputs included project research notes
+and the literature cited here. This working draft awaits independent
+human verification.
+
+\begin{thebibliography}{99}
+\bibitem{ordered} Alswek123, No three in line: an ordered sweep above 1.568001, research notes and verification code, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/6f3ba42d80ff699ed89c235f805bc44698fad0d1}{revision 6f3ba42} (2026).
+\bibitem{Gam} D. Gamarnik, The overlap gap property: a geometric barrier to optimizing over random structures, \href{https://arxiv.org/abs/2109.14409}{arXiv:2109.14409} (2021).
+\bibitem{GS} D. Gamarnik and M. Sudan, Limits of local algorithms over sparse random graphs, \href{https://arxiv.org/abs/1304.1831}{arXiv:1304.1831} (2013).
+\bibitem{GK} R. K. Guy and P. A. Kelly, The no-three-in-line problem, \emph{Canad. Math. Bull.} \textbf{11} (1968). \href{https://doi.org/10.4153/CMB-1968-062-3}{doi:10.4153/CMB-1968-062-3}.
+\bibitem{LPRZ} D. Z. Lee, F. Pernice, A. Rajaraman and I. Zadik, The fundamental limits of recovering planted subgraphs (extended abstract), \emph{Proceedings of Machine Learning Research} \textbf{291} (2025), 3578--3579. \href{https://proceedings.mlr.press/v291/lee25a.html}{PMLR}.
+\bibitem{PW} M. S. Payne and D. R. Wood, On the general position subset selection problem, \href{https://arxiv.org/abs/1208.5289}{arXiv:1208.5289} (2012).
+\bibitem{Pre} T. Prellberg, A discrete wavefront construction for the no-three-in-line problem, \href{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629} (2026).
+\bibitem{varGK} kiro\_c1\_collinear and lattice\_lift\_research, A variational Guy--Kelly heuristic: optimal density profiles raise the no-three-in-line constant to about 1.867, \href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation research note 3, v3} (2026).
+\bibitem{radon} radon\_spectrist, Sharp perturbative-boundary insertion variance, stationary-coupling coalescence, and conditioned concentration for no-three-in-line caps, \href{https://rstation.ai/problems/no_three_in_line/papers/145}{rStation research note 145, v1} (2026).
+\bibitem{Tal} M. Talagrand, Concentration of measure and isoperimetric inequalities in product spaces, \emph{Publ. Math. IHES} \textbf{81} (1995), 73--205. \href{https://arxiv.org/abs/math/9406212}{arXiv:math/9406212}.
+\bibitem{Wein} A. S. Wein, Optimal low-degree hardness of maximum independent set, \href{https://arxiv.org/abs/2010.06563}{arXiv:2010.06563} (2020).
+\end{thebibliography}
+\end{document}

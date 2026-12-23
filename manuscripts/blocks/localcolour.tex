@@ -1,0 +1,571 @@
+\section{Disjoint families and colouring without a spectral gap}\label{sec:localcolour}
+
+Keep the regular linear model and scales of Section~\ref{sec:colour},
+but drop \eqref{exp:gap}. The packing problem with empty core has a
+universal answer. For colouring we give a sufficient condition involving
+only deterministic counts of pairs in small sets.
+
+Let $G$ be the graph joining points in a common block. It is simple and
+$\Delta=D(B-1)$ regular. For $U$ in its vertex set let $e_G(U)$ count
+unordered internal edges. Consider the hypothesis
+\begin{equation}\label{lc:power}
+ \frac{2e_G(U)}{\Delta |U|}
+ \le a_N (|U|/N)^\eta+e^{-80rd}
+ \qquad(\varnothing\ne U\subseteq [N]),
+ \qquad a_N\ge1,\quad \log a_N=o(d),
+\end{equation}
+where $0<\eta\le1$ is fixed. A fixed factor on the last summand
+is harmless throughout.
+
+\begin{theorem}\label{lc:theorem}
+Without any spectral hypothesis, in either model
+\[
+  \sup_{h\ge1}\left|
+   \frac{K_h(0)}m-\min(s_*,P/(hm))\right|=o_{\Pr}(1).
+\]
+If \eqref{lc:power} holds, then also
+$\chi=(1+o_{\Pr}(1))P/(s_*m)$.
+\end{theorem}
+
+For example, $\Delta\ge N\exp(-o(d))$ suffices, by the trivial
+edge bound. The theorem also permits polynomially smaller degrees.
+If the largest eigenvalue of $AA^\top/(BD)$ on $\mathbf1^\perp$ is at most $e^{-80rd}$, testing an indicator minus its mean
+gives \eqref{lc:power} with $\eta=1$ and a fixed factor on the last
+term. Conversely, two affine planes joined by the line exchange in
+Section~\ref{sec:examples} have $\Delta/N\to1/2$ and a nonconstant
+eigenvalue of $AA^\top/(BD)$ tending to one. The vector taking opposite signs on the
+planes loses only $O(q)$ in its unnormalised incidence quadratic form
+out of $2q^2 q(q+1)$, since just two blocks change. Thus the result
+applies even to connected systems with arbitrarily poor global mixing.
+
+\subsection{A second moment with spatially varying tables}
+
+\begin{lemma}\label{lc:almost}
+Lemma~\ref{lem:colbalanced} holds without \eqref{exp:gap}.
+\end{lemma}
+
+\begin{proof}
+Use $P,b,k_i$ as in that lemma, $\pi_i=k_i/P$,
+$E(s)=Du^{r-1}s^r/r!$ and $E_*=\sum_i E(k_i)$.
+In particular $P/m,b=e^{d+o(d)}=N^{o(1)}$.
+Let $\kappa,\tau,\Pi,\mathcal N$ be as in Section~\ref{low:section},
+using $m$ in place of $k$ in the size estimates. We write
+$\langle\cdot\rangle$ for the uniform block average.
+All polynomial error exponents below are fixed positive numbers
+that may decrease from line to line.
+
+\paragraph{Choosing the colour classes.}
+Use the tests $\mathbf1_{\{f>g\}}$ for $f,g\in\mathcal N$ or
+constants $0,1,k_i/K$ for integers $P/2\le K\le P$, and the
+constant test $1$. Include products and clipped tests as detailed
+below. All are block functions in $[0,1]$ with log cardinality
+$O_r(\operatorname{rank}(\Pi)\log N)=O(mN^{-10\tau}\log N)$.
+Require each individual colour class $X_i$ to satisfy
+\[
+ |U_g(X_i)-k_i\langle g\rangle|\le k_i N^{-\beta}
+\]
+for these tests and a sufficiently small fixed $\beta>0$.
+The fraction of legal $k_i$-sets failing is at most
+$\exp(-\Omega(mN^{-2\beta}))$ by the proof of \eqref{low:balanced}.
+That proof only uses $k_i\asymp m$, $A_{k_i}=O(d)$, the test count,
+Lemma~\ref{lem:single} and Theorem~\ref{thm:single}.
+
+Let $Z$ count ordered colourings with the prescribed class sizes and
+these balance conditions. The lower bound \eqref{col:mean} still holds.
+Indeed the within-domain lower bound there, on the simultaneous domain
+size and block size event, is at least
+$b^{-k_i} C_{k_i}\exp(-O(mN^{-\alpha}))$ for some fixed $\alpha>0$,
+by Theorem~\ref{thm:single}. The expected number of failing sets
+in domain $i$ is at most
+$b^{-k_i} C_{k_i}\exp(-\Omega(mN^{-2\beta}))$.
+Choose $2\beta<\alpha$ as well. Markov's inequality simultaneously
+leaves at least half the stated lower bound in every domain with high
+probability. The domain argument now gives
+\begin{equation}\label{lc:first}
+ \log\mathbb E Z\ge P\,\mathrm H(\pi)-E_*-O(mN^{-\alpha}).
+\end{equation}
+
+\paragraph{Coding and deletion.}
+For a pair counted by $Z^2$ each site has a row and column label
+$(i,j)$. Code each of the $b^2$ cells separately by its size and
+test statistics to accuracy $2mN^{-\tau}$ using \eqref{low:cell}.
+The sampling proof works for cell sizes at most $C m$ and costs
+$O(b^2mN^{-5\tau}\log N)$ in log cardinality. Fix one nonempty code
+class with $W_0$ pairs on the whole ground set, allowing the common
+$P$-set to vary.
+
+Delete sites retaining both labels on surviving sites. Among layers
+indexed by the surviving cell counts choose one maximizing
+$\log W-K\log(N/P)+JdK$, with $W$ the number of distinct labelled
+sets in the layer and $K$ its size. Put $t=P-K$. Thus
+\begin{equation}\label{lc:price}
+ \log W_0\le\log W+t\log(N/P)-Jdt .
+\end{equation}
+Here $J$ is a sufficiently large fixed constant. If $K<P/2$ the
+bound $W\le\binom NK b^{2K}$ already gives
+$\log(W_0/\binom NP)\le-Pd$ by increasing $J$.
+Otherwise order a uniform member of this layer uniformly.
+Deletion gives \eqref{exp:sparse}, using
+$(b^2Pe^{Jd}/N)^h$ for the inclusion bound and
+$b^2Pe^{Jd}/(KN)$ for the expected maximum last atom.
+For each member choose one extension to the original class.
+For any row, column or cell $H$ the number $t_H$ of deleted sites
+in this group is fixed. The sum of $t_H$ over the three lists is $3t$.
+
+Write $f_{n,H}(F)=p_{n,H}(F)/u$ for the normalized prediction after
+$n$ steps. Use the shorthand $f_{ij}=f_{0,(i,j)}$. Define
+\[
+ h_H=k_i,\qquad a_H=h_H/K,\qquad
+ b_H(F)=
+ \begin{cases}
+ a_H & \text{for row or column }i,\\
+ \min(a_H,f_{ij}(F)) & \text{for cell }(i,j).
+ \end{cases}
+\]
+For a cell take $i$ to be its row. The use of $K$ in $a_H$ compensates
+for the normalization of the surviving law.
+
+\paragraph{Block costs.}
+Let $D_n$ mean that two distinct fresh candidates complete a forbidden
+word on a block, in some row or some column. We claim
+\begin{align}
+ \sum_{n=0}^{K-2}(K-1-n)\mathbb E Q_n(D_n)
+ &\ge 2E_*-\sum_{ij}\left\langle
+            E\big(\min(k_i,K f_{ij})\big)\right\rangle
+          -O(dt)-O(mN^{-\alpha}). \label{lc:charge}
+\end{align}
+The constant on $dt$ is independent of $J$ and $b$.
+Here are details to ensure that accumulating errors over a growing
+table does not multiply the deletion cost by the number of cells.
+
+Use $\lambda=Ku$ in \eqref{low:matrix}--\eqref{low:increment}.
+The proofs apply for $K/m=N^{o(1)}$, $K\ge P/2$. Each occupancy
+is at most $b(r-1)$, so replacing bounded witness counts by
+$(1+b)^{O_r(1)}$ costs $N^{o(1)}$ in the moment, matrix and increment
+bounds. More explicitly, $D\lambda^{r-2}\ge N^{2\kappa}$,
+$\lambda\le N^{-2\kappa}$, and the extra term from the projected
+revealed locations uses $K/N=\lambda/B$. The predictable comparison
+has increment norm at most $B N^{o(1)}$ and the recursion for its
+normalized quadratic forms has factors $N^{\varepsilon+o(1)}$.
+Take $\varepsilon$ sufficiently small compared to $\beta,\tau$ and
+$1/r$. The error in \eqref{low:matrix} is still at most
+$T\lambda^l N^{-\tau/4}$. The stopped increments for each group are
+at most $D\lambda^{l-1}N^{\varepsilon+o(1)}$, so \eqref{low:increment}
+has cumulative error at most $T\lambda^l N^{-\tau}$ simultaneously
+over the tests, groups, orders and prefixes with polynomially small
+failure probability. For predictions restrict to $K-n\ge K N^{-\tau}$.
+
+For clarity, the additional tests used here are powers through $r$
+of $[g]_0^{a_H}/a_H$, the functions
+$\min(1,|f-[g]_0^{a_H}|/a_H)$, and
+$[f-a_H]_0^{N^\varepsilon}/N^\varepsilon$,
+where $f,g$ range over the net and the indicated constants.
+These lists are fixed before coding. In particular a clipped net
+approximant to $f_{ij}$ may be used for the cell target.
+On good histories, conditioning the remaining test averages as
+before \eqref{low:upper} gives, for all these tests $g$,
+\[
+ \langle g(f_{n,H}-a_H)\rangle\le O(N^{-\beta}+N^{-\tau}).
+\]
+Indeed each group is contained in a balanced original row or column.
+For rows and columns the reverse inequality costs a further $t_H/K$.
+For cells, the code and extension give
+$|\langle g(f_{n,H}-f_{ij})\rangle|\le t_H/K+O(N^{-\tau})$.
+The order-zero projection and sign tests imply
+\begin{equation}\label{lc:profile}
+ \left\langle(f_{n,H}-a_H)_+\right\rangle=O(N^{-\alpha}),
+ \qquad
+ \left\langle |f_{n,H}-b_H|\right\rangle
+        \le 2t_H/K+O(N^{-\alpha}).
+\end{equation}
+For the cell comparison use the sign of the difference of two net
+approximants and the constant test, then clip $f_{ij}$ using the
+first inequality at time zero. All the unweighted errors here can
+use an exponent smaller than $\min(\beta,\tau/8)$ independently of
+sufficiently small $\varepsilon$.
+
+We record the normalization in propagation. Put
+$w_{l,F,H}(n)=\binom{|S_n\cap F\cap H|}l$. First the unlabelled
+witness sum against any test $g$ is at most
+$O(T\lambda^l N^{r\varepsilon+o(1)}
+(\langle g\rangle+N^{-\tau}))$ by the maximum atom and
+\eqref{low:increment}. As in \eqref{low:large}, apply this to the
+normalized positive excess of a net approximant over $a_H$,
+then use \eqref{low:matrix} to restore the prediction. This yields
+\[
+ \sum_F w_{l,F}(n)(f_{n,H}-a_H)_+
+                         =O(T\lambda^l N^{-c_0})
+\]
+for $c_0>3\varepsilon$, since the three errors relative to
+$T\lambda^l$ are bounded by
+$N^{-\tau/8+r\varepsilon/2+o(1)}$,
+$N^{-\min(\beta,\tau/8)+r\varepsilon+o(1)}$ and
+$N^{-\tau+(r+1)\varepsilon+o(1)}$.
+In the increment of the group count one may thus bound its
+prediction by $u a_H$ up to a polynomial error. Starting at order
+zero and summing over at most $K$ times gives, for $l\le r-2$,
+\[
+ \sum_F w_{l,F,H}(n)g(F)
+       \le C_r T(h_H u)^l(\langle g\rangle+N^{-\alpha}).
+\]
+Here $(K/h_H)^r=N^{o(1)}$ is absorbed only in polynomial errors.
+
+Use the normalized absolute difference test above, restoring both
+net approximations by \eqref{low:matrix} and Cauchy--Schwarz.
+For the static target use its clipped net version throughout the
+weighted calculation, replacing it by $b_H$ only in unweighted
+averages. By \eqref{lc:profile}, the cost of replacing
+$(f_{n,H}/a_H)^j$ by the corresponding normalized target power
+for $j=1,2$, summed against $w_{l,F,H}(n)$, is at most
+\[
+ C_r T(h_Hu)^l(t_H/h_H+N^{-\alpha}).
+\]
+The part above the cap uses the preceding positive excess estimate
+and $f_{n,H}\le N^\varepsilon$. Induct as in \eqref{low:witness}
+with powers of the normalized clipped target. The main term at
+order $l$ against its $v$th power is
+$T\binom nl(ua_H)^l\langle(b_H/a_H)^{v+l}\rangle$ for $v+l\le r$.
+Each induction step multiplies the preceding error by at most
+$Kua_H=h_Hu$, preserving the displayed error scale.
+With $l=r-2$ and two final predictions, summing with weights
+$K-1-n$ now gives $\langle E(Kb_H)\rangle$ up to
+$O(d t_H)+O(mN^{-\alpha})$, since $E(h_H)/h_H=O(d)$.
+Omitted times and exceptional histories cost only polynomial errors
+in the bounded main terms. Use the good-history indicator in this
+sum for every group, with the same events for all groups.
+
+With exactly $r-2$ old sites on a block, a violation belongs to
+at most one row and at most one column. Their coincidence is a cell
+violation. The diagonal and excess-occupancy subtractions in
+\eqref{exp:inclusion} cost polynomial errors by the last subsection
+of Section~\ref{low:section}, even multiplied by $(1+b)^{O_r(1)}$.
+This proves \eqref{lc:charge}.
+
+\paragraph{Paying for the local coincidences.}
+Use the entropy chain leading to \eqref{exp:entropy}, retaining
+the first prediction entropy. Relative to a uniform site with
+independent labels of laws $\pi,\pi$, the cross entropy multiplied by $K$ is at most $K\log N+2P\,\mathrm H(\pi)$, since deletion
+only removes nonnegative label costs. Passing from the site to a
+uniform incident block while keeping its labels, the log-sum inequality
+bounds the initial divergence from below by
+\[
+ I=\left\langle\sum_{ij}
+  \left(f_{ij}\log\frac{f_{ij}}{\pi_i\pi_j}-f_{ij}+\pi_i\pi_j\right)
+                                                        \right\rangle.
+\]
+Indeed the two laws after this map give masses $f_{ij}(F)/T$ and
+$\pi_i\pi_j/T$, with total mass one. No pointwise normalization of
+the table at $F$ is required. Combining \eqref{lc:price},
+\eqref{lc:charge} and $\log\binom NP=P\log N-\log P!+O(P^2/N)$,
+and using $\log(P!/K!)\le t\log P$, gives
+\begin{align*}
+ \log\frac{W_0}{\binom NP}
+ &\le 2P\,\mathrm H(\pi)-2E_*-(J-O(1))dt+O(mN^{-\alpha})\\
+ &\quad+\sum_{ij}\left\langle E\big(\min(k_i,K f_{ij})\big)\right\rangle-KI .
+\end{align*}
+
+Choose $\gamma>0$ small enough that $E(k_i)/k_i\le(1-3\gamma)d$
+for all $i$. At a block where $K f_{ij}\ge k_i e^{-\gamma d}$,
+$\log(f_{ij}/(\pi_i\pi_j))\ge(1-\gamma-o(1))d$.
+The corresponding nonnegative divergence summand multiplied by $K$
+pays for the entire clipped cost. Else the cost there is at most
+$C K f_{ij} d e^{-(r-1)\gamma d}$.
+Sum and average, using $\sum_{ij}\langle f_{ij}\rangle=1$.
+The remaining error is at most $P e^{-c d}$ for some $c>0$.
+Choose $J$ large and sum over the codes. By \eqref{lc:first},
+$\log(\mathbb E Z^2/(\mathbb E Z)^2)\le P e^{-c' d}$
+for some $c'>0$. The probability and swap concentration argument at
+the end of Lemma~\ref{lem:colbalanced} applies to the minimum
+omissions for a capped colouring, without requiring balance of that
+partial colouring. This proves the lemma.
+\end{proof}
+
+\subsection{Transferring an edge bound to a random vertex sample}
+
+The following estimate can be used independently of block systems.
+The additive error permits arbitrarily small sets, including single edges.
+For random submatrix norm estimates see Rudelson and Vershynin
+\cite{RV}. Here the edge bound depends on the relative size of the
+set being tested, even when that set is chosen after sampling.
+
+\begin{proposition}\label{lc:transfer}
+Let $G$ be any simple $\Delta$-regular graph on $N$ vertices,
+$P=Np$ integral, $p\Delta\ge N^\xi$ for fixed $\xi>0$.
+Suppose that for all nonempty $U$
+\[
+     2e_G(U)\le\Delta |U|\big(a(|U|/N)^\eta+\epsilon\big)
+\]
+where $a\ge1$, $\epsilon\ge0$ may vary and $0<\eta\le1$.
+For some $c=c(\xi)>0$, with high probability a uniform $P$-sample
+$R$ satisfies simultaneously for all nonempty $S\subseteq R$
+\begin{equation}\label{lc:transferbound}
+ \frac{2e_G(S)}{p\Delta |S|}
+ \le C\left(\big(a(|S|/P)^\eta+\epsilon\big)^{1/4}+N^{-c}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $M$ for adjacency divided by $\Delta$, and let $Q$ project
+onto its eigenspaces with absolute eigenvalue at least $N^{-\sigma}$,
+where $\sigma=\xi/20$. Then $Q_{xx}\le N^{2\sigma}/\Delta$ by
+$(M^2)_{xx}=1/\Delta$. Let $I_R$ be the diagonal projection
+onto sampled sites. With high probability
+\begin{equation}\label{lc:restriction}
+  \|QI_R Q\|\le 3p,\qquad
+  \|I_R M(I-Q) I_R\|\le C p N^{-\sigma}.
+\end{equation}
+For the first estimate apply the trace comparison
+\eqref{exp:predictable} to the independent sampled outer products
+of columns of $Q$. Its additive error is $O(N^{2\sigma}\log N/\Delta)=o(p)$.
+For the second, put $H=M(I-Q)$. Its norm is at most $N^{-\sigma}$,
+each squared row norm is at most $1/\Delta$, and all entries are
+$O(N^\sigma/\Delta)$. The last fact follows by subtracting $MQ$
+from $M$, using Cauchy--Schwarz with a row of $M$ and a column of
+$Q$. Entries of $M$ are at most $1/\Delta$ by simplicity.
+
+For a fixed split into $U,V$ first restrict the columns of $H_{U,V}$
+at rate $p$. Its squared norm becomes at most
+$2p N^{-2\sigma}+O(\log N/\Delta)$ by the same trace comparison.
+Every resulting squared row norm is $O(p/\Delta)$ simultaneously,
+by scalar Bernstein applied to summands bounded by
+$O(N^{2\sigma}/\Delta^2)$. Restrict the rows independently with
+the same trace comparison on the transpose. The squared norm is now
+$O(p^2N^{-2\sigma}+p\log N/\Delta)$. All three failure probabilities
+can be taken $O(N^{-9})$, uniformly in the fixed split, so conditioning
+on total size $P$ is harmless. The diagonal costs $o(pN^{-\sigma})$.
+For the off-diagonal part of the sampled matrix, fix a unit vector
+attaining the absolute norm and multiply the form by the sign of that eigenvalue.
+Under an independent fair split the signed contribution of the two
+cross terms has mean half the norm and absolute value at most the norm
+(the rectangular submatrix is a compression between two coordinate
+spaces). Thus with probability at least $1/3$ its value is at least
+a quarter of the norm. The same random-cut argument as in
+Lemma~\ref{lem:colsmall} proves \eqref{lc:restriction}.
+
+With high probability $M\mathbf1_R\le 2p\mathbf1$ by scalar tails.
+Fix any $S\subseteq R$ of size $s>0$, let $x=\mathbf1_S$, $y=Mx/p$, $z=My$.
+Then $0\le y,z\le2$ and their sums are $s/p$.
+For $w=(y+z)/4$, sample a set $U$ independently with probabilities
+$w_i$. Its mean size is $\mu=s/(2p)\ge1/2$, and
+$\mathbb E|U|^{1+\eta}\le(\mu^2+\mu)^{(1+\eta)/2}=O(\mu^{1+\eta})$.
+As the diagonal vanishes, the deterministic edge bound implies
+\[
+  x^\top M^4x=p^2 y^\top Mz
+    \le 8p^2 w^\top Mw
+    \le Cps\big(a(s/P)^\eta+\epsilon\big).
+\]
+Finally $\|Qx\|^2\le3ps$ by \eqref{lc:restriction}. Spectral
+H\"older gives
+$|x^\top M Qx|\le\|Qx\|^{3/2}(x^\top M^4 x)^{1/4}$
+since $Q$ commutes with $M$. The estimate on the remainder
+proves \eqref{lc:transferbound}.
+\end{proof}
+
+\subsection{A uniform estimate for small remainders}
+
+\begin{lemma}\label{lc:rest}
+Assume \eqref{lc:power}. For each fixed $c_*>0$ there are $C,\theta>0$
+such that \eqref{col:small} holds with high probability simultaneously
+for $1\le |S|\le Pe^{-c_* d}$ in a uniform $P$-sample.
+\end{lemma}
+
+\begin{proof}
+Use $X_j,L_U$ as in Lemma~\ref{lem:colsmall}, put
+$\Delta_j=D(Bp)^{j-1}$, $s=|S|$, $v=s/P$ and
+$H(v)=v^{\eta/8}+e^{-16rd}$. Thus $\Delta_r=e^{(r-1)d}$.
+For some $\xi>0$ we have $Bp\le N^{-\xi}$ and
+$\Delta_j\ge N^\xi$ for $2\le j\le r-1$.
+With high probability every block contains at most a fixed $L_0$
+sampled sites. Moreover, simultaneously for all vertices $x$ and
+$0\le l\le r-2$, the number of blocks through $x$ containing at least
+$l$ sampled sites other than $x$ is at most
+\begin{equation}\label{lc:incident}
+                    C D(Bp)^l .
+\end{equation}
+This follows under independent sampling from disjointness off $x$,
+the binomial tail bound and $D(Bp)^l\ge N^\xi$, then by conditioning.
+The occupancy cap follows directly from $T(Bp)^{L_0}=o(1)$.
+
+\paragraph{Orders below $r$.}
+We first prove simultaneously up to the stated size cutoff that
+\begin{equation}\label{lc:lowerorders}
+             X_j(S)\le C_j s\Delta_j H(v),\qquad 2\le j<r .
+\end{equation}
+For $j=2$ use Proposition~\ref{lc:transfer}, since
+$a_N^{1/4}v^{\eta/4}\le v^{\eta/8}$ eventually on this range,
+and the floor of $H$ absorbs polynomial errors.
+Suppose $3\le j<r$ and the preceding assertion holds for $j-1$.
+It suffices by deletion to exclude sets of minimum $j$-degree
+exceeding $K\Delta_j H(v)$ for a large fixed $K$. For an offending
+$S$ take a random seed $U\subset S$ at rate $w=N^{-\xi/(4r)}$.
+Every vertex has at least $K\Delta_j H(v)/C$ disjoint witnesses of
+size $j-1$, one per incident supporting block, by the cap and
+linearity. Thus with probability $1-o(1)$ over the seed, all sites
+outside it have
+$L_U(x)\ge c K w^{j-1}\Delta_j H(v)$, since the threshold grows
+polynomially. Markov applied to the seed size and to
+$X_{j-1}(U)$ gives a choice satisfying this and
+\[
+   |U|\le 4ws,\qquad
+   X_{j-1}(U)\le 4w^{j-1}X_{j-1}(S)
+           \le 4w^{j-1} C_{j-1}s\Delta_{j-1}H(v).
+\]
+The last inequality is an induction hypothesis on $S$.
+Only the resulting numerical bound on the seed is used in counting.
+
+Expose the indices of the seed in an ordered sample first. For
+a seed satisfying the numerical bounds, the proportion of available
+sites for the rest of $S$ is at most $C v/K$, by summing $L_U$
+and using $pB\Delta_{j-1}=\Delta_j$. Union over indices as in
+Lemma~\ref{lem:colsmall} costs at most
+\[
+            \sum_s \big[2e(C/K)^{1-4w}v^{-4w}\big]^s .
+\]
+Here $v^{-4w}\le N^{4w}=1+o(1)$ uniformly. Choose $K$ to make
+the base less than $1/2$. Only polynomially large $s$ can offend,
+since the proposed minimum degree grows polynomially and degree is
+at most $s^{j-1}$. This proves \eqref{lc:lowerorders}.
+
+\paragraph{Order $r$ above the floor.}
+Write $\theta=\eta/16$. When $v^\theta\ge e^{-8rd}$, use
+$H(v)\le2v^{2\theta}$ and the constant-rate seed argument in
+Lemma~\ref{lem:colsmall} with threshold $K(1+\Delta_r v^\theta)$.
+Indeed
+\[
+  \frac{pB X_{r-1}(U)}{s(1+\Delta_r v^\theta)}
+        \le C v^\theta\quad(U\subseteq S)
+\]
+by \eqref{lc:lowerorders}. Choosing a seed fraction $\alpha>0$
+so that $(1-\alpha)(1+\theta)>1$ makes the same union sum $o(1)$.
+Here and below the seed is enlarged to include failing sites as in
+that proof. The argument excludes sets of high minimum degree.
+
+\paragraph{Order $r$ below the floor.}
+Suppose $v^\theta<e^{-8rd}$. We exclude sets of minimum $r$-degree
+above a sufficiently large constant. Such a set has a connected
+component of at least the same minimum degree, still below the
+cutoff. Use that component as $S$, with connectivity defined by
+joining any two sites in a common $r$-edge of $S$.
+For any sufficiently small fixed $\alpha>0$, increasing the constant
+threshold gives a seed $U\subseteq S$ with $|U|\le\alpha s$ such
+that every site of $S\setminus U$ lies in an $r$-edge with $r-1$
+members of $U$. This is the same disjoint-witness sampling argument,
+now requiring just one witness after enlarging the seed.
+
+For $s\le N^{\xi/4}$ use $X_{r-1}(U)\le C s^2$ by the occupancy
+cap and pair uniqueness. For fixed indices of $S,U$, the fraction
+of available sites after exposing $U$ is at most $CBs^2/N$.
+The sum over indices is at most
+\[
+    \sum_{s\le N^{\xi/4}}
+       \left[(2e/v)(C v Bp s)^{1-\alpha}\right]^s=o(1),
+\]
+since $v^{-\alpha}\le N^\alpha$ and $\alpha$ can be taken
+smaller than $\xi/8$.
+
+For larger $s$ we count a connected set containing the seed before
+counting the remaining sites. Since $U$ dominates the connected
+graph on $S$, the graph on $U$ joining pairs at distance at most
+three in $S$ is connected. Indeed map each vertex to a neighbouring
+seed vertex, fixing the seed itself. Join the seed along a spanning
+tree of this new graph, realizing each step by at most three
+$r$-edges. This gives a connected union $V\subseteq S$ containing
+$U$ of size $n\le 1+3(r-1)|U|\le s/2$ for small enough $\alpha$.
+
+The sum of $p^n$ over possible such $V$ of size $n$ obeying
+\eqref{lc:incident} with $V$ in place of $R$ is at most
+\begin{equation}\label{lc:tree}
+                    P(C_r'\Delta_r)^n .
+\end{equation}
+To see this, explore a connected union from one root, adding
+$r$-edges that meet the current set and introduce at least one
+new vertex. A queue of discovered vertices processes one parent
+at a time, adding all its incident edges of the union that introduce
+new sites. Record the ordered tree of discoveries and the grouping
+of each parent's children into batches introduced together.
+There are at most $4^n2^n$ such descriptions by the plane tree
+bound and cuts between siblings. Given a batch of $r-1-l$ new
+sites at a parent, $0\le l\le r-2$, its supporting block must
+contain at least $l$ previously discovered sites besides that
+parent. For any viable prefix there are at most $C D(Bp)^l$
+such blocks by \eqref{lc:incident} on the prefix. No choice of
+the old witnesses need be recorded to recover the new vertices.
+There are at most $B^{r-1-l}$ ordered choices for the batch.
+Including $p^{r-1-l}$, this costs at most $C\Delta_r$ per batch.
+The root costs $Np=P$, proving \eqref{lc:tree}.
+
+Now there are at most $2^n$ choices of $U$ in $V$. By
+\eqref{lc:lowerorders}, $X_{r-1}(U)\le C s\Delta_{r-1}e^{-16rd}$.
+Hence at most $B X_{r-1}(U)$ possible sites outside $V$ can complete
+the required witnesses. Summing over sets of $s-n$ such sites with
+weight $p^{s-n}$ costs at most
+$(C\Delta_r e^{-16rd})^{s-n}$ by $s-n\ge s/2$.
+Every union of size $s$ has sampling probability at most $p^s$.
+These deterministic counts impose only necessary restrictions on
+the sets being counted, with no conditioning on future sample points.
+The sum is bounded by
+\[
+ \sum_{s>N^{\xi/4}}\sum_{n\le s/2}
+       P(2C_r'\Delta_r)^n(C\Delta_r e^{-16rd})^{s-n}=o(1),
+\]
+since $\log\Delta_r=(r-1)d$. This closes the below-floor case.
+Deletion of vertices of low degree as in Lemma~\ref{lem:colsmall}
+now proves the assertion throughout the size range.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lc:theorem}]
+The maximum bound needs only Theorem~\ref{thm:single} and Markov's
+inequality. Lemma~\ref{lc:almost} therefore proves the uniform
+packing assertion by the trimming and mesh argument of
+Theorem~\ref{thm:colour}. For colouring, fix the excess fraction of
+colours first. The omitted set from Lemma~\ref{lc:almost} then has
+size at most $Pe^{-c_*d}$ for a fixed $c_*>0$. Apply Lemma~\ref{lc:rest}
+and the successive palettes argument of Theorem~\ref{thm:colour}.
+The same sampling sandwich proves both conclusions for independent
+sampling, since the two nearby values of $d$ differ from $d$ by
+$o(1)$ and \eqref{lc:power} tolerates a fixed factor on its last term.
+\end{proof}
+
+\subsection{Sparse connected examples and a limitation}
+
+\begin{corollary}\label{lc:chain}
+Take $L_q\ge2$ copies of the affine plane over $\mathbb F_q$,
+retaining the lines of any $D=\lfloor\sqrt q\rfloor$ directions
+in each copy. Assume $\log L_q=o(d)$ and $d\to\infty$, $d=o(\log q)$.
+Join consecutive copies by exchanging one point on each of two
+chosen lines, one line from each copy. Use a single retained direction
+for all these exchanges, using distinct parallel lines for the two
+exchanges at an interior copy. Then both conclusions of
+Theorem~\ref{lc:theorem} hold. At least $L_q-1$ nonconstant
+eigenvalues of $AA^\top/(BD)$ tend uniformly to one.
+\end{corollary}
+
+\begin{proof}
+Here $N=L_qq^2$, $B=q$ and $\Delta=D(q-1)=o(N)$.
+The exchanges preserve pair uniqueness and degrees as in
+Proposition~\ref{prop:counter}, since the modified lines are disjoint
+before exchange. Two unchanged directions connect each copy.
+Before exchange the normalized incidence product on each copy is
+the average of $D$ orthogonal projections onto functions constant
+on lines of a given direction. On mean-zero functions these ranges
+are mutually orthogonal, since two nonparallel lines meet once.
+Thus for $U_i$ in copy $i$ the contribution to twice the old edge
+count is at most
+\[
+       Dq\, |U_i|^2/q^2+q |U_i| .
+\]
+Every point has at most $q-1$ new neighbours. Summing and dividing
+by $\Delta |U|$ bounds the new relative edge count by
+$2L_q |U|/N+O(1/D)$, which implies \eqref{lc:power}. The change in
+the unnormalized incidence product has absolute row sums at most
+$2(q-1)$, hence normalized operator norm at most $2/D$. Before the
+change the top eigenspace contains all functions constant on each
+copy. The min--max principle gives the eigenvalue assertion.
+\end{proof}
+
+In contrast, the $q^3$-point example of Section~\ref{sec:examples}
+has sets of relative size $1/q$ retaining about half their incident
+edges internally, by taking one layer of constant third coordinate.
+It violates \eqref{lc:power} for every fixed $\eta>0$. The uniform
+disjoint packing conclusion still holds there. The present proof
+does not determine its chromatic number to first order.

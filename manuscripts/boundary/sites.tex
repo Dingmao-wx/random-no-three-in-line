@@ -1,0 +1,440 @@
+\section{The full set of isolated sites}\label{sec:sites}
+
+A partition into single sites gives $n^2$ coordinates, most with very small means. We avoid dimension-dependent smoothing by averaging only in the rank coordinate. This requires control of the sample under conditioning on isolation at one specified site. Such conditioning is the discrete Palm construction. Chen and Xia \cite{CX} use Palm theory to develop Poisson process approximation. Here we couple the full sample under this conditioning, keeping track of the displacement of its optimum.
+
+Write $\mathcal I(S)$ for the set of isolated sites, also identified with its indicator vector. Put $\pi_x=pw_x$, so $\sum_x\pi_x=\mu$. Let $\mathcal Z$ be a vector of independent Poisson variables of means $\pi_x$, independent of the sample.
+
+\begin{theorem}[All sites given the optimum]\label{thm:sites}
+In either grid model, under the assumptions of Theorem~\ref{thm:iso}, suppose that
+\begin{equation}\label{sites:range}
+                 \mu^2 L^2\ell/n\to0.
+\end{equation}
+Then
+\begin{equation}\label{sites:result}
+ d_{\rm TV}\big((\mathcal I,M),(\mathcal Z,M)\big)
+ +d_{\rm TV}\big((\mathcal I,R),(\mathcal Z,R)\big)=o(1).
+\end{equation}
+In particular the first distance equals the mean total variation error in approximating the law of the entire isolation pattern given the exact optimum.
+\end{theorem}
+
+This covers the window \eqref{eq:window} and every fixed $c\ge\pi/\sqrt{12}$, in particular a uniform sample of exactly $n$ points. One may group the sites into any number of deterministic classes without a lower bound on class means. Theorem~\ref{thm:joint} has a wider range of means for fixed partitions. The vector in \eqref{sites:result} is on the original lattice. A continuous process on the rescaled boundary would give mass zero to these exact locations. Theorem~\ref{thm:columns} below proves the converse for fixed $c$.
+
+\subsection{A dimension-free comparison}
+
+We record the two estimates separately. For any finite random subset $B$ of a finite set $V$ and integer statistic $W$, put $P=\mathcal L(B,W)$. Use $\tau$ to increase the last coordinate by one. Suppose we have moves with \eqref{eq:movebalance}, $|\Delta W|\le1$, and write
+\[
+ H_W=\sum_{S'}a(S,S')\mathbf1_{\{\Delta W\ne1\}},\qquad
+ C_B=\sum_{S'}a(S,S')\mathbf1_{\{B(S')\ne B(S)\}} .
+\]
+For $x\in V$ let $\rho_x=\Pr(x\in B)$. Whenever $\rho_x>0$ take any coupling of $(B,W)$ and $(B^x,W^x)$, the latter distributed as the pair conditional on $x\in B$. Terms with zero coefficient are omitted.
+
+\begin{lemma}\label{lem:sites}
+For any $\lambda>0$ and integer $j\ge0$,
+\begin{equation}\label{sites:shift}
+ \|\tau^jP-P\|_1
+ \le \frac j\lambda\left(\E|D-\lambda|+\E|J-\lambda|+2\E C_B\right)
+             +\frac4\lambda\E H_W .
+\end{equation}
+Here the norm is full variation. Let $B_0$ have independent Bernoulli indicators with parameters $\rho_x$, independent of all other variables. Suppose $0\le W\le N$ and $\max_x \rho_x\le1/2$. Let $U$ be independent and uniform on $\{0,\ldots,T-1\}$ for integers $T\ge K\ge1$. Write $\rho=\sum_x\rho_x$ and
+\[
+ b_K=\sum_x\rho_x\left[
+    \Pr(B^x\setminus\{x\}\ne B\setminus\{x\})
+                  +\Pr(|W^x-W|>K)\right].
+\]
+Then, for any $u\ge1$ and absolute constants $c,C>0$,
+\begin{equation}\label{sites:replace}
+ d_{\rm TV}\big((B,W+U),(B_0,W+U)\big)
+ \le C\left(b_K+(N+T)e^{-cu}
+                +\frac K T\sqrt{\rho u}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Weight each move by its source probability times $a(S,S')/\lambda$. The actual target law with these weights differs from $P$ in full variation by at most $\E|J-\lambda|/\lambda$. The intended law using $(B(S),W(S)+1)$ differs from $\tau P$ by at most $\E|D-\lambda|/\lambda$. Changing just the label of the actual target to $B(S)$ costs at most $2\E C_B/\lambda$. The remaining discrepancy is along the last coordinate. Joining $W(S')$ to $W(S)+1$ uses at most two unit steps and none if $\Delta W=1$. Thus the discrepancy has the form $(1-\tau)E$ with $\|E\|_1\le2\E H_W/\lambda$. Summing translates from $0$ to $j-1$ telescopes this part, giving \eqref{sites:shift}.
+
+Order the sites $1,\ldots,d$. For a test $f(b,w)\in[0,1]$ write $f_i$ for the result of averaging the first $i$ indicators independently with their Bernoulli laws. With $b_{>i}$ denoting the suffix, put
+\[
+ d_i(b_{>i},w)=f_{i-1}(1,b_{>i},w)-f_{i-1}(0,b_{>i},w).
+\]
+The pointwise telescoping identity is
+\begin{equation}\label{sites:mart}
+ f(b,w)-f_d(w)=\sum_{i=1}^d(b_i-\rho_i)d_i(b_{>i},w),
+\end{equation}
+where we read the terms from $i=d$ down to $i=1$. If the test ignores $w$, the expectation of the $i$th term has modulus at most $2\rho_i\Pr(B^i_{>i}\ne B_{>i})$ by conditioning on $i\in B$. Taking the supremum gives $d_{\rm TV}(B,B_0)\le2b_K$.
+
+For the product input and fixed $w$, the partial sums in \eqref{sites:mart} are a martingale, with predictable variances $\rho_i(1-\rho_i)d_i^2$. The conditional expected sum of remaining variances after any step is at most one by orthogonality, since the martingale is an exposed conditional expectation of a test in $[0,1]$ minus its mean. The same holds at stopping times. Stop each time the newly accumulated variance reaches two and reset the counter. Each such segment has variance sum at most three and the conditional probability of completing the next segment is at most $1/2$ by Markov's inequality. Thus
+\[
+ \Pr\left(\max_{0\le w<N+T}
+            \sum_i\rho_i d_i((B_0)_{>i},w)^2>u\right)
+                        \le C(N+T)e^{-cu}
+\]
+by $1-\rho_i\ge1/2$ and a union bound over integer $w$.
+
+For the actual input, stop \emph{before} including a term if doing so would take any of these sums above $u$. The decision to include a term, denoted $A_i$, depends only on the suffix and is common to all $w$. The omitted part of \eqref{sites:mart} has modulus at most one by telescoping. The probability of stopping is at most $2b_K+C(N+T)e^{-cu}$ by the marginal comparison. On every path, for every integer $w$ in range,
+\begin{equation}\label{sites:energy}
+          \sum_i\rho_i A_i|d_i(b_{>i},w)|\le\sqrt{\rho u}.
+\end{equation}
+
+Evaluate the stopped identity at $W+U$. In the expectation of term $i$ compare $A_i d_i$ under $(B^i,W^i+U)$ and $(B,W+U)$, with coefficient $\rho_i$. Suffix mismatches and displacements larger than $K$ together cost at most $2b_K$. Otherwise the suffix and the decision coincide. Average over $U$ before taking the absolute difference. The two length-$T$ sums cancel except for endpoints lying within distance $K$ of $W$ or $W+T$. Bound the surviving absolute terms using the original suffix over these two entire endpoint ranges, intersected with $[0,N+T-1]$. There are at most $4K+2$ terms per coordinate, each divided by $T$. These ranges depend on $W$ alone. All source pairs have the same law, so we can sum these bounds inside one expectation and use \eqref{sites:energy} separately at each endpoint position. This gives $O(K\sqrt{\rho u}/T)$ and proves \eqref{sites:replace}.
+\end{proof}
+
+
+\subsection{Precision in the fixed-size model}
+
+Set $N=n^2$ and $m=\lfloor cn\rfloor$. Continue to write $\rho_x$ for the actual probability of isolation at $x$ and $\rho=\E I$. We use $n^{o(1)}$ for subpolynomial losses, uniformly in the anchors.
+
+\begin{lemma}\label{lem:precision}
+For one or two distinct anchors $X$, the probability of isolation at all of them in a uniform sample of size $m$ is the corresponding Bernoulli probability times $1+O(L^2/n)$. Consequently in both models
+\begin{equation}\label{sites:means}
+ \rho_x=\pi_x(1+O(L^2/n)),\qquad
+ \E(I)_2=\mu^2(1+O(L^2\ell/n)).
+\end{equation}
+The variance of the isolated count on any deterministic subset is at most $\mu+O(\mu L^2/n+\mu^2 L^2\ell/n)$.
+\end{lemma}
+
+\begin{proof}
+Condition on the $a=|X|$ anchors being present. On the remaining sites the event is avoidance of a forbidden vertex set $D$ of size at most $n$ and of the edges of a graph $G$ (pairs on the same line through an anchor). For two anchors $D$ consists of the other points of their joining line. The line bounds of Section~\ref{sec:site} give
+\[
+           \sum_z d_G(z)=O(n^2L),\qquad \sum_z d_G(z)^2=O(n^3).
+\]
+Write $h_j$ for the avoidance probability in a uniform $j$-sample off the anchors and $h$ for its Bernoulli counterpart at rate $p$. By \eqref{eq:single} and Lemma~\ref{lem:pencil}, $h\asymp\prod_{x\in X} w_x\ge n^{-C}$. Changing $p$ by $O(L/n^{3/2})$ preserves this comparison since
+$|(\log w_x)'(p)|\le Cp\sum_v m_v^2=O(nL)$ in this interval.
+
+For $|j-m|\le 2\sqrt n L$ and a prescribed set $F$ of at most two other sites, the probability of avoidance and inclusion of $F$ in the $j$-sample is $O(hp^{|F|})$. Indeed first include $F$, then ignore its bits in the constraints. Compare the decreasing remaining event by Lemma~\ref{lem:transfer} at the adjusted rate $(j-|F|)/(N-a-|F|)$. Ignoring these sites in the Bernoulli model costs at most $(1-p')^{-|F|}$ at that rate $p'$.
+
+Given a legal $j$-sample $A$, at most $b(A)=|D|+\sum_{z\in A}d_G(z)$ individual additions are blocked. With the legality indicator included, the first and second moments of $b$ are $O(h nL)$ and $O(h n^2L^2)$ by the preceding estimate. Expose two further sites in uniform order. The mixed second difference of the avoidance indicator is nonzero only if both additions are individually blocked or if both are individually legal but form an edge together. Its absolute value is then one. Thus
+\[
+ |h_{j+1}-h_j|=O(hL/n),\qquad
+ |h_{j+2}-2h_{j+1}+h_j|=O(hL^2/n^2).
+\]
+In the second bound the edge term is $O(h|E(G)|/N^2)$. Expand about $m-a$ with this discrete second-difference bound. Averaging at $K'\sim\operatorname{Bin}(N-a,p)$ gives $h$ on the left. The linear term uses $\E(K'-(m-a))=O(1)$, the quadratic remainder uses $\E(K'-(m-a))^2=O(n)$, and the tails outside the indicated interval are negligible even relative to $h$ by binomial concentration. Hence $h_{m-a}=h(1+O(L^2/n))$. The anchor inclusion probability differs from $p^a$ by relative $O(1/n)$.
+
+We need a spatially weighted version of the pair estimate. Set
+$F=L\ell$, $\nu(x)=\pi_x/\mu$ and $G(z)=\sum_x\nu(x)m_x(z)$.
+We claim
+\begin{equation}\label{sites:stripe}
+ \max_z G(z)=O(L\ell^2),\qquad
+                    \sum_z G(z)^2=O(n^2L^2\ell).
+\end{equation}
+For any strip of $w$ consecutive columns, $1\le w\le n$,
+the sum of $m_x(z)$ over its sites $x$ is bounded uniformly by
+\[
+               C\{n^2+nw L\log(en/w)\}.
+\]
+Indeed the vertical line costs at most $n^2$. At height $h$,
+a direction with horizontal component of absolute value $u>0$
+gives at most $1+\min(n/h,w/u)$ sites, each costing at most $n/h$.
+For $u<h$ there are at most four directions per $u$ and the sum
+of the minima is $O(w\log(en/w))$ by splitting at $wh/n$.
+For $u=h$ there are $O(h)$ directions, costing $O(w)$ in the sum
+of the minima. Summing the unit errors gives $O(n^2)$.
+The same bound applies to rows.
+
+Use the distances $a,b$ in Lemma~\ref{lem:side}.
+Everywhere $\nu(x)\le CF n^{-2}\exp(-c_1 a L/n)$ for a fixed
+$c_1>0$, by \eqref{eq:sidelower}, enlarging $C$ for $a<n/L^2$.
+Summing by consecutive strips of width $\lceil n/L\rceil$
+parallel to the nearest side, with exponentially decreasing
+weights, gives the stated maximum. Outside
+$\{a<n/L^{4/5},\,b\le n/L^{2/5}\}$ and $\{a\ge n/L^{4/5}\}$
+one has the stronger envelope $CF n^{-2}\exp(-c_2 aF/n)$
+as in Proposition~\ref{prop:profile}. Strips of width
+$\lceil n/F\rceil$ bound this part of $G$ by $O(L\ell)$.
+The two exceptional sets have total $\nu$-mass
+$O(F/L^{6/5}+F e^{-c_1 L^{1/5}})=O(1/\ell)$.
+Since $\sum_z m_x(z)=O(n^2L)$ uniformly, the exceptional
+part has sum $O(n^2L/\ell)$ and the other part sum $O(n^2L)$.
+Multiplying each sum by its respective maximum proves
+\eqref{sites:stripe}.
+
+For two independent anchors of law $\nu$, the two terms of
+\eqref{eq:comp} off the diagonal now cost at most
+$O(p\max G+p^3\sum_zG(z)^2)=O(L^2\ell/n)$ in expectation.
+The diagonal has mass $O(F/n^2)$. The log error is uniformly
+bounded as in Proposition~\ref{prop:fact}. This proves the second
+estimate and the subset variance bound by retaining the same
+absolute errors, using also the fixed-size estimate just proved.
+\end{proof}
+
+\subsection{Changing a sample to isolate a specified site}
+
+\begin{lemma}\label{lem:sitecouple}
+Suppose $\inf\mu>0$. For each $x$ there is a coupling of $S$ to $S^x$ having the conditional law given $x\in\mathcal I$. For $K=\lceil L^3\rceil$ these couplings satisfy
+\begin{align}
+ &\sum_x\frac{\rho_x}{\rho}\Pr\big(\mathcal I(S^x)\setminus\{x\}
+                     \ne\mathcal I(S)\setminus\{x\}\big)
+                        =O(\mu L^2\ell/n),\label{sites:pattern}\\
+ &\sup_x\Pr(|M(S^x)-M(S)|>K)\le n^{-1+o(1)}. \label{sites:cost}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The lines through $x$ partition the other sites into groups. Call a group rich if it contains at least two sites of $S$. Let $k$ be the total occupancy of the rich groups. In either model $k>L^2$ has probability smaller than every inverse power of $n$. Indeed $k$ gives at least $k/3$ disjoint occupied pairs in these groups. The expected number of unordered collections of $b$ disjoint pairs is at most $(CL)^b/b!$ by $\sum_v m_v^2=O(n^2L)$ and the inclusion bound $(C/n)^{2b}$. Take $b=\lfloor L^2/3\rfloor$.
+
+\paragraph{Independent sampling.}
+Delete $x$ if present. Independently in each group of size $l$, if it is nonempty, retain a single uniformly chosen occupant with probability
+\[
+    \frac{u_l}{1-(1-p)^l},\qquad u_l=\frac{lp}{1+(l-1)p},
+\]
+and otherwise clear it. The ratio is at most one because conditioning a binomial count to be at most one decreases its chance of being positive. By symmetry we obtain the exact law off $x$ given isolation at $x$. Adjoin $x$. Besides rich groups, the expected number of singleton groups cleared is $O(\sum_v m_v^2p^2)=O(L)$, since the clearing probability given a singleton is at most $lp$. These losses are independent across groups, hence exceed $L^2$ with superpolynomially small probability by the exponential moment bound for Bernoulli sums.
+
+\paragraph{Uniform sampling.}
+We describe the uniform layers used in the coupling. Reveal whether $x\in S$, the rich groups and their complete contents. Off these groups and $x$, the rest of $S$ is uniform among sets of size $s=m-\mathbf1_{\{x\in S\}}-k$ having at most one point in each remaining group. Call these the ordinary groups. For the desired target off $x$, draw the restriction to the rich groups of a fresh uniform capacity-one set of size $m-1$ on all groups. Conditional on this restriction of size $j$, the desired ordinary part is uniform at size $s'=m-1-j$ with capacity one. Here $j\le k/2$.
+
+On $k\le C_1 L$, grow the ordinary part of $S$ to size $s'$ by uniform additions among sites in empty ordinary groups. If $s'<s$, necessarily $s'=s-1$, in which case delete a uniform occupant. To estimate the error, let $N'$ count ordinary sites and $a(A)$ the number of legal additions for a capacity-one set $A$ at a layer of size $l\le m$. Then $N'\ge n^2-1-nL^2$ and
+\[
+         N'-a(A)\le\sqrt{m\sum_v m_v^2}=O(n^{3/2}\sqrt L).
+\]
+Thus $a(A)\ge n^2/2$ eventually. The same bound holds on the full collection of groups. Under the uniform layer law any prescribed site has inclusion probability at most $2l/n^2$ by deleting it and double counting all additions. Similarly two specified distinct sites have inclusion probability $O(n^{-2})$ by two deletions. In particular
+$\E(N'-a(A))\le (2l/n^2)\sum_v m_v^2=O(nL)$.
+
+Weighting the lower uniform layer proportionally to $a(A)$ and adding uniformly gives the upper uniform layer, since each target has $l+1$ deletions. Conversely a uniform deletion from the upper layer gives that weighted lower law. The reweighting costs $\E|a(A)-\E a(A)|/(2\E a(A))=O(L/n)$ in total variation. We implement the correction one step at a time. Before an
+addition couple the current lower-layer set to its reweighted
+law by maximal coupling, then add uniformly. Given a current
+set $A$ of uniform marginal law the probability of a correction is
+\[
+            (1-a(A)/\E a)_+\le 2(N'-a(A))/n^2 .
+\]
+This follows by retaining the common mass at each atom.
+For a deletion first delete uniformly, then couple the weighted
+lower law back to uniform. The conditional probability of correction
+at its output $A$ is $(1-\E a/a(A))_+=O(L/n)$ uniformly.
+These operations are conditional on the revealed data and target
+rich restriction. Each successive layer has the required uniform
+marginal. On $k>C_1 L$ use an independent target, with $C_1$
+chosen for a tail of order $O(n^{-12})$ by the same disjoint
+pair count. On the remaining paths there are $O(L)$ operations
+and probability $O(L^2/n)$ of any correction. Without corrections
+the symmetric difference after adjoining $x$ is at most $3k+3$.
+This proves \eqref{sites:cost} in both models.
+
+
+\paragraph{Loss of existing isolates.}
+Write $B=\mathcal I(S)$ and $B_x=\mathcal I(S^x)\setminus\{x\}$. We bound $\E|B\setminus B_x|$ averaged over $x$ with weights $\rho_x/\rho$. The tail $k>C_1 L$ costs at most $O(n^{-10})$ using $I\le n^2$.
+For the correction events in fixed-size sampling we need the
+expected number lost, not only their probability. Up to the first
+correction the sum of sizes of occupied ordinary groups is at most
+$\sum_{z\in S}m_x(z)+O(nL)$, since each added site costs at most
+$n$. Thus conditional on $S$ the chance of any correction on the
+retained range is at most
+\[
+     O\left(\frac{L}{n^2}\left(nL+\sum_{z\in S}m_x(z)\right)\right).
+\]
+Indeed the common-mass coupling uses a fresh coin at the stated
+conditional probability at each step.
+
+For a fixed $y$, requiring isolation at $y$ and the presence of $b$ other prescribed distinct sites costs at most $C_b\pi_y p^b$ for bounded $b$. This follows by ignoring those sites in the constraints after prescribing them and using Lemma~\ref{lem:transfer} in the uniform case. Consequently $\E[I\sum_{z\in S}m_x(z)]=O(\mu nL)$,
+using $\sum_zm_x(z)=O(n^2L)$ and $m_x(y)\le n$ for $z=y$.
+Thus the expected loss from corrections is $O(\mu L^2/n)$.
+For each $x$, discarding $x$ and all original occupants of rich
+groups costs at most
+\[
+     \rho_x+C\sum_{y\ne x}\pi_y p\,m_x(y)
+        =O(\mu L\ell^2/n)
+\]
+in expected lost isolates by \eqref{sites:stripe} and
+$\max_x\pi_x=O(\mu L\ell/n^2)$. The independent singleton clearing costs at most the same order. A uniform deletion from the ordinary part when $s'<s$ costs at most $\E I/m$. Deletions cannot hurt other isolates and the final addition of $x$ cannot hurt them either, since its groups have capacity one. This finishes the estimate for independent sampling.
+
+In the uniform case new points before a correction can destroy old isolates. Conditional on $S$, any one or two specified new sites in ordinary groups cost at most $O(L/n^2)$ per site, even given the rich restriction, by the bound on $a(A)$ and a union bound over steps. In rich groups one or two prescribed sites cost at most $O(1/n)$ per site by the full-layer deletion bounds. Call an added point new only when it is outside $S$.
+
+First count triples through an original isolate $y$ with one old partner $w$ and one new partner $z$. If $z$ is ordinary, the expected loss for this $y$ is at most
+\[
+             C\pi_y p\,(L/n^2)\sum_{w\ne y}m_y(w)
+                          =O(\pi_y L^2/n) .
+\]
+If $z$ is in a rich group, we need only count $y$ outside the rich groups. Its line with $z$ cannot contain $x$, so $y,w$ are both off the line $xz$. That line must contain two original occupants other than $x,z$. For given $x,y,w,z$ the cost is thus at most
+\[
+                       C\pi_y p\,(p m_x(z))^2/n .
+\]
+Here the factor $1/n$ is the conditional cost of putting $z$ in the target. Uniformly in $z$,
+\begin{equation}\label{sites:rich}
+       \sum_x\frac{\rho_x}{\rho}(p m_x(z))^2
+        \le C L\ell\, n^{-2}p^2\sum_x m_z(x)^2
+        =O(L\ell/n)
+\end{equation}
+by the cubic line bound. Averaging first over $x$, then summing over the $O(n^2L)$ ordered collinear pairs $w,z$ at $y$, gives $O(\pi_y L^2\ell/n)$.
+
+For two new partners, two ordinary sites cost $O(L^2/n^4)$ per pair conditional on $S$. Otherwise choose a rich partner $z$. Since $y$ is outside that group, requiring its two old occupants costs at most $C\pi_y(p m_x(z))^2$ including isolation at $y$. The two new sites together cost at most $O(n^{-2})$ conditional on $S$. Equation~\eqref{sites:rich} and the same pair count suffice. This proves the claimed loss bound after summing over $y$.
+
+Finally the mixture mean of $|B_x|$ is $\E(I)_2/\rho$, which differs from $\rho$ by $O(\mu L^2\ell/n)$ by \eqref{sites:means}. Use
+$|B\triangle B_x|=2|B\setminus B_x|+|B_x|-|B|$.
+Deleting $x$ from $B$ only reduces the comparison to $B_x$. This proves \eqref{sites:pattern}.
+\end{proof}
+
+\subsection{Moves that preserve the isolation pattern}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sites}]
+If $\mu\to0$ the claim follows by Theorem~\ref{thm:iso} and a union bound. By subsequences assume $\inf\mu>0$. Use the relaxed moves of Section~\ref{sec:relax} with $t=L^{1/4}$. By \eqref{eq:marksize}, $\lambda\asymp\mu\exp(Ac^2t/128)$, so $\lambda/\mu$ dominates every fixed power of $L$. Put $B=\mathcal I$ and $W=M$.
+
+Remove every move at which the arriving point is actually free after insertion. Let $D',J'$ be the remaining outgoing and incoming weights. Reversal gives $J'=J-|B\cap\mathcal X|$, where $\mathcal X$ is the set of relaxed anchors. The removed outgoing weight is the free insertion weight of this class. Its variance is $o(\mu)$ by \eqref{eq:varB} restricted to a class, followed in the uniform model by the same monotone transfer as in \eqref{eq:classweight}. This argument uses an upper bound on the whole sum of pair errors, so no lower bound on the class mean is needed. By Lemma~\ref{lem:precision}, $\Var|B\cap\mathcal X|=O(\mu)$. Hence by Proposition~\ref{prop:marks} and its verified hypotheses, with $\lambda'=\E J'=\E D'\sim\lambda$,
+\[
+     \E|D'-\lambda'|+\E|J'-\lambda'|=O(\sqrt\lambda),
+                     \qquad \E H'_M=o(\lambda).
+\]
+The removal matters because even a small fraction of births can accumulate over many successive shifts.
+
+In the uniform model we need only the indicator of a change
+in the isolation pattern on deletion. Since a deletion cannot
+create and destroy isolates simultaneously, this is the event
+$\delta I\ne0$ of Section~\ref{sec:joint}. By \eqref{eq:markvar}
+and transfer,
+$\E(W_g-\lambda)^2\le (\lambda+\lambda^2)n^{-1+o(1)}$.
+Since $\Pr(\delta I\ne0)\le\E|\delta I|=O(\mu L/n)$, the
+normalized weight of deletion changes is at most
+\[
+ \E[W_g\mathbf1_{\{\delta I\ne0\}}]/\lambda
+                    \le O(\mu L/n)+n^{-1/2+o(1)} .
+\]
+There is no deletion in independent sampling.
+
+The insertion can now only destroy isolates. At an arriving relaxed anchor $x$, a loss at $y$ requires $y$ and some $z$ on the joining line to be present in the pre-insertion sample. The probability of these presences together with the relaxed test at $x$ and isolation test at $y$ is at most $Cp^2v_x w_y$. Indeed discard the joining line and apply the two-pencil upper bound \eqref{eq:twomarks} with the original test on the second pencil. Both tests forbid specified pairs, so the proof is unchanged. Prescribing $y,z$ and applying the conditioning rule following that equation costs at most a constant times $p^2$. In the uniform model average first over the deletion to obtain a uniform $(m-1)$-sample. The total expected insertion loss is therefore at most
+\[
+     Cp\sum_{x\in\mathcal X}v_x\sum_{y\ne x}p^2 w_y m_x(y)
+                 \le \lambda\mu n^{-1+o(1)} .
+\]
+Here the move prefactor is $p/(1-p)$ or $m/(N-m)$, and we used $\max_y\pi_y\le\mu n^{-2+o(1)}$.
+
+Choose $T=\lceil(1+\sqrt\mu)L^5\rceil$. Applying \eqref{sites:shift} with the restricted moves gives
+\[
+   \sup_{0\le j\le T}\|\tau^jP-P\|_1
+   \le O(T/\sqrt\lambda)+T n^{-1/2+o(1)}+o(1)=o(1)
+\]
+by \eqref{sites:range}. This holds also after projection onto $M$. Adding an independent uniform shift of length $T$ thus costs $o(1)$ both for the actual pair and for independent labels with the true rank marginal.
+
+Apply \eqref{sites:replace} with $K=\lceil L^3\rceil$ and $u=L^2$. By Lemma~\ref{lem:sitecouple}, $b_K=O(\mu^2 L^2\ell/n)+\mu n^{-1+o(1)}=o(1)$, and $K\sqrt{\rho u}/T=O(1/L)$. Replacing the independent Bernoulli labels by $\mathcal Z$ costs at most $\sum_x(\rho_x^2+|\rho_x-\pi_x|)=o(1)$ by \eqref{sites:means} and the elementary one-coordinate comparison. Removing the independent shift proves the first assertion of \eqref{sites:result}.
+
+Apply the map $(b,m')\mapsto(b,m'-\sum_x b_x)$ to both laws. On the product side $\sum_x\mathcal Z_x$ is within $T$ of $\lfloor\mu\rfloor$ with probability $1-o(1)$ by Chebyshev's inequality. The shift bound for the marginal of $M$ allows us to replace this sum in the last coordinate by $\lfloor\mu\rfloor$ at cost $o(1)$. The resulting product has last marginal within $o(1)$ of the actual law of $R$ by projection. Replacing that marginal proves the second assertion.
+\end{proof}
+
+\subsection{A converse from pairs in the same column}
+
+A column containing two isolated points must be empty elsewhere.
+This gives an observable difference between the two point processes,
+even without observing the optimum. Put
+\[
+ F=L\ell,\qquad B_n=\mu^2 F/n,\qquad c_0=\pi/\sqrt{12}.
+\]
+Use only columns with $0\le a<n/F$ and rows with $n/4\le b<3n/4$.
+For a nonnegative integer vector $Y$ on the grid let $C(Y)$ count
+these columns having total mass at least two in the indicated rows.
+Set $s_a=\sum_{b}\pi_{(a,b)}$ over these rows and
+$Q_n=\frac12\sum_a s_a^2$ over these columns.
+
+\begin{theorem}[Separation by column counts]\label{thm:columns}
+In both sampling models $Q_n\asymp B_n$. Write
+$\eta(c)=e^c/(1+c)^2$. If $Q_n\to q\in(0,\infty)$, then
+\[
+ C(\mathcal I)\ \Longrightarrow\ \Poi(\eta(c_0)q),
+ \qquad C(\mathcal Z)\ \Longrightarrow\ \Poi(q).
+\]
+If $Q_n\to\infty$, then
+\[
+ C(\mathcal I)/Q_n-\eta(c)\to0,\qquad C(\mathcal Z)/Q_n\to1
+ \quad\text{in probability}.
+\]
+Consequently $d_{\rm TV}(\mathcal I,\mathcal Z)\to0$ requires
+$B_n\to0$, and this distance tends to one if $B_n\to\infty$.
+The same lower bounds hold with either $M$ or $R$ appended.
+Thus for every fixed $c>0$, the two joint comparisons in
+\eqref{sites:result} hold if and only if $c\ge c_0$.
+\end{theorem}
+
+\begin{proof}
+In the indicated rectangle, \eqref{eq:single} and
+\eqref{eq:sideupper} give $w_x\asymp n^{-Ac^2}$ uniformly.
+Hence $s_a\asymp n^{-Ac^2}\asymp\mu F/n$ and $\max_a s_a=o(1)$,
+which proves the estimate on $Q_n$. For $\mathcal Z$ the indicators
+of counted columns are independent with probabilities
+$1-(1+s_a)e^{-s_a}\sim s_a^2/2$ uniformly. This proves its two
+claims by factorial moments or variance. For the true process,
+we prove for each fixed $j\ge1$ that
+\begin{equation}\label{cols:fact}
+       \E(C(\mathcal I))_j=(1+o(1))(\eta(c)Q_n)^j .
+\end{equation}
+
+Expand over ordered distinct columns and an unordered pair of
+distinct sites per column. Three isolated sites cannot occupy a
+column. Give a tuple product weight $\prod_x\pi_x$ on its $2j$
+anchors. Their total weight is $(1+o(1))Q_n^j$, since repeated
+columns and repeated sites within a column cost relative
+$O_j(F/n+1/n)$. The following exceptions have negligible product
+weight.
+\begin{itemize}
+\item Two columns have distance less than $\sqrt n$.
+\item A pair from different columns has primitive direction of
+height at most $n^{1/8}$, or three distinct anchors are collinear.
+\end{itemize}
+Indeed the first costs $O_j(F/\sqrt n)$ by comparability of
+$s_a$. Given the columns and one row, there are $O(n^{1/4})$
+possible rows on such short primitive directions in another column.
+A nonvertical line through two anchors prescribes at most one row
+in any third column. Each prescribed row costs $O(1/n)$, even
+after excluding the other row of its column. By Lemma~\ref{lem:pencil}
+and the uniform boundedness of its error, true probabilities are
+at most a constant times product weights in the independent model.
+The same upper bound follows for fixed size by conditioning on
+anchor inclusion and applying Lemma~\ref{lem:transfer} to avoidance.
+
+Consider now a nonexceptional tuple in the independent model given
+all anchors present. Empty the rest of the $j$ columns. Relative
+to the product of the single-anchor tests this contributes exactly
+\[
+ \left(\frac{(1-p)^{n-2}}{f(n-1)^2}\right)^j
+       =(1+o(1))\eta(c)^j,\qquad
+ f(l)=\Pr(\operatorname{Bin}(l,p)\le1).
+\]
+Here each column replaces two vertical tests. We verify that all
+other constraints have relative correction $1+o(1)$ uniformly.
+
+For an anchor $x$ and another prescribed column at horizontal
+distance $k\ge\sqrt n$, the sum of $m_x(z)$ over that column is
+$O(n^{3/2+o(1)})$. Indeed the vertical differences $d$ give
+$m_x(z)\le n\gcd(k,|d|)/k$, and
+$\sum_{|d|\le n}\gcd(k,|d|)\le Cn\sum_{l\mid k}1$ by summing
+over divisors. The divisor count is $n^{o(1)}$ uniformly for
+$k\le n$, since for any $\delta>0$ the bound $a+1\le p_0^{\delta a}$
+holds for every $a\ge1$ at all sufficiently large primes $p_0$,
+and the finitely many smaller primes cost a constant.
+Thus shortening the remaining pencils on the cleared columns costs
+$O_j(p^2 n^{3/2+o(1)})=o(1)$ in log probability by
+$f(l-1)-f(l)\le lp^2$. The other lines joining anchors contain
+$O_j(n^{7/8})$ sites in all. Clearing their remaining sites and
+dropping their tests costs $o(1)$ by the same argument as in
+Lemma~\ref{lem:pencil}.
+
+Finally the cross term in that lemma, restricted to the remaining
+lines, is $o(1)$. For each pencil the sum of squared populations
+over sites on directions of height greater than $H$ is
+$O(n^3/H)$ by summing cubes over directions. Cauchy--Schwarz
+bounds products with at least one such factor by $O(n^3/\sqrt H)$.
+For heights at most $H$ there are $O(H^4)$ intersections for a
+pair of pencils, each contributing at most $n^2$, since common
+lines have been removed. Multiply by $p^3$ and take $H=n^{1/8}$.
+The product comparison from that proof now gives the claimed
+relative correction in the independent model.
+
+For fixed size first include the $2j$ anchors, at probability
+$(1+o(1))p^{2j}$. The remaining test is decreasing. Sandwich
+its uniform probability using independent rates
+$p\pm L/n^{3/2}$ and a random ordering. The binomial tail error
+is $\exp(-\Omega(L^2))$. The independent calculation just proved
+holds at both rates, and its answer changes by a factor $1+o(1)$
+by the log derivative estimate in Lemma~\ref{lem:precision}.
+The probabilities being compared are bounded below by a fixed
+inverse power on nonexceptional tuples. This proves
+\eqref{cols:fact} in both models.
+
+Since $Q_n\asymp n^{1-2Ac^2}/F$, a finite positive limit forces
+$c\to c_0$, and divergence implies $c\le c_0+o(1)$.
+Equation~\eqref{cols:fact} gives the Poisson limit in the former
+case and relative concentration in the latter. On compact
+subintervals of $(0,1)$ we have $\eta(c)<1$ uniformly, since
+$2\log(1+c)-c$ has positive derivative there. In the finite
+case the zero-count event gives a limiting difference
+$e^{-\eta(c_0)q}-e^{-q}>0$. In the divergent case a threshold
+between the two normalized means separates the laws with error
+$o(1)$. Taking subsequences proves necessity. Projection gives
+the joint lower bounds. For fixed $c=c_0$ one has
+$\mu^2L^2\ell/n=O(1/\ell)$, so Theorem~\ref{thm:sites} includes
+the endpoint and all larger fixed $c$.
+\end{proof}

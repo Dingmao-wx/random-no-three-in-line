@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Colouring random restrictions of triple systems with small codegrees}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf1}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dd}{\mathsf d}
+\hypersetup{pdftitle={Colouring random restrictions of triple systems with small codegrees}}
+\begin{document}
+\paperheading{Colouring random restrictions\\of triple systems with small codegrees}
+\begin{abstract}
+Let a fixed simple triple system on $N$ vertices have maximum
+degree at most $D$ and maximum pair degree at most
+$\sqrt D\,N^{-\zeta}$ for some fixed $\zeta>0$. Retain vertices independently
+with probability $p$ and suppose $A=Dp^2\to\infty$, $A=N^{o(1)}$.
+We give an upper bound for the chromatic number with leading term
+$\sqrt{2A/(3\log A)}$ and give systems attaining it. For a host with maximum induced average degree $D_0$, the
+leading term can be multiplied by $\sqrt{D_0/D}$, with additive
+error on the original scale. We compress
+bilinear functions of the links by sampling adjacency matrices. This
+allows the overlap of two colourings to be represented by probability
+vectors with controlled relative entropy. Weighting a colouring by the
+number of edges on its support yields a polynomial saving in the
+fraction of vertices left uncoloured. Conversely, any prescribed
+subpolynomial saving in the codegree condition can fail for a
+suitable sequence of sampling rates, even for connected regular
+systems.
+\end{abstract}
+
+\section{Introduction}
+A triple system is a family of distinct three-element sets.
+Its codegree $\Delta_2$ is the largest number of triples through
+a pair of points. It is linear if $\Delta_2\le1$. We use weak vertex colouring:
+a triple may not have all three vertices of the same colour.
+Given such a system $\mathcal H$ on $N$ vertices let $R_p$ be
+the independent vertex sample at rate $p$. Write $e(U)$ for the number
+of triples contained in $U$. Throughout, $N\to\infty$,
+$0<\zeta\le1/8$ is fixed, and
+\begin{equation}\label{tr:scales}
+ \begin{gathered}
+ 1\le D\le N^2,\quad \Delta(\mathcal H)\le D,\quad
+ 1\le \ell\le\sqrt D\,N^{-\zeta},\quad\Delta_2\le\ell,\\
+ A=Dp^2\to\infty,\quad \log A=o(\log N).
+ \end{gathered}
+\end{equation}
+Use natural logarithms and set
+\[
+ d=\tfrac12\log A,\qquad B(d)=\frac{e^d}{\sqrt{3d}},\qquad
+ \rho=\max_{\varnothing\ne U\subseteq V(\mathcal H)}
+                         \frac{3e(U)}{D|U|}\le1.
+\]
+
+\begin{theorem}\label{tr:main}
+Under \eqref{tr:scales}, for every fixed $\varepsilon>0$,
+\[
+ \Pr\left(\chi(\mathcal H[R_p])>
+               (\sqrt{\rho}+\varepsilon)B(d)\right)\longrightarrow0 .
+\]
+The same holds for a uniform sample of size $Np$ when integral.
+For each of $D=N^{1/2}$ and $D=N^{3/2}$ and every sequence of rates as above there are
+deterministic systems satisfying these bounds with $\rho\to1$ for which even the fractional
+chromatic number divided by $B(d)$ tends to one in probability.
+\end{theorem}
+
+The error is additive on scale $B(d)$. The estimate cannot be
+an equality for all systems. For example on three disjoint copies
+of a finite group of order $m$, take triples $(x,y,xy)$, one point
+in each copy. Then $D=m$ gives $\rho=1$ and two colours suffice.
+At the other extreme, on every Steiner triple system of order $N$,
+take $D=(N-1)/2$. Our bound gives, with high probability, an
+independent set of size at least
+$(1-o(1))Np\sqrt{3\log A/(2A)}$ by taking a largest colour class.
+
+The distinction between the fixed system and its random restriction
+matters. Cooper and Mubayi~\cite{CM} bound the chromatic number in
+terms of maximum degree and codegrees. The maximum degree after
+sampling need not concentrate on the scale $A$ for the rates here.
+Dhawan et al.~\cite{DLMVY,DMV} and Basu et al.~\cite{Basu}
+study independent sets and colouring under restrictions on short
+cycles. We allow pairs to occur in polynomially many triples.
+In the other direction, replacing the polynomial saving in
+\eqref{tr:scales} by $p\Delta_2=o(1)$ can fail even at the
+level of the order of magnitude (Section~\ref{tr:boundary}).
+Dyer, Frieze and Greenhill~\cite{DFG} instead choose a random
+hypergraph with a prescribed number of edges. The final construction uses
+independent triples to choose an extremal host.
+
+\paragraph{Proof structure.}
+We first obtain partial colourings on each deterministic restriction.
+Their two ingredients are a second moment estimate and a construction
+of high entropy. For two colourings on the same support we have to
+control how the two labels are distributed across the host, even
+when the link structure varies arbitrarily. The degree bound on links
+permits two matrix estimates, one for compressing
+deterministic tests and another for replacing random prefixes.
+A dual minimization fits one probability vector per vertex and row
+of the overlap table. It charges agreement to the information in
+the first point exposed. A separate selection process supplies
+the required entropy. We separate pairs whose links share many
+edges, then repair shared pairs on the selected support. We give the completion argument in full, using
+priorities for slowly growing $A$ and independent layers otherwise.
+
+\input{partial}
+\input{models}
+\input{pairs}
+\input{selection}
+\input{completion}
+\input{finish}
+
+\section*{Scope and disclosure}
+This is a research draft awaiting independent verification.
+The general completion argument is shared verbatim with the working
+draft \emph{Extremal sets in random restrictions of block systems}.
+The two drafts also share the use of weighted counts and compensated
+selection. Here the blocks are triples, so estimates requiring
+polynomially large blocks cannot be invoked. This text includes the
+proofs used for triple systems. The shared results should be treated
+as one contribution in any publication plan. OpenAI Codex (GPT-6)
+was used for mathematical exploration, proof development, checking,
+drafting and typesetting.
+
+\begin{thebibliography}{9}
+\bibitem{Basu} A. Basu, A. Dhawan, L. Li, B. Liu, E. Luo, A. Methuku
+and M.-Q. Vo, On random independent sets and colorings of triangle-free
+hypergraphs, \href{https://arxiv.org/abs/2612.22631}{arXiv:2612.22631}.
+\bibitem{CM} J. Cooper and D. Mubayi, Coloring sparse hypergraphs,
+\href{https://arxiv.org/abs/1404.2895}{arXiv:1404.2895}.
+\bibitem{DLMVY} A. Dhawan, L. Li, A. Methuku, M.-Q. Vo and K. Yuan,
+Random independent sets in uncrowded hypergraphs,
+\href{https://arxiv.org/abs/2610.08707}{arXiv:2610.08707}.
+\bibitem{DMV} A. Dhawan, A. Methuku and M.-Q. Vo,
+List coloring uncrowded hypergraphs at the shattering threshold,
+\href{https://arxiv.org/abs/2606.18048}{arXiv:2606.18048}.
+\bibitem{DFG} M. Dyer, A. Frieze and C. Greenhill, On the chromatic
+number of a random hypergraph, \emph{J. Combin. Theory Ser. B}
+\textbf{113} (2015), 68--122.
+\bibitem{Tropp} J. A. Tropp, Freedman's inequality for matrix
+martingales, \href{https://arxiv.org/abs/1101.3039}{arXiv:1101.3039}.
+\bibitem{Wood} D. R. Wood, Hypergraph colouring and degeneracy,
+\href{https://arxiv.org/abs/1310.2972}{arXiv:1310.2972}.
+\end{thebibliography}
+\end{document}

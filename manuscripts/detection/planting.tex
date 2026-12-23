@@ -1,0 +1,1268 @@
+\section{Detection when overlaps are frequent}\label{dense}
+
+A product approximation to the entire vector of counts can fail
+long before the count ceases to be useful for testing. We now work
+directly with subsets of vertices. In this section and the next two,
+$p_x$ denotes a presence probability, not a Poisson mean. Put
+$p_A=\prod_{x\in A}p_x$. Take a sequence of finite simple
+$r$-uniform hypergraphs, $r\ge2$ fixed, nonnegative weights $w_e$
+and $0<p_x<1$ with $p_*=\max_x p_x\le1-\delta_0$
+for a fixed $\delta_0>0$. Under the null $P$,
+vertices occur independently. Write
+\[
+ H_e=\mathbf1_{\{e\subseteq S\}},\quad X=\sum_e w_e H_e,\quad
+ v=\E_P X=\sum_e w_ep_e,\quad
+ \sigma^2=\operatorname{Var} X,\quad Z=(X-v)/\sigma.
+\]
+Assume $\sigma>0$. Here $Z$ is scalar. Write $e\sim f$ when $e\cap f\ne\varnothing$,
+including $e=f$. All sums are ordered and permit repetitions.
+Our only smallness assumption beyond this bound is
+\begin{equation}\label{third}
+ T=\sum_{e\sim f,\ e\sim g} w_e w_f w_g p_{e\cup f\cup g}
+                         =o(\sigma^3).
+\end{equation}
+In particular the sum of pair overlaps need not be small.
+
+Draw an edge with probability $w_ep_e/v$. The law $Q_k$ is the
+union of an independent null sample and $k$ independent such draws
+with replacement. The observer does not see the draws.
+Write $\widetilde Q_b$ for the mixture with a $\Poi(b)$ number of
+draws, and $\Phi$ for the standard normal distribution function.
+
+\begin{theorem}\label{lan}
+Under \eqref{third}, $v/\sigma\to\infty$ and $Z\Rightarrow N(0,1)$
+under $P$. If $k\sigma/v\to\tau$ and $b\sigma/v\to\tau$ for
+$0\le\tau<\infty$, either alternative $Q$ satisfies
+\begin{equation}\label{llr}
+ \log(dQ/dP)=\tau Z-\tau^2/2+o_P(1),\qquad
+ \TV(Q,P)\longrightarrow 2\Phi(\tau/2)-1 .
+\end{equation}
+Moreover $\TV(Q_k,\widetilde Q_b)\to0$. Drawing from the null
+conditional on the observed $X$ reconstructs either alternative
+up to $o(1)$ in total variation. In particular the law of $X$ gives
+the same limiting distance. If instead $k\sigma/v\to\infty$ or
+$b\sigma/v\to\infty$, the corresponding distance tends to one,
+even using only $X$.
+\end{theorem}
+
+For example, in a random graph let vertices of the hypergraph be
+potential graph edges, and hyperedges the distinct edge sets of
+copies of a fixed simple graph $F$ without isolated vertices and
+with at least two edges. Use unit weights and common probability $p$.
+Adding triangles to a random graph is also studied as a model of
+dependent noise by Bresler, Guo and Polyanskiy \cite{BGP}.
+The multiple-motif model of Javadi and Montanari \cite[Section 4]{JM}
+uses the same independent copies as the next corollary. Their
+Theorems 6 and 7 give sufficient conditions on either side of the
+testing problem. Here we compute the limiting distance throughout
+the critical window for a fixed motif. Wee and Mao \cite{WM} study
+a different prior with a matching constraint on graph vertices.
+We allow common graph vertices and common graph edges.
+
+\begin{corollary}\label{graph}
+In $G(n,p)$, with $0<p\le1-\delta_0$, put
+$M_F=\min_{J\subseteq F,\ |E(J)|>0} n^{|V(J)|}p^{|E(J)|}$.
+If $M_F\to\infty$, Theorem~\ref{lan} holds for the addition of
+independent uniform copies of $F$, with $v/\sigma\asymp\sqrt{M_F}$.
+\end{corollary}
+\begin{proof}
+For general weights set
+\[
+ D_*=\max_{\varnothing\ne A\subseteq e,\ e\in\cH}
+                   \sum_{f\supseteq A} w_f p_{f\setminus A},
+ \qquad R=\sum_{e\sim f}w_ew_f p_{e\cup f}.
+\]
+Then $(1-p_*)R\le\sigma^2\le R$ by the covariance formula.
+For each first pair in \eqref{third} group the third edge by its
+intersection with the union. Thus $T\le 2^{2r} R D_*$ and
+$D_*=o(\sigma)$ suffices. For graph copies, specifying edges
+forming $J$ fixes $|V(J)|$ graph vertices, up to boundedly many
+choices, ignoring isolated vertices. This gives $D_*=O_F(v/M_F)$
+and $R=O_F(v^2/M_F)$ by the same grouping. Glue two copies along
+a minimizer $J$ with no isolated vertices, keeping the other vertices
+distinct. There are $\asymp_F n^{2|V(F)|-|V(J)|}$ such ordered pairs,
+and their joint probabilities are at least $p^{2|E(F)|-|E(J)|}$.
+This proves the matching lower bound, including the diagonal case.
+\end{proof}
+The null normality criterion for these graph counts is classical
+\cite{Ruc}. The additional conclusions concern the likelihood,
+the sharp testing distance and replacement of the number of draws.
+
+For instance with fixed $p\in(0,1)$ and $r=|E(F)|$, the projection
+of $X-v$ onto centred individual graph edges is
+$rv(J-\E J)/(\binom n2 p)$, where $J$ is the graph edge count.
+By symmetry all first-order coefficients coincide. Higher orders
+in the product expansion contribute $O_F(v^2/n^3)$ to the variance
+for fixed $p$, since two distinct shared graph edges specify at
+least three common graph vertices. More explicitly the covariance
+remaining for each pair after projection vanishes for zero or one
+shared edge and is bounded otherwise. Thus if $k/n\to s\ge0$,
+the limiting distance is
+\[
+              2\Phi\left(sr\sqrt{(1-p)/(2p)}\right)-1 .
+\]
+The edge count alone attains it by the truncation argument below.
+
+\subsection{Three estimates under the null}
+
+Let $u_e=w_e H_e$, $d_e=\sum_{f\sim e}u_f$, and put
+\[
+ q_{ef}=1-p_{e\cap f},\qquad
+ B=\sum_{e\sim f} q_{ef}u_eu_f,\qquad C=\sum_e u_e d_e^2.
+\]
+Then $\E B=\sigma^2$, $\E C=T$, and the pair sum without conflict factors
+$B_0=\sum_e u_e d_e$ has expectation $R\le\sigma^2/\delta_0$.
+By Cauchy--Schwarz,
+$R^2\le vT$, so $v/\sigma\to\infty$. We will use
+\begin{equation}\label{null}
+ X/v\to1,\qquad B/\sigma^2\to1,\qquad C/\sigma^3\to0
+                     \quad\text{in probability}.
+\end{equation}
+Only the middle assertion requires proof. Delete from $B$ all terms
+$q_{ef}u_eu_f$ for which $d_e$ or $d_f$ exceeds $a\sigma$, obtaining
+$B_a$. The expected loss is at most $2T/(a\sigma)$. In $\E B_a^2$
+pairs of terms with disjoint vertex unions contribute at most $\sigma^4$
+by dropping the cutoffs before using independence. For each retained
+$(e,f)$, the total retained weight of second pairs touching its union
+is at most $2a\sigma(d_e+d_f)\le4a^2\sigma^2$. Hence
+$\E B_a^2\le\sigma^4+4a^2\sigma^2 R$. Take $a\to0$ sufficiently slowly.
+This proves even $L^1$ convergence for $B/\sigma^2$.
+
+For completeness we prove the normal limit. Put
+$Y_e=w_e(H_e-p_e)/\sigma$ and $\phi(t)=\E e^{itZ}$.
+For an edge or pair of edges write $N_e$ or $N_{ef}$ for the sum
+of $Y_g$ over all edges meeting its union. Since $Y_e$ is centred
+and independent of $Z-N_e$, Taylor expansion with remainder gives
+\[
+ \E Z e^{itZ}=it\sum_{e\sim f}\E Y_eY_f e^{itZ}
+                          +O(t^2 T/\sigma^3).
+\]
+Indeed $\E|Y_eY_fY_g|\le8w_ew_fw_g p_{e\cup f\cup g}/\sigma^3$
+by expansion. Replace $Z$ in each summand by $Z-N_{ef}$ and
+factor by independence. Replacing the resulting characteristic
+function by $\phi(t)$ costs the same order after multiplication
+by $t$. Both errors sum over $e\sim f$ and $g$ meeting $e$ or $f$,
+and the product of the separate absolute moments obeys the same
+bound. As $\sum_{e\sim f}\E Y_eY_f=1$, we obtain
+$\phi'(t)+t\phi(t)=O(t^2 T/\sigma^3)$. Integration on compact
+intervals gives the asserted normal limit.
+
+\subsection{Survival of a list of candidate edges}
+
+Fix $S$ with $X>0$ and draw labels independently with probabilities
+$u_e/X$. For each pair of draws with labels $e,f$ declare a conflict
+independently with probability $q_{ef}$, given the labels. Write
+$F_j$ for the probability of no conflict in $j$ draws. A pair conflicts
+with probability $B/X^2$, and one draw meets two others with
+probability $C/X^3$. The following bound also holds with arbitrary
+symmetric conflict probabilities in $[0,1]$ vanishing on disjoint
+pairs, using the corresponding $B$.
+Let $F(z)=\sum_{j\ge0}e^{-z}z^j F_j/j!$. Then
+\begin{equation}\label{void}
+ 0\le F(z)-\exp(-z^2B/(2X^2))\le z^3C/(2X^3)\quad(z\ge0).
+\end{equation}
+Indeed $F'(z)$ is minus the probability that the old list survives
+but one further draw conflicts with it. Let $b_f$ be the probability
+of survival when one extra copy of $f$ is appended to a Poisson
+list of mean $z$. Counting old draws that conflict with the new
+one on survival of the old list gives the first inclusion sum
+$z\sum_{e\sim f}q_{ef}u_eu_f b_f/X^2$. To see this, distinguish
+the conflicting old draw $f$ and shift the Poisson mass by one.
+The rest of the old list must survive together with $f$.
+Since $0\le F(z)-b_f\le z d_f/X$, the discrepancy from $zBF(z)/X^2$
+is at most $z^2 C/X^3$. The sum over unordered pairs of old draws
+met by the new one is at most $z^2 C/(2X^3)$ by the Poisson
+factorial moment. Consequently
+\[
+ 0\le F'(z)+zBF(z)/X^2\le 3z^2 C/(2X^3).
+\]
+Integrating with the nonnegative damping term gives \eqref{void}.
+For fixed $j$, coupling to the same infinite sequence with a random
+prefix length $J\sim\Poi(j)$ gives
+\[
+ |F_j-F(j)|\le \E\left|\binom J2-\binom j2\right|B/X^2
+               = O((j^{3/2}+j)B/X^2)
+\]
+by a union bound and Cauchy--Schwarz. Thus if $j\sigma/v\to\tau$
+then $F_j\to e^{-\tau^2/2}$ in null probability by \eqref{null}.
+
+\subsection{Proof of Theorem~\ref{lan}}
+
+Write $\E_S$ for expectation over the candidate labels above,
+$U$ for their union and $m_x$ for the number covering $x$.
+Forcing a fixed $U$ multiplies the null mass by
+$\mathbf1_{\{U\subseteq S\}}/p_U$. Summing over ordered draws gives
+\begin{equation}\label{fixed}
+ \frac{dQ_k}{dP}(S)=(X/v)^k\,\E_S W,\qquad
+ W=\frac{\prod_{i=1}^k p_{e_i}}{p_U}
+   =\prod_{x\in U}p_x^{m_x-1}.
+\end{equation}
+Use zero for the ratio when $X=0$ and $k>0$, and one for $k=0$.
+When no vertex is covered three times,
+$W=\prod_{i<j}p_{e_i\cap e_j}$, the conditional probability of
+survival. Both quantities are bounded by one. Hence
+\[
+ |\E_S W-F_k|\le\binom k3 C/X^3=o_P(1)
+\]
+for bounded $k\sigma/v$, since any violating triple has its first
+edge meeting both others. This also accounts for repetitions of a
+single label. Now $k\log(X/v)=\tau Z+o_P(1)$ gives the log expansion.
+
+Here are details of the experiment comparison. All likelihoods
+just obtained converge in law to $\exp(\tau G-\tau^2/2)$ with
+$G$ standard normal. Their expectations and the limiting expectation
+are one, so they are uniformly integrable. Truncating at a fixed
+level $A$, the likelihood differs from
+$\min(A,\exp(\tau Z-\tau^2/2))$ in $L^1(P)$ by an error vanishing
+as first the sequence and then $A$ tend to infinity.
+Consequently replacing it by its conditional expectation given
+$X$ costs $o(1)$ in $L^1(P)$. This is precisely null conditional
+resampling. Integrating the positive part of one minus the
+likelihood yields the stated normal distance. The test
+$Z>\tau/2$ attains it by the same truncation argument.
+
+Any two deterministic sequences of counts on this same scale
+have likelihoods differing by $o(1)$ in $L^1(P)$. This also
+applies to a Poisson mixture, since its count multiplied by
+$\sigma/v$ converges in probability to $\tau$. Indeed choose a
+shrinking interval about $\tau$ of probability tending to one
+and use a maximizing deterministic count in it. This proves all
+bounded-scale claims, including the log expansion for the mixture.
+For diverging scales, couple by adding more edges. The fixed
+threshold test for any finite positive parameter can only gain
+power since $X$ is increasing. For the mixture the count exceeds
+the comparison count with probability tending to one. Send the
+comparison parameter to infinity.
+
+\subsection{What the observer can recover}
+
+Let $L_e$ record insertion multiplicities for the Poisson alternative.
+For an observed set $S$, let $\mathcal B_S$ select complete edges
+independently with odds $b w_e/v$, selecting no other edge.
+Regard this as a law on multiplicities. Write $\mathcal M_S$
+for its conditioning on a matching, including the empty matching.
+
+\begin{theorem}\label{postlarge}
+Under the hypotheses of Theorem~\ref{lan} for $\widetilde Q_b$ with
+$\tau<\infty$, suppose $p_*\to0$ and $\sum_e w_e^2 p_e/\sigma^2\to\alpha$.
+Then $0\le\alpha\le1$ and, in alternative probability and in mean,
+\[
+ \TV(\mathcal L(L\mid S),\mathcal M_S)\to0,\qquad
+ \TV(\mathcal L(L\mid S),\mathcal B_S)
+                    \to 1-\exp(-(1-\alpha)\tau^2/2).
+\]
+For any finite instance in which $b\max_e w_e\le v$, the best
+probability of identifying the entire vector from $S$ is exactly
+$e^{-b}$. This inequality on the weights holds eventually if
+$D_*=o(\sigma)$ and $b\sigma/v$ stays bounded.
+\end{theorem}
+\begin{proof}
+Relative to no insertions, the posterior weight of a feasible
+vector $l$ with union $U$ is
+\[
+ \prod_e\frac{(bw_e/v)^{l_e}}{l_e!}\,
+                   \frac{\prod_e p_e^{l_e}}{p_U}.
+\]
+The fraction is at most one and equals one on matchings. This gives
+the optimal success claim by choosing the all-zero vector, and
+identifies the posterior conditional on a matching. The mean cost
+of conditioning equals the prior probability of a collision,
+at most $b^2\sum_{e\sim f}w_ew_fp_ep_f/(2v^2)\le b^2p_*R/(2v^2)=o(1)$.
+
+To evaluate $\mathcal B_S(\text{matching})$, take independent
+Poisson counts with means $t u_e$, $t=b/v$. Given no repeated
+label these have law $\mathcal B_S$. Hence the required probability
+is
+\[
+ \frac{F_0^*(tX)}{\prod_e e^{-tu_e}(1+tu_e)} .
+\]
+Here $F_0^*$ denotes $F$ with conflict certain at every intersection.
+Since $B\le B_0\le B/(1-p_*)$, \eqref{void} implies that
+under $P$ the numerator tends to $e^{-\tau^2/2}$.
+Put $A=\sum_e u_e^2$. Then $A/\sigma^2\to\alpha$ in probability.
+Indeed $A\le B_0$ gives the range of $\alpha$ in the limit, and
+the truncation proof of \eqref{null} applies to diagonal pairs
+alone, using $(\E A)^2$ for the disjoint contribution.
+Since $\sum_e u_e^3\le C$, the log denominator is
+$-t^2 A/2+O(t^3 C)$. The limits transfer to the alternative by
+uniform integrability of its likelihood. The distance from a law
+to its conditioning is the probability discarded. The triangle
+inequality and boundedness complete the proof.
+\end{proof}
+
+\paragraph{Triple systems revisited.}
+For unit weights on a Steiner triple system put $p=uN^{-\beta}$,
+$0<\beta<2/3$. Then $v=N(N-1)p^3/6$ and
+\[
+ \sigma^2/v=1-p^3+3(N-3)p^2(1-p)/2.
+\]
+Here $D_*=O(1+Np^2)=o(\sigma)$, so the two theorems apply even
+when the expected number of overlapping pairs diverges.
+At $\beta=1/2$, $\alpha=(1+3u^2/2)^{-1}$. Above this exponent
+$\alpha=1$, and below it $\alpha=0$. For any fixed $\tau>0$
+the independent posterior approximation therefore fails already
+at equality, while $X$ retains the entire limiting testing distance.
+The normalization uses the Boolean probability $p$, and the draw
+mean is scaled by $v/\sigma$.
+
+\section{The cost of fixing the sample size}\label{slice}
+
+Use common $p=m/N\le1-\delta_0$, $m\to\infty$ on $N$ vertices, retaining
+the independent-model definitions of $v,\sigma$ and $T$. Under
+$P_m$ the observation is a uniform $m$-subset. Under $Q_{m,k}$
+first draw $k$ edges independently with the same weights as above,
+then take a uniform $m$-subset containing their union. In particular
+the result always has exactly $m$ vertices. Define
+\[
+             \xi_n=\frac{rv\sqrt{1-p}}{\sqrt m\,\sigma}.
+\]
+
+\begin{theorem}\label{sliceT}
+Assume \eqref{third}, $\xi_n\to\xi$ and $k\sigma/v\to\tau<\infty$.
+Then $0\le\xi\le1$, $rk=O(\sqrt m)$, and with $I=1-\xi^2$,
+\[
+ Z\ \xrightarrow[P_m]{\mathrm{law}}\ N(0,I),\qquad
+ \log\frac{dQ_{m,k}}{dP_m}=\tau Z-\tau^2 I/2+o_{P_m}(1),\qquad
+ \TV(Q_{m,k},P_m)\to 2\Phi(\tau\sqrt I/2)-1 .
+\]
+The result includes $I=0$, interpreted as a point mass. The
+statistic $X$ again permits null conditional resampling with
+$o(1)$ total variation error. In the independent experiment with
+$k$ draws, observing just the sample size gives limiting distance
+$2\Phi(\tau\xi/2)-1$.
+\end{theorem}
+
+\begin{proof}
+For the independent size $J$, $\operatorname{Cov}(X,J)=r(1-p)v$.
+Cauchy--Schwarz yields $\xi_n^2\le1$ and the size bound.
+Take a uniform permutation independent of $J\sim\operatorname{Bin}(N,p)$.
+Use $X_j$ for the weighted count on its first $j$ positions.
+For each fixed $K$, uniformly for $|j-m|\le K\sqrt m$,
+\begin{align*}
+ \E(X_j-X_m)&=rv(j-m)/m+O_{K,r}(v/m),\\
+ \operatorname{Var}(X_j-X_m)&=o(\sigma^2).
+\end{align*}
+For the first equation expand $(j)_r/(N)_r$ with falling
+factorials. For the second, put $l=\min(j,m)$, $s=\max(j,m)$.
+The increment in absolute value counts edges completed by time $s$
+but not by $l$. A pair of intersecting edges contributes at most
+$O_{K,r}(m^{-1/2})p_{e\cup f}$ before weights, since the union
+must be in the first $s$ and hit the intermediate interval.
+For disjoint edges the joint increment probability is at most
+$(N)_r^2/(N)_{2r}$ times the product of marginal probabilities.
+Indeed prescribe the positions by the two classes $[1,l]$ and
+$[l+1,s]$. Each joint falling factorial in the numerator is at
+most the product of the separate ones. Thus disjoint covariances
+sum to at most $O_r(1/N)(\E|X_j-X_m|)^2=O_{K,r}(\sigma^2/N)$.
+
+Consequently
+\[
+ (X_J-v)/\sigma=(X_m-v)/\sigma+\xi_n(J-m)/\sqrt{m(1-p)}+o_P(1).
+\]
+Use independence of $X_m$ and $J$, the binomial normal limit and
+Theorem~\ref{lan}. Dividing characteristic functions by the
+nonvanishing limiting factor gives the claimed null law.
+
+The limits \eqref{null} hold on the slice as well. For $B$ its
+expectation changes by a relative $O_r(1/m)$ since all terms
+involve at most $2r$ sites. For the second moment of the truncated
+sum on disjoint unions, drop the cutoffs and use
+$(m)_d/(N)_d\le p^d$, giving the same upper bound $\sigma^4$.
+The bound on $\E C$ also persists. With $d=|U|$ the likelihood is
+\[
+ (X/v)^k \E_S\left[ W\frac{p^d(N)_d}{(m)_d}\right].
+\]
+Indeed forcing a union contributes $(N)_d/(m)_d$ on containment.
+Uniformly for $d\le rk=O(\sqrt m)$, the log of the extra factor is
+$(1-p)d^2/(2m)+o(1)$ by expanding the falling factorials. Replacing
+$d$ by $rk$ in this factor costs $o_{P_m}(1)$ inside the expectation.
+The exponential stays bounded, the log changes by at most
+$O((rk-d)/\sqrt m)+o(1)$, and
+$\E_S(rk-d)\le r\binom k2 B_0/X^2=O_{P_m}(1)$.
+The replacement adds $\tau^2\xi^2/2+o(1)$ to the log likelihood
+relative to the expansion in \eqref{fixed}. The same truncation
+argument gives the distance and reconstruction claims.
+
+Finally under the independent planting prior,
+$\E(rk-d)\le r\binom k2 R/v^2=O(1)$. Given $d$, the final size
+has law $d+\operatorname{Bin}(N-d,p)$. Its likelihood relative
+to $J$ at $j$ is $(j)_d/((N)_d p^d)$, increasing in $j$,
+so the mixture also has increasing likelihood. Thus the distance
+is the maximum difference of upper tails. After centring at $m$
+and scaling by $\sqrt{m(1-p)}$, the distribution functions
+converge uniformly to normals of unit variance with means
+$\tau\xi$ and zero, since $d=rk+O_P(1)$. This proves the last claim.
+\end{proof}
+
+\subsection{The scale after removing the sample size}\label{next}
+
+The case $\xi_n\to1$ can conceal a second testing scale.
+For the same fixed-size experiment, define
+\[
+ b_1=rv/m,\qquad s^2=\operatorname{Var}_P(X-b_1J)
+      =\sigma^2-r^2(1-p)v^2/m,\qquad a=v/s .
+\]
+The variance here uses independent vertices. Assume $s>0$.
+Projection in random graph counts has a substantial history,
+including Janson's treatment of the two sampling models \cite{Jan}.
+The issue here is to approximate the likelihood after cancellation
+of two terms that can both diverge.
+
+\begin{theorem}\label{nextT}
+Suppose $m\to\infty$, $p=m/N\le1-\delta_0$ and
+\begin{equation}\label{rescond}
+                            T=o(s^3).
+\end{equation}
+Then $a\to\infty$ and $a=o(m^{2/3})$. If $k/a\to\tau<\infty$,
+then under $P_m$,
+\begin{equation}\label{reslan}
+ Z_*=(X-v)/s\Rightarrow N(0,1),\qquad
+ \log(dQ_{m,k}/dP_m)=\tau Z_*-\tau^2/2+o_{P_m}(1).
+\end{equation}
+Consequently $\TV(Q_{m,k},P_m)\to2\Phi(\tau/2)-1$, also
+when observing only $X$. Null conditional resampling given $X$
+costs $o(1)$ in total variation.
+\end{theorem}
+
+The following estimate concerns the actual weight $W$ in
+\eqref{fixed}. An additive estimate for $\E_S W$ is insufficient
+when this expectation tends to zero.
+
+\begin{lemma}\label{loglem}
+Fix a candidate distribution $u_e/X$ and write
+$\beta=B/X^2$, $\beta_0=B_0/X^2$, $\gamma=C/X^3$.
+Let $A_j=\E_S W_j$, with $W_j$ the weight in \eqref{fixed}
+for $j$ draws. For $k\beta_0\le1/4$,
+\[
+ \left|\log A_k+\binom k2\beta\right|\le 12k^3\gamma,\qquad
+ \frac{\E_S[W_k(rk-|U|)]}{A_k}
+                         \le 4r\binom k2\beta_0 .
+\]
+\end{lemma}
+\begin{proof}
+Write $h_j=1-A_{j+1}/A_j$. Given the old union $U_j$ and new
+label $e$, the relative loss is $1-p_{e\cap U_j}$. It is the
+probability that at least one old label meets an independently
+marked point of $e$, marking $x$ with probability $1-p_x$.
+The first inclusion sum is $\sum_{i\le j}q_{e e_i}$. Omitting an
+old draw only increases $W_j$, so $A_j h_j\le j\beta A_{j-1}$.
+Starting from $h_0=0$, induction gives $h_j\le 2j\beta$ for $j<k$.
+
+For $2\le j<k$ the two-sided estimate is
+\begin{equation}\label{ratio}
+ 0\le j\beta A_{j-1}-A_j h_j
+                  \le 3\binom j2\gamma A_{j-2}.
+\end{equation}
+Indeed, in the first sum the excess from omitting old draw $i$
+is bounded by requiring that it meet both the new draw and another
+old draw $l$. Drop both $i,l$ from the weight of the remaining list.
+Each ordered pair costs at most $\gamma A_{j-2}$. The second
+inclusion sum requires the new draw to meet both $i,l$ and costs
+at most $\gamma A_{j-2}$ per unordered pair. This proves \eqref{ratio}.
+Now $h_1=\beta$, $A_{j-2}/A_j\le4$ and $\beta^2\le\beta_0^2\le\gamma$.
+Using $A_{j-1}/A_j-1\le4j\beta$ gives
+$|h_j-j\beta|\le 6j^2\gamma$ for $1\le j<k$.
+Sum $|\log(1-h_j)+h_j|\le h_j^2$ to obtain the first bound.
+For the second bound, $rk-|U|$ is at most $r$ times the number of
+intersecting pairs of draws. Omit each such pair from the weight,
+at cost at most $\beta_0 A_{k-2}$ before division by $A_k$.
+The cases $k=0,1$ are immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nextT}]
+Write $D=R/s^2$. Since $s^2\le R$, $R^2\le vT$ and
+$R\ge r^2(1-p)v^2/m$, we have
+\begin{equation}\label{budget}
+ 1\le D,\quad D^2=o(a),\quad a^2/m=O(D),\quad
+ a^3/m^2=o(1),\quad D=o(m^{1/3}).
+\end{equation}
+
+\paragraph{Normality at the residual scale.}
+Apply the characteristic function argument of Section~\ref{dense}
+to $X-b_1 J$, adding singletons of weight $-b_1$. That argument
+uses absolute weights in the triple bound and only requires that
+indicators on disjoint vertex sets be independent. The enlarged
+absolute triple sum is $O_r(T+b_1^2v+b_1R+mb_1^3)=O_{r,\delta_0}(T)$.
+To see this, for an original centre $e$ the enlarged active
+neighbour sum is at most $d_e+rb_1$. For a singleton centre $x$
+it is at most $b_1+\sum_{e\ni x}u_e$. Sum the squares against the
+active absolute weight of the centre and use
+$\sum_x(\sum_{e\ni x}u_e)^2\le r B_0$.
+Finally $b_1=O_{r,\delta_0}(R/v)$.
+Thus $(X-v-b_1(J-m))/s$ is asymptotically standard normal.
+In the permutation argument of Theorem~\ref{sliceT} the mean error
+is $O(v/m)=o(s)$ and the increment variance is
+$O_{K,r}(R/\sqrt m+v^2/(mN))=o(s^2)$ by \eqref{budget}.
+For the random size $J$, restrict first to $|J-m|\le K\sqrt m$,
+then let $K$ grow. This gives the null limit on the slice.
+
+\paragraph{A more precise pair estimate.}
+We need $B=\sigma^2+o_{P_m}(s^2)$, including when $s/\sigma\to0$.
+First work under independent sampling. For nonempty $A$ put
+$L_A=\sum_{e\supseteq A}u_e$. By inclusion-exclusion
+\[
+ B=\sum_{1\le |A|\le r}(-1)^{|A|+1}(1-p)^{|A|}L_A^2 .
+\]
+Let $B'$ replace every $L_A$ by $\min(L_A,s)$.
+The expected absolute cost is at most
+$s^{-1}\sum_A\E L_A^3\le 2^r T/s=o(s^2)$.
+On deleting site $x$ the change of $B'$ in modulus is at most
+\[
+ 2^{r+1}\sum_{e\ni x}u_e\min(d_e,s).
+\]
+Indeed each lost $u_e$ enters at most $2^r$ terms and $L_A\le d_e$
+for $\varnothing\ne A\subseteq e$. The square of this sum without
+its prefactor is at most
+$s L_{\{x\}}\sum_{e\ni x}u_e d_e\le s\sum_{e\ni x}u_e d_e^2$.
+By the product variance inequality, the variance is bounded by
+the sum of the mean squared deletion changes. This follows by
+summing the one-coordinate conditional variances, each bounded
+by the deletion cost. Hence $\operatorname{Var} B'=O_r(sT)=o(s^4)$.
+
+To return to the slice, couple with independent samples of
+probabilities $p_\pm=p(1\pm K/\sqrt m)$ by common uniform ranks.
+With probability at least $1-O(K^{-2})$ they bracket the slice.
+The original $B$ is increasing, with coefficients still evaluated
+at $p$. The expected difference of the two bracket values is
+$O_{K,r}(R/\sqrt m)=o(s^2)$ by expanding over pairs. First fix $K$
+and then let it grow. This proves the required estimate.
+Also $C=o_{P_m}(s^3)$ since $\E_{P_m}C\le T$, and
+$B_0=O_{P_m}(R)$.
+
+\paragraph{Cancellation in the likelihood.}
+Here $X/v=1+O_{P_m}(1/a)$. The hypothesis of
+Lemma~\ref{loglem} holds with high probability since
+$k\beta_0=O_{P_m}(D/a)=o_{P_m}(1)$. Its error
+$k^3\gamma=o_{P_m}(1)$. In the quadratic term, replacing $B$ by
+$\sigma^2$, $X$ by $v$, and $k(k-1)$ by $k^2$ costs $o_{P_m}(1)$
+by the pair estimate and $D/a\to0$. Thus
+\[
+                   \log A_k=-k^2\sigma^2/(2v^2)+o_{P_m}(1).
+\]
+For $d=|U|$ put $g(d)=p^d(N)_d/(m)_d$. Its log is increasing
+with increments $O_r(k/m)$ for $d\le rk$, and
+$\log g(rk)=(1-p)r^2 k^2/(2m)+o(1)$ by $k^3/m^2=o(1)$.
+Under the normalized weight $W_k/A_k$, replacing $g(d)/g(rk)$
+by one costs at most $O_r(k^3\beta_0/m)=O_{P_m}(aD/m)=o_{P_m}(1)$,
+using \eqref{budget} and the second bound in Lemma~\ref{loglem}.
+Taking logs of the slice likelihood of Theorem~\ref{sliceT} now gives
+\[
+ k\log(X/v)-\frac{k^2}{2v^2}
+             \left(\sigma^2-\frac{r^2(1-p)v^2}{m}\right)
+                    +o_{P_m}(1).
+\]
+This proves \eqref{reslan}. The remaining claims follow by the
+same likelihood truncation as in Theorem~\ref{lan}.
+\end{proof}
+
+\subsection{Beyond linear hypergraphs}\label{shared}
+
+We give conditions for the entire testing curve on a fixed slice.
+They allow arbitrary intersection sizes and unequal degrees.
+Keep the nonnegative weights, set $M=\sum_e w_e$ and define
+\[
+ d_A=\sum_{e\supseteq A} w_e,\qquad d=rM/N,\qquad
+ D_x=d_{\{x\}}/d,\qquad V=N^{-1}\sum_x(D_x-1)^2 .
+\]
+Write $\lambda=dp^{r-1}=rv/m$, $\chi=s^2/v$ and
+\[
+ h_A=d_A p^{r-|A|},\qquad
+ \kappa=\max_{2\le |A|\le r} h_A,\qquad
+ H=\frac1M\sum_e w_e\sum_{\substack{A\subseteq e\\|A|\ge2}}h_A.
+\]
+In particular $\kappa$ bounds every $w_e$. Expanding the products
+in centred independent vertex indicators and subtracting the
+projection onto $J$ gives the identity
+\begin{equation}\label{splitchi}
+ \chi=r(1-p)\lambda V+
+ \frac1M\sum_e w_e\sum_{\substack{A\subseteq e\\|A|\ge2}}
+                  (1-p)^{|A|} h_A .
+\end{equation}
+Indeed the coefficient at $A$ before projection is $h_A$ and the
+squared norm of its centred monomial is $(p(1-p))^{|A|}$.
+For singletons the residual coefficient is $\lambda(D_x-1)$.
+Thus $\chi\asymp_r \lambda V+H$ when $p\to0$.
+
+\begin{theorem}\label{sharedT}
+Suppose $p=m/N\to0$, $m\to\infty$, $s>0$ and
+\begin{equation}\label{balanced}
+ \max_x D_x=O(1),\qquad \kappa=O(\chi),\qquad
+ a=\sqrt{v/\chi}\to\infty,\qquad (\lambda/\chi)^3=o(m).
+\end{equation}
+For $0\le k\le\lfloor m/r\rfloor$, if $k/a\to\tau\in[0,\infty]$,
+then
+\[
+        \TV(Q_{m,k},P_m)\longrightarrow 2\Phi(\tau/2)-1 .
+\]
+For finite $\tau$ the likelihood and reconstruction conclusions
+of Theorem~\ref{nextT} hold. For $\tau=\infty$ the count $X$
+alone separates the laws if $k/a^2=O(1)$, or if the weights are
+one and $\chi=O(1+\lambda)$. In general another test using subsets
+of edges is available when $k/a^2\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Here $D_*=O(\lambda+\chi)$ and $R=O(v D_*)$, by grouping by the
+intersection with the first edge. Hence
+\[
+       T/s^3=O((1+\lambda/\chi)^2/a)=o(1),
+\]
+since $a^2=m\lambda/(r\chi)$. This proves all bounded-scale claims.
+Suppose now $k/a\to\infty$. Pass to subsequences so that
+$\theta=k/a^2$ is either bounded or tends to infinity.
+Monotonicity of the testing distance in $k$ on a fixed slice
+is not needed.
+
+\paragraph{Large numbers of draws.}
+If $\theta\to\infty$, then $\lambda/\chi\to0$ by $rk\le m$.
+In particular $H\ge\chi/2$ eventually by \eqref{splitchi}.
+Call a subset $A$ of size at least two heavy if
+$h_A\ge 2^{-r-2}\chi$. Under $P_m$ the expected number of
+complete heavy subsets is $O(a^2)$, since
+$\sum_{2\le|A|\le r}h_Ap^{|A|}\le 2^r v$.
+A draw contains a heavy subset with probability bounded away
+from zero by $H\ge\chi/2$ and $\kappa=O(\chi)$. Assign one such
+subset deterministically whenever possible. The probability of
+any specified assignment is $O(1/N)$ by the degree bound.
+The expected number of repeated pairs is $O(k^2/N)=o(k)$.
+Thus with high probability the alternative contains at least
+a constant times $k$ distinct complete heavy subsets, proving
+separation. With unit weights and $\chi=O(1+\lambda)$ we have
+$\chi=O(1)$ in this case, so $k/v\to\infty$. Counting just the
+distinct drawn edges gives separation by $X$ as well.
+
+\paragraph{Calibrating an independent experiment.}
+For the rest of the proof let $\theta=O(1)$.
+Take a Poisson number of draws with mean $k$, independently
+of a background with vertex probability $q$. Thus each edge
+activates independently with probability $t_e=1-e^{-kw_e/M}$.
+Choose $q$ so the expected final size is $m$. With $\epsilon=rk/m$
+and an overbar denoting uniform vertex averages,
+\begin{equation}\label{calib}
+ 1-q=\frac{1-p}{\overline{\exp(-\epsilon pD)}},\qquad
+ z_x=1-(1-q)e^{-\epsilon pD_x},\qquad \bar z=p.
+\end{equation}
+Here $z_x$ are the marginal probabilities in the union $S'$.
+We have $0\le q\le p$ by Jensen's inequality and $\epsilon\le1$.
+Write $b(D_x)=z_x/p$. On the bounded degree range,
+$b'=\epsilon(1-q)e^{-\epsilon pD}$ lies between
+$\epsilon(1-O(p))$ and $\epsilon$.
+
+We will use a local bound also for a Poisson mean
+$k'=k+O_K(\sqrt k)$ and a background $q'=q+O_K(\sqrt m/N)$,
+truncated at zero if necessary. Denote the resulting marginals
+by $z'_x$. Then
+\[
+ z'_x=O_K(p),\qquad \max_x|z'_x-z_x|=O_K(p/\sqrt m).
+\]
+For a fixed set $A$ with $|A|\le 2r$ in such a union $S$,
+\begin{equation}\label{loc}
+ 0\le\Pr(A\subseteq S)-\prod_{x\in A}z'_x
+                     \le O_K(\theta p^{|A|}).
+\end{equation}
+For the lower bound, splitting a common activation into independent
+copies for its sites can only decrease coverage probability.
+Condition on every other variable. If $j$ sites still need this
+activation, the probabilities for $j\ge1$ are $t$ and $t^j$.
+For an upper bound, the probability of covering $A$ without a
+single activation supplying two of its sites is at most
+$\prod z'_x$, by using only the independent sources meeting $A$
+at one site. For outcomes with a multiple supplier, assign a
+supplier to each site, requiring one to supply at least two.
+For any block $B$ of at least two sites the sum of possible
+activation probabilities is at most
+\[
+              (k'/M)d_B=O(\theta p^{|B|}).
+\]
+For singletons the corresponding sum, including the background,
+is $O_K(p)$. Sum the products over the boundedly many partitions
+of $A$, using different sources for different blocks.
+This proves \eqref{loc} since $\theta$ is bounded. In particular the $O_K(p^{|A|})$ upper bound still holds with
+some activations removed or split into independent copies for sites.
+
+\paragraph{The mean increment.}
+We show that at the calibrated parameters
+\begin{equation}\label{gain}
+                     \E X(S')-v\ \ge\ c k\chi
+\end{equation}
+for some fixed $c>0$ eventually.
+First the product of the marginals already gives
+\[
+ \frac1M\sum_e w_e\prod_{x\in e} b(D_x)
+  \ \ge\ \exp\{r\,\overline{D\log b(D)}\}
+  \ \ge\ 1+c_1\epsilon V .
+\]
+For the last inequality, write the exponent divided by $r$ as
+$\overline{b\log b}+\operatorname{Cov}(D-b,\log b)$ under uniform
+vertex sampling. The first term is at least a constant times
+$\operatorname{Var}(b)\ge c_2\epsilon^2 V$ by convexity on a bounded
+interval and $\bar b=1$. The covariance is at least
+$c_3(1-\epsilon)\epsilon V$ by the derivative bounds and the
+two-copy covariance identity. All marginals are positive since
+$e^{-p}>1-p$. This proves a gain of order at least $k\lambda V$.
+
+It remains to consider subsequences with $\lambda V/\chi\to0$,
+since otherwise the preceding argument suffices along any subsequence
+where this ratio stays bounded below. Then $H\sim\chi$.
+Call an edge good if all its marginals are at least $p/2$.
+The weight fraction of bad edges is $O(\epsilon^2 V)=o(1)$,
+by $\operatorname{Var}(b)\le\epsilon^2 V$, the bounded degrees,
+and $\epsilon\chi/\lambda=\theta$. Consequently good edges
+account for $(1-o(1))H$, since $\kappa=O(\chi)$.
+
+For each good edge $e$, start with split activations and restore
+one shared variable at a time. Restoring label $f$ with
+$B=e\cap f$, $|B|\ge2$, raises its coverage probability by at
+least $c_4 t_f p^{r-|B|}$. Indeed, excluding the variable being
+restored, the complement $e\setminus B$ is covered with probability
+at least $(p/2)^{r-|B|}$ by the splitting argument. The probability
+of this event together with any site of $B$ already covered is
+$O(p^{r-|B|+1})$ by the local bound. On the remaining event the
+increase is $t_f-t_f^{|B|}\ge t_f/2$, as $kw_f/M=O(p)$ uniformly.
+Finally
+\[
+ \sum_{f:|e\cap f|\ge2}w_f p^{r-|e\cap f|}
+   \ge 2^{-r}\sum_{\substack{A\subseteq e\\ |A|\ge2}} h_A .
+\]
+This follows by summing first over subsets of the intersection.
+Since $t_f\sim kw_f/M$ uniformly at positive weights, summing the
+increases gives order at least $kH$. This proves \eqref{gain}.
+
+\paragraph{Fluctuations after projecting out size.}
+For $S$ at any of the perturbed parameters in \eqref{loc} put
+\[
+ G_x(S)=\sum_{e\ni x} w_e\mathbf1_{\{e\setminus\{x\}\subseteq S\}},
+ \qquad Y(S)=X(S)-\lambda(|S|-m).
+\]
+We claim
+\begin{equation}\label{gradnew}
+             \frac1N\sum_x\E(G_x(S)-\lambda)^2=O_K(\lambda\chi).
+\end{equation}
+In the product model with marginals $z'_x$ the variance of $G_x$
+is $O_K(\lambda\kappa)$. In fact for fixed $e\ni x$ only those
+$f\ni x$ meeting $e$ outside $x$ contribute. Grouping by $f\cap e$
+bounds $\sum_f w_f p^{|f\setminus e|}$ over these terms by
+$2^r\kappa$. Multiply by $O_K(p^{r-1})w_e$ and sum over $e$.
+For the actual variance apply \eqref{loc} to each union of two
+sets with $x$ removed. This adds at most
+$O_K(\theta(\lambda^2+\lambda\kappa))=O_K(\lambda\chi)$,
+since $\theta\lambda\le\chi$.
+
+For the mean, replacing the joint probabilities by products
+costs $O_K(\theta\lambda)$ per vertex. Replacing the products
+by $p^{r-1}$ costs at most a constant times
+\[
+ \lambda m^{-1/2}+p^{r-1}\sum_{e\ni x}w_e
+                       \sum_{y\in e}|b(D_y)-1| .
+\]
+The mean square of the second term over $x$ is $O(\lambda^2 V)$
+by Cauchy--Schwarz and the degree bound applied twice. The product
+mean at $p$ is $\lambda D_x$. These estimates prove \eqref{gradnew}
+using $\lambda V=O(\chi)$ and $\lambda/m=O(\chi)$.
+
+For a forced edge $f$ and $x\in f$ the effect on $G_x$ of forcing
+the other endpoints is at most
+\[
+ K_{xf}(S)=\sum_{\substack{e\ni x\\ |e\cap f|\ge2}}w_e
+                  \mathbf1_{\{e\setminus f\subseteq S\}} .
+\]
+We have $\E K_{xf}^2=O_K(\kappa^2)$ uniformly. Apply \eqref{loc}
+to the union of the two remainders. For the first edge $e$ sum
+$w_ep^{|e\setminus f|}$ by intersection with $f$. For the second
+edge group by intersection with $e\cup f$. Each group fixes at
+least two sites and costs at most $\kappa$, with at most $2^{2r}$
+groups. This proves the bound, also when a remainder is empty.
+
+The product variance inequality on background and activation bits
+at the calibrated parameters now gives
+\[
+   \operatorname{Var}Y(S')=O(m\lambda\chi+
+               k(\lambda\chi+\kappa^2))=O(v\chi).
+\]
+For a background change use $|G_x-\lambda|$. For activation of
+$f$ add its sites one by one, with cost at most
+$|G_x(S')-\lambda|+K_{xf}(S')$ per site, valid for either
+original state of the activation bit. The sum of activation
+probabilities incident to $x$ is $O(k/N)$, and $k\chi/v$ is
+bounded. Together with \eqref{gain} this gives
+$Y(S')\ge v+c k\chi/2$ with high probability, because
+$\sqrt{v\chi}/(k\chi)=a/k\to0$.
+
+\paragraph{Fixing the number of draws.}
+Take a uniform mark at each vertex and an independent sequence of
+edge labels with probabilities $w_e/M$. Use the first $k$ labels
+and the background of marks at most $q$ to form $S''$.
+Bracket both $k$ and the Poisson count for $S'$ by counts at times
+$k\pm K\sqrt k$ of a common rate-one Poisson process. This succeeds
+except with probability $O(K^{-2})$.
+The expected difference of the two outer $X$ values is
+$O_K(\sqrt k(\lambda+\kappa))$. Indeed with $q$ fixed, the
+derivative in Poisson time is the expected increment from one
+more label. Sum over its sites, using $\E G_x=O_K(\lambda)$
+by \eqref{loc} and $\E K_{xf}=O_K(\kappa)$.
+The expected size difference is $O_K(\sqrt k)$.
+By monotonicity of $X$ and size separately,
+\[
+ |Y(S'')-Y(S')|=O_P(\sqrt k(\lambda+\chi))=o_P(k\chi),
+\]
+since $(\lambda/\chi)^2=o(a)$ and $a=o(k)$.
+Also $\big||S''|-m\big|=O_P(\sqrt m)$ by the product variance
+bound for size at the calibrated parameters.
+
+\paragraph{Fixing the final size.}
+Let $U$ be the first $k$ labels' union. Order its complement by
+increasing marks, and let $V_j$ be $U$ plus the first $j-|U|$
+of these sites. Then $V_m$ has law $Q_{m,k}$ and $S''=V_{|S''|}$.
+For each fixed $K$,
+\begin{equation}\label{gradwindow}
+ \max_{\substack{j\ge|U|\\ |j-m|\le K\sqrt m}}
+ \frac1N\sum_x |G_x(V_j)-\lambda|=O_P(\sqrt{\lambda\chi}).
+\end{equation}
+Indeed take large fixed $H_1>K+1$. Use Poisson counts at times
+$k\pm H_1\sqrt k$ and backgrounds
+$\max(0,q-H_1\sqrt m/N)$ and $q+H_1\sqrt m/N$.
+The counts bracket $k$ except with probability $O(H_1^{-2})$.
+For exactly $k$ labels and threshold $q'$ the expected size is
+\[
+ \sum_x[1-(1-q')(1-d_{\{x\}}/M)^k]
+     =m+N(q'-q)(1+O(p))+O(k/N).
+\]
+This follows from \eqref{calib} and $d_{\{x\}}/M=O(1/N)$.
+The variance is $O(m)$ by independent resampling of the $k$
+labels and background bits. Thus the outer samples bracket all
+$V_j$ in \eqref{gradwindow} with arbitrarily high probability
+as $H_1$ grows. If the lower threshold is zero the lower sample
+is contained in $U$ on the count bracketing event.
+Use \eqref{gradnew} on both outer samples, Cauchy--Schwarz
+and monotonicity of each $G_x$.
+
+Given $U$ and an exposed prefix, the next vertex is uniform in
+the complement. Stop before the first step in this window with
+average absolute deviation greater than $A\sqrt{\lambda\chi}$.
+Before stopping, the conditional expected absolute change of $Y$
+is at most $2A\sqrt{\lambda\chi}$ since $N-j\ge N/2$.
+Summing over at most $2K\sqrt m+2$ steps and removing the stop
+using \eqref{gradwindow} gives
+\[
+ |Y(V_m)-Y(S'')|=O_P(\sqrt{m\lambda\chi})=o_P(k\chi),
+\]
+first choosing $K$ and then $A$ large. The bound applies to
+all prefix differences without conditioning on a future endpoint.
+Thus $X(V_m)\ge v+c k\chi/3$ with high probability. Under the null
+$X-v=O_P(s)=o_P(k\chi)$, proving separation. For arbitrary
+sequences the subsequence argument proves the asserted limits.
+\end{proof}
+
+\begin{corollary}\label{regT}
+For unit weights on a regular linear hypergraph, assume
+$p\to0$, $\lambda\to\infty$ and $\lambda^3=o(m)$. Then
+Theorem~\ref{sharedT} holds with $a\sim\sqrt v$ and $X$ attains
+the entire curve. For $k/\sqrt v\to\infty$ under the alternative,
+$X=v+k+o_P(k)$.
+\end{corollary}
+\begin{proof}
+Here $V=0$, $\kappa=1$, $\chi=1-p^r-rp^{r-1}(1-p)\to1$
+by \eqref{splitchi}. At the calibrated parameters every marginal
+is $p$, and each edge is complete with probability
+$t+(1-t)((p-t)/(1-t))^r$ for $t=1-e^{-k/M}$, by independence
+across its sites after excluding its own activation. Thus the gain
+in \eqref{gain} is $k(1+o(1))$. The variance and both changes
+of sample in the proof above cost $o_P(k)$ on this scale.
+\end{proof}
+
+\begin{corollary}\label{twofamilies}
+The transition of Corollary~\ref{regT} holds in both examples below,
+using $p=m/N$ and the specified $v$.
+\begin{enumerate}
+\item On any Steiner triple system on $N$ vertices, take
+$N^{-1/2}\ll p\ll N^{-2/5}$ and $v=N(N-1)p^3/6$.
+\item Start with $n$ graph vertices, $N=\binom n2$ potential
+graph edges, and null law $G(n,m)$. Draw $k$ independent uniform
+triangles with replacement and complete their union to $m$ graph
+edges uniformly. Take $n^{-1/2}\ll p\ll n^{-1/5}$ and
+$v=\binom n3p^3$.
+\end{enumerate}
+Here $x\ll y$ means $x/y\to0$.
+\end{corollary}
+\begin{proof}
+The degrees are $(N-1)/2$ and $n-2$, respectively. Distinct
+triangles share at most one graph edge. The conditions
+$\lambda\to\infty$ and $\lambda^3/m\to0$ reduce to the displayed
+ranges. These are sufficient ranges, with no claim of sharpness
+for their endpoints.
+\end{proof}
+
+
+\subsection{Motifs in a graph with a prescribed number of edges}
+
+For a fixed simple graph $F$ with $r\ge2$ edges and no isolated
+vertices, let
+\[
+ M_2=\min_{J\subseteq F,\ |E(J)|\ge2} n^{|V(J)|}p^{|E(J)|}.
+\]
+Here $N=\binom n2$ and $p=m/N$. In the alternative draw $k$
+uniform copies of $F$ independently, then choose a uniform
+$m$-edge graph containing their union. We compare this law with
+$G(n,m)$. In particular the conditioning is applied after the
+copies have been chosen, with no change to their prior.
+
+\begin{corollary}\label{motifs}
+Assume $p\to0$, $m\to\infty$, $M_2\to\infty$ and
+$M_2^3=o(m^4)$. Then the entire distance curve of
+Theorem~\ref{sharedT} holds, with $a\asymp_F\sqrt{M_2}$ and exact
+normalization $a=v/s$ for the count of copies of $F$. If $F$
+contains adjacent edges, $np^5\to0$ suffices for the last condition.
+\end{corollary}
+\begin{proof}
+Use the copy hypergraph of Corollary~\ref{graph}. The degree is
+constant. A specified subset of a copy forming a graph $J$ without
+isolated vertices extends in $\asymp_F n^{|V(F)|-|V(J)|}$ ways,
+so $\kappa\asymp_F v/M_2$. By symmetry every copy contains a subset
+attaining the maximum, hence $\chi\asymp_F\kappa$. Finally
+$\lambda/\chi\asymp_F M_2/m$. For adjacent edges use
+$M_2\le n^3p^2$. This proves the assertions.
+\end{proof}
+
+The minimization in Corollary~\ref{graph} allowed a single graph
+edge. Fixing size removes that term. For the four-clique the two
+possible leading terms left in the variance have different geometric
+origins.
+
+\begin{corollary}\label{cliques}
+For $F=K_4$, suppose $n^{-2/3}\ll p\ll n^{-1/5}$. Then
+\begin{equation}\label{k4}
+ a\sim\sqrt{\frac{\binom n4p^6}{1+4np^3}} .
+\end{equation}
+Counting four-cliques attains the entire limiting distance.
+If $np^3\to\infty$, counting triangles also attains the limiting
+distance for every finite local parameter $\tau$.
+\end{corollary}
+\begin{proof}
+Here $M_2$ is the minimum of $n^3p^3$ and $n^4p^6$. In
+\eqref{splitchi} a second distinct four-clique sharing at least
+two graph edges must share a triangle. There are $4(n-4)$ such
+cliques for a fixed copy. Hence
+\[
+ \chi=1-p^6-6p^5(1-p)+4(n-4)p^3(1-p^3-3p^2(1-p)).
+\]
+This yields \eqref{k4}. Since $\lambda=\binom{n-2}2p^5$ and
+$\chi=O(1+\lambda)$, the claim for the four-clique count follows.
+
+For $i=3,4$ put $X_i$ for the count of $i$-cliques and use
+subscripts $i$ for its parameters. In the independent model let
+$R_i=X_i-v_i-\lambda_i(J-m)$. The orthogonal projection of $R_4$
+onto the span of centred monomials indexed by two adjacent graph
+edges or a triangle is exactly $(n-3)p^3 R_3$. Indeed each of
+those edge sets specifies three vertices and has $n-3$ extensions
+to a four-clique. Its coefficient in $R_4$ is $(n-3)p^3$ times
+its coefficient in $R_3$. The variance fraction of this projection is
+\[
+ \frac{(n-3)^2p^6 s_3^2}{s_4^2}
+   =\frac{4(n-3)p^3(1-p^3-3p^2(1-p))}{\chi}\longrightarrow1.
+\]
+Consequently $R_3/s_3-R_4/s_4\to0$ in mean square. Apply the same
+permutation coupling in the proof of Theorem~\ref{nextT} to both
+counts. Its hypotheses hold for both by Corollary~\ref{motifs}
+and its proof. Thus under $G(n,m)$ the two standardized counts
+differ by $o_P(1)$. Substitute the triangle statistic in the
+truncated likelihood argument following \eqref{fixed}.
+\end{proof}
+
+\subsection{Comparing two planting mechanisms}\label{compare}
+
+There is also a direct distance formula between two alternatives.
+On the same vertex set and the same slice consider two weighted
+hypergraphs indexed by $i=1,2$, possibly of different fixed ranks
+$r_i$. In this subsection $r_i=1$ is permitted. Write $Q_i$
+for the law from $k_i$ draws and use subscripts for the parameters
+of Theorem~\ref{nextT}. For every nonempty vertex subset $A$ define
+\[
+ c_i(A)=
+ \begin{cases}
+  p^{r_i-1}(d_{i,A}-d_i), & |A|=1,\\
+  p^{r_i-|A|}d_{i,A}, & 2\le |A|\le r_i,\\
+  0,& |A|>r_i ,
+ \end{cases}
+ \qquad
+ h_i(A)=\frac{k_i}{v_i}c_i(A)[p(1-p)]^{|A|/2}.
+\]
+These coordinates refer to the independent null. In particular
+$\|h_i\|_2=k_i s_i/v_i$.
+
+\begin{theorem}\label{direct}
+Suppose $m\to\infty$, $p=m/N\le1-\delta_0$, $s_i>0$,
+$T_i=o(s_i^3)$ and $\|h_i\|_2=O(1)$ for both alternatives. Then
+\begin{equation}\label{twodist}
+       \TV(Q_1,Q_2)=2\Phi\big(\|h_1-h_2\|_2/2\big)-1+o(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{nextT} also applies to singletons.
+Intersections of repeated labels are included in \eqref{ratio},
+the truncation of $B$ then involves only singleton terms, and
+the permutation argument uses only an upper bound on edge size.
+In that case the residual variance is the variance of a weighted
+sum after subtracting the mean weight times $J$.
+
+Take a subsequence along which the two-by-two Gram matrix of
+$h_1,h_2$ converges to $\Sigma$, allowing a singular limit.
+Under independent sampling the two variables
+\[
+     \frac{k_i}{v_i}\big(X_i-v_i-\lambda_i(J-m)\big)
+\]
+have precisely this Gram matrix before passage to the limit,
+by orthogonality of distinct centred monomials.
+They converge jointly to $N(0,\Sigma)$. To check this, take a fixed
+linear combination and apply the characteristic function proof of
+Section~\ref{dense}. The absolute triple bound is still $o(1)$.
+Indeed, for active absolute weights $u_e$ with labels kept distinct
+even for equal underlying sets, put $L_x=\sum_{e\ni x}u_e$. Then
+\[
+ \sum_x L_x^3\le r_{\max}\sum_e u_e d_e^2,\qquad
+ \sum_e u_e d_e^2\le r_{\max}\sum_x L_x^3 ,
+ \qquad d_e=\sum_{f\sim e}u_f .
+\]
+The first inequality counts common vertices, and the second follows
+from $d_e\le\sum_{x\in e} L_x$ and Cauchy--Schwarz.
+Use $(a+b)^3\le4(a^3+b^3)$ for nonnegative terms and the singleton
+augmentation estimate in Theorem~\ref{nextT} for each coordinate.
+If the variance of the combination tends to zero, use Chebyshev's
+inequality directly.
+
+The two permutation estimates hold simultaneously, so on the
+slice the vector with entries $k_i(X_i-v_i)/v_i$ has the same
+normal limit. By \eqref{reslan} the likelihoods converge jointly
+to $\exp(G_i-\Sigma_{ii}/2)$ with $G\sim N(0,\Sigma)$.
+Each is uniformly integrable. Thus half the expected absolute
+difference converges to the corresponding normal integral.
+Tilting by either exponential shifts the mean of $G$ by the
+corresponding column of $\Sigma$. The log ratio consequently
+has means $\pm D^2/2$ and variance $D^2$ under the two tilts,
+where $D^2=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}$.
+The positive log ratio event gives the stated distance for $D>0$,
+and at $D=0$ the two limiting likelihoods agree. The subsequence
+argument proves \eqref{twodist}.
+\end{proof}
+
+For graph motifs let $N_J$ denote the number of distinct copies
+of $J$ in the complete graph and $b_F(J)$ the number inside $F$,
+with no isolated vertices included in $J$. For two motifs $F_1,F_2$
+satisfying Corollary~\ref{motifs} at bounded local parameters,
+\begin{equation}\label{motifdist}
+ \|h_1-h_2\|_2^2=
+ \sum_{J:\,|E(J)|\ge2}
+ \frac{(k_1 b_{F_1}(J)-k_2 b_{F_2}(J))^2}{N_J}
+           \left(\frac{1-p}{p}\right)^{|E(J)|}.
+\end{equation}
+Sum once over each isomorphism type occurring in either motif.
+Indeed a specified copy of $J$ has $N_F b_F(J)/N_J$ extensions
+to a copy of $F$ by double counting. Singletons cancel by symmetry.
+
+\begin{corollary}\label{imitate}
+In the setting of Corollary~\ref{cliques} let $k/a\to\tau<\infty$,
+using the four-clique scale. Compare planting $k$ four-cliques
+with planting $4k$ independent triangles. If $np^3\to u\in[0,\infty]$,
+the distance on the fixed slice tends to
+\[
+                 2\Phi\left(\frac{\tau}{2\sqrt{1+4u}}\right)-1 ,
+\]
+with value zero at $u=\infty$.
+\end{corollary}
+\begin{proof}
+The two-edge paths and the triangles have counts $12,4$ in a
+four-clique and $3,1$ in a triangle, so these coordinates agree.
+All remaining types use four vertices. Since $p\to0$, only the
+six-edge term contributes to leading order in their total,
+giving squared distance of the vectors
+$(1+o(1))k^2/(\binom n4p^6)$. The triangle parameter is bounded
+because its vector consists of the common coordinates. Apply
+\eqref{k4} and Theorem~\ref{direct}.
+\end{proof}
+
+\section{Detecting collinear triples on the square grid}\label{gridplant}
+
+On $\{0,\ldots,n-1\}^2$ take all unordered triples of distinct
+collinear points with weight one. Each draw forces a uniform triple.
+This question concerns the entire random sample, before optimizing
+over subsets. Let $L=\log n$, $a=6/\pi^2$, and $D_x$ be the number
+of triples through site $x$. For $z\in[0,1]^2$ and
+$\|u\|_\infty=1$ let $l(z,u)$ be the distance in parameter time
+to the boundary along $u$, i.e. the largest $t\ge0$ with
+$z+tu\in[0,1]^2$. Define
+\[
+ f(z)=a\left(1+\int_{-1}^1
+      \sum_{u\in\{(1,s),(s,1)\}} l(z,u)l(z,-u)\,ds\right),
+ \qquad c_2=\int_{[0,1]^2} f(z)^2\,dz .
+\]
+
+\begin{theorem}\label{gridT}
+Suppose $p\to0$, $n^4 Lp^3\to\infty$ and $n^2Lp^2\to h\in[0,\infty]$.
+Then Theorems~\ref{lan} and \ref{postlarge} apply, and
+Theorem~\ref{sliceT} applies when $m=n^2p$ is integral. We have
+\begin{align}
+ v&\sim(a/2)n^4 Lp^3,\qquad
+ \sigma^2\sim v+c_2 n^6 L^2p^5,\label{gridvar}\\
+ \alpha&=\frac{a/2}{a/2+c_2h},\qquad
+ \xi^2=\frac{(3a/2)^2 h}{a/2+c_2h},\qquad c_2>(3a/2)^2 .
+\end{align}
+Use limits at $h=\infty$. In particular if $p\sim c/n$ for fixed
+$c>0$, the draw scale $v/\sigma$ is asymptotic to
+$a\sqrt{cn}/(2\sqrt{c_2})$. For $\tau>0$, fixing the sample size
+leaves a strictly positive limiting distance. In the independent
+experiment sample size alone loses a strictly positive amount of
+testing power at this scale.
+\end{theorem}
+
+\begin{proof}
+Uniformly in $x$, the triples with both other points on the same
+ray number $an^2 L+O(n^2)$. Indeed for a farther endpoint $y$
+there are $\gcd(|x_1-y_1|,|x_2-y_2|)-1$ possible interior points.
+For each divisor $2\le d\le n$ count endpoints congruent to $x$
+modulo $d$ with weight $\varphi(d)$. There are
+$n^2/d^2+O(n/d+1)$ such endpoints excluding $x$.
+Use $\sum_{d\le n}\varphi(d)/d^2=aL+O(1)$, obtained by inserting
+$\varphi(d)/d=\sum_{j\mid d}\mu(j)/j$ and summing harmonics.
+Each triple contributes at its two endpoints to this count,
+proving the formula for $v$.
+
+For opposite rays take primitive directions up to sign of the form
+$(b,j)$ and $(j,b)$, $|j|\le b$, disregarding duplicate diagonals.
+Writing $z=x/(n-1)$ and $u$ for the direction divided by $b$,
+the contribution is
+$(n-1)^2 l(z,u)l(z,-u)/b^2+O(n/b)$ per direction by taking floors.
+Summed errors and the exceptional directions at $b=1$ cost $O(n^2)$.
+On each half of $[-1,1]$ the two length functions are bounded
+and nonincreasing in $|j|/b$, except possibly at zero where a
+one-sided jump is harmless. By inclusion-exclusion over divisors
+of $b$, summing their product over coprime $j$ gives
+$\varphi(b)$ times the integral with error $O(d(b))$, where
+$d(b)$ counts positive divisors. Indeed each equally spaced sum
+of a function of bounded variation has bounded error before
+normalization. Since $\sum_b d(b)/b^2<\infty$, we obtain uniformly
+\[
+                  D_x=n^2L f(x/(n-1))+O(n^2).
+\]
+Dominated convergence gives continuity of $f$ (ignore the finitely
+many axial directions). The mean is $3a/2$ by summing degrees.
+On the boundary $f=a$, whereas at the centre $f=2a$. This proves
+the strict inequality and $\sum_xD_x^2\sim c_2 n^6 L^2$.
+
+Write $D_{xy}$ for the number of triples containing a given pair.
+The variance expansion in centred independent vertex indicators is
+\[
+ \sigma^2=p^5(1-p)\sum_x D_x^2+
+ p^4(1-p)^2\sum_{x<y}D_{xy}^2+v(1-p)^3.
+\]
+Here $x<y$ refers to any fixed ordering. At $x$ each primitive
+direction of height $b$ contains $O(n/b)$ other points.
+There are $O(b)$ such directions, so
+$\sum_{x<y}D_{xy}^2=O(n^5)$. The middle term divided by
+$v(1+n^2 Lp^2)$ is $O(np/(L(1+n^2Lp^2)))=o(1)$.
+This proves \eqref{gridvar}. Finally
+$D_*=O(1+np+n^2 Lp^2)=o(\sigma)$, since $v\to\infty$ and
+$n^2 Lp^2/v=O(1/(n^2p))=o(1)$. Substitution proves the claims.
+\end{proof}
+
+\paragraph{An explicit spatial weight.}
+Reflect and interchange the coordinates to write $z=(s,t)$ with
+$0<s\le t\le1/2$. The function used in the test is elementary:
+\begin{equation}\label{profile}
+ \frac{f(z)}a=1+s\left(2+\log\frac{1-s}s
+                       -(1-2t)\log\frac{1-t}t\right).
+\end{equation}
+Indeed the two positive-slope integrals sum to
+$s(1-t)[2+\log((1-s)t/(s(1-t)))]$.
+For example on the horizontal side of the direction square one
+integrates $s\min(1-s,(1-t)/u)$ over $0<u<1$. On the vertical
+side the integrand is $(1-t)\min(t,s/u)$.
+Negative slopes give the same sum with $t$ replaced by $1-t$.
+The expression extends to $s=0$ by continuity.
+
+\begin{corollary}\label{linear}
+For $h=\infty$ the test in the independent experiment can use
+just the sum of $f(x/(n-1))$ over observed sites. The same is true
+on the fixed-size slice.
+\end{corollary}
+\begin{proof}
+In the independent model $Z$ differs by $o_P(1)$ from
+\[
+ Y=\frac{p^2n^2L}{\sigma}\sum_x f(x/(n-1))
+                          (\mathbf1_{\{x\in S\}}-p).
+\]
+Indeed the last two terms of the variance expansion are negligible
+and the degree approximation costs $O(1/L)$ in root mean square.
+Couple the slice and independent sample by the permutation in
+Theorem~\ref{sliceT}. For $|j-m|\le K\sqrt m$, the block of
+$|j-m|$ positions has a sum of $f$ with variance $O_K(\sqrt m)$
+by sampling without replacement. Its mean is $|j-m|(3a/2+o(1))$.
+Since $p^2n^2L/\sigma=O(1/\sqrt m)$, the signed increment of $Y$
+is $\xi_n(j-m)/\sqrt{m(1-p)}+o_P(1)$, the same as for $Z$.
+Thus the difference is negligible also on the slice. The truncated
+likelihood argument applies with $Y$ in place of $Z$.
+\end{proof}
+
+\begin{corollary}\label{gridfull}
+Under the hypotheses of Theorem~\ref{gridT} with $m=n^2p$ integral,
+put $b_n=v/s$ for the collinear triple count. Then
+\[
+ b_n\sim
+ \frac{v}{\sqrt{v+(c_2-(3a/2)^2)n^6L^2p^5}} .
+\]
+If $k/b_n\to\tau\in[0,\infty]$ and $3k\le m$, the distance in
+the fixed-size experiment tends to $2\Phi(\tau/2)-1$, even for
+the triple count alone. For $p\sim c/n$, this gives
+$b_n\sim a\sqrt{cn}/(2\sqrt{c_2-(3a/2)^2})$.
+\end{corollary}
+\begin{proof}
+In this section $a=6/\pi^2$. Subtract $9(1-p)v^2/m$ in
+\eqref{gridvar} and use $c_2>(3a/2)^2$. Degrees have bounded
+ratio to their mean by the uniform profile. Here
+$\lambda\asymp n^2 Lp^2$ and
+$\kappa=O(1+np)=O(1+\lambda)$, since a line has at most $n$ sites.
+But $\chi\asymp 1+\lambda$ by the variance calculation, and
+$b_n^2\asymp\min(v,m)\to\infty$. Apply Theorem~\ref{sharedT}.
+\end{proof}
+
+\begin{corollary}\label{sitesim}
+Under the assumptions of Corollary~\ref{gridfull}, let
+$k/b_n\to\tau<\infty$. Compare the following experiments, both
+completed uniformly to $m$ sites after taking the union of the draws.
+\begin{enumerate}
+\item Draw $k$ independent uniform collinear triples.
+\item Draw $3k$ sites independently with probabilities
+$D_x/\sum_y D_y$, where $D_x$ is the triple degree.
+\end{enumerate}
+The distance between their output laws tends to
+\[
+      2\Phi\left(
+       \frac{\tau}{2\sqrt{1+(2/a)(c_2-(3a/2)^2)h}}
+            \right)-1 ,
+\]
+with value zero when $h=\infty$. In particular for $p\sim c/n$
+and $k=O(\sqrt n)$ one may replace the triples by independent
+draws from their one-site marginal with $o(1)$ error in total
+variation after completion.
+\end{corollary}
+\begin{proof}
+For the singleton model use weights $D_x/\bar D$, with $\bar D$
+the average degree. These are uniformly bounded, with empirical
+variance tending to $c_2/(3a/2)^2-1>0$. Hence $v_2=m$,
+$s_2^2\asymp m$, $T_2=O(m)$ and $3k=O(\sqrt m)$.
+In Theorem~\ref{direct} the singleton coordinates agree exactly
+because $\bar D p^2=3v/m$. The squared norm of the remaining
+coordinates is
+\[
+ \frac{k^2}{v^2}\left(
+        p^4(1-p)^2\sum_{x<y}D_{xy}^2+v(1-p)^3\right).
+\]
+The pair term inside the parentheses is $o(s^2)$ by the grid
+variance bounds. Thus the squared norm is $\tau^2 v/s^2+o(1)$,
+which gives the formula. The conclusion for bounded parameters
+follows by subsequences.
+\end{proof}
+
+This compares two planting mechanisms. In the last regime each can
+still be distinguished from the uniform slice with nonvanishing
+advantage when $k/b_n$ has a positive limit. The equivalence
+concerns the observed set and gives no correspondence between
+the hidden lists of draws.

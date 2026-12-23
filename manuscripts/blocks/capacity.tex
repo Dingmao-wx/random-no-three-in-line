@@ -1,0 +1,427 @@
+\section{A variational principle for nonuniform constraints}\label{sec:capacity}
+
+This section gives a first-order result with a different scope from Theorem~\ref{thm:main}. The sizes of the forbidden sets can vary, the system need not be regular, and we can optimize a different bounded score at each vertex. The proof uses the entropy, scan and projection estimates developed above. It does not require the analysis of near-complete overlaps in Section~\ref{loc:section}.
+
+\subsection{A deterministic region for the random problem}
+
+Use a scale $m$ and write
+\[
+             \mu=m/N,\qquad d=\log(P/m)\to\infty,\qquad
+             d=o(\log N),\qquad p=P/N.
+\]
+This is a local convention for $d$. There are a fixed number of types $j$, each with a fixed integer $r_j\ge3$. A block of type $j$ is allowed at most $r_j-1$ selected vertices. Any two distinct vertices occur together in at most one block across all types. For each type write $\mathcal B_j$ for its blocks. Assume the following for fixed positive constants $\zeta,c,C$.
+\begin{itemize}
+\item Each block has size at most $B_j$, each vertex has degree at most $D_j$ in type $j$, $B_j,D_j\ge N^\zeta$ and $B_jD_j\le CN$. Put $u_j=B_j/N$, $T_j=D_j/u_j$, $\lambda_j=m u_j$. Require $|\mathcal B_j|\le C T_j$.
+\item For every vertex $x$, $\sum_j \deg_j(x)/D_j\ge c$. For every type,
+\begin{equation}\label{cap:scale}
+                       c d\le D_j\lambda_j^{r_j-1}\le C d .
+\end{equation}
+\end{itemize}
+For a vector $v$ write $\bar v=N^{-1}\sum_x v_x$, with products inside the bar taken pointwise. For nonnegative $v$ put
+\[
+ f_F(v)=\frac1{B_j}\sum_{x\in F}v_x\quad(F\in\mathcal B_j),\qquad
+ \Phi(v)=\sum_j \frac{\alpha_j}{T_j}\sum_{F\in\mathcal B_j} f_F(v)^{r_j},
+ \qquad \alpha_j=\frac{D_j\lambda_j^{r_j-1}}{r_j!\,d}.
+\]
+Thus $md\Phi(v)=\sum_{j,F}(\mu\sum_{x\in F}v_x)^{r_j}/r_j!$.
+Define the compact convex region
+\begin{equation}\label{cap:region}
+ \mathcal C_N=\left\{v\ge0:
+   \Phi(v\mathbf1_S)\le\overline{\mathbf1_S v(1-d^{-1}\log v)}
+                           \ \text{for every } S\subseteq [N]\right\}.
+\end{equation}
+Use $0\log0=0$. Singletons give $v_x\le e^d$. To test membership, one can equivalently require $\Phi(h)\le\overline{h(1-d^{-1}\log h)}$ for all $0\le h\le v$, since the difference is convex and the corners of the box suffice. In particular the region is closed under decreasing coordinates. The term involving $\log v$ is important for scores supported on a small fraction of the vertices.
+
+\begin{theorem}[Spatial constraints in a random restriction]\label{thm:capacity}
+Under the preceding hypotheses there exists $\beta>0$ depending only on the fixed parameters with the following property. Let $1\le h\le N^\beta$ and choose arbitrary deterministic scores $b^1,\ldots,b^h$ in $[-1,1]^N$. Set
+\[
+ \mathcal D_N=\{(\overline{b^i v})_{i=1}^h:v\in\mathcal C_N\},
+ \qquad \mathcal A_N(R)=
+ \left\{\left(m^{-1}\sum_{x\in X} b^i_x\right)_{i=1}^h:
+               X\subseteq R,\ X\text{ legal}\right\}.
+\]
+In independent sampling, or uniform sampling at an integral $P$,
+for every fixed $\epsilon>0$ and all sufficiently large $N$,
+\begin{equation}\label{cap:hausdorff}
+ \Pr\left(d_{\rm H}^{\infty}(\mathcal A_N(R),\mathcal D_N)>\epsilon\right)
+                      \le \exp(-N^\beta).
+\end{equation}
+The distance is Hausdorff distance for the supremum norm. In particular the weighted maximum divided by $m$ differs from $\max_{v\in\mathcal C_N}\overline{b v}$ by $o(1)$ almost surely for any deterministic sequence of individual scores $b$.
+\end{theorem}
+
+There is a related description by inequalities on subsets of parts for the types of independent sets in dense random block graphs \cite[eqs.~(2)--(3)]{MPS}. In that setting randomness enters through independent edges with part-dependent probabilities. Here we sample vertices of a fixed system, and the costs are sums of powers of block averages.
+
+\paragraph{Checking a proposed profile by a flow.}
+First check $0\le v_x\le e^d$. In each block $F$ create a node for each ordered $r_j$-tuple in $F$, allowing repetitions. Give it supply $\prod_i(\mu v_{x_i})/r_j!$ and allow it to send this supply to the vertices in its support. Give vertex $x$ capacity $\mu v_x(d-\log v_x)$, interpreted as zero at zero. A feasible fractional allocation exists exactly when \eqref{cap:region} holds. Indeed join a source to tuple nodes with the stated supplies and vertex nodes to a sink with their capacities. Tuple-to-vertex arcs can have capacity larger than the total supply. With vertex set $S$ on the source side, the cheapest cut places all tuples supported in $S$ on that side. Their supply is $md\Phi(v\mathbf1_S)$. The claim follows by max-flow min-cut. For fixed forbidden sizes this uses polynomially many nodes.
+
+For one regular type with common block size $B$, constant score one and $D\lambda^{r-1}=d$, Jensen gives $\Phi(v)\ge\bar v^r/r!$. The constant vector of value $(1-o(1))(r!)^{1/(r-1)}$ is feasible with a suitable vanishing reduction, since $f_F(v\mathbf1_S)^r\le \|v\|_\infty^{r-1} f_F(v\mathbf1_S)$. This recovers the leading term in that normalization.
+
+\paragraph{Two elementary bounds.}
+Write $G(v)$ for the gradient in the normalized pairing, that is,
+\[
+ G_x(v)=\sum_j \frac{r_j\alpha_j}{D_j}
+               \sum_{F\in\mathcal B_j:\ x\in F} f_F(v)^{r_j-1}.
+\]
+It is coordinatewise nondecreasing and $\overline{vG(v)}\le r_+\Phi(v)$ where $r_+=\max_j r_j$. Also
+\begin{equation}\label{cap:coercive}
+            \Phi(v)\ge c'\min(\bar v^{r_+},\bar v^{r_-}),
+                 \qquad r_-=\min_j r_j.
+\end{equation}
+Indeed $\sum_{j,F}f_F(v)/T_j\ge c\bar v$ by the degree condition. Use a type contributing a fixed fraction and Jensen with $|\mathcal B_j|\le CT_j$. Since $-v_x\log v_x\le1/e$, the means of all feasible vectors are bounded by a common constant.
+
+Throughout the proof write $O(N^{-\alpha})$ for a polynomial saving whose positive exponent may decrease finitely many times. It depends on the fixed structural parameters. In particular any fixed power of $e^d$ can be absorbed by decreasing it. With $\kappa=\zeta/(8r_+)$ the assumptions give, for all types,
+\begin{equation}\label{cap:small}
+ m\ge N^{4\kappa},\quad \lambda_j\le N^{-4\kappa},\quad
+ D_j\lambda_j^{r_j-2}\ge N^{4\kappa},\quad
+ \mu\le N^{-\zeta}.
+\end{equation}
+Here $m\ge D_j\lambda_j/C$.
+
+\subsection{Partition functions and prescribed intensities}
+
+For nonnegative activities $a_x\le\mu e^{O(d)}$ let $Z(a)$ sum $\prod_{x\in X}a_x$ over all legal sets, including the empty set. Any trial vector below must vanish at zero activities.
+
+\begin{lemma}\label{lem:capgibbs}
+We have
+\begin{equation}\label{cap:gibbs}
+ \log Z(a)\le m\sup_{y\ge0}
+  \left\{\overline{y(1+\log(a/(\mu y)))}-d\Phi(y)\right\}
+                      +O(mN^{-\alpha}).
+\end{equation}
+If $v$ has mean bounded above and bounded away from zero, its positive entries lie in $[e^{-O(d)},e^{O(d)}]$ and $G_x(v)\le J$ on its support for a fixed $J$, set $a_x=\mu v_x e^{d G_x(v)}$. Then the supremum in \eqref{cap:gibbs} is attained at $v$ and the inequality is an equality up to $O(mN^{-\alpha})$.
+\end{lemma}
+
+\begin{proof}
+Choose a size $K$ maximizing the total weight of a layer, at a cost at most $\log(N+1)$ in the logarithm. We have $K\le mN^{o(1)}$ by comparison with the empty set and $\binom NK\max_x a_x^K$. If $K<m N^{-\delta}$ for a small fixed $\delta>0$, the trivial bound gives $\log Z(a)=O(mN^{-\delta}\log N+\log N)$ and we can use $y=0$. Otherwise sample proportionally to weight in the maximizing layer and uniformly order the set. For any fixed number $s$ of specified sites their joint inclusion probability is at most $(\max_x a_x)^s$, by deletion to a lower layer. For the last prediction we have
+\[
+                 \mathbb E\|p_{K-1}\|_\infty
+                 \le \max_x a_x/K\le N^{-1+\delta+o(1)} .
+\]
+Indeed each ordered prefix contributes at most its product weight times $\max_x a_x$ divided by the product of $K!$ and the layer sum, and each unordered prefix has $(K-1)!$ orders.
+
+For clarity we spell out the modifications of Lemma~\ref{lem:single}. Write $p_0$ for the first-point law and $y_x=Kp_0(x)/\mu$. For each type run \eqref{sing:step} with tangent cutoff $u_jN^{2\delta}$ in place of $u$. At order zero the lower bound for the sum of convex functions is now
+$\sum_{F\in\mathcal B_j}p_0(F)^{r_j}$ by Jensen over histories, since the first-point block masses are below the cutoff. The forbidden events for the different block types are disjoint for distinct candidate locations, so \eqref{sing:block} adds over the types. The local factorial-moment estimate \eqref{sing:local} uses upper sizes and degrees only, with $D_j\lambda_j^lN^\delta$ as the bound at order $l\le r_j-2$. Its exceptional probability can be taken at most $N^{-12}$ by increasing the fixed factorial order. Consequently the collision terms in \eqref{sing:collision} are at most
+\[
+ R_l=D_j\lambda_j^l N^{-1+2\delta+o(1)}+D_jN^{-12}.
+\]
+With step tolerance $N^{-\delta}$ the summed error for this type is bounded by a constant times
+\[
+ K^2 R_{r_j-2}+
+ N^{2\delta}\sum_{l=1}^{r_j-2}K^{r_j-l}
+ (u_j N^{2\delta})^{r_j-l-1}(\log N+K R_{l-1}).
+\]
+By \eqref{cap:small} this is at most
+$m N^{(2r_++6)\delta+o(1)}(\max_j\lambda_j+\max_j B_j^{-1}+N^{-3})$.
+Take $\delta<\kappa/(10r_+)$. The relative loss in the main term from the step tolerances is $O(N^{-\delta})$. The main term is at most $m N^{o(1)}$ because $Kp_0(x)\le\max a_x$, so the loss and the replacement of $\binom K{r_j}$ by $K^{r_j}/r_j!$ have polynomial savings. Thus the entropy is at most
+\[
+                 K H(p_0)-\log K!-md\Phi(y)+O(mN^{-\alpha}).
+\]
+Add the expected log activity and use $\log K!\ge K\log K-K$ to obtain \eqref{cap:gibbs}.
+
+
+For the special choice of activities the tangent inequality for $\Phi$ gives the asserted maximizer. To obtain the lower bound use the scan of Section~\ref{sec:scan} with site intensities $s_x=\mu v_x$, skipping zero intensities. We detail the uniformity checks since the largest intensity may exceed the average by a diverging factor. Write $s_{\max}=\max s_x$, choose $\gamma=\kappa/30$, and use the parameters $\tau,\rho,\beta$ of that scan with this $\gamma$, taking $T_0=\beta/s_{\max}$ and $\lambda=\max_j B_j s_{\max}\le N^{-40\gamma}$. The rule in a type $j$ block starts compensation after $r_j-2$ selections. Linearity across types gives the same single multiplier and \eqref{scan:path}. In \eqref{scan:joint} replace every intensity denominator by the corresponding $s_x$. The proof uses only the pathwise bounds. In the large moment of $S_E$ a new index costs at most $\lambda$ after summation. In the fixed moment of $Q_{xy}$, if either witness block contains an old index, there are boundedly many choices and the trial costs $O(\lambda)$. With all indices fresh, summing by type of the first block costs at most
+\[
+ C'\sum_j D_j(B_js_{\max})^{r_j-1}
+                   \max_i (B_i s_{\max})^{r_i-2}
+                 \le N^{-20\gamma}.
+\]
+This includes the trial once and uses disjointness of its two witness groups. Thus Lemma~\ref{scan:global} applies with the same proof. In the retirement estimate $R_x$ is the sum of products of the other intensities in forbidden sets ending at $x$. It is at most $dG_x(v)\le Jd=o(\log N)$ on the support. Also $\log T_0\ge\zeta\log N/2$ and $T_0\le N$ eventually under the mean bound. These are the inputs to the tilted moment and tail proof of Lemma~\ref{scan:retirement}.
+
+We need no trimming of the output. The entropy sum in \eqref{scan:entropy} with individual intensities gives
+\[
+ H(\mathcal X)\ge \sum_x s_x(1-\log s_x)-md\Phi(v)-O(mN^{-\alpha}),
+\]
+since $\sum s_x R_x$ counts each forbidden set once with its product weight and is at most $md\Phi(v)$. Add $\sum_x\mathbb E X_x\log a_x$, using $\mathbb E X_x=(1+O(N^{-9}))s_x$ and $|\log a_x|=O(\log N)$ on the support. The entropy variational inequality for $Z$ proves the lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:captests}
+For the $v$ of the second part of Lemma~\ref{lem:capgibbs} and some sufficiently small $\xi>0$, prescribe at most $\exp(mN^{-4\xi})$ deterministic tests $f$ of supremum norm at most $N^{o(1)}$. There is a family $\mathcal W$ of legal sets of one size $k=m\bar v+O(mN^{-\xi})$, all supported on $\{v>0\}$, satisfying
+\begin{align}
+ \left|\sum_{x\in X}f_x-m\overline{vf}\right|&\le mN^{-\xi}
+            &&(X\in\mathcal W),\label{cap:balanced}\\
+ \log(p^k|\mathcal W|)&\ge F_v-O(mN^{-\alpha}),&
+ F_v&=m\left[\overline{v(1+d-\log v)}-d\Phi(v)\right].
+                                                        \label{cap:first}
+\end{align}
+\end{corollary}
+\begin{proof}
+Under the tilted law proportional to the product activities, the log moment generating function of a centered test in \eqref{cap:balanced} at $s$ is at most
+\[
+             m\overline{v(e^{sf}-1-sf)}+O(mN^{-\alpha}).
+\]
+Use \eqref{cap:gibbs} at $a e^{sf}$, replacing $\Phi$ by its tangent at $v$, and the lower bound at $a$. For $|s|=N^{-3\xi/2}$ the quadratic term is $mN^{-3\xi+o(1)}$. Choose $4\xi<\min(\alpha,\kappa)$, with $\alpha$ the error exponent of the lemma. Both tails then cost at most $2\exp(-mN^{-3\xi})$. Include $1$, $\log v$ and $G(v)$, extended by zero off the support where necessary. At least half the weight satisfies all tests. Choose one size carrying at least a $1/(2(N+1))$ fraction of the weight. Subtracting the maximum log weight on that layer of good sets proves \eqref{cap:first}.
+\end{proof}
+
+\subsection{Why all the constraints are necessary}
+
+We first work with independent sampling. Let $X$ be any randomized choice of a legal subset of the sample, including a score maximizer with arbitrary tie breaking. Put $v_x=\Pr(x\in X)/\mu$, so $v_x\le e^d$. For $0\le u\le v$ thin the output to a set $Y$ with marginals $\mu u_x$. Since $\Pr(Y=A)\le p^{|A|}$,
+$H(Y)\ge m\bar u\log(1/p)$.
+
+Fix a large constant $J$. Minimize
+\[
+               \Phi(w)+J\overline{u-w}\qquad(0\le w\le u).
+\]
+At a minimizer, on $\{u>0\}$ put $g_x=\min(J,G_x(w))$. The coordinate optimality conditions give $g_x=G_x(w)$ wherever $w_x>0$, and $g_x=J$ wherever $u_x>w_x$. Use activities $a_x=\mu u_x e^{d g_x}$, zero off the support. By the tangent bound at $w$, the right side of \eqref{cap:gibbs} is at most
+$m\bar u+md(\overline{g w}-\Phi(w))+O(mN^{-\alpha})$.
+Indeed $g\le G(w)$ and the remaining coordinate supremum uses $y_x=u_x$. On the other hand, $H(Y)+\mathbb E\sum_{x\in Y}\log a_x$ is a lower bound on $\log Z(a)$. Hence, writing $C(u)=\overline{u(1-d^{-1}\log u)}$,
+\begin{equation}\label{cap:envelope}
+       \Phi(w)+J\overline{u-w}\le C(u)+\bar u/d+O(N^{-\alpha}).
+\end{equation}
+
+Apply this first to $u=v$. For $J\ge4$, since $C(v)\le\bar v+1/(ed)$, we obtain $\bar w\ge\bar v/2-o(1)$ and $\bar v=O(1)$ by \eqref{cap:coercive}, with bound independent of $J$. Also $\overline{v-w}=O(1/J)$. Keep this $w$. For every $0\le h\le w$ the minimization for $u=h$ is attained at $h$, since $G(h)\le J$ on its support. Consequently,
+\[
+                     \Phi(h)\le C(h)+O(1/d)\qquad(0\le h\le w).
+\]
+This statement is uniform over all subvectors. The entropy estimate was deterministic for each activity vector.
+
+Here is a repair of the additive error. Remove the coordinates of $w$ exceeding $e^{(1-\delta)d}$ for small fixed $\delta>0$. Their total normalized mass tends to zero as $\delta\downarrow0$ after taking a limsup in $N$, since their restriction $h$ has $\Phi(h)\le \delta\bar h+O(1/d)$ and \eqref{cap:coercive} applies. Repeatedly remove a nonempty subset of the remaining support whose restriction $h$ violates $\Phi(h)\le C(h)+\delta^2\bar h$, stopping when none remains. On the union of these disjoint removals, superadditivity of $\Phi$ and additivity of $C$ on disjoint supports show that the mass removed in this step is $O(1/(d\delta^2))$. For every surviving restriction, $C(h)\ge\delta\bar h$, so $\Phi(h)\le(1+\delta)C(h)$. Multiplication by $1-\delta$ gives a feasible vector by the degrees $r_j\ge3$ and $C(th)\ge t C(h)$ for $0<t\le1$. Taking $J$ large and $\delta$ small proves
+\begin{equation}\label{cap:outer}
+             \inf_{z\in\mathcal C_N}\overline{|v-z|}=o(1)
+\end{equation}
+uniformly in the selection rule.
+
+
+\subsection{Dual prices and overlaps changing with the history}
+
+We turn to sufficiency. Up to any fixed error in normalized $\ell^1$, a feasible vector of mass bounded away from zero can be replaced by one satisfying the following conditions for fixed $J<\infty$ and $\delta>0$:
+\begin{align}
+ & e^{-d}\le v_x\le e^{(1-\delta)d},\qquad G_x(v)\le J
+                         &&\text{on its support},\notag\\
+ & \Phi(y)\le\overline{c y}\quad (0\le y\le v),\qquad
+ c_x=1-d^{-1}\log v_x-\delta>0
+                         &&\text{on its support}.             \label{cap:strict}
+\end{align}
+Off the support use $c_x=0$. To verify this, discard entries below $2e^{-d}$, entries with $G_x(v)>J$, and entries larger than $e^{(1-\delta_0)d}$ for small fixed $\delta_0$. Their masses are bounded respectively by $2e^{-d}$, $r_+\Phi(v)/J$, and a quantity tending to zero with $\delta_0$ by \eqref{cap:coercive} applied to their restriction. Scale the remainder by $1-\theta$, with $0<\theta<1/2$ small and fixed. On a corner of the new box, $\Phi$ scales by at most $(1-\theta)^3$ while the original budget per unit was at least $\delta_0$. Thus one may subtract $\delta=\theta\delta_0$ from every new unit budget. Convexity gives the inequality throughout the box. Keep the notation $v$ for the new vector.
+
+For any nonnegative block vector $g=(g_F)$ define
+\[
+ L_x(g)=\sum_j\frac{r_j\alpha_j}{D_j}\sum_{F\in\mathcal B_j:\ x\in F}
+                       g_F^{r_j-1},\qquad
+ U(g)=\sum_j\frac{(r_j-1)\alpha_j}{T_j}\sum_{F\in\mathcal B_j}g_F^{r_j}.
+\]
+The tangent formula $\Phi(y)=\sup_g(\overline{yL(g)}-U(g))$ has equality at $g_F=f_F(y)$. Maximizing the linear expression over the box in \eqref{cap:strict} gives the equivalent condition
+\begin{equation}\label{cap:dual}
+                 \overline{v(L(g)-c)_+}\le U(g)\qquad(g\ge0).
+\end{equation}
+This form charges a common vertex only its own budget. We shall need it also for distributions of the next common vertex which are dominated by the target only on a prescribed collection of tests.
+
+\paragraph{The finite collections of tests.}
+In the rest of the proof take $\tau=\kappa/20$, and reduce $\xi$ in Corollary~\ref{cor:captests} to be less than $\tau/10$. Fix $\epsilon_0>0$ with $1000 r_+^2\epsilon_0<\xi$. For each type, let $A$ be its incidence matrix and suppress the type subscript on $B,D,T,u,\lambda,r$. Project in point space onto the eigenspaces of $AA^\top$ above $DB N^{-\tau}$, calling the projection $\Pi$. Then
+\begin{equation}\label{cap:rank}
+ \max_x\Pi_{xx}\le 4N^{2\tau}/(DB),\quad
+ \operatorname{rank}\Pi\le 4N^{1+2\tau}/(DB)\le m N^{-20\tau}.
+\end{equation}
+In the proof of \eqref{low:rank} one may subtract $D I$ for regular degrees. Here use instead the individual diagonal. Specifically for any coordinate vector $e_x$,
+$\|\Pi(AA^\top-\deg(x)I)e_x\|^2\ge (DB N^{-\tau}/2)^2\Pi_{xx}$, and the full squared norm is at most $DB$ by linearity. The last bound follows from $m DB/N=D\lambda$ and \eqref{cap:small}.
+
+Take an internal $N^{-5}$-net in supremum norm for the radius $N^4$ ball in the range of $A^\top\Pi$, and clip each vector to $[0,N^{2\epsilon_0}]$. The ball covers the projections $A^\top\Pi y/B$ needed below, since $\|y\|_1=O(N)$ there. Write $\mathcal G$ for the finite collection obtained by combining these nets over the types, allowing also the zero function for any type. Its log size is $O(mN^{-20\tau}\log N)$. In \eqref{cap:balanced} use the following point tests:
+\begin{itemize}
+\item $1$, $\log v$, $G(v)$, $c$, and the prescribed scores, with $\log v$ extended by zero at zero.
+\item For $g\in\mathcal G$ use $N^{-2r_+\epsilon_0}(L(g)-c)_+$ and $N^{-2r_+\epsilon_0} L_j(g)$ for each single-type contribution $L_j$ to $L$.
+\item For every $g\in\mathcal G$ use
+\[
+             x\longmapsto
+             \sum_j\frac{\alpha_j}{D_j}
+                    \sum_{F\in\mathcal B_j:\ x\in F}
+                f_F(v)^{r_j-1}\mathbf1_{\{g_F<f_F(v)\}}.
+\]
+\end{itemize}
+These have supremum norm $N^{o(1)}$. Undoing the normalization in the second test costs $N^{2r_+\epsilon_0}$ in the errors, which still have a polynomial saving. All stated tests have the required log cardinality.
+
+\paragraph{The maximizing layer of pairs.}
+Take $\mathcal W,k$ from Corollary~\ref{cor:captests}. For a given intersection size $z$ let $W_0$ count ordered pairs from $\mathcal W$ with that intersection, and put $K_0=2k-z$. As in Section~\ref{low:section}, take the downward closure with colours preserved. We use no subdivision according to the location of the intersection. Choose the layer with colour counts $n_U,n_V,n_C$ maximizing
+$\log W-K\log(N/k)+J_1dK$, where $J_1$ is a sufficiently large fixed constant, $K=\sum n_i$ and $W$ is the layer size. Thus with $t=K_0-K$,
+\begin{equation}\label{cap:price}
+ \log(W_0p^{K_0})\le\log(Wp^K)+t\log(P/k)-J_1dt .
+\end{equation}
+For $K<k/2$ this is at most $-kd$ for large $J_1$ by $W\le3^K\binom NK$. Otherwise $K\asymp m$. For each terminal configuration fix one extension to an original pair. Write $C_0$ for the shared sites of that extension, $C$ for the surviving shared sites and $X,Y$ for the surviving sets. In this proof $C$ as a colour group is distinguished from constants by context. Set
+\[
+                         H=\mathbb E\sum_{x\in C_0} c_x .
+\]
+The distribution is uniform on the maximizing layer, with a uniform random ordering. Deletion gives the hypotheses \eqref{exp:sparse} exactly as in Section~\ref{low:section}, since $e^{J_1 d}=N^{o(1)}$. We use its conditional prediction notation. For $A'=X,Y,C$, at time $i$ let
+\[
+         y_{i,A'}=(NK/m)p_{i,A'},\qquad
+         f_{i,A'}(F)=f_F(y_{i,A'}),\qquad
+         p_{i,A'}(F)=(\lambda_j/K) f_{i,A'}(F).
+\]
+The same notation is used for all colours together. Each vector $y$ has mass $\bar y=O(1)$.
+
+\paragraph{Projection and witness estimates.}
+We record carefully which parts of the preceding matrix argument are needed. With probability $1-O(N^{-\alpha})$, at all times $i$ with $K-i\ge m N^{-\tau}$ and for all types and groups the following hold. Put $w_{l,F,A'}(i)=\binom{|F\cap S_i\cap A'|}{l}$ for the revealed prefix $S_i$ and omit $A'$ for all colours.
+\begin{enumerate}
+\item $\|y_{i,\mathrm{all}}\|_\infty\le N^{2\epsilon_0}$ and there is $g\in\mathcal G$ approximating $f=f_{i,A'}$ such that
+\begin{equation}\label{cap:approx}
+ \sum_F w_{l,F}(i)|f(F)-g_F|
+       \le T\lambda^l N^{-\tau/10}\qquad(0\le l\le r-2)
+\end{equation}
+for each type, with sums here and below restricted to that type.
+\item For any product $a$ of at most $r_+$ of the net functions (including the empty product), uniformly for $1\le l\le r-2$,
+\begin{equation}\label{cap:prop}
+ \sum_F a_F w_{l,F,A'}(i)
+ =\frac\lambda K\sum_{b<i}\sum_F a_F f_{b,A'}(F)w_{l-1,F,A'}(b)
+                   +O(T\lambda^l N^{-\tau/2}).
+\end{equation}
+\item For each prescribed point test $b$ used to select $\mathcal W$,
+\begin{equation}\label{cap:cond}
+ \overline{b y_{i,A'}}
+       =m^{-1}\mathbb E_i\sum_{x\in A'} b_x+O(N^{-\tau/2}).
+\end{equation}
+\end{enumerate}
+
+Here are the verifications for the irregular systems. The bounds \eqref{exp:local} and \eqref{exp:atom} with exponent $\epsilon_0$ use just the upper degrees and sizes, \eqref{cap:small} and sparsity. They imply $\sum_F w_{l,F}(i)=O(T\lambda^l N^{\epsilon_0})$ for $l\ge1$ by charging each occurrence to one of its vertices and using order $l-1$ there. The case $l=0$ uses $|\mathcal B_j|\le CT$. In \eqref{low:matrix} take the columns to be $\mathbf1_F$ without centring. The case $l=0$ uses the spectral complement of $\Pi$, and \eqref{exp:predictable} applies unchanged with $\|Y_i\|\le C_r B$ by disjointness off the exposed point. The conditional bound \eqref{exp:conditional} then holds with $\mathbf1_F$ replacing $v_F$. In particular, using \eqref{cap:rank}, the argument for \eqref{low:matrix} gives
+\[
+ \|\Pi\operatorname{diag}(\mathbf1_{S_i})\Pi\|
+ \le a_0=C'\left(m N^{-1+\epsilon_0}+
+                          (\log N)N^{2\tau}/(DB)\right)
+\]
+simultaneously, by applying \eqref{exp:predictable} to $\Pi e_x e_x^\top\Pi$.
+For $0\le v'\le p_{i,\mathrm{all}}$ vanishing on the prefix, the squared norm of $(I-\Pi)v'$ on the prefix is at most $a_0\|v'\|^2$. Thus the recursion for the normalized quadratic forms $E_l$ in the proof of \eqref{low:matrix} is
+\[
+ E_0\le N^{-\tau},\qquad E_l\le C'
+ \left(N^{\epsilon_0}E_{l-1}+N^{2\epsilon_0}/B^2+
+        (\log N)/(D\lambda^l)+N^{\epsilon_0}a_0/(B\lambda)\right).
+\]
+The last three terms are $O(N^{-2\tau})$ by \eqref{cap:small} and $D\lambda\ge N^{4\kappa}$. No lower degree or constant eigenvector is used here. Since $\|v'\|^2\le N^{-1+\epsilon_0}$, the rescaling by $K/m$ in the block averages costs only a constant in \eqref{low:matrix}. Clipping cannot increase the error. Cauchy--Schwarz with the witness totals yields \eqref{cap:approx}.
+
+For \eqref{cap:prop}, conditional increments have exactly the means on the right by Pascal's identity. Before failure of \eqref{exp:local} the increments are bounded by $O(D\lambda^{l-1} N^{(2r_++1)\epsilon_0})$. Use the stopped martingale argument of \eqref{low:increment} and $T\lambda^l=mD\lambda^{l-1}$. The failure probability per product and time is at most $2\exp(-\Omega(mN^{-2\tau}))$. For \eqref{cap:cond} use concentration of test averages on the remaining uniform subset given the terminal configuration as in \eqref{low:upper}. The size is at least $mN^{-\tau}$ and the test bounds are $N^{o(1)}$. The same argument also works with tests bounded by $N^{2r_+\epsilon_0}$, with failure probability at most $\exp(-\Omega(mN^{-3\tau}))$ before the conditional Markov step. The union bounds are valid for the indicated nets and for at most $N^\beta$ prescribed scores. All three conditions at a given time may be checked on the prefix up to that time.
+
+
+\paragraph{A common budget for different times.}
+Write $\Phi_j,U_j,L_j$ for the single-type contributions. Let $G_i$ be the event that the good history conditions hold up to $i$, including the local and maximum atom bounds. For each type put
+\[
+         Q_j=\max_{i:\ K-i\ge mN^{-\tau}}
+                         \mathbb E[\mathbf1_{G_i}\Phi_j(y_{i,C})].
+\]
+We claim
+\begin{equation}\label{cap:common}
+                         \sum_j Q_j\le H/m+O(N^{-\alpha}).
+\end{equation}
+It is important that the maximizing times can differ. At the time chosen for type $j$, take its net approximation $g^j$ to the prediction of $C$ on $G_i$, and take zero otherwise. Choose approximants deterministically from the prefix. By \eqref{cap:approx} at order zero and the derivative bound on the clipped interval, replacing the maximizing tangent by $g^j$ costs $O(N^{-\alpha})$. Apply \eqref{cap:cond} to $L_j(g^j)$ at that time and take expectations. The tower property gives
+\[
+ Q_j=\mathbb E\left[\frac1m\sum_{x\in C} L_{j,x}(g^j)
+                                -U_j(g^j)\right]+O(N^{-\alpha}).
+\]
+On a bad history the two terms vanish. Although the functions were chosen at different times, the resulting sum is evaluated on the same terminal configuration. Their combination $g$ belongs to $\mathcal G$. For each realization,
+\[
+ \frac1m\sum_{x\in C}L_x(g)
+ \le \frac1m\sum_{x\in C_0}c_x+
+           \frac1m\sum_{x\in X_0}(L_x(g)-c_x)_+
+ \le \frac1m\sum_{x\in C_0}c_x+U(g)+O(N^{-\alpha}),
+\]
+where $X_0$ is the extension of $X$ in the original pair. The second inequality uses the simultaneous balance tests and \eqref{cap:dual}. This proves \eqref{cap:common}.
+
+For the two full sets $A'=X,Y$ we need a one-sided bound. On $G_i$,
+\begin{equation}\label{cap:lost}
+ \sum_j\frac{\alpha_j}{T_j}\sum_{F\in\mathcal B_j}
+       f_F(v)^{r_j-1}\big(f_F(v)-f_{i,A'}(F)\big)_+
+          \le J t/m+O(N^{-\alpha}).
+\end{equation}
+Choose the sign of the discrepancy by the net approximation. An incorrect sign costs at most the approximation error times $f_F(v)^{r_j-1}$, summable by \eqref{cap:approx} and $e^d=N^{o(1)}$. For the resulting test use \eqref{cap:cond} and \eqref{cap:balanced} on the original set. The loss per deletion is at most $G_x(v)\le J$ on the support.
+
+\paragraph{Products along a history.}
+For a fixed type let $l=r-2$. We now have, on $G_i$,
+\begin{align}
+ &\sum_F w_{l,F,A'}(i) f_{i,A'}(F)^2\notag\\
+ &\quad=\left(\frac{\lambda}{K}\right)^l
+ \sum_{0\le i_1<\cdots<i_l<i}\sum_F
+        f_{i,A'}(F)^2\prod_{b=1}^l f_{i_b,A'}(F)
+                           +O(T\lambda^l N^{-\alpha}).
+                                                    \label{cap:product}
+\end{align}
+Indeed at each order replace each factor multiplying a witness count by its net approximant, apply \eqref{cap:prop}, then replace the approximants back at the lower order. There are at most $r$ factors, so \eqref{cap:approx} bounds each substitution at order $h$ by $O(T\lambda^h N^{-\tau/10+2r\epsilon_0})$. For a prediction at a later time $b$ multiplying witnesses at an earlier time $a$, use $w_{h,F,A'}(a)\le w_{h,F}(b)$ in \eqref{cap:approx}. The increment formula holds simultaneously for the products even when selected using later predictions. Each further summation contributes at most $K(\lambda/K)=\lambda$. Iteration down to order zero proves \eqref{cap:product}.
+
+For $X$ or $Y$, compare each product of $r$ factors to $f_F(v)^r$. The loss is at most $f_F(v)^{r-1}$ times the sum of the $r$ positive deficits, by truncating factors from above at $f_F(v)$ and telescoping. For $C$ the product is at most the average of the $r$ individual $r$th powers by the arithmetic-geometric mean inequality. Thus in expectation on $G_i$, after summing over $F$ and multiplying by $\alpha_j/T_j$, each positive product in \eqref{cap:product} contributes at least
+$\Phi_j(v)-r_j Jt/m-O(N^{-\alpha})$ and the shared product costs at most $Q_j$. Here $G_i\subseteq G_{i_b}$, and the failure probability multiplying $\Phi_j(v)=O(1)$ is polynomially small.
+
+Let $b_i$ be the expected divergence of the conditional two-point distribution from the product of its marginals, with the colours included. For each type use \eqref{exp:inclusion} at order $l$ for the probability of forbidden continuations under the product law. The lower bounds add since distinct points have at most one common block. The errors are $O(D\lambda^l N^{-1+2\epsilon_0})$ for repeated locations on good histories and $O(T\lambda^{l+1}u^2N^{4\epsilon_0+o(1)})$ in expectation for blocks with at least $l+1$ old points. These follow respectively from \eqref{exp:local} and from counting $l+1$ specified sites using sparsity, as in the proof of \eqref{low:blocking}. Both are polynomially smaller than $T\lambda^l u^2$ by \eqref{cap:small}.
+
+Restore the factor $(\lambda/K)^2$ for the two predicted points in \eqref{cap:product}. The sum with weights $K-1-i$ uses
+\[
+ \left(\frac{\lambda_j}K\right)^{r_j}
+      \frac{T_j}{\alpha_j}\binom K{r_j}
+                     =md(1+O(1/K)).
+\]
+The omitted last $O(mN^{-\tau})$ positions change this coefficient by $O(mdN^{-2\tau})$. Since divergence dominates the forbidden product probability, summing and using \eqref{cap:common} gives
+\begin{equation}\label{cap:charge}
+ \sum_i(K-1-i)b_i\ge
+       2md\Phi(v)-dH-C' Jdt-O(mN^{-\alpha}).
+\end{equation}
+Here $C'$ depends only on the number of types and the forbidden sizes, independently of $J_1$.
+
+\paragraph{Cancellation with the entropy of the colours.}
+Use \eqref{exp:entropy} with the spatial part of the first prediction bounded by cross entropy against $v/(N\bar v)$ separately in each colour. This gives
+\[
+ \log(Wp^K)\le\sum_{j=U,V,C} n_j\log(eP\bar v/n_j)
+  -\mathbb E\sum_{x\in X\cup Y}\log v_x
+  -\sum_i(K-1-i)b_i +O(\log N).
+\]
+The last spatial sum before its minus sign is at least
+\[
+ 2m\overline{v\log v}-\mathbb E\sum_{x\in C_0}\log v_x
+                       -dt-O(mN^{-\alpha})
+\]
+by the balance tests and the support bound. For the factorial part, adding $t\log(P/k)$ as in \eqref{cap:price} gives at most
+\[
+ (2k-z)(1+d)+z\log(k/z)+O(z+t)+O(mN^{-\alpha}).
+\]
+To see this, use $\log(P\bar v/k)=d+O(N^{-\xi})$, and decreasing any count from $n$ to $n-b$ increases $n\log(k/n)$ by at most $b$. Originally the counts were $k-z,k-z,z$, and $(k-z)\log(k/(k-z))\le z$.
+
+Finally $dH+\mathbb E\sum_{x\in C_0}\log v_x=(1-\delta)dz$ by \eqref{cap:strict}. Taking $J_1>C'J+10$ in \eqref{cap:price} therefore proves
+\begin{equation}\label{cap:pair}
+ \log(W_0 p^{2k-z})\le
+ 2F_v+z\big(\log(k/z)-\delta d/2\big)+O(mN^{-\alpha}).
+\end{equation}
+The zero convention applies at $z=0$. For $K<k/2$ the earlier crude bound suffices since $F_v\ge0$ and we can take $\delta<1$.
+
+\subsection{Passing to the sample}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+For the outer estimate fix a score $b$ of supremum norm at most one. In independent sampling \eqref{cap:outer} applied to a maximizer bounds the expected normalized maximum by the support function of $\mathcal C_N$ in direction $b$ plus $o(1)$. Changing one inclusion bit changes the unnormalized maximum by at most one by heredity. Revealing the bits in order gives increments $(I_x-p)c_x$ with predictable $|c_x|\le1$. For $|s|\le1$ the conditional exponential moment is at most $\exp(2ps^2)$ by Taylor's formula. Thus deviations by a fixed positive multiple of $m$ have probability at most $\exp(-\Omega(m e^{-d}))$ for large $N$.
+
+Use this for $b=\sum_i u_i b^i$ on a fixed small mesh of the unit $\ell^1$ ball in $\mathbb R^h$, and for the constant score one. The latter bounds the largest cardinality by $O(m)$ except with the same tail. The mesh has log size $O_\epsilon(h)$ by volume comparison. Both support functions are then uniformly Lipschitz on the ball, the deterministic one by \eqref{cap:coercive}. By separation from the compact convex set $\mathcal D_N$ enlarged by an $\ell^\infty$ ball, every sampled score vector is within $\epsilon$ of $\mathcal D_N$ except with exponentially small probability.
+
+For the inner estimate take a fixed fine mesh of $\mathcal D_N$, again of log size $O_\epsilon(h)$ by its bounded coordinates. For each centre choose a representing $v$. Vectors of sufficiently small mass are handled by the empty set. For the others perform the reduction to \eqref{cap:strict}, losing at most $\epsilon/4$ in each coordinate, and include all scores among the balance tests. The parameters in the reduction can be chosen uniformly for the given $\epsilon$. Count sampled members of $\mathcal W$ at independent rate $p/2$. In the log second moment ratio the rate change adds $z\log 2$ to the exponent at intersection size $z$. By \eqref{cap:first} and \eqref{cap:pair} this ratio has logarithm $o(m)$ since $\sup_{z>0}z(\log(k/z)-\delta d/2+\log 2)=o(m)$. Cauchy--Schwarz gives a hit with probability at least $\exp(-o(m))$. Every hit is close to the centre by \eqref{cap:balanced}. Losing at most $\epsilon m/4$ sites still gives a legal set within $3\epsilon/4$ of the centre, for large $N$. By the directed coupling of Section~\ref{sec:coupling}, the probability at $p$ of no such approximation is at most $\exp(-\Omega_\epsilon(m))$.
+
+Taking the inner mesh radius smaller than $\epsilon/4$ and the outer mesh sufficiently fine proves the result after union bounds. Both estimates survive the cost $N+1$ to condition on an integral mean. For example $\beta=\kappa/4$ suffices by \eqref{cap:small}. The almost sure assertion follows by summability.
+\end{proof}
+
+
+\subsection{A mixed example and the cost of concentrating in a thin set}
+
+The constraints can sometimes be reduced to a small number of exact tests. Suppose a finite group acts by type-preserving automorphisms and the scores are constant on its orbits. Averaging over the group preserves the scores and feasibility by convexity. For invariant $v$, the function
+\[
+                 S\longmapsto \Phi(v\mathbf1_S)-C(v\mathbf1_S)
+\]
+is supermodular. Indeed the first term is a positive sum of indicators of containment of a tuple support in $S$, and the second is additive. The union of two maximizing sets is again maximizing, so the largest maximizer is invariant. It suffices to check unions of orbits.
+
+Take $q=2^{a^2}$ with $a\to\infty$, and $N=q^3$ points $(x,y,z)$ of $\mathbb F_q^3$. Let $H$ be an additive subgroup of $\mathbb F_q$ of index $I$ and $A=\{z\in H\}$. Choose $d_0\to\infty$ with $d_0=o(\log q)$, put
+\[
+               m=q^2(d_0/q)^{1/3},\qquad P=\lfloor m e^{d_0}\rfloor.
+\]
+Take all lines in $q$ distinct directions with last component normalized to one, forbidding four points on any such line. In each horizontal plane outside $A$ take all lines of the same $\lfloor q^{2/3}d_0^{1/3}\rfloor$ horizontal directions, forbidding three points on any such line. The two systems together are linear. In both types $B_j=q$, $\lambda_j=(d_0/q)^{1/3}$, and $D_j$ is the number of chosen directions of that type. The four-point type covers every point with degree $q$, and in each type the number of blocks is at most $ND_j/q$. Both products in \eqref{cap:scale} are asymptotic to $d_0\sim d$, so $\alpha_4\to1/24$, $\alpha_3\to1/6$. Here we index the types by their forbidden sizes.
+
+\begin{corollary}\label{cor:capexample}
+For $I=2$, the attainable vectors $(|X\cap A|,|X\setminus A|)/m$ in either sampling model converge in Hausdorff distance in probability to the set of $(s,t)\in[0,\infty)^2$ satisfying
+\begin{equation}\label{cap:example}
+ \frac{s^4}{24}\le s,\qquad
+ \frac{t^4}{24}+\frac{2t^3}{3}\le t,\qquad
+ \frac{(s+t)^4}{24}+\frac{2t^3}{3}\le s+t.
+\end{equation}
+For $I=2^a$ and $d_0=\log I/\rho$ with fixed $0<\rho<1$, we have
+\begin{equation}\label{cap:thin}
+             \frac1m\max_{X\subseteq R\ {\rm legal}}|X\cap A|
+             \ \xrightarrow{\Pr}\ \big(24(1-\rho)\big)^{1/3}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+In the first case translations with third component in $H$ have two orbits. Take $v=2s$ on $A$ and $v=2t$ elsewhere. Each transversal line sees equally many points of both orbits. The horizontal blocks see just $2t$, and there are $T_3/2$ of them. For the three nonempty unions of orbits the finite costs are respectively $\alpha_4 s^4$, $\alpha_4 t^4+4\alpha_3 t^3$, and $\alpha_4(s+t)^4+4\alpha_3 t^3$. The budgets converge uniformly on bounded sets to $s,t,s+t$. The projected sets are uniformly bounded by \eqref{cap:coercive}. Every limit point therefore satisfies \eqref{cap:example}. Conversely, shrinking both coordinates of any feasible limit point by a fixed factor in $(0,1)$ makes all inequalities with nonzero budget strict, while the zero cases hold exactly. Compactness and Theorem~\ref{thm:capacity} give the assertion.
+
+For the second claim we can set $v=0$ off $A$ and average on $A$. Write $v=Is$ there. The largest relevant cut is now either $A$ or the empty set by transitivity on the support. Each transversal line has $q/I$ points in $A$. The only condition on $s>0$ is
+\[
+                   \alpha_4 s^3\le1-\frac{\log(Is)}d .
+\]
+The positive endpoint tends to the value in \eqref{cap:thin}, by monotonicity and convergence on each compact subinterval of $(0,\infty)$. Apply the theorem to $\mathbf1_A$.
+\end{proof}
+
+Thus dropping the logarithmic term from \eqref{cap:region} would give $24^{1/3}$ in \eqref{cap:thin}, a wrong leading constant. Even the last inequality of \eqref{cap:example} alone would admit $(1/2,5/4)$, which fails the second inequality.

@@ -1,0 +1,412 @@
+\section{Chromatic number from the densest restriction}\label{sec:density}
+
+The maximum block size and point degree can occur in different
+regions, and most points may have neither maximum. The relevant
+quantity is the maximum number of induced edges per vertex, taken
+\emph{before} sampling. Write $h=r-1$, $e(W)$ for the number of
+forbidden $r$-sets in $W$ and
+\begin{equation}\label{den:rho}
+ \rho=\frac{r!}{DB^h}\max_{\varnothing\ne W\subseteq[N]}
+                             \frac{e(W)}{|W|}.
+\end{equation}
+Thus $0\le\rho\le1$. A fractional colouring assigns nonnegative
+weights to legal sets, with total weight at least one through
+each vertex. Its minimum total weight is denoted by $\chi_f$.
+
+\begin{theorem}\label{den:main}
+For a linear collection with block sizes at most $B$, point degrees
+at most $D$, $B,D\ge N^\zeta$, $BD\le2N$, take $r\ge3$ fixed and
+$d=\log(BpD^{1/h})\to\infty$, $d=o(\log N)$. In both sampling
+models,
+\begin{equation}\label{den:mainformula}
+ \frac{\chi_f}{b_*(d)}=\rho^{1/h}+o_{\Pr}(1),\qquad
+ \frac{\chi}{b_*(d)}=\rho^{1/h}+o_{\Pr}(1).
+\end{equation}
+If $\liminf\rho>0$, then $\chi/\chi_f\to1$ in probability and
+both numbers are asymptotic in probability to
+\[
+        \left(\frac{p^h}{d}
+              \max_{\varnothing\ne W\subseteq[N]}\frac{e(W)}{|W|}
+        \right)^{1/h}.
+\]
+\end{theorem}
+
+The error in \eqref{den:mainformula} is additive on the displayed
+scale. It gives no relative estimate when $\rho$ tends to zero.
+In a regular system $\rho=1+O(1/B)$ by taking the entire ground
+set. In the irregular case even the ratio of sample size to the
+largest legal set may underestimate $\chi_f$ by a fixed factor,
+as shown at the end of the section.
+
+The unnormalized maximum in \eqref{den:rho} is also the least
+possible maximum vertex load when each edge distributes one unit
+arbitrarily among its vertices. Necessity follows by summing over
+$W$. For sufficiency use a flow from a source to edge nodes with
+capacity one, from each edge to its vertices with unrestricted
+capacity, and from vertices to a sink with capacity equal to the
+proposed load. For a cut with vertex set $W$ on the source side,
+at most $e(W)$ edge nodes can lie on that side at finite cost.
+This proves the claim by max-flow min-cut.
+
+The optimization itself is a case of the convex edge rewards
+studied by Zhou, Hu and Sheng~\cite{ZHS}. Our finite checks also
+use the following version without expanding the $r$-sets. Write
+a convex reward $f(k)$, $f(0)=0$, as
+$\sum_{j\ge0}c_j(k-j)_+$ with $c_j$ the successive increases in
+slope, starting with $c_0=f(1)$. For $f(k)=\binom kr$ or $k^r$,
+use a node for each block $F$ and $j<|F|$ with $c_j>0$. Give it
+an incoming arc from the source of capacity $c_j(|F|-j)$ and
+arcs of capacity $c_j$ to the vertices in $F$. Choosing the
+cheaper side for the node saves $c_j(|F\cap W|-j)_+$ from the
+source capacity. Hence vertex-to-sink capacity $u$ tests whether
+some set has reward per vertex above $u$. Starting at zero, raise
+$u$ to the ratio on any improving cut until none exists. This
+terminates since the ratios strictly increase in a finite set.
+
+\subsection{A fractional lower bound from one activity vector}
+
+\begin{proposition}\label{den:lower}
+The lower bound for $\chi_f$ in \eqref{den:mainformula} follows
+from the upper estimate in Lemma~\ref{lem:capgibbs}.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat sequences with $\rho\ge c>0$ and independent
+sampling. Take a maximizer $W$ in \eqref{den:rho}, $n=|W|$.
+For $x\in W$ the induced edge degree is at least $e(W)/n$ by
+deleting $x$. Counting pairs gives
+$r!e(W)\le n(n-1) B^{r-2}$, so $n\ge c DB$.
+Restrict blocks to $W$ and keep only those with at least $\delta B$
+sites, for a sufficiently small fixed $\delta>0$. Call this
+collection $\mathcal F$. The discarded degree at a vertex is at
+most $D(\delta B)^h/h!$. Hence every vertex is still in at least
+$cD/(2r)$ retained blocks if $\delta^h<c/(2r)$. There are at most
+$Dn/(\delta B)$ such blocks. Set
+\[
+     \lambda_0=\frac{1}{DB^h n}\sum_{F\in\mathcal F}|F|^r .
+\]
+Then $\rho-\delta^h\le\lambda_0\le\rho+O_r(1/B)$.
+Indeed the discarded powers sum to at most $\delta^h DB^h n$,
+and replacing powers by falling factorials costs
+$O_r(B^{r-2}\sum_F |F|)$.
+
+Use Section~\ref{sec:capacity} on this $n$-point system with one type,
+\[
+ b_0=\lambda_0^{1/h}b_*(d),\quad m=np/b_0,\quad
+ \mu=m/n,\quad d_0=\log(p/\mu)=\log b_0\sim d .
+\]
+The size and degree assumptions hold by the preceding bounds,
+using $BD=O(n)$ and $\log n\asymp\log N$.
+We have $D(B\mu)^h=r!d/\lambda_0\asymp d_0$ as required.
+For its functional $\Phi$ and gradient $G$ in the normalized
+pairing, put
+\[
+       a=\Phi(\mathbf1)=d/d_0,\qquad
+       w_x=G_x(\mathbf1)-1,\qquad
+       \bar w=ra-1 .
+\]
+These scores are bounded uniformly since $\lambda_0$ is bounded
+away from zero. Apply \eqref{cap:gibbs} to activities
+$p\exp(d_0 w_x)=\mu\exp(d_0G_x(\mathbf1))$. The tangent inequality
+at $\mathbf1$ and $y(1-\log y)\le1$ show that
+\[
+ \log\mathbb E \sum_{\substack{I\subseteq R_p\cap W\\
+                         I\ {\rm legal\ for}\ \mathcal F}}
+             \exp\left(d_0\sum_{x\in I}w_x\right)
+       \le m(1+h d_0 a)+o(m).
+\]
+The expectation on the left before taking logs is exactly the
+partition function, since inclusion of a prescribed $I$ costs
+$p^{|I|}$. With high probability every such $I$ thus has score at
+most $m(ha+2/d_0)$ by Markov's inequality. This also holds with
+$w_x$ replaced by $(w_x)_+$, since deleting negative-score sites
+preserves legality. Every legal set in the original sample
+restricts to one of these sets.
+
+With high probability the sum of the positive scores on the sample
+in $W$ is at least $np(ra-1-o(1))$, by concentration of the signed
+sum and polynomial growth of $np$. Dividing by the maximum score
+of a legal set gives a fractional colouring lower bound of
+\[
+          b_0\frac{ra-1-o(1)}{ha+2/d_0}=(1-o(1))b_0 .
+\]
+Let $\delta$ tend to zero after the probability limit. For a uniform
+sample use a smaller independent sample of rate
+$p(1-(Np)^{-1/4})$ in the same ordering. The change of $d$ is $o(1)$.
+\end{proof}
+
+\subsection{Charging concentrated labels to the density}
+
+We prove a strengthened version of the partial colouring input.
+The point is that a large overlap in one block cannot be charged
+as if every incident block had maximum size. We use an extra
+family of tests on each \emph{row}, then pay for large cells from
+the information in their individual point probabilities.
+
+\begin{lemma}\label{den:partial}
+Fix $0<R\le1$ and $\epsilon>0$. Suppose all ground subsets $V$
+satisfy
+\begin{equation}\label{den:power}
+              \sum_F |F\cap V|^r\le R DB^h |V|.
+\end{equation}
+Under the other assumptions of Theorem~\ref{den:main},
+Theorem~\ref{tilt:partial} holds with
+$b=\lceil(1+\epsilon)R^{1/h}b_*(d)\rceil$, including the prescribed
+monochromatic probability bounds.
+\end{lemma}
+
+\begin{proof}
+Retain the notation of Sections~\ref{sec:omit} and~\ref{sec:tilt},
+in particular the deterministic restriction $U$ of size $n$.
+Use $R$ only for the bound in \eqref{den:power}, renaming the
+deletion penalty of Section~\ref{sec:tilt} to $R_{\rm del}$.
+The small-$n$ argument is unchanged. Elsewhere the scale bounds
+\eqref{om:scales} hold with their last inequality replaced by
+\begin{equation}\label{den:slack}
+       R J(k)/k\le(1-6\gamma)d,\qquad J(k)/k=O_R(d)
+\end{equation}
+for a sufficiently small fixed $\gamma\in(0,1/10)$, since
+$k=s/b$ and $s\sim np$. We specify the extra tests before
+constructing the family. In the rest of this proof the brackets
+average over long restricted blocks only, with denominator $T=Dn/B$.
+Write
+\[
+ M_F(v)=B^{-1}\sum_{x\in F}v_x,\qquad
+ L_x(z)=\frac rD\sum_{F\ni x}z_F^h,\qquad
+ \bar v=\frac1n\sum_{x\in U}v_x .
+\]
+All incidence sums here use the restricted long blocks.
+Condition \eqref{den:power} implies for every $0\le z_F\le1$
+\begin{equation}\label{den:dual}
+               \overline{(L(z)-R)_+}\le h\langle z^r\rangle .
+\end{equation}
+Indeed take $V=\{x:L_x(z)>R\}$. Use
+$r z_F^h M_F(\mathbf1_V)\le M_F(\mathbf1_V)^r+h z_F^r$
+and $\langle M(\mathbf1_V)^r\rangle\le R|V|/n$.
+Conversely \eqref{den:dual} for every such $z$ gives this last
+inequality for every $V\subseteq U$, on the retained blocks.
+Take $z=M(\mathbf1_V)$ and use
+$\overline{\mathbf1_V(L(z)-R)}\le\overline{(L(z)-R)_+}$.
+This equivalence uses no linearity of the blocks.
+
+Put $\nu=e^{-3\gamma d/2}$. For every $g$ in the block net of
+Section~\ref{sec:omit} and every integer $s/2\le K\le s$ form
+\[
+       z_F=\big(\min(a_F,Kg(F)/k)-\nu\big)_+ .
+\]
+Add $(L_x(z)-R)_+/r$ to the point tests in \eqref{om:test}.
+They lie in $[0,1]$, and their number increases the logarithmic
+test bound by at most a constant factor. The good proposal tests,
+the scan and the trimming proof of \eqref{tilt:entropy} apply
+without change. Indeed these steps use bounded deterministic
+point tests, the log cardinality bound, $D(Bp/b)^h=O_R(d)$ and
+$M\log\theta=o(\log N)$. None uses the sharper inequality
+$J(k)/k<d$. The constants in the tail estimates may depend on $R$.
+
+Run the weighted deletion and projection proof through
+\eqref{tilt:budget}. Its errors remain $O_R(dt+sN^{-\alpha})$,
+since clipping charges $O(J(k)/k)$ per deleted point and all
+other scale estimates are unchanged. We replace the argument
+starting at \eqref{tilt:tangent}. Let $P(x,j,l)$ be the first-site
+law of the chosen ordered layer with both labels, let
+$Q(x,j,l)=1/(nb^2)$, and put $\mathcal I=D_{\rm KL}(P\Vert Q)$.
+For a cell write $f=f_{jl}$, $a=a_F$, $y_0=a/b^2$. In this notation
+$f=(n/B)\sum_{x\in F}P(x,j,l)$. The row and column cancellations
+and the estimate for the linear terms in Section~\ref{sec:tilt}
+reduce the required bound to
+\begin{equation}\label{den:target}
+ \theta^2\sum_{jl}\left\langle
+     J(\min(ka,K f))-J(K y_0)-KJ'(K y_0)(f-y_0)
+                       \right\rangle
+          \le K\mathcal I+O(sN^{-\alpha}).
+\end{equation}
+The first-site divergence in the entropy chain is the full
+$\mathcal I$, before mapping points to incident blocks.
+
+Call an entry $(F,j,l)$ small if
+$\min(a,K f/k)<e^{-\gamma d}$. For $K f/k<e^{-\gamma d}$
+the second derivative comparison in \eqref{tilt:tangent} bounds
+the summand, including $\theta^2$, by
+\[
+ o(1) K\big[f\log(f/y_0)-f+y_0\big],
+\]
+since $\theta^2 K y J''(K y)=O_R(d e^{-h\gamma d})$ throughout
+the interval from $0$ to $(k/K)e^{-\gamma d}$, which contains
+$y_0$. If only $a<e^{-\gamma d}$ holds, apply the same argument
+at $ka/K\ge y_0$. Beyond this clipping point the left side
+decreases and the right side increases. Summing over small
+entries costs at most $o(1)K\mathcal I$ by the incident-block
+data processing bound following \eqref{om:charge}.
+
+For all other entries $f\ge y_0$ for large $N$, so we may drop
+the subtracted tangent including its constant. For a fixed cell
+define the point densities
+\[
+  w_x=\frac{nK}k\sum_{l'}P(x,j,l'),\qquad
+  v_x=\frac{nK}k P(x,j,l)\,
+           \mathbf1_{\{P(x,j,l)/Q(x,j,l)\ge e^{(1-2\gamma)d}\}}.
+\]
+Thus $0\le v\le w$. For every new test profile $z$ we have
+\begin{equation}\label{den:row}
+   \overline{w(L(z)-R)_+}\le
+             \overline{(L(z)-R)_+}+O_r(N^{-\omega}).
+\end{equation}
+Indeed the left side equals the expected sum of the test times
+$r/k$ on the surviving row, by uniform order. Deletion can only
+decrease that sum and the original row passed the test.
+This argument permits the profile to be chosen from the first-site
+law after selecting the layer.
+
+Put $z^*_F=(\min(a,K f/k)-\nu)_+$. The omitted low likelihood
+ratios contribute to $K f/k$ at most
+$a e^{(1-2\gamma)d}/b\le\nu$ for large $N$, so $M_F(v)\ge z^*_F$.
+By the order-zero approximation used in Section~\ref{sec:omit},
+choose a tested $z$ with
+$\langle |z-z^*|\rangle=O(N^{-\alpha})$, since the map defining
+$z$ is $K/k\le b=N^{o(1)}$ Lipschitz. We obtain
+\begin{align}
+ \langle (z^*)^r\rangle
+ &\le r\langle z^h M(v)\rangle-h\langle z^r\rangle
+                                    +O(N^{-\alpha})\notag\\
+ &=\overline{vL(z)}-h\langle z^r\rangle+O(N^{-\alpha})\notag\\
+ &\le R\bar v+\overline{w(L(z)-R)_+}-h\langle z^r\rangle
+                                    +O(N^{-\alpha})\notag\\
+ &\le R\bar v+O(N^{-\alpha}).\label{den:cell}
+\end{align}
+For the first line replace $M(v)$ on the right by its lower bound
+$z^*$ and use Lipschitz continuity on $[0,1]$. In particular no
+pointwise bound on $v$ is needed. The last line is
+\eqref{den:row} followed by \eqref{den:dual}.
+
+For a nonsmall entry $z^*_F\ge(1-e^{-\gamma d/2})\min(a,K f/k)$.
+Write $H$ for the event of high likelihood ratio defining $v$.
+Over the cells we have $\sum_{jl} k\bar v=K P(H)$.
+Since $J$ is homogeneous and $\theta=1+o(1)$, the total nonsmall
+cost is bounded by
+\[
+       (1+o(1)) R\frac{J(k)}k K P(H)+O(s N^{-\alpha}).
+\]
+On the other hand, summing $P\log(P/Q)-P+Q$ on $H$ gives
+$\mathcal I\ge((1-2\gamma)d-1)P(H)$.
+By \eqref{den:slack} this leaves a fixed fraction of the divergence
+for the small entries, proving \eqref{den:target}. The rest of
+the entropy chain, the weighted second moment argument and the
+separation into simultaneous probability bounds are exactly those
+of Section~\ref{sec:tilt}. The deletion penalty can be chosen
+after $R,\epsilon$ are fixed.
+\end{proof}
+
+\subsection{Completion at the density scale}
+
+\begin{proof}[Proof of Theorem~\ref{den:main}]
+It remains to upper bound $\chi$. By compactness take any subsequence
+on which $\rho\to\rho_0$. If $\rho_0<1$, fix $\rho_0<R\le1$,
+and otherwise put $R=1$. Condition \eqref{den:power} holds eventually.
+Indeed the difference between the two normalized maxima using
+powers and falling factorials is $O_r(1/B)$ by the degree bound,
+and the power maximum is always at most one.
+
+For $d\le(\log\log N)^2$ use precisely the layers of
+Theorem~\ref{cp:sharp}, with Lemma~\ref{den:partial} at rate $q$
+in place of Theorem~\ref{tilt:partial}. The total cost is at most
+$((1+\epsilon)R^{1/h}+o(1))b_*(d)$ with high probability.
+
+For $d>(\log\log N)^2$ take $t=\lceil d^6\log N\rceil$,
+$q=1-(1-p)^{1/t}$ and $d'=\log(BqD^{1/h})\sim d$.
+Use Lemma~\ref{den:partial} at this rate with
+$b'=\lceil(1+\epsilon) R^{1/h} b_*(d')\rceil$.
+Proposition~\ref{om:weight} gives conditional loss
+$O_{\epsilon,R}(\log d'/d')$ by its proof. Indeed the average
+loss beats $e^{-c d'}$ and the only change to the mixed-edge
+charge is $D(Bq/b')^h=O_R(d')$. Proposition~\ref{om:layers}
+therefore costs $tb'+o(b_*(d))$, since $h\ge2$.
+Here $tq\sim p$ and $t=o(b_*(d))$.
+
+Use the uniform-sample sandwich in Theorem~\ref{cp:sharp}, applying
+the independent bound at the perturbed rate in whichever range
+it lies. Send $\epsilon$ to zero and $R$ to $\rho_0$. Together
+with Proposition~\ref{den:lower} and $\chi_f\le\chi$ this proves
+both assertions, including the case $\rho_0=0$ by nonnegativity.
+\end{proof}
+
+\subsection{Separating the independence ratio from fractional colouring}
+
+\begin{proposition}\label{den:example}
+Let $q$ tend to infinity through powers of two. On $\mathbb F_q^2$
+keep all nonvertical lines in $a q$ slopes, where $0<a\le1$ and
+$aq$ is an integer. In the remaining nonvertical slopes restrict
+each line to the points whose first coordinate belongs to a fixed
+half of the field. Set $B=D=q$ and suppose
+\[
+ d=\log(pq^{1+1/h})\to\infty,\qquad d=o(\log q),\qquad
+ d_a=d+h^{-1}\log a\to\infty .
+\]
+For a sample $S$ in either model let $\alpha(S)$ denote its largest
+legal size. With $R_a=\max\{2^{-h},a+(1-a)2^{-r}\}$, in probability,
+\begin{equation}\label{den:gap}
+ \chi\sim\chi_f\sim R_a^{1/h} b_*(d),\qquad
+ \frac{|S|}{\alpha(S)}\sim b_*(d_a),\qquad
+ \frac{\chi_f\,\alpha(S)}{|S|}
+         \sim\left(\frac{R_a d_a}{a d}\right)^{1/h}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Call the two halves of the points $A,C$, with the short blocks
+in $A$. For a subset $V$, each full line contains fractions $x,y$
+of its $A,C$ sites respectively in $V$. In a given full slope their
+means are $|V\cap A|/|A|$ and $|V\cap C|/|C|$, independent of the
+slope. The analogous fraction $x'$ on short lines has the same
+mean as $x$ in every shortened slope. Use $(x')^r\le x'$ there
+and on the full lines use
+\[
+       a((x+y)/2)^r+(1-a)2^{-r}x\le R_a(x+y)/2 .
+\]
+This follows by convexity from the four corners of $[0,1]^2$.
+Averaging over slopes and lines gives
+\[
+        q^{-2}\sum_F (|F\cap V|/q)^r\le R_a |V|/q^2
+\]
+Equality holds on $A$ for $a\le 1/(2^r-1)$ and on the whole plane
+for $a\ge 1/(2^r-1)$. Thus $\rho=R_a+O_r(1/q)$, which proves the
+first claim by Theorem~\ref{den:main}.
+
+The switch just stated is for powers. In fact for either
+$f(k)=k^r$ or $f(k)=(k)_r=r!\binom kr$, the exact normalized
+maximum is
+\[
+ \max_{V\ne\varnothing}\frac{\sum_F f(|F\cap V|)}{q^r|V|}
+    =\frac{\max\{2f(q/2),a f(q)+(1-a)f(q/2)\}}{q^r}.
+\]
+To see this, extend $f$ linearly between integers, preserving
+convexity. Bound $f(qx'/2)$ by $x'f(q/2)$ and apply the same
+corner argument to $a f(q(x+y)/2)+(1-a)x f(q/2)$.
+The two candidate sets attain the respective terms.
+Consequently the finite-size transition for edge counts can
+differ from that for powers.
+
+For independent sampling, ignoring the short blocks gives a regular
+system on $q^2$ points with block size $q$ and degree $aq$.
+Conversely, restricting to $C$ gives a regular system on $q^2/2$
+points with block size $q/2$ and the same degree. The respective
+parameters are $d_a$ and $d_a-\log 2$, both divergent, and
+$aq=q^{1-o(1)}$ by the assumptions. The first moment upper bound
+of Theorem~\ref{thm:single} in the larger system gives
+$\alpha(S)\le(1+o_{\Pr}(1))q^2p/b_*(d_a)$. In the smaller system
+take a largest colour class in Theorem~\ref{cp:sharp}. It has size
+at least
+\[
+       (1-o_{\Pr}(1))\frac{q^2p}{2b_*(d_a-\log 2)}
+                  =(1-o_{\Pr}(1))\frac{q^2p}{b_*(d_a)} .
+\]
+It is legal in the entire sample. The usual ordering sandwich
+applies to the two monotone bounds on $\alpha(S)$ before division
+by the sample size. This proves \eqref{den:gap}.
+\end{proof}
+
+For $r=3$ and $a=1/2$, the last ratio tends to $3/(2\sqrt2)$,
+even with minimum point degree $q/2$. For
+$a=\lceil q e^{-hd/2}\rceil/q$ it is asymptotic to
+$2^{-1-1/h}e^{d/2}$. In the latter example the minimum point
+degree is still $q^{1-o(1)}$. Every point lies on full lines and
+any two full slopes already connect the entire plane.

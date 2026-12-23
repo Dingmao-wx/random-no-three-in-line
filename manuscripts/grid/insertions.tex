@@ -1,0 +1,356 @@
+\section{An equivalent criterion using one-point insertions}\label{sec:flow}
+
+The pair estimates in Sections~\ref{sec:cells} and~\ref{sec:clusters}
+are sufficient conditions. We now give an equivalence. It uses
+probabilities normalized separately in each sample. It also allows
+solutions smaller than the target, so the probabilities are defined
+even when the target is missed.
+
+\subsection{An exact interpolation for hereditary families}
+
+Take a nonempty hereditary family on $N$ sites, a positive integer
+cap $k\le N$, a target retention probability $0<p<1$ and a weight
+$z>0$. For $p\le t\le1$ let $R_t$ retain each site independently
+with probability $t$. Set $y_t=zp/t$ and
+\[
+ W_t(R)=z^{-k}\sum_{X\subseteq R,\ X\ {\rm legal},\ |X|\le k}
+                        y_t^{|X|},\qquad
+ \mathcal I_t=\log W_1([N])-\mathbb E\log W_t(R_t).
+\]
+Given $R$, use the law on the indicated sets proportional to
+$y_t^{|X|}$. Write $R_t^{(i)}$ for the sample off site $i$ and
+define the insertion odds
+\begin{equation}\label{flow:odds}
+ D_i(t)=\frac{W_t(R_t^{(i)}\cup\{i\})}{W_t(R_t^{(i)})}-1
+       =y_t\,\Pr\bigl(|X|<k,\ X\cup\{i\}\ {\rm legal}
+                            \mid R_t^{(i)}\bigr).
+\end{equation}
+The probability uses the law just defined on $R_t^{(i)}$. The
+identity follows by deleting $i$ from each solution containing it.
+In particular $0\le D_i(t)\le y_t$. With the site present, its
+inclusion probability is $\pi_i=D_i/(1+D_i)$. If its weight is
+multiplied by $s\in[0,1]$, this probability becomes $s f_i(t,s)$,
+where
+\[
+                         f_i(t,s)=\frac{D_i(t)}{1+sD_i(t)}.
+\]
+
+\begin{lemma}\label{lem:flow}
+For any such family, $\mathbb E W_t(R_t)=W_1([N])$ and
+\begin{align}
+ \mathcal I_p
+ &=\int_p^1\sum_i\mathbb E\bigl[\log(1+D_i(t))-\pi_i\bigr]\,dt
+                                                        \notag\\
+ &=\int_p^1\sum_i\mathbb E\int_0^1 s f_i(t,s)^2\,ds\,dt .
+                                                     \label{flow:identity}
+\end{align}
+Let $\rho_t$ be the unconditional law of $X$ obtained by first
+drawing $R_t$ and then using the indicated weights in that sample.
+Then
+\begin{equation}\label{flow:kl}
+          \mathrm{KL}(\rho_t\Vert\rho_1)\le\mathcal I_t\le\mathcal I_p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The expectation identity follows from $t y_t=zp$. Differentiate
+$\mathbb E\log W_t(R_t)$, a finite sum. Varying the sampling
+probabilities gives $\sum_i\mathbb E\log(1+D_i(t))$ by conditioning
+on all other sites. The explicit derivative from $y_t$ is
+$-\mathbb E|X|/t=-\sum_i\mathbb E\pi_i$. Integrate and use
+$\int_0^1 sD^2/(1+sD)^2\,ds=\log(1+D)-D/(1+D)$.
+Finally tilt the joint law of $(R_t,X)$ by $W_t(R_t)/W_1([N])$.
+The $X$-marginal of the tilted law is $\rho_1$, by the same
+cancellation of $t$. The divergence of the original joint law
+from this tilt is $\mathcal I_t$. Project to $X$ and use
+nonnegativity of the integrand in \eqref{flow:identity}.
+\end{proof}
+
+\subsection{The spatial part of the loss}
+
+Return to the square grid under the hypotheses of
+Theorem~\ref{thm:spatial}. Use the notation $u,B_0,A(x)$ of
+Section~\ref{sec:clusters}. In this section choose
+\begin{equation}\label{flow:target}
+ k=\left\lfloor k_0-\frac{\chi_{D_0}B_0}{2u}\right\rfloor,
+ \qquad z=\exp(Cd),\qquad C>2\ \text{fixed}.
+\end{equation}
+Thus $A(k)=o(B)$ by \eqref{cl:linear}, with $B=k^2/P\sim B_0$
+and $q=k/P$. As in Section~\ref{sec:profile}, let $h=w/\bar w$
+at size $k$ and put $G=\max(1,\|h\|_\infty)=e^{o(d)}$. Define
+\begin{equation}\label{flow:risk}
+ b_i(t)=\frac{k h_i}{Nt},\qquad
+ \mathcal R_C=\int_p^1\sum_i\mathbb E\int_0^1
+                s\bigl(f_i(t,s)-b_i(t)\bigr)^2\,ds\,dt .
+\end{equation}
+Here $D_i(t)$ in \eqref{flow:odds} is a random odds ratio.
+The earlier $D_x=x^2 L/N$ without an argument $t$ is a
+deterministic scale.
+
+\begin{theorem}\label{thm:flow}
+For each fixed $C>2$,
+\begin{align}
+ \mathcal I_p&=\tfrac12 B\chi_{D_k}+\mathcal R_C
+                                 +o(B+\mathcal R_C), \label{flow:decomp}\\
+ \mathbb E\log W_p(R_p)&=-\mathcal R_C+o(B+\mathcal R_C).
+                                                      \label{flow:end}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We first record two estimates in the full grid:
+\begin{align}
+ \log W_1([N])&=F_p(k)+o(B), \label{flow:full}\\
+ \rho_1\left(\left|\sum_{i\in X} h_i-k\|h\|_2^2\right|>
+             \epsilon_n k\right)&\le\exp(-c k\sqrt q)
+           \quad\text{for some }\epsilon_n\to0.       \label{flow:score}
+\end{align}
+The contribution of size $j$ to $W_1$ is
+$|\mathcal F_j|p^j e^{-Cd(k-j)}$. For $k/2\le j\le k$ its log is
+\[
+                 F_p(j)-Cd(k-j)+O(kL^{-1+o(1)}).
+\]
+On $[k/2,k]$ one has $F'_p(x)\ge-(2+o(1))d$ uniformly.
+Indeed $\log(P/x)\sim d$, $\Psi(D_x)=\gamma D_x+O(\log d)$
+and $aJ(\mu_{D_x})=\gamma+o(1)$ in the derivative formula of
+Lemma~\ref{lem:adjacent}. Also $\gamma D_k\sim d$.
+For $j<k/2$ use $\binom Nj p^j\le(eP/j)^j$ with the convention
+at zero, giving a log contribution at most
+$((1-C)/2+o(1))kd$. Comparing with the $k$ term and summing
+proves \eqref{flow:full}. The same estimates show that
+$j<k(1-q^{1/8})$ has $\rho_1$-probability at most
+$\exp(-c_C kd q^{1/8})$.
+
+At every remaining size $j$ apply Lemma~\ref{lem:mesh} to $h/G$.
+Writing $h^{(j)}$ for the normalized score at that size, we have
+$\langle |h^{(j)}-h|\rangle\le e^{-d/16+o(d)}$. In fact the
+$L^1$ estimate for the two minimizers in
+Lemma~\ref{lem:adjacent} has this size, and averaging with
+$\mathcal S U_N\le(1+O(L^{-3}))U$ and normalizing preserve
+the bound. Thus $j\langle h h^{(j)}\rangle=k\|h\|_2^2+o(k)$.
+The mesh tolerance multiplied by $G$ is $o(1)$ and the
+exceptional probability is at most $2\exp(-c'k\sqrt q)$.
+This proves \eqref{flow:score}.
+
+Let $H(X)=\sum_{i\in X}h_i$ in this proof only. The event in
+\eqref{flow:score} has $\rho_t$-probability at most
+$(\mathcal I_p+\log 2)/(c k\sqrt q)$ by binary data processing
+in \eqref{flow:kl}. Since $0\le H(X)\le kG$, uniformly in $t$,
+\[
+ \left|\mathbb E_{\rho_t}H(X)-k\|h\|_2^2\right|
+       \le \epsilon_n k+O\left(\frac{G(\mathcal I_p+1)}{\sqrt q}\right).
+\]
+Consequently, with $V=(1-p)B\|h\|_2^2$,
+\begin{equation}\label{flow:cross}
+ \int_p^1\sum_i b_i(t)\mathbb E\pi_i\,dt
+  =\frac{k}{N}\int_p^1\frac{\mathbb E_{\rho_t} H(X)}{t^2}\,dt
+  =V+o(B)+o(1)\mathcal I_p .
+\end{equation}
+Here $G\sqrt q\to0$. Moreover
+$0\le f_i(t,s)-\pi_i\le f_i(t,s)^2$, so replacing $f_i$ by $\pi_i$
+in the cross term in \eqref{flow:risk} costs at most
+$2qG\mathcal I_p$. The integral of the squared baseline with
+weight $s$ is $V/2$. Expanding the square therefore gives
+\[
+ \mathcal R_C=\mathcal I_p-V/2+o(B)+O(G\sqrt q)\mathcal I_p .
+\]
+Since $V=B\chi_{D_k}+o(B)$ by Theorem~\ref{thm:profile} and
+$G\sqrt q\,\chi_{D_k}=o(1)$, absorption gives \eqref{flow:decomp}.
+Now use \eqref{flow:full} and $A(k)=o(B)$ to get \eqref{flow:end}.
+\end{proof}
+
+\subsection{Measuring the shortfall of the maximum}
+
+In the independent model put
+\[
+                H_n=d\,\mathbb E (k-M)_+,\qquad
+                B_*=\chi_{D_0}B_0 .
+\]
+These are deterministic quantities. All the quantities in
+\eqref{flow:risk} are defined using independent samples, including
+when we use the result to study fixed-size sampling.
+
+\begin{theorem}\label{thm:shortfall}
+For every fixed $2<C'<C$,
+\begin{equation}\label{flow:sandwich}
+ (C-C')H_n-o(B)\le (1+o(1))\mathcal R_C
+                           \le C H_n+o(B).
+\end{equation}
+Under either sampling law and any coupling across $n$,
+\begin{equation}\label{flow:location}
+                 d(k-M)=H_n+o(B)\qquad\text{almost surely}.
+\end{equation}
+In particular, for any one fixed $C>2$,
+\begin{align}
+ \frac{4d(k_0-M)}{\chi_{D_0}B_0}\longrightarrow1
+       \ \text{almost surely}
+       &\quad\Longleftrightarrow\quad
+                              \mathcal R_C=o(B_*),\label{flow:iff}\\
+ M=k_0-\frac{\chi_{D_0}B_0}{2u}+o(B/d)
+       \ \text{almost surely}
+       &\quad\Longleftrightarrow\quad
+                              \mathcal R_C=o(B).\label{flow:finer}
+\end{align}
+The validity of either small-error estimate for one $C>2$ implies
+its validity for every fixed $C>2$.
+\end{theorem}
+
+\begin{proof}
+Use a superscript on $W_p$ to specify the constant in the weight.
+By heredity a set of size $\min(k,M)$ is available. Since all the
+other sizes are at most this one, pointwise
+\[
+ -Cd(k-M)_+\le\log W_p^{C}
+            \le\log W_p^{C'}-(C-C')d(k-M)_+ .
+\]
+By \eqref{flow:end}, $\mathbb E\log W_p^{C'}\le o(B)$ since
+$\mathcal R_{C'}\ge0$. Taking expectations gives
+\eqref{flow:sandwich}, with the middle expression equal to
+$-\mathbb E\log W_p^C$ up to $o(B)$.
+
+We check the upper tail at the more precise centering $k$.
+Fix $\epsilon>0$ and put $j=\lceil k+\epsilon B/d\rceil$.
+By \eqref{cl:linear}, $A(j)=-(2\epsilon+o(1))B$. Apply
+\eqref{eq:forced} with $b=0$ at size $j$ and $s=j/P$.
+For the score $W(R)$ of Section~\ref{sec:tilt} at that size this
+gives
+\[
+ \Pr(M\ge j,\ W(R)\le\epsilon j)\le
+                 \exp\{A(j)+\epsilon B_j+o(B)\}.
+\]
+The probability of $W(R)>\epsilon j$ is $\exp(-n^{\Omega(1)})$
+by the bounded-summand Bernstein inequality, since the weights
+are $n^{o(1)}$, $P=n^{1+o(1)}$ and $j=n^{1+o(1)}$.
+As $M\le2n$, letting $\epsilon$ decrease gives
+$d\,\mathbb E(M-k)_+=o(B)$.
+
+For clarity, $M$ concentrates about its independent mean on a
+scale $o(B/d)$. Reveal the sites one by one. The difference
+between the two possible conditional means at each step belongs
+to $[0,1]$ by heredity, so the centered increment is
+$(I_i-p)c_i$ with predictable $0\le c_i\le1$.
+For $|s|\le1$ its conditional exponential moment is at most
+$\exp(2ps^2)$ by Taylor expansion. Iterating yields
+$\Pr(|M-\mathbb E M|>x)\le2\exp(-c\min(x^2/P,x))$.
+At $x=\epsilon B/d$ this is summable even after multiplying by
+$N+1$ to condition on sample size $P$ when integral.
+Borel--Cantelli proves \eqref{flow:location}, because
+$d(k-\mathbb E M)=H_n+o(B)$.
+Finally $u\sim2d$, $B_*\ge B_0\sim B$, and $d=o(B)$.
+Substitute \eqref{flow:target} and use \eqref{flow:sandwich}.
+\end{proof}
+
+\subsection{A criterion without the auxiliary site weight}
+
+One may replace the integration over $s$ by two tests at full
+site weight. With the notation of \eqref{flow:odds} put
+\begin{align*}
+ \mathcal P_C&=\int_p^1\sum_i\mathbb E
+                      (\pi_i-b_i(t))^2\,dt ,\\
+ \mathcal T_C&=\int_p^1\sum_i\mathbb E
+       \left[\mathbf1_{\{D_i(t)>1\}}\log(1+D_i(t))\right]\,dt .
+\end{align*}
+These are a quadratic error in the inclusion probabilities and a
+tail term for points present in more than half the solutions by
+weight. In particular $\pi_i^2$ is a two-solution probability
+conditional on the same background and the presence of $i$.
+
+\begin{corollary}\label{cor:odds}
+For either $V=B$ or $V=B_*$, $\mathcal R_C=o(V)$ is equivalent to
+$\mathcal P_C+\mathcal T_C=o(V)$. A sufficient condition is
+$\mathcal P_C=o(V/d)$.
+\end{corollary}
+\begin{proof}
+Write $b=b_i(t)\le qG=o(1)$, $D=D_i(t)$ and $\pi=D/(1+D)$.
+If $D\le1$ then
+$0\le D/(1+sD)-\pi\le D^2\le4\pi^2$.
+Hence the integral in \eqref{flow:risk} without the expectation
+is at most $O((\pi-b)^2+b^4)$. Conversely if $\pi\ge b$ the
+integral is at least $(\pi-b)^2/2$, and if $\pi<b$ the same
+comparison up to an absolute constant and $O(b^4)$ follows from
+the displayed difference bound. If $D>1$, the integrand before
+squaring has $D/(1+sD)\ge1/2$. The integral is comparable to
+$\log(1+D)-\pi$, hence to $\log(1+D)$. This also dominates
+$(\pi-b)^2$. The total fourth-power error is at most
+$(qG)^2(1-p)B\|h\|_2^2=o(B)$. Finally on $D>1$,
+$(\pi-b)^2$ is bounded below by a positive constant and
+$\log(1+D)\le\log(1+z)=O(d)$. This proves the sufficient condition.
+\end{proof}
+
+\begin{proposition}\label{prop:flow-window}
+For every fixed $\varepsilon>0$ take $C=2+\varepsilon/2$ in
+\eqref{flow:target}. In both equivalences of
+Theorem~\ref{thm:shortfall}, it suffices to integrate in
+\eqref{flow:risk} over
+\begin{equation}\label{flow:window}
+       p(1+q/d^2)\ \le\ t\ \le\ p\exp((3+\varepsilon)d).
+\end{equation}
+The equivalence and sufficient condition with restricted integrals
+also hold in
+Corollary~\ref{cor:odds}.
+\end{proposition}
+\begin{proof}
+Write $J(t)=\sum_i\mathbb E[\log(1+D_i)-\pi_i]$.
+We have $\sum_i\mathbb E\pi_i=\mathbb E_{\rho_t}|X|/t\le k/t$.
+For $0<D\le z$ the ratio of $\log(1+D)$ to $D/(1+D)$ is at
+most $1+\log(1+z)$, using $\log(1+D)\le D$. Thus $J(t)=O(dk/t)$.
+Its integral over the omitted lower interval is $O(B/d)$.
+At the upper end $\log(1+D)-D/(1+D)\le D^2/(1+D)$ and
+$D_i\le zp/t$, giving
+\[
+  \int_{p\exp((3+\varepsilon)d)}^1 J(t)\,dt
+       \le k z e^{-(3+\varepsilon)d}=o(B).
+\]
+The upper endpoint tends to zero since $d=O(\log L)$.
+The integrals of $\sum_i b_i(t)^2$ over the same two intervals
+are $O(B\|h\|_2^2(q/d^2+e^{-(3+\varepsilon)d}))=o(B)$.
+The bound for the squared difference follows from
+$(x-y)^2\le2x^2+2y^2$, and the comparison in
+Corollary~\ref{cor:odds} applies on any subinterval.
+\end{proof}
+
+The remaining estimate concerns insertion in an ordinary sample
+with its own normalization. A bound only at the terminal rate $p$
+does not control the integral in \eqref{flow:window}.
+
+\subsection{A scalar formulation}
+
+There is a version of the criterion that requires no spatial
+score in the experiment. Draw $U$ uniformly on $[p,1]$, a site
+$I$ uniformly from the grid and $S'$ with density $2s$ on $[0,1]$,
+independently. At retention $t=p/U$ generate a fresh ordinary
+background off $I$ and set
+\begin{equation}\label{flow:scalar}
+          Y=\frac{Nt}{k}\frac{D_I(t)}{1+S'D_I(t)} .
+\end{equation}
+Write $\chi=\chi_{D_k}$. For a realized $t,I,S'$, evaluation uses one background
+and a ratio of two partition functions. It does not sample with a
+bias towards backgrounds containing many solutions.
+
+\begin{corollary}\label{cor:scalar}
+For every fixed $C>2$, $\liminf\mathbb E Y^2/\chi\ge1$.
+The almost sure limit in \eqref{flow:iff} holds if and only if
+\[
+                      \limsup\frac{\mathbb E Y^2}{\chi}\le1 .
+\]
+The finer conclusion in \eqref{flow:finer} holds if and only if
+$\mathbb E Y^2=\chi+o(1)$.
+\end{corollary}
+\begin{proof}
+The retention density is $p/((1-p)t^2)$, so the following
+equalities are exact:
+\[
+ \frac{(1-p)B}{2}\mathbb E Y^2=\mathcal I_p,\qquad
+ \frac{(1-p)B}{2}\mathbb E(Y-h_I)^2=\mathcal R_C .
+\]
+By \eqref{flow:decomp} and $p\chi=o(1)$,
+\[
+ \mathbb E Y^2=\chi+(1+o(1))\mathbb E(Y-h_I)^2+o(1).
+\]
+Use $\chi\ge1$, $\chi=\chi_{D_0}+o(1)$ and
+Theorem~\ref{thm:shortfall}.
+\end{proof}
+
+Section~\ref{sec:sharp} deduces the matching second moment from
+an independent argument for the location of $M$.
+Convergence in probability of a truncated response by itself
+would not bound the contribution from large values of $Y$.

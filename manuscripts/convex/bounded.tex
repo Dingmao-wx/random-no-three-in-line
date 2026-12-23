@@ -1,0 +1,159 @@
+\subsection{Bounded degree and simultaneous losses}
+
+For fixed degree the remaining time span need not be long compared
+with a typical lifetime. A second effect is that a single arrival
+can destroy several isolates at once. We describe exactly which
+local configurations matter.
+
+
+\paragraph{A quantitative comparison for sets of missing vertices.}
+The Poisson approximation of a field of indicators, including the
+use of a single index for a group of occurrences, is classical
+\cite[Theorem 2 and examples]{AGG}. We give a direct comparison
+that keeps the arrival ranks of the missing vertices in a fixed
+size sample. It applies to arbitrary families of sets.
+
+\begin{lemma}\label{missing}
+Let $\mathcal D$ be a family of distinct nonempty subsets of size
+at most $d$ of an $N$-set. Let the missing set be uniform of size
+$M\ge2d$, or have independent membership of probability $t$.
+Call $C$ active if it lies in the missing set. Mark each active
+set by the ranks of its vertices in a uniform ordering of the
+missing set in the first model, or by independent uniform labels
+per missing vertex in the second. Write $a_C$ for the activation
+probability, $a_{CD}$ for joint activation, and put
+\[
+ \Lambda=\sum_C a_C,\qquad
+ B=\sum_{C\cap D\ne\varnothing}a_Ca_D,\qquad
+ R=\sum_{\substack{C\ne D\\C\cap D\ne\varnothing}} a_{CD}
+\]
+with ordered pairs throughout. Compare this process with independent
+$\Poi(a_C)$ counts marked independently with independent uniform
+ranks in $[M]$ or uniform labels. The total variation distance is at most
+\begin{equation}\label{missingbound}
+ 4(B+R)+\frac{6d^2}{M}(\Lambda+R+\Lambda^2),
+\end{equation}
+omitting the second term in the independent model.
+\end{lemma}
+\begin{proof}
+List the indicators in any order. Replace them by independent copies
+from last to first. For an indicator of mean $a_C$, the change
+in law is at most $2a_C$ times the distance between the previous
+indicators conditioned on activation of $C$ and their original law.
+This follows by splitting according to the indicator's two values,
+whose signed errors are negatives of each other. Skip zero means.
+
+Force $C$ into the missing set. In the uniform model remove as
+many vertices as were inserted, uniformly from the originally missing
+vertices outside $C$. Symmetry gives the correct conditional law.
+Each intersecting earlier set $D$ changes status with probability
+at most $a_D+a_{CD}/a_C$. A disjoint earlier set can only lose
+activation. In the uniform model this costs at most
+$a_D d^2/(M-d)$ by a union bound over the deleted vertices,
+and in the independent model the status is unchanged.
+Summing costs at most $2(B+R)+4d^2\Lambda^2/M$ for the uniform
+model. Replacing independent indicators by Poisson counts costs
+at most $\sum_C a_C^2\le B$, by the single-coordinate distance
+$a_C(1-e^{-a_C})$.
+
+It remains to separate the marks before this replacement.
+Overlapping active sets cost at most $R$. For disjoint active sets
+the labels are already independent. In the rank case the marks
+are sampled without replacement. With $K$ active sets the probability
+of a collision under replacement is at most $d^2K^2/(2M)$.
+Now $\E K^2\le\Lambda+R+\Lambda^2$ since disjoint sets have
+nonpositive covariance by the falling factorial formula. These
+bounds give \eqref{missingbound}.
+\end{proof}
+
+Use the same regular linear setting with $d\ge1$ fixed, and take
+$p$ to be the larger solution in \eqref{regularscale}. Write
+$t=1-p\sim (\lambda/N)^{1/d}/q$. For a centre $a$ choose one
+vertex from each of its $d$ disjoint links. Call the resulting
+$d$-set $C$ a transversal at $a$. Let $\mathcal C$ be the family
+of distinct transversals, and write
+\[
+ A(C)=\{a:C\text{ is a transversal at }a\},\qquad
+ b_C=|A(C)|,\qquad
+ \theta_N=\frac{|\mathcal C|}{Nq^d}.
+\]
+There are $Nq^d$ choices counted with centre, hence
+$\sum_C b_C=Nq^d$. Also $b_C\le qd$, since every centre is a
+neighbour of any fixed member of $C$.
+
+\begin{theorem}[A criterion for separate losses]\label{bounded}
+For labels, and also for ranks if $d\ge2$, the following process
+approximates the entire isolation process from $p$ onwards in
+total variation with error $O_{d,r,\lambda}(t)$ for labels and
+$O_{d,r,\lambda}(t+1/(Nt))$ for ranks. Independently for each $C$ place $\Poi(t^d)$
+copies of the group $A(C)$. In each copy the $d$ sites of $C$
+receive independent uniform labels in $(p,1]$ or independent
+uniform ranks from $m+1$ to $N$. The entire group disappears on
+the first such arrival. These marks can include the identities of
+the arriving vertex and the edge completed at each centre.
+
+In particular the initial count is within $o(1)$ in total
+variation of $\sum_C b_C Z_C$ for independent $Z_C\sim\Poi(t^d)$.
+It converges to $\Poi(\lambda)$ if and only if
+$\theta_N\to1$. For ranks with $d\ge2$ and $0\le u\le1$,
+\[
+  \Pr\{J<m+\lfloor u(N-m)\rfloor\}
+             =\exp\{-\lambda\theta_N(1-u)^d\}+o(1).
+\]
+\end{theorem}
+
+\begin{proof}
+A transversal is active if all its sites are missing initially.
+An initial isolate has an active transversal. Conversely, except
+with probability $O(Nt^{d+1})=o(1)$, for every active $C$ all
+sites in the closed neighbourhood of every $a\in A(C)$ outside
+$C$ are present. Indeed there are $O(N)$ choices of $C$ with only
+boundedly many neighbours to check. In the rank model, writing
+$M=N-m$, we used $M\sim Nt\to\infty$ and
+$(M)_j/(N)_j\sim t^j$ for fixed $j$. The same union bound excludes
+a missing centre with a missing site in every link, hence excludes
+later births. On this event each isolate has exactly one active
+transversal. The arrival of $y\in C$ first among $C$ completes
+exactly the edge through $a,y$ at every $a\in A(C)$.
+
+Each site occurs in at most $qd\,q^{d-1}$ transversals by choosing
+a neighbouring centre and the remaining link representatives.
+Apply Lemma~\ref{missing} to $\mathcal C$, shifting ranks by $m$
+or rescaling labels to $(p,1]$. Here $\Lambda=O(1)$,
+$B=O(Nt^{2d})$ and $R=O(Nt^{d+1})$, since intersecting
+distinct transversals use at least $d+1$ vertices altogether
+and there are only $O(N)$ intersecting pairs. In the rank model
+$(M)_d/(N)_d=t^d(1+O_d(1/M))$. Changing the Poisson means
+to $t^d$ thus costs $O(1/M)$ by adding independent increments.
+Mapping the records to their groups proves the stated process bound.
+
+The probability of no initial group is
+$\exp(-|\mathcal C|t^d)=\exp(-\lambda\theta_N)+o(1)$,
+giving necessity. If $\theta_N\to1$ then
+$\sum_C(b_C-1)t^d=o(1)$, so counting each group once changes the
+count with vanishing probability, proving sufficiency.
+By independent thinning, the mean number of surviving groups in
+the rank model after $\lfloor uM\rfloor$ further steps is
+$|\mathcal C|t^d(1-\lfloor uM\rfloor/M)^d$. This gives the formula.
+\end{proof}
+
+\paragraph{A two-regular example.}
+For each of $h$ disjoint copies of the complete graph on four
+vertices, take its six edges as sites and the four stars as
+hyperedges. Here $r=3$, $d=2$, $N=6h$. Each pair of adjacent
+graph edges is a transversal for just the edge joining their
+unshared endpoints. Each pair of disjoint edges is a transversal
+for all four edges between them. Thus each copy gives twelve
+groups of size one and three of size four. Since
+$t^2\sim\lambda/(24h)$, the isolate count converges to $X+4Y$
+for independent $X\sim\Poi(\lambda/2)$ and $Y\sim\Poi(\lambda/8)$.
+In particular the mean tends to $\lambda$ but the probability of
+zero tends to $\exp(-5\lambda/8)$.
+
+\paragraph{The exceptional ordering at degree one.}
+Here $H$ is a matching covering all vertices and $M=O(1)$.
+With probability $1-O(1/N)$ the $M$ missing vertices are in
+different edges. Each contributes $q$ isolates until it arrives.
+There are exactly $q(M-j)$ isolates after $j$ further arrivals
+on this event, $0\le j\le M$, and $J=N-1$. This explains the
+rank restriction in Theorem~\ref{bounded}.

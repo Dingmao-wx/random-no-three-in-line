@@ -1,0 +1,435 @@
+\section{Matching penalties and the finite population correction}\label{sec:correct}
+
+Throughout this section \(r\ge 3\) is fixed. We assume the regular linear
+block model with \(B,D\ge N^\zeta\) and the spectral bound
+\eqref{exp:gap}. Thus \(u=B/N\) and \(T=D/u\) is the number
+of blocks. Write \(P=Np\) for the expected number of sampled vertices,
+\(L=\log N\), \(m_0=u^{-1}D^{-1/(r-1)}\),
+\(d=\log(P/m_0)\to\infty\), \(d=o(L)\), and \(m=m_0d^{1/(r-1)}\).
+We use
+\[
+ A_x=\frac{D(xu)^{r-1}}{r!},\qquad
+ F(x)=x\bigl(\log(P/x)+1-A_x\bigr),\qquad
+ F(k_0)=0,\quad k_0>0,\qquad q_0=k_0/P .
+\]
+With \(H_2(y)=-y\log y-(1-y)\log(1-y)\), define
+\begin{equation}\label{corr:center}
+ G_P(x)=F(x)+\int_0^x\log(1-y/P)\,dy
+       =P H_2(x/P)-xA_x,\qquad G_P(\kappa_P)=0,\quad 0<\kappa_P<P .
+\end{equation}
+Strict concavity, \(G_P(0)=0\), \(G_P'(0+)=+\infty\), and
+\(G_P(P)<0\) give existence and uniqueness. Denote the maximum size
+of a legal subset of the sample by \(M\).
+
+\begin{theorem}\label{corr:theorem}
+Put \(\beta=(r-1)/2\). There are constants \(a,c>0\) such that for
+all sufficiently large \(N\),
+\begin{equation}\label{corr:window}
+ \Pr\left\{|M-\kappa_P|>\frac{k_0 q_0^\beta e^{-ad}}{d}\right\}
+ \le \exp(-N^c).
+\end{equation}
+This holds both for a uniform sample of integer size \(P\) and for
+independent retention with probability \(p\). In particular,
+\begin{equation}\label{corr:shift}
+ M=k_0-(1+o_{\Pr}(1))\frac{k_0^2}{2(r-1)dP}.
+\end{equation}
+The upper tail in \eqref{corr:window} holds without the spectral bound.
+\end{theorem}
+
+Indeed, \(D(B-1)\le N-1\) gives \(m=N^{\Omega(1)}\), and
+\(P/N=e^d/(BD^{1/(r-1)})=N^{-\Omega(1)}\).
+Writing \(s_*=(r!)^{1/(r-1)}\), the equations for the two roots give
+\[
+ k_0\sim\kappa_P\sim s_*m,\qquad
+ q_0\sim s_*d^{1/(r-1)}e^{-d}=N^{-o(1)} .
+\]
+To see this, at \(x=sm\) with fixed \(s>0\) both functions divided by
+\(xd\) tend to \(1-s^{r-1}/r!\). Moreover
+\[
+ G_P(k_0)=-(1+o(1))\frac{k_0^2}{2P},\qquad
+ G_P'(x)=\log((P-x)/x)-rA_x=-(r-1+o(1))d
+ \quad(x\sim k_0).
+\]
+Thus \eqref{corr:shift} follows from \eqref{corr:window} since
+\(q_0^{\beta-1}e^{-ad}=o(1)\). We prove the window estimate below.
+
+\subsection{Cancellation at fixed sample size}
+
+For now \(P\) is an integer and all expectations and probabilities
+with subscript \(P\) refer to uniform sampling of \(P\) vertices.
+Let \(Z_k\) count the legal \(k\)-sets in the sample and
+\(Z_{k,j,z}\) the ordered pairs \((X,Y)\) of legal sets with
+\(|X|=k,\ |Y|=j,\ |X\cap Y|=z\). Take \(k\sim k_0\) and
+\(k\le j\le Ck\) for any fixed \(C>1\). All estimates are uniform
+in these ranges and \(0\le z\le k\). Throughout the proof a positive
+exponent \(\alpha\) in a power saving may decrease finitely many times.
+
+By \eqref{eq:single} and \eqref{eq:pair},
+\begin{align}
+ \log\mathbb E_P Z_j&=G_P(j)+O(kN^{-\alpha}),\label{corr:first}\\
+ \frac{\mathbb E_P Z_{k,j,z}}{\mathbb E_P Z_k\,\mathbb E_P Z_j}
+ &\le \Pr(H=z)\exp\{zA_z+O(kN^{-\alpha})\},
+ \qquad H\sim\mathrm{Hypergeom}(P,j,k).\label{corr:pair}
+\end{align}
+Here \(H\) counts marked vertices among \(k\) draws without replacement
+from a population of \(P\) with \(j\) marked vertices. In applying the
+pair bound we can use \(\lceil(C+1)k\rceil\) as reference size, which
+is still of order \(m\). To verify the cancellation, a given union of
+size \(b\) survives with probability \((P)_b/(N)_b\), where
+\((x)_b=x(x-1)\cdots(x-b+1)\). The denominator equals
+\(N^b\exp(O(k^2/N))\). Keeping the numerator intact gives the single-set
+factor \(\binom Pj\) and the pair factor
+\[
+ \frac{(P)_{k+j-z}}{z!(k-z)!(j-z)!}
+   =\binom Pj\binom jz\binom{P-j}{k-z}.
+\]
+Both \(k^2/N\) and the \(O(\log N)\) error in Stirling's formula
+are absorbed by \(O(kN^{-\alpha})\). The single-set estimate alone
+already gives the fixed-size upper tail by Markov's inequality and
+the derivative estimate at \(\kappa_P\).
+
+Write \(q=k/P\), and take \(\xi=1/4\). We claim
+\begin{equation}\label{corr:small}
+ \sum_{z\le\xi k}\Pr(H=z)e^{zA_z}\le \exp(O(kdq^r)).
+\end{equation}
+For \(z\le e^3 Ckq\), the exponent is \(O(kdq^r)\) by
+\(A_z=A_k(z/k)^{r-1}\). Above this cutoff,
+\(\Pr(H\ge z)\le\binom kz(j/P)^z\le(eCkq/z)^z\).
+While \(z/k\le\sqrt q\) we have \(A_z=o(1)\), so this part is bounded
+by a convergent geometric sum. For \(\sqrt q<z/k\le\xi\),
+\(\log(z/(eCkq))\ge d/3\) and \(A_z\le2d\xi^{r-1}\le d/8\).
+This proves \eqref{corr:small}, as \(kdq^r=N^{\Omega(1)}\).
+The estimate uses the full hypergeometric mass, including its normalization.
+
+\subsection{A penalty for disjoint forbidden edges}
+
+A forbidden edge is an \(r\)-set contained in a block. For a pair
+\((X,Y)\), let \(\nu\) be the maximum number of pairwise disjoint
+forbidden edges in \(X\cup Y\). Put
+\[
+ s=k-z,\qquad t=j-k,\qquad U=X\setminus Y,\quad
+ V=Y\setminus X,\quad C'=X\cap Y .
+\]
+The three colours have sizes \(s,s+t,z\), respectively. Each forbidden
+edge in the union contains a vertex of each of \(U\) and \(V\), since
+both \(X\) and \(Y\) are legal. Fix \(\gamma=1/16\).
+
+\begin{lemma}\label{corr:matching}
+Suppose \(s+t\le k e^{-\gamma d}\). If the numerator of
+\eqref{corr:pair} counts only pairs with \(\nu\ge s/(2r)\), its
+right-hand side can be multiplied by \(\exp(-bds)\) for a constant
+\(b=b(r)>0\), after possibly decreasing \(\alpha\).
+\end{lemma}
+
+\begin{proof}
+The assertion for \(s=0\) follows from \eqref{corr:pair}. Assume
+\(s>0\) and that there is at least one such pair on the full ground set.
+Form the family of all coloured configurations obtained from such pairs
+by deleting vertices with the remaining colours unchanged. For a vector
+\(\mathbf a=(a_1,a_2,a_3)\) of colour counts let \(W(\mathbf a)\) be
+the number of configurations in this family with these counts, put
+\(K=|\mathbf a|_1\), and write
+\[
+ \Phi(\mathbf a)=K\log N-\sum_{i=1}^3\log(a_i!)
+ -\frac{D u^{r-1}}{r!}
+ \bigl((a_1+a_3)^r+(a_2+a_3)^r-a_3^r\bigr).
+\]
+At the target vector \(\mathbf a^0=(s,s+t,z)\), the family consists
+precisely of the restricted pairs. Among nonempty layers choose a
+maximizer \(\mathbf a\) of
+\[
+ \log W(\mathbf a)-\Phi(\mathbf a)+d|\mathbf a|_1 .
+\]
+Put \(h'=|\mathbf a^0|_1-K\). Maximality gives
+\begin{equation}\label{corr:bias}
+ \log W(\mathbf a^0)-\Phi(\mathbf a^0)
+ \le\log W(\mathbf a)-\Phi(\mathbf a)-dh'.
+\end{equation}
+If \(h'\ge s/(4r)\), \eqref{eq:pair} applied to the whole legal layer
+at \(\mathbf a\) proves the required saving. Otherwise each configuration
+in the maximizing layer admits a matching of size at least \(s/(4r)\). Each deleted vertex destroys at most one edge of a fixed matching.
+In this case \(K\sim k\), \(a_1\le s\), and \(a_2\le s+t\).
+
+Sample uniformly from the maximizing layer and order its vertices
+uniformly. We check \eqref{exp:sparse} for this law.
+For \(a_c>0\), with \(\mathbf e_c\) the \(c\)-th coordinate vector,
+\[
+ \frac{W(\mathbf a-\mathbf e_c)}{W(\mathbf a)}
+ \le \exp\{\Phi(\mathbf a-\mathbf e_c)-\Phi(\mathbf a)+d\}
+ \le \frac{a_c}{N}\exp(O_r(d)+d).
+\]
+Indeed the change in the polynomial term is \(O_r(D(ku)^{r-1})=O_r(d)\).
+More generally, comparing the maximizing layer \emph{directly} with
+\(\mathbf a-\mathbf l\) for \(l=|\mathbf l|_1=O(1)\) bounds the ratio
+by \(N^{-l}\prod_c(a_c)_{l_c}\exp(O_r(ld)+ld)\). For any \(l\) given
+vertices with prescribed colours, deleting them is injective on the
+configurations containing them. Summing over the at most \(3^l\)
+assignments gives inclusion probability at most
+\([(K/N)\exp(O_r(1+d))]^l\). For the last spatial posterior,
+each ordered prefix of length \(K-1\) fixes the missing colour. The
+number of prefixes with that missing colour \(c\) is at most
+\((K-1)!W(\mathbf a-\mathbf e_c)\), and each full ordering has
+probability \(1/(K!W(\mathbf a))\). Hence
+\[
+ \mathbb E\|p_{K-1}\|_\infty
+ \le \frac{\sum_{c:\,a_c>0} W(\mathbf a-\mathbf e_c)}
+           {K W(\mathbf a)}
+ \le N^{-1+o(1)} .
+\]
+The extra price of \(d\) per deletion is permissible since \(d=o(L)\).
+
+Use the notation of Lemma~\ref{lem:exposure}. At time \(i\), let
+\(P_i^{(2)}\) be the conditional law of the next two coloured vertices,
+\(Q_i\) the product of their conditional marginals, \(G_i\) the good
+prefix event, and \(D_i\) the forbidden event with \(P_i^{(2)}(D_i)=0\).
+Let \(E_i\) be the event that one candidate has colour \(U\) and the
+other \(V\), in either order, and both lie in a block already containing
+at least \(r-2\) revealed vertices of the union. With \(v=\gamma d/2\),
+\begin{equation}\label{corr:tilt}
+ D_{\mathrm{KL}}(P_i^{(2)}\Vert Q_i)
+ \ge Q_i(D_i)+vP_i^{(2)}(E_i)-(e^v-1)Q_i(E_i).
+\end{equation}
+Indeed the measure with density
+\(\mathbf1_{D_i^c}\exp(v\mathbf1_{E_i})\) relative to \(Q_i\) has
+mass at most \(1-Q_i(D_i)+(e^v-1)Q_i(E_i)\). Normalize this measure,
+use nonnegativity of the divergence from \(P_i^{(2)}\) to it, and apply
+\(\log x\le x-1\).
+
+For each block \(F'\) put \(w_{F'}=\binom{|F'\cap S_i|}{r-2}\).
+The product probability of \(E_i\) is at most
+\(2\sum_{F'}w_{F'}p_{i,U}(F')p_{i,V}(F')\).
+By \eqref{exp:mixed}, writing
+\(\pi_U=a_1/K,\ \pi_V=a_2/K\), we obtain
+\begin{align}
+ &\sum_{i=0}^{K-2}(K-1-i)
+     \mathbb E[\mathbf1_{G_i}Q_i(E_i)]\notag\\
+ &\qquad\le 2\pi_U\pi_V T u^r\binom Kr+O(kN^{-\alpha})
+ \le C_r kd\,\frac{s(s+t)}{k^2}+O(kN^{-\alpha}).\label{corr:product}
+\end{align}
+After multiplication by \(e^v\) the main term is \(o(ds)\), since
+\((s+t)/k\le e^{-\gamma d}\), and the error still has a power saving.
+
+In contrast, the joint law satisfies
+\begin{equation}\label{corr:joint}
+ \sum_{i=0}^{K-2}(K-1-i)\mathbb E[\mathbf1_{G_i}P_i^{(2)}(E_i)]
+ \ge c_r s-O(kN^{-\alpha})
+\end{equation}
+for some \(c_r>0\). To see this, fix a matching as above for each
+terminal configuration, independently of its ordering, and designate
+one \(U,V\) pair in each edge. Count an edge if its designated vertices
+occupy adjacent positions \(i+1,i+2\) and its other \(r-2\) vertices
+precede them. Its expected weighted contribution is exactly
+\begin{equation}\label{corr:edge-weight}
+ \sum_{i=0}^{K-2}(K-1-i)\frac{2(i)_{r-2}}{(K)_r}
+ =\frac{2(r-2)!}{(K)_r}\binom Kr=\frac{2}{r(r-1)}.
+\end{equation}
+Indeed, the \(r\) positions are uniform and the binomial sum
+partitions \(r\)-subsets by their penultimate element.
+Distinct edges cannot be counted at the same step.
+
+Let \(Z\) be the number of designated pairs adjacent anywhere in the
+ordering. Conditional on the terminal configuration, each pair is
+adjacent with probability \(2/K\), and two distinct pairs are both
+adjacent with probability \(4/(K(K-1))\). There are at most \(K/r\)
+pairs, so \(\mathbb E Z^2=O(1)\). Discarding every ordering with a bad
+prefix loses at most
+\[
+ K(\mathbb E Z^2)^{1/2}\Pr\Bigl(\bigcup_i G_i^c\Bigr)^{1/2}
+ =O(kN^{-\alpha})
+\]
+in expected weight. The remaining count is bounded by the actual
+weighted occurrences of \(E_i\) on good prefixes. Since \(G_i\) is
+history measurable, taking conditional expectations gives
+\eqref{corr:joint}.
+
+Apply \eqref{corr:tilt} on good prefixes and nonnegativity on all other
+prefixes. The weighted sum of the \(Q_i(D_i)\) terms gives the full
+polynomial cost in \(\Phi(\mathbf a)\), up to \(O(kN^{-\alpha})\),
+by \eqref{exp:forbidden}. Equations \eqref{corr:product} and
+\eqref{corr:joint} add at least \(bds-O(kN^{-\alpha})\) to that cost
+for sufficiently small \(b=b(r)>0\). The entropy bound
+\eqref{exp:entropy} therefore gives
+\[
+ \log W(\mathbf a)\le\Phi(\mathbf a)-bds+O(kN^{-\alpha}).
+\]
+Using \eqref{corr:bias}, decreasing \(b\) to at most \(1/(4r)\), and
+multiplying by the common survival probability of a union of size
+\(k+j-z\) proves the lemma.
+\end{proof}
+
+\subsection{Large intersections and truncation at a maximum set}
+
+Let \(B_0=k_0q_0^\beta\), \(\eta=\beta/16\), and choose
+\[
+ 0<a<\min\{\eta/100,b/4,1/8\},\qquad
+ W=B_0e^{-ad},\qquad h=\lceil W/d\rceil,\qquad
+ k=\left\lfloor\kappa_P-\frac{\eta W}{(r-1)d}\right\rfloor .
+\]
+The letter \(W\) now denotes a scale. We have \(k\sim k_0\),
+\(W/d=N^{\Omega(1)}\), and
+\[
+ G_P(k)=(\eta+o(1))W,\qquad A_k=\log(1/q)+1+o(1).
+\]
+The second assertion follows by dividing \eqref{corr:center} by \(k\),
+since the integral divided by \(k\) is \(O(q)\) and \(W=o(k)\).
+In particular \(kdq^r=o(W)\), and \(kN^{-\alpha}+\log N=o(kdq^r)\).
+
+For \(z\ge\xi k\) divide the pair expectation by a \emph{single}
+first moment. Equations \eqref{corr:first} and \eqref{corr:pair} give
+\begin{equation}\label{corr:relative}
+ \frac{\mathbb E_P Z_{k,j,z}}{\mathbb E_P Z_k}
+ \le \binom ks\binom{P-k}{s+t}
+ \exp\{-jA_j+zA_z+O(kN^{-\alpha})\}.
+\end{equation}
+When \(s+t>k e^{-\gamma d}\), convexity of \(xA_x\) and
+\(1-(z/k)^r\ge(1-z/k)(1+\xi)\) give
+\[
+ jA_j-zA_z\ge rA_k t+(1+\xi)A_k s.
+\]
+The logarithm of the binomial product in \eqref{corr:relative} is at
+most \((s+t)(\log(1/q)+2\gamma d+2)\). Indeed, writing \(y=s+t\), we
+have \(s\log(ek/s)\le y\log(ek/y)\) if \(y\le k\), and
+\(s\log(ek/s)\le k\le y\) otherwise. For the second factor use
+\(y\log(eP/y)\). Since \(2\gamma<\xi\) and \(\log(1/q)\sim d\),
+the ratio is at most \(\exp(-\Omega(kd e^{-\gamma d}))\).
+
+When \(s+t\le k e^{-\gamma d}\), Taylor expansion on the interval
+\([k-s,k]\) and convexity on \([k,k+t]\) give
+\[
+ jA_j-zA_z\ge rA_k(s+t)-O_r(de^{-\gamma d}s).
+\]
+Using \(\binom{P-k}{s+t}\le\binom Ps\binom Pt\), the logarithm of
+the right-hand side of \eqref{corr:relative} is at most
+\begin{align}
+ &s\log(ek/s)+s\log(eP/s)+t\log(eP/t)
+       -rA_k(s+t)+O_r(de^{-\gamma d}s)+O(kN^{-\alpha})\notag\\
+ &\qquad\le 2s\log(C_rB_0/s)
+          +t\log(C_r kq^{2\beta}/t)+O(kN^{-\alpha}).\label{corr:near}
+\end{align}
+We interpret zero times a logarithm by continuity. Here
+\(kq^\beta\sim B_0\) and \(r-1=2\beta\).
+For the pairs in Lemma~\ref{corr:matching} we can further subtract
+\(bds\). In this case the first term after subtraction is at most
+\(O(B_0e^{-bd/2})=o(W)\), by maximizing over real \(s\ge0\).
+For \(t\ge h\) the second term is at most \(-(\beta/2)dt\), since
+\[
+ kq^{2\beta}/h=\exp\{-(\beta-a+o(1))d\}.
+\]
+
+Define \(Z'=Z_k\mathbf1_{\{M<k+h\}}\). First we prove
+\begin{equation}\label{corr:truncated}
+ \mathbb E_P Z'\ge\mathbb E_P Z_k\bigl(1-e^{-\Omega(W)}\bigr).
+\end{equation}
+On a discarded sample, pair each counted \(X\) with a maximum legal
+set \(Y\) in that sample. Then \(j=M\ge k+h\). The vertices covered
+by a maximum matching of forbidden edges in \(X\cup Y\) meet every
+forbidden edge there. Their deletion leaves a legal set of size
+\(j+s-r\nu\), so \(j+s-r\nu\le j\) and \(\nu\ge s/r\).
+It is essential here that \(Y\) have maximum size in the sample.
+
+For \(k+h\le j\le Ck\), the contribution of \(z\le\xi k\) to the
+expected number of these pairs, divided by \(\mathbb E_P Z_k\), is
+at most
+\[
+ \exp\{G_P(j)+O(kdq^r)\}
+ \le \exp\{G_P(k)-\beta dt+O(kdq^r)\}
+ \le e^{-\Omega(W)}
+\]
+by \eqref{corr:small}, concavity of \(G_P\), and
+\(G_P'(k)=-(2\beta+o(1))d\).
+The same bound holds at each larger \(z\) by \eqref{corr:relative},
+\eqref{corr:near} and the matching saving, since \(t\ge h\).
+For \(M>Ck\), bound the discarded expectation by
+\(\binom Pk\mathbb E_P Z_{\lfloor Ck\rfloor}\).
+Its logarithm is at most \((1+C-C^r+o(1))kd\) by
+\eqref{corr:first}, which is negative of order \(kd\) upon fixing \(C\)
+large enough. Summing over \(j,z\) costs only \(O(\log N)=o(W)\)
+in the logarithm. This proves \eqref{corr:truncated}.
+
+Next consider \(\mathbb E_P[(Z')^2]\), so \(j=k\). By
+\eqref{corr:pair} and \eqref{corr:small}, the contribution of
+\(z\le\xi k\) is at most \((\mathbb E_P Z_k)^2\exp(O(kdq^r))\).
+For \(z\ge\xi k\) and \(s\ge2h\), every retained pair satisfies
+\[
+ k+s-r\nu\le M<k+h,\qquad \nu\ge s/(2r).
+\]
+Thus the logarithm of the ratio of the layer contribution to
+\(\mathbb E_P Z_k\) is at most \(o(W)\), by the large-intersection
+bounds above with \(t=0\). For \(s<2h\) we have \(s\le k e^{-\gamma d}\)
+for large \(N\). Use \eqref{corr:near} without a matching restriction.
+Since \(2h/B_0=o(1)\), its first term is at most
+\[
+ 4h\log(C_r B_0/(2h))=(4a+o(1))W .
+\]
+This is smaller than \(\log\mathbb E_P Z_k=(\eta+o(1))W\) by
+\(\Omega(W)\). Summing all large intersections therefore costs at most
+\((\mathbb E_P Z_k)^2e^{-\Omega(W)}\). Cauchy--Schwarz and
+\eqref{corr:truncated} now yield
+\begin{equation}\label{corr:hit}
+ \Pr_P(M\ge k)\ge
+ \frac{(\mathbb E_P Z')^2}{\mathbb E_P[(Z')^2]}
+ \ge\exp(-O(kdq^r)).
+\end{equation}
+For \(r=3\) the unrestricted maximum of the first term of
+\eqref{corr:near} has order \(kq\), the same order as the finite
+population correction to the logarithmic first moment. The truncation
+allows the matching penalty to reduce this term where it is largest.
+
+\subsection{Amplification and fluctuations of the sample size}
+
+Return to \(P=Np\), which may now be nonintegral. Define
+\[
+ \lambda=e^{-(\beta+1/4)d},\qquad
+ P_-=\lfloor(1-\lambda)P\rfloor,\qquad
+ P_+=\lceil(1+\lambda)P\rceil,\qquad p_-=P_-/N .
+\]
+The choice of \(\lambda\) gives
+\begin{equation}\label{corr:scales}
+ kdq^r+\log N=o(m\lambda^2),\qquad
+ m\lambda=o(W/d),\qquad m\lambda^2=N^{\Omega(1)} .
+\end{equation}
+Indeed \(q\asymp d^{1/(r-1)}e^{-d}\) and
+\(2\beta+1/2=r-1/2\), while \(a<1/8\).
+The perturbed parameters satisfy \(d_\pm=d+O(\lambda)\) and
+\(m_\pm\sim m\). Since \(\partial_P G_P(x)=-\log(1-x/P)\), the
+derivative in \(x\) near the root gives
+\[
+ |\kappa_{P_\pm}-\kappa_P|=O(m\lambda/d).
+\]
+The same comparison for \(F\), whose derivative in \(P\) is \(x/P\),
+gives the corresponding bound for \(k_0\). In particular the perturbed
+scales \(W_\pm\) satisfy \(W_\pm\sim W\).
+
+Write \(\mathbb P_p^{\mathrm{ind}}\) for the independent model.
+Apply \eqref{corr:hit} at size \(P_-\), with the resulting threshold
+denoted by \(k_-\). The binomial sample size under \(p_-\) has its
+integer mean \(P_-\) as a mode, of probability at least \(1/(N+1)\).
+Conditioning on this size and using \eqref{corr:scales} gives
+\[
+ -\log\mathbb P_{p_-}^{\mathrm{ind}}(M\ge k_-)
+ \le O(kdq^r+\log N)=o(m\lambda^2).
+\]
+Apply Corollary~\ref{cor:two-tails} with threshold \(k_-\) and
+loss \(2m\lambda\). Since \(1-p_-/p\ge\lambda\), it gives
+\[
+ \mathbb P_p^{\mathrm{ind}}(M\le k_--2m\lambda)
+ \le \exp\{-(2-o(1))m\lambda^2\}.
+\]
+It follows that \(M\ge\kappa_P-O(W/d)\) except on an event of
+probability at most \(\exp(-N^{\Omega(1)})\). When \(P\) is an
+integer, conditioning this bound on the binomial size being \(P\)
+costs a factor of at most \(N+1\), giving the same lower tail bound
+for the fixed-size model.
+
+For the upper tail use \eqref{corr:first} at size \(P_+\) and
+\(j=\lceil\kappa_{P_+}+W/d\rceil\). The derivative estimate gives
+\(\Pr_{P_+}(M\ge j)\le\exp(-\Omega(W))\). In the independent model
+the sample size exceeds \(P_+\) with probability at most
+\(\exp(-\Omega(P\lambda^2))\) by a binomial tail bound. Realize all
+uniform sample sizes by prefixes of one uniform random permutation,
+independent of the binomial size. Monotonicity and the comparison
+of the centres give \(M\le\kappa_P+O(W/d)\) outside an event of
+probability \(\exp(-N^{\Omega(1)})\) in both models. This argument
+uses only the single-set estimate. Decreasing \(a\) absorbs the fixed
+multiplicative constants in the window and proves
+Theorem~\ref{corr:theorem}.

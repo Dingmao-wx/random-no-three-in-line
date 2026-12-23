@@ -1,0 +1,173 @@
+\section{Hitting times in a random ordering}\label{sec:hitting}
+
+Expose the vertices in a uniform random order, and let $M_t$ be the
+maximum legal size in the first $t$ positions. Write
+$T_j=\min\{t:M_t\ge j\}$, with value $\infty$ if the set is empty.
+There are two natural first-moment benchmarks. If $C_j>0$, write
+\[
+ b_j=N C_j^{-1/j},\qquad
+ C_j\frac{(s_j)_j}{(N)_j}=1,\qquad j\le s_j\le N .
+\]
+The first is the expected sample size making the independent first
+moment equal to one. The second uses uniform sampling and a real
+interpolation of the falling factorial, strictly increasing on $[j,N]$.
+The two benchmarks admit a comparison valid for any nonempty family
+of $C_j$ distinct $j$-sets on $N$ vertices, without regularity or
+a hereditary assumption.
+
+\begin{lemma}\label{lem:convert}
+There is a universal analytic function $f$ near zero with
+\[
+ f(z)=1+\frac z2+\frac{z^2}{24}+\frac{z^4}{1920}+O(z^6)
+\]
+such that whenever $j/b_j$ is sufficiently small,
+\[
+ \left|s_j-b_j f(j/b_j)\right|=O(1+b_j j/N)
+\]
+with an absolute constant. The function $f(z)-z/2$ is even.
+\end{lemma}
+\begin{proof}
+Let $f(0)=1$ and require $\int_0^1\log(f(z)-zt)\,dt=0$.
+The derivative of the integral with respect to the unknown at
+$(z,f)=(0,1)$ is one, so a unique analytic branch exists.
+After centring at $t=1/2$, symmetry and uniqueness make
+$H(z)=f(z)-z/2$ even. Expansion of the logarithm gives
+\[
+ \log H(z)=\sum_{l\ge1}\frac{(z/(2H(z)))^{2l}}{2l(2l+1)}.
+\]
+Comparison of coefficients through degree four gives the formula.
+
+Write $R(z)=((1-z)\log(1-z)+z)/z$ with $R(0)=0$.
+For $b_j/2\le x\le2b_j$, the left Riemann sum of
+$\log(1-y/x)$ on $[0,j]$ with mesh one differs from its integral
+by at most $-\log(1-j/x)=O(j/x)$. Since $b_j\le N$, we get
+\[
+ \frac1j\log\left(C_j\frac{(x)_j}{(N)_j}\right)
+   =\log(x/b_j)-R(j/x)+O(1/b_j+j/N).
+\]
+The main term equals $\int_0^1\log((x-jt)/b_j)\,dt$ and hence
+vanishes at $b_j f(j/b_j)$. The left side changes sign across
+the interval and has derivative
+$j^{-1}\sum_{i=0}^{j-1}(x-i)^{-1}\asymp 1/b_j$ there.
+This gives the stated error.
+\end{proof}
+
+For the parameter range we use quantities computable without $C_j$,
+\[
+ B_j^*=j\exp(A_j-1),\qquad d_j=\log(B_j^*/m_0),\qquad
+ Q_j=j/B_j^*,\qquad \beta=(r-1)/2.
+\]
+Thus $k_0=j$ at $P=B_j^*$. Use $a_0=\gamma/[32r^2(r-1)(1+L_0)]$
+from Section~\ref{loc:section}, where $\gamma=1/32$ and $L_0=10$.
+
+\begin{theorem}\label{thm:hit}
+For fixed $r,\zeta$ there are constants $d_*,\xi,c>0$ such that
+for all sufficiently large $N$, simultaneously for all integers
+$1\le j\le N$ with $d_*\le d_j\le\xi\log N$, we have $C_j>0$ and
+\begin{equation}\label{hit:centres}
+ |b_j-B_j^*|+|s_j-b_j f(j/b_j)|\le B_j^* Q_j^{r+1}.
+\end{equation}
+With probability at least $1-\exp(-N^c)$, for all these $j$,
+\begin{equation}\label{hit:inverse}
+             |T_j-s_j|\le B_j^* Q_j^\beta e^{-a_0d_j/2}.
+\end{equation}
+In particular, along any sequence in this interval with $d_j\to\infty$,
+\[
+ T_j=b_j+\tfrac12 j+o_{\Pr}(j).
+\]
+For $r\ge5$ the error after including $j^2/(24b_j)$ is
+$o_{\Pr}(j^2/b_j)$. For $r\ge9$ we have
+\[
+ T_j=b_j+\frac j2+\frac{j^2}{24b_j}
+          +\frac{j^4}{1920b_j^3}+o_{\Pr}(j^4/b_j^3).
+\]
+\end{theorem}
+
+The delay of half the target size compares a random stopping time
+to the \emph{independent} benchmark. At the uniform benchmark the
+same stopping time is already localized to $o_{\Pr}(j)$.
+
+\subsection{Inverting the two centres}
+
+First take any sequence with $d_j\to\infty$ and $d_j=o(\log N)$.
+Write $\mathsf b=B_j^*$, $Q=Q_j$ and $d=d_j$.
+The root estimates in Section~\ref{sec:correct} give
+$j\sim s_*m_0d^{1/(r-1)}$, $Q\sim s_*d^{1/(r-1)}e^{-d}$.
+Thus $\mathsf b/N=N^{-\Omega(1)}$, $j=N^{\Omega(1)}$ and $Q=N^{-o(1)}$.
+Theorem~\ref{thm:single} gives $C_j>0$ and
+$\log(b_j/\mathsf b)=O(N^{-\alpha})$.
+Let $\sigma$ solve $G_\sigma(j)=0$ for $\sigma>j$.
+Such a root exists and is unique by strict increase from a negative
+value to infinity. In fact $G_x(j)/j=\log(x/\mathsf b)-R(j/x)$,
+so $\sigma=\mathsf b f(Q)$ by the integral in
+Lemma~\ref{lem:convert}. As $f$ has bounded derivative near zero,
+the lemma gives
+\[
+ |s_j-\sigma|=O(1+\mathsf b j/N+|b_j-\mathsf b|)
+             =O(\mathsf b N^{-\alpha'})
+\]
+for some $\alpha'>0$. The same estimates give
+\eqref{hit:centres}, since $Q^{r+1}=N^{-o(1)}$.
+
+Set $W=\mathsf b Q^\beta e^{-a_0d/2}=N^{\Omega(1)}$. Use the two integer
+sample sizes $t_-=\lfloor s_j-W/2\rfloor$ and
+$t_+=\lceil s_j+W/2\rceil$. At $x=\sigma$ we have $\kappa_x=j$,
+and throughout $[t_-,t_+]$ implicit differentiation gives
+\[
+ \frac{d\kappa_x}{dx}=
+ \frac{-\log(1-\kappa_x/x)}
+ {rA_{\kappa_x}-\log((x-\kappa_x)/\kappa_x)}
+       \sim \frac{Q}{(r-1)d}.
+\]
+Here $x\sim \mathsf b$ uniformly and the root estimates apply at every
+such $x$. Since $|s_j-\sigma|=o(W)$, the two centres are on opposite
+sides of $j$ at distance asymptotic to $WQ/(2(r-1)d)$. This dominates
+the error in Theorem~\ref{loc:theorem}, which at either endpoint
+is asymptotic to $jQ^\beta e^{-a_0d}/d$. Applying the theorem twice
+therefore gives $M_{t_-}<j\le M_{t_+}$ outside an event of probability
+$\exp(-N^{\Omega(1)})$. Since $W\to\infty$, this proves
+\eqref{hit:inverse} for one $j$.
+
+\subsection{Uniformity and the range of sample sizes}
+
+We spell out the quantifiers that extend this conclusion to a small
+fixed power of $N$. Suppose the asserted single-index bounds with
+failure probability at most $\exp(-N^{c_1})$ failed for every choice
+of $d_*,\xi,c_1>0$ at arbitrarily large $N$. For each integer $h$
+choose a counterexample at increasing $N$ with
+$d_*=h$, $\xi=1/h$, $c_1=1/h$.
+This sequence has $d_j\to\infty$ and $d_j=o(\log N)$. The preceding
+proof supplies an eventual deterministic bound and a fixed positive
+failure exponent along this sequence, a contradiction. Thus some
+fixed constants work. A union bound over at most $N$ targets on
+the same ordering proves Theorem~\ref{thm:hit}, decreasing the
+exponent. For $d_j\to\infty$ the error in \eqref{hit:inverse}
+is $o(B_j^*Q_j^h)$ for each fixed $h\le\beta$.
+Use Lemma~\ref{lem:convert} and \eqref{hit:centres} with
+$h=1,2,4$ when available to obtain the asserted expansions.
+
+The same argument applied directly to Theorem~\ref{loc:theorem}
+with its fixed exponent $a_0$ gives the following consequence.
+Only the finite probability bound is used in the diagonal argument.
+
+\begin{corollary}\label{cor:power}
+For some $d_*,\xi,c>0$ depending only on $r,\zeta$, the bound
+\eqref{loc:window} with $a'=a_0$ holds for every
+$d_*\le d\le\xi\log N$ in either model for all sufficiently large
+$N$. In a uniform ordering it holds simultaneously for all integer
+sample sizes in that range after decreasing $c$.
+\end{corollary}
+
+For $d\to\infty$ in this interval the deterministic root expansion
+still gives \eqref{corr:shift}. For example, take an affine plane
+of order $q$ with $p=q^{-3/2+\delta}$ and any sufficiently small
+fixed $\delta>0$. Then $d=\delta\log q+o(1)$ and
+\[
+ M\sim\sqrt{6\delta q\log q},\qquad
+ k_0-M=(3/2+o_{\Pr}(1))q^{1/2-\delta}.
+\]
+The first equivalence is in probability. The constant in the second
+follows from $k_0^2\sim6qd$ and $P=q^{1/2+\delta}$. The range
+argument gives no numerical value for the upper endpoint of $\delta$.
+It does not justify inserting $d$ of order $\log N$ into the
+intermediate estimates that require $e^{Jd}=N^{o(1)}$.

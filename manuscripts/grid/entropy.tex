@@ -1,0 +1,324 @@
+\section{A one-point entropy bound}\label{sec:entropy}
+
+The entropy lost on revealing a point controls the probability that
+two further candidates lie on a line through an exposed point.
+We use this observation to retain the spatial distribution of a single
+point, even when the law of the whole set is nonuniform.
+
+\begin{lemma}\label{lem:entropy}
+Suppose that $d\to\infty$, $d=O(\log L)$ and $k/m$ stays in a compact
+subinterval of $(0,\infty)$. Let $X$ have any law supported on $k$-point
+subsets of the grid with no three points collinear. Write
+$p_0(x)=\Pr(x\in X)/k$ and
+\[
+ S=\frac{k\log N-\log(k!)-H(X)}{k},
+ \qquad D=\frac{k^2L}{N}.
+\]
+If $S\le C d$ for a fixed constant $C$, there is a probability measure
+$\sigma$ with a smooth density supported in the interior of $Q$ such that
+\begin{equation}\label{ent:claim}
+ \|\sigma-\mathcal S p_0\|_{\mathrm{TV}}=O(d/L),
+ \qquad
+ S\ge \mathrm{KL}(\sigma\Vert U)+aD J(\sigma)
+             -O\left(\frac{d\log L}{L}\right).
+\end{equation}
+The constants are uniform over the law of $X$.
+\end{lemma}
+
+\begin{proof}
+We identify grid sites with the centers of the $n^2$ equal squares
+partitioning $Q$. All logarithms are natural.
+
+\paragraph{Revealing a random ordering.}
+Order $X$ uniformly at random as $(X_1,\ldots,X_k)$ and write
+$\mathcal F_i=\sigma(X_1,\ldots,X_i)$ for the information revealed by
+time $i$. For $0\le i<k$ let $p_i$ be the conditional distribution
+of $X_{i+1}$ given $\mathcal F_i$. The remaining points are
+exchangeable, so $\mathbb E[p_{i+1}\mid\mathcal F_i]=p_i$ for $i<k-1$.
+Put
+\[
+ G_i=\mathbb E\,\mathrm{KL}(p_i\Vert U_N),\qquad
+ b_i=G_{i+1}-G_i
+     =\mathbb E\,\mathrm{KL}(p_{i+1}\Vert p_i)
+       \quad(0\le i\le k-2).
+\]
+The second identity follows by conditioning the cross term on
+$\mathcal F_i$. Thus $b_i\ge0$ and $\sum_i b_i\le\log N=2L$.
+Since the ordering contributes $\log(k!)$ to the entropy, the chain
+rule gives, with $w_i=k-1-i$,
+\begin{equation}\label{ent:chain}
+ S=\frac1k\sum_{i=0}^{k-1}G_i
+   =G_0+\frac1k\sum_{i=0}^{k-2}w_i b_i .
+\end{equation}
+
+Fix $1\le i\le k-2$. In the divergence defining $b_i$, write the
+summand at a site $z$ of positive $p_i$-mass as
+$p_i(z)\Phi(p_{i+1}(z)/p_i(z))$, where
+$\Phi(r)=r\log r-r+1$ and $\Phi(0)=1$. Each summand is nonnegative.
+If $X_{i+1}=y$ and $y,z$ are distinct with a previously exposed
+point on their line, then $p_{i+1}(z)=0$. For $p_i(y)p_i(z)>0$
+there can be at most one such exposed point, since two would already
+exclude $y$. Consequently we can sum these contributions over the
+$i$ possible exposed points. Their expectations are equal since $p_i$
+depends only on the unordered prefix. Taking $X_i$ as the exposed point
+and conditioning on $\mathcal F_{i-1}$ gives
+\begin{equation}\label{ent:anchor}
+ b_i\ge i\,\mathbb E
+       \sum_{x,y,z}^{*} r(x)q^x(y)q^x(z),
+ \qquad
+ r=p_{i-1},\qquad q^x=\mathcal L(X_{i+1}\mid\mathcal F_{i-1},X_i=x).
+\end{equation}
+The star denotes ordered triples of distinct collinear sites. We use
+$q^x$ only when $r(x)>0$.
+
+Set $\eta=L^{-3}$. Call a pair $x\ne y$ with $r(x)r(y)>0$ bad if
+$|q^x(y)/r(y)-1|>\eta$. This is symmetric by the conditional
+exchangeability of $X_i,X_{i+1}$. Since
+$\Phi(u)\ge c_1\eta^2$ outside $[1-\eta,1+\eta]$ for an absolute
+$c_1>0$ and $\eta\le1/2$, the preceding divergence gives
+\begin{equation}\label{ent:bad}
+ \mathbb E\sum_{(x,y)\ \mathrm{bad}}r(x)r(y)
+                  \le c_1^{-1}\eta^{-2}b_{i-1}.
+\end{equation}
+On triples having no bad pair and positive $r$-masses, the summand in
+\eqref{ent:anchor} is at least $(1-\eta)^2 r(x)r(y)r(z)$.
+
+\paragraph{Truncating the one-point distributions.}
+Keep primitive integer normals whose larger absolute coordinate $h$
+satisfies
+\[
+                        L^{100}<h\le n/L^{200}.
+\]
+Divide this range into successive intervals $(H,H']$ with $H'=2H$
+except possibly at the last interval. Write
+$\lambda_H=\log(H'/H)$ and
+$\mathcal A=\sum_H\lambda_H=L-300\log L$.
+For the current $i$ and a given interval let
+\[
+ P_H=\frac{1}{nHL^{40}},\qquad
+ v_{i,H}(x)=r(x)\mathbf 1_{\{r(x)\le P_H\}}.
+\]
+We shall use the deterministic subprobability
+\[
+ \nu=\frac{\sum_{i=1}^{k-2}\sum_H i w_i\lambda_H\,\mathbb E v_{i,H}}
+              {\binom{k}{3}\mathcal A}.
+\]
+Indeed $\sum_{i=1}^{k-2} i w_i=\binom{k}{3}$ and $\mathbb E r=p_0$,
+so $\nu\le p_0$. For an atom of mass $u>0$, the intervals where it is
+discarded have $H>1/(nuL^{40})$ and $H'\le n/L^{200}$. Their total
+logarithmic length is at most $\log^+(Nu)$. Since
+$\sum_x r(x)\log^+(Nr(x))\le\mathrm{KL}(r\Vert U_N)+1/e$,
+we obtain from $i w_i\le k^2$ and \eqref{ent:chain}
+\begin{equation}\label{ent:loss}
+ \delta=1-\nu(Q)
+ \le\frac{\sum_{i=1}^{k-2} i w_i(G_{i-1}+1/e)}
+          {\binom{k}{3}\mathcal A}
+ =O\left(\frac{1+S}{L}\right)=O(d/L).
+\end{equation}
+
+\paragraph{A bound on one line.}
+For a line $\ell$ in the interval $(H,H']$ let $V_\ell$ be its
+$v_{i,H}$-mass and let $B_\ell$ be the sum of $v_{i,H}(x)v_{i,H}(y)$
+over ordered bad pairs on $\ell$. Let $Z_\ell$ be the sum of the
+products of the three $v_{i,H}$-masses over ordered triples of distinct
+points on $\ell$ having no bad pair. For every $u\ge0$ we have
+\begin{equation}\label{ent:line}
+ Z_\ell\ge 3u^2V_\ell-2u^3
+             -48\big(P_H u^2+u B_\ell\big).
+\end{equation}
+In fact, writing $V=V_\ell$, the union bound over repeated sites and
+bad pairs gives $Z_\ell\ge V^3-3P_H V^2-3V B_\ell$.
+If $V\le4u$, apply $V^3\ge3u^2V-2u^3$.
+If $V>4u$, $P_H\le V/12$ and $B_\ell\le V^2/12$, the union bound
+gives $Z_\ell\ge V^3/2\ge3u^2V$. In each remaining case the right
+side of \eqref{ent:line} is nonpositive. As distinct points determine
+a unique line, \eqref{ent:anchor} and \eqref{ent:bad} now give
+\begin{equation}\label{ent:lines}
+ b_i\ge i(1-\eta)^2\mathbb E\sum_{H}\sum_{\ell\text{ in }H} Z_\ell,
+ \qquad
+ \mathbb E\sum_H\sum_{\ell\text{ in }H}B_\ell
+              =O(L^6 b_{i-1}).
+\end{equation}
+
+\paragraph{Smoothing and the choice of tangent.}
+Let $\epsilon=L^{-3}$, $c=1-\epsilon$, and let $W$ have the fixed
+smooth probability density supported on the ball of radius $1/2$ used
+in $\mathcal S$. Thus $\mathcal S\nu$ is the image of the product of
+$\nu$ and the law of $W$ under $(x,w)\mapsto cx+\epsilon w$.
+For a finite measure $v$ use $\rho_v$ for the joint image of
+$\omega\otimes v$ under $(\alpha,x)\mapsto(\alpha,\ell_\alpha x)$.
+Put $f=d\rho_{\mathcal S\nu}/d\xi$, extended by zero outside
+$-1\le z\le1$, and set
+\[
+                 T_w(\alpha,z)=f(\alpha,cz+\epsilon\ell_\alpha w).
+\]
+The definition of the image measure and the change of variable in $z$
+give
+\begin{equation}\label{ent:test}
+ \mathbb E_W\int T_W^2\,d\rho_\nu=J(\mathcal S\nu),\qquad
+ \int T_w^3\,d\xi\le c^{-1}J(\mathcal S\nu).
+\end{equation}
+Here the cubic energy of a subprobability is defined by the same
+integral as for a probability. On each of the four direction charts,
+uniformly for $w$ in the support of $W$,
+\[
+ \|T_w\|_\infty=O(L^3),\qquad
+ \operatorname{Lip}(T_w)=O(L^6).
+\]
+To see this, let $g_\alpha$ denote the Lebesgue density of
+$\ell_\alpha W$. Integrating the smooth density in the variable with
+smaller absolute coefficient and solving for the other variable
+gives uniform bounds on $g_\alpha$ and its first derivatives in the
+projection coordinate and chart parameter. The divisor in this
+formula is at least $1/2$ in absolute value. The stated bounds follow
+by differentiating
+\[
+ f(\alpha,z)=\frac{2}{\epsilon}\int_Q
+             g_\alpha\left(\frac{z-c\ell_\alpha x}{\epsilon}\right)
+             \,d\nu(x).
+\]
+In particular the supremum and Lipschitz norms of $T_w^2,T_w^3$ are
+$O(L^{12})$. The tests are deterministic for fixed $w$.
+
+\paragraph{Summation over grid lines and primitive normals.}
+Fix $T=T_w$ and a grid subprobability $v$. Write $h,j$ for the larger
+and smaller absolute coordinates of a primitive normal, respectively.
+Since $h>1$, we have $0<j<h$. Up to overall sign the four choices are
+$(h,\pm j)$ and $(j,\pm h)$. Dividing by $h+j$ gives a chart direction
+$\alpha$ with parameter $y=j/(h+j)$. On the grid centers the possible
+projections belong to a translate of the lattice with spacing
+$2/[n(h+j)]$. For this normal we use all the levels $z_\ell$ of that
+translate in $[-1,1]$, including levels containing no grid point.
+There are $O(nh)$ such levels. In \eqref{ent:line} take
+\[
+                    u_\ell=\frac{T(\alpha,z_\ell)}{n(h+j)}.
+\]
+For every interval we claim
+\begin{align}
+ &\sum_{\ell\text{ in }H}
+        \big(3u_\ell^2 v(\ell)-2u_\ell^3\big)
+ \notag\\
+ &\quad =
+ \frac{6a\lambda_H}{n^2}
+     \left(3\int T^2\,d\rho_v-2\int T^3\,d\xi\right)
+ +O\left(\frac{L^{12}(1+\log H)}{n^2 H}\right).
+ \label{ent:quadrature}
+\end{align}
+For a single normal the linear term is exact after summing first over
+sites. For the cubic term the one-dimensional rectangle rule, allowing
+two partial intervals at the ends, gives
+\[
+ \sum_{z_\ell}u_\ell^3
+   =\frac{1}{n^2(h+j)^2}\int_{-1}^1 T(\alpha,z)^3\,\frac{dz}{2}
+         +O\left(\frac{L^{12}}{n^3h^3}\right).
+\]
+There are $O(h)$ normals at height $h$, so these errors contribute
+$O(L^{12}/(n^3 H))$ on the interval.
+
+For a Lipschitz function $\phi$ on $[0,1/2]$ write
+$M_\phi=\|\phi\|_\infty+\operatorname{Lip}(\phi)$. Then
+\begin{align}
+ &\sum_{H<h\le H'}\sum_{\substack{0<j<h\\(h,j)=1}}
+       \frac{\phi(j/(h+j))}{(h+j)^2}
+ \notag\\
+ &\quad =\frac{6}{\pi^2}\lambda_H\int_0^{1/2}\phi(y)\,dy
+        +O\left(M_\phi\frac{1+\log H}{H}\right).
+ \label{ent:primitive}
+\end{align}
+Indeed, for $h=r$ with the coprimality condition removed, the inner
+sum is
+\[
+ \frac1r\int_0^1\frac{\phi(t/(1+t))}{(1+t)^2}\,dt
+       +O(M_\phi/r^2)
+   =\frac1r\int_0^{1/2}\phi(y)\,dy+O(M_\phi/r^2).
+\]
+Insert the M\"obius identity for coprimality and rescale both
+coordinates by a common divisor $b$. For $b\le H$ the sum over
+$H/b<r\le H'/b$ gives $\lambda_H\int\phi+O(M_\phi b/H)$ before the
+factor $\mu_{\mathrm{Mob}}(b)/b^2$. Divisors $b>H$ contribute
+$O(M_\phi/H)$ in total. Using
+$\sum_{b\ge1}\mu_{\mathrm{Mob}}(b)/b^2=1/\zeta(2)=6/\pi^2$
+proves \eqref{ent:primitive}.
+
+Apply \eqref{ent:primitive} on each chart to the integrals of
+$T(\alpha,\ell_\alpha x)^2$ against $v$ and of $T(\alpha,z)^3$
+against $dz/2$. Both have $M_\phi=O(L^{12})$ uniformly in $v$.
+Each chart has measure $dy/2$ under $\omega$, so the four unweighted
+chart integrals sum to twice the integral against $\omega$.
+This gives the coefficient $12/\pi^2=6a$ in
+\eqref{ent:quadrature}.
+
+\paragraph{Accumulating the entropy increments.}
+There are $O(nh^2)$ levels at height $h$. Since
+$u_\ell=O(L^3/(nh))$, the repeated-site error for one interval is
+\[
+ \sum_{\ell\text{ in }H} P_H u_\ell^2
+          =O(P_H L^6 H/n)=O(L^{-34}/n^2).
+\]
+For the bad pairs we use \eqref{ent:lines} over all intervals at once,
+which gives
+\[
+ \mathbb E\sum_H\sum_{\ell\text{ in }H}u_\ell B_\ell
+                =O(L^{9-100}b_{i-1}/n).
+\]
+Insert \eqref{ent:line} and \eqref{ent:quadrature} with $v=v_{i,H}$
+into \eqref{ent:lines}, then multiply by $w_i/k$ and sum over $i$.
+There are $O(L)$ intervals, all with $H\ge L^{100}$. Since
+$\sum_i i w_i/k=O(k^2)$, $\max_i i w_i/k\le k$, $k\le n$ for large
+$n$, and $\sum_i b_i\le2L$, the total error is bounded by
+\[
+ O\left(\frac{k^2}{n^2}(L^{-33}+L^{-86})
+              +\frac{k}{n}L^{-90}\right)=O(L^{-3}).
+\]
+Dropping the nonnegative $b_0$ term of \eqref{ent:chain} and using
+the definition of $\nu$ therefore gives
+\[
+ S\ge G_0+
+ (1-\eta)^2\frac{6a\binom{k}{3}\mathcal A}{kn^2}
+       \left(3\int T^2\,d\rho_\nu-2\int T^3\,d\xi\right)-O(L^{-3}).
+\]
+Average over $W$ and use \eqref{ent:test}. The expression in
+parentheses averages to at least $(3-2/c)J(\mathcal S\nu)$.
+As $\mathcal A/L=1-O(\log L/L)$ and $1/k=o(L^{-3})$, we get
+\begin{equation}\label{ent:energy}
+ S\ge G_0+\big(1-O(\log L/L)\big)aD J(\mathcal S\nu)-O(L^{-3}).
+\end{equation}
+
+\paragraph{Restoring the mass.}
+Let $\sigma=\mathcal S\nu/(1-\delta)$. The contraction and the support
+of the smoothing kernel place its smooth density in the interior of
+$Q$. Since $\nu\le p_0$, we have
+$\|\sigma-\mathcal S p_0\|_{\mathrm{TV}}\le\delta$.
+Writing $p_0$ as the mixture of $\nu/(1-\delta)$ and its normalized
+remainder, the chain rule for the binary mixture label gives
+\[
+ (1-\delta)\mathrm{KL}\left(\frac{\nu}{1-\delta}\,\middle\Vert\, U_N\right)
+                         \le G_0+H_2(\delta),
+\]
+where $H_2$ is binary entropy. Indeed the weighted sum of the two
+divergences is $G_0$ plus the mutual information with the label,
+which is at most $H_2(\delta)$. At $\delta=0$ the identity uses only
+the first component.
+
+The image of $U$ under $\mathcal S$ has density at most $c^{-2}$
+relative to $U$. For each output location the kernel density as a
+function of its input has Lipschitz constant $O(\epsilon^{-3})$.
+Replacing the integral on each grid square by its center value
+therefore changes the density by $O(1/(n\epsilon^3))$ uniformly.
+It follows that $\mathcal S U_N\le(1+O(L^{-3}))U$.
+Data processing under $\mathcal S$ now yields
+\[
+ (1-\delta)\mathrm{KL}(\sigma\Vert U)
+          \le G_0+H_2(\delta)+O(L^{-3}).
+\]
+Combining this with \eqref{ent:energy} and
+$J(\mathcal S\nu)=(1-\delta)^3 J(\sigma)$ gives
+\[
+ S+H_2(\delta)+O(L^{-3})
+ \ge \big(1-O(\delta+\log L/L)\big)
+                  \big(\mathrm{KL}(\sigma\Vert U)+aD J(\sigma)\big).
+\]
+By \eqref{ent:loss}, $H_2(\delta)=O(d\log L/L)$.
+Dividing by the prefactor and using $S=O(d)$ and $d=O(\log L)$
+proves \eqref{ent:claim}.
+\end{proof}

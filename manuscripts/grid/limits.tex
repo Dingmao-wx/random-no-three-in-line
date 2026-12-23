@@ -1,0 +1,182 @@
+\section{Which spatial distributions are attainable?}\label{sec:limits}
+
+For a sample $R$ put
+\[
+ \mathcal K_n(R)=\left\{m^{-1}\sum_{x\in X}\delta_x:
+                       X\subseteq R,\ X\text{ legal}\right\},\quad
+ \mathcal K=\{\lambda\ge0:aJ(\nu)\le\nu(Q)\ \text{for all }0\le\nu\le\lambda\}.
+\]
+All measures here are finite Borel measures on $Q$. Use the bounded Lipschitz metric for weak convergence and its Hausdorff metric $d_{\rm H}$ on compact sets.
+
+\begin{theorem}\label{thm:limits}
+Under the hypotheses of Theorem~\ref{thm:typgrid}, in either model and under any coupling across $n$,
+\[
+                  d_{\rm H}(\mathcal K_n(R),\mathcal K)\longrightarrow0
+                  \qquad\text{almost surely}.
+\]
+In particular, on the same probability-one event, for every continuous real weight $b$ on $Q$,
+\begin{equation}\label{lim:weighted}
+ \lim_{n\to\infty}\frac1m\max_{X\subseteq R,\ X\ {\rm legal}}
+                     \sum_{x\in X} b(x)
+              =\max_{\lambda\in\mathcal K}\int b\,d\lambda .
+\end{equation}
+\end{theorem}
+
+To see the role of submeasures, a measure may put too much mass in a small region even if its total energy passes the test. For example choose two smooth probability densities on disjoint discs inside $Q$, the first a scaled copy of a fixed density in a disc of radius $h$ and the second fixed. Give them masses $Ah$ and $b_0$, respectively. For $A$ sufficiently large the first part violates the test since its energy is a constant times $A^3h$. Yet for sufficiently small fixed $b_0>0$ and then small $h$, the total measure passes it by the triangle inequality for $J^{1/3}$.
+
+The proof of sufficiency assigns the cost of each ordered collinear triple fractionally to its three positions. A bound on the resulting cost per point replaces the Euler equation used in Section~\ref{sec:leading}.
+
+\subsection{A continuous allocation of the triple cost}
+
+Let $\mu=gU$ be a probability with a smooth density supported in the interior of $Q$. For a direction $\alpha$ and level $z$ let $L_{\alpha,z}$ be the measure on the slice $\ell_\alpha x=z$ obtained by disintegrating $U$ against $dz/2$. Explicitly integrate the free coordinate with measure $dx_{\rm free}/(2|\ell_{\rm main}|)$, retaining only points in $Q$, where $\ell_{\rm main}$ is the coefficient of larger magnitude. Write $\mu_{\alpha,z}=g L_{\alpha,z}$, of mass $f_\mu(\alpha,z)$. Define
+\[
+             \mathcal T_\mu=\int \mu_{\alpha,z}^{\otimes3}\,d\xi(\alpha,z).
+\]
+This measure on $Q^3$ has mass $J(\mu)$ and gives $E^3$ mass $J(\mu|_E)$ for every Borel set $E$. For three functions $b_i$ on $Q^3$ define the load at $x$ by
+\[
+ \mathcal L_g(b;x)=\sum_{i=1}^3\int
+ \int b_i(x_1,x_2,x_3)\big|_{x_i=x}
+     \prod_{j\ne i}d\mu_{\alpha,\ell_\alpha x}(x_j)\,d\omega(\alpha).
+\]
+Integrating the load against $\mu|_E$ counts the cost assigned to positions in $E$.
+
+\begin{lemma}\label{lem:allocation}
+Suppose $s>0$ and, for some $\eta>0$,
+\begin{equation}\label{lim:strict}
+          a s^2 J(\nu)\le(1-\eta)\nu(Q)\qquad(0\le\nu\le\mu).
+\end{equation}
+There are finitely many smooth functions $\psi_j\ge0$ summing to one on $Q$ and numbers $b_{i,j_1j_2j_3}\ge0$ summing to one over $i=1,2,3$ for each ordered index triple, such that
+\begin{equation}\label{lim:load}
+ b_i(x_1,x_2,x_3)=\sum_{j_1,j_2,j_3}b_{i,j_1j_2j_3}
+                           \prod_{\ell=1}^3\psi_{j_\ell}(x_\ell),
+ \qquad
+           a s^2\mathcal L_g(b;x)\le 1-\eta/4\quad(x\in Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\tilde g=g+\delta$ on $Q$ for a small fixed $\delta>0$ and $\tilde\mu=\tilde g U$. Then
+$a s^2 J(\tilde\mu|_E)\le (1-3\eta/4)\tilde\mu(E)$ for every Borel $E$. Indeed the projected densities are uniformly bounded, and for the change from $g$ to $\tilde g$ one can bound the increase of the cube by $3\delta f_U f_{\tilde\mu|_E}^2$. Its integral is $O_g(\delta)\tilde\mu(E)$. Positivity of $\tilde g$ will permit a uniform bound, including near the zeros of $g$.
+
+Partition $Q$ into finitely many small squares with ties assigned deterministically. For each ordered triple of cells give a supply equal to its $\mathcal T_{\tilde\mu}$-mass times $a s^2$. Send it to the three cells in that triple, with receiving capacity $(1-3\eta/4)\tilde\mu(E)$ at each cell $E$. For any collection of cells the supplies confined to that collection have total at most its capacity, by the preceding inequality applied to the union. This suffices by the finite max-flow min-cut theorem. Indeed connect a source to the supplies, each supply to its permitted cells with capacity larger than all supplies combined, and the cells to a sink. A cut with a given collection of cells on the source side must pay for every supply outside that collection's cube or cut a large edge. For completeness, a maximum flow exists by compactness. If it leaves a supply unsent, no augmenting path reaches the sink. The vertices reachable from the source by edges of positive residual capacity give a cut whose forward edges are saturated and whose reverse flows vanish, contradicting the cut bound. Splitting repeated destinations arbitrarily gives piecewise constant fractions $b_i^0$ on cell triples, summing to one even on zero-mass triples. For every cell,
+\[
+ \int_E a s^2\mathcal L_{\tilde g}(b^0;y)\,d\tilde\mu(y)
+                  \le (1-3\eta/4)\tilde\mu(E).
+\]
+
+We turn the cell averages into a pointwise bound. Fix a small $h>0$ and use the same map $F(x)=(1-h)x+v$ for all three positions, where $v$ has a smooth probability density supported in the ball of radius $h/2$. For each fixed $v$, $F(Q)\subset Q$, and for $h$ sufficiently small $g(x)\le\tilde g(Fx)$ on $Q$. The map takes each slice into the parallel slice through the image of its anchor, scaling line length by $1-h$. For $\bar b_i=\mathbb E_v b_i^0(Fx_1,Fx_2,Fx_3)$ this gives
+\[
+ \mathcal L_g(\bar b;x)
+       \le (1-h)^{-2}\mathbb E_v\mathcal L_{\tilde g}(b^0;Fx).
+\]
+For fixed $h,\delta$, the laws of $Fx$ relative to $\tilde\mu$ have uniformly bounded Lipschitz densities, by their explicit translated densities and $\tilde g\ge\delta$. Replace each such density on each cell by its supremum there. The cell bounds show that the expectation on the right, multiplied by $a s^2$, is at most $(1-3\eta/4)(1+O_{h,\delta}(\text{mesh}))$. Choose $h$ small and then the partition fine enough to obtain the bound $1-\eta/2$ after the factor $(1-h)^{-2}$.
+
+Each $\bar b_i$ is continuous by dominated convergence since, for any three fixed inputs, the random translations almost surely avoid all cell boundaries. Take a smooth nonnegative partition of unity on a sufficiently fine cover and evaluate $\bar b_i$ at representative triples. The resulting functions in \eqref{lim:load} approximate $\bar b_i$ uniformly while preserving the sum. As the slice masses are bounded, the load error can be made arbitrarily small.
+\end{proof}
+
+\subsection{Many legal sets with a prescribed smooth distribution}
+
+Fix $\mu=gU$ and $s$ as in Lemma~\ref{lem:allocation}. Take $k=\lfloor sm\rfloor$, $D=D_k$, $H_g=\mathrm{KL}(\mu\Vert U)$, $w_x=g(x)/\sum_y g(y)$ and
+\[
+               F_g=k\big(\log(P/k)+1-H_g-aD J(\mu)\big).
+\]
+Here $F_g\ge(\eta+o(1))kd$. For any deterministic collection of at most $\exp(kL^{-4})$ tests of supremum norm at most $L^{o(1)}$, there is a family $\mathcal A$ of legal $k$-sets such that
+\begin{equation}\label{lim:family}
+ \log(p^k|\mathcal A|)\ge F_g-O(kL^{-1/20}),\qquad
+ \left|\sum_{x\in X}f_x-k\sum_xw_x f_x\right|
+          \le kL^{-1/16}\quad(X\in\mathcal A)
+\end{equation}
+for every test. The full-grid family need not have this profile. We therefore use a tilt to prove the claim.
+
+Write $l_x=\log\max(g(x),L^{-1/4})$, $V=V_\mu$ and
+$u_x=l_x+3aD V(x)$. The potential $V$ is bounded and Lipschitz since $g$ is smooth with support in the interior. Give legal $k$-sets weight $\exp(\sum_{x\in X}u_x)$, with total weight $Z$. We claim
+\begin{equation}\label{lim:tilt}
+          \log Z=k\big(\log(N/k)+1+2aD J(\mu)\big)
+                           +O(kL^{-1/4}).
+\end{equation}
+
+For the lower bound run the scan of Section~\ref{sec:scan} directly with this fixed smooth $g$. The grid quadrature and triple bound \eqref{scan:grid}--\eqref{scan:triples} use just the smoothness bounds and hold unchanged with $\eta$ there replaced by $\mu$. The stopping, retirement and entropy estimates use only \eqref{scan:risks} and the specified intensities. In particular \eqref{scan:entropy} and trimming as in \eqref{pr:scan} give a law of entropy at least
+\[
+ k\big(\log(N/k)+1-H_g-aD J(\mu)\big)-O(kL^{-1+o(1)})
+\]
+and first-point law within $O(L^{-3})$ of $w$ in $\ell^1$. The expectation of the added log weight is
+$k(H_g+3aD J(\mu)+O(L^{-1/4}))$ by the midpoint rule, the clipping bound and $\int V\,d\mu=J(\mu)$. The entropy variational inequality gives the required lower bound.
+
+For the upper bound consider any law on the legal sets with first-point law $p_0$, and use $S$ as in Lemma~\ref{lem:entropy}. For $S=O(d)$, \eqref{ent:energy} gives
+\[
+ S\ge \mathrm{KL}(p_0\Vert U_N)
+        +aD\left(3\sum_x p_0(x)V(x)-2J(\mu)\right)
+        -O(L^{-1+o(1)}).
+\]
+Indeed the tangent to the cubic at $f_\mu$ integrates against the smoothed subprobability there. The mass removed is $O(d/L)$ and the smoothing moves points by $O(L^{-3})$. The bounded Lipschitz potential thus gives the displayed linear term. Let $w'_x$ be proportional to $e^{l_x}$. Its normalizing sum divided by $N$ is $1+O(L^{-1/4})$. Subtracting the entropy deficit gives
+\[
+ H(X)+\mathbb E\sum_{x\in X}u_x
+ \le k\big(\log(N/k)+1+2aD J(\mu)
+                  -\mathrm{KL}(p_0\Vert w')+O(L^{-1/4})\big).
+\]
+For $S$ above a sufficiently large constant times $d$ the same upper bound with the divergence term replaced by $1$ follows from $\max u_x=O(d)$. Applied to the tilted law, these estimates prove \eqref{lim:tilt}.
+
+Include $l$ and $V$ among the tests. For the tilted law conditioned on a violation of a given sign, $H(X)+\mathbb E\sum u_x$ is the log weight of that event. Since $\|w'-w\|_1=O(L^{-1/4})$, Pinsker's inequality in the last bound gives probability at most $\exp(-kL^{-1/8-o(1)})$ for the violation. A union bound retains at least half the weight. On retained sets the log weight is $k(H_g+3aD J(\mu))+O(kL^{-1/20})$. Dividing proves \eqref{lim:family}.
+
+\subsection{Charging an overlap to its points}
+
+Use the notation for lines and exponents $A,B$ of Section~\ref{sec:leading}, with the deletion price now allowed to depend on $g,s,\eta$. With the fixed partition in \eqref{lim:load} define
+\[
+        w_{\ell,j}=\sum_{x\in\ell} w_x\psi_j(x),\qquad
+        v_{\ell,j}=\sum_{x\in\ell} v_x\psi_j(x).
+\]
+Use the tests of \eqref{lead:deficit} on vectors restricted by each $\psi_j$, in both signs. More precisely, for each $j$ repeat the construction with reference $w_x\psi_j(x)$, multiply the resulting point tests by $\psi_j(x)$ and allow both signs of the line discrepancy. The net is unchanged, the weights of the sign tests are still $w_\ell^2$, and all resulting nonnegative functions are bounded by a constant depending on $g$. In the opposite sign choose the complementary strict inequality, with either decision allowed at equality. The proof of \eqref{lead:deficit} bounds the weighted sum of positive parts for that sign by the maximum signed test discrepancy plus $O(L^{-4})$. The log size of this union is still $o(kL^{-4})$. Form $\mathcal A$ using \eqref{lim:family} with these tests and any fixed finite list of continuous tests.
+
+We show that the estimate \eqref{lead:pair} holds for pairs from $\mathcal A$, with $F_p(k)$ replaced by $F_g$ and some $c_2>0$. Pass to the maximizing layer exactly as in \eqref{lead:price}. The case $K<k/2$ follows as there. Use \eqref{lead:chain} with the new $l$ and error $O(KL^{-1/4}+\log N)$ from its normalization. The lower bound on the expected sum of $l$ is $2k H_g-O_g(z+t)-O(kL^{-1/16})$, by the added test and $\max l_x=O_g(1)$. The estimates \eqref{lead:atom} and \eqref{lead:anchor} are unchanged.
+
+For each prefix write $x_j,y_j,c_j$ for the masses on one line in the same three groups as in \eqref{lead:anchor}, with extra factor $\psi_j$. Write $u_j=\rho w_{\ell,j}$. Use $x,y,c,u$ for their respective totals over $j$, and put $d_j'=\min(c_j,u_j)$. For each position $i'$ in a triple of indices define
+\[
+       B_j(u)=\sum_{i'=1}^3
+         \sum_{j_1,j_2,j_3:\ j_{i'}=j}
+                 b_{i',j_1j_2j_3}\prod_{r\ne i'}u_{j_r}.
+\]
+Then
+\begin{equation}\label{lim:cubic}
+ x^3+y^3-c^3\ge 2u^3-\sum_j c_j B_j(u)
+               -6u^2\sum_j\big(|x_j-u_j|+|y_j-u_j|\big).
+\end{equation}
+Indeed the argument of \eqref{lead:cubic} allows $\min(c,u)^3$ in place of $u^2 c$. Passing from $\min(c,u)$ to $\sum_j d'_j$ loses at most $\sum_j(x_j-u_j)_+$ in mass since $c_j\le x_j$. For the remaining cube expand $(\sum_j d_j')^3$ and split each monomial according to the three fractions. Keep the assigned factor bounded by $c_j$ and the other two by the respective $u$-masses. This proves the inequality.
+
+For each $j$ the proof of \eqref{lead:minus} now bounds the expected sum over lines of $w_\ell^2 |x_j-u_j|$ on $G$, multiplied by $N/(6aL)$, by $O_g(t/K)+O(L^{-1/16})$, and likewise for $y_j$. Use \eqref{lim:family}, the two signs and the bounded cost per deleted point. The constant multiplying $t/K$ may depend on the fixed partition but is independent of the deletion price.
+
+For the shared colour, the discrete load at a point satisfies uniformly
+\begin{equation}\label{lim:disc}
+ \frac N{6aL}\sum_{\ell\ni x}\sum_j\psi_j(x)B_j((w_{\ell,r})_r)
+                   =\mathcal L_g(b;x)+O(L^{-1+o(1)}).
+\end{equation}
+Each summand in the expansion is a product of two line masses for fixed smooth densities $g\psi_{j'}$ and $g\psi_{j''}$, with the common normalization of $w$. Apply the calculation for \eqref{lead:pot} to the product by polarization. The limiting integral is the product of the two slice masses integrated in the direction variable, with the indicated coefficient at $x$. The calculation applies to subprobabilities as well, by homogeneity. Since $B_j$ is quadratic, \eqref{lim:disc} with $u_j=\rho w_{\ell,j}$ introduces a factor $\rho^2$.
+
+In expectation the shared term can only decrease when restricted to $G$. Without that restriction the next point has the unconditional uniform-position law used in \eqref{lead:minus}. Thus the expected line sum of $\sum c_jB_j(u)$, multiplied by $N/(6aL)$, is at most $\rho^2(z/K)(1-\eta/5)/(a s^2)$ for large $n$ by \eqref{lim:load}. Summing the anchor weights as in \eqref{lead:cost} gives
+\[
+ \sum_i(K-1-i)b_i\ge
+ 2kaD J(\mu)-(1-\eta/5)d z-O_{g,s,b}(dt)-O(kL^{-1/20}),
+\]
+where $D/s^2\le d$ by rounding down $k$. The error uses $d=O(\log L)$ and the number of functions in the partition is fixed. Choose $J_0$ larger than the coefficient of $dt$, then $B,A$ as before. The factorial calculation following \eqref{lead:cost} gives
+\[
+ \log(W_0p^{K_0})-2F_g
+ \le z\left(\log(k/z)+O_{g,s}(1)-\log(P/k)+(1-\eta/5)d\right)
+                 +O(kL^{-1/20}).
+\]
+As $\log(P/k)=d-O(\log d)$, this proves the asserted analogue of \eqref{lead:pair}.
+
+\subsection{Realizing the measures}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits}]
+First fix $s,\mu$ satisfying \eqref{lim:strict} with the smoothness assumptions of Lemma~\ref{lem:allocation}. Fix a weak neighbourhood of $s\mu$, specified by finitely many continuous tests with positive tolerances. Include them in \eqref{lim:family}. At $p_-=p/2$ keep the same $k,m,d$ and family. In both moment bounds the change in log first moment is $-k\log 2$ and the normalized log pair bound gains $z\log2$. Consequently the log second moment ratio of the sampled count of $\mathcal A$ at $p_-$ is $o(k)$. There is probability at least $\exp(-o(k))$ of a hit. Every hit satisfies the tests up to errors tending to zero after scaling by $m$, by \eqref{lim:family} and quadrature.
+
+Choose a fixed small $\delta>0$ so that deletion of at most $\delta k$ points still leaves a solution in the neighbourhood for large $n$. This is possible since all the tests are bounded. Couple the hit at $p_-$ with failure to realize the neighbourhood at $p$, using the same conditional coupling as for \eqref{lead:typical}. These events force more than $\delta k$ losses. Thus the failure probability is at most $\exp(-\delta k/2+o(k))$, summable even after conditioning on an integral sample size. No monotonicity of individual test values is required.
+
+Next, $\mathcal K$ is compact. Its masses are at most $s_*$ by testing the entire measure. For closure, if $\lambda_j\to\lambda$ weakly in $\mathcal K$, then for any continuous $0\le f\le1$ the measures $f\lambda_j$ converge to $f\lambda$. Use lower semicontinuity, then approximate any submeasure density in $L^1(\lambda)$ by continuous functions in $[0,1]$ and apply lower semicontinuity again.
+
+Every nonzero member $\lambda$ of $\mathcal K$ is approximable by smooth measures of the preceding strict type. Choose $0<\theta<c<1$ close to one and take the average $\lambda'$ of the images of $\theta\lambda$ under $x\mapsto cx+v$ with smooth translation density supported in the ball of radius $(1-c)/2$. This gives smooth interior support. For $0\le f\le1$ measurable, $f\lambda'$ is the average of the corresponding weighted images. Each is the image of $\theta$ times a submeasure of $\lambda$. The projected cubic scales by $\theta^3 c^{-2}$, by the one-dimensional change of variable along each projection, so convexity gives
+\[
+                     aJ(f\lambda')\le(\theta/c)^2(f\lambda')(Q).
+\]
+The convexity step for averages follows also from the continuous test representation of $J$ in Section~\ref{sec:variation}. Normalizing $\lambda'=s\mu$ gives \eqref{lim:strict}. Letting $\theta,c$ tend to one proves density.
+
+For each integer $r\ge1$, cover $\mathcal K$ by finitely many balls of radius $1/r$ centred at such smooth strict measures or at zero. Use the neighbourhood result for all centres and radii, with the empty set for zero. Almost surely the supremum of distances from $\mathcal K$ to $\mathcal K_n(R)$ tends to zero. In the reverse direction all masses are eventually bounded by \eqref{lead:max}. Any subsequence violating convergence would have a further weakly convergent subsequence contradicting Corollary~\ref{cor:shape}. This proves Hausdorff convergence. On measures of bounded mass integration against each continuous $b$ is uniformly continuous, proving \eqref{lim:weighted}.
+\end{proof}

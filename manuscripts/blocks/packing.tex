@@ -1,0 +1,112 @@
+\section{Sunflowers with a growing number of petals}\label{sec:packing}
+
+Continue with the hypotheses and notation of Section~\ref{sec:colour}. Given integers $c\ge0$ and $l\ge1$, let $H(c,l)$ be the largest number of disjoint $l$-sets outside a common $c$-set in the sample such that the union of the common set with each of them is legal. The common set is the core and the disjoint sets are the petals. We use zero when there is no such union. Put
+\[
+       g(x)=\psi'(x)=x^{r-1}/(r-1)!,\qquad
+       b(x,y)=\frac{\psi(x+y)-\psi(x)}{y}\quad(y>0).
+\]
+
+\begin{theorem}\label{thm:packing}
+For fixed $x,y>0$ let $c/m\to x$, $l/m\to y$. In either sampling model, if $b(x,y)<1$, then
+\begin{equation}\label{pack:exponent}
+             \frac{\log(1+H(c,l))}{d}
+                          \xrightarrow{\Pr} 1-g(x).
+\end{equation}
+If $b(x,y)>1$, then $H(c,l)$ is bounded by a fixed constant with probability tending to one.
+\end{theorem}
+
+The secant slope tests the cost of a complete petal. Once the secant test holds strictly, the tangent slope sets the exponential rate of the packing. The theorem makes no claim at equality in the secant test.
+
+\begin{corollary}\label{cor:packscale}
+Suppose $h=h_N\to\infty$ and $\log h/d\to\rho\in[0,\infty]$. Write $K_h(a)$ for the largest $k$ for which there are $h$ legal $k$-sets forming a sunflower with core of size $\lfloor ak\rfloor$, allowing identical sets at $a=1$. For each fixed $0<a<1$,
+\begin{equation}\label{pack:scale}
+ \frac{K_h(a)}m \xrightarrow{\Pr}
+ \min\left\{
+     \left(r!\frac{1-a}{1-a^r}\right)^{1/(r-1)},
+     \frac{((r-1)!(1-\rho)_+)^{1/(r-1)}}{a}
+     \right\},
+\end{equation}
+where the second entry is zero for $\rho\ge1$. The convergence is uniform on each closed subinterval of $(0,1)$.
+\end{corollary}
+
+For example for arcs with $a=1/2$ the answer is $\min(\sqrt{24/7},\sqrt{8(1-\rho)_+})$. The transition is at $\rho=4/7$. The disjoint case is included in Theorem~\ref{thm:colour}, and $K_h(1)=M$ by convention.
+
+\subsection{An upper bound on available vertices}
+
+For an arbitrary fixed $L>0$ let $j=\lfloor Lm\rfloor$. Count ordered pairs $(C,U)$ in the sample with sizes $c,j$, disjoint, where $C$ is legal and each $u\in U$ can be added to $C$ individually. Restrict this count to unions having at most $L_0$ sites in each block, with the fixed large $L_0$ from Lemma~\ref{lem:colsmall}. The sample itself obeys this cap with high probability in either model. Use Lemma~\ref{lem:colentropy} with two letters and words containing at least $r-1$ core letters. The cost is $E(c)+jE'(c)$, and the one-deletion condition holds since $L$ is fixed. Thus the log expected count is at most
+\begin{equation}\label{pack:upper}
+                   md\left(x-\psi(x)+L(1-g(x))+o(1)\right),
+\end{equation}
+using inclusion probability at most $p^{c+j}$. If there are at least $m e^{\xi d}$ available vertices for a single core, with $\xi>0$, this count on the cap event is at least $\binom{\lceil m e^{\xi d}\rceil}{j}$, whose logarithm is $(L\xi+o(1))md$. Taking $L$ sufficiently large and applying Markov's inequality rules this out whenever $\xi>1-g(x)$. Each packing supplies $lH(c,l)$ available vertices. This proves the upper bound in \eqref{pack:exponent}, since $g(x)<b(x,y)<1$ there.
+
+If $b(x,y)>1$, take a fixed integer $h$ so large that $x-\psi(x)+hy(1-b(x,y))<0$. A core with $h$ disjoint petals costs $E(c)+h(E(c+l)-E(c))$ by inclusion-exclusion of the all-core word, using one letter for the core and one for each petal, forbidding words with at most one distinct petal letter. Lemma~\ref{lem:colentropy} applies with occupancy bound $h(r-1)$ and fixed $h$, giving a negative log expected count of order $md$. This proves the second assertion.
+
+\subsection{Conditioning on a useful core}
+
+A lower bound based on dividing the sample into $h$ parts before seeking the petals would lose $\log h$ units of log sampling rate per petal site. We instead find many completions in the same sample and control their intersections on a much smaller scale than $m$.
+
+For a uniform legal $c$-set $C$ of the full system, let $A_C$ be the number of its legal extensions by $l$ new points. Let $W_C(z)$ count ordered pairs of extensions whose new parts intersect in $z$ sites. For the next estimates $c/m,l/m$ lie in a fixed compact subinterval of $(0,\infty)$. There is $\alpha>0$ such that, with $\overline A=\mathbb E_C A_C$,
+\begin{align}
+ \overline A&=\binom{c+l}{c}\frac{C_{c+l}}{C_c}
+   =\frac{N^l}{l!}\exp\{-E(c+l)+E(c)+O(mN^{-\alpha})\},\label{pack:mean}\\
+ \frac{\mathbb E_C W_C(z)}{\overline A^2}
+ &\le \frac{(l)_z^2}{N^z z!}
+        \exp\{ E(c+z)-E(c)+O(mN^{-\alpha})\}.              \label{pack:pairs}
+\end{align}
+Indeed use Theorem~\ref{thm:single} for the first identity in exponential form. For the second use Proposition~\ref{exp:pairprop} with private sizes $l-z,l-z$ and common size $c+z$. Choose the core in $\binom{c+z}{c}$ ways, then divide by $C_c$ and by the squared mean. The factorial of the enlarged common part cancels.
+
+\begin{lemma}\label{lem:packcore}
+A fraction at least $\exp(-mN^{-\beta})$ of the legal cores, for some $\beta>0$, have $A_C>0$ and satisfy simultaneously
+\begin{equation}\label{pack:good}
+ \frac{W_C(z)}{A_C^2}
+ \le \frac{(l)_z^2}{N^z z!}
+         \exp\{E(c+z)-E(c)+mN^{-\beta}\}\quad (0\le z\le l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum \eqref{pack:pairs} using $E(c+z)-E(c)\le O(d)z$. The ratio of the second moment of $A_C$ to its squared mean is at most
+$\exp\{O(mN^{-\alpha})+(l^2/N)e^{O(d)}\}=\exp(O(mN^{-\alpha'}))$
+for some $\alpha'>0$, since $m/N$ has polynomial decay. By Cauchy--Schwarz a fraction at least $\tfrac14\exp(-O(mN^{-\alpha'}))$ have $A_C$ at least half the mean. Apply Markov's inequality to each $W_C(z)$ with multiplier $\exp(mN^{-\beta}/2)$, where $0<\beta<\min(\alpha,\alpha',\kappa)$. Their total exception probability is negligible compared with that fraction. Absorb the factor four and the earlier errors to obtain \eqref{pack:good}.
+\end{proof}
+
+\paragraph{Sampling the core.}
+If $c/m\to x$ and $\psi(x)<x$, an independent sample at rate $p/8$ contains some core of Lemma~\ref{lem:packcore} with probability at least $\exp(-o(m))$. Indeed for the count of good cores the log second moment ratio is at most
+\[
+  O(mN^{-\beta'})+
+ \log\sum_{z=0}^c \frac{(c)_z^2}{(Np/8)^z z!}e^{E(z)}
+\]
+for some $\beta'>0$, by the same pair estimate for the entire $c$-layer and the good fraction for the denominator. Since $E(z)\le z E(c)/c\le(1-\delta)dz$ for fixed $\delta>0$, this is $o(m)$ by bounding the sum by the exponential series. This calculation does not assume that a typical sampled core is uniform on the full layer.
+
+\paragraph{Sampling the petals.}
+Suppose $b(x,y)<1$ and fix $0<\rho<1-g(x)$. Take $h=\lfloor e^{\rho d}\rfloor$. Conditional on a fixed good core use a fresh independent sample at rate $p/8$ outside it. Write $Z$ for the number of extensions found. By \eqref{pack:good}, the contribution of intersection $z$ to $\mathbb EZ^2/(\mathbb EZ)^2$ is at most
+\begin{equation}\label{pack:ratio}
+ \exp\left\{mN^{-\beta}
+    + z\big(\log(e l^2/(zNp/8))\big)+E(c+z)-E(c)\right\},
+\end{equation}
+with zero convention at $z=0$. Fix a small constant $\gamma>0$. We claim for some $\delta>0$ that
+\begin{align}
+     \log\frac{\mathbb EZ^2}{(\mathbb EZ)^2}&=o(m/h),\notag\\
+ \frac{\mathbb E\#\{\text{ordered pairs found with }z\ge\gamma m/h\}}
+                 {(\mathbb EZ)^2}
+              &\le\exp(-\delta dm/h).                         \label{pack:tail}
+\end{align}
+Choose $\nu>0$ so $g(x)+\rho+4\nu<1$ and $b(x,y)+4\nu<1$. For $0<z\le\omega m$ with small fixed $\omega$, the energy increment is at most $(g(x)+\nu)dz$ by the derivative bound. As $\log(Np/m)=d-O(\log d)$, the exponent after the initial error in \eqref{pack:ratio} is at most
+\[
+                   z(\log(m/z)-(\rho+2\nu)d).
+\]
+Its maximum is $o(m/h)$ and it is at most $-\nu dz$ for $z\ge\gamma m/h$ in this range. For $z>\omega m$, convexity bounds the secant slope by the slope at $z=l$, at most $(b(x,y)+\nu)d$. Thus we again gain at least $\nu dz$. The initial error and $\log(l+1)$ are $o(m/h)$ because $h=N^{o(1)}$. This proves \eqref{pack:tail}.
+
+By Cauchy--Schwarz, $Z\ge\mathbb EZ/2$ with probability at least $\exp(-o(m/h))$. By the second bound and Markov, we can simultaneously require the number of large-intersection pairs to be at most $(\mathbb EZ)^2\exp(-\delta dm/(2h))$ with the same order of probability. In each such sample, $h$ independent uniform choices among the extensions have positive probability of avoiding all these pairs, since $4h^2\exp(-\delta dm/(2h))=o(1)$. This includes the possibility of choosing an extension twice among the bad pairs. Delete every private site used more than once. Each petal loses at most $\gamma m$ sites, and the core is unchanged.
+
+\paragraph{Amplification and exact sizes.}
+For the desired $x,y$ and fixed $\rho<1-g(x)$ positive, run the argument at slightly larger $x',y'$ with $g(x')+\rho<1$ and $b(x',y')<1$. These imply $\psi(x')<x'$. Use integer sizes rounded from $x'm,y'm$, and then choose $\gamma$ smaller than one quarter of both margins. First draw the core sample and select a good core when possible. Draw the petal sample independently on the whole ground set, using only sites outside the chosen core. Their union is dominated by independent sampling at $p/4$. We have shown that with probability at least $\exp(-o(m))$ at this last rate there is a packing with $h$ petals and both core and petal sizes exceeding the targets by at least $2\gamma m$.
+
+This uses the core probability on the scale $\exp(-o(m))$ and the conditional petal bound $\exp(-o(m/h))$ uniformly over good cores. Apply Lemma~\ref{lem:coupling} from $p/4$ to $p$ to this event and failure at the target sizes. Losing at most $\gamma m$ sites in the union still permits trimming every part to its target. The log odds difference is at least $\log4$, so failure has probability $\exp(-\Omega(m))$, which survives conditioning on the integer mean. Letting $\rho$ increase to $1-g(x)$ proves Theorem~\ref{thm:packing}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:packscale}]
+For a trial size $tm$ the two requirements are
+\[
+               b(at,(1-a)t)<1,\qquad g(at)<1-\rho .
+\]
+Strict satisfaction gives the lower bound by Theorem~\ref{thm:packing}. If the first inequality is strictly reversed the number of petals is bounded. If the second is strictly reversed with $\rho>0$, the available-vertex argument rules out $h$ petals, using $0<\xi<\rho$ with $\xi>1-g(at)$. For $\rho=0$ the strict reversal of the second already forces strict reversal of the first. Solving for $t$ gives \eqref{pack:scale}. Both $\lfloor ak\rfloor$ and $k-\lfloor ak\rfloor$ are nondecreasing in $k$, so integer sizes may be tested by trimming. To see uniformity, at each fixed $a$ choose trial sizes within a prescribed error on either side of the limit, omitting a nonpositive lower trial. For the upper trial decrease both core and private targets slightly while preserving a strict obstruction, and for the lower trial increase both slightly while preserving strict feasibility. These tests apply throughout a neighbourhood by continuity, including rounding for large $N$. A finite cover of the compact interval completes the proof.
+\end{proof}

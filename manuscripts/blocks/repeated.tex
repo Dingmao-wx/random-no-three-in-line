@@ -1,0 +1,201 @@
+\section{Blocks with repeated pairs}\label{sec:repeat}
+
+We now allow a pair of vertices to occur in a growing number of blocks. This changes both the entropy estimate and the sampling algorithm. A point ruled out by several blocks on the same trial must receive just one compensating multiplier. Also a forbidden two-point continuation may have several witnesses in different blocks. Counting it with multiplicity would overestimate the entropy cost.
+
+\begin{theorem}\label{thm:repeat}
+Use the notation and assumptions of Section~\ref{sec:capacity}, with the following changes. Write $r_+=\max_j r_j$, $\kappa=\zeta/(8r_+)$ and take $1\le M\le N^\kappa$. Replace pair uniqueness and $B_jD_j\le CN$ by
+\begin{align}
+ \#\{F:x,y\in F\}&\le M &&(x\ne y),\notag\\
+ |F\cap F'|&\le N^{-\zeta}\min(B_j,B_{j'})
+         &&(F\in\mathcal B_j,\ F'\in\mathcal B_{j'},\ F\ne F'),\notag\\
+ B_jD_j&\le CNM &&(\text{every }j).
+                                                       \label{rep:hyp}
+\end{align}
+Blocks are indexed, so the intersection test includes different blocks of the same type. Then the conclusion of Theorem~\ref{thm:capacity}, with the same region \eqref{cap:region}, holds. In particular one may use $\beta=\kappa/4$ in \eqref{cap:hausdorff}.
+\end{theorem}
+
+This extension concerns the first-order region. We make no assertion here about the finite population correction in Theorem~\ref{thm:main}.
+
+\subsection{A family of quadratic graphs}
+
+\begin{corollary}\label{cor:quadratics}
+For a prime power $q\to\infty$ choose any $A\subseteq\mathbb F_q$ of size $1\le h\le q^{1/36}$. A subset of $\mathbb F_q^2$ is admissible if it has at most two points on each graph
+\[
+     y=ax^2+bx+c,\qquad a\in A,\quad b,c\in\mathbb F_q.
+\]
+For $d_0\to\infty$ with $d_0=o(\log q)$ let
+\[
+          m=(q d_0/h)^{1/2},\qquad P=\lfloor m e^{d_0}\rfloor .
+\]
+Take a uniform sample of $P$ points or sample independently with probability $P/q^2$. In either case the largest admissible set in the sample has size
+\begin{equation}\label{rep:quad}
+                        (\sqrt{6}+o_{\Pr}(1))m .
+\end{equation}
+If $h\ge2$ and $q\ge3$, the admissible family has no representation by linear blocks with fixed or varying forbidden sizes at least three.
+\end{corollary}
+
+\begin{proof}
+Take one type with $r=3$, $N=q^2$, $B=q$, $D=hq$ and $T=hq^2$. Through two points with distinct abscissas there is exactly one graph for each $a\in A$, by interpolation. Distinct graphs intersect in at most two points. Thus \eqref{rep:hyp} holds for $\zeta=1/3$, $\kappa=1/72$ and $M=h$ for large $q$. We have $D(mB/N)^2=d_0\sim d=\log(P/m)$. Every vertex has the stated degree. Hence $\Phi(v)\ge(d_0/(6d))\bar v^3$ by Jensen, while the budget for the full set is at most $\bar v+1/(ed)$. Any positive constant vector of value $s<\sqrt{6}$ satisfies all cuts eventually since $f_F(s\mathbf1_S)^3\le s^2 f_F(s\mathbf1_S)$. Apply Theorem~\ref{thm:repeat} with score one.
+
+For the last assertion take two different graphs through the same two points and choose a third abscissa. The two points above that abscissa differ. Each forms a forbidden triple with the original pair. In a linear representation both triples must belong to the same block of forbidden size three. This would forbid a triple containing the two new points and one old point, but no graph contains both new points.
+\end{proof}
+
+\subsection{Repeated witnesses in the entropy bound}
+
+We prove Theorem~\ref{thm:repeat} by giving the changes to Section~\ref{sec:capacity}. All estimates below are uniform over the permitted systems. In particular
+\begin{equation}\label{rep:room}
+ \lambda_j\le N^{-7\kappa},\quad
+ D_j\lambda_j^{r_j-2}\ge N^{7\kappa},\quad
+ m\ge N^{5\kappa},\qquad \mu\le N^{-\zeta}.
+\end{equation}
+Indeed $D_j\ge N^\zeta$, $D_j\lambda_j^{r_j-1}\asymp d$ and
+$m\ge D_j\lambda_j/(CM)$. The bounds on means and the reduction to strict constraints use no incidence restrictions beyond those retained.
+
+Consider any random terminal set $S$ satisfying
+$\Pr(W\subseteq S)\le\mu^{|W|}N^{o(1)}$ for each fixed size of $W$, uniformly over specified sites. For pairs take $S$ to be the coloured union with colours forgotten. We give two bounds used for both single sets and pairs.
+
+\paragraph{Local witnesses.}
+For each type the bound \eqref{sing:local} still holds with any fixed exponent $\varepsilon>0$ and exceptional probability at most $N^{-12}$. Indeed, fix $x$, $1\le l\le r-2$, and count ordered lists of a fixed number of blocks through $x$ with $l$ chosen witnesses off $x$ in each. Charge $\mu$ for each distinct witness the first time it appears. At each extension, using only fresh witnesses costs at most $D\lambda^l$. If a witness is old, its block has $O(M)$ choices by the pair bound with $x$. The remaining witnesses cost $O(1)$ in total since each has a bounded number of old choices or costs at most $\lambda$ after summation. The implicit constants may depend on the fixed list length. As $M\le D\lambda^l$, the factorial moment of order $b$ is at most $(D\lambda^l)^b N^{o(1)}$. Take $b>30/\varepsilon$ and use Markov's inequality as before. This proves \eqref{exp:local} as well.
+
+\paragraph{Duplicate continuations.}
+For a type $j$ let $l=r_j-2$. Count ordered choices of a block $F$ of this type, distinct candidates $x,y\in F$ outside $S_i$, and a different block $F'$ of any type containing both, such that each block has its required number of old witnesses in $S_i$. Call the count $B_i(j)$. Then
+\begin{equation}\label{rep:double}
+ \mathbb E B_i(j)\le T_j B_j^2\lambda_j^l N^{-5\kappa}.
+\end{equation}
+To see this, fix $F,x,y,F'$, allow witnesses from the terminal set avoiding $x,y$, and pay $\mu$ once per distinct witness. If the two lists are disjoint, the cost is at most $\lambda_j^l\max_k\lambda_k$ since the second list is nonempty. If they intersect, one of the first $l$ witnesses lies in $F\cap F'$, saving a factor $N^{-\zeta}$ relative to $B_j$ choices. The other list then costs $O(1)$ by allowing old choices. Multiply by $O(T_j B_j^2 M)N^{o(1)}$ and use \eqref{rep:room}. This counts even simultaneous obstructions with identical witness sets.
+
+On histories with $\|p_i\|_\infty\le N^{-1+a}$, $0<a<\kappa$, the expected excess from adding the forbidden continuation probabilities over blocks is therefore at most
+\[
+        \sum_j O\big(T_j u_j^2\lambda_j^{r_j-2}
+                                 N^{-5\kappa+2a}\big).
+\]
+Indeed a multiplicity $b$ costs at most $b(b-1)$ in excess, and one ordered pair of candidates has product probability at most $N^{-2+2a}$ including all colour choices. In the two-colour-set argument take $a=\epsilon_0$ on $G_i$. The within-block calculation in \eqref{exp:inclusion} is unchanged. The sum of the new errors with weights $K-1-i$ is $O(mN^{-\alpha})$, since $m^2 T_j u_j^2\lambda_j^{r_j-2}=O(md)$.
+
+
+\paragraph{The single-set upper bound.}
+In the proof of Lemma~\ref{lem:capgibbs} take $0<\delta<\kappa/(100r_+)$ and keep the cutoff $u_jN^{2\delta}$. In the maximizing layer the inclusion and last-atom estimates still follow by deletion. In particular
+$\Pr(\|p_i\|_\infty>N^{-1+8\delta})\le N^{-7\delta+o(1)}$
+by the martingale property and Markov's inequality. To obtain \eqref{sing:block} summed over types, use the preceding duplicate bound with $a=8\delta$ on the complementary histories. On the exceptional histories discard the entire proposed lower bound. We must control the loss here since a bound on the first moment of the maximum atom alone does not control its second moment.
+
+For type $j$, suppress subscripts and write $l=r-2$. With the modified cutoff the quadratic tangent function of Section~\ref{sec:single} is at most $2uN^{2\delta}t$ at mass $t$. The local witness bound with exponent $\delta$ thus gives the pathwise estimate
+\[
+      \sum_F w_{l,i}(F)\Phi_2(p_i(F))
+        \le C_r uN^{2\delta}D\lambda^l N^\delta .
+\]
+Indeed sum first over each candidate with weight $p_i(x)$. It lies outside the prefix whenever this weight is positive. Without the local event the bound $C_r uN^{2\delta}D$ suffices. Consequently the loss in expectation is
+$O(Tu^2\lambda^l N^{-4\delta+o(1)}+uN^{2\delta}DN^{-12})$.
+This and \eqref{rep:double} are negligible after the weighted sum. The diagonal term uses the same collision bound as before.
+
+In \eqref{sing:step}, the divergence away from the exposed $x$ is now charged at most $M$ times, since a given $y\ne x$ lies with $x$ in at most $M$ blocks. This changes the $\log N$ term in the error sum in Lemma~\ref{lem:capgibbs} to $M\log N$. The whole former error bound may therefore be multiplied by $M$, which still gives a polynomial saving by \eqref{rep:room}. This proves the upper estimate \eqref{cap:gibbs}.
+
+\subsection{A scan with a single update per affected vertex}
+
+For the lower estimate of Lemma~\ref{lem:capgibbs}, use its intensities $s_x=\mu v_x$ and support, and define
+\[
+ s_*=\max_x s_x,\qquad
+ \Lambda=\max_j B_js_*\le N^{-7\kappa+o(1)},\qquad
+ t=N^{-2\kappa},\quad b_0=N^{-3\kappa},\quad T_0=b_0/s_* .
+\]
+Here $\log T_0\ge(\zeta/2)\log N$ and $T_0\le N$ for large $N$. Retire at $T_0$ as in Section~\ref{sec:scan}. A trial at $i$ has probability $q_i$ equal to its current weight times $s_i$, with zero for skipped sites. Thus $q_i\le b_0$. For $i<x$ let $H_{xi}$ indicate that some block through $x,i$ of type $j$ has exactly $r_j-2$ earlier selections. Give each later active $x$ with $H_{xi}=1$ the multiplier
+\[
+                            (1-X_i)/(1-q_i)
+\]
+exactly once, however many such blocks exist. The weights are martingales, and a block reaching $r_j-1$ selections has no later active vertices.
+
+Let $U_{xy}$ be the union of all blocks through $x,y$. At the end of each step globally stop if any one of the running sums
+\[
+   S_F=\sum_{i\in F} q_i,\qquad
+   Q_{xy}=\sum_{\substack{i<\min(x,y)\\i\notin U_{xy}}}
+                             q_i H_{xi} H_{yi}\quad (x\ne y)
+\]
+exceeds $t$. Both sums are always at most $t+b_0$. There is no omitted multiplier in $S_F$. A fixed moment will suffice since $t$ exceeds $\Lambda$ by a polynomial factor.
+
+\paragraph{Joint moments and stopping.}
+For distinct sites in the support choose one factor per site from $Z_x,q_x/s_x,X_x/s_x$, with $Z_x$ the final frozen weight. For $b$ factors the expectation of their product is bounded by
+\begin{equation}\label{rep:joint}
+            \exp\left(4\binom b2(M+1)(t+b_0)\right).
+\end{equation}
+In the proof of Lemma~\ref{scan:mixed}, the total trial mass updating a given pair is at most $\sum_{F\ni x,y} S_F+Q_{xy}$ on every path. The conditional multiplier calculation is valid since there is only one update per affected factor. This proves \eqref{rep:joint}, including the case where $b=O(\log N)$.
+
+For each fixed integer $b$, expanding $S_F^b$, charging repeats by $b_0$ and using \eqref{rep:joint} for the distinct indices gives
+\[
+             \mathbb E S_F^b\le 2(\Lambda+b b_0)^b .
+\]
+Thus the probability of exceeding $t$ is at most $N^{-\kappa b+o(1)}$.
+
+For $Q_{xy}$, use ordered lists of $b$ trials as in Lemma~\ref{scan:global}. Each trial must be new among preceding trials and witnesses. Equip it with two witness blocks $F$ through $x,i$ and $F'$ through $y,i$, and their lists of earlier selections. The restriction $i\notin U_{xy}$ ensures $F\ne F'$. The lists can share witnesses. When $Q_{xy}>t$, the sum of products of the trial probabilities times witness indicators over these choices is at least $(t/2)^b$, since $O_{b,r_+}(b_0)=o(t)$ mass is excluded at each extension. Replacing repeated indicators by a single indicator and using $q_i X_i\le q_i$ allows \eqref{rep:joint} to bound each expectation by twice the product of $s_z$ over distinct indices $z$.
+
+To sum these products, charge $s_*$ only for fresh indices. Previously used indices cannot be $x$ or $y$. If either block contains an old index it has $O_b(M)$ choices using its endpoint and that index. The trial costs at most $\Lambda$ after summing in this block, the other block has at most $M$ choices given the trial, and the witness lists cost $O_{b,r_+}(1)$ even allowing repetitions. This gives $O_{b,r_+}(M^2\Lambda)$. Otherwise choose $F$ of type $j$ and the trial in $F$, then one of at most $M$ choices for $F'$. For disjoint witness lists the second list contributes at most $\Lambda$. For lists sharing a witness, restrict one vertex of the first list to $F\cap F'$, gaining $N^{-\zeta}$, and allow the remaining second-list choices at bounded cost. Thus the fresh case costs at most
+\[
+       C_{r_+} M(\Lambda+N^{-\zeta})
+                        \sum_j D_j(B_js_*)^{r_j-1}.
+\]
+The sum is $N^{o(1)}$ by \eqref{cap:scale}. Both cases together cost at most $N^{-5\kappa+o(1)}$ per extension. Consequently $\Pr(Q_{xy}>t)\le N^{-3\kappa b+o(1)}$. Taking a fixed $b>30/\kappa$ and using a union bound gives global stopping probability $O(N^{-12})$. There are polynomially many blocks, in fact $O(N^{2+\kappa})$ by \eqref{rep:hyp} and the bound on their counts.
+
+
+\paragraph{Retirement without disjoint stars.}
+In $I_x,R_x$ of Section~\ref{sec:scan} take the order $r_j$ of each block and replace the deterministic $\mu^{r_j-1}$ by the product of the corresponding intensities. Count a summand separately in each witnessing block. By the single update rule \eqref{scan:logweight} holds with $b_0$ in place of $\beta$, since repeated triggers only enlarge $I_x$. Under $d\mathbb P_x=Z_x\,d\mathbb P$, equation \eqref{rep:joint} gives
+\[
+          \mathbb E_x I_x\le (1+O(N^{-\kappa}))R_x,\qquad
+          R_x\le dG_x(v)\le Jd=o(\log N).
+\]
+One block contributes at most $C_{r_+}(t+b_0)$ to $I_x$, by legality and the bound on $S_F$.
+
+Let $b=\lceil\log N\rceil$. In the ordered products of $b$ summands, at each extension exclude every block through $x$ containing any index of an earlier summand. At most $O_{r_+}(bM)$ blocks are excluded, at total cost $O_{r_+}(bM(t+b_0))=o(1)$. On $I_x>(\zeta/4)\log N$ the sum of the retained products is at least $((\zeta/5)\log N)^b$. Their indices are distinct, so \eqref{rep:joint} with the additional factor $Z_x$ bounds the tilted expectation by $(1+o(1))R_x^b$. As in Lemma~\ref{scan:retirement}, the tilted retirement probability is $O(N^{-10})$, and the tilted global stopping probability is at most $2T_0 O(N^{-12})$. Hence
+\[
+     \mathbb E X_x=s_x(1+O(N^{-9})),\qquad
+     \mathbb E_x\log Z_x\le(1+O(N^{-\kappa}))R_x .
+\]
+In the entropy calculation each forbidden tuple is charged once per containing block in $\sum_x s_x R_x$. This multiplicity is allowed in $md\Phi(v)$, which includes all these terms. The entropy calculation of Lemma~\ref{lem:capgibbs} proves its lower bound, and Corollary~\ref{cor:captests} follows unchanged.
+
+\subsection{Projection and completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:repeat}]
+The preceding arguments establish the two partition function estimates and the necessary constraints in Section~\ref{sec:capacity}. The proof of \eqref{cap:outer} after \eqref{cap:gibbs} is deterministic apart from thinning and uses no uniqueness of witnesses. We check the remaining uses of the incidence structure in the sufficient direction.
+
+Use the same $\tau=\kappa/20$ and choose $\xi,\epsilon_0$ as before with the new error exponents. For each type the off-diagonal entries of $AA^\top$ are bounded by $M$ and their sum in any row is at most $DB$. Thus
+$\|(AA^\top-\deg(x)I)e_x\|_2^2\le MDB$. The proof of \eqref{cap:rank} gives
+\[
+         \Pi_{xx}\le \frac{4MN^{2\tau}}{DB},\qquad
+         \operatorname{rank}\Pi\le \frac{4MN^{1+2\tau}}{DB}
+                                    \le mN^{-20\tau},
+\]
+since $m DB/N=D\lambda\ge N^{7\kappa}$. The same nets suffice.
+
+At an exposed point $x$, every other point is in at most $M$ of the incident blocks, so for all vectors $z$,
+\[
+    \sum_{F\ni x}\left(\sum_{y\in F\setminus\{x\}}z_y\right)^2
+          \le B\sum_{F\ni x}\sum_{y\in F\setminus\{x\}}z_y^2
+          \le BM\|z\|_2^2 .
+\]
+Consequently the uncentred increments in the proof of \eqref{cap:approx} have norm $O_{r_+}(BM)$. The conditional inequality \eqref{exp:conditional} uses only the local bound, already proved here. The bound for the projection on the prefix and the recursion become
+\begin{align*}
+ a_0&=C'\left(mN^{-1+\epsilon_0}+
+                      \frac{M N^{2\tau}\log N}{DB}\right),\\
+ E_l&\le C'\left(N^{\epsilon_0}E_{l-1}+\frac{N^{2\epsilon_0}}{B^2}
+                +\frac{M\log N}{D\lambda^l}
+                +\frac{N^{\epsilon_0}a_0}{B\lambda}\right).
+\end{align*}
+Here $E_0\le N^{-\tau}$ as before. All three additive terms are $O(N^{-2\tau})$ by \eqref{rep:room} and $m/N=\lambda/B$. Thus \eqref{cap:approx} holds. The scalar increments in \eqref{cap:prop} use the local witness bound, and \eqref{cap:cond} uses the uniform ordering. This gives the same simultaneous history estimates.
+
+The dual budget argument \eqref{cap:common}, the deletion bound \eqref{cap:lost} and the product expansion \eqref{cap:product} depend only on these estimates. In passing to \eqref{cap:charge} include the error \eqref{rep:double} as calculated above. The diagonal and excess-prefix terms there use only local counts and inclusion probabilities. The colour entropy calculation, second moment and directed coupling now give \eqref{cap:hausdorff} with $\beta=\kappa/4$.
+\end{proof}
+
+\subsection{Why a pair bound alone is insufficient}
+
+\begin{proposition}\label{prop:neartwin}
+Even for a regular system with identical block sizes, forbidden size three and $M=2$, dropping the intersection condition in \eqref{rep:hyp} can change the predicted leading constant by a factor of $\sqrt{2}$. This happens with no redundant block.
+\end{proposition}
+
+\begin{proof}
+Take $q\ge4$ and the $q^2$ nonvertical lines $y=bx+c$ in $\mathbb F_q^2$. Replace each line by two blocks. Delete its point at abscissa $b$ in the first and its point at abscissa $b+1$ in the second. Each point is omitted once for each of two distinct slopes. Thus $B=q-1$, $D=2(q-1)$, $T=2q^2$ and each pair occurs at most twice. Two copies of one line meet in $q-2$ points. Each block forbids a triple consisting of its point absent from the other block and two points of their intersection. No other block forbids that triple.
+
+Use $m=\sqrt{q d_0}$ and $P=\lfloor m e^{d_0}\rfloor$ with $d_0$ as in Corollary~\ref{cor:quadratics}. Then $D(mB/N)^2\sim 2d$ and all the remaining conditions hold, for example with $\zeta=1/3$. The deterministic region \eqref{cap:region} gives
+$\max_{v\in\mathcal C_N}\bar v\to\sqrt{3}$ by the same regular Jensen and constant-vector argument as in Corollary~\ref{cor:quadratics}.
+
+A triple on the original line escapes both blocks exactly when it contains both deleted points. There are $q^2(q-2)$ escaping triples over all lines. In either model the expected number present in the sample is at most
+\[
+                q^2(q-2)(P/q^2)^3=q^{-3/2+o(1)} .
+\]
+With probability tending to one the two families thus impose identical constraints on the sample. Corollary~\ref{cor:quadratics} with $A=\{0\}$ gives the actual limit $\sqrt{6}$ after division by $m$. The discrepancy comes from repeatedly charging the triples retained in both blocks.
+\end{proof}

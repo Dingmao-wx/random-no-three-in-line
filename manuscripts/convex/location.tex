@@ -1,0 +1,412 @@
+\section{How much does the completing edge reveal?}\label{posterior}
+
+Suppose we observe the final arrival $Y'$ and want to locate the
+last isolate $Z$. A second experiment reveals both $B$ and $Y'$.
+The distinction between the experiments persists if the exact
+arrival rank $J+1$ is supplied. For an observation $O$ put
+\[
+ S_n(O,m)=\max_{A:\,|A(o)|\le m\ \forall o}\Pr\{Z\in A(O)\}.
+\]
+The maximizing list consists of the $m$ most probable conditional
+locations, with arbitrary tie breaking. Write $[x]_0^1=\min(1,\max(0,x))$.
+All logarithms are natural. We use $\mathsf H$ for Shannon entropy,
+to distinguish it from the weight \eqref{weight}.
+
+\begin{theorem}[Locating the final isolate]\label{guess}
+In the ordering of Theorem~\ref{death}, put $O_1=Y'$ and
+$O_2=(B,Y')$. One may append $J+1$ to either observation.
+For every fixed $\theta\ge0$,
+\[
+ S_n(O_1,\lfloor n^\theta\rfloor)\longrightarrow [\theta-1]_0^1,
+ \qquad
+ S_n(O_2,\lfloor n^\theta\rfloor)\longrightarrow [\theta]_0^1 .
+\]
+Both limits are attained by elementary rules. With $Y'$ alone
+rank the other sites by decreasing number of grid sites on
+their joining line with $Y'$. With $B,Y'$ list the remaining
+sites on their line up to the prescribed size, in any order.
+More precisely, evaluating the conditional probabilities at the
+realized values, we have
+\begin{equation}\label{surprise}
+ \frac{1}{L}\left(-\log\Pr(Z\mid O_1),-\log\Pr(Z\mid O_2),
+                      \log g_0(Y'-Z)\right)
+       \ \Longrightarrow\ (2-W,W,W),
+       \qquad W\sim{\rm Unif}[0,1].
+\end{equation}
+Use zero for the third entry on failure.
+The limits of $\mathsf H(Z)/L$, $\mathsf H(Z\mid O_1)/L$ and
+$\mathsf H(Z\mid O_2)/L$ are $2,3/2,1/2$, respectively.
+\end{theorem}
+
+The proof uses a comparison on a general simple triple system.
+Let $D_x$ count triples containing $x$ and $d_{xy}$ count those
+containing both $x$ and $y$. Write $\mathcal D=\sum_x D_x$.
+
+\begin{lemma}[Conditional probabilities from pair degrees]\label{reference}
+Suppose a law of $(Z,B,Y',T)$ is within $o(1)$ in total
+variation of the following law $P$. Choose $Z$ with law $\nu$
+on positive-degree sites, choose a uniform incident triple and
+order the two other sites uniformly. Independently draw a discrete
+mark $T$ of arbitrary law. If
+\[
+             D_{\rm KL}(\nu\Vert (D_x/\mathcal D)_x)=o(L),
+\]
+then under the original law, with or without the mark in each
+conditioning variable,
+\begin{align*}
+ -\log\Pr(Z\mid Y')&=\log(2D_{Y'}/d_{ZY'})+o_{\Pr}(L),\\
+ -\log\Pr(Z\mid B,Y')&=\log d_{BY'}+o_{\Pr}(L).
+\end{align*}
+Set the right sides arbitrarily on invalid records, which have
+probability $o(1)$.
+\end{lemma}
+\begin{proof}
+Use as reference $Q$ a uniformly ordered triple, with the same
+independent mark. Its conditional probabilities are exactly
+$d_{ZY'}/(2D_{Y'})$ and $1/d_{BY'}$ by counting. The likelihood
+ratio $P/Q$ depends only on $Z$, so the hypothesis gives
+$D_{\rm KL}(P\Vert Q)=o(L)$. For any projection, the divergence
+can only decrease by the log-sum inequality. Under its $P$-law
+the log likelihood ratio has negative tail at $-t$ at most
+$e^{-t}$, so its positive part has expectation $o(L)+1$.
+It follows that the log likelihood ratio is $o_{\Pr}(L)$.
+Subtract the log ratios for $(Z,O)$ and $O$.
+
+Finally if $P'$ is the true law, then under $P'$ the ratio
+$P/P'$ on its support has expected absolute deviation from one
+at most $2d_{\rm TV}(P,P')$. This holds for each projection.
+Hence the log ratios for these projections are $o_{\Pr}(1)$
+outside an event of probability $o(1)$. The preceding conclusions
+under $P$ transfer by total variation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{guess}]
+Apply Lemma~\ref{reference} using \eqref{lasttriple}.
+All $D_x\asymp n^2L$ and $\|\pi_n\|_\infty=O(L\ell/n^2)$, so
+the required divergence is at most $\log(O(L\ell))=o(L)$.
+The two pair degrees agree exactly: each is the number of
+sites on the common line minus two. Put $g=g_0(Y'-Z)$.
+By convexity and bounded diameter,
+\[
+                 g-1\le d_{ZY'}\le R_0ng/|Y'-Z|.
+\]
+The first inequality counts the intermediate sites.
+By Proposition~\ref{gcd} and compactness,
+$\log g/L$ converges to a standard uniform and $|Y'-Z|/n$
+stays away from zero in probability in the sense that
+$\lim_{\epsilon\downarrow0}\limsup_n\Pr(|Y'-Z|<\epsilon n)=0$.
+Indeed any convergent subsequence of centres in the boundary
+band has the asserted non-atomic distance limit at zero.
+Thus $\log d_{ZY'}=\log g+o_{\Pr}(L)$, proving \eqref{surprise}.
+
+For $R=-\log\Pr(Z\mid O)$ and any $t>0$,
+\[
+ \Pr(R\le\log m)\le S_n(O,m)
+            \le\Pr(R\le\log m+t)+e^{-t}.
+\]
+For the lower bound list all atoms of conditional probability
+at least $1/m$. For the upper bound sum the omitted small
+probabilities over at most $m$ entries of any list.
+Take $t=\sqrt L$ and use continuity of the limits.
+To verify the rules, at most $2D_{Y'}/d_{ZY'}$ candidates
+have pair degree with $Y'$ at least $d_{ZY'}$, by summing
+these degrees. For the other rule the number of possible
+centres is $d_{BY'}$. Thus the rules succeed whenever their
+respective bounds are at most $m$ on valid records. The logarithms
+of the two bounds divided by $L$ have the same continuous limits
+as in \eqref{surprise}, so each rule attains the optimal limit.
+
+Since $\Pr(R>u)\le N e^{-u}$, the normalized variables are
+uniformly integrable. The same tail bound holds without conditioning.
+For the marginal of $Z$, the uniform upper bound on $\pi_n$ and
+\eqref{lasttriple} give $-\log\Pr(Z)/L\to2$ in probability,
+using the same likelihood-ratio comparison for the true law.
+This proves the entropy statements.
+\end{proof}
+
+\section{The arrival point without its centre}\label{marginal}
+
+The arithmetic separation in Proposition~\ref{gcd} concerns a
+pair of locations. The arrival alone has a density limit even
+at lattice resolution. For a site-valued random variable $Y$,
+let $f_n^Y$ put its probability at $y$ uniformly on the square
+of side $1/n$ centred at $y/n$. The $L^1$ distance between two
+such densities is exactly twice the discrete total variation
+distance. This spreading convention is essential when comparing
+to Lebesgue measure.
+
+\begin{theorem}[Marginal at lattice resolution]\label{densityarrival}
+Use a fixed body $K$ or the regular polygons tending to the disk,
+writing $K$ for the limiting disk in the latter case.
+Along any subsequence on which $Z/n$ tends weakly to a boundary
+law $\omega$,
+\begin{equation}\label{mixarrival}
+ f_n^{Y'}\longrightarrow
+ f_\omega(y)=\frac{\mathbf1_{\operatorname{int}K}(y)}{2V}
+   \int_{\partial K}
+        \frac{\rho_z((y-z)/|y-z|)}{|y-z|}\,\omega(dz)
+ \qquad\text{in }L^1(\mathbb R^2).
+\end{equation}
+Interpret the formula as zero off the interior. The same holds
+for $B$. Consequently the distance of $Y'$ from a uniform site
+tends to $\frac12\int_K|f_\omega-1/V|$, which is at most $1/2$.
+For the disk and for the regular polygons the limiting distance
+is strictly positive. In the disk case the limiting density
+determines the orientation of the square lattice up to quarter turns.
+\end{theorem}
+
+\begin{proof}
+By \eqref{lasttriple} use the reference law of $(Z,B,Y')$
+throughout. The two other sites have identical marginals.
+We first show that the centre law on $\mathbb Z^2$, extended
+by zero, satisfies for each fixed $0<\epsilon<1$
+\begin{equation}\label{translate}
+ \sup_{|h|\le 2n^{1-\epsilon},\ h\in\mathbb Z^2}
+         \sum_a |\pi_n(a+h)-\pi_n(a)|=o(1).
+\end{equation}
+Restrict $a$ to $L^{-3}\le\delta_{a/n}\le L^{-1/2}$, losing
+$o(1)$ mass by Section~\ref{arithmetic}. The translated point
+remains inside, and the interior ball comparison of Section 3
+gives $L|\Delta F|=O(L^4 n^{-\epsilon})$. Along any sequence of
+such pairs we may pass to a common boundary limit. Equation
+\eqref{profile} at $c_*$ then gives weight ratio $1+o(1)$,
+uniformly by compactness. Summing the common mass on the band
+proves \eqref{translate} without a bound on the translated tail.
+
+For an interior $y$ write $R(z,y)=\rho_z((y-z)/|y-z|)/|y-z|$.
+Fix a compact subset of the interior and let $v/n$ range over
+it. The conditional mass at $v$ for centre $a$ is
+$(m_a(v)-1)/(2D_a)$. For $a$ in the band write $z_a$ for its
+radial boundary projection (onto the unit circle for the disk
+limit). Counting integer steps on the line gives uniformly
+\[
+ m_a(v)-1=g_0(v-a)\big(R(z_a,v/n)+o(1)\big)+O(1).
+\]
+Indeed the real chord length divided by $|v-a|/n$ converges
+uniformly to the indicated ratio. For any convergent sequence
+of these endpoints the limiting line goes through an interior
+point, so all points strictly between the limiting chord endpoints
+are interior and exterior points remain exterior. This proves
+endpoint convergence, also for the polygons, and continuity of
+$R$ on the compact product. The primitive step has length
+$|v-a|/g_0(v-a)$.
+
+Put $G_a(y)=R(z_a,y)$ on the band and zero elsewhere.
+We may discard centres off the band in total mass. After multiplying
+by $n^2$, the marginal at $v$ therefore agrees, in integrated
+absolute error $o(1)$ over the compact region, with
+\[
+        \frac1{2AV L}\sum_a \pi_n(a)G_a(v/n)g_0(v-a).
+\]
+Here $D_a\sim AVn^2 L$ uniformly on the band, and
+$\sum_{v\ne a}g_0(v-a)=O(n^2 L)$ over the domain, by the
+divisor sum of Section~\ref{site}.
+
+\paragraph{Averaging the divisors.}
+Fix $0<\epsilon<1$ and expand the gcd as a sum of $\varphi(d)$.
+The terms $n^{1-\epsilon}<d\le R_0n$ cost $O(\epsilon+1/L)$
+in integrated absolute error, by
+\[
+ \frac{C}{n^2 L}\sum_{n^{1-\epsilon}<d\le R_0n}
+                  d(1+n/d)^2=O(\epsilon+1/L).
+\]
+For $d\le n^{1-\epsilon}$ the expression
+$\sum_{a\equiv v\bmod d}\pi_n(a)G_a(v/n)$ can be replaced by
+$d^{-2}\sum_a\pi_n(a)G_a(v/n)$ at cost $o(d^{-2})$ in integrated
+absolute error, uniformly in $d$. To see this, translate the
+weights by each $h\in\{0,\ldots,d-1\}^2$ and average. For each
+shift the sum over $a$ of the supremum over the compact region
+of the absolute changes in $\pi_n(a)G_a$ is $o(1)$.
+Indeed use \eqref{translate} also for the weights truncated to
+the band, uniform continuity of $R$ and the Lipschitz radial
+projection there. Each residue class contains $O(n^2/d^2)$
+possible $v$, giving the stated error after division by $n^2$.
+The average over shifts is the proposed replacement exactly.
+
+Now $\sum_{d\le n^{1-\epsilon}}\varphi(d)/d^2
+=A(1-\epsilon)L+O(1)$. Weak convergence and uniform continuity
+give $\sum_a\pi_n(a)G_a(y)\to\int R(z,y)\omega(dz)$ uniformly
+on the compact region. These estimates apply also to cells
+intersecting it by slightly enlarging the compact set. Let
+$\epsilon\downarrow0$. This proves local $L^1$ convergence.
+Polar integration gives $\int_K R(z,y)\ud y=2V$ for each $z$,
+so no mass can escape to the boundary. This proves
+\eqref{mixarrival} globally. Uniform sites have cell densities
+converging in $L^1$ to $\mathbf1_K/V$ by the boundary strip
+estimate. Since $R(z,y)\ge1$, the common mass is at least $1/2$.
+We prove strict separation for the disk next.
+\end{proof}
+
+\subsection{A disk retains the orientation of the lattice}
+
+By Section~\ref{marks} and \eqref{lasttriple}, on the disk and for
+the growing regular polygons the law $\omega$ is proportional
+to $H_{D,c_*}(z)\ud\sigma(z)$. For $|z|=1$, $|y|<1$,
+\[
+ R(z,y)=\frac{2(1-z\cdot y)}{|z-y|^2}
+               =1+\frac{1-|y|^2}{|z-y|^2}.
+\]
+Thus $2\pi f_\omega-1$ is the Poisson integral of $\omega$,
+with the kernel normalized to give one for uniform probability.
+In particular this density determines $\omega$. Indeed writing
+$y=r e^{i\theta}$ and $z=e^{i\phi}$, the last fraction equals
+$1+2\sum_{k\ge1}r^k\cos(k(\theta-\phi))$ by the geometric series.
+The Fourier coefficients of $\omega$ are determined on each
+circle $0<r<1$, and trigonometric polynomials determine a measure.
+
+It remains to show the boundary law is nonuniform.
+The term $P_D$ vanishes, and $D_D(z)$ in \eqref{weight} is
+constant. To check the latter take $R_0>2$ and cut its integral
+off at $\epsilon>0$. The counting part equals
+\[
+ \frac12\sum_{0<|a|\le2/\epsilon}(t_a^2-\epsilon^2)_+,
+ \qquad t_a=\frac{2(-z\cdot a)_+}{|a|^2}.
+\]
+The sum of $t_a^2$ over the same range is independent of $z$
+by sign and quarter-turn symmetry. The subtracted sum of
+$\min(t_a^2,\epsilon^2)$ is a Riemann sum of mesh $\epsilon$
+on the disk of radius two for
+$\min(4(-z\cdot x)_+^2/|x|^4,1)$. Its limiting integral is
+rotation invariant, and the omitted part of the original
+regularized integral is $O(\epsilon)$.
+
+For $z=(\cos\phi,\sin\phi)$ the remaining term in $\log H_{D,c_*}$
+is
+\[
+       \sum_{a\ {\rm prim.}/\pm}
+        g\left(\frac{2c_*}{|a|}\,|\cos(\phi-\arg a)|\right).
+\]
+At a direction perpendicular to one primitive $a$ the third
+one-sided derivatives differ by $4(2c_*/|a|)^3$, since
+$g(t)=t^3/3+O(t^4)$ at zero. All other summands have equal
+one-sided derivatives there. To justify the sum, the derivatives
+through order two are bounded by $C|a|^{-3}$, and the second
+derivative is Lipschitz with this same bound on its Lipschitz
+constant, by differentiating on each smooth piece and using
+$g'(0)=g''(0)=0$. Thus dominated convergence applies to the
+one-sided difference quotients of the second derivative, even
+though the exceptional directions are dense. The sum cannot be
+constant. Consequently $f_\omega$ differs from $1/\pi$ on an
+open set. Moreover, the continuous density of $\omega$ is
+determined by the arrival density. Its logarithm differs from
+$\log H_{D,c_*}$ by a constant. The largest third-derivative
+jumps occur exactly at normals perpendicular to primitive vectors
+of length one. There are no jumps in other directions except those
+accounted for by the series, by the same dominated convergence
+argument. The four largest jumps therefore recover the lattice
+axes. Rotating coordinates gives the statement for any fixed
+orientation, and quarter turns preserve the lattice.
+This completes the proof of Theorem~\ref{densityarrival}.
+
+\subsection{One moment suffices}
+
+The preceding argument uses the entire density and no numerical
+certificate. The next result uses a finite rational bound. Identify
+the plane with $\mathbb C$ and let $\psi$ be the angle of a lattice
+axis in the observation frame. Fourth angular harmonics are
+familiar in the study of square order \cite[Eq.~(14)]{LZ}.
+Here a single position relative to the disk centre contributes
+$r^4e^{4i\theta}$. The issue is to prove that the average survives
+both the summation over directions and exponentiation.
+
+\begin{corollary}\label{fourth}
+For the unit disk,
+\[
+ \lim_{n\to\infty}\E[(Y'/n)^4]=M e^{4i\psi},\qquad M>1/20000 .
+\]
+The same holds for $B$. From any diverging number of independent
+orderings at size $n$, one quarter of the argument of the sample
+mean of the fourth powers consistently estimates $\psi$ modulo
+$\pi/2$. Only the completing sites need to be observed.
+\end{corollary}
+\begin{proof}
+Work first in lattice coordinates. Write $h(\phi)$ for the series
+in $\log H_{D,c_*}$ above and $\langle\cdot\rangle$ for angular
+average. By reflection symmetry and the Poisson expansion,
+\[
+ M=\int_D y^4 f_\omega(y)\ud y
+  =\frac{\langle e^h\cos(4\phi)\rangle}{10\langle e^h\rangle}.
+\]
+Indeed the fourth radial moment contributes $r^4$, the fourth
+Fourier mode contributes another $r^4$, and $\int_0^1 r^9\ud r=1/10$.
+It suffices to prove
+\begin{equation}\label{harmonicbounds}
+ \langle h\cos(4\phi)\rangle>.0048,\qquad
+ \sup h-\inf h<.284 .
+\end{equation}
+Subtract the midpoint of the range from $h$, writing $w$ for the
+result. Then $0\le e^w-1-w\le .142^2/(2(1-.142))$. Since the
+negative part of $\cos(4\phi)$ averages $1/\pi$, the error in the
+lower bound for the numerator is less than $.0038$. Also
+$\langle e^w\rangle\le 1/(1-.142)$. This gives the claimed bound.
+Rotation multiplies the moment by $e^{4i\psi}$. Theorem~\ref{densityarrival}
+gives convergence of the moments by bounded support. The mean square
+sampling error for $k$ independent orderings is at most $1/k$,
+so continuity of the argument modulo $2\pi$ away from zero proves
+consistency. One can use any output at zero. More explicitly, for
+fixed $0<\delta<\pi/8$, once the finite-size bias is below
+$M\sin(4\delta)/2$, the probability of angular error exceeding
+$\delta$ modulo $\pi/2$ is at most $4/(kM^2\sin^2(4\delta))$.
+Indeed the distance from $M e^{4i\psi}$ to the exterior of its
+sector of half-angle $4\delta$ is $M\sin(4\delta)$.
+This estimate does not specify how large $n$ must be.
+
+\paragraph{A bound for each direction.}
+Group perpendicular primitive directions into classes indexed by
+$(i,j)$ with $i\ge1$, $j\ge0$, $\gcd(i,j)=1$. Put $s=i^2+j^2$,
+$u=\sqrt{2\pi/3}/\sqrt s$, and $q=1-8i^2j^2/s^2$. Up to rotation
+the contribution is $g(u|\cos\phi|)+g(u|\sin\phi|)$. Its
+contribution to the first average in \eqref{harmonicbounds} is
+$q C(u)$, where
+\[
+ C(u)=\frac{2u^3}{3\pi}\int_0^1
+       \frac{x(1-x)^{3/2}}{(1+u\sqrt x)^2}\ud x
+ =\frac{8u^3}{105\pi}\E(1+uT)^{-2},\qquad
+ T^2\sim{\rm Beta}(2,5/2),\quad T\ge0.
+\]
+To see this put $x=\cos^2\phi$. The cosine becomes $1-8x+8x^2$.
+Dividing this polynomial by $\sqrt{x(1-x)}$ gives $4/3$ times
+the second derivative of $[x(1-x)]^{3/2}$. Integrate twice by parts
+using $(g(u\sqrt x))''=u^3/(4\sqrt x(1+u\sqrt x)^2)$.
+The boundary terms vanish. Now $\mu=\E T=105\pi/512$ and
+$\E T^2=4/9$, so $.644<\mu<.645$ and $\Var T<.030$.
+With $v=u(T-\mu)/(1+u\mu)$ use
+\[
+ (1+v)^{-2}=1-2v+v^2(3+2v)/(1+v)^2 .
+\]
+The last coefficient is decreasing for $v>-1$, hence at most
+$(3+u\mu)(1+u\mu)$. Taking expectations gives
+\[
+ \frac{.02425 u^3}{(1+.645u)^2}
+ \le C(u)\le \frac{.02426 u^3(1+.09u^2)}{(1+.644u)^2}.
+\]
+By convexity of $g(u\sqrt x)$ the oscillation of the pair is
+$D(u)=g(u)-2g(u/\sqrt2)$. Differentiating and integrating back,
+\[
+ D(u)=(1-1/\sqrt2)u^3\int_0^1
+ \frac{t^2\ud t}{(1+ut)(1+ut/\sqrt2)}
+ \le \frac{.098u^3}{4}
+       \left(1+\frac{3}{(1+u)(1+.707u)}\right).
+\]
+Here the reciprocal product is convex in $t$ and bounded above by
+its endpoint chord.
+
+\paragraph{Reproducing the finite bounds.}
+For $\max(i,j)\le64$ there are $2520$ classes. Put
+$k=\lfloor 10^6\sqrt s\rfloor$. In the displayed bounds substitute
+$1447000/(k+1)$ for $u$ in the lower bound and $1448000/k$ in
+both upper bounds. These expressions are increasing in $u$.
+For $q C(u)$ use the lower bound when $q\ge0$ and the upper bound
+otherwise. Rounding each resulting signed term down to a multiple
+of $10^{-12}$ and each oscillation bound up gives, respectively,
+\[
+ \sum q C(u)\ge .007237198913,\qquad
+ \sum D(u)\le .273650070306 .
+\]
+The script \texttt{check\_fourth.py} implements these two sums with
+integer square roots and rational arithmetic. For each larger
+$m=\max(i,j)$ there are at most $2m$ classes. Using
+$C(u)\le .02426u^3$ from the integral and $D(u)\le .098u^3$,
+the two tails in absolute value are at most $.148/64$ and $.60/64$
+since $\sum_{m>64}m^{-2}\le1/64$. This proves \eqref{harmonicbounds}.
+\end{proof}

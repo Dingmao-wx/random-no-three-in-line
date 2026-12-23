@@ -1,0 +1,143 @@
+\section{Regular linear hypergraphs}\label{regular}
+
+\begin{theorem}\label{linear}
+Let $H$ be a $d$-regular linear $r$-uniform hypergraph on $N$
+vertices, $r\ge3$ fixed and $d\to\infty$. Distinct edges intersect
+in at most one vertex. Set $q=r-1$. For fixed $\lambda>0$ use
+the larger solution and the time scale
+\begin{equation}\label{regularscale}
+ Np(1-p^q)^d=\lambda,\qquad s=\frac{p(1-p^q)}{q d p^q}.
+\end{equation}
+For both arrival models the entire process conclusion of
+Theorem~\ref{transfer} holds with uniform centres and mean $\lambda$.
+For the last prefix $J$ with an isolate,
+\[
+          \Pr\{(J/N-p)/s\le v\}\longrightarrow\exp(-\lambda e^{-v}).
+\]
+With high probability its unique isolate is lost along a single edge
+at the next step. Its centre, completing edge and final vertex are
+asymptotically distributed as a uniform incident triple $(a,e,y)$
+with $a,y\in e$, $a\ne y$, in total variation.
+\end{theorem}
+
+Here the hypergraph is fixed and the random ordering is on vertices.
+In the partial Steiner system process studied by Tian~\cite{Tian},
+candidate edges arrive and some are accepted.
+For instance, \eqref{regularscale} applies to vertex sampling in
+every Steiner triple system, with $d=(N-1)/2$. It also allows
+$d=o(\log N)$, in which case $p\to1$.
+
+\begin{proof}
+Linearity gives $qd\le N-1$ and $w_a(t)=(1-t^q)^d$.
+The left side in \eqref{regularscale} is unimodal with maximum at
+$p^q=1/(1+qd)$, where its value tends to infinity. Thus
+$Np\ge N^{1-1/q}$. With $f=1-p^q$ we have
+\[
+ h=-d\log f=\log(Np/\lambda)\asymp\log N,\qquad
+ f=N^{-o(1)},\qquad d p^q\asymp\min(h,d)\to\infty .
+\]
+Hence $s=o(\min(p,1-p))$ and $\delta=(\log N)\sqrt{p/N}=o(s)$.
+For $t=p+su+O(\delta)$ uniformly on compact real $u$-intervals,
+$(1-t^q)/f=1-(u+o(1))/d$. Since
+$w_a^{-e}(t)=(1-t^q)^{d-1}$ this proves \eqref{hazard}.
+
+\paragraph{Two centres suffice.}
+We verify the second moment alternative of Theorem~\ref{transfer}.
+Condition on two distinct centres $a,b$ being present.
+If $d\ge(\log N)^4$, then $p=o(1)$ and
+$d p^{2q-1}\le h(h/d)^{(q-1)/q}=o(1)$.
+Omit the at most one edge containing both centres. The remaining
+$2d-O(1)$ links meet pairwise in at most one vertex, each vertex
+occurring in at most two links. Expose their avoidance constraints
+successively. Given earlier success, reveal the bits outside the
+current link. Some vertices are forced absent, the others are
+independent with parameter $p$. Before the reveal the chance that
+any vertex is forced is at most $q p^{q-1}$: each preceding
+intersecting link requires its other $q-1$ vertices present, and
+earlier success is decreasing. Hence the conditional probability
+of the current success is at most $1-p^q+q p^{2q-1}$.
+Multiplying gives the upper bound $(1+o(1))f^{2d}$.
+
+For $d<(\log N)^4$, only $O_r(Nd^2)$ ordered pairs have intersecting
+closed neighbourhoods, where neighbours share an edge.
+All other pairs give independent events. For an exceptional pair
+keep every constraint at $a$, with success probability at most
+$f^d$ by monotonicity. Conditional on success its links are
+independent blocks. Outside the possible block containing $b$,
+each block marginal is $p(1-p^{q-1})/(1-p^q)\ge p(q-1)/q$.
+Omit links of $b$ containing $a$ or touching the exceptional block,
+losing $O_r(1)$ links. Each remaining link meets each block at
+most once. Greedily choose $\Omega_r(d)$ links using disjoint
+collections of blocks, since each touches at most $q$ blocks and
+each block meets at most $q$ links. The chosen links are fully
+present independently with probabilities at least $(p(q-1)/q)^q$.
+Thus the exceptional pairs contribute at most
+\[
+ O_r(Nd^2p^2 f^d\exp(-c_r d p^q))=o(1)
+\]
+for some $c_r>0$, since $d p^q\asymp\min(d,\log N)$.
+In both ranges $\limsup\E[I(I-1)]\le\lambda^2$.
+
+\paragraph{Interactions and births.}
+Independent records use independent uniform edges, meeting with
+probability $O_r(1/N)$. If $d<(\log N)^4$ the closed
+neighbourhoods of the centres are typically disjoint, so
+\eqref{interfere} vanishes by linearity. Otherwise $p=o(1)$.
+Only $O_r(1)$ edges can enter the sum by pair uniqueness.
+Any other edge meets each of the two prescribed edges at most
+once and hence has at least one outside vertex. This proves (iii).
+
+With $t_0=p-\delta$ the expected number of births after $t_0$ is
+\[
+ N\int_{t_0}^1 (1-t^q)^d\ud t
+ \le N(1-t_0^q)^d\frac{1-t_0^q}{dq t_0^{q-1}}
+                   =O(s/p)=o(1)
+\]
+by log concavity. This covers ranks too since with high probability
+the number seen by $t_0$ is less than $m$.
+Theorem~\ref{transfer} applies. For the last prefix, restart at
+$p+s v$ for any fixed real $v$, with limiting mean $\lambda e^{-v}$,
+the same asymptotic scale and the same proof. The probability of
+zero particles there tends to $\exp(-\lambda e^{-v})$.
+A shift by one rank costs $o(1)$ by continuity of this limit.
+For the last record start at $v=-M$ and use independence of
+its mark and lifetime. The probability of no initial record tends
+to $\exp(-\lambda e^M)$ and ties vanish by $Ns\to\infty$.
+Let $M\to\infty$.
+\end{proof}
+
+\subsection{Two tests of the hypotheses}
+
+\paragraph{A diverging second moment.}
+Take $\lceil e^{d^2}\rceil$ disjoint copies of a tripartite
+system on three copies of $\mathbb Z/d\mathbb Z$ with edges
+$(i,j,i+j)$. This is linear and $d$-regular. Use its parameters
+$p,s$ from \eqref{regularscale}, so $f=1-p^2\to0$ and $p\to1$.
+Adjoin a disjoint component with edges $\{u,v,x_i\}$ for
+$1\le i\le k=\lfloor f^{-3/4}\rfloor$. Its mean number of
+initial isolates is $kpf+2p(1-p+p(1-p)^k)=o(1)$.
+The old void limit is unchanged, and (ii)--(iii) still hold
+since a reference centre lies in the new component with vanishing
+probability. Thus Theorem~\ref{transfer} still gives both marked
+approximations. Yet the new leaves alone contribute
+$k(k-1)p^2 f\to\infty$ to the second factorial moment.
+The example concerns initial isolates and their completions.
+
+\paragraph{Local checks alone do not suffice.}
+Take $p=1/2$, $f=1-p^2=3/4$ and $k=\lfloor f^{-d}\rfloor$ groups.
+Each has two centres and $d$ disjoint satellite pairs. Join each
+centre to each of its group's pairs to make triples. In addition
+put every triple on the $2dk$ satellites into the hypergraph.
+The expected number of isolated satellites is exponentially small
+in $dk$: a present satellite requires at most one other satellite
+present. Each centre has weight $w_a(p)=f^d$, so $\mu\to1$.
+With $s=f/(2dp)$ the centre links give (ii) exactly as for
+disjoint links in Theorem~\ref{linear}. Two records typically use
+centres from different groups, giving zero in \eqref{interfere}.
+But a group has at least one isolated centre precisely when no
+pair is full and some centre is present. These events are independent
+across groups. The void probability tends to
+\[
+ \lim_{d\to\infty}(1-(1-(1-p)^2)f^d)^k=e^{-3/4}\ne e^{-1}.
+\]
+Thus even under (ii)--(iii) a separate global check is necessary.

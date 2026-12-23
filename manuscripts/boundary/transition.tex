@@ -1,0 +1,338 @@
+\section{The distance in the transition window}\label{sec:transition}
+
+We now keep the sign of the changes on the two coordinate axes
+through a point. Write $x\sim y$ when $x\ne y$ and the points share
+a row or a column. On counting vectors put
+\[
+ J(b)=\tfrac12\sum_x\sum_{y\sim x}b_x b_y,\qquad
+ \eta_0=e^{c_0}/(1+c_0)^2,\qquad c_0=\pi/\sqrt{12}.
+\]
+Here $J$ counts pairs and is unrelated to the earlier incoming
+move weights. For a random vector $Z$, write $Z^\dagger$ for a
+vector with law
+\[
+ \Pr(Z^\dagger=b)=\frac{\eta_0^{J(b)}}{\E\eta_0^{J(Z)}}\Pr(Z=b).
+\]
+When using this law with another statistic take independent draws.
+This is a pairwise interaction model on a discrete space.
+For general total variation bounds between Gibbs processes see
+Schuhmacher and Stucki \cite{SS}. The comparison below proceeds
+from the law of the isolation indicators by thinning, with the
+integer optimum retained in the state.
+
+\begin{theorem}\label{thm:transition}
+In either model suppose $B_n=\mu^2 L\ell/n\to b\in(0,\infty)$,
+and put $q=b/32$. For $W=M$ and separately for $W=R$,
+\begin{equation}\label{tr:joint}
+             d_{\rm TV}((\mathcal I,W),(\mathcal Z^\dagger,W))\to0 .
+\end{equation}
+In particular
+\begin{align}
+ d_{\rm TV}((\mathcal I,W),(\mathcal Z,W))&\longrightarrow
+                   d_{\rm TV}(\Poi(\eta_0 q),\Poi(q)),\nonumber\\
+ d_{\rm TV}(\mathcal I,\mathcal Z)&\longrightarrow
+                   d_{\rm TV}(\Poi(\eta_0 q),\Poi(q)).
+                                                         \label{tr:distance}
+\end{align}
+Also $J(\mathcal I)$ converges in law to $\Poi(\eta_0q)$.
+\end{theorem}
+
+Thus the discrepancy can be recovered from a single pair statistic.
+We use the exact site probabilities $\rho_x$ in the sampling model
+and write $Z$ for the independent Poisson vector of these means.
+The independent-sampling means $\pi_x$ will be restored at the end.
+Here $c\to c_0$, $n^{0.49}\le\mu\le\sqrt n$ eventually, and the
+bounds of Lemma~\ref{lem:background} apply. Its proof uses only
+these size bounds, the compact range of $c$ and the resulting
+$\max w_x\le n^{-1/2+o(1)}$.
+
+\subsection{The number of pairs under the product law}
+
+Put $d_x=\sum_{y\sim x}\rho_y$ and $q_n=\tfrac12\sum_x\rho_x d_x$.
+We claim
+\begin{equation}\label{tr:scale}
+  \max_x d_x=O(\mu L\ell/n)=o(1),\qquad
+  q_n\to q,\qquad J(Z)\Longrightarrow\Poi(q).
+\end{equation}
+The maximum bound follows from the largest site mass. For $q_n$
+we can use $\pi_x$ by \eqref{sites:means}. Set $F=L\ell$,
+$\alpha=Ac^2$ and $I_0=\int_0^1 H_{c_0}(y)\,dy$.
+For each fixed $t>0$ the column of index $\lfloor nt/F\rfloor$
+has total mass asymptotic to
+$c n^{-\alpha} I_0 e^{-Ac_0^2t}$
+by Proposition~\ref{prop:profile} and bounded convergence in the
+row coordinate. The uniform column bound is $O(n^{-\alpha})$.
+In the sum of squares we can restrict to points assigned to their
+nearest vertical side when summing columns. Indeed these other
+points in a column of distance $a$ from the nearest vertical
+side number at most $2(a+1)$, which is negligible for $a\le K n/F$
+with $K$ fixed. For columns farther away, points assigned to a
+horizontal side have only $O(nK/F)$ possible rows within distance
+$Kn/F$ of that side. Their column mass is $O(n^{-\alpha}K/F)$.
+All remaining points outside the four strips have total mass at
+most $\mu(o(1)+O(e^{-c_1K}))$ by the tail bounds in the proof of
+Proposition~\ref{prop:profile}. Multiplying errors in total mass
+by the maximum column mass controls the error in squares, since
+$\mu n^{-\alpha}=O(1)$. This also justifies sending $K$ to infinity.
+Rows have the same calculation. Subtracting diagonal terms costs
+$O(\sum_x\pi_x^2)=o(1)$. Thus the four sides give
+\[
+ q_n\sim \frac42\,\frac nF\, c^2 n^{-2\alpha} I_0^2
+                      \int_0^\infty e^{-2Ac_0^2 t}\,dt,
+ \qquad \frac{q_n}{B_n}\longrightarrow \frac{Ac_0^2}{16}
+                                             =\frac1{32},
+\]
+using $K(c_0)=4I_0/(Ac_0)$ in \eqref{eq:K}.
+
+For the limit law first replace each Poisson coordinate by its
+presence indicator. The chance of any change is $O(\sum_x\rho_x^2)$.
+For each fixed factorial moment of the pair count, disjoint
+pairs give the corresponding power of $q_n$ up to $o(1)$.
+Indeed the presence probabilities are $\rho_x(1+o(1))$ uniformly
+at positive masses. In expanding a power, repeated or overlapping
+pairs have negligible weight since, after a first edge, each edge
+meeting it has total product weight at most
+$2\max_x d_x$ for a fixed first edge. For distinct edges in the
+factorial moment, each connected component with at least three
+vertices contributes $o(1)$ even charging a vertex only once.
+Choose a first edge at cost $O(q_n)$ and extend along a spanning
+tree at cost at most $\max_x d_x$ per new vertex, dropping any
+remaining constraints. There are boundedly many patterns. This
+proves \eqref{tr:scale}. In particular the tilt has normalizer
+tending to $\exp((\eta_0-1)q)>0$.
+
+\subsection{An equation for the interpolated law}
+
+Use $B=\mathcal I(S)$, $W=M(S)$, and $T,U,g,h$ from
+Section~\ref{sec:inter}. For a law $P$ of a counting vector and
+an integer, write $Pf$ for its integral against $f$. Define
+\[
+ P_t=\mathcal L(t\circ B+Z_{1-t},W+U),\qquad
+ {\cal D}f=(\eta_0-1)\sum_x\sum_{y\sim x}\rho_x\rho_y
+                                     \Delta_x\Delta_y f .
+\]
+The sum here uses ordered pairs. The operator has bounded
+supremum norm uniformly in $n$ by \eqref{tr:scale}. We prove
+\begin{equation}\label{tr:path}
+       \int_0^1\sup_{0\le f\le1}
+       \left|\frac{d}{dt}P_t f-tP_t{\cal D} f\right|dt=o(1).
+\end{equation}
+The derivative formula in Lemma~\ref{lem:interpolate} applies
+unchanged. We give the modifications to its coupling argument.
+
+\paragraph{Keeping the two axes separate.}
+For each $x$ take the source conditional on $x$ absent at error
+$O(p)$ per $x$. Among lines through $x$, now set aside both
+coordinate axes regardless of occupancy, and all other rich
+lines. Reveal these lines and their occupants. The number $k$
+of occupants set aside exceeds $3L^2$ with superpolynomially small
+probability by the disjoint-pair estimate and the elementary
+tails on the two axes. Include $k=0$ in the construction.
+Call the remaining lines ordinary. Write $P_1$ for the set-aside
+occupants and draw $P_2$ on the set-aside lines from the full
+capacity-one target restriction as in Section~\ref{sec:inter}.
+In independent sampling take $O$ to be the source on ordinary
+lines and keep it for both sets.
+
+In fixed size use a common uniform capacity-one ordinary sample
+$O$ of size $m-l$, $l=\lceil L^3\rceil$. Independently append
+$l-k$ uniform whole-grid proposals to $P_1$ and
+$l-1-|P_2|$ to $P_2$, using its size before appending.
+Both numbers are nonnegative eventually, since the non-axis
+rich lines number at most $k/2$. In these ideal draws the
+extended external sets, still denoted by $P_i$, are independent
+of $O$ given the set-aside data. Conditional on these data and
+the target restriction, apply the uniform
+prefix count of Section~\ref{sec:inter} separately to each side.
+Keep the ideal endpoint if all proposals on that side succeed.
+On failure draw a fresh uniform ordinary endpoint of its required
+size, $m-k$ on side one or $m-1-|P_2|$ on side two, where
+$|P_2|$ is taken before appending. In either marginal the
+conditional success mass is constant across valid endpoints.
+The mean number of unavailable sites at each surviving prefix
+is $O(nL^2)$, so the probability of any correction on either
+side is $O(L^5/n)$. We do not condition one side on success
+of the other. The source and target have the required marginals
+after averaging, since the conditional target construction uses
+a fresh restriction from the full target law for every list of lines.
+
+Outside these errors $B=\mathcal I(O\cup P_1)$ and
+$B^-_x=\mathcal I(O\cup P_2)$. Adding $x$ creates no triple on
+the target. The rank displacement is $O(L^3)$ on success.
+Thus the integrated contribution of the rank term is $o(1)$
+by the endpoint argument of Lemma~\ref{lem:interpolate}.
+This uses $\rho n^{-1+o(1)}=o(1)$ and $L^3\sqrt\rho/T=o(1)$.
+
+\paragraph{Terms off the axes.}
+For $z\ne x$ the bounds \eqref{int:occ} hold with
+\[
+ b_x(z)=r_x(z)+L^3/n+\mathbf1_{\{z\sim x\}} .
+\]
+The added term accounts for axes without a richness requirement.
+For example a prescribed axis occupant of the source costs $O(p)$,
+and a second site on a different line costs another $O(p)$.
+The proposal counts are $O(L^3)$. For $y\not\sim x$, $y\ne x$,
+the witness proof of \eqref{int:input} now gives the same bound
+on the absolute contributions of steps at $y$, with the kernel
+\eqref{int:kernel} increased by
+\[
+                 C p^2\sum_{z\sim x}m_y(z).
+\]
+Indeed this is the additional cost in the partner sum, and
+$L^4/n$ is absorbed by $L^{10}/n$. The new term has maximum
+$O(n^{-1/2})$ by the transverse-line estimate following
+\eqref{int:excess}. Its weighted sum is at most $n^{o(1)}$ by
+$\max_y\rho_y\le\mu n^{-2+o(1)}$ and
+$\sum_y m_y(z)=O(n^2L)$. The ordinary remainder after specifying
+a witness still has the law of Lemma~\ref{lem:background}, now
+also excluding both axes. The other added sites are polylogarithmic
+in number. Thus the same common-law argument applies.
+
+The resulting integrated bound tends to zero. The added term and
+the cross term off the joining line have polynomially small maxima
+and subpolynomial total weight. The dyadic bound for $r_x(y)$
+is $O(B_n^{3/4}H^{-1/4})$, uniformly summable for bounded $B_n$.
+For every fixed non-axis direction its total weighted mass tends
+to zero. Indeed, in the union of the four boundary strips of width
+$Kn/F$, each such line contains $O(Kn/F+1)$ sites for fixed $K$,
+giving line mass $O(K\mu/n)$ in the strips. Multiply by $\rho$
+and use $\mu^2/n=O(1/F)$. Outside the strips use the tail mass
+above and maximum full line mass $O(\mu F/n)$, then send $K$
+to infinity. This proves convergence for each fixed dyadic group
+and hence for the whole sum.
+
+\paragraph{Signed terms on the axes.}
+For $y\sim x$, $O$ has no point at $y$. In the telescoping path
+through $\mathcal I(O)$, a step at $y$ on side $i$ occurs precisely
+if $y$ is isolated in $O\cup P_i$. Its sign is positive on side
+two and negative on side one. We retain the full event of isolation
+at $y$ when computing this contribution.
+
+First fix the set-aside data and all external draws, retaining
+only external lists in which proposals are distinct within each
+side and avoid all set-aside lines and $x$. Failed lists have
+already been charged. Given the lists, $y$ must be in $P_i$.
+If two other points of $P_i$ lie on a line through $y$, isolation
+is impossible. Otherwise isolation imposes the pencil test at
+$y$ on $O$ and additionally clears every line from $y$ to another
+member of $P_i$. Its probability is $O(w_y)$, and conditional
+on it the ordinary sample satisfies Lemma~\ref{lem:background}
+with centres $x,y$. All the extra cleared lines pass through
+a centre. Thus the witness comparison with $S_*$ in
+Section~\ref{sec:inter} applies to this exact event.
+The sum of its probability weights, including $\rho_x$, is
+$O(\sum_x\rho_x\sum_{y\sim x} p w_y)=O(1)$.
+
+For precision, let $A_{i,y}$ be the ideal isolation event on
+side $i$ including the retained list conditions. Let $D_{i,y}$
+be its signed telescoping increment, zero off $A_{i,y}$, computed
+using the ideal sets and ideal target rank. With
+$\sigma_1=-1$, $\sigma_2=1$, the common-law coupling gives
+\[
+ \left|\E D_{i,y}-\sigma_i t\Pr(A_{i,y})\E h_{xy,t}(B,W)\right|
+            \le C n^{-1/13}\Pr(A_{i,y}).
+\]
+Indeed given the lists and the exact isolation event the step
+necessarily occurs. Its other labels agree with the unrestricted
+reference vector outside $\{x,y\}$ by Lemma~\ref{lem:background},
+apart from the error estimated in Section~\ref{sec:inter}.
+The two reference coordinates are zero except with probability
+at most $2\max_z\rho_z$. The rank replacement costs
+$O(n^{1/10}/T)$ by averaging over the shift.
+
+Let $A'_{1,y}=\{y\in B\}$ and $A'_{2,y}=\{y\in B^-_x\}$
+for the actual coupled laws. On a successful coupling all the
+corresponding indicators agree. Otherwise the total number of
+nonzero indicators in the two lists is at most $O(L^3)$ except
+on tails of superpolynomially small probability by the source
+occupancy bounds and target capacities. Hence
+\[
+ \sum_x\rho_x\sum_{y\sim x}\sum_{i=1}^2
+     |\Pr(A_{i,y})-\Pr(A'_{i,y})|
+        \le O(\rho L^3)n^{-1+o(1)}=o(1).
+\]
+The same bound, up to a constant, pays for dropping the ideal
+increments on failures. In the original derivative we may discard
+the entire failed comparison by boundedness. These estimates
+include the initial conditioning on absence of $x$. In particular
+we never apply the common-law coupling conditional on successful
+correction. The signed coefficient after replacement is
+$\rho_x(\Pr(A'_{2,y})-\Pr(A'_{1,y}))
+=\Pr(x,y\in B)-\rho_x\rho_y$.
+
+Consequently the integrated derivative, up to error of vanishing
+integrated absolute value uniformly over tests, uses the signed
+terms
+\[
+ t\sum_x\sum_{y\sim x}
+ \left(\Pr(x,y\in B)-\rho_x\rho_y\right)\E h_{xy,t}(B,W).
+\]
+For every pair on one axis the joint probability is
+$(\eta_0+o(1))\rho_x\rho_y$ uniformly. This is the one-column
+calculation of Theorem~\ref{thm:columns} with $j=1$, reflected
+or rotated if necessary. There are no exceptional pairs for
+$j=1$, and that calculation only needs the polynomial lower
+bound on $w_x,w_y$ for the size transfer, valid throughout the
+grid. By \eqref{tr:scale} the error sums to $o(1)$.
+Since $\E h_{xy,t}(B,W)=P_t\Delta_y\Delta_x f$, this proves
+\eqref{tr:path}.
+
+\subsection{Identifying the comparison law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transition}]
+Let $Y=Z^\dagger$ be independent of the sample, and let $Q_t$
+be defined as $P_t$ with $Y$ replacing $B$. We verify the same
+equation \eqref{tr:path} for $Q_t$. Write
+$N_x(y)=\sum_{v\sim x}y_v$. For any bounded function $u$ the
+Poisson mass function gives
+\[
+        \E[Y_x u(Y-e_x)]=
+                   \rho_x \E[\eta_0^{N_x(Y)}u(Y)] .
+\]
+The zero-coordinate term on the left is zero. Differentiating
+the thinning and immigration as before, now unit by unit, gives
+\[
+      \frac{d}{dt}Q_t f
+           =\sum_x\rho_x\E[(\eta_0^{N_x(Y)}-1)g_{x,t}(Y,W)].
+\]
+Finite expected total count justifies differentiation by domination.
+Replace the parenthesis by $(\eta_0-1)N_x(Y)$ at cost bounded by
+$C\sum_x\rho_x d_x^2=o(1)$, since the scalar error is at most a
+constant times $(N_x(Y))_2$ and the tilted density is bounded.
+Apply the displayed mass identity once more at each neighbour
+$y$ of $x$. The resulting factor $\eta_0^{N_y(Y)}$ can be replaced
+by one at cost at most
+$C\sum_x\sum_{y\sim x}\rho_x\rho_y d_y=o(1)$. We obtain
+\[
+ (\eta_0-1)\sum_x\sum_{y\sim x}\rho_x\rho_y
+       \E\big[g_{x,t}(Y,W)+t h_{xy,t}(Y,W)\big]+o(1).
+\]
+The first term costs at most
+$C(\sum_x\rho_x d_x^2)^{1/2}/\sqrt{1-t}$ by the first difference
+bound. It integrates to $o(1)$. The second is $tQ_t{\cal D}f$.
+
+Since $P_0=Q_0$, the two integrated equations give
+\[
+ d_{\rm TV}(P_t,Q_t)\le o(1)+C\int_0^t d_{\rm TV}(P_s,Q_s)\,ds
+\]
+uniformly in $t$. The errors above were bounded by integrable
+envelopes independent of the test. Gronwall's inequality yields
+$d_{\rm TV}(P_1,Q_1)=o(1)$. Remove $U$ by the restricted moves
+as in Theorem~\ref{thm:criterion}, since the same two bounds
+on $T$ still hold. Replacing $Z$ by $\mathcal Z$ before tilting
+costs $o(1)$ by \eqref{sites:means}, and tilting preserves this
+bound since the weight is bounded by one and the normalizers
+are bounded below. This proves \eqref{tr:joint} for $M$.
+The total count under the tilted law lies within $T$ of
+$\lfloor\mu\rfloor$ with probability tending to one by bounded
+density and the Poisson tail bound. Thus the projection argument
+at the end of Theorem~\ref{thm:sites} applies also to $R$.
+
+The distance between the tilted product and the product equals
+the distance of their $J$-marginals, since the density depends
+on $J$ alone. The product marginal tends in total variation to
+$\Poi(q)$ by \eqref{tr:scale} and discreteness. Tilting by
+$\eta_0^J$ gives the limit $\Poi(\eta_0 q)$. Taking products
+with the same rank marginal preserves total variation.
+Equation~\eqref{tr:joint} and projection now give all the claims.
+\end{proof}

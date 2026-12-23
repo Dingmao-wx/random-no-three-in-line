@@ -1,0 +1,440 @@
+\section{A pair interaction law beyond the Poisson window}\label{sec:gibbs}
+
+The tilt in Section~\ref{sec:transition} uses two directions.
+When the product approximation has distance tending to one, we
+can still approximate the full pattern, including its dependence
+on the optimum, by keeping all directions. This requires an
+estimate that does not divide by the probability of avoiding
+conflicts under the product law.
+
+For $0<c\le1$ let $r_{xy}=p m_x(y)$ for $x\ne y$, and put
+\[
+ u_{xy}=\frac{\exp(r_{xy})}{(1+r_{xy})^2},\quad
+ a_{xy}=1-u_{xy},\qquad a_{xx}=0,\quad u_{xx}=1.
+\]
+Thus $0\le a_{xy}\le C r_{xy}$. For nonnegative activities
+$\nu=(\nu_x)$ define a law on counting vectors by
+\begin{equation}\label{gb:law}
+ \mathsf Q(\nu)(b)=\frac1{Z_\nu}
+    \prod_x\frac{\nu_x^{b_x}}{b_x!}
+    \prod_{\{x,y\}:x\ne y}u_{xy}^{b_x b_y}.
+\end{equation}
+In the last product each unordered pair occurs once.
+Use the Bernoulli site means $\pi_x$ from Section~\ref{sec:sites}
+as activities, in both sampling models. They need not be the
+resulting means.
+
+\begin{theorem}[Approximation by repulsive pairs]\label{thm:gibbs}
+Let $c$ stay in a compact subset of $(0,1]$ and let
+$Y\sim\mathsf Q(\pi)$ be independent of the sample. If for some
+fixed $\epsilon>0$ we have $\mu\le n^{2/3-\epsilon}$, then,
+for $W=M$ and separately for $W=R$,
+\[
+             d_{\rm TV}((\mathcal I,W),(Y,W))=o(1)
+\]
+in either model. Conversely if $\mu^3(L\ell)^2/n^2\to\infty$,
+then $d_{\rm TV}(\mathcal I,Y)\to1$.
+\end{theorem}
+
+In particular for every fixed $\pi/\sqrt{18}<c<\pi/\sqrt{12}$
+the product approximation has distance tending to one while
+\eqref{gb:law} has error tending to zero. For fixed
+$0<c<\pi/\sqrt{18}$ even this pair law has distance tending to one.
+Section~\ref{sec:window} treats equality and the second window. The proof gives a
+general bound on differences for a repulsive birth and death
+chain, followed by the geometric calculation specific to the grid.
+
+\subsection{An averaged difference estimate for repulsive pairs}
+
+On a finite index set take arbitrary symmetric $0\le a_{xy}\le1$,
+$a_{xx}=0$, put $u_{xy}=1-a_{xy}$, and use activities $\rho_x$
+of total mass $\rho$. Define
+\[
+ d_x=\sum_y\rho_y a_{xy},\quad d=\max_x d_x,\qquad
+ A_x(b)=\prod_y u_{xy}^{b_y}.
+\]
+Use $0^0=1$. Write $P_t$ for the semigroup of the chain with
+birth rate $\rho_x A_x(b)$ at $x$ and death rate one per particle.
+This choice of Stein operator is standard for Gibbs processes
+\cite{SS}. Use independent Poisson proposals of rates $\rho_x$,
+uniform acceptance marks and independent rate-one exponential
+lifetimes, also for the initial particles. The finite total birth
+rate prevents explosion. Detailed balance gives stationarity of
+\eqref{gb:law}. Its first moments are bounded by $\rho_x$ by
+the identity
+\begin{equation}\label{gb:palm}
+ \E Y_x h(Y-e_x)=\rho_x\E A_x(Y)h(Y),\qquad Y\sim\mathsf Q(\rho_\cdot),
+\end{equation}
+obtained by shifting the sum, with the left term zero when $Y_x=0$.
+
+For $0\le f\le1$ and $l\ge1$ write $H=\int_0^l P_t f\,dt$.
+Any extra integer argument remains fixed. For a symmetric
+nonnegative array $k_{xy}$ with zero diagonal set
+\[
+ K=\sum_{x,y}\rho_x\rho_y k_{xy},\quad
+ D^2=\sum_{x,y}\rho_x\rho_y k_{xy}^2,\quad
+ k_*=\max_{x,y}k_{xy}.
+\]
+\begin{lemma}\label{lem:gbdiff}
+Suppose $d\le1/2$. Then $|\Delta_x H|\le2$.
+At a random input $(B,W)$ with $\E B_x\le C\rho_x$,
+for $0<h<1$,
+\begin{align}
+ \sum_x\rho_x\E|\Delta_x H(B,W)|
+    &\le C'(\sqrt\rho+l^2\rho d),\label{gb:first}\\
+ \sum_{x,y}\rho_x\rho_y k_{xy}\E|\Delta_y\Delta_x H(B,W)|
+    &\le C'\{hK+(1+|\log h|)D+l^2d K+l k_*\rho d\}.
+                                                        \label{gb:second}
+\end{align}
+The same bounds hold if $W$ is replaced by any common random integer.
+\end{lemma}
+\begin{proof}
+Couple by matching initial particles and using identical proposals,
+acceptance marks and lifetimes for the two chains. Each discrepancy
+dies at rate one and generates new discrepancies at total rate at
+most $d$, by telescoping the acceptance products. The expected
+distance contracts by $e^{-(1-d)t}$ in the sum of coordinate
+distances. This follows by the drift inequality, or first stopping
+at a bounded population and then using domination by all proposals.
+Integration gives the uniform first difference bound.
+
+Fix an initial state $b$ and an integer. At time $t>0$ put
+$s=\min(t,1)$. In the driving process consider the proposals in
+$[t-s,t]$ whose assigned lifetimes last until $t$, whether accepted
+or not. Their counts are independent Poisson variables of means
+$\rho_x v$, $v=1-e^{-s}$. Let $F_x$ and $F_{xy}$ be the expected
+first and mixed differences of the terminal test when adding extra
+such proposals, one at each indicated site, with the conditional
+time and mark laws. By conditioning on the counts, inserting a
+proposal simply adds one to the relevant count before averaging
+over the other data. The orthogonality calculation in
+Lemma~\ref{lem:interpolate} gives
+\[
+        \sum_x\rho_x F_x^2\le1/v,\qquad
+        \sum_{x\ne y}\rho_x\rho_y F_{xy}^2\le 2/v^2.
+\]
+
+For $z=x,y$ put $R_z=\sum_w a_{zw}b_w+(1+t)d$.
+We have
+\begin{align*}
+ |\Delta_x P_t f-e^{-t}F_x|&\le C R_x,\\
+ |\Delta_y\Delta_x P_t f-e^{-2t}F_{xy}|
+                     &\le C(R_x+R_y+a_{xy})\qquad(x\ne y).
+\end{align*}
+Indeed first compare a chain with one or two extra initial particles
+to the unaltered chain with those particles simply carried along
+until their deaths. Before the first disagreement in an ordinary
+acceptance decision its rate is at most $2d$. The carried particles
+survive independently, giving the exponential factors on taking
+differences. For inserted proposals compare to particles carried
+to the end without a test. The same ordinary disagreement bound
+applies. Rejection of an extra proposal at $z$ costs at most the
+sum of $a_{zw}$ over the initial particles and all ordinary proposals
+before it, plus $a_{xy}$ if the other extra particle is present.
+The expected ordinary proposal contribution is at most $td$.
+These comparisons hold for each term in a mixed difference.
+
+Average with $b=B$ to get $\E R_z\le(C+1+t)d$, uniformly in the
+integer argument. Integrate using Cauchy--Schwarz for the $F$ terms.
+The first integral of $e^{-t}/\sqrt v$ is bounded. For the second
+use the trivial difference bound up to $h$ and integrate
+$e^{-2t}/v$ afterwards. The mutual rejection term costs at most
+$l k_*\sum_x\rho_x d_x$. This proves both estimates.
+\end{proof}
+
+\subsection{Uniform estimates on the grid}
+
+Return to the notation $\rho_x=\Pr(x\in\mathcal I)$ and $\rho=\E I$.
+We first work with $\rho_x$ as activities. Changing to $\pi_x$
+costs $o(1)$ for the laws in \eqref{gb:law}. Indeed couple their
+stationary chains with common proposals up to the smaller rates
+and additional proposals at total rate $\sum_x|\rho_x-\pi_x|$.
+The contraction proof above charges these proposals as immigrants
+of discrepancies. Letting time tend to infinity bounds the distance
+by $2\sum_x|\rho_x-\pi_x|=o(1)$ by \eqref{sites:means}, since
+\[
+         d\le C\max_y\rho_y\, p\max_x\sum_y m_x(y)
+                         \le \mu n^{-1+o(1)}
+\]
+and the same estimate holds for $\pi_x$. If $\mu<n^{0.49}$,
+Theorem~\ref{thm:sites} suffices. The unnormalized weight relative
+to independent Poisson variables, taking just the pair product,
+lies in $[0,1]$ with expected deficit at most $\rho d/2=o(1)$.
+Henceforth assume $n^{0.49}\le\mu\le n^{2/3-\epsilon}$. Write
+\[
+ B=\mathcal I(S),\quad W=M(S),\quad
+ T=\lceil(1+\sqrt\mu)L^5\rceil,\quad
+ \beta_n=n^{o(1)}(\mu/n+1/T).
+\]
+Here and below $n^{o(1)}$ in upper bounds may absorb fixed
+powers of logarithms. In particular
+\begin{equation}\label{gb:budget}
+          (\mu^2/n)n^{o(1)}\beta_n=o(1),\qquad
+          (\mu^2/n)n^{-1/3+o(1)}=o(1).
+\end{equation}
+
+We use the proof of Lemma~\ref{lem:background} in this enlarged
+range. For the same ordinary sample $V$, with any of its permitted
+restrictions, it gives
+\begin{equation}\label{gb:stable}
+ \E|V\triangle S_*|\le n^{o(1)},\qquad
+ \Pr(\mathcal I(V)\ne\mathcal I(S_*))\le\mu n^{-1+o(1)}
+\end{equation}
+in a coupling with an unrestricted sample $S_*$. Adjoining any
+fixed polylogarithmic list to $V$ changes the pattern outside
+the centres with probability at most $\mu n^{-1+o(1)}$.
+To check uniformity, the avoidance estimates and the proposal
+couplings use only $c$ in a compact interval. The loss and mean
+estimates there use $\max\pi_y\le\mu n^{-2+o(1)}$, not a bound
+on $\mu$ separately. They give the displayed expectations of
+sample and pattern differences before Markov's inequality.
+In the last paragraph of that proof use $\max w_y\le\mu n^{-1+o(1)}$
+for an added isolate and for each of the one- and two-partner
+sums. Thus the old numerical probability cutoffs are unnecessary.
+
+For $x\ne y$ define a weak error kernel
+\[
+ k_{xy}=C\left(\frac{L^{10}}n+
+             p^3\sum_{z\notin xy}m_x(z)m_y(z)\right),\qquad k_{xx}=0,
+\]
+where $xy$ denotes the line. Then
+\begin{equation}\label{gb:kernel}
+ k_*\le n^{-1/3+o(1)},\qquad K\le(\mu^2/n)n^{o(1)}.
+\end{equation}
+For the first bound take dyadic heights $H,J$ in the two
+pencils. Their noncommon lines have at most $O(H^2J^2)$
+intersections and cover at most $O(nH)$ and $O(nJ)$ sites
+respectively. A site costs $O(1/(nHJ))$ after multiplying by
+$p^3$. The resulting minimum of $HJ/n,1/J,1/H$ is at most
+$n^{-1/3}$. For the weighted sum use $\sum_y m_y(z)=O(n^2L)$
+twice and the bound on $\max\rho_y$.
+
+For $0\le f\le1$ set $l=10L$ and use the preceding semigroup
+with the grid kernel $a$. Write $G_x=\Delta_x H$ and
+$g_x(b,w)=\E_U G_x(b,w+U)$ with $U$ uniform on
+$\{0,\ldots,T-1\}$. Thus $|g_x|\le2$ and a rank change of
+size $j$ costs at most $4|j|/T$. With $h=n^{-3}$, the lemma gives
+\begin{align}
+ \sum_x\rho_x\E |G_x(B,W+j)|&=O(\sqrt\mu) \quad(j\in\mathbb Z),
+                                                        \label{gb:g}\\
+ \sum_{x,y}\rho_x\rho_y k_{xy}\E|\Delta_y g_x(B,W)|&=o(1).
+                                                        \label{gb:h}
+\end{align}
+Indeed $l^2\rho d=o(\sqrt\mu)$, $D^2\le k_* K$ is polynomially
+small, and both $d K$ and $k_*\rho d$ are polynomially small
+by \eqref{gb:budget}--\eqref{gb:kernel}.
+
+\subsection{The signed contribution of a rich line}
+
+As before let $(B^-_x,W^x)$ be the pattern with $x$ removed
+and the full optimum under conditioning on isolation at $x$.
+We claim, uniformly over tests,
+\begin{equation}\label{gb:main}
+ \sum_x\rho_x \E[g_x(B^-_x,W^x)-g_x(B,W)]
+   =-\sum_{x,y}\rho_x\rho_y a_{xy}\E\Delta_y g_x(B,W)+o(1).
+\end{equation}
+The distinction from the calculation on the axes is that we
+set aside a line only when it has at least two occupants in
+the source off $x$.
+
+Use the common ordinary sample construction in
+Section~\ref{sec:transition}, now setting aside precisely these
+rich lines. Keep $k=0$, where $k$ here counts their occupants.
+Start with the source conditional on absence of $x$, at cost
+$O(p)$ per centre by coupling. Call the source and target
+external sets $P_1,P_2$. In fixed size the starting ordinary
+layer has size $m-\lceil L^3\rceil$, and both endpoints use
+independent whole-grid proposals as there. The proof of the
+prefix correction is unchanged with zero reserved axes. Total
+failure probability per centre, including conditioning and tails,
+is $n^{-1+o(1)}$. With success the two patterns are
+$\mathcal I(O\cup P_i)$, omitting $x$ from the target, and the
+rank displacement is $O(L^3)$. To replace $g_x(B,W)$ by
+$g_x(B,W^x)$, on success charge the endpoints in the shift
+average. They lie among $O(L^3)$ shifts of $W$ common to all
+$x$, so \eqref{gb:g} gives cost $O(L^3\sqrt\mu/T)=o(1)$.
+Failures cost $O(\rho n^{-1+o(1)})=o(1)$.
+
+Telescope through $\mathcal I(O)$ as in
+Section~\ref{sec:inter}, keeping the target rank.
+First consider changes at $y$ on ordinary lines through $x$.
+Their witness weights are at most $\rho_y k_{xy}$, after
+increasing $C$. Here are the details. A gain at $y$ requires
+a proposal at $y$, costing $O(L^3/n^2)$, and the ordinary
+pencil test at $y$ costing $O(w_y)$. For a loss, use the two
+partner counts following \eqref{int:occ}, with
+$b_x(z)=p m_x(z)+L^3/n$. On the line $xy$ any external partner
+must be a proposal. Thus for $z$ on that line replace $b_x(z)$
+by $L^3/n$; a second external partner on the same ordinary
+line is impossible on success. Off $xy$, two external partners
+must be on distinct lines through $x$ as in that proof.
+Consequently the cost is bounded by
+\[
+ C p^3 w_y\left(\sum_{z\notin xy}p m_x(z)m_y(z)
+                       +\frac{L^3}n\sum_z m_y(z)\right).
+\]
+This gives the asserted bound, including both sides.
+Under each specified witness, \eqref{gb:stable} replaces the
+input of the absolute second difference by $(B,W)$ in expectation
+at additive cost $O(\beta_n)$: use the unrestricted coupling,
+the two-centre exception probability at most $2\max\rho_z$
+for the reference, and the expected sample difference plus the
+polylogarithmic lists divided by $T$ for the rank. As before
+we drop the step and success indicators for the nonnegative
+reference term. Hence all ordinary changes together cost $o(1)$
+by \eqref{gb:h} and $K\beta_n=o(1)$.
+
+On a rich line $O$ contains no $y$. A step on side $i$ occurs
+precisely for an isolate there on that side. Use the exact
+event, with sign $-$ on side one and $+$ on side two. In the
+ideal construction keep only external lists with valid proposals
+among themselves and avoiding the set-aside lines and $x$.
+Conditional on the lists and this isolation event the remaining
+sample has the two-centre restrictions of \eqref{gb:stable}:
+test the pencil at $y$ and clear its lines to other external
+occupants. If two such occupants already forbid isolation the
+event is empty. The same signed replacement as for the axes
+therefore gives $\E\Delta_y g_x(B,W)$ times the signed event
+probability, at error $O(\beta_n)$ per unit of event mass.
+This uses the ideal event before imposing successful correction.
+In total its mass with centre weights is at most
+\[
+ C\sum_{x\ne y}\rho_x p w_y\,p m_x(y)
+                         \le(\mu^2/n)n^{o(1)}
+\]
+by \eqref{int:occ} on rich lines. In replacing ideal rich-line
+events by actual events one pays only $n^{-1+o(1)}$ per centre:
+on failures the sum of the numbers of rich-line occupants on
+both sides is polylogarithmic outside superpolynomial tails.
+We retain the source law given absence of $x$ in this calculation.
+Thus all errors so far are $o(1)$ by \eqref{gb:budget}.
+
+To evaluate the coefficient put $m'=m_x(y)$, $r=p m'$ and
+$f_0=(1-p)^{m'-1}(1+(m'-1)p)$. In independent sampling the
+probability of a rich source line given absence of $x$ is
+$1-f_0$. The target law conditional on the list of rich lines
+is the same full target law for every list. Its probability of
+an isolate at $y$ on a rich line is therefore
+\[
+       (1-f_0)\Pr(x,y\in B)/\rho_x .
+\]
+The corresponding source probability given absence of $x$ is
+\[
+      \rho_y\,\frac{(m'-1)p(1-p)^{m'-2}}{f_0}.
+\]
+Indeed precisely one of the other $m'-1$ sites on the line
+must occur. In fixed size these expressions have additive
+errors $O(\rho_y L^2/n)$. For the first expression the richness
+probability changes by $O(1/n)$: the zero-occupancy probability
+is a product of $m'$ factors $1-m/(N-1-j)$, $0\le j<m'$,
+and the one-occupancy probability is obtained by multiplying
+it by $m'm/(N-m'-m)$. For the second, prescribe $y$, absence
+of $x$ and the unique other occupant, summing over its choices.
+The remaining avoidance test clears this line and imposes the
+other pencil constraints at $y$. The relative error is $O(L^2/n)$ by the two-difference calculation of
+Lemma~\ref{lem:precision}, since only one line is cleared.
+Prescribing the two inclusions and one exclusion changes their
+Bernoulli prefactor by a relative $O(1/n)$. For $m'=1$ the
+source event is empty.
+
+In either model
+\[
+ \frac{\Pr(x,y\in B)}{\rho_x\rho_y}
+   =\frac{(1-p)^{m'-1}}{f_0^2}+O(k_{xy})
+   =u_{xy}+O(k_{xy}).
+\]
+Indeed the joining line must be empty off the anchors. No other
+line of either pencil is shortened. Harris's inequality and the
+upper comparison in Lemma~\ref{lem:pencil} on the remaining
+lines give log error bounded by the off-line sum in $k_{xy}$.
+Use Lemma~\ref{lem:precision} for fixed size. Since
+$f_0=e^{-r}(1+r)+O(1/n)$, the signed difference divided by
+$\rho_y$ is
+\[
+ (1-f_0)u_{xy}-\frac r{1+r}+O(k_{xy})
+                       =u_{xy}-1+O(k_{xy}).
+\]
+The weak errors now cost $o(1)$ by \eqref{gb:h}.
+This proves \eqref{gb:main}.
+
+\subsection{Closing the comparison and detecting triples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gibbs}]
+Let $\mathcal L$ be the generator in Lemma~\ref{lem:gbdiff}.
+Evaluate it on $H$ with the independent shift $U$ in the
+integer coordinate. By conditioning at each occupied site,
+\[
+ \E{\cal L}H(B,W+U)=
+ \sum_x\rho_x\E[A_x(B)g_x(B,W)-g_x(B^-_x,W^x)].
+\]
+Since $B$ has zero-one coordinates, replacing $A_x(B)-1$ by
+$-\sum_y a_{xy} B_y$ costs at most $C\rho d^2=o(1)$ after
+summation: bound the product remainder by the sum over distinct
+pairs and use $\E B_yB_z\le C\rho_y\rho_z$ for $y\ne z$.
+For every $y$ with positive mass,
+\[
+ \E[B_y g_x(B,W)]=\rho_y\{\E g_x(B+e_y,W)+O(\beta_n)\}.
+\]
+In fact, given isolation at $y$, the sample off $y$ has the
+one-centre law in \eqref{gb:stable}, and returning $y$ affects
+no other label. Its contribution to the rank is one. The
+total cost is $O(\rho d\beta_n)=o(1)$. The term with
+$\E g_x(B,W)$ costs at most $O(d\sqrt\mu)=o(1)$ by
+\eqref{gb:g}. What remains is
+$-\sum_{x,y}\rho_x\rho_y a_{xy}\E\Delta_y g_x(B,W)$, cancelling
+the conditional difference in \eqref{gb:main}.
+
+Thus $\E{\cal L}H(B,W+U)=o(1)$ uniformly in the original test.
+The identity $\mathcal L H=P_l f-f$ follows by the backward
+equation, or by differentiating $P_sH$ at $s=0$ using the
+semigroup property and the finite rate at each state.
+The contraction from Lemma~\ref{lem:gbdiff} replaces $P_l f$
+by the stationary expectation at the same integer at cost
+at most $2\rho e^{-l/2}$ on average. We have obtained the
+claimed product approximation with $W+U$.
+
+To remove $U$, use the restricted moves in the proof of
+Theorem~\ref{thm:sites}. The change probability there, per unit
+of normalized move weight, is bounded by
+$\mu n^{-1+o(1)}+n^{-1/2+o(1)}$ before imposing the range
+\eqref{sites:range}. The bound uses the deletion and insertion
+estimates separately. Its product with $T$ is $o(1)$ in the
+present range. Also $T/\sqrt\lambda=o(1)$ at $t=L^{1/4}$ and
+the exceptional rank moves still cost $o(1)$ by
+\eqref{sites:shift}. Hence removing the shift is valid jointly
+and marginally. Change the activities to $\pi_x$ as above.
+Finally $\Var I=O(\mu)$ by Lemma~\ref{lem:precision} and
+$\rho-\mu=o(1)$. So the total count in the comparison law
+lies within $T$ of $\lfloor\mu\rfloor$ with high probability
+by the marginal comparison just proved. The projection and
+shift argument of Theorem~\ref{thm:sites} now gives the result
+for $R$.
+
+For the converse return to the rectangle of
+Theorem~\ref{thm:columns}. Write $F=L\ell$. The mass $s_a$
+in each of its columns is comparable to $\mu F/n=o(1)$ and
+the site masses there are uniformly comparable to $s_a/n$.
+Use $Y\sim\mathsf Q(\pi)$ and count triples of distinct sites
+in one such column, with multiplicity the product of their counts.
+For a list of $j\le6$ sites $x_i$, repetitions allowed, the
+factorial moment with these multiplicities equals
+\[
+ \left(\prod_i\pi_{x_i}\right)
+ \left(\prod_{i<k}u_{x_i x_k}\right)
+                  \E\prod_i A_{x_i}(Y).
+\]
+This follows by iterating \eqref{gb:palm}. The expectation
+is $1-O_j(\max_x\sum_y\pi_y a_{xy})=1-o(1)$, uniformly,
+by the first moment bound and $\mu/n\le n^{-\gamma}$ for
+some $\gamma>0$. All $u_{xy}$ are bounded below by a positive
+constant. Thus the triple count has mean
+$\asymp(n/F)(\mu F/n)^3\to\infty$. Disjoint triples contribute
+at most $1+o(1)$ times the square of the mean to its second
+moment, since all cross factors are at most one.
+Overlapping triples lie in one column. Expand each shared
+$Y_x^2=(Y_x)_2+Y_x$ and use the factorial bound. Their total
+contribution is at most $C\sum_a(s_a^3+s_a^4+s_a^5)=O(\sum_a s_a^3)$,
+since $\max_x\pi_x\le1$. The second moment method gives a
+triple with high probability. The actual isolation pattern
+forbids every such triple. This proves separation.
+\end{proof}

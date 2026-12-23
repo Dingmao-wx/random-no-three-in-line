@@ -1,0 +1,728 @@
+\section{Colouring by controlling individual omission probabilities}\label{sec:omit}
+
+A small total number of uncoloured vertices need not be helpful if
+they occupy an entire dense part of the system. We change the partial
+colouring law so that \emph{each} vertex has small conditional
+probability of omission. Independent samples with separate palettes
+then control the residual degrees. This gives an alternative to the
+small-set hypothesis in Section~\ref{sec:localcolour}.
+
+Here a linear collection on $N$ points has block sizes at most $B$
+and point degrees at most $D$, where $B,D\ge N^\zeta$ and $BD\le 2N$.
+Neither lower degree bounds nor a bound on the number of short blocks
+are required. Blocks of size less than $r$ may be discarded.
+Use the same notation as in Section~\ref{sec:colour}, in particular
+\[
+\begin{gathered}
+ d=\log\big(BpD^{1/(r-1)}\big)\to\infty,\qquad
+ d=o(\log N),\\
+ \Lambda=D(Bp)^{r-1}=e^{(r-1)d},\qquad
+ b_*(d)=\frac{e^d}{(r!d)^{1/(r-1)}}=\frac{P}{s_*m}.
+\end{gathered}
+\]
+Keep $r\ge3$ fixed. In this section regularity means all block sizes
+and point degrees equal the stated parameters.
+
+\begin{theorem}\label{om:complete}
+In either sampling model, with probability tending to one,
+$\chi\le C b_*(d)$ for a constant depending only on $r,\zeta$.
+If $\liminf d/\log\log N>1$, then
+\begin{equation}\label{om:full}
+ \chi\le (1+o_{\Pr}(1))\,b_*(d)
+                   \left(\frac{d}{d-\log\log N}\right)^{1/(r-1)} .
+\end{equation}
+In particular for regular systems and $\log\log N=o(d)$ we have
+$\chi/b_*(d)\to1$ in probability, without any mixing hypothesis.
+\end{theorem}
+
+For the $q^3$-point construction of Section~\ref{sec:examples}, take
+$r=3$ and $p=q^{-3/2}\exp(\sqrt{\log q})$. Its layers violate
+\eqref{lc:power}, yet
+$\chi\sim\exp(\sqrt{\log q})/\sqrt{6\sqrt{\log q}}$
+in probability. For $p=q^{-3/2}\log q$ the order bound and the first moment lower bound give
+order $\log q/\sqrt{\log\log q}$, with the leading constant
+obtained below in Theorem~\ref{cp:sharp}.
+
+\subsection{Separating vertices of unusually high degree}
+
+We first prove the constant-factor bound. The graph of pairs in a
+common block is denoted by $G$, with neighbourhoods $\Gamma_G(x)$.
+Degrees in the sampled $r$-uniform hypergraph count forbidden $r$-sets.
+The distinction matters since the degrees in $G$ can be much larger.
+
+\begin{lemma}\label{om:tail}
+In an independent sample $R$, with high probability the sampled
+vertices of hypergraph degree exceeding $C\Lambda$ induce a
+hypergraph of bounded degeneracy, for a sufficiently large fixed $C$.
+\end{lemma}
+
+\begin{proof}
+Write $E$ for these vertices. We show simultaneously for every $x$
+that
+\begin{equation}\label{om:localtail}
+ |\Gamma_G(x)\cap E|\le pBD e^{-16rd}.
+\end{equation}
+As in \eqref{lc:incident}, with high probability every block has at
+most a constant $L_0$ sampled points. For any vertex $v$, the number
+of its incident blocks containing $r-1$ or more sampled points other
+than $v$ is a sum of independent indicators of mean at most $\Lambda$.
+By a binomial tail bound, with high probability their counts at all
+vertices are $O(\Lambda+\log N)$. On these two events the graph
+joining vertices of a common sampled hyperedge has maximum degree
+$N^{o(1)}$. Each $v\in E$ has witnesses in at least
+$l=\lceil 10\Lambda\rceil$ distinct incident blocks after choosing
+$C$ large in terms of $L_0,r$. A witness consists of $r-1$ other
+sampled points in that block.
+
+Let $t=\lceil\log N\rceil$. If \eqref{om:localtail} fails, a uniform
+$t$-subset of the offending neighbours in $E$ has disjoint closed
+neighbourhoods in the sampled hyperedge graph with probability
+$1-o(1)$. Indeed at most $N^{o(1)}$ other vertices lie within distance
+two of each chosen point, whereas $pBD e^{-16rd}$ grows polynomially.
+Each such subset admits disjoint certificates, each certificate
+consisting of its centre and $l$ witnesses in distinct blocks.
+For a fixed $x$, the expected number of $t$-sets of centres in
+$\Gamma_G(x)$ with disjoint certificates is at most
+\[
+ \frac{(pBD)^t}{t!}
+         \left(\frac{\Lambda^l}{l!}\right)^t .
+\]
+This follows by summing sampling weights over distinct points,
+using at most $D^l/l!$ choices of the blocks and $B^{(r-1)l}$
+choices of the witnesses per centre. In case of failure there are
+at least $(pBD e^{-16rd})^t/(2t!)$ such sets for large $N$.
+The union bound is at most
+$2N\{e^{16rd}(e/10)^l\}^t=o(1)$, in addition to the probabilities
+of the two exceptional events above.
+
+Every $S\subseteq E$ now has $X_2(S)\le |S|DBp\, e^{-16rd}$.
+Apply the proof of Lemma~\ref{lc:rest} with the constant function
+$H=e^{-16rd}$ at every size, and use its below-floor argument at
+order $r$. More explicitly, the induction at orders $3,\ldots,r-1$
+uses only this hereditary pair bound, the cap and \eqref{lc:incident}.
+In the ordered-index union bound one may condition on $|R|=P'$
+in the range $[Np/2,2Np]$, replace $v$ by $s/P'$ and keep
+$\Delta_j=D(Bp)^{j-1}$, at cost of a factor two in the available
+fraction. This works also for the small-size bound at order $r$.
+In the connected count \eqref{lc:tree} use unconditional weights
+$p^n$ and the same numerical seed bounds as there, which are
+independent of $P'$. No event about the unexposed part, including
+membership in $E$, is used to condition the seed estimates. Thus
+every nonempty induced subhypergraph on $E$ has bounded minimum
+degree, as claimed.
+\end{proof}
+
+Apply Cooper and Mubayi \cite[Theorem~5]{CM} to the remaining
+hypergraph. Each set of $j$ vertices, $2\le j<r$, belongs to at most
+$\binom{L_0}{r-j}$ edges by linearity and the occupancy cap.
+For actual maximum degree $D'$ tending to infinity this is at most
+$(D')^{(r-j)/(r-1)}/f$ with $f=(D')^{1/(2(r-1))}$ for all large $D'$.
+Their bound gives $O((D'/\log D')^{1/(r-1)})$ colours.
+Bounded degrees need only a constant palette. Since $D'\le C\Lambda$,
+this costs $O(b_*(d))$, and a separate bounded palette colours $E$
+by reverse deletion. The deterministic hypergraph bound is used
+only for the order estimate. The sharp regime will use a different
+argument.
+
+\subsection{Two conversions of partial colourings}
+
+Write $R_q$ for an independent sample at rate $q$. Unless otherwise
+specified here take $q=p$. A partial colouring assigns one of $b$
+colours to some sampled points, so that each colour is legal.
+All probabilities include both sampling and any auxiliary randomness.
+A set is monochromatic only when all its points are coloured.
+
+\begin{lemma}\label{om:subsets}
+Fix $\epsilon>0$ and put $b=\lceil(1+\epsilon)b_*(d)\rceil$.
+There exist constants $c>0,C<\infty$ such that for every
+deterministic $U\subseteq[N]$ one can partially colour $R_p\cap U$
+with $b$ colours so that
+\begin{align}
+ \mathbb E\,\#\{\text{omitted sampled points of }U\}
+       &\le p|U|e^{-cd},\label{om:loss}\\
+ \Pr(J\text{ monochromatic})&\le C p^j b^{1-j}
+           \quad(J\subseteq U,\ 1\le |J|=j<r).\label{om:mono}
+\end{align}
+The same law satisfies all the bounds. The constants are uniform in $U$.
+\end{lemma}
+
+We prove this lemma below. The first conversion trades the exponential
+bound on the average for a weaker bound at every vertex.
+
+\begin{proposition}\label{om:weight}
+Under the assumptions of Lemma~\ref{om:subsets}, there is a partial
+colouring of $R_p$ with $b$ colours such that
+\begin{equation}\label{om:marginal}
+       \Pr(x\text{ omitted}\mid x\in R_p)\le C_\epsilon\log d/d
+                  \qquad(x\in[N]).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By finite-dimensional separation it suffices, for each nonnegative
+weight vector $w$, to find a rule of expected omitted weight at most
+$C_\epsilon p(\log d/d)\sum_x w_x$. Indeed the achievable vectors
+of omission probabilities are compact and convex by randomization,
+and separation from a coordinatewise lower orthant uses nonnegative
+coefficients. We may omit all vertices of zero weight.
+
+On the logarithmic weight axis divide the line periodically into
+intervals of length $L=cd/2$ separated by gaps of length $g=4\log d$.
+A uniform shift gives expected weight in gaps at most
+$(g/L)\sum_x w_x$. Fix a shift attaining this bound, and omit the
+sampled gap vertices. On each remaining interval apply
+Lemma~\ref{om:subsets} independently, using a fresh uniform
+permutation of the same palette. By the weight ratio in each
+interval, the omissions cost at most $p e^{-cd/2}\sum_x w_x$ in
+expectation. For a forbidden edge meeting $a\ge2$ retained intervals,
+write $j_i$ for its multiplicities there, with $\sum_i j_i=r$.
+For edges entirely in retained intervals, independence and permutation
+give monochromatic probability at most
+\[
+               b^{1-a}\prod_{i=1}^a C p^{j_i} b^{1-j_i}
+                        \le C^r p^r b^{1-r}.
+\]
+Delete a lightest point from each such monochromatic edge.
+Its weight is at most $e^{-g}$ times the largest weight on the edge.
+Charging to a heaviest point, the total expected cost is at most
+\[
+ C^r p^r b^{1-r}D B^{r-1}e^{-g}\sum_x w_x
+             =O(p d e^{-g})\sum_x w_x .
+\]
+Deletion preserves the other constraints. Combining the estimates
+and applying separation proves the proposition.
+\end{proof}
+
+The second conversion gives a useful criterion for completing the
+colouring. It uses independence between samples, allowing arbitrary
+dependence between the decisions within a single sample.
+
+\begin{proposition}\label{om:layers}
+Let $t=\lceil d^6\log N\rceil$, $q=1-(1-p)^{1/t}$, and suppose
+$\liminf d/\log\log N>1$. Suppose a partial colouring of $R_q$
+uses at most $b'$ colours and has conditional omission probability
+at most $\delta$ at every vertex. With high probability
+\[
+ \chi(R_p)\le t b'+O_r\left((1+\Lambda(\delta^{r-1}+d^{-2}))^{1/(r-1)}\right),
+\]
+where constants may also depend on $\zeta$.
+\end{proposition}
+
+\begin{proof}
+Take $t$ independent copies with disjoint palettes. Their union is
+$R_p$. Use the first available colour at each point that has any,
+so its class is a subset of a legal class. The remaining set is
+contained in the union of the $t$ omission sets $O_i$.
+
+Put $h=r-1$. For a fixed vertex $x$ and ordered list of sample
+indices $\mathbf i=(i_1,\ldots,i_h)$, with repetitions allowed,
+count ordered distinct sites in a block through $x$, excluding $x$,
+whose $j$th site belongs to $O_{i_j}$. Write $Z_{x,\mathbf i}$
+for this count, and $Y_{x,\mathbf i}$ for the count with $R_q$
+in the corresponding copies replacing their omissions.
+Write $Y_x^{\rm rep}$ for the sum of $Y_{x,\mathbf i}$ over lists
+with a repeated index. Let $Y_x(i)$ sum over all lists in which
+index $i$ occurs, counting a list just once. We claim that with high
+probability, simultaneously in $x,i$,
+\begin{equation}\label{om:clip}
+             Y_x^{\rm rep},\ Y_x(i)\le C\Lambda/t .
+\end{equation}
+Each sum has $O_r(t^{h-1})$ lists. Each list contributes in
+expectation at most $D(Bq)^h$, including repeated indices since
+the sites are distinct. Thus each sum has mean $O_r(\Lambda/t)$
+by $q=(p/t)(1+O(p))$.
+
+To prove concentration, with high probability each block meets the
+union in at most $L_0$ sites and each point appears in at most $L_0$
+samples for a sufficiently large constant $L_0$. Use the same block
+tail bound as before and the union bound $N(tq)^{L_0}$ for sites.
+Before applying a tail bound, truncate each block's contribution to
+the sum at $L_0^{2h}$. This leaves the sums unchanged on the stated
+event. For fixed $x$ the truncated contributions are independent
+across its incident blocks because the site $x$ is excluded.
+Bernstein's inequality proves \eqref{om:clip} by a union bound,
+since $\Lambda/t\gg\log N$ when $h\ge2$ and
+$\liminf d/\log\log N>1$. Indeed
+$hd-2\log\log N-6\log d\to\infty$.
+
+For each $x$ count the witnesses contributing to $Z_{x,\mathbf i}$
+with distinct indices, retaining their ordered indices as part of
+the witness. Let $W_x$ be the maximum size of a subcollection using
+each index at most $\lceil C\Lambda/t\rceil$ times. Changing one
+entire sample and its colouring changes $W_x$ by at most this cap,
+by dropping its witnesses in either direction. The expected
+uncapped count is at most $D(Btq\delta)^h$, by independence across
+distinct indices. The bounded differences inequality therefore gives
+\[
+ \Pr(W_x>D(Btq\delta)^h+\Lambda/d^2)
+                          \le\exp(-\Omega(t/d^4)).
+\]
+Take a union bound over $x$. On \eqref{om:clip} this maximum counts
+all distinct-index witnesses, and the repeated lists add only
+$O(\Lambda/t)$. The residual maximum degree is at most
+$O(\Lambda(\delta^h+d^{-2}))$. Use the local lemma as in
+Theorem~\ref{thm:colour} with a fresh palette.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{om:complete} given Lemma~\ref{om:subsets}]
+The order bound was proved above for independent sampling. For
+\eqref{om:full}, put $d'=\log(BqD^{1/(r-1)})=d-\log t+o(1)$.
+Then $d'\asymp d$, $d'\sim d-\log\log N$. By Proposition~\ref{om:weight}
+we can take $b'=\lceil(1+\epsilon)b_*(d')\rceil$ and
+$\delta=O_\epsilon(\log d/d)$ in Proposition~\ref{om:layers}.
+Since $d(\delta^{r-1}+d^{-2})=o(1)$, the extra palette is $o(b_*(d))$.
+Also $t=o(b_*(d))$ and $t e^{d'}\sim e^d$.
+Let $\epsilon$ decrease to zero. For fixed-size sampling dominate
+by an independent sample at rate $p(1+P^{-1/4})$ in the same uniform
+ordering, with probability tending to one. This changes $d$ by
+$o(1)$, and all upper bounds follow. In the regular case use
+Theorem~\ref{thm:single} and the first moment bound on the maximum
+for the reverse inequality.
+\end{proof}
+
+\subsection{Partial colourings on arbitrary restrictions}
+
+We prove Lemma~\ref{om:subsets}. We need both the leading constant
+in the palette size and control of the probability that any prescribed
+few points are monochromatic. Neither follows just by applying an
+unweighted independence number bound separately to induced systems.
+
+Write $n=|U|$, restrict the blocks to $U$ and discard those of size
+less than $r$. Put $\kappa=\zeta/(1000r)$, decreasing $\zeta$ to at
+most $1/2$ if necessary. For $n<BD N^{-\kappa}$ use independent
+uniform colours and delete one point of every monochromatic edge.
+The expected number of sampled edges even before colouring is
+$O(n^2 B^{r-2}p^r)$ by counting their pairs. This is
+$O(np N^{-\kappa}\Lambda)$ and deletion can only decrease the
+probabilities in \eqref{om:mono}. This includes the empty case.
+
+For the rest of the proof put
+\[
+ \begin{gathered}
+ s=b\left\lceil\frac{np+(np)^{2/3}}{b}\right\rceil,\quad k=s/b,\quad
+ u=B/n,\quad T=Dn/B,\quad\lambda=su,\quad a_F=|F|/B,\\
+ \langle g\rangle=T^{-1}\sum_F g(F),\qquad
+ J(z)=Du^{r-1}z^r/r!,\qquad
+ \Phi=b\langle J(k a_F)\rangle
+           =\frac{b}{r!}\sum_F (|F| k/n)^r .
+ \end{gathered}
+\]
+These definitions are local. In particular $\langle a_F\rangle\le1$
+but $\langle1\rangle$ need not be bounded. Uniformly,
+\begin{equation}\label{om:scales}
+ s,k,D\lambda^{r-2},D\lambda\ge N^{100\kappa},\quad
+ \lambda\le N^{-100\kappa},\quad
+ D\lambda^{r-1}=N^{o(1)},\quad J(k)/k\le(1-3\gamma)d
+\end{equation}
+for some fixed $\gamma>0$ depending on $\epsilon,r$.
+Indeed $np\ge DBp N^{-\kappa}$, $Bp=e^dD^{-1/(r-1)}$,
+$b=e^{d+o(d)}$ and $s/(np)=1+O(N^{-20\kappa})$.
+In particular $s\le n$ for large $N$.
+
+\paragraph{Balance tests.}
+Take $\tau=\kappa/20$, $\omega=\tau/(10^5r^2)$.
+In the upper bound use only blocks with $a_F\ge N^{-\omega}$,
+called long. There are at most $TN^\omega$ of them and the
+others contribute at most $bJ(k)N^{-(r-1)\omega}$ to $\Phi$.
+For their incidence matrix $A$ on $U$ use the projection $\Pi$ at
+$DBN^{-\tau}$ and the net for $A^\top\Pi v/u$ of
+Section~\ref{sec:capacity}, for subvectors $v$ of point probability
+laws. Use mesh $N^{-5}$ and clip to $[0,N^{2\epsilon_0}]$ where
+$\epsilon_0=\omega/(100r^2)$. Write $\mathcal G$ for this block net.
+The diagonal and rank proof of \eqref{cap:rank} gives
+\[
+ \Pi_{xx}\le4 N^{2\tau}/(DB),\qquad
+ \operatorname{rank}\Pi\le4nN^{2\tau}/(DB)\le sN^{-20\tau}.
+\]
+In fact the off-diagonal squared norm in a row of $AA^\top$ is at
+most $DB$, and its diagonal entry is at most $D$.
+The log size of the net is $O(sN^{-20\tau}\log N)$.
+
+Use block tests $g$ consisting of the constant one and comparisons
+$\mathbf1_{\{g_1>g_2\}}$ of any two net vectors or profiles
+$ka_F/K$ for integers $s/2\le K\le s$, allowing zero.
+Extend tests by zero off the long blocks. Each gives a point test
+$g^*(x)=D^{-1}\sum_{F\ni x}g(F)\in[0,1]$ of mean
+$\langle g a_F\rangle$ on $U$. Let $\mathcal A$ consist of legal
+colourings of $s$ points of $U$, each class of size $k$ and satisfying
+\begin{equation}\label{om:test}
+ \left|\sum_{x\text{ in class}}g^*(x)-k\langle g a_F\rangle\right|
+                         \le kN^{-\omega}
+\end{equation}
+for all tests. Put
+\[
+                   L_s=\log\binom ns+s\log b-\Phi .
+\]
+We establish two bounds. First the number $W_2$ of ordered pairs
+from $\mathcal A$ with identical underlying set of sites satisfies
+\begin{equation}\label{om:pair}
+       \log W_2\le 2L_s-\log\binom ns+s e^{-c_1 d}
+\end{equation}
+for a fixed $c_1>0$. Second there is a random member $X$ of
+$\mathcal A$ with
+\begin{equation}\label{om:law}
+ \mathrm H(X)\ge L_s-O(sN^{-\alpha}),\qquad
+ \Pr(J_0\text{ monochromatic in }X)\le C p^j b^{1-j}
+                \quad(1\le |J_0|=j<r)
+\end{equation}
+for some fixed $\alpha>0$. Here and below polynomial savings are
+uniform in $U$.
+
+\paragraph{Upper bound on pairs.}
+Use the coding and deletion of Lemma~\ref{lc:almost}, with
+$P,N$ there replaced in the layer counts by $s,n$.
+Code each cell by its size and a sample of
+$\lceil sN^{-5\tau}\rceil$ points with replacement approximating
+its test sums to $sN^{-\tau}$, using a separate empty code.
+This is possible by Hoeffding and the test count above.
+The total log cost is $O(b^2sN^{-5\tau}\log N)$.
+In a fixed code class of size $W_0$ take a maximizing layer of
+size $K$ and count $W$ as in \eqref{lc:price}, with deletion
+penalty $J_1 d$ per site, $t=s-K$. As there, $K<s/2$ gives a
+negligible bound for large fixed $J_1$. For $K\ge s/2$ let $t_H$
+be the number of deleted sites in a row, column or cell $H$,
+so $\sum_H t_H=3t$. Use the conditional block predictions
+$f_{i,H}=p_{i,H}(F)/u$, writing $f_{jl}$ for the initial prediction
+of cell $(j,l)$, and $a=ka_F/K$ on long blocks.
+
+We detail the uniformity of the projection and product substitutions
+in this setting. We use only the estimates preceding
+\eqref{cap:product}, with the normalization of predictions just
+specified, on long blocks. All time indices used in products satisfy
+$K-i\ge sN^{-\tau}$.
+\begin{itemize}
+\item Deletion gives inclusion bounds $(b^2s e^{J_1d}/n)^h$
+for fixed $h$ and expected last atom at most
+$b^2s e^{J_1d}/(nK)$. Thus the local bounds of
+\eqref{exp:local}--\eqref{exp:atom} apply with reference atom $1/n$
+and slack $N^{\epsilon_0}$. Use $\lambda=su$, $K\le s$.
+Every block has at most $b(r-1)$ sites. At orders $l\ge1$ the
+total witness count $w_{l,F}(i)$ summed over blocks is at most
+$T\lambda^l N^{\epsilon_0+o(1)}$ for $l\le r-1$ on the local
+count event, by charging to one chosen site with $l-1$ witnesses.
+At order zero use $TN^\omega$.
+\item With uncentred columns as in Section~\ref{sec:capacity}, the
+projected mass estimate uses
+$a_0=O(sN^{\epsilon_0}/n+(\log N)N^{2\tau}/(DB))$.
+The quadratic recursion there starts at $N^{-\tau}$ and its
+multiplicative factor is at most $N^{\epsilon_0+o(1)}$.
+The three additive terms
+$N^{2\epsilon_0}/B^2$, $(\log N)/(D\lambda^l)$ and
+$N^{\epsilon_0}a_0/(B\lambda)$, even multiplied by $N^{o(1)}$,
+are $O(N^{-2\tau})$ by \eqref{om:scales} and $s/n=\lambda/B$.
+The extra factors from the cap are at most $(1+b)^{O_r(1)}$.
+Thus \eqref{low:matrix} holds with $u=B/n$, and
+Cauchy--Schwarz gives \eqref{cap:approx} with error
+$T\lambda^l N^{-\tau/10}$, including the factor $N^{\omega/2}$
+at order zero. This argument uses the upper bounds on block size
+and degree, and does not require $BD\le 2n$.
+\item The stopped increment bound for products of at most $r$ net
+functions is $D\lambda^{l-1}N^{(2r+1)\epsilon_0+o(1)}$ for $l\ge1$.
+Since $T\lambda^l=sD\lambda^{l-1}$, the union bound for
+\eqref{cap:prop} still holds with error $T\lambda^l N^{-\tau/2}$.
+Conditioning the remaining averages of the point tests gives
+\eqref{cap:cond} with normalization $1/K$ on the terminal sums and
+error $O(N^{-\tau/2})$. The respective failure bounds before the
+net union are $\exp(-\Omega(sN^{-2\tau}))$ for the martingale
+and for the remaining test averages. Markov's inequality then
+controls their conditional failure probabilities as in
+Section~\ref{low:section}. There are only $N^{o(1)}$ groups.
+\end{itemize}
+Thus on common good histories, failing with probability
+$O(N^{-\alpha})$ overall for some $\alpha>0$, the product
+expansion \eqref{cap:product} holds with prefactor $u^{r-2}$
+and absolute error $O(T\lambda^{r-2}N^{-\alpha})$.
+Indeed every later prediction can be replaced against the earlier
+witness counts dominated by its own prefix counts. Each such
+substitution loses at most $N^{2r\epsilon_0}$ on the other factors.
+
+For each row and column, the conditional test estimate and
+\eqref{om:test} imply, with averages restricted to long blocks,
+\[
+ \langle(f_{i,H}-a)_+\rangle\le O(N^{-\alpha}),\qquad
+ \langle(a-f_{i,H})_+\rangle\le t_H/K+O(N^{-\alpha}).
+\]
+To obtain the signs use a net approximant to the prediction and
+the order-zero error just proved. For each cell the code and the
+same argument for two predictions give
+$\langle(f_{i,(j,l)}-f_{jl})_+\rangle
+\le t_{(j,l)}/K+O(N^{-\alpha})$.
+The row upper excess bound holds also for that cell by containment.
+
+In the expansion of the violation probability, row and column
+products enter positively and cell products negatively, as in
+\eqref{lc:charge}. Truncate each positive factor above at $a$.
+The loss from the target $a^r$ is at most $(k/K)^{r-1}$ times
+the sum of the deficits. For a cell product bound it above by
+$\min(a,f_{jl})^r$ plus the sum of the positive excesses over
+$f_{jl}$ multiplied by $(k/K)^{r-1}$, after clipping above at $a$.
+Undoing this clipping costs only a polynomial error in block
+average, since excess over $a$ has polynomially small average and
+every factor is bounded by $N^{\epsilon_0}$.
+Indeed the upper excess can use $O(N^{-\omega})$ by the
+test and approximation errors, and $r\epsilon_0<\omega/2$.
+
+Summing the products over their times with the weights of
+\eqref{exp:entropy} gives the following lower bound on the total
+divergence:
+\begin{equation}\label{om:charge}
+ 2\Phi-\sum_{j,l}\left\langle
+           J\big(\min(ka_F,K f_{jl})\big)\right\rangle
+             -O(dt)-O(sN^{-\alpha}).
+\end{equation}
+Here and in the next display averages involving $f_{jl}$ use only
+long blocks. To check the scaling, the multiplier before an averaged
+product is $Tu^r\binom Kr$, and
+$Tu^r K^r(k/K)^{r-1}t_H/K=O(d t_H)$.
+The constant on $dt$ is independent of $J_1$. Short blocks cost
+only the error already estimated in $\Phi$.
+The diagonal correction in \eqref{exp:inclusion} relative to
+$T\lambda^{r-2}u^2$ is at most $N^{2\epsilon_0+o(1)}/B$.
+Blocks with excess old sites cost at most
+$\lambda N^{3\epsilon_0+o(1)}$ in the same units by the
+order $r-1$ witness bound. Omitting bad histories and the last
+$sN^{-\tau}$ steps costs polynomial errors in the target terms.
+We have used $K^2 T\lambda^{r-2}u^2\le sN^{o(1)}$.
+
+Map the first site to each incident long block with probability
+$1/D$ and send unused mass to a dummy symbol, retaining both
+labels. Under a uniform point and independent uniform labels,
+each block and label pair has mass $a_F/(Tb^2)$.
+The actual mass is $f_{jl}/T$. Thus the first-site divergence is at least
+\[
+ I=\left\langle\sum_{jl}
+    \left(f_{jl}\log(f_{jl} b^2/a_F)-f_{jl}+a_F/b^2\right)
+                                                   \right\rangle ,
+\]
+by dropping the nonnegative dummy terms. Each block with
+$K f_{jl}\ge k e^{-\gamma d}$ satisfies
+$\log(f_{jl} b^2/a_F)\ge(1-\gamma-o(1))d$ since $a_F\le1$.
+As in Lemma~\ref{lc:almost}, $KI$ pays the clipped costs on
+these entries. Elsewhere their sum in block average is at most
+$O(sd e^{-(r-1)\gamma d})$ by $\sum_{jl}\langle f_{jl}\rangle\le1$.
+Writing $\mathcal D$ for the sum of subsequent divergence
+increments bounded below in \eqref{om:charge}, we have
+\[
+ \log W_0\le s\log n-\log s!+2s\log b-KI-J_1dt-\mathcal D+O(\log N).
+\] This follows from the entropy chain and
+$\log(s!/K!)\le t\log s$. Choose $J_1$ sufficiently large, use
+$s^2/n=sN^{-\Omega(1)}$, and sum over codes to obtain \eqref{om:pair}.
+
+\paragraph{Constructing the high-entropy law.}
+Assign each point of $U$ independently and uniformly to a domain in
+$[b]$. The domain is its proposed colour. Except with probability
+smaller than every inverse polynomial the following hold:
+\begin{itemize}
+\item The number of sites of every block $F$ in each domain differs
+from $|F|/b$ by at most $(B/b) N^{-4\tau}$.
+\item For every point test above, including also the constant one,
+its sum in each domain differs from $1/b$ of its total by at most
+$(n/b)N^{-4\tau}$.
+\end{itemize}
+These follow from Hoeffding and the bounds on $B,n$ and the test
+count. There are at most $N^2$ blocks by linearity. On this event
+run independent scans of Section~\ref{sec:scan} within the domains
+with common trial intensity
+$\mu=(s/n)(1+2N^{-2\tau})$. On its complement output the empty
+set. Keep the domain labels on the selected points, writing
+$\mathcal X$ for the resulting labelled set.
+
+Here are details of the scan estimates with this choice. Use the
+upper block size $2B/b$, maximum degree $D$, and the parameter
+$\gamma_{\rm sc}=\kappa$ for the stopping rules in
+\eqref{scan:scales}. Indeed $(2B/b)\mu\le N^{-40\kappa}$,
+$D((2B/b)\mu)^{r-1}=O(d)$ and $\mu\le N^{-\zeta}$ for large $N$.
+The size and tilt estimates use $N$ as the ambient upper bound.
+In the proof of \eqref{scan:joint} disjointness off a point is
+unchanged, and the count of trial locations for two fresh witness
+blocks is at most $2DB/b$. The proofs of Lemmas~\ref{scan:global}
+and~\ref{scan:retirement} therefore apply unchanged with these
+bounds. In particular, conditionally on any good assignment, any
+fixed $j$ distinct points are selected together with probability at
+most $2\mu^j$ for $j<r$, using independence across domains.
+
+In the entropy calculation \eqref{scan:entropy} keep the actual
+forbidden weight in each domain. If $n_{Fi}$ is the block count
+in domain $i$, the total charge over the domains is bounded by
+\[
+ \sum_{F,i}\binom{n_{Fi}}r\mu^r
+                    \le \Phi+O(sN^{-\alpha}).
+\]
+Indeed $\sum_i n_{Fi}=|F|$ and
+$\max_i n_{Fi}\le (B/b)(a_F+N^{-4\tau})$. Use this maximum for
+$r-1$ factors, and sum the remaining factor using
+$\sum_F |F|\le nD$. The power error is $O(N^{-4\tau})$ per
+normalized term. Also $\mu/(s/n)=1+O(N^{-2\tau})$.
+Thus the entropy given the domain assignment is at least
+$s(1+\log(n/s))-\Phi-O(sN^{-\alpha})$, averaging also over the
+exceptional assignments. Recovering the full assignment given
+$\mathcal X$ requires at most $(n-|\mathcal X|)\log b$ additional
+entropy in expectation, since the selected sites retain their labels.
+As $\mathbb E|\mathcal X|=s(1+O(N^{-2\tau}))$ by the marginal
+estimate, we have
+\[
+                \mathrm H(\mathcal X)\ge L_s-O(sN^{-\alpha}).
+\]
+
+All point tests are concentrated simultaneously in each scan as
+in the proof of \eqref{pat:affected}. More explicitly the affected
+intensity at a given step has bounded fixed moments up to $N^{o(1)}$,
+by that proof with fresh endpoint cost
+$D((2B/b)\mu)^{r-1}=O(d)$, and reused-block cost $O_r(B\mu/b)$
+per fixed choice pattern. The argument uses the pretrial version
+of \eqref{scan:joint}. Stop the test martingales if the affected
+intensity exceeds $N^\tau$ or cumulative trial probability exceeds
+$kN^\tau$. By a fixed sufficiently high moment and Markov these
+common stops have probability $O(N^{-\tau})$ per domain. The jumps
+are $O(N^\tau)$ and predictable variance is $O(kN^{3\tau})$.
+Freedman's inequality with deviation $kN^{-3\tau}$ has exponent
+$\Omega(kN^{-9\tau})$, sufficient for the test union. The expected
+frozen intensity at skipped sites is $O(kN^{-9})$ per domain by
+the tilted skip estimate. Hence except with polynomially small
+probability all test sums differ from their conditional initial
+intensity sums by $O(kN^{-3\tau})$ simultaneously in all domains.
+
+In particular all sizes are in $[k,k+3kN^{-2\tau}]$. Trim each to
+$k$ in fixed order. The assignment estimates and the trimming loss
+give \eqref{om:test}. Conditioning on success and trimming costs
+$O(sN^{-\alpha})$ in entropy for some possibly smaller $\alpha$.
+Indeed the second moment of the total size is $O(s^2)$ by
+\eqref{scan:joint}, so the discarded event costs this much by
+Cauchy--Schwarz and encoding its full list of labelled sites.
+On success the removed sites require $O(sN^{-2\tau}\log N)$ bits.
+Finally a fixed $j$-set must first have a common domain, of probability
+$b^{1-j}$, and then be selected. Conditioning on success costs a
+factor $1+o(1)$ and trimming cannot create a monochromatic set.
+This proves \eqref{om:law}.
+
+\paragraph{From an entropy bound to a simultaneous law on the sample.}
+For any nonnegative costs $w_J$ on sets with $1\le |J|<r$ put
+\[
+ V=\sum_J w_J p^{|J|} b^{1-|J|},\qquad
+ W(X)=\sum_{J\text{ monochromatic in }X}w_J .
+\]
+In \eqref{om:law}, $W(X)\le 2CV$ with probability at least $1/2$.
+Let $\mathcal A'$ denote that subfamily of $\mathcal A$.
+By Cauchy--Schwarz and \eqref{om:pair},
+$\log|\mathcal A|\le \frac12\log(\binom ns W_2)
+\le L_s+s e^{-c_1d}/2$.
+Encoding first whether $X\in\mathcal A'$, then its index, gives
+$\log|\mathcal A'|\ge L_s-O(s e^{-c_1d})$ by \eqref{om:law}.
+For a uniform $s$-sample the expected number of members on it is
+$|\mathcal A'|/\binom ns$ and its second moment is at most
+$W_2/\binom ns$. Thus the probability of a full colouring of cost
+at most $2CV$ is at least $\exp(-O(s e^{-c_1d}))$.
+
+For this cost ceiling let $Y$ be the minimum number of sampled
+points one must omit. Under a swap it changes by at most one since
+all costs are nonnegative and colours can be restricted. As in
+Lemma~\ref{lem:colbalanced}, concentration implies
+$\mathbb E Y=O(s e^{-c_1d/2})$. Place the independent sample on
+the same random ordering. It has more than $s$ points with
+probability at most $\exp(-\Omega((np)^{1/3}))$. On this exceptional
+event omit everything, and otherwise restrict the partial colouring.
+This gives \eqref{om:loss} after reduction of $c$, with cost at most
+$2CV$.
+
+Finally the rules satisfying \eqref{om:loss} form a nonempty compact
+convex set of conditional laws on the finite sample space. If their
+vectors of monochromatic probabilities failed to intersect the box
+of coordinatewise upper bounds $2Cp^j b^{1-j}$, separation from its
+downward closure would give nonnegative costs contradicting the
+previous paragraph. This proves Lemma~\ref{om:subsets}, completing
+the proof of Theorem~\ref{om:complete}.
+
+\subsection{A criterion stated only in hypergraph terms}
+
+The two conversions do not need the incidence structure used to
+construct the partial laws. Here is a version that takes ordinary
+hypergraph degree bounds and a partial colouring rule as inputs.
+Write $\Delta_j$ for the maximum number of edges containing a fixed
+$j$-set, independently of the notation for block parameters above.
+
+\begin{theorem}\label{om:abstract}
+Let $\mathcal H$ be any $r$-uniform hypergraph on $N$ vertices,
+$r\ge3$ fixed, $0<p<1$, $h=r-1$. Assume for fixed $\xi>0$ that
+\begin{equation}\label{om:degrees}
+ \Delta_1p^h\le A,\quad p\le N^{-\xi},\quad
+ \Delta_j p^{r-j}\le N^{-\xi}\quad(2\le j<r).
+\end{equation}
+Take an integer $1\le t\le N$ with $A/t\gg\log N$ in the sense
+$(A/t)/\log N\to\infty$, and $q=1-(1-p)^{1/t}$.
+If a random partial $b$-colouring of the independent $q$-sample
+has conditional omission probability at most $\delta$ at every
+point, then with high probability
+\begin{equation}\label{om:abstractbound}
+ \chi(\mathcal H[R_p])\le tb+
+ O_{r,\xi}\left(\left[1+A\left(\delta^h+
+                   \sqrt{\frac{\log N}{t}}\right)\right]^{1/h}\right).
+\end{equation}
+A sufficient input is a partial $b$-colouring law on each deterministic
+restriction of the $q$-sample with at most a fraction $\beta$ of
+its expected size omitted in expectation, and monochromatic
+probabilities at most $C q^j b^{1-j}$ for all prescribed $j$-sets,
+$1\le j<r$, where $C\ge1$. In this case one may take, for any $L,g>0$,
+\begin{equation}\label{om:finite}
+       \delta=\frac{g}{L+g}+\beta e^L+
+                    C^r\Delta_1(q/b)^h e^{-g}.
+\end{equation}
+The assertion about obtaining this marginal bound from the sufficient
+input is finite and does not require \eqref{om:degrees}.
+\end{theorem}
+
+\begin{proof}
+For \eqref{om:finite} repeat the random shift and separation in
+Proposition~\ref{om:weight}, using the exact gap fraction $g/(L+g)$
+and at most $\Delta_1$ charges to each heaviest vertex. The three
+terms correspond respectively to gaps, within-interval omissions
+and mixed monochromatic edges.
+
+For \eqref{om:abstractbound} take the independent copies used in
+Proposition~\ref{om:layers}. Use one fixed ordering of the $h$
+other vertices of each edge through $x$ and the same witness counts.
+It suffices to prove the capacity estimate \eqref{om:clip} with $A$
+in place of $\Lambda$. The counts there have expectations at most
+$C_r A/t$ since $tq\le 2p$ eventually. We cannot assume that
+different edges through $x$ are disjoint off $x$.
+
+For a $j$-set $J$ let $M_J$ count edges containing $J$ whose
+points outside $J$ are all in the union sample, whether or not $J$
+itself is sampled. With high probability $M_J=O_{r,\xi}(1)$
+simultaneously for $2\le j\le r$. Indeed start at $r$ and descend.
+For each fixed $J$ the probability of $l$ such edges with pairwise
+disjoint remainders is at most
+$(\Delta_j p^{r-j})^l/l!$. Choose a fixed integer
+$l>(r+2)/\xi$ and sum over $J$ at all orders $j<r$. A maximal
+disjoint family then covers every remainder by intersection, with
+at most $rl$ points in its union. Each such point $v$ accounts for
+at most $M_{J\cup\{v\}}$ remainders, proving the induction.
+
+Also every point appears in $O_\xi(1)$ copies with high probability
+by $N(tq)^l=o(1)$. On these events each contributing edge supports
+only a bounded number of index lists, and each site other than
+$x$ lies in only a bounded number of witnesses for a given $x$,
+by the bound on $M_{\{x,v\}}$. Greedy selection thus extracts
+a fixed fraction of the counted witnesses with pairwise disjoint
+sites off $x$. For either count $Y$ in \eqref{om:clip}, the expected
+number of unordered families of $k$ such disjoint witnesses is at
+most $(\mathbb E Y)^k/k!$, using independence of site memberships
+across distinct sites in all copies. This calculation is unconditional.
+Take $k=\lceil C'_r A/t\rceil$ with $C'_r$ sufficiently large.
+Then the bound is at most $2^{-k}$, which permits a union bound
+over all roots and indices. This proves the required capacity
+estimate after increasing its constant.
+
+The maximum subcollection with these capacities changes by at most
+$O_{r,\xi}(A/t)$ per copy. Its expectation is at most
+$\Delta_1(tq\delta)^h$ by distinct indices. Apply bounded differences
+with deviation $C'' A\sqrt{(\log N)/t}$ and take a union bound over
+roots. The repeated lists add $O_{r,\xi}(A/t)$ per root. The
+resulting maximum degree bound on the uncoloured set and the
+symmetric local lemma give \eqref{om:abstractbound}.
+\end{proof}
+
+In a linear block system as above one may take $A=\Lambda$ since
+$\Delta_1\le DB^h$, and $\Delta_j p^{r-j}\le(Bp)^{r-j}$ for $j\ge2$,
+$j<r$. Thus the abstract argument also recovers the palette
+completion used here. The construction of the input law in
+Lemma~\ref{om:subsets} still uses the block structure.

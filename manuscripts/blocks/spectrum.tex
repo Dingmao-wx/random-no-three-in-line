@@ -1,0 +1,270 @@
+\section{Which overlaps occur near the maximum?}\label{sec:spectrum}
+
+Two large solutions of a random optimization problem sometimes have to be either very close or very far apart. For the overlap gap in sparse random graphs see Gamarnik and Sudan \cite{GS} and the survey \cite{Gam}. Here the forbidden sets are deterministic, and we ask which fractions of agreement are possible after vertex sampling. A block can be labelled according to whether it sees the common part or the private part. The main issue is which such labellings can be realized. The vertex weights in the following criterion can be essential even when the normalized second eigenvalue tends to zero.
+
+Use the hypotheses of Theorem~\ref{thm:repeat}, allowing also the linear case. Impose regularity separately in every type: each block has size $B_j$ and every vertex has degree $D_j$ in that type. Retain $d=\log(P/m)$ from Section~\ref{sec:capacity}. Write $\langle\,\cdot\,\rangle_j$ for the uniform average on type $j$ blocks and use the normalized $L^a$ norms there. Then $\langle f(v)\rangle_j=\bar v$. Write
+\[
+ \phi(t)=\sum_j\alpha_j t^{r_j},\qquad
+                 \phi(s)=s,\quad s>0.
+\]
+The positive root is unique and stays in a compact subinterval of $(0,\infty)$. The maximum is $(s+o_{\Pr}(1))m$ by Theorem~\ref{thm:repeat}: use Jensen for the upper bound and constant profiles $(1-\epsilon)s$ for the lower bound, with the cut check following \eqref{cap:hausdorff} applied termwise.
+
+Fix any sequence $0\le a=a_N\le1$. Say the following approximation is possible if there are vertex vectors $u,v\ge0$ and a binary label $H_F$ on every block such that
+\begin{align}
+ &\log(1+\|u+v\|_\infty)=o(d),\qquad \bar u=a+o(1),\notag\\
+ &\|f(u)-H\|_{r_j,j}+\|f(v)-(1-H)\|_{r_j,j}=o(1)
+                           \qquad\text{for each } j .       \label{spec:criterion}
+\end{align}
+In particular $\langle H\rangle_j=a+o(1)$ and $\bar v=1-a+o(1)$. This test involves only the original incidence matrices. For prescribed labels and a prescribed upper bound on the weights one minimizes convex errors. No efficient search over the labels is claimed.
+
+\begin{theorem}[Attainable intersections]\label{thm:spectrum}
+In either sampling model the following are equivalent.
+\begin{enumerate}
+\item The approximation \eqref{spec:criterion} is possible.
+\item For some $\epsilon_N\to0$, with probability at least $\exp(-o(md))$ there are two legal sets in the sample, each of size within $\epsilon_N m$ of $sm$, with intersection size within $\epsilon_N m$ of $asm$.
+\item For each fixed integer $h\ge2$ and $\epsilon>0$, except with probability at most $\exp(-c_{\epsilon,h}md)$ for some $c_{\epsilon,h}>0$ and all sufficiently large $N$, there are $h$ legal sets in the sample, each of size within $\epsilon m$ of $sm$, whose pairwise intersections are one and the same set of size within $\epsilon m$ of $asm$.
+\end{enumerate}
+Sets may coincide. When $a$ stays away from one, sufficiently small errors give distinct sets.
+\end{theorem}
+
+Thus even the possibility of a pair at the exponential scale in part 2 forces a sunflower of any fixed size to first order. Part 3 implies part 2 by a diagonal choice of errors. We prove the two other implications separately.
+
+\subsection{From a pair to a block labelling}
+
+\paragraph{Marginals of one large set.}
+Work under independent sampling. An event in the uniform model gives an event in this model at a cost at most $\log(N+1)$ in the log probability. Condition on any event of probability at least $\exp(-o(md))$ and choose a legal set $X$ in the sample of size $(s+o(1))m$ on this event, with uniform error. Write $y_x=\Pr(x\in X\mid\text{event})/\mu$. We claim there exists $0\le w\le y$ with
+\begin{equation}\label{spec:marginal}
+ \overline{y-w}=o(1),\qquad \log(1+\|w\|_\infty)=o(d),\qquad
+                  \|f(w)-s\|_{r_j,j}=o(1)\quad(\text{all }j).
+\end{equation}
+
+Indeed $\Pr(X=A\mid\text{event})\le p^{|A|}\exp(o(md))$. In the proof of \eqref{cap:envelope} use $u=y$ and a fixed $J>\sup_N\phi'(s)+2$. The entropy lower bound loses $o(md)$. To ensure the activity bound, first consider $A=\{x:y_x>e^{2d}\}$. The probability of any value $S$ of $X\cap A$ is at most $p^{|S|}\exp(o(md))$ under the conditioning. Comparing its entropy lower bound with the sum of its one-bit entropy upper bounds gives
+$\overline{\mathbf1_A y(\log y-1-d)}\le o(d)$. Hence
+$(d-1)\overline{y\mathbf1_A}\le o(d)$.
+Discard $A$ entirely and write $y'$ for what remains. The activities in the envelope proof are now at most $\mu e^{(2+J)d}$. For its minimizing vector $w\le y'$ this yields
+\[
+ \phi(\bar w)+J\overline{y'-w}\le
+ \Phi(w)+J\overline{y'-w}\le
+       (1+1/d)\bar y'-d^{-1}\overline{y'\log y'}+o(1).
+\]
+The tangent at $s$ on the left forces $\overline{y'-w}=o(1)$,
+$\overline{y'\log_+ y'}=o(d)$ and $\Phi(w)-\phi(\bar w)=o(1)$.
+For $b,t\ge0$ and integral $r\ge2$,
+$b^r-t^r-rt^{r-1}(b-t)\ge |b-t|^r$, by expansion at the smaller argument. This proves the block estimates. We may discard coordinates where $y'>\exp(o(d))$ with a suitably slowly vanishing coefficient of $d$ in the exponent, losing $o(1)$ mass by the positive entropy bound. The block estimates persist since the averages decrease, their means still tend to $s$ up to $o(1)$, and their moments cannot increase. This proves \eqref{spec:marginal}.
+
+\paragraph{Encoding before conditioning.}
+Assume part 2 and select a witnessing pair on that event. Fix the two sizes and the intersection size $z$ by taking the most probable choice. If necessary trim the larger set to match the smaller one, which changes $z$ by $o(m)$, and again fix $z$. Let the common size be $k$. We now refine the event by fixing a short description of each of $X_0,Y_0,C_0=X_0\cap Y_0$.
+
+Use the clipped block nets of \eqref{cap:approx}, with the modifications of Section~\ref{sec:repeat}. For each type include, for any two elements $g,g'$ of its net, the point test
+\[
+ b_x=\frac1{D_j}\sum_{F\ni x,\ F\in\mathcal B_j}
+                          \mathbf1_{\{g_F>g'_F\}} .
+\]
+Include the constant test. The log number of tests is $O(mN^{-20\tau}\log N)$. As in \eqref{low:cell}, encode the sums of all these tests on each of the three sets to error $o(m)$, using $\lceil mN^{-5\tau}\rceil$ draws with replacement and errors $O(mN^{-\tau})$. Indeed the tests lie in $[0,1]$, so Hoeffding's bound permits simultaneous approximation. Encode the empty set separately. The log number of codes is $o(m)$. Keep a most probable code triple. The resulting event still has probability at least $\exp(-o(md))$. Let $y_X,y_Y,y_C$ denote the three conditional marginal vectors in units of $\mu$. In every encoded pair the test sums divided by $m$ differ from the corresponding $\overline{by}$ by $o(1)$ uniformly.
+
+Apply \eqref{spec:marginal} to obtain $w_X,w_Y$. Put
+\[
+            w_C=\min(y_C,w_X),\qquad
+            h_F=\min(s,f_F(w_C)).
+\]
+Since $y_C\le y_X$, the mean lost in passing to $w_C$ is $o(1)$. Hence
+$\langle h\rangle_j=z/m+o(1)$, using $f(w_C)\le f(w_X)$.
+
+\paragraph{The common part in the entropy bound.}
+Let $W_0$ be the number of distinct ordered pairs in this code triple satisfying the size and legality conditions. Then $W_0p^{2k-z}\ge\exp(-o(md))$. We show
+\begin{equation}\label{spec:pair}
+ \log(W_0p^{2k-z})
+ \le (2k-z)d-md\left(2\phi(s)-\sum_j\alpha_j
+                            \langle h^{r_j}\rangle_j\right)+o(md).
+\end{equation}
+Here $h$ was obtained from the conditional choice, which need not be uniform over these pairs.
+
+Take the maximizing deletion layer of \eqref{cap:price} with a sufficiently large fixed $J_1$. The case $K<k/2$ is excluded by its crude bound. Use \eqref{cap:approx}--\eqref{cap:cond} for the displayed tests and the same groups $X,Y,C$, with the errors for repeated pairs from Section~\ref{sec:repeat}. These estimates use sparsity from the maximizing layer and the size of the test family, without any assumption about the law used to choose the code. With $t=2k-z-K$, at each good time and for $A'=X,Y,C$ one has
+\begin{equation}\label{spec:profile}
+           \langle | f_{i,A'}- f(w_{A'}) |\rangle_j
+                          \le 2t/m+o(1).
+\end{equation}
+In fact the two profiles have net approximants with mean absolute errors $o(1)$. For the deterministic one use the spectral complement bound at order zero, since $\|w_{A'}\|_\infty=e^{o(d)}$ and $d=o(\log N)$. Use the sign of the difference of the approximants in both orders. For the corresponding test $b$ the signed sum over a block subset is a difference of normalized point averages. By \eqref{cap:cond}, extension to an encoded pair and the marginal trimming, its absolute value is at most $t/m+o(1)$. This proves \eqref{spec:profile}.
+
+Use the three product expansions \eqref{cap:product} together. In any product let the $r=r_j$ nonnegative factors be $x_b,y_b,c_b$ with $c_b\le\min(x_b,y_b)$ for each position. Then
+$\prod x_b+\prod y_b-\prod c_b$ can only decrease if every factor is clipped above at $s$. Indeed the expression is increasing in each of $c_b,x_b-c_b,y_b-c_b$ separately, and clipping decreases all three. On the clipped box each product is Lipschitz with constant $s^{r-1}$ in the sum norm. By \eqref{spec:profile} the block average of the combined product is therefore at least
+\[
+                     2s^r-\langle h^r\rangle_j-O(t/m)-o(1).
+\]
+The constant on $t/m$ is independent of $J_1$. Summing with the weights used for \eqref{cap:charge}, including the error \eqref{rep:double} where necessary, bounds the divergence sum below by
+$md(2\phi(s)-\sum_j\alpha_j\langle h^{r_j}\rangle_j)-O(dt)-o(md)$.
+Finally the entropy before subtracting this sum, including $K\log p$, is at most $K\log(3eP/K)=Kd+O(m)$ by the uniform bound on the first coloured point and Stirling. In \eqref{cap:price} use $\log(P/k)=d+O(1)$ and absorb $O(dt)$ by the deletion price. This proves \eqref{spec:pair}.
+
+Since $\sum_j\alpha_j s^{r_j-1}=1$, comparison with the lower bound on $W_0p^{2k-z}$ gives
+\[
+          \sum_j\alpha_j\langle h(s^{r_j-1}-h^{r_j-1})\rangle_j=o(1).
+\]
+Every summand is nonnegative and all $\alpha_j$ are bounded away from zero. Consequently $h/s$ differs from $H=\mathbf1_{\{h>s/2\}}$ by $o(1)$ in each indicated norm. The excess of $f(w_C)$ over $s$ is bounded by that of $f(w_X)$. Taking $u=w_C/s$ and $v=(w_X-w_C)/s$ proves \eqref{spec:criterion}.
+
+\subsection{Realizing a common core}
+
+Suppose \eqref{spec:criterion} holds. We may assume the supports of $u,v$ are disjoint. Indeed
+$\overline{\min(u,v)}\le\langle\min(f(u),f(v))\rangle_j=o(1)$.
+At each vertex discard the smaller entry, breaking ties arbitrarily. The decrease of each block profile has mean $o(1)$ and is bounded by $f(u+v)$, which tends to one in the indicated norms. Splitting at two shows that the changes are $o(1)$ in those norms as well. Put $A=\{x:u_x>0\}$.
+
+Fix an integer $h\ge2$ and a small constant $\rho\in(0,1/2)$. Take
+\[
+ p'=p e^{-\rho d},\quad d'=(1-\rho)d,\quad
+ \alpha'_j=\alpha_j/(1-\rho),\qquad
+                    \sum_j\alpha'_j b^{r_j-1}=1,\quad b>0 .
+\]
+Thus $b=s+O(\rho)$. Use primes on the cost and tangent functions of Section~\ref{sec:capacity} at this rate. We keep the scale $m$.
+
+\paragraph{One solution with a prescribed core.}
+The vector $b(u+v)$ is within $o(1)$ in normalized $\ell^1$ of the region \eqref{cap:region} at rate $p'$. To see this write $w=u+v$ and put
+\[
+ E_x=\sum_j\frac{\alpha'_j b^{r_j-1}}{D_j}
+                    \sum_{F\in\mathcal B_j:\ x\in F} f_F(w)^{r_j-1}.
+\]
+Then $\overline{w|E-1|}=o(1)$ by H\"older's inequality and \eqref{spec:criterion}. Discard the coordinates with $E_x>1+\delta$, with $\delta\downarrow0$ sufficiently slowly, losing $o(1)$ in mean. Scale the remaining $bw$ by $1-2\delta$. For any subvector $y$ of the result,
+\[
+ \Phi'(y)\le (1-2\delta)^2\overline{yE}
+           \le (1-2\delta)^2(1+\delta)\bar y
+           \le \overline{y(1-(d')^{-1}\log y)} ,
+\]
+where $\delta$ dominates $\log(1+b\|w\|_\infty)/d'$. This proves the assertion.
+
+Write $g_F=bH_F$, and let $L'$ and $U'$ be the linear coefficient vector and intercept from \eqref{cap:dual} evaluated at $g$ and the new rate. They are bounded uniformly. In particular
+\begin{equation}\label{spec:tangent}
+ \overline{bu L'}-U'
+       =\sum_j\alpha'_j b^{r_j}\langle H\rangle_j+o(1)=ba+o(1).
+\end{equation}
+Use Theorem~\ref{thm:repeat} for the three scores $1,\mathbf1_A,\mathbf1_A L'$ with a constant rescaling if necessary. By taking the score tolerance to zero sufficiently slowly, with probability tending to one the $p'$ sample contains a legal $X$ with
+\begin{equation}\label{spec:one}
+ |X|=bm+o(m),\quad |X\cap A|=bam+o(m),\quad
+          \sum_{x\in X\cap A}L'_x=m(U'+ba)+o(m).
+\end{equation}
+Use deterministic error tolerances in these conditions.
+
+\paragraph{The number of choices on the shared side.}
+Let $R_A$ be the sample on $A$ at rate $p'$ and $D(R_A)$ count all legal $C\subseteq R_A$ satisfying the last two conditions in \eqref{spec:one}. We claim
+\begin{equation}\label{spec:core}
+                         \mathbb E D(R_A)\le\exp(o(md)).
+\end{equation}
+Apply \eqref{cap:gibbs} to activities $\mu\exp(d'L'_x)$ on $A$ and zero outside. Using $\Phi'(y)\ge\overline{yL'}-U'$ gives $\log Z\le m+md'U'+o(md)$ since $t(1-\log t)\le1$. Each admissible core has inclusion probability $(p')^{|C|}$, whose ratio to its activity weight is
+\[
+               \exp\left(d'\left(|C|-\sum_{x\in C}L'_x\right)\right)
+                           =\exp(-md'U'+o(md)).
+\]
+This proves \eqref{spec:core}. The use of the smaller rate in both the profile and the core count is essential here.
+
+\paragraph{Several completions and amplification.}
+Sample $R_A$ once and take $h$ independent $p'$ samples on $A^c$, independent also of $R_A$. Choose deterministically one solution of \eqref{spec:one} for each completion when available. Conditional on $R_A$, denote by $q_C$ the probability of choosing core $C$. With probability tending to one over $R_A$,
+$\sum_C q_C\ge1/2$ and $D(R_A)\le\exp(o(md))$, by \eqref{spec:one} and Markov's inequality with a slowly growing multiplier. On this event
+\begin{equation}\label{spec:power}
+          \sum_C q_C^h\ge 2^{-h}D(R_A)^{1-h}=\exp(-o(md)).
+\end{equation}
+The left side is the probability that all choices succeed with the same core. For each two private samples their intersection has mean at most $Np^2=mN^{-\Omega(1)}$ by \eqref{rep:room}. For any fixed $\gamma>0$, the probability that their intersection exceeds $\gamma m$ is at most $\exp(-\Omega_\gamma(m\log N))$ by the binomial tail bound. Since $d=o(\log N)$, we may exclude all such events in \eqref{spec:power}. Delete all points occurring in more than one private sample from the chosen sets, losing at most $(h-1)\gamma m$ per set. The remaining pairwise intersections are exactly the chosen core.
+
+The union sample has independent coordinates with rates $p'$ on $A$ and $1-(1-p')^h\le hp'$ elsewhere. Thus at uniform independent rate $hp'$ the event that such sets exist has probability at least $\exp(-o(md))$ by monotonicity. Apply Lemma~\ref{lem:coupling} to this event and failure of part 3 at $p$. Intersecting all $h$ sets with the new sample preserves equality of their pairwise intersections. If at most $\gamma m$ sites are lost, all errors are within $\epsilon m$, provided $\rho$ and then $\gamma$ were chosen sufficiently small in terms of $\epsilon,h$. The log odds difference is at least $\rho d-\log h$, so the failure probability is at most
+\[
+                      \exp(-\gamma m(\rho d-\log h)+o(md)).
+\]
+Conditioning on the integer mean gives the uniform model. This proves Theorem~\ref{thm:spectrum}.
+
+\subsection{The spectral scale of the overlap gap}
+
+For a type $j$ let $A_j$ be its incidence matrix, and let $\lambda_*(j)$ be the largest eigenvalue of $A_j A_j^\top/(B_jD_j)$ on the orthogonal complement of the constants. Put $s_d>0$ for the solution of
+\[
+              \phi(s_d)=s_d[1+(1-\log s_d)/d].
+\]
+It is unique by division by $s_d$, and $s_d=s+O(1/d)$.
+
+Fix $0<\epsilon<1/2$ and put
+\[
+ Z_\epsilon=\max\big\{\min(|X|,|Y|): X,Y\text{ legal in the sample},
+                 \ \epsilon sm\le |X\cap Y|\le(1-\epsilon)sm\big\},
+\]
+using zero if the family is empty.
+
+\begin{corollary}[Width of the gap]\label{cor:specgap}
+For any one type let $\lambda_*=\lambda_*(j)\le 1-c$ for some fixed $c>0$ and set $R=\min(d,\log(1/\lambda_*))$, taking $R=d$ at zero. There are constants $\delta,c'>0$ such that in either sampling model
+\begin{equation}\label{spec:width}
+           \Pr(Z_\epsilon\ge s_dm-\delta mR/d)\le \exp(-c'mR).
+\end{equation}
+If $R\to\infty$ and $R=o(d)$, one can take
+$\delta=(1-\eta)s/(\phi'(s)-1)$ for any fixed $0<\eta<1$, with $c'$ depending also on $\eta$. Here $\phi'$ denotes the derivative.
+\end{corollary}
+
+\begin{proof}
+For the first assertion argue by contradiction, taking a subsequence with $\delta\to0$ and log probability $-o(mR)$. For the second assertion assume its specified $\delta$ and take a subsequence with the same log probability. In either case we may trim both sets to size $k=\lceil s_dm-\delta mR/d\rceil$ preserving the intersection, since $k/m=s+o(1)$. Condition on the intersection size and codes as in the proof of Theorem~\ref{thm:spectrum}, at cost $o(m)$. This yields the certificate there, with $a=z/(sm)\in[\epsilon,1-\epsilon]$. We also keep track of the entropy of the marginal $y$ of the first set.
+
+The entropy loss after conditioning is $o(mR)$, so discarding $y>e^{2d}$ costs $o(R/d)$ in mean. Thus $t=\bar y'=s_d-\delta R/d+o(R/d)$. In the envelope argument the additive error is $o(R/d)$, giving
+\begin{equation}\label{spec:budget}
+ \phi(t)+(J-\phi'(t))\overline{y'-w}
+       +d^{-1}\overline{y'\log(y'/t)}
+       \le t[1+(1-\log t)/d]+o(R/d).
+\end{equation}
+Here $w$ is taken before the last trimming in \eqref{spec:marginal}. Expansion at $s_d$ gives
+\begin{equation}\label{spec:entropy}
+        \overline{y'\log(y'/t)}
+                  \le (\phi'(s)-1)\delta R+o(R)
+\end{equation}
+since $\delta R/d=o(1)$ and the derivatives are uniformly bounded near $s$.
+
+Pass to a subsequence with $R$ bounded or tending to infinity. If bounded, only the first assertion is under consideration and $\delta\to0$. Pinsker's inequality gives $\overline{|y'-t|}=o(1)$. Thus $\overline{|u+v-1|}=o(1)$ for the certificate, since $s(u+v)$ is the trimmed first marginal. Replacing $u$ by $\tilde u=\min(1,u)$ loses $o(1)$ in mean. Its block averages still approximate $H$ in $L^1$ and hence in $L^2$ by boundedness. Their variance is $a(1-a)+o(1)$, whereas the spectral bound gives at most $(1-c)(a(1-a)+o(1))$ since $0\le\tilde u\le1$. This is impossible.
+
+Suppose now $R\to\infty$. Let $b_x$ be the fraction of blocks of the specified type incident to $x$ with $H_F=1$. Write $\pi=\langle H\rangle_j=a+o(1)$. By applying the adjoint of the block averaging operator to $H-\pi$ we have
+\[
+ \overline{(b-\pi)^2}\le\lambda_*\pi(1-\pi),\qquad
+ D=\{x:|b_x-\pi|\ge\epsilon/3\},\qquad
+                       |D|/N\le C_\epsilon e^{-R}.
+\]
+The two approximations in \eqref{spec:criterion} give
+$\overline{u(1-b)+vb}=o(1)$ by incidence averaging. Off $D$, both $b$ and $1-b$ are bounded below. Hence $\overline{y'\mathbf1_D}=t-o(1)$ since the trimming cost was $o(1)$ in mean. The log-sum inequality on $D$ and its complement now gives
+\[
+ \overline{y'\log(y'/t)}
+ \ge \overline{y'\mathbf1_D}\log(N/|D|)-t\log2
+ \ge (s-o(1))R .
+\]
+This contradicts \eqref{spec:entropy} in both cases. Failure of uniform positive constants would give precisely the subsequences used above, by taking the missing constants successively equal to $1/l$ with $l\to\infty$.
+\end{proof}
+
+For the quadratic graphs of Corollary~\ref{cor:quadratics}, the normalized incidence product has nonconstant eigenvalues at most $1/q$. Indeed its diagonal entries are $1/q$, entries between distinct abscissas are $1/q^2$, and other entries vanish. Thus $R=d$ even with all the permitted repeated pairs.
+
+\begin{proposition}[Sharpness for a vanishing second eigenvalue]\label{prop:specflat}
+For any $d_0\to\infty$ with $d_0=o(\log q)$ along primes and any $R_0\to\infty$ with $R_0=o(d_0)$, there are regular linear systems with $r=3$, $d=d_0+o(1)$ and $R=R_0+o(1)$ in which, in either model,
+\begin{equation}\label{spec:sharp}
+ M-Z_\epsilon=\left(\frac{s}{2}+o_{\Pr}(1)\right)\frac{mR}{d}.
+\end{equation}
+Every intersection fraction is attainable to first order. The coefficient in Corollary~\ref{cor:specgap} is sharp here since $\phi'(s)=3$.
+\end{proposition}
+
+\begin{proof}
+Let $N=q^3$, $B=D=q$, $r=3$, $m=q^{3/2}\sqrt{d_0}$ and $P=\lfloor m e^{d_0}\rfloor$, so $d=d_0+o(1)$. Fix $E\subseteq\mathbb F_q$ of size $\lfloor q e^{-R_0}\rfloor$. Write $\nu=|E|/q$. Put $g(x)=0$ on $E$ and $g(x)=x^2$ off $E$. Use all blocks
+\[
+          \{(x,tx+b,i+t g(x)):x\in\mathbb F_q\},
+                     \qquad t,b,i\in\mathbb F_q .
+\]
+There are $q$ blocks through each point, one for each slope, and different abscissas determine the slope, proving linearity. The scale in \eqref{cap:scale} is $D(mB/N)^2=d_0$.
+
+To compute the nonconstant eigenvalues, use the normalized incidence product on blocks, which has the same nonzero spectrum. From $(t,b,i)$ it chooses uniform $x,t'$ independently and moves to
+$(t',b+(t-t')x,i+(t-t')g(x))$.
+In the Fourier mode $\exp(2\pi\mathrm i(\alpha b+\beta i)/q)$ the resulting matrix on slopes is the average over $x$ of projections onto the characters of frequency $\alpha x+\beta g(x)$. Thus its eigenvalues are the proportions of $x$ giving each frequency. In the zero mode only the constant survives. For a nonzero mode each value occurs at most $|E|+2$ times by the quadratic bound off $E$. The mode $(0,1)$ attains at least $\nu$, giving
+\[
+                         \nu\le\lambda_*\le\nu+2/q.
+\]
+
+For any $I\subseteq\mathbb F_q$ take
+\[
+ u(x,y,z)=\nu^{-1}\mathbf1_E(x)\mathbf1_I(z),\qquad
+ v(x,y,z)=\nu^{-1}\mathbf1_E(x)\mathbf1_{I^c}(z).
+\]
+The two block averages are exactly $\mathbf1_I(i)$ and its complement, and $\log(1+\nu^{-1})=o(d)$. Take $|I|=\lfloor a_N q\rfloor$. This proves \eqref{spec:criterion}.
+
+For the quantitative assertion, the parameter called $d$ in Theorem~\ref{thm:main} is here $\log(P/q^{3/2})=d+\tfrac12\log d_0$. The positive first moment root there is exactly $s_dm$, since $A_{tm}=d_0t^2/6$. Thus $M=s_dm+o_{\Pr}(m/d)$ and \eqref{spec:width} gives the lower bound on $M-Z_\epsilon$.
+
+For the reverse inequality restrict to $x\in E$. The remaining constraints act separately on the $q$ layers of constant last coordinate. Each layer is a regular linear system on $q|E|$ points with block size $|E|=q^{1-o(1)}$, degree $q$ and $m_0=\sqrt q$ in the notation of Theorem~\ref{thm:main}. In independent sampling colour each sampled point independently with one of two equally likely colours. Each layer and colour has independent rate $p/2$ and expected population $\nu P/(2q)$. Its positive first moment root is $t_*m/q$ where
+\[
+              d_0t_*^2/6=d+\log(\nu/2)+1-\log t_* .
+\]
+The same equation holds for $s_d$ with $\log(\nu/2)$ omitted. Subtraction gives
+$s_d-t_*=(s/2+o(1))R/d$, since $t_*,s_d=s+o(1)$ and $d_0s^2/6=d$. The new log population relative to $\sqrt q$ is $d+\tfrac12\log d_0+\log(\nu/2)\sim d$. By Theorem~\ref{thm:main} all $2q$ maxima are within $o(m/(qd))$ of $t_*m/q$ except with probability $\exp(-q^{\Omega(1)})$. Indeed the theorem's radius and the deterministic displacement of its centre from the first moment root are both of this smaller order. This tail survives conditioning on total sample size $P$.
+
+Trim all chosen maxima to the same size, their minimum. Use the first colour in every layer for one solution. For the other use that same set on the layers indexed by $I$ and the second colour on all other layers. Their intersection fraction relative to their common size is exactly $|I|/q$. Taking $|I|=\lfloor q/2\rfloor$ gives the required upper bound on $M-Z_\epsilon$ and proves \eqref{spec:sharp}.
+\end{proof}

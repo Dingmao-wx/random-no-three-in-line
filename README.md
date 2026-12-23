@@ -1,3 +1,43 @@
+# Random grids and hypergraph restrictions
+
+Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
+
+## Main drafts
+
+| Working manuscript | Pages | Files |
+|---|---:|---|
+| [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
+| [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 71 | [Source](manuscripts/boundary/) |
+| [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
+| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 66 | [Source](manuscripts/grid/) |
+| [Extremal sets in random restrictions of block systems](manuscripts/blocks/blocks.pdf) | 119 | [Source](manuscripts/blocks/) |
+| [Colouring random restrictions of triple systems with small codegrees](manuscripts/triples/triples.pdf) | 21 | [Source](manuscripts/triples/) |
+
+## Related notes and focused editions
+
+These files share results and proofs with the main drafts and with one another. The colouring and completion notes extract parts of the block systems manuscript. The detection note overlaps the transfer draft.
+
+| Working manuscript | Pages | Files |
+|---|---:|---|
+| [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
+| [Detecting planted hyperedges at fixed sample size](manuscripts/detection/detection.pdf) | 18 | [Source](manuscripts/detection/) |
+| [Colouring and sunflower packings in random restrictions of block systems](manuscripts/colouring/colouring.pdf) | 21 | [Source](manuscripts/colouring/) |
+| [Completing partial hypergraph colourings on random vertex sets](manuscripts/completion-note/completion-note.pdf) | 7 | [Source](manuscripts/completion-note/) |
+| [Chromatic transitions in random grids and linear block systems](manuscripts/extremes/extremes.pdf) | 36 | [Source](manuscripts/extremes/) |
+
+Each folder contains the PDF and its LaTeX sources. Run pdfLaTeX in that folder on the file with the same stem as the PDF, repeating to resolve references. The accompanying Python checks concern finite examples. They do not certify asymptotic proofs. For conditioning, the current version is revision 2. Run the following from the repository root.
+
+```sh
+cd manuscripts/conditioning-v2
+python -B check_revision.py
+python -B check_conditioning.py
+python -B grid_smoke.py
+```
+
+AI assistance included mathematical exploration, proof drafting, writing and code. The collection has not undergone independent peer review. The Lean record below concerns the original counting and overlap manuscript. It does not certify the full set of later manuscripts.
+
+---
+
 # Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

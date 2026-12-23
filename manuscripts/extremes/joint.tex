@@ -1,0 +1,295 @@
+\subsection{Counting several colourings on one support}
+
+We prove a bound for any fixed number $h$ of colourings. Here $h$
+counts labels per site, and capacity remains two. Let $\mathcal S$
+contain $\mathcal T$ and any additional deterministic tests of
+absolute value at most one, with $\log|\mathcal S|\le2nH_0^{-1/3}$.
+Write $A\ge1$ for a uniform bound on all tests. For a labelling
+$\lambda:X\to[b]^h$ of $s$ distinct sites put
+\[
+ \Delta(\lambda)=\sum_{z\in[b]^h}\max_{f\in\mathcal S}
+ \left|s^{-1}\sum_{x\in X:\lambda(x)=z}f(x)-b^{-h}U(f)\right|.
+\]
+Use the same definition for a single coordinate $\lambda_j$
+with $h=1$. Put $\psi(x)=(NL)^{-1}\sum_{F\ni x}|F|^2$,
+using only middle blocks. In this subsection $s=P+O(b)$
+and $k=s/b$ need not be integral.
+
+\begin{lemma}[Joint count]\label{joint}
+Assume \eqref{slack}. Count all $h$-tuples on a common $s$-set
+with no middle triple monochromatic in any coordinate, subject to
+$\Delta(\lambda)\ge v$ and the following restrictions:
+\begin{itemize}
+\item for $h=1$ only require $|s^{-1}\sum_{x\in X}\psi(x)-U(\psi)|\le D$,
+\item for $h\ge2$ require $\Delta(\lambda_j)\le D$ for every $j$.
+\end{itemize}
+For $0\le v\le 2A$ and $0\le D\le1$ their total number $\mathcal N_h$
+over all supports satisfies, for some $c,\kappa>0$,
+\begin{equation}\label{jointbound}
+ \log\mathcal N_h\le\log\binom Ns+hs\log b-h\Phi
+           -\kappa s v^2+O\big(s(\ell D+L^{-c})\big).
+\end{equation}
+The constants may depend on $h$ and the bounds in Section~\ref{almost}.
+An empty family has logarithmic size $-\infty$.
+\end{lemma}
+\begin{proof}
+We first fix the approximate distribution of each label vector,
+then choose a layer on which individual sites have small conditional
+probabilities.
+\paragraph{Coding and deletion.}
+Put $R_0=100+10h(B+2)$. Partition the family into classes
+by recording the size of each cell $z$ and a list of
+$\lceil nH_0^{-1/5}\rceil$ sites in it, with replacement, approximating
+every test average on that cell to $L^{-R_0}/2$. Empty cells use
+empty lists. Such a list exists by bounded independent sampling,
+since $nH_0^{-1/5}L^{-2R_0}\gg\log|\mathcal S|$.
+Fix one choice per object. The logarithm of the number of codes
+is $O(b^h nH_0^{-1/5} L)=O(sL^{-20})$. Within a code all test
+sums on each cell agree up to $sL^{-R_0}$.
+
+Fix a nonempty code of size $W_0$. Close it under deletions
+retaining labels and counting each resulting object once.
+Over layers specified by the vector of remaining cell sizes,
+with total size $m$ and count $W$, maximize
+\[
+       \log W-m\log(N/s)+J_0m\ell
+\]
+for a sufficiently large fixed $J_0$. With $t=s-m$ we obtain
+$\log W_0\le\log W+t\log(N/s)-J_0t\ell$.
+If $m<s/2$, use $W\le\binom Nm b^{hm}$ and
+$m\log(es/m)\le s$ (with value zero at zero).
+This suffices since $\Phi=O(s\ell)$ and $v\le2A$.
+Otherwise take a uniform object in the maximizing layer and order
+its sites uniformly. Each distinct ordered outcome has probability
+$1/(Wm!)$, irrespective of the number of original extensions.
+
+Let $r_i$ be the conditional law of the next labelled site after
+$i$ reveals, $p_i$ its site marginal, $I=D_{\rm KL}(r_0\Vert
+U\otimes{\rm Unif}([b]^h))$ and $d_i=\E D_{\rm KL}(r_{i+1}\Vert r_i)$.
+Conditional exchangeability makes $r_i$ a martingale. The entropy
+chain rule as in Lemma~\ref{ent} gives $\sum d_i\le\log(Nb^h)$ and
+\[
+ \log(Wm!)=m\log(Nb^h)-mI-\sum_{i=0}^{m-2}(m-1-i)d_i .
+\]
+Using $\log(s!/m!)\le t\log s$ and
+$\log\binom Ns=s\log N-\log(s!)+O(s^2/N)$ yields
+\begin{equation}\label{doublechain}
+ \log W_0\le\log\binom Ns+hs\log b-J_0t\ell-mI
+       -\sum_{i=0}^{m-2}(m-1-i)d_i+O(s^2/N).
+\end{equation}
+
+The expected largest site atom of $p_{m-1}$ is at most
+$b^h s e^{J_0\ell}/(mN)$. Indeed for each possible missing cell
+the previous layer has at most $Ws e^{J_0\ell}/N$ objects by
+maximality. Each ordered prefix determines the missing label
+vector and any specified last site then gives at most one completion.
+Multiply the prefix count by $(m-1)!/(Wm!)$.
+By convexity the expectation at earlier times is no larger.
+For $C_2=J_0+100+h(B+2)$ we may therefore use
+$G_i=\{\|p_{i-1}\|_\infty\le L^{C_2}/N\}$ with
+$\Pr(G_i^c)=O(L^{-90})$.
+
+\paragraph{One anchor for each exclusion.}
+On a middle block $F$ write $D_F(r)$ for the mass under $r^{\otimes3}$
+of three labels on $F$ agreeing in at least one coordinate,
+allowing repeated sites. For $1\le i\le m-2$, $r=r_{i-1}$ and
+$\eta=L^{-10}$, we claim
+\begin{equation}\label{anchor2}
+ d_i\ge i(1-\eta)^2\E\left[\mathbf1_{G_i}\sum_F D_F(r)\right]
+       -O\left(\frac{i L^{3C_2+B+2}}{NH_0}
+              +\frac{i L^{C_2+20}}{nH_0}d_{i-1}\right).
+\end{equation}
+Given the first $i$ reveals, let $y,z$ denote candidates on
+distinct sites, with next-site law $r_i$. Count the ordered pair
+only if its unique middle block contains exactly one revealed
+site and the labels of that site, $y,z$ agree in some coordinate.
+Revealing $y$ excludes $z$, so the expected divergence is at least
+the sum of $r_i(y)r_i(z)$ on these pairs. This uses the nonnegative
+summands with function $t\log t-t+1$ at zero. Each pair contributes
+only once even with several matching coordinates.
+
+The unique earlier site has each of the $i$ positions equally
+often in expectation, since $r_i$ depends only on the unordered
+prefix. First apply this symmetry to the unfiltered sum.
+Taking the anchor last, condition on the first $i-1$ reveals and
+write $s_x$ for the prediction after the next labelled site $x$.
+The resulting lower bound is $i$ times the expected sum of
+$r(x)s_x(y)s_x(z)$ over eligible ordered triples on distinct
+sites whose block misses the first $i-1$ sites. Only now impose
+$G_i$ and discard pairs $(x,y)$ or $(x,z)$ for which
+$|s_x(y)/r(y)-1|>\eta$ or the analogous inequality for $z$,
+using only positive $r$-atoms. The expected $r\otimes r$-mass
+of bad pairs is $O(\eta^{-2}d_{i-1})$ as in Lemma~\ref{ent}.
+
+On $G_i$ a middle block has mass $O(L^{C_2}/(nH_0))$.
+Each bad pair on distinct sites lies in at most one such block,
+giving the second error of \eqref{anchor2}. Repeated sites cost
+at most $3L^{C_2}N^{-1}\sum_F p_{i-1}(F)^2
+=O(L^{2C_2}/(NH_0))$, since
+$\sum_F |F|p_{i-1}(F)=O(N/H_0)$.
+Blocks through old sites cost at most
+\[
+ s\frac{L^{3C_2}}{N^3}\max_x\sum_{F\ni x}|F|^3
+       =O\left(\frac{L^{3C_2+B+2}}{NH_0}\right)
+\]
+by \eqref{middle}. These estimates give \eqref{anchor2}.
+When multiplied by $m-1-i$ and summed, the two errors are
+$s$ times negligible quantities, using $\sum d_i\le\log(Nb^h)$.
+
+\paragraph{Prediction errors and the initial divergence.}
+For $h\ge2$ let $H$ range over all cells and all single-coordinate
+classes. Write $r^H$ for the site submeasure of $r$ in $H$,
+and $t_H$ for the number deleted there, fixed on the layer.
+Use $v^H=(k/m)U$ for a coordinate class and $v^H=r_0^H$ for
+a cell. For $m-i+1\ge s L^{-10}$,
+\begin{equation}\label{testprediction}
+ \E\left[\mathbf1_{G_i}\sum_H\|r^H-v^H\|_*\right]
+              \le C_3(t/m+D+L^{-30}).
+\end{equation}
+Conditional on the unordered object the remaining points are a
+uniform subset. Simultaneously for all $H,f$, averages of
+$f\mathbf1_H$ over this subset differ from averages over the
+object by at most $L^{-R_0}$ except with negligible probability.
+Exposing the subset in order and coupling two choices by a
+transposition gives exponent $\Omega((m-i+1)L^{-2R_0})$, which
+allows the union bound. For a coordinate class the full object
+average differs from its target by at most
+$(At_H+sD_H)/m$, where $D_H$ is the corresponding term in
+$\Delta(\lambda_j)$ of any one original extension. Use the same
+extension for every class, so $\sum D_H\le hD$.
+For cells, comparing two extensions bounds the diameter of the
+object averages by $(2At_H+sL^{-R_0})/m$, also bounding deviation
+from their mean $r_0^H(f)$. Taking conditional expectations given
+the prefix yields $r^H(f)$ on the left. Convexity permits taking
+the sum of the maximum errors inside this expectation.
+Apply Lemma~\ref{tests} on $G_i$ (the bound for $p_0$ is
+deterministic), and use $\sum_H t_H=(h+1)t$. The constant $C_3$
+is independent of $J_0$.
+
+For every $h$, compare $r_0$ to a fixed original member of the code.
+Summing the cell errors from deletion, normalization and coding gives
+\[
+ v\le A\|r_0-U\otimes{\rm Unif}([b]^h)\|_1
+               +2At/s+b^h L^{-R_0}
+ \le A\sqrt{2I}+2At/s+b^h L^{-R_0}.
+\]
+Indeed changing an empirical probability measure by $t$ deletions
+costs $2t/s$ in $\ell^1$. The last step is Pinsker's inequality.
+Consequently $m I\ge c_0s v^2-O(t+sL^{-20})$ for a fixed $c_0>0$.
+
+\paragraph{Single-coordinate contribution.}
+Put $u=k/(mN)$ and $u_F=u|F|$. For $h=1$ the cubic is the sum
+of the cubics of the colour masses. Its tangent lower bound is
+$b u_F^3+3u_F^2(r(F)-bu_F)$.
+The sum of the linear corrections is
+$3u^2 NL(r(\psi)-(s/m)U(\psi))$. Without the indicator its
+expectation is bounded below by $-O(u^2 NL(D+t/m))$,
+since $\E r=r_0$ and at most $t$ sites were deleted from each
+extension. Restriction to $G_i$ costs $O(u^2 NL\,L^{-90})$
+since $\psi$ is bounded.
+
+For $h\ge2$, on each piece $D'$ first cap each cell mass by
+$r_0^z(D')$. Then in each coordinate successively reduce each
+colour mass to at most $u|D'|$, decreasing cell masses fractionally
+as necessary. The total removed from a block is at most
+\[
+ e_F'=\sum_{D'\text{ piece of }F}\sum_H|r^H(D')-v^H(D')|.
+\]
+The union cubic has nonnegative coefficients in the cell masses,
+so it suffices to bound it on this reduced table. The sum of the
+single-coordinate cubics there is at least
+$hb u_F^3-3(h+1)u_F^2 e_F'$ by the tangent bound. Indeed the sum
+of deficits from $u_F$ in all coordinate classes is at most
+$e_F'$ before reduction in absolute discrepancies, and removing
+one unit increases the sum of deficits by at most $h$.
+
+\paragraph{Charging a simultaneous match just once.}
+Only $h\ge2$ needs a correction. At a site $x$ use the conditional
+label law under $r_0$. For $j=2,\ldots,h$ call a label vector $z$
+heavy at step $j$ if for some $l<j$,
+\[
+ \Pr_{r_0}(Z_j=z_j\mid x,Z_l=z_l)\ge b^{-\gamma},
+                   \qquad \gamma=\alpha/8 .
+\]
+A zero denominator contributes no labels. Given $x$ and all
+earlier labels, at most $(j-1)b^\gamma$ values of $Z_j$ are
+on this list. Write $\sigma_j$ for the $r_0$-probability of
+membership. Comparing each conditional law with the uniform law
+by exponential tilting with parameter $(1-2\gamma)\log b$ gives
+\begin{equation}\label{listkl}
+ I\ge (1-2\gamma)\log b\sum_{j=2}^h \sigma_j-O_h(b^{-\gamma}).
+\end{equation}
+Indeed for a list $A'$ and law $\nu$, subtract the divergence
+from the tilted law to obtain the lower bound
+$\theta\nu(A')-\log(1+(e^\theta-1)|A'|/b)$.
+Apply the chain rule including the nonnegative site divergence.
+
+Realize each reduced cell mass on each piece as a submeasure of
+the initial cell measure there. This is possible by the first cap.
+The realization can depend on the block. The union cubic counts
+a triple at the first matching coordinate, so at step $j$ subtract
+only the mass matching there and at some earlier step.
+If all three labels are heavy at $j$, ignore the earlier matches.
+For each value of $Z_j$ the heavy masses on pieces satisfy
+\eqref{charge}, using the corresponding initial heavy submeasure.
+Thus the total of these corrections over blocks and colours at
+step $j$ is bounded by
+\begin{equation}\label{heavyjoint}
+             u^2(6\mathfrak d+O(NL/J+N/H_0))\sigma_j
+\end{equation}
+by \eqref{flat} and \eqref{middle}. In particular no factor
+$j-1$ multiplies the leading term.
+
+Otherwise choose one light position and an earlier match $l<j$.
+Write $a_{yz}$ for the reduced block mass at $Z_l=y,Z_j=z$.
+Its light part is at most $b^{-\gamma}r_0(F,Z_l=y)$ by the
+conditional definition. As $\sum_z a_{yz}\le u_F$, the cost
+for these choices is at most
+\[
+ \sum_{y,z} b^{-\gamma} r_0(F,Z_l=y)a_{yz}^2
+                  \le b^{-\gamma} u_F^2 r_0(F).
+\]
+Sum over choices and blocks to obtain $O_h(b^{-\gamma}u^2NL)$,
+using $\sum_F |F|^2 r_0(F)=O(NL)$.
+For two coordinates the union cubic is exactly the two marginal
+cube sums minus the cell cube sum. The first-match rule avoids
+multiple subtraction for larger $h$.
+
+\paragraph{Summing the bounds.}
+Sum \eqref{anchor2} with weights $m-1-i$ over $m-i+1\ge sL^{-10}$.
+The sum of $i(m-1-i)$ here is $\binom m3+O(m^3L^{-20})$.
+The main term is $h\Phi+O_h(sL^{-8})$ since
+$m^3 b u^3\sum_F|F|^3/6=\Phi$, including the losses from $G_i$
+and $\eta$. The discrepancy cost for $h\ge2$ is at most
+\[
+ C_4 m^3u^2 NL(t/m+D+L^{-30})
+ \le C_5\ell(t+sD)+O(sL^{-20})
+\]
+by \eqref{testprediction}, and the same bound holds for $h=1$.
+The light correction costs $O_h(s\ell b^{-\gamma})$.
+By \eqref{slack}, $s/P\to1$, $\mathfrak d\asymp NL$ and
+\eqref{listkl}, the heavy cost is at most
+\begin{align*}
+ m(1+o(1))\mathfrak d(k/N)^2\sum_j\sigma_j
+ &\le m(1-\alpha/2)\log b\sum_j\sigma_j\\
+ &\le (1-\alpha/4)mI+O_h(s b^{-\gamma}).
+\end{align*}
+For $h=1$ this cost vanishes.
+Use the reserved fraction of $mI$ in \eqref{doublechain} for
+the $v^2$ term. Choose $J_0>C_5+1$ also large enough for the
+small layers. All $O(t)$ terms are then absorbed for large $n$.
+Summing the codes proves \eqref{jointbound} since $b\gtrsim L/\ell$.
+\end{proof}
+
+\begin{lemma}\label{two}
+The number $W_2$ of ordered pairs of allowed colourings on the
+same support satisfies, for some $c>0$,
+\[
+    \log W_2\le\log\binom Ns+2s\log b-2\Phi+O(sL^{-c}).
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{joint} with $h=2$, $\mathcal S=\mathcal T$,
+$v=0$ and $D=L^{-40}$. Each coordinate satisfies this bound
+by summing \eqref{balanced} over all colours.
+\end{proof}

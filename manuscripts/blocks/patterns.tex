@@ -1,0 +1,249 @@
+\section{Simultaneous solutions in irregular systems}\label{sec:patterns}
+
+We now remove per-type regularity from the study of overlaps. The result describes the joint membership patterns of any fixed number of solutions at all sizes, with additive errors $o(m)$. Already for two arcs in an affine plane the deterministic region can be nonconvex. We will need a simultaneous concentration estimate for the scan and an entropy argument that permits conditioning on different restrictions in succession.
+
+\subsection{A region for labelled sets}
+
+Assume the hypotheses of Theorem~\ref{thm:repeat}, with no further regularity. Fix a finite alphabet $\mathcal L$. A configuration is a subset of the vertices with one letter assigned to each chosen vertex. For each type $j$ fix a permutation-invariant set $\mathcal W_j\subseteq\mathcal L^{r_j}$ of forbidden words containing every constant word. A configuration is legal if no $r_j$ distinct chosen vertices of any type $j$ block have letters forming a forbidden word. A single block can contain vertices of several letters. The number of chosen vertices in it is at most $|\mathcal L|(r_j-1)$.
+
+For $v=(v_{xa})_{x\in[N],a\in\mathcal L}$ write $[v]=N^{-1}\sum_{x,a}v_{xa}$, $v_a=(v_{xa})_x$ and $f_{Fa}(v)=f_F(v_a)$. In the notation of Section~\ref{sec:capacity} put
+\begin{align}
+ \mathcal E(v)&=\sum_j\frac{\alpha_j}{T_j}
+   \sum_{F\in\mathcal B_j}\sum_{\omega\in\mathcal W_j}
+              \prod_{\ell=1}^{r_j} f_{F,\omega_\ell}(v), \label{pat:energy}\\
+ C(v)&=[v(1-d^{-1}\log v)],\qquad
+ \mathcal V=\{v\ge0:\mathcal E(y)\le C(y)\ \text{for all }0\le y\le v\}.
+                                                               \label{pat:box}
+\end{align}
+In particular the cost of a forbidden tuple counts its word once, regardless of how many rules exclude it. The inequalities need only be checked at the corners of the box, since $\mathcal E-C$ is convex in each coordinate separately. Also $v_{xa}\le e^d$ by single-coordinate tests, and $[v]=O(1)$ by the constant words and \eqref{cap:coercive}. Thus $\mathcal V$ is compact. For fixed $v$ one can check the corner inequalities by the flow of Section~\ref{sec:capacity} with vertices $(x,a)$ and tuple nodes from \eqref{pat:energy}. Joint convexity is unnecessary.
+
+\begin{theorem}[Labelled configurations]\label{thm:patterns}
+For some fixed $\beta>0$, let $1\le l\le N^\beta$ and prescribe any $l$ deterministic arrays $b^i_{xa}\in[-1,1]$. In either sampling model the two sets
+\[
+ \left\{ \left(m^{-1}\sum_{(x,a)\in X} b^i_{xa}\right)_{i=1}^l:
+                 X\text{ legal on the sample}\right\},
+ \qquad
+ \left\{([b^iv])_{i=1}^l:v\in\mathcal V\right\}
+\]
+have Hausdorff distance in the supremum norm at most $\epsilon$ except with probability at most $\exp(-N^\beta)$, for each fixed $\epsilon>0$ and all sufficiently large $N$.
+\end{theorem}
+
+For $h$ legal sets take the letters to be the nonempty subsets of $[h]$, giving a vertex exactly the indices of the sets containing it. Forbid a word when the intersection of its letters is nonempty. This is a bijection with ordered $h$-tuples of solutions. In particular we obtain simultaneous counts for every cell of their Venn diagram. For two sets use letters for the two private parts and the intersection. At block averages $u,v,w$ in this order, the polynomial for that block is
+\[
+                       (u+w)^r+(v+w)^r-w^r .
+\]
+Here $r$ is the forbidden size of the type. This description covers all target sizes without the regularity condition of Theorem~\ref{thm:spectrum}. That theorem also concerns events of exponentially small probability and the spectral bound in Corollary~\ref{cor:specgap} has finer precision.
+
+\subsection{An explicit extremum for sunflowers}
+
+Suppose there is one regular type as in Section~\ref{sec:spectrum} with $\alpha\to1/r!$. Suppose its normalized nonconstant eigenvalue satisfies $\lambda_*\le N^{-c}$ for a fixed $c>0$. For any fixed alphabet and rule as above the limiting region of counts by letter, divided by $m$, is
+\begin{equation}\label{pat:finite}
+ \left\{t\ge0:\ 
+   \frac1{r!}\sum_{\omega\in\mathcal W\cap I^r}
+                 \prod_{\ell=1}^r t_{\omega_\ell}
+              \le\sum_{a\in I}t_a\quad(I\subseteq\mathcal L)\right\}.
+\end{equation}
+Indeed for $0\le y\le e^d$ in every coordinate, the block variance of each $f(y_a)$ is at most $\lambda_* e^{2d}$. The error in replacing block averages by means in the averaged products is $O(N^{-c/2}e^{rd})=o(1)$ by telescoping. For the upper inclusion restrict $v$ to the letters of $I$, and use $-z\log z\le1/e$. For the reverse inclusion take $v_{xa}=(1-\delta)t_a$ with $\delta>0$ fixed. The inequalities in \eqref{pat:finite} extend to the entire box by separate convexity. Scaling gives a fixed relative slack for nonzero means. For $[y]$ small the replacement error must also be relative. In fact for $0\le y\le v$ the variance bound improves to $O(\lambda_*[y])$ by boundedness, and all linear terms in the expansion around the means average to zero. Terms with two or more centred factors cost $O(\lambda_*[y])$ by Cauchy--Schwarz. The budget $C(y)$ is at least $(1-O(1/d))[y]$. This proves feasibility for large $N$. Compactness, followed by $\delta\downarrow0$ and Theorem~\ref{thm:patterns}, gives Hausdorff convergence in probability.
+
+\begin{corollary}\label{cor:flower}
+Under the preceding spectral hypotheses fix $h\ge2$. Let $K_h(a)$ be the largest $k$ for which the sample contains $h$ legal $k$-sets with the same pairwise intersection, of size $\lfloor ak\rfloor$. Allow equality of the sets at $a=1$. Then, uniformly in $0\le a\le1$,
+\begin{equation}\label{pat:flower}
+ \frac{K_h(a)}m=
+ \left(r!\,\frac{h-(h-1)a}{h-(h-1)a^r}\right)^{1/(r-1)}
+                         +o_{\Pr}(1).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use one common letter and $h$ private letters. Forbid a word if it uses at most one distinct private letter. For size $tm$ the target means are $at$ and $h$ copies of $(1-a)t$. A cut using the common letter and $b$ private letters, $1\le b\le h$, has cost divided by mass equal to
+\[
+              \frac{t^{r-1}}{r!}\,
+                    \frac{b-(b-1)a^r}{b-(b-1)a}.
+\]
+The last factor is nondecreasing in $b$ since $a\ge a^r$. Cuts using just the common letter or only private letters have factor at most one when their mass is positive. This proves the upper bound and feasibility of the specified means at equality in the limiting region.
+
+For exact rounding in the lower bound, write $T(a)$ for the right side without its error. Fix a small $\delta>0$ and aim for $k=\lfloor (1-\delta)T(a)m\rfloor$. Start with the limiting target at $(1-\delta)T(a)$ and add the same small positive constant to every coordinate. This is feasible uniformly in $a$: for all cuts of mass bounded below use the fixed slack after scaling, and for cuts of sufficiently small resulting mass $w$ the cost is at most $w^r/r!$. Thus a fixed positive excess on each coordinate is available. Hausdorff convergence supplies these configurations simultaneously with errors smaller than half that excess. Delete surplus vertices to leave $\lfloor ak\rfloor$ common sites and $k-\lfloor ak\rfloor$ of each private letter. The upper bound is uniform by compactness, since any sequence of violating proportions has a convergent subsequence. Let $\delta$ tend to zero.
+\end{proof}
+
+For affine planes take $m=m_0 d_1^{1/(r-1)}$ with $d_1=\log(P/m_0)$ as in Section~1, so that $d=d_1-\log(d_1)/(r-1)$. The assumptions hold for $d_1\to\infty$, $d_1=o(\log q)$. For two arcs the constant is $\sqrt6$ at either endpoint and $\sqrt{24/5}$ at $a=1/2$. The midpoint of the two endpoint count vectors is therefore absent from \eqref{pat:finite}. This shows why a proof by support functions alone would lose information.
+
+\subsection{Preparations for the proof of Theorem~\ref{thm:patterns}}
+
+Write $G(v)$ for the gradient of $\mathcal E$ in the pairing $[\,\cdot\,]$. Its coordinates are nonnegative and nondecreasing, and $[vG(v)]\le r_+\mathcal E(v)$. The following two reductions will be useful.
+
+First, a nonnegative array satisfying all box inequalities up to a uniform additive error tending to zero and having bounded mean is within $o(1)$ in normalized $\ell^1$ of $\mathcal V$. Use the repair following \eqref{cap:envelope}. Entries above $e^{(1-\delta)d}$ have small total mass by the constant words and coercivity, since their cost is at most $\delta$ times their mass plus the error. Among the remaining entries remove disjoint violating corners with excess greater than $\delta^2$ times mass. Their union has at least the sum of their excesses by nonnegative coefficients, so their mass tends to zero at fixed $\delta$. The remaining corner budgets are at least $\delta$ times mass. Scale by $1-\delta$ and use separate convexity, then let $\delta\downarrow0$.
+
+Second, at arbitrarily small fixed cost in normalized $\ell^1$, any feasible array can be reduced to one satisfying
+\begin{equation}\label{pat:strict}
+ \begin{gathered}
+ e^{-d}\le v_{xa}\le e^{(1-\delta)d},\qquad G_{xa}(v)\le J,\\
+ c_{xa}=1-d^{-1}\log v_{xa}-\delta\ge0,\qquad
+               \mathcal E(y)\le[cy]\quad(0\le y\le v)
+ \end{gathered}
+\end{equation}
+with fixed $\delta>0,J<\infty$, the point conditions on the support only. Put $c=0$ off it. The reduction to \eqref{cap:strict} applies verbatim with corners in the letter coordinates, using $[vG(v)]\le r_+\mathcal E(v)$ and the constant words for coercivity.
+
+Throughout use $\tau=\kappa/20$ and the nets of \eqref{cap:approx} as modified in Section~\ref{sec:repeat}. All constants can depend on the fixed alphabet. Take a fixed $\beta>0$ less than $\tau/10$. An array test $b$ gives the statistic $b(X)=m^{-1}\sum_{(x,a)\in X} b_{xa}$. For a target $v$ with $[v]=O(1)$, $\max v\le e^{2d}$ and $G(v)\le J$ on its support, use the following family $\mathcal T_v$:
+\begin{itemize}
+\item Include $1$, the prescribed scores and any further bounded tests specified below.
+\item For each type, forbidden word $\omega$, position $b$ in it and two block net vectors $g,g'$, put $U_F=\prod_{\ell\ne b} f_{F,\omega_\ell}(v)$. Include the test supported on positive coordinates of letter $\omega_b$ given there by
+\begin{equation}\label{pat:sign}
+              \frac{\alpha_j}{D_j}
+                \sum_{F\ni x,\ F\in\mathcal B_j} U_F\mathbf1_{\{g_F>g'_F\}} .
+\end{equation}
+\end{itemize}
+These tests have fixed bounded norm by the gradient hypothesis. Take both signs of all tests and include zero. The log cardinality is at most $mN^{-18\tau}$ for large $N$ when the further tests are polynomially many. We shall use two elementary consequences.
+
+\paragraph{Coding.}
+Every labelled set of size $O(m)$ can be encoded with log number of codes $O(mN^{-5\tau}\log N)$ so that sets with the same code have the same size and their test values differ by $O(N^{-\tau})$ simultaneously on $\mathcal T_v$. This is the sampling argument preceding \eqref{spec:pair}. Draw $\lceil m N^{-5\tau}\rceil$ labelled members with replacement and use Hoeffding's inequality. Include a separate empty code.
+
+\paragraph{Representing a subset of a balanced set.}
+Enlarge the tests by the positive parts of all averages of $\lceil N^\tau\rceil$ members of $\mathcal T_v$, with repetitions. The enlarged family has log size at most $mN^{-15\tau}$. Suppose $X$ is balanced against this enlarged family, meaning $b(X)=[bv]+o(1)$ uniformly, and $C\subseteq X$ retains its letters. There exists $0\le w\le v$ such that
+\begin{equation}\label{pat:subset}
+                      b(C)=[bw]+o(1)\qquad(b\in\mathcal T_v)
+\end{equation}
+uniformly. Indeed for any average $b$ used above,
+$b(C)\le b_+(X)\le [b_+ v]+o(1)$.
+The same upper bound holds for any convex combination of the tests. To see this, draw $\lceil N^\tau\rceil$ independent terms with the combination weights. At any coordinate the expected absolute discrepancy of their average is $O(N^{-\tau/2})$. Take expectations, using $[v]=O(1)$ and the Lipschitz property of positive part. Now $[b_+ v]=\max_{0\le w\le v}[bw]$. Separation from the image of this box enlarged by a small supremum norm ball proves \eqref{pat:subset}, since all signed combinations of unit $\ell^1$ norm are covered.
+
+\subsection{A counting bound with prescribed letter tests}
+
+We give a common estimate for single configurations and pairs. In pairs require the letters to agree wherever both sets choose a vertex. This restriction is only for the second moment later. Let $v$ satisfy the test assumptions above with mean bounded away from zero, and assume also $v_{xa}\ge e^{-2d}$ on its support. Include $\ell_{xa}=d^{-1}\log v_{xa}$ on the support, extended by zero elsewhere, in $\mathcal T_v$. Consider legal configurations of the same size $k=O(m)$ supported on these coordinates. For singles require
+\[
+                |b(X_0)-[bv]|\le \xi \qquad (b\in\mathcal T_v)
+\]
+for a sufficiently small fixed $\xi\ge0$, or for $\xi=o(1)$. For pairs impose this condition on both $X_0,Y_0$ and the corresponding test condition on their common part $C_0$ with target $w$, where $0\le w\le v$ is fixed. Fix $z=|C_0|$. For any fixed $0\le\rho<1/2$ put $p'=pe^{-\rho d}$ and
+\[
+                    B_\rho(v)=[v(1-\rho-\ell)]-\mathcal E(v).
+\]
+Then the respective numbers of configurations or ordered pairs satisfy
+\begin{align}
+ (md)^{-1}\log(W_1(p')^k)&\le B_\rho(v)+O_J(\xi)+o(1),\label{pat:single}\\
+ (md)^{-1}\log(W_2(p')^{2k-z})&\le 2B_\rho(v)
+            -[w(1-\rho-\ell)]+\mathcal E(w)+O_J(\xi)+o(1).
+                                                           \label{pat:pair}
+\end{align}
+The implicit constants may depend on fixed mean bounds and the structural parameters. All these estimates permit passage to subfamilies.
+
+\begin{proof}
+Use the deletion layer \eqref{cap:price}, retaining the letter as well as membership in the first set, second set or both. For singles use just the letter. Let $K_0$ be the original union size, $K$ the surviving size, $t=K_0-K$ and $W$ the number in the maximizing layer. The right side of the price inequality is now $\log(W(p')^K)+t\log(Np'/k)-J_1dt$. With fixed sufficiently large $J_1$, the bound by $(3|\mathcal L|)^K\binom NK$ handles $K<k/2$ since the proposed right sides are bounded below by a fixed constant and $t\ge k/2$. Otherwise $K\asymp m$. Order the surviving union uniformly. All colour classes have fixed sizes. Deletion of specified vertices with prescribed colours and summation over their boundedly many colours give \eqref{exp:sparse}, exactly as after \eqref{cap:price}. Fix one original extension for each surviving configuration.
+
+We detail the changes to the proof of \eqref{cap:charge}. Use the conditional predictions of Section~\ref{sec:capacity} for every set group $A'=X,Y,C$ and letter $a$, writing $f_{i,A',a}(F)$ for their normalized block averages. For singles use only $X$. The estimates \eqref{cap:approx}--\eqref{cap:cond} still hold with the following convention for prescribed witness letters. For a word $\omega$ count increasing lists of $l$ exposure times before $i$ in $F$ and $A'$ with letters $\omega_1,\ldots,\omega_l$ in order. This count is bounded by the unlabelled witness count used for the matrix estimate. Its increment is the count for the first $l-1$ letters times the indicator of the new point having the required last letter in $F$ and $A'$. Thus \eqref{cap:prop} applies with that shorter count and the prediction for $\omega_l$. The increment bounds, union bounds and repeated-pair errors of Section~\ref{sec:repeat} are unchanged up to fixed factors. Test \eqref{cap:cond} by the letter-dependent functions on the ordered configuration.
+
+For each forbidden word use the expansion \eqref{cap:product} with its first $r-2$ letters on the witnesses, and the final two letters on the two ordered candidates, with $r=r_j$. Iteration is the same: replace each later prediction by a net element using the total witness bound, apply the simultaneous increment estimate, and return to the predictions. This gives factors at times $i_1<\cdots<i_{r-2}<i$ and twice at $i$, now with the letters in the specified order. When the union has exactly $r-2$ old sites on the block, the old list is unique and the ordered candidate letters specify just one word. For pairs, the two violations coincide precisely when all the old sites and both candidates belong to the common group and the word is forbidden. Subtract the corresponding product for $C$ once. Blocks with at least $r-1$ old sites cost the excess-prefix error after \eqref{cap:product}, since there are boundedly many sites per block. Repeated candidates and duplicate blocks cost the same diagonal error and \eqref{rep:double}, respectively. Thus for each word the block products to be summed are
+\[
+                  \prod_b x_b+\prod_b y_b-\prod_b c_b
+\]
+with $x_b,y_b,c_b$ the respective predictions at the given positions. For singles there is just the first product.
+
+Here is a uniform comparison of those products. Put $u_b=f_{F,\omega_b}(v)$ and $w_b=f_{F,\omega_b}(w)$. On the good histories at every relevant time,
+\begin{align*}
+ \frac{\alpha_j}{T_j}\sum_F U_F(u_b-x_b)_+
+                       &\le Jt/m+O(\xi)+o(1),\\
+ \frac{\alpha_j}{T_j}\sum_F U_F(c_b-w_b)_+
+                       &\le O(\xi)+o(1).
+\end{align*}
+The first bound holds also for $y_b$. To check them, approximate the sign comparison by comparing net vectors as in \eqref{spec:profile}. The fixed targets are approximable at order zero because their entries are $N^{o(1)}$. In the weighted errors the additional factor $\max U_F=N^{o(1)}$ is absorbed by the polynomial saving. For the resulting test \eqref{pat:sign}, use \eqref{cap:cond} and the extension. Deletion can cost at most $Jt/m$ in the first bound, and can only decrease the common mass in the second. The tests vanish off the target support, which contains every configuration under consideration.
+
+Clip the three predictions in each position at $u_b$. As in the proof of \eqref{spec:pair}, this can only decrease the combined expression. On this box the change of a product in one position is bounded by $U_F$ times its change there. The two preceding comparisons therefore give the lower bound on the divergence sum
+\[
+ md\big(2\mathcal E(v)-\mathcal E(w)-O_J(t/m+\xi)-o(1)\big)
+\]
+for pairs, and $md(\mathcal E(v)-O_J(t/m+\xi)-o(1))$ for singles. The normalization for each word is exactly the binomial sum preceding \eqref{cap:charge}. The coefficients on $t/m$ do not depend on $J_1$.
+
+Finally bound the entropy of the first prediction by cross entropy against the probability proportional to $v_{xa}$ times uniform membership colour. The initial term of the entropy bound, including $K\log p'$ and subtracting $\log K!$, is at most
+\[
+          K(1-\rho)d-d\,\mathbb E\sum_{(x,a)\text{ surviving}}\ell_{xa}
+                           +O(m)
+\]
+because $K\asymp m$ and $[v]\asymp1$. Restore the deleted sites at cost $O(dt)$ and use the tests $1,\ell$ on the original union, adding the two sums and subtracting the common one for pairs. The deletion price absorbs all $O_J(dt)$ terms. This proves \eqref{pat:single} and \eqref{pat:pair}.
+\end{proof}
+
+\subsection{Necessity without joint convexity}
+
+We prove the outer inclusion of Theorem~\ref{thm:patterns} in independent sampling. Use $\beta<\tau/10$ as above. Suppose along a subsequence the outer inclusion fails at a fixed error with probability at least $\exp(-N^{2\beta})$. By Theorem~\ref{thm:repeat} applied to the maximum unlabelled size, except with probability $\exp(-N^{\kappa/4})$ the number of chosen vertices in any configuration is at most $C_0m$ for some fixed $C_0$. Restrict to this event and choose a violating configuration deterministically. Fix a small cube of its score values at a log cost $O_\epsilon(l)$ by subdivision of the bounded score range. Conditional on this event, and on any further refinements, the mean score vector stays a fixed positive distance from the deterministic region, by choosing the cube diameter less than half the error. This step does not use convexity of that region.
+
+At any such node write $y_{xa}$ for the conditional probability of selecting $(x,a)$ divided by $\mu$. Then $[y]\le C_0$ and $y_{xa}\le1/\mu$. We keep nodes of log probability $-o(m)$, with explicit bounds on the costs below. We first find a corner of $y$ violating a budget by a fixed amount and with controlled gradients.
+
+\paragraph{Trimming to bounded gradients.}
+For each letter discard $y_{xa}>e^{2d}$ at cost $o(1)$ in mean by the entropy comparison used in \eqref{spec:marginal}. On the remaining vector of that letter apply the minimization in \eqref{cap:envelope} with a large fixed price $J_0$. This is valid since the sites of any one letter form an ordinary legal set and further discarding sites preserves the bound on its point probabilities. The conditioning costs $o(1/d)$ in \eqref{cap:envelope} and the activities are at most $\mu e^{(2+J_0)d}$. The resulting vector has scalar cost $\Phi$ bounded by a fixed constant independent of $J_0$, and its mean loss is $O(1/J_0)$. Discard all coordinates where that vector is less than half the original remaining value, retaining the original values elsewhere. This at most doubles the mean loss and multiplies the scalar cost bound by at most $2^{r_+}$.
+
+For the resulting array the full $\mathcal E$ is bounded independently of $J_0$ by the arithmetic-geometric mean inequality applied to each word. Discard coordinates with gradient exceeding a large fixed $J$, losing $O(1/J)$ in mean, and then those below $e^{-2d}$. Gradients only decrease. Take $J_0,J$ sufficiently large that the remaining array $y^*$ still has its score vector a fixed distance from the proposed region. The additive repair preceding \eqref{pat:strict} implies that some restriction $v$ of $y^*$ to a set of coordinates $D$ has
+\begin{equation}\label{pat:violate}
+                         \mathcal E(v)>C(v)+\gamma
+\end{equation}
+for a fixed $\gamma>0$ uniform in these nodes. Indeed otherwise a sequence with vanishing maximum excess would contradict the repair. Since $C(v)\ge-[v]$ and $\mathcal E(v)\le J[v]$, this forces $[v]\ge\gamma/(J+1)$. Crucially $v=y\mathbf1_D$ with no changes on $D$.
+
+\paragraph{An entropy increment.}
+Refine the node by the code of the chosen configuration restricted to $D$, using $\mathcal T_v$ with the log test. If the test sums of that restriction were within a small fixed $\xi$ of their means $[bv]$, \eqref{pat:single} at $\rho=0$ and \eqref{pat:violate} would bound the unconditional probability of any such witness by $\exp(-\gamma md/2)$. This follows by choosing $\xi$ small enough, multiplying each count by $p^k$, and summing over the at most $N+1$ sizes. Thus with conditional probability $1-o(1)$ some test deviates by more than $\xi$. Within each such code the same test deviates in the same direction by at least $\xi/2$ for large $N$. If $y'$ is the child marginal, this gives $[|y'-y|]\ge c_1>0$, by testing on $D$.
+
+The potential $P(y)=[y\log y]$ lies between a fixed negative constant and $C_0\log N$. Since $\mathbb E(y'\mid\text{node})=y$,
+\[
+ \mathbb E(P(y')\mid\text{node})-P(y)
+  =\mathbb E\big[ y'\log(y'/y)-y'+y\big]_{\rm av}
+  \ge c_2\,\mathbb E\big([|y'-y|]^2\mid\text{node}\big),
+\]
+where the middle expression averages over coordinates in the convention $[\,\cdot\,]$ and then over children. Use $a\log(a/b)-a+b\ge(a-b)^2/(2(a+b))$ and Cauchy--Schwarz with both masses bounded. Zero coordinates use continuity on the support. Hence the conditional mean increment is bounded below by a fixed positive constant.
+
+There are at most $\exp(O(mN^{-5\tau}\log N))$ children. Those of conditional probability less than $\exp(-mN^{-4\tau})$ have negligible total contribution even after multiplication by $\log N$. We can therefore choose a remaining child increasing $P$ by a fixed amount. Iterating for $O(\log N)$ steps would exceed its upper bound. The entire log cost is at most
+$N^{2\beta}+O_\epsilon(l+1)+O(mN^{-4\tau}\log N)=o(m)$, as required. This contradiction proves the outer inclusion.
+
+\subsection{A scan balanced on many tests}
+
+For sufficiency take a target $v$ as in \eqref{pat:strict}, with $[v]$ bounded away from zero. Use the enlarged tests giving \eqref{pat:subset}, including the log test $\ell$ among the original ones. We construct a family $\mathcal A$ of legal configurations on the full system of a common size $k=m[v]+o(m)$, all using the same predetermined assignment of letters to vertices. Its members will satisfy the enlarged tests to uniform error $o(1)$ around $v$, and
+\begin{equation}\label{pat:many}
+                  \log(|\mathcal A|(p')^k)\ge md B_\rho(v)-o(md).
+\end{equation}
+
+\paragraph{Fixing the letters.}
+At each vertex put $V_x=\sum_a v_{xa}$. On the support of $V$ independently choose a letter $a(x)$ with probabilities $v_{xa}/V_x$ and assign the entire mass $V_x$ to this letter, giving $\hat v$. There is a choice for which
+\[
+ \max_{F,a}|f_{Fa}(\hat v)-f_{Fa}(v)|\le N^{-\tau},\qquad
+              |[b(\hat v-v)]|\le N^{-\tau}
+                      \quad\text{for all enlarged tests}.
+\]
+Indeed Hoeffding's inequality gives failure bounds per constraint of order $\exp(-\Omega(B_j N^{-2\tau-o(1)}))$ for block sums and $\exp(-\Omega(N^{1-2\tau-o(1)}))$ for tests. Use $\max V_x=N^{o(1)}$, $|F|\le B_j$, and the stated numbers of constraints. Thus $\mathcal E(\hat v)=\mathcal E(v)+o(1)$ and $G_{x,a(x)}(\hat v)\le J+o(1)$ by polynomial expansion and the degree bounds. Also
+\[
+ 0\le [\hat v\log\hat v]-[v\log v]\le [v]\log|\mathcal L|.
+\]
+This last, bounded loss is harmless at scale $md$.
+
+\paragraph{Changes to the scan.}
+Run the scan of Section~\ref{sec:repeat} with intensities $s_x=\mu V_x$ and the fixed letters. At trial $i$ update a later active $x$ once if there is a block through $i,x$ with a list of $r_j-2$ earlier selections completing a forbidden word with these two letters. Allow any such list. Thus no forbidden word can be completed, since at its second last selected position the last one would have been removed. For clarity we verify the estimates needed from that scan.
+\begin{itemize}
+\item Use the same global stops $S_F,Q_{xy}$ with the new update indicators. All updates still use a single multiplier. The pathwise bound on the joint trial mass for two endpoints, hence \eqref{rep:joint}, holds unchanged. For stopping, the moment argument counts witness lists and may forget all letters. The old-index and shared-witness estimates for $Q_{xy}$ and the fixed moments for $S_F$ give the same $O(N^{-12})$ failure probability.
+\item In $I_x,R_x$ sum over just forbidden lists, counting each earlier subset once per witnessing block. A block has at most $|\mathcal L|(r_j-1)$ selections, so its contribution is $O(t+b_0)$ with $t,b_0$ the scan thresholds in Section~\ref{sec:repeat}. Excluding all blocks meeting previously used indices in the tilted moment proof again costs $O(M\log N(t+b_0))=o(1)$. The deterministic sum for the last vertex satisfies $R_x\le d G_{x,a(x)}(\hat v)$ by including all positions and repetitions in the derivative. Consequently $\mathbb E X_x=s_x(1+O(N^{-9}))$ and $\mathbb E_x\log Z_x\le(1+O(N^{-\kappa}))R_x$ as there. The tilted probability of a skipped vertex on the support is $O(N^{-9})$.
+\item Every forbidden subset is charged by its last two positions. Thus $\sum_x s_x R_x\le md\mathcal E(\hat v)$, allowing repeated coordinates on the right. The scan entropy calculation gives
+\begin{equation}\label{pat:scan}
+ H(\mathcal X)\ge m[v](1-\log\mu)-m[v\log v]
+                              -md\mathcal E(v)-o(md).
+\end{equation}
+The output letters are deterministic given the selected sites.
+\end{itemize}
+
+\paragraph{Controlling all tests on the same run.}
+For an actual trial $i$ write $D_i$ for the total current intensity, just before the trial, of the later active vertices about to receive a multiplier. Put $D_i=0$ at skipped steps. We claim that for each fixed positive integer $b$,
+\begin{equation}\label{pat:affected}
+                          \mathbb E D_i^b\le N^{o(1)}.
+\end{equation}
+For distinct later active endpoints their pretrial weights may be used instead of the final $Z_x$ in \eqref{rep:joint}, freezing those factors just before $i$. The proof by conditional multipliers up to that time is identical. For repeated endpoints use that each active intensity is bounded by $b_0$. For each distinct endpoint expand its update indicator by summing over a block through $i$ and the endpoint and a set of earlier witnesses, omitting the letter restriction. Merge repeated witness indicators. Earlier witnesses and later endpoints are disjoint. By the joint moment bound the expected products are bounded by twice the product of intensities of the distinct indices. Sum one new endpoint and its witnesses at a time. If an old witness is reused, its block has $O_b(M)$ choices and the endpoint costs at most $\Lambda$ on that block. The remaining witnesses cost $O_b(1)$, using $\Lambda$ for new choices. With fresh witnesses the cost is at most a constant times $\sum_j D_j(B_j\max_x s_x)^{r_j-1}=N^{o(1)}$. Since $M\Lambda=o(1)$ this proves \eqref{pat:affected}, including all finitely many equality patterns.
+
+Thus $\max_i D_i\le N^\tau$ with polynomially high probability by taking $b>3/\tau$. Also $\sum_i q_i\le mN^\tau$ except with probability $O(N^{-\tau})$ by expectation. Both conditions can be checked just before a step. For a bounded signed test use the martingale whose initial value is $\sum_x s_x b_{x,a(x)}$. At a performed trial replace its current intensity by its indicator and update the future intensities by the scan multipliers. Always keep the test coefficients. Include frozen intensity for retired vertices and for those skipped at the global stop, and use zero for vertices removed at zero. At a performed trial the increment is
+\[
+ (X_i-q_i)\left(b_{i,a(i)}
+ -\frac{\sum_{x\ {\rm updated}} b_{x,a(x)}s_x Z_x(i-)}{1-q_i}\right),
+\]
+where $Z_x(i-)$ is the pretrial weight. Stop this martingale before either displayed threshold would fail. Its jumps are $O(N^\tau)$ and its total predictable quadratic variation is $O(mN^{3\tau})$. Freedman's inequality \cite{tropp} gives tails at $mN^{-\tau}$ of order $\exp(-\Omega(mN^{-5\tau}))$. This allows a union bound over the enlarged family. The two stopping events are common to all tests. The expected frozen mass at skipped vertices is $O(mN^{-9})$ by the tilted skip bound. Markov's inequality controls its contribution to every test at once. This proves simultaneous balance to $O(N^{-\tau})$ except with probability $O(N^{-\tau})$.
+
+The second moment of $|\mathcal X|$ is $O(m^2)$ by \eqref{rep:joint}. By Cauchy--Schwarz the expected size on the bad event is $O(mN^{-\tau/2})$, so transmitting the size and listing all sites there costs $o(m)$ in mean. On the good event transmit just the size and the index in its balanced layer. By \eqref{pat:scan} some such layer has log cardinality at least the right side of \eqref{pat:scan} up to $o(md)$. All good sizes differ from $m[v]$ by $O(mN^{-\tau})$. Multiplying by $(p')^k$ now proves \eqref{pat:many}.
+
+\subsection{The second moment and simultaneous approximation}
+
+Use $\rho=\delta/2$ in \eqref{pat:many}, reducing $\delta$ in \eqref{pat:strict} if needed. Count members of $\mathcal A$ in an independent sample at $p'=pe^{-\rho d}$. Group ordered pairs by the code of their intersection with the original tests $\mathcal T_v$. Their letters agree on common sites by construction. In each group take a representative intersection and use \eqref{pat:subset} to choose $0\le w\le v$. Then all intersections in this group have test values $[bw]+o(1)$ uniformly. Apply \eqref{pat:pair}. The extra term after subtracting $2B_\rho(v)$ is at most
+\[
+               \mathcal E(w)-[w(1-\rho-\ell)]
+                               \le -(\delta-\rho)[w]\le0
+\]
+by \eqref{pat:strict}. The log number of codes is $o(md)$. Consequently the log second moment ratio is $o(md)$, and the probability of a hit is at least $\exp(-o(md))$. Lemma~\ref{lem:coupling} applied from $p'$ to $p$ shows that, except with probability $\exp(-\Omega_\epsilon(md))$, some such configuration loses at most $\epsilon m/8$ sites when restricted to the larger-rate sample. More explicitly, couple a sample conditioned on a hit to one conditioned on failure of this approximation. Each coupling must then lose at least $\epsilon m/8$ sites at log odds cost at least $\rho d$ each. Deleting those sites preserves legality and changes each normalized score by at most their number divided by $m$.
+
+Finally cover the bounded deterministic score set by a mesh with centres in the set, of radius $\epsilon/8$ and log size $O_\epsilon(l)$. Handle targets of mass at most $\epsilon/4$ by the empty set. Reduce all others to \eqref{pat:strict} at mean loss below $\epsilon/8$, with uniform parameters. Balance, coupling and a union bound give the inner inclusion. The outer bound and this estimate survive conditioning on the integral sample size at a cost at most $N+1$. This completes the proof of Theorem~\ref{thm:patterns}.

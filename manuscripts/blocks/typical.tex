@@ -1,0 +1,160 @@
+\section{Counting solutions in a typical sample}\label{sec:typical}
+
+A bound for the maximum does not specify how many solutions occur
+below it. Write $Z_j(R)$ for the number of legal $j$-sets in $R$.
+We first give a transfer principle that preserves multiplicity.
+
+\begin{lemma}\label{lem:count-transfer}
+For any hereditary family take $0<P_-<P<N$ with $P_-$ integral.
+Let $j,t$ be positive integers with $j+t\le P_-$. For $z>0$,
+\[
+ \Pr_{P_-}(Z_{j+t}\ge z)\,
+ \mathbb P^{\rm ind}_{P/N}
+ \left(Z_j<\frac{z}{\binom{P_- -j}t}\right)
+ \le (N+1)e^{-(1-P_-/P)t}.
+\]
+For integral $P$ the second probability can be replaced by
+$\Pr_P$ at a further cost of at most $N+1$.
+\end{lemma}
+\begin{proof}
+If $|R_-|=P_-$ and $|R_-\setminus R|\le t$, every legal
+$(j+t)$-set in $R_-$ gives a legal $j$-set in $R_-\cap R$.
+Any image has at most $\binom{P_- -j}t$ preimages. Thus under the
+two events at least $t$ points must be lost. Apply
+Lemma~\ref{lem:coupling} to the two conditional laws as in
+Corollary~\ref{cor:two-tails}. Conditioning a binomial sample on its
+integer mean costs at most $\log(N+1)$ in relative entropy.
+\end{proof}
+
+Return to the regular linear systems of Theorem~\ref{thm:main}.
+Fix $0<\sigma<s_*$. For a sample size parameter $P$ consider
+the integers $j$ satisfying
+\begin{equation}\label{typ:range}
+ j\ge\sigma m,\qquad j<P,\qquad
+ q=j/P,\qquad G_P(j)/j\ge q^\beta e^{-a_0d},
+ \qquad \beta=(r-1)/2 ,
+\end{equation}
+where $a_0$ is as in Theorem~\ref{thm:hit}. The inequality forces
+$j<\kappa_P$. In particular $j\asymp m$ when $d$ is large.
+
+\begin{theorem}\label{thm:typical}
+There are $d_*,\xi,c>0$ depending only on $r,\zeta,\sigma$ such
+that for $d_*\le d\le\xi\log N$ and $N$ sufficiently large, with
+probability at least $1-\exp(-N^c)$ in either sampling model,
+simultaneously for all $j$ in \eqref{typ:range},
+\begin{equation}\label{typ:count}
+ Z_j>0,\qquad |\log Z_j-G_P(j)|\le j d^2q^{r/2}.
+\end{equation}
+In a uniform ordering the conclusion holds simultaneously at all
+integer sample sizes in this range, after reducing $c$.
+\end{theorem}
+
+For $d\to\infty$, the error is $o(G_P(j))$ even at the lower
+bound on $G_P(j)$ in \eqref{typ:range}. It is also $o(jq)$. Thus
+in independent sampling the log count in a typical sample is below
+the log of its expectation by $(1/2+o(1))j^2/P$. We justify this
+last comparison at the end of the proof.
+
+\subsection{A moment bound throughout the range}
+
+We work first with $d\to\infty$, $d=o(\log N)$. In a uniform
+$P$-sample, suppose $k\ge\sigma m/2$, $q=k/P$ and
+\[
+          g_*=G_P(k)/k\ge \tfrac12 q^\beta e^{-a_0d}.
+\]
+There is a nonnegative count $W\le Z_k$ with
+\begin{equation}\label{typ:moments}
+ \log\mathbb E_P W=G_P(k)+O(kN^{-\alpha}),\qquad
+ \log\mathbb E_P W^2\le 2G_P(k)+O(kdq^r).
+\end{equation}
+We detail the changes to Section~\ref{loc:section}, since its
+two choices of level alone do not imply this statement.
+
+First, the estimates up to \eqref{loc:cell} with $\chi=0$ apply
+for all $k$ here. Indeed $k\asymp m$, \eqref{sing:scales} holds,
+$\log(P/k)\sim d$ and $A_k\le d+O(1)$. These are the size inputs
+to the rank bound \eqref{low:rank}, the choice $Jd-rA_k\ge d$
+in the balance estimate, and the small-layer exclusion after
+\eqref{low:price}. The local count, projection and prefix estimates
+use the polynomial bounds in \eqref{sing:scales} and
+$D(ku)^{r-1}\asymp d$. The entropy and environment costs use
+$A_k=O(d)$ and $q=o(1)$, keeping $F(k)/k$ exactly in
+\eqref{loc:local}. Thus \eqref{loc:balanced-first} and the cell
+bound before scalar maximization hold with these parameters.
+
+If $g_*\ge 1/d$, take $W=Z$ from \eqref{loc:balanced-first}.
+In \eqref{loc:cancel} the difference $L_q(y)-2g_*$ is increasing
+in $A_k$ at fixed $q$. Replace $A_k$ in this scalar problem by
+\[
+ A^\sharp=\log(1/q)+1-R_q(1)-1/d\ge A_k.
+\]
+This gives $g^\sharp=1/d$ and $F^\sharp/k=1/d+R_q(1)=o(1)$.
+The argument of \eqref{loc:small} gives $O(dq^r)$ for the
+difference on $y\le1/4$. On $y>1/4$, \eqref{loc:expand} and
+\eqref{loc:large} give an upper bound
+$-1/d+(2e^{-r/2}+o(1))q^\beta<0$. Summing the cells gives
+\eqref{typ:moments}.
+
+If $g_*<1/d$, then $A_k=\log(1/q)+1+o(1)$, $k\sim k_0$ and
+$G'_P(k)=-(r-1+o(1))d$. Use $W=Z'$ from
+\eqref{loc:extension}, setting $w=q^\beta e^{-2a_0d}$ in
+\eqref{loc:allowance}. In the proof of \eqref{loc:restricted-first}
+the slope and the large-level bound $(1+C-C^r+o(1))kd$ still hold,
+and $\log(1/w)=(\beta+2a_0+o(1))d$ with $2a_0=c_2/8$.
+Thus the first moment is unchanged to the required precision.
+On $H$ the scalar upper bound after the matching cost is
+$g_*+O(q^\beta e^{-c_2d/2})$, and on $H'\setminus H$ it is
+at most $g_*$. Since $g_*/w\to\infty$, the margin below $2g_*$
+on $H'$ is at least $w/2$. This is all that the final absorption
+of $C_1dh_H$ in Section~\ref{loc:final} requires. This proves
+\eqref{typ:moments} also in the second case.
+
+\subsection{From a count with positive probability to a typical count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+Continue in the sublogarithmic range and now put $q=j/P$.
+Choose
+\[
+ \lambda=d^{3/2}q^{r/2},\qquad
+ t=\lceil j\sqrt d\,q^{r/2}\rceil,\qquad
+ P_-=\lfloor(1-\lambda)P\rfloor,\qquad k=j+t .
+\]
+For real $x,y$ near $P,j$ the derivatives of $G_x(y)$ with respect
+to $x,y$ are $-\log(1-y/x)=O(q)$ and
+$\log((x-y)/y)-rA_y=O(d)$, respectively. Hence
+\[
+ |G_{P_-}(k)-G_P(j)|+\log\binom{P_- -j}t
+        =O(jd^{3/2}q^{r/2})=o(jq^\beta e^{-a_0d}).
+\]
+Here $\log(eP/t)=O(d)$, and rounding is negligible since
+$j q^r=N^{\Omega(1)}$. The perturbed parameters satisfy the
+hypotheses of \eqref{typ:moments}, since $k/P_-\sim q$ and
+$\log(P_-/m_0)=d+o(1)$. By Cauchy--Schwarz, with
+$z=\mathbb E_{P_-}W/2$,
+\[
+       \Pr_{P_-}(Z_k\ge z)\ge
+       \frac{(\mathbb E_{P_-}W)^2}{4\mathbb E_{P_-}W^2}
+                      \ge \exp(-O(jdq^r)).
+\]
+Now $\lambda t\ge jd^2q^r$, so Lemma~\ref{lem:count-transfer}
+gives the lower bound in \eqref{typ:count} with failure probability
+$\exp(-N^{\Omega(1)})$.
+
+For the upper bound use $P_+=\lceil(1+\lambda)P\rceil$.
+The log first moment at fixed size $P_+$ is
+$G_P(j)+O(j\lambda+jN^{-\alpha})$ by \eqref{corr:first}.
+Apply Markov's inequality. In the independent model the chance
+of exceeding $P_+$ points is at most $\exp(-\Omega(P\lambda^2))$.
+Monotonicity under a common ordering gives the asserted upper
+bound in both models.
+
+For comparison of the two centres, in this same range the errors
+in the log first moments relative to $F(j)$ and $G_P(j)$,
+respectively, are at most $j q^r$ by Theorem~\ref{thm:single}
+and \eqref{corr:first}. These finite inequalities and the
+single-index failure bound just proved extend simultaneously
+to $d_*\le d\le\xi\log N$ by the countersequence argument in
+Section~\ref{sec:hitting}. A union bound over at most $N^2$
+integer choices gives the ordering assertion. Finally
+$F(j)-G_P(j)=jR_q(1)=jq/2+O(jq^2)$, proving the stated comparison.
+\end{proof}

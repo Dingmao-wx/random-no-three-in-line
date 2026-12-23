@@ -1,0 +1,561 @@
+\section{Weighting the sampled edges}\label{sec:tilt}
+
+In the pair count \eqref{om:charge}, even two independent uniform
+labels earn an overlap term. For slowly growing $d$ it can be much
+larger than any polynomially small fraction of the sample size.
+We remove this term by weighting a colouring according to the
+number of edges present in its underlying sample. The weight is
+the same for all proper colourings of a given sample.
+
+\begin{theorem}\label{tilt:partial}
+Use the upper bounds and growth assumptions of
+Section~\ref{sec:omit}, including $d\to\infty$, $d=o(\log N)$.
+For every fixed $\epsilon>0$ and $b=\lceil(1+\epsilon)b_*(d)\rceil$,
+Lemma~\ref{om:subsets} holds with $N^{-c}$ in place of $e^{-cd}$
+in \eqref{om:loss}, for some $c=c(r,\zeta)>0$. The threshold for
+$N$ may depend on $\epsilon$. In particular in either sampling
+model on the whole system one can colour all but $PN^{-c}$ points
+with high probability, decreasing $c$ if necessary.
+\end{theorem}
+
+The uniformity concerns each deterministic restriction separately.
+We will deduce a full colouring result under a condition on sets
+of polynomially small relative size only.
+
+\subsection{The two weighted estimates}
+
+Use $U,n,\kappa,s,k,T,u,a_F,\lambda,J,\tau,\omega,\epsilon_0$,
+the tests and the family $\mathcal A$ from the proof of
+Lemma~\ref{om:subsets}. Its independent colouring argument already
+gives the asserted improvement for $n<BDN^{-\kappa}$, so take
+$n\ge BDN^{-\kappa}$. Put
+\[
+ h=r-1,\qquad z=b^{-h},\qquad \theta=(1-z)^{-1},\qquad
+ M=C_0(\Lambda+\log N),\qquad L=\log\binom ns+s\log b.
+\]
+For a set $S$ let $e(S)=\sum_F\binom{|F\cap S|}r$. For a coloured
+set use its underlying sites in this notation. Retain in
+$\mathcal A_0\subseteq\mathcal A$ only sets meeting each block
+in at most $r$ sites and with induced maximum $r$-edge degree
+at most $M$. Here $C_0$ is a sufficiently large fixed constant.
+Note $M\log\theta=O(d)+o(\log N)=o(\log N)$.
+For a uniform $s$-subset $S$ of $U$ put
+\[
+ Z(S)=b^{-s}\theta^{e(S)}
+           \#\{X\in\mathcal A_0:\operatorname{supp}X=S\}.
+\]
+
+\begin{proposition}\label{tilt:moments}
+For some $\alpha>0$ depending only on $r,\zeta$,
+\begin{equation}\label{tilt:pair}
+              \log\mathbb E Z(S)^2\le sN^{-\alpha}.
+\end{equation}
+There is a law on $X\in\mathcal A_0$ with
+\begin{equation}\label{tilt:entropy}
+ \begin{aligned}
+ H(X)+(\log\theta)\mathbb E e(X)&\ge L-sN^{-\alpha},\\
+ \Pr(J_0\text{ monochromatic in }X)&\le C p^j b^{1-j}
+                   \qquad(1\le |J_0|=j<r).
+ \end{aligned}
+\end{equation}
+In particular $\log\mathbb E Z(S)\ge-sN^{-\alpha}$.
+\end{proposition}
+
+Throughout the proof $\alpha$ can decrease at successive occurrences.
+All power savings use fixed fractions of the exponents in
+\eqref{om:scales} and the tests, absorbing $N^{o(1)}$ factors.
+The last assertion is the entropy bound
+$H(X)+\mathbb E\log w(X)\le\log\sum_X w(X)$ for
+$w(X)=\theta^{e(X)}$, obtained by comparison with the law
+proportional to $w$.
+
+\subsection{The pair calculation}
+
+\paragraph{Weighted layers.}
+As in the proof of \eqref{om:pair}, fix a cell code, now counting
+pairs with weight $\theta^{2e(S)}$ on their common support.
+In every deletion layer use its own support to compute this weight.
+Replace $J_1d$ in the maximization by
+$R=J_1(d+M\log\theta)$, with $J_1$ a large fixed constant. Thus
+for total weights $W_0$ in the code and $W$ in the chosen layer,
+\[
+ \log W_0\le\log W+t\log(n/s)-Rt,\qquad t=s-K.
+\]
+If $K<s/2$, use $W\le\binom nK b^{2K}\theta^{2KM}$
+to obtain $\log W_0\le\log\binom ns+2s\log b-sd$
+for large $J_1$. Otherwise use probability proportional to the
+layer weights and order the $K$ sites uniformly. Removal of $l$
+specified sites reduces a weight by a factor at most
+$\theta^{2Ml}$. The inclusion and expected last atom bounds in
+the proof of \eqref{om:pair} therefore hold with $e^{J_1d}$
+replaced by $e^R\theta^{2M}=N^{o(1)}$. Indeed for prescribed
+labels deletion is injective into the corresponding smaller layer.
+For the last atom sum the largest extension weight over ordered
+prefixes, bounding it by $\theta^{2M}$ times the prefix weight,
+and sum over at most $b^2$ deleted labels. Thus the local estimates,
+projection, product substitutions and conditional test estimates
+there all apply. They use these bounds and exchangeability of
+the order, allowing nonuniform weights on the sets.
+
+\paragraph{Accounting for the energy.}
+Given the first $i$ sites let $P_i$ be the joint law of the next
+two labelled sites, and $Q_i$ the product of their marginals.
+For distinct candidates let $j_i$ count the $r$-edges using both
+candidates and $r-2$ prefix sites. Set $w_i=0$ if any such edge
+is monochromatic in either labelling, and $w_i=\theta^{2j_i}$
+otherwise. For equal sites set $w_i=1$. Then
+\begin{align}
+ \sum_{i=0}^{K-2}(K-1-i)\mathbb E\,\mathbb E_{P_i}\log w_i
+      &=2(\log\theta)\mathbb E e(S_K),\label{tilt:last}\\
+ \mathbb E_{P_i}\log w_i-D_{\rm KL}(P_i\Vert Q_i)
+      &\le\log\mathbb E_{Q_i}w_i\le\mathbb E_{Q_i}(w_i-1).
+                                                     \label{tilt:kl}
+\end{align}
+Here $S_K$ is the surviving support. For \eqref{tilt:last}, fix
+the next point and average its partner over all later positions.
+Each edge is counted once, at its penultimate point. This also
+bounds $(K-1-i)\mathbb E_{P_i}\log w_i$ by $2M\log\theta$ at
+every history. Inequality \eqref{tilt:kl} follows by normalizing
+$w_i Q_i$, since $P_i$ gives zero mass to violations.
+
+Use \eqref{tilt:kl} only on the good histories and times of
+\eqref{om:charge}. Elsewhere use the preceding degree bound and
+nonnegative divergence. This costs $O(sN^{-\alpha})$.
+With exactly $r-2$ old sites on a common block, $w_i-1$
+equals $\theta^2-1$ minus $\theta^2$ times the indicator of
+a row or column violation. The latter is the sum of the row and
+column indicators less the cell indicator. Excess old sites cost
+the same polynomial error as in \eqref{om:charge} since
+$j_i\le\binom r{r-2}$ and the weight is bounded.
+Short blocks, previously discarded for a one-sided estimate,
+also require an upper bound for the positive term. On the good
+atom event every candidate hits $F$ with probability at most
+$N^{\epsilon_0}u a_F$. For $a_F<N^{-\omega}$ use
+$a_F^2\le N^{-2\omega}$ and sum the order $r-2$ witness counts
+over \emph{all} blocks. The local count proof there gives at most
+$T\lambda^{r-2}N^{\epsilon_0+o(1)}$, since $r-2\ge1$.
+This saves $N^{-2\omega+3\epsilon_0+o(1)}$.
+
+Write $f_{jl}$ for the initial cell predictions as in
+\eqref{om:charge}. For the positive all-site product the prediction
+is the sum of row predictions, with average upper excess above
+$sa_F/K$ polynomially small by the same row tests. Clipping all
+factors there costs a polynomial error. For row, column and cell
+products use exactly the bounds giving \eqref{om:charge}.
+Consequently the weighted sum of the left side of \eqref{tilt:kl}
+in expectation is at most
+\begin{equation}\label{tilt:budget}
+ \left\langle(\theta^2-1)J(sa_F)-2\theta^2 b J(ka_F)
+  +\theta^2\sum_{jl}J\big(\min(ka_F,K f_{jl})\big)\right\rangle
+              +O(dt+sN^{-\alpha}).
+\end{equation}
+Here and through the end of the pair calculation averages are
+restricted to long blocks. The constant on $dt$ is independent
+of $J_1$.
+
+\paragraph{Cancellation at independent labels.}
+Set $a=a_F$, $y_0=a/b^2$. The first two terms in the average
+in \eqref{tilt:budget} sum to $-\theta^2 b^2 J(s y_0)$, since
+$\theta^2(1-z)^2=1$. We may increase this to
+$-\theta^2 b^2 J(K y_0)$. For every $y\ge0$ we have
+\begin{equation}\label{tilt:tangent}
+ \begin{aligned}
+ \theta^2\big[J(\min(ka,Ky))-J(K y_0)
+                  -KJ'(K y_0)(y-y_0)\big]
+ \le K\big[y\log(y/y_0)-y+y_0\big].
+ \end{aligned}
+\end{equation}
+Indeed take $\gamma$ from \eqref{om:scales}, decreased to be
+less than $1/4$. On $[0,(k/K)e^{-\gamma d}]$, containing $y_0$,
+first omit the clipping. The ratio of second derivatives for
+positive $y$ is $\theta^2 Ky J''(Ky)=O(d e^{-h\gamma d})$.
+Both unclipped remainders and their slopes vanish at $y_0$.
+Beyond this interval the subtracted tangent is positive,
+the clipped term is at most $\theta^2 Ky J(k)/k$, and
+$\log(y/y_0)\ge(1-\gamma-o(1))d$. This proves the inequality.
+
+Summing with $y=f_{jl}$, the linear terms cost at most
+$O(dt+sN^{-\alpha})$. In fact $J'(K y_0)\le N^{o(1)}$,
+and the average positive excess of $\sum f_{jl}$ above $sa_F/K$
+is polynomially small. The further excess of $sa_F/K$ above $a_F$
+costs $O(dt)$ since $\langle a_F\rangle\le1$ and
+$J'(K/b^2)=O(d)$. Thus \eqref{tilt:budget} is at most
+$KI+O(dt+sN^{-\alpha})$ with the same first-site divergence
+lower bound $I$ as in the proof of \eqref{om:pair}.
+The entropy chain there applies to the ordered weighted law,
+whose entropy is $\log(WK!)-2(\log\theta)\mathbb E e(S_K)$.
+By \eqref{tilt:last} we obtain
+\[
+ \log W_0\le \log\binom ns+2s\log b-Rt+O(dt+sN^{-\alpha}).
+\]
+Increasing $J_1$ and summing over codes proves \eqref{tilt:pair}.
+
+\subsection{A scan with two success multipliers}
+
+Give all points independent uniform proposed colours as in the
+construction of \eqref{om:law}. Condition on a good assignment
+there, including the domain sizes. Use a single scan on $U$, with
+\[
+ \mu=(s/n)(1+2N^{-2\tau}),\quad \ell=B\mu,\quad
+ \beta=N^{-5\kappa},\quad T_0=\beta/\mu,\quad
+ \sigma=N^{-\kappa},\quad \rho=N^{-3\kappa}.
+\]
+Here $\ell\le N^{-90\kappa}$, $D\ell^h\sim\Lambda$,
+$\log T_0\ge(\zeta/2)\log N$. Use the active, frozen, skipped and
+retired conventions of Section~\ref{sec:scan}. At trial $i$
+with indicator $X_i$ and probability $q_i$ update a later active
+point $x$ sharing a block $F$ with $i$. With $m$ earlier selections
+in $F$, use success multiplier $v$ as follows.
+\begin{itemize}
+\item If $m=r-2$, take $v=0$ when the earlier sites together with
+$i,x$ have one common proposed colour, and $v=\theta$ otherwise.
+\item If $m=r-1$, take $v=0$. In all other cases take $v=1$.
+\end{itemize}
+On failure use $(1-q_i v)/(1-q_i)$. These multipliers are
+nonnegative with conditional mean one. The selected sites have
+no monochromatic edge and meet every block in at most $r$ sites.
+Stop globally after the first step at which $\sum_{i\in F}q_i>\sigma$
+for any $F$, or $Q_{xy}>\rho$ with $Q_{xy}$ as in
+Section~\ref{sec:scan}. Thus \eqref{scan:path} holds with
+$P_*=2\sigma$. Let $Z_x$ be the frozen point weight as before,
+so $\mathbb E Z_x=1$ and $0\le Z_x\le 2T_0$.
+
+\paragraph{Products along the scan.}
+For $m$ distinct prescribed sites use factors $Z_x,q_x/\mu,X_x/\mu$,
+also allowing the current weight frozen at any prescribed pretrial
+time. For fixed $m$,
+\begin{equation}\label{tilt:fixed}
+              \mathbb E\prod_{x} M_x=O_m(1).
+\end{equation}
+A useful version for $m=O(\log N)$ divides the sites into groups
+of size at most $h$. Restrict the product to paths where no tracked
+$X_i/\mu$ success makes a nontrivial update to a still moving
+tracked factor in a different group. Then its expectation is at
+most $2\theta^{hm}$ for large $N$.
+
+To see both bounds, follow the proof of \eqref{scan:joint}.
+At ordinary steps with $a$ moving factors updated nontrivially,
+the conditional mean of their multiplier product is one for
+$a\le1$. Otherwise it differs from one by at most
+$Cq_i(a+1)^2(1+\theta^m)$, by expanding the product on failure
+and using $m\beta=o(1)$. The sum of $q_i$ over these steps is
+at most $\binom m2(2\sigma+2\rho)$ by the common-update argument
+of that proof. Thus the ordinary predictable upper factors have
+product $1+O(N^{-\kappa+o(1)})$, since $\theta^m=N^{o(1)}$.
+At a tracked indicator trial only success contributes, at cost
+at most $\theta^m$ or at most $\theta^h$ when cross-group updates
+are killed. Dividing by these bounds proves the assertions, since
+any killing at a skip can only decrease the product.
+
+For every fixed $A>0$ the probability of a global stop is
+$O_A(N^{-A})$. Indeed the $j$th fixed moment of a block sum is
+$O_j((\ell+j\beta)^j)$ by \eqref{tilt:fixed}, merging repeated
+factors using $q_i\le\beta$. For $Q_{xy}$ use the fixed lists
+in Lemma~\ref{scan:global}, replacing the constant two in the
+joint bound by $O_j(1)$. Each extension costs at most
+$O_j(\ell+D\ell^{2r-3})=N^{-90\kappa+o(1)}$,
+where a reused witness block gives the first term. Dividing by
+$(\rho/2)^j$ and choosing $j$ sufficiently large proves the claim
+after summation over pairs and blocks.
+
+\subsection{Controlling the positive weight increments}
+
+We give details because the bound for fixed products alone
+does not justify taking logarithmically many witnesses.
+For a centre $x$ consider the following two families of terms
+on blocks through $x$, always excluding $x$ itself. Use any
+prefix of the scan and only indices in the prefix.
+\begin{enumerate}
+\item For each $h$-subset of a block use the product of its $h$
+selection indicators. Write $V_x$ for the sum.
+\item For each $h$-subset all of whose proposed colours equal that
+of $x$, use the selection indicators except at its last site $i$,
+where the factor is $q_i$. Write $I_x$ for this sum.
+\end{enumerate}
+Both sums are nondecreasing. The total mass in an individual block
+is $O_r(1)$ for the first family and $O_r(\sigma)$ for the second,
+using the occupancy cap and \eqref{scan:path}. We claim that,
+for any fixed $A>0$, with probability $1-O_A(N^{-A})$,
+simultaneously at all centres,
+\begin{equation}\label{tilt:star}
+       V_x\le C_A(\Lambda+\log N),\qquad
+       I_x\le(\zeta/10)\log N .
+\end{equation}
+
+Call two terms on different blocks through $x$ conflicting if a
+site of one and a site of the other share a block containing
+$r-2$ further selected sites in the prefix. This cross block
+avoids $x$ and contains no further site of either term by
+linearity. Consider an ordered list of $j$ conflicting pairs of
+terms of one family, with $j$ fixed. Mark the two cross sites
+and $r-2$ further selected witnesses in each cross block.
+Require each new pair to use two new blocks through $x$ avoiding
+all previously marked or used sites off $x$. The expected sum
+of list weights (products of the term weights and witness
+indicators), even over the full scan, is at most
+\begin{equation}\label{tilt:conflict}
+         O_j(1)\big[(D\ell^h)^2
+                    (\ell^{r-2}+1/D)\big]^j .
+\end{equation}
+Indeed merge repeated indicators and use $q_i X_i\le q_i$
+on any reuse. By \eqref{tilt:fixed} it suffices to charge $\mu$
+per new site. The two terms cost at most $O_r((D\ell^h)^2)$.
+If the cross block contains no old site, its additional witnesses
+cost $\ell^{r-2}$. Otherwise, given the first cross site, there
+are $O_j(1)$ choices of cross block by joining it to an old site.
+Thus the second cross site has $O_j(B)$ choices instead of $DB$,
+and determines its block through $x$. Its other term sites cost
+$O_r(\ell^{h-1})$ and the witnesses cost $O_j(1)$. This proves
+\eqref{tilt:conflict} by successive summation.
+
+For the first family, except with probability $O_A(N^{-A-2})$
+at a fixed centre there is no such list for sufficiently large
+fixed $j$, since all positive weights are one. A maximal list
+then meets every conflicting pair in the following sense.
+Discard all blocks through $x$ containing a site used in that
+list, including its extra witnesses. Only $O_j(1)$ mass is lost,
+and the remaining positive terms have no conflicts.
+
+For the second family work at the first prefix crossing the stated
+threshold, if there is one. The total mass is then $O(\log N)$
+since the new last site adds $O_r(\beta)$. The sum over ordered
+conflicting pairs of the products of their masses is at most
+$N^{-\kappa/2}$ except with probability $O_A(N^{-A-2})$.
+Indeed if it is larger, excluding blocks hit by any fixed list
+prefix costs $O_j(\sigma\log N)$ of pair mass. At each of $j$
+successive choices we therefore have at least $N^{-\kappa/2}/2$
+mass of extensions, using one witness choice for each conflict.
+Apply \eqref{tilt:conflict} to the full scan and take $j$ large.
+No conditioning on a random crossing time is required.
+
+Finally let $l=\lceil\log N\rceil$. If either bound fails outside
+the exceptional events, the total weight of ordered $l$-tuples of
+terms from distinct blocks with no cross conflicts is at least
+$(H/2)^l$, where $H$ is the corresponding threshold. For $V_x$
+choose successively after discarding the bounded set above,
+taking $C_A$ large compared with the per-block cap. For $I_x$
+draw independently proportional to the term weights at the
+crossing. A union bound over $l^2$ pairs gives probability $o(1)$
+of a repeated block or conflict by the two mass bounds.
+Such tuples have no cross-group tracked updates before the last
+of their trials, so their weights are bounded in expectation
+after summation by
+\[
+        2\theta^{h^2 l}
+           \begin{cases}
+              (D\ell^h)^l &\text{for }V_x,\\
+              (D(2\ell/b)^h)^l &\text{for }I_x .
+           \end{cases}
+\]
+Here we sum deterministic tuples using the killed-product bound,
+one group per term. The good assignment supplies at most $2B/b$
+sites of any one colour per block. Comparing with $(H/2)^l$
+gives the desired tail by increasing $C_A$ in the first case
+and using $D(2\ell/b)^h=O(d)=o(\log N)$ in the second.
+This proves \eqref{tilt:star} after the union bound.
+
+Before retirement, positive log increments at $x$ from failures
+with $r-2$ earlier selections total at most $2 I_x$. Those from
+failures with $r-1$ earlier selections total at most $4\sigma V_x$.
+Positive success increments total at most $V_x\log\theta$.
+These bounds include a possible triggering step. Since
+$(\Lambda+\log N)\log\theta=o(\log N)$, \eqref{tilt:star}
+precludes retirement. Hence the probability of any retirement
+is $O_A(N^{-A})$. Also the degree cap $M$ holds with probability
+$1-O(N^{-10r})$ by fixing $C_0$ sufficiently large.
+
+\subsection{The signed entropy calculation}
+
+For distinct sites $J$ of size $r$, let $i,x$ be their last two
+in increasing order. We need the two-sided estimate
+\begin{equation}\label{tilt:signed}
+   \mathbb E\left[q_x q_i\prod_{y\in J\setminus\{i,x\}}X_y\right]
+                       =\mu^r(1+O(N^{-\alpha})).
+\end{equation}
+Here is a proof including the effect of a tracked success.
+First follow the $r$ normalized factors, keeping frozen weights at
+skips and applying $X_y/q_y$ only on an actual indicator trial.
+The original product differs in expectation by a negligible amount,
+since a zero weight is harmless, each normalized factor is at most
+$2N$, and stops and retirements have arbitrarily high polynomial
+tails. At ordinary steps the total expected absolute conditional
+drift of the product is $O_r(\sigma+\rho)$.
+Indeed the pointwise drift bound is the current product times
+$O_r(q_j)$ at simultaneous updates only. Normalize by the successive
+predictable upper bounds used in \eqref{tilt:fixed}, whose total
+product is bounded by a constant. For the resulting nonnegative
+supermartingale $Y$ and predictable nonnegative charges $a_j$
+with pathwise sum at most $u$, one has
+$\mathbb E\sum_j Y_{j-1}a_j\le u\mathbb E Y_0$.
+This follows by summation by parts with remaining budget
+$u-\sum_{v\le j}a_v$.
+
+At a tracked indicator trial the conditional drift is bounded
+in absolute value by a constant times the pretrial product, and
+vanishes unless a later tracked factor is updated. Such an update
+requires $r-2$ earlier selections on the joining block. There are
+at most $r-3$ earlier tracked sites since the two probability
+factors are last. Hence some additional earlier site on this block
+was selected. For each possible extra site the expectation of the
+pretrial product times its indicator is $O_r(\mu)$ by the pretrial
+version of \eqref{tilt:fixed}, also valid with frozen skips.
+There are $O_r(B)$ choices in total. The resulting $O_r(\ell)$
+bound proves \eqref{tilt:signed} by summing the drifts.
+
+Let $\mathcal X$ denote the selected labelled set and $\mathcal C$
+the proposed colours. At actual trials the entropy chain subtracts
+$\sum_x\mathbb E[X_x\log(q_x/\mu)]$ from
+$n\mu(1-\log\mu)$ up to $O(sN^{-\alpha})$, using
+$\sum_x q_x^2\le\beta\sum_x q_x$ and the skip estimate.
+Terms for skipped sites are zero. Expand the logarithm over the
+updates of each selected $x$. Positive success increments give
+exactly $e(\mathcal X)\log\theta$ on every path, because each
+present edge is counted at its last two sites and the block cap
+is $r$. Failure increments have the expansion
+\[
+               \log\frac{1-q_i v}{1-q_i}
+                         =(1-v)q_i+O(q_i^2).
+\]
+For an $r$-set $J$ on a block write $v_J=0$ if monochromatic in
+$\mathcal C$ and $\theta$ otherwise. Conditional on the assignment,
+the expected total failure contribution to the subtracted sum is
+\begin{equation}\label{tilt:failure}
+              \mu^r\sum_F\sum_{J\in\binom F r}(1-v_J)
+                        +O(sN^{-\alpha}).
+\end{equation}
+To verify this, for each $i<x$ on a block sum over $r-2$ selected
+predecessors there. Replace $X_x$ by $q_x$ in expectation, since
+the other factors are known before its trial. Dropping $1-X_i$
+costs at most $O_r(\beta\mu^r)$ per tuple by $q_i X_i\le\beta X_i$
+and \eqref{tilt:fixed}. The quadratic error has the same bound.
+An additional selected predecessor, including the case $v=0$
+at saturation, costs $O_r(B\mu^{r+1})$ per tuple by the same
+estimate with one extra indicator. On the support of $X_x q_i$
+the endpoint was active at the earlier trial. Thus
+\eqref{tilt:signed} applies to the remaining signed terms.
+The sum of the comparison masses $\mu^r$ is at most
+$nD B^{r-1}\mu^r=O(s\Lambda)$, proving \eqref{tilt:failure}.
+
+Average over assignments, outputting the empty set on the exceptional
+ones. For each fixed $J$ we have $\mathbb E v_J=\theta(1-z)=1$.
+Omitting bad assignments costs less than any inverse power since
+the deterministic sum is polynomially bounded. Recover the proposed
+colours off the selected sites at cost at most
+$(n-\mathbb E|\mathcal X|)\log b$ as in \eqref{om:law}.
+Consequently
+\[
+ H(\mathcal X)+(\log\theta)\mathbb E e(\mathcal X)
+                                  \ge L-O(sN^{-\alpha}).
+\]
+
+For completeness, the same scan gives simultaneous balance for
+the tests \eqref{om:test}. Use the test martingale in the proof
+of \eqref{pat:affected}, multiplying each updated endpoint coefficient
+in its increment by $1-v$. These coefficients remain bounded.
+The affected intensity has every fixed moment bounded by $N^{o(1)}$
+using \eqref{tilt:fixed} and the witness expansion there, now
+with fresh cost $D\ell^h=N^{o(1)}$ and reused-block cost $O_j(\ell)$
+for moment order $j$. Stop before affected intensity exceeds
+$N^\tau$ or total trial mass exceeds $sN^\tau$.
+The first stop has probability $O(N^{-2})$ by a sufficiently high
+fixed moment, the second $O(N^{-\tau})$ by expectation.
+The jumps are $O(N^\tau)$, the variance budget $O(sN^{3\tau})$.
+Freedman's bound at $kN^{-3\tau}$ has exponent
+$\Omega(sN^{-9\tau}/b^2)$, sufficient for the tests in every
+colour. With polynomially small failure probability all sizes
+are therefore in $[k,k+3kN^{-2\tau}]$, and trimming to $k$
+gives \eqref{om:test}.
+
+Condition on these successes and the degree cap, then trim.
+On the discarded event the entropy cost of listing sites and
+labels is $O(sN^{-\alpha})$ by Cauchy--Schwarz and the second
+moment of the size from \eqref{tilt:fixed}. The discarded energy
+has the same bound by the degree cap and the size estimate,
+using $e(\mathcal X)\le N^r$ on failure of the cap.
+Trimming costs $O(sN^{-2\tau}(\log N+M\log\theta))$.
+For a prescribed $j$-set use the probability $b^{1-j}$ of a
+common proposal and \eqref{tilt:fixed} conditioned on good
+assignments. Conditioning on success costs at most a factor two.
+This proves \eqref{tilt:entropy} and Proposition~\ref{tilt:moments}.
+
+\subsection{From the weighted bounds to colourings}
+
+\begin{proof}[Proof of Theorem~\ref{tilt:partial}]
+For any nonnegative costs on prescribed sets of size less than $r$,
+take the low-cost subfamily of probability at least $1/2$ under
+\eqref{tilt:entropy}, exactly as in the proof of Lemma~\ref{om:subsets}.
+By \eqref{tilt:pair} and Cauchy--Schwarz the total weight of
+$\mathcal A_0$ is at most $\exp(L+sN^{-\alpha})$.
+Apply the entropy bound with weights separately on the two parts
+of this family, paying at most $\log 2$ for the split. By
+\eqref{tilt:entropy} the low-cost part has weight at least
+$\exp(L-O(sN^{-\alpha}))$. Its normalized count on a uniform
+$s$-sample consequently is nonzero with probability
+at least $\exp(-O(sN^{-\alpha}))$ by the second moment inequality.
+
+For the minimum number of deletions to attain the same cost bound
+we may drop all balance and degree restrictions. The minimum
+changes by at most one per swap. The permutation concentration
+and restriction argument following \eqref{om:law} thus gives
+expected loss $O(sN^{-\alpha/2})$ plus the negligible upper tail
+of the independent sample. The same separation argument gives
+the simultaneous monochromatic bounds. On the whole system a
+uniform sample of size $P$ can also be taken as a subset of the
+uniform $s$-sample. Markov's inequality completes the proof.
+\end{proof}
+
+\begin{corollary}\label{tilt:point}
+In the setting of Theorem~\ref{tilt:partial} there is a partial
+colouring of the independent sample satisfying, at every point,
+\[
+ \Pr(x\text{ omitted}\mid x\in R_p)
+             =O_\epsilon\left(\frac{\log\log N}{\log N}\right).
+\]
+\end{corollary}
+\begin{proof}
+Use the finite assertion \eqref{om:finite} with sample rate $p$,
+$\beta=N^{-c}$, $L=(c/2)\log N$ and $g=3\log\log N$.
+Here $\Delta_1(p/b)^h=O(d)=o(\log N)$.
+\end{proof}
+
+\begin{theorem}\label{tilt:small}
+For regular systems as in Section~\ref{sec:localcolour} there
+exists $a_0=a_0(r,\zeta)>0$ such that if for some fixed
+$0<a<a_0$ one has
+\begin{equation}\label{tilt:tiny}
+          2e_G(U)\le e^{-80rd}\Delta |U|
+           \qquad (0< |U|\le N^{1-a}),
+\end{equation}
+then in either sampling model $\chi/b_*(d)\to1$ in probability.
+\end{theorem}
+\begin{proof}
+Take $a_0<c/3$ with $c$ from the high probability conclusion of
+Theorem~\ref{tilt:partial}. In Proposition~\ref{lc:transfer} take
+$\eta=1$, coefficient $N^a$ and error $e^{-80rd}$. The bound
+on larger sets is automatic. Thus in a uniform sample every
+$S$ of size at most $PN^{-2a}$ satisfies
+$e_G(S)\le |S| DBp\, e^{-16rd}$ with high probability.
+Here $p\Delta$ grows polynomially by \eqref{om:scales} on the
+whole system. This hereditary bound applies to the omitted set
+and all its subsets. As in the last paragraph of the proof of
+Lemma~\ref{om:tail}, the argument of Lemma~\ref{lc:rest} with
+constant $H=e^{-16rd}$ gives bounded degeneracy there, using
+the fixed-size estimates of that lemma. Use a separate bounded
+palette. Let $\epsilon$ tend to zero and apply the first moment
+lower bound as in Theorem~\ref{om:complete}. The independent
+model follows by sandwiching its size between
+$Np(1\pm (Np)^{-1/4})$ with integer rounding. The change of $d$
+is $o(1)$ and fixed factors in \eqref{tilt:tiny} are harmless.
+\end{proof}
+
+For instance take the connected construction of
+Corollary~\ref{lc:chain} with $L_q=\lfloor q^\delta\rfloor$
+for a sufficiently small \emph{fixed} $\delta>0$. One may fix
+$\zeta=1/6$ for $\delta<1$ and then choose $a<a_0$ and
+$\delta<a$. The normalized internal edge bound on the indicated
+small sets is $2L_q N^{-a}+O(1/D)$, which is polynomially small.
+Yet an entire copy retains a fraction $1-O(1/D)$ of its incident
+edges internally, contradicting \eqref{lc:power} for every fixed
+$\eta>0$ and $\log a_N=o(d)$. In particular the sharp conclusion
+holds even for $d=\log\log\log q$. Section~\ref{sec:completion} gives a different completion
+that dispenses with the small-set hypothesis.

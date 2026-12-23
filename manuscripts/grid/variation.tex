@@ -1,0 +1,310 @@
+\section{A variational principle and its pointwise potential}\label{sec:variation}
+
+For a probability measure $\mu$ on $Q$ let
+\[
+ \mathcal J_D(\mu)=\mathrm{KL}(\mu\Vert U)+aD J(\mu),\qquad
+ \Psi(D)=\inf_{\mu}\mathcal J_D(\mu),\qquad
+ R(D)=\Psi(D)-\gamma D .
+\]
+At $D=0$ we omit the energy term. We use the same notation for a
+density and its associated measure when the reference measure is $U$.
+The estimate on the maximum density below requires control of the
+potential even at points of the boundary of $Q$.
+
+\begin{lemma}\label{lem:variation}
+The minimum $J_*$ of $J$ is attained at a unique probability $\mu_*$.
+For every $D\ge0$ the infimum defining $\Psi(D)$ is attained at a
+unique probability $\mu_D=g_D U$, with $g_D$ bounded above and
+bounded away from zero for each fixed $D$. For every probability $\nu$
+on $Q$,
+\begin{equation}\label{var:gap}
+ \mathcal J_D(\nu)\ge\Psi(D)+\mathrm{KL}(\nu\Vert\mu_D).
+\end{equation}
+The function $R$ is nonnegative, nondecreasing and concave, and
+\begin{equation}\label{var:remainder}
+ R(D)\le\tfrac13\log(2+D)+O(1),\qquad
+ R(D)\longrightarrow\mathrm{KL}(\mu_*\Vert U)\in[0,\infty].
+\end{equation}
+As $D\to\infty$,
+\begin{equation}\label{var:density}
+ \mu_D\Rightarrow\mu_*,\qquad
+ J(\mu_D)\longrightarrow J_*,\qquad
+ \log\|g_D\|_\infty=o(D).
+\end{equation}
+In particular the collision integral satisfies
+\begin{equation}\label{var:collision}
+ \chi_D=\int_Q g_D^2\,dU,\qquad
+ \liminf_{D\to\infty}\chi_D>1,\qquad \log\chi_D=o(D).
+\end{equation}
+\end{lemma}
+
+\subsection{Existence and the Euler equation}
+
+Write $\rho_\mu$ for the joint law of the direction and the projection,
+and $f_\mu=d\rho_\mu/d\xi$ when the density exists. The identity
+\[
+ J(\mu)=\sup_{T\ge0}
+ \left(3\int T^2\,d\rho_\mu-2\int T^3\,d\xi\right)
+\]
+holds with continuous tests on each direction chart. Indeed, for
+densities one can first take $T=\min(f_\mu,M)$ and then let $M$
+increase. A singular component gives an infinite supremum by testing
+on a set of positive $\rho_\mu$-mass and zero $\xi$-mass. In both
+arguments bounded measurable tests admit uniformly bounded continuous
+approximations in $L^1(\rho_\mu+\xi)$. Thus $J$ is weakly lower
+semicontinuous. Equality of joint laws implies equality of projections
+in almost every direction, hence in all directions by continuity of
+characteristic functions. Strict convexity of the cube therefore
+gives strict convexity of $J$ on its finite domain. Compactness of the
+probability measures on $Q$, lower semicontinuity of relative entropy
+and the competitor $U$ give existence and uniqueness for both
+minimizations. At $D=0$ the minimizer is $U$.
+
+For finite energy set
+\[
+ V_\mu(x)=\int f_\mu(\alpha,\ell_\alpha x)^2\,d\omega(\alpha).
+\]
+For any probability $\nu$ of finite energy, integration against $\nu$
+gives $\int V_\mu\,d\nu=\int f_\mu^2 f_\nu\,d\xi<\infty$ by H\"older.
+Thus the potential is defined up to $\nu$-null sets, and the derivative
+of $J$ towards $\nu$ is $3(\int V_\mu\,d\nu-J(\mu))$.
+In particular,
+\begin{equation}\label{var:weakpotential}
+ V_{\mu_*}\ge J_*\quad U\text{-almost everywhere},
+\end{equation}
+by taking normalized restrictions of $U$ as competitors.
+
+For $D>0$, finite entropy gives $\mu_D=g_DU$. A zero set of $g_D$
+of positive $U$-measure would allow mixing in the normalized
+restriction of $U$ to that set. At mixing weight $s$ the entropy
+change is $s\log s+O(s)$ and the energy change is $O(s)$, a
+contradiction. Varying $\mu_D$ by the factor $1+s b$ for bounded
+$b$ of $\mu_D$-mean zero now gives
+\begin{equation}\label{var:euler}
+ \log g_D+3aD V_{\mu_D}=C_D
+ =\mathrm{KL}(\mu_D\Vert U)+3aD J(\mu_D)
+ \quad U\text{-almost everywhere}.
+\end{equation}
+Differentiation of the entropy is justified by integrability of
+$g_D|\log g_D|$. The constant follows by integration. Positivity of
+the potential implies $g_D\le e^{C_D}$, so $f_{\mu_D}\le e^{C_D} f_U$
+and $V_{\mu_D}$ is essentially bounded since $f_U\le2$.
+Equation~\eqref{var:euler} also bounds $g_D$ away from zero.
+For finite $\mathcal J_D(\nu)$, subtracting the tangent in
+\eqref{var:euler} gives the identity
+\[
+ \mathcal J_D(\nu)-\Psi(D)-\mathrm{KL}(\nu\Vert\mu_D)
+ =aD\int(f_\nu-f_{\mu_D})^2(f_\nu+2f_{\mu_D})\,d\xi .
+\]
+This proves \eqref{var:gap}, with the case $D=0$ immediate.
+
+\subsection{Translation estimates and the entropy cost}
+
+For $\phi\in\mathbb T=\mathbb R/(2\pi\mathbb Z)$ put
+$e_\phi=(\cos\phi,\sin\phi)$ and $P_\phi x=e_\phi\cdot x$.
+Let $r_\mu(\phi,z)$ be the Lebesgue density of the projection
+under $P_\phi$, extended by zero. We have
+\begin{equation}\label{var:unit}
+ J(\mu)=\int_{\mathbb T}\int_{\mathbb R}r_\mu(\phi,z)^3\,dz\,d\phi,
+ \qquad V_\mu(x)=\int_{\mathbb T}r_\mu(\phi,P_\phi x)^2\,d\phi .
+\end{equation}
+Indeed, writing $b=|\cos\phi|+|\sin\phi|$, the projection in the
+direction chart is $P_\phi/b$ up to sign. On a half-circle the
+direction measure is $d\phi/(2b^2)$ and the density relative to
+$dz/2$ is $2b\,r_\mu(\phi,bz)$ with the corresponding sign. This
+gives both formulas.
+
+Let $r=r_{\mu_*}$ and $r^w(\phi,z)=r(\phi,z-P_\phi w)$.
+Mix $\mu_*$ equally with its translate by $w$ and contract the mixture
+about the origin by $(1+|w|)^{-1}$. Its support lies in $Q$.
+The energy scales by $(1+|w|)^2$. Minimality and
+$(s^3+t^3)/2-((s+t)/2)^3=3(s+t)(s-t)^2/8$ imply
+\begin{equation}\label{var:translate}
+ \tfrac38\|r-r^w\|_3^3
+ \le J_*\big(1-(1+|w|)^{-2}\big)\le 2J_*|w|.
+\end{equation}
+Here the norm uses $d\phi\,dz$. In particular, bounded support gives
+$\|r-r^w\|_2^2=O(|w|^{2/3})$ for $|w|\le1$.
+
+We record the resulting entropy estimate. Use the Fourier convention
+$e^{-2\pi i x\cdot \zeta}$. For $H\ge1$, take the two coordinate
+translations of length $1/(8H)$. On $H\le|\zeta|\le2H$ the sum of
+the two squared translation multipliers
+$|1-e^{-2\pi i w\cdot\zeta}|^2$ is bounded below by an absolute
+positive constant. One-dimensional Plancherel in $z$, the identity
+$\widehat r(\phi,\tau)=\widehat\mu_*(\tau e_\phi)$ and the polar
+Jacobian give
+\[
+ \int_{H\le|\zeta|\le2H}|\widehat\mu_*(\zeta)|^2\,d\zeta
+ \le C H^{1/3}.
+\]
+Let $X\sim\mu_*$ and let $Y$ be independent with a smooth radial
+probability density supported in the unit disk. For $0<\delta\le1/2$,
+the law $\sigma_\delta$ of $(1-\delta)X+\delta Y$ is supported in $Q$.
+Its squared Fourier transform in modulus is
+$|\widehat\mu_*((1-\delta)\zeta)|^2|\widehat{\mathcal L(Y)}(\delta\zeta)|^2$.
+Summing the annular bound up to scale $\delta^{-1}$ and using rapid
+decay beyond it, two-dimensional Plancherel yields
+$\int (d\sigma_\delta/dU)^2\,dU=O(\delta^{-1/3})$. Jensen's inequality
+and contraction of the projection $L^3$ norms under convolution give
+\[
+ \mathrm{KL}(\sigma_\delta\Vert U)\le\tfrac13\log(1/\delta)+O(1),
+ \qquad J(\sigma_\delta)\le (1-\delta)^{-2}J_* .
+\]
+Take $\delta=(2+D)^{-1}$ to obtain the bound in
+\eqref{var:remainder}. The function $R$ is the infimum of affine
+functions with nonnegative intercepts and slopes, restricting to
+finite entropy and energy. This proves the asserted shape properties.
+Since $aD(J(\mu_D)-J_*)\le R(D)$, compactness and uniqueness imply
+$\mu_D\Rightarrow\mu_*$. Lower semicontinuity of entropy gives
+$\liminf R(D)\ge\mathrm{KL}(\mu_*\Vert U)$. When the latter is finite
+we may test with $\mu_*$ itself, proving \eqref{var:remainder} in
+all cases.
+
+\subsection{A lower bound at every point of the square}
+
+The almost everywhere statement \eqref{var:weakpotential} alone
+does not control moving points where $g_D$ is large. We construct a
+jointly lower semicontinuous version of the potential and prove its
+lower bound also at the boundary.
+
+For $y\ne x$ write $y-x=s e_{\beta+\pi/2}$ with $s>0$. Define
+\[
+ \Gamma_{\mu,x}=\int_{y\ne x}\frac{\delta_\beta+\delta_{\beta+\pi}}s
+                     \,d\mu(y),\qquad
+ W(\mu,x)=\sup_{\substack{b\in C(\mathbb T)\\ b\ge0}}
+   \left(2\int b\,d\Gamma_{\mu,x}-\int_{\mathbb T} b^2\,d\phi\right).
+\]
+This is the squared $L^2(d\phi)$ norm of the density of
+$\Gamma_{\mu,x}$, with value $+\infty$ if no such density exists.
+This follows by the same truncation argument as for $J$.
+Each nonnegative test kernel, set to zero on the diagonal, is lower
+semicontinuous on $Q^2$. Weak convergence of product measures and
+the Portmanteau theorem give joint lower semicontinuity of $W$.
+For measures with a bounded area density, polar coordinates around
+$x$ identify the angular density with the line integral through $x$
+normal to $e_\phi$. Fubini and \eqref{var:unit} therefore give
+$W(\mu,x)=V_\mu(x)$ for $U$-almost every $x$.
+
+\begin{proposition}\label{var:pointwise}
+For every $x\in Q$ one has $W(\mu_*,x)\ge J_*$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$ for which $W(\mu_*,x)<\infty$, and write
+$q=d\Gamma_{\mu_*,x}/d\phi$. Let $\psi$ be the one-dimensional
+marginal density of the radial smoothing law used above,
+$\psi_l(z)=l^{-1}\psi(z/l)$ and $r_l=r*_z\psi_l$. Averaging
+\eqref{var:translate} gives $\|r-r_l\|_3^3\le C l$.
+Let $\mathbb E_h$ denote normalized area average over
+$B(x,h)\cap Q$, $0<h<1$. Its area is at least $\pi h^2/4$ and
+every unit projection has density at most $C/h$. Thus for
+$0<\eta<1$, H\"older gives
+\begin{equation}\label{var:smoothtube}
+ \mathbb E_h\int_{\mathbb T}|(r-r_{\eta h})(\phi,P_\phi y)|^2\,d\phi
+ \le C\left(h^{-1}\|r-r_{\eta h}\|_3^3\right)^{2/3}
+ \le C\eta^{2/3}.
+\end{equation}
+
+For fixed $\eta$ we claim that
+\begin{equation}\label{var:anglimit}
+ \sup_{|u|\le1}
+ \|r_{\eta h}(\phi,P_\phi x+hu)-q(\phi)\|_{L^2(d\phi)}
+ \longrightarrow 0\qquad(h\downarrow0).
+\end{equation}
+Here $u$ is a scalar independent of $\phi$.
+The measure $\mu_*$ is atomless by finite energy. Let $\lambda$ be the
+image of $d\mu_*(y)/s$ in $(s,\beta)$ coordinates. Its angular
+marginal plus the translate by $\pi$ has density $q$.
+The smoothed expression in \eqref{var:anglimit} equals
+\[
+ \int K_{s,h,u}(\phi-\beta)\,d\lambda(s,\beta),\qquad
+ K_{s,h,u}(v)=\frac{s}{\eta h}
+       \psi\left(\frac{s\sin v-hu}{\eta h}\right).
+\]
+For any restriction of $\lambda$ with angular density $b$, the
+corresponding expression has $L^2$ norm at most $C_\eta\|b\|_2$,
+uniformly in $h,u$. To see this, for $s\le4h$ the kernel is bounded
+by $C_\eta$. For $s>4h$ it is bounded by $C_\eta s/h$ on arcs of
+radius $C h/s$ about $0,\pi$ and vanishes elsewhere. Pairing with
+a test function $G$ bounds the inner angular integral by
+\[
+ C_\eta\big(\mathcal M G(\beta)+\mathcal M G(\beta+\pi)\big),
+\]
+where $\mathcal M$ is the centered maximal operator for arc averages
+of $|G|$. Its $L^2$ bound follows by choosing disjoint arcs whose
+triple dilates cover a compact subset of a level set, giving
+$|\{\mathcal M G>v\}|\le C\|G\|_1/v$. Apply this estimate to
+$G{\bf1}_{\{|G|>v/2\}}$ at height $v/2$ and integrate against
+$2v\,dv$. The asserted bound now follows by duality.
+
+The angular density for $s<d$ decreases to zero almost everywhere as
+$d\downarrow0$ and is dominated by $q$. Thus these radii contribute
+arbitrarily little in $L^2$, uniformly in $h,u$, and the same holds
+for their contribution to $q$. On $d\le s\le2\sqrt2$, partition the
+radii into finitely many intervals of ratio at most $1+\delta$,
+$0<\delta<1/2$, with left endpoints $s_j$. For $h<d/8$,
+differentiating in $\log s$ gives on the $j$th interval
+\[
+ |K_{s,h,u}(v)-K_{s_j,h,u}(v)|
+ \le C_\eta\delta\,\frac{s_j}{h}
+       {\bf1}_{\{|\sin v|\le2h/s_j\}} .
+\]
+Indeed, wherever the kernel or its derivative is nonzero we have
+$|s\sin v|\le2h$. Applying the preceding maximal estimate after
+summing the pairings over all intervals bounds the total replacement
+error by $C_\eta\delta\|q\|_2$, independently of their number.
+
+Each remaining term is a convolution of a fixed $L^2$ angular
+density $b_j$ with $K_{s_j,h,u}$, using arc length. Both arcs of
+support shrink to their centers and each has mass tending to one
+uniformly in $|u|\le1$, by substituting
+$w=(s_j\sin v-hu)/(\eta h)$ on each branch. Translation continuity
+in $L^2$ gives convergence to $b_j(\phi)+b_j(\phi-\pi)$.
+Letting $h$ tend to zero, then $\delta$ and $d$ tend to zero,
+proves \eqref{var:anglimit}.
+
+For each $\phi$, under $\mathbb E_h$ the scalar
+$P_\phi(y-x)/h$ has bounded density on $[-1,1]$. Integrating the
+squared error in \eqref{var:anglimit} over constant offsets $u$
+therefore yields
+\[
+ \mathbb E_h\int_{\mathbb T}
+ |r_{\eta h}(\phi,P_\phi y)-q(\phi)|^2\,d\phi\longrightarrow0.
+\]
+By \eqref{var:weakpotential}, \eqref{var:unit} and
+\eqref{var:smoothtube}, the triangle inequality in the product
+$L^2$ space gives $\sqrt{J_*}\le\|q\|_2+C\eta^{1/3}$.
+Letting $\eta\downarrow0$ proves the proposition.
+\end{proof}
+
+\subsection{The maximum density and the collision integral}
+
+By compactness of $Q$, joint lower semicontinuity and
+Proposition~\ref{var:pointwise},
+\[
+ \liminf_{D\to\infty}\inf_{x\in Q}W(\mu_D,x)\ge J_* .
+\]
+Indeed, along any violating sequence of points we may pass to a
+convergent subsequence and use $\mu_D\Rightarrow\mu_*$.
+Since $\mathrm{KL}(\mu_D\Vert U)\le R(D)=o(D)$ and
+$J(\mu_D)\to J_*$, the Euler equation gives
+\[
+ 0\le\log\|g_D\|_\infty
+ \le C_D-3aD\inf_{x\in Q}W(\mu_D,x)=o(D).
+\]
+This proves \eqref{var:density} and the upper bound on $\log\chi_D$.
+
+Finally, $U$ does not minimize $J$. For $0\le\phi\le\pi/4$ its
+projection has a trapezoidal density with central height
+$1/(2\cos\phi)$ and cubic integral
+$(2-\tan\phi)/(8\cos^2\phi)$. Integration over the eight sectors
+gives $V_U(0)=2$ and $\int V_U\,dU=J(U)=3/2$.
+The potential is continuous at the origin by dominated convergence.
+It is thus nonconstant on a set of positive area, contradicting
+\eqref{var:weakpotential} if $U$ were a minimizer.
+If $\chi_D$ tended to one along a subsequence, then
+$\|g_D-1\|_{L^2(U)}^2=\chi_D-1$ would force $\mu_D\Rightarrow U$
+on that subsequence. This contradicts uniqueness of the weak limit
+and proves \eqref{var:collision}, completing the proof of
+Lemma~\ref{lem:variation}.

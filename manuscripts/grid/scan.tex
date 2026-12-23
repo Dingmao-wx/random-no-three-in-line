@@ -1,0 +1,451 @@
+\section{A scan with prescribed intensity}\label{sec:scan}
+
+\begin{proposition}\label{scan:lower}
+Suppose that $d\to\infty$, $d=O(\log L)$ and $k/m$ stays in a compact
+subinterval of $(0,\infty)$. With $D=D_k=k^2L/N$, the family
+$\mathcal F_k$ of $k$-point subsets of the full grid with no three
+points collinear satisfies
+\[
+ \log|\mathcal F_k|
+ \ge k\big(\log(N/k)+1-\Psi(D)\big)-kL^{-1+o(1)}.
+\]
+\end{proposition}
+
+We discretize a smooth approximation to the variational minimizer.
+A random scan then realizes the prescribed site intensities up to a
+small relative error. The leading entropy cost of avoiding collinear
+triples will be their total weight under the prescribed intensities.
+The maximum density estimate in \eqref{var:density} controls both the
+discretization error at extreme slopes and the higher moments in the
+scan.
+
+\subsection{A probability vector on the grid}
+
+Here $D\asymp d$ and $t=k/n=\sqrt{D/L}=L^{-1/2+o(1)}$.
+Put $\epsilon=1/L$ and let $\eta$ be the law of
+$(1-\epsilon)Y+\epsilon V$, where $Y$ has law $\mu_D$ from
+Lemma~\ref{lem:variation} and $V$ is independent with a fixed smooth
+probability density supported on the disk of radius $1/2$.
+Write $g=d\eta/dU$, extended by zero off $Q$. It is smooth and
+supported in the interior of $Q$. By contraction of the domain and
+convolution,
+\[
+ 1\le M:=\|g\|_\infty\le (1-\epsilon)^{-2}\|g_D\|_\infty
+                   =L^{o(1)},\qquad \|\nabla g\|_\infty=O(L^3).
+\]
+The first estimate uses $D=O(\log L)$, and the second follows by
+differentiating the rescaled noise density.
+Convolution decreases the integral of the density times its logarithm
+on the plane and the cubic integral of each projected density, by
+Jensen's inequality. The contraction adds $-2\log(1-\epsilon)$ to
+the entropy integral and multiplies the cubic energy by
+$(1-\epsilon)^{-2}$. As $J(\mu_D)\le J(U)$ by comparison with $U$,
+\begin{equation}\label{scan:smooth}
+ \mathrm{KL}(\eta\Vert U)+aD J(\eta)\le\Psi(D)+O(D/L).
+\end{equation}
+
+Let $x_i$ be the grid centers in any fixed order and put
+$w_i=g(x_i)/\sum_jg(x_j)$. The midpoint rule gives
+\begin{equation}\label{scan:grid}
+ w_i=\frac{g(x_i)}{N}\big(1+O(L^3/n)\big),\qquad
+ H(w)=\log N-\mathrm{KL}(\eta\Vert U)+O(n^{-1/2}L^{O(1)}).
+\end{equation}
+Indeed the oscillation of $g$ on each cell is $O(L^3/n)$, and
+$s\log s$, extended by zero at zero, is $1/2$-H\"older on $[0,M]$
+with constant $O(1+M)$, as follows from its derivative.
+
+Let $T(w)$ denote the sum of $w_iw_jw_x$ over unordered triples of
+distinct collinear sites. Write $h_\ell$ for the larger absolute
+coordinate of a primitive integer normal to a grid line $\ell$.
+The primitive step along the line has the same maximum coordinate.
+Every line of height $h\le n-1$ contains at most $2n/h$ sites.
+For any given primitive normal the lines partition the grid, so
+\begin{equation}\label{scan:linecrude}
+ w(\ell):=\sum_{i\in\ell}w_i\le\frac{4M}{nh_\ell},\qquad
+ N\sum_{\ell\ \mathrm{of\ this\ normal}}w(\ell)^3\le\frac{16M^2}{h^2}.
+\end{equation}
+We claim that
+\begin{equation}\label{scan:triples}
+                  NT(w)\le LaJ(\eta)+L^{o(1)} .
+\end{equation}
+We may bound the triple sum on each line by $w(\ell)^3/6$.
+There are at most $4h$ normals up to sign of height $h$.
+By \eqref{scan:linecrude}, the heights $h\le L^{100}$ and
+$n/L^{200}<h\le n-1$ together contribute $O(M^2\log L)=L^{o(1)}$
+to this upper bound after multiplication by $N$.
+
+For the remaining heights, let $j<h$ be the smaller absolute
+coordinate of the primitive normal, and write $\alpha$ for its
+direction chart with parameter $j/(h+j)$, as in
+\eqref{ent:primitive}. Write $f=d\rho_\eta/d\xi$, and let
+\[
+                  B(\alpha)=\int_{-1}^1 f(\alpha,z)^3\,\frac{dz}{2}.
+\]
+Solving for the coordinate with coefficient of magnitude
+$h/(h+j)\ge1/2$ shows that $\|f\|_\infty=O(M)$ and its Lipschitz
+constant in each chart, including the projection variable, is
+$O(L^3)$. In fact one integrates $g$ in the other coordinate and
+multiplies by $(h+j)/(2h)$. Thus both $f^3$ and $B$ have supremum
+and Lipschitz norms $O(L^{12})$.
+
+On any level $z_\ell$ of the projection lattice the free coordinate
+of the integer solutions has spacing $2h/n$, by primitivity.
+The one-dimensional rectangle rule along this line gives
+\[
+ w(\ell)=\frac{f(\alpha,z_\ell)}{n(h+j)}+O(L^5/n^2).
+\]
+Indeed, summing $g$ with mesh $2h/n$ gives $n/(2h)$ times its line
+integral in the free coordinate with error $O(L^3)$, since the slope
+in these coordinates has absolute value at most one. We then use
+\eqref{scan:grid}. This applies also to empty levels by extending $g$
+by zero. There are $O(nh)$ levels in $[-1,1]$, with spacing
+$2/[n(h+j)]$. Replacing the line masses by their main terms in
+the sum of cubes costs $O(L^5M^2/(n^3h))$ per normal by
+\eqref{scan:linecrude}. The rectangle rule on the levels now gives
+\[
+ N\sum_{\ell\ \mathrm{of\ this\ normal}} w(\ell)^3
+      =\frac{B(\alpha)}{(h+j)^2}
+             +O\left(\frac{L^{12}}{nh}\right).
+\]
+These errors sum to $O(L^{-188})$ over the middle heights.
+Apply \eqref{ent:primitive} to $B$ on each chart, on intervals
+$(H,H']$ of successive doubling starting at $L^{100}$, with the
+last interval shortened at $n/L^{200}$. The sum of the errors is
+$O(L^{12}(1+\log L)/L^{100})$. Since each chart has measure $dy/2$,
+the sum of the four chart integrals is $2J(\eta)$. Thus the main
+term for the sum of cubes is
+$6a(L-300\log L)J(\eta)$. Division by six proves
+\eqref{scan:triples}.
+
+\subsection{The selection rule}
+
+Set
+\[
+ W=k(1+2L^{-3}),\qquad u_i=Ww_i,\qquad b=4MW/n=L^{-1/2+o(1)}.
+\]
+We omit sites of zero intensity. For each line containing at least
+two grid sites and each site $x$ define
+\[
+ A_\ell=\sum_{i\in\ell}u_i,\qquad
+ R_x=\sum_{\substack{j<i<x\\ j,i,x\ \mathrm{collinear}}}u_j u_i .
+\]
+The indices are in scan order. By \eqref{scan:linecrude} and the
+count of directions through a point,
+\begin{equation}\label{scan:risks}
+ \begin{gathered}
+ \max_i u_i\le b/n,\qquad A_\ell\le b/h_\ell,\\
+ R_x\le\tfrac12\sum_{\ell\ni x}A_\ell^2=O(b^2L)=L^{o(1)},
+ \qquad \sum_{\ell\ni x}A_\ell^3=O(b^3).
+ \end{gathered}
+\end{equation}
+In particular every $R_x$ is $o(L)$, uniformly in the order.
+
+Take
+\[
+ \beta=L^{-32},\qquad \tau=L^{-12},\qquad \delta=L^{-30},
+ \qquad T_0=n\beta/2 .
+\]
+Start every active site with weight one. When an active site $i$ is
+reached, freeze its weight just before its trial and select it with
+conditional probability $q_i$ equal to $u_i$ times this weight.
+Use fresh randomness and denote the outcome by $X_i\in\{0,1\}$.
+On each line through $i$ with exactly one previous selection, multiply
+all later active weights by $(1-X_i)/(1-q_i)$. No site gets two
+multipliers in a single step, since two sites determine a unique line.
+Remove weights that become zero and retire weights reaching or
+exceeding $T_0$. At the global stop defined below, skip all remaining
+trials. Freeze weights at removal, retirement, the global stop or
+just before their own trial, whichever happens first. Set
+$q_i=X_i=0$ at skipped trials. Then $q_i\le\beta$ by
+\eqref{scan:risks}. The selected set $\mathcal X$ has no collinear
+triple, since a second selection on a line removes every later active
+site of that line.
+
+Let $Z_x$ denote the frozen weight at $x$. Every multiplier has
+conditional mean one, so the stopped weight process is a martingale.
+In particular
+\begin{equation}\label{scan:tilt}
+ \mathbb E Z_x=1,\qquad 0\le Z_x\le 2T_0,\qquad
+ d\mathbb P_x=Z_x\,d\mathbb P
+\end{equation}
+defines a probability law $\mathbb P_x$ with expectation $\mathbb E_x$.
+The upper bound follows from $(1-\beta)^{-1}\le2$.
+
+Write $U_\ell(i)$ for the product of all multipliers issued on
+$\ell$ before step $i$, starting at one. Write $\ell_{xy}$ for the
+line through $x,y$. Let $B_{xi}$ indicate that $\ell_{xi}$ has a
+selection different from $x$ strictly before step $i$. We monitor
+the running sums
+\[
+ S_\ell=\sum_{i\in\ell}\frac{q_i}{U_\ell(i)},\qquad
+ Q_{xy}=\sum_{i\notin\ell_{xy}}q_i B_{xi} B_{yi}\quad(x\ne y).
+\]
+Skipped terms are zero even if the denominator vanishes.
+The first step after which some $S_\ell>A_\ell+\tau$ or some
+$Q_{xy}>\delta$ triggers a global stop, denoted by $\mathcal A$.
+All pairs are monitored throughout, even after their own trials.
+
+Until the second selection on a line, the reciprocal product starts
+at one and decreases by $q_i/U_\ell(i)$ at each failed trial after
+the first selection. Hence at every actual trial in $\ell$ we have
+$1/2\le1-A_\ell-\tau\le1/U_\ell(i)\le1$. There are no actual trials
+after saturation on the line. The triggering step can overshoot a
+threshold by at most $\beta$, so on every path
+\begin{equation}\label{scan:path}
+ \sum_{i\in\ell}q_i\le P_\ell^*:=2(A_\ell+\tau+\beta),
+ \qquad Q_{xy}\le2\delta .
+\end{equation}
+
+\subsection{Joint moments and the stopping probability}
+
+\begin{lemma}\label{scan:mixed}
+For each $x$ in a deterministic set $I$ of distinct positive-intensity
+sites, prescribe one factor
+\[
+ M_x\in\left\{Z_x,\ \frac{q_x}{u_x},\ \frac{X_x}{u_x},\
+                       \frac{q_x}{u_x U_\ell(x)}\right\}.
+\]
+The last choice omits a specified line $\ell$ through $x$.
+The last three choices give zero when the trial at $x$ is skipped.
+Let $c_{xy}=1$ if neither endpoint omits $\ell_{xy}$, and zero
+otherwise. Then
+\begin{equation}\label{scan:moments}
+ \mathbb E\prod_{x\in I}M_x
+ \le\exp\left(4\sum_{\{x,y\}\subseteq I}
+                  \big(2\delta+c_{xy}P_{\ell_{xy}}^*\big)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Track every factor from one, using the weight multipliers except on
+its omitted line. The actual scan determines whether a site stays
+active. A $Z_x$ factor freezes by the usual weight rule. Any other
+factor is set to zero as soon as its trial becomes impossible,
+including removal on an omitted line. When the trial is performed,
+the factors involving $q_x$ freeze, and for the indicator choice we
+multiply the tracked weight by $X_x/q_x$ and freeze the result.
+
+Given the history before step $i$, let $s$ be the number of later
+tracked factors due to receive a multiplier at this step, excluding
+omissions. For $s\le1$ the product of these multipliers has
+conditional mean one. For $s\ge2$ it is at most
+$(1-q_i)^{-s}\le\exp(4q_i\binom s2)$.
+If the current trial also contributes $X_i/q_i$, only success
+contributes to the conditional expectation, and on success all
+$s$ updates vanish when $s>0$. Further killing of factors can only
+reduce the product. Dividing the running product by the successive
+predictable exponential bounds thus gives a nonnegative
+supermartingale with initial value one.
+
+For a pair $x,y$ receiving a common update, either the trial is on
+$\ell_{xy}$ and $c_{xy}=1$, or it lies off that line and
+$B_{xi}=B_{yi}=1$ because $x,y$ are both still in the future.
+By \eqref{scan:path} the total $q_i$ charged to the pair is bounded
+by $c_{xy}P_{\ell_{xy}}^*+2\delta$ on every path. Taking expectations
+proves \eqref{scan:moments}.
+\end{proof}
+
+\begin{lemma}\label{scan:stop}
+The global stop satisfies $\mathbb P(\mathcal A)=O(n^{-6})$.
+\end{lemma}
+
+\begin{proof}
+For $S_\ell$ take $s=\lceil L^{14}\rceil$. Expand its $s$th power
+and bound each repeated occurrence of an index beyond the first by
+$\beta$. All distinct factors omit $\ell$, so
+Lemma~\ref{scan:mixed} gives
+\[
+ \mathbb E S_\ell^s\le e^{4s^2\delta}(A_\ell+s\beta)^s .
+\]
+Indeed, in summing the ordered indices a new index has total weight
+at most $A_\ell$, and a repeat has at most $s$ choices. Since
+$s^2\delta=o(1)$, $s\beta=o(\tau)$ and $A_\ell\le1$, Markov's
+inequality gives
+$\mathbb P(S_\ell>A_\ell+\tau)\le\exp(-\Omega(L^2))$.
+
+For $Q_{xy}$ fix $x\ne y$ and take $s=36$. On a path with
+$Q_{xy}>\delta$, form ordered lists of $s$ contributing trials $i$.
+With each trial mark one earlier selection on $\ell_{xi}$ different
+from $x$ and one on $\ell_{yi}$ different from $y$. Require each
+new trial index to differ from all earlier trial and marked indices
+in the list. Marks may be reused. At each choice the excluded trial
+mass is at most $3s\beta<\delta/2$. Choosing even just one valid pair
+of marks for each available trial shows that the sum of the products
+of trial probabilities over these lists is at least $(\delta/2)^s$.
+
+To bound the expectation, sum over deterministic lists satisfying
+the incidence, ordering and distinctness requirements, weighting a
+trial $i$ by $q_i$ and a mark $j$ by $X_j$. All these indices avoid
+$x,y$, and the two marks in any one step are distinct since their
+lines intersect only at $i$. Merge repeated marks using $X_j^2=X_j$
+and use $q_i X_i\le q_i$ when needed. By \eqref{scan:moments} the
+expected weight of each list is at most twice the product of the
+$u_j$ over its distinct indices, for all sufficiently large $n$.
+Indeed there are at most $3s$ distinct factors and
+$\max_\ell P_\ell^*=o(1)$.
+
+We bound this deterministic sum by charging an intensity only when
+an index is new. Given a prefix, temporarily assign height one to
+every line through $x$ or $y$ that contains an old index, leaving
+the other heights unchanged. Through either base point there are
+$O_s(h)$ lines of assigned height $h$, since each old index specifies
+only one line through that point. Each such line contains at most
+$2n/h$ sites. Let $h_i,h'_i$ be the two assigned heights from $x,y$
+to the new trial $i$. Summing the choices of marks costs at most
+$O_s(1/h_i)$ and $O_s(1/h'_i)$ on the two sides. This uses
+\eqref{scan:risks} for new marks and the fact that old marks are
+available only at assigned height one.
+
+Consider $h_i=h\le h'_i$ on a fixed line through $x$ other than
+$\ell_{xy}$. Its $v\le2n/h$ candidate sites give distinct lines
+through $y$. The sum of $1/h'_i$ over them is at most $v/h$ and
+also $O_s(\sqrt v)$, by counting the lines of assigned height at
+most $\sqrt v$ and bounding the other terms by $1/\sqrt v$.
+The other order of the heights gives the same estimate. By
+$\max_i u_i\le1/n$, the cost of each extension is therefore at most
+\[
+ \frac{O_s(1)}{n}\sum_{h\le n}
+           \min\{\sqrt{n/h},n/h^2\}=O_s(n^{-1/3}),
+\]
+where the sum is split at $n^{1/3}$. Iteration and division by
+$(\delta/2)^s$ give an upper bound $O(n^{-12}L^{1080})$ for the
+probability of a violation by this pair. There are $O(n^4)$ pairs
+and at most as many lines. A union bound proves the lemma.
+\end{proof}
+
+\subsection{Retirement and the entropy cost of a line}
+
+\begin{lemma}\label{scan:retirement}
+For every positive-intensity site $x$,
+\[
+ \begin{aligned}
+ (1-O(L^{-16}))u_x&\le\mathbb E X_x=\mathbb E q_x\le u_x,\\
+ \mathbb E_x\log Z_x&\le R_x+O(b^3+L^{-11}).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Under $\mathbb P_x$ the frozen weight is positive almost surely.
+All its nontrivial multipliers before freezing then come from
+failures on lines with a previous selection. Hence
+\begin{equation}\label{scan:log}
+ 0\le\log Z_x\le(1+2\beta)I_x,\qquad
+ I_x=\sum_{\substack{j<i<x\\ j,i,x\ \mathrm{collinear}}} X_j q_i ,
+\end{equation}
+by $-\log(1-q_i)\le(1+2\beta)q_i$. The sum is allowed to include
+trials after the weight has frozen.
+
+For the first moment, apply \eqref{scan:moments} to $Z_x,X_j/u_j$
+and $q_i/u_i$. Their three connecting lines coincide, say with
+$\ell$, so
+\[
+ \mathbb E_x[X_jq_i]\le
+ u_j u_i\big(1+O(A_\ell+\tau+\beta+\delta)\big).
+\]
+Summing over pairs and using \eqref{scan:risks} in \eqref{scan:log}
+gives
+\[
+ \mathbb E_x\log Z_x
+ \le R_x+O\left((\tau+\beta+\delta)R_x+\sum_{\ell\ni x}A_\ell^3\right)
+ \le R_x+O(b^3+L^{-11}).
+\]
+Keeping the line-dependent error here is important for the precision
+of the count.
+
+For the tail let $s=\lceil30\log L\rceil$. The contribution of
+each line to $I_x$ is at most $2P_\ell^*$, since at most two sites
+on it are selected. Let $V_s$ be the sum of the ordered products
+of $s$ summands in $I_x$ from pairwise distinct lines through $x$.
+On the event $I_x>L/4$, each successive choice retains mass at least
+$L/4-2s\max_\ell P_\ell^*\ge L/5$, so $V_s\ge(L/5)^s$.
+The endpoints of these pairs are distinct and different from $x$.
+All their connecting lines, including those across different pairs,
+satisfy $P_\ell^*=O(b+\tau)$. Thus \eqref{scan:moments} applied with
+the additional factor $Z_x$ gives
+\[
+ \mathbb E_x V_s\le
+ \exp\big(O(s^2(b+\tau+\delta))\big) R_x^s=(1+o(1))R_x^s .
+\]
+Here we dropped the restriction to different lines only after
+passing to the deterministic sum. Since $R_x=o(L)$ uniformly,
+$\mathbb P_x(I_x>L/4)=O(L^{-16})$. Retirement implies this event
+by \eqref{scan:log} and $\log T_0\sim L$. By \eqref{scan:tilt} and
+Lemma~\ref{scan:stop},
+$\mathbb P_x(\mathcal A)\le2T_0\mathbb P(\mathcal A)=O(n^{-5})$.
+Removal at weight zero has $\mathbb P_x$-probability zero. Finally
+$q_x=u_x Z_x$ on an actual trial and $q_x=0$ otherwise, whence
+$\mathbb E q_x=u_x\mathbb P_x(x\text{ is tried})$ as claimed.
+\end{proof}
+
+\subsection{Extracting sets of the prescribed size}
+
+\begin{proof}[Proof of Proposition~\ref{scan:lower}]
+Write $Y=|\mathcal X|$. By Lemma~\ref{scan:retirement},
+$\mathbb E Y=W(1+O(L^{-16}))$. By \eqref{scan:moments},
+for $x\ne y$ we have
+\[
+ \mathbb E X_xX_y\le
+ u_xu_y\big(1+O(A_{\ell_{xy}}+\tau+\beta+\delta)\big).
+\]
+For fixed $x$,
+$\sum_{y\ne x}u_y A_{\ell_{xy}}\le
+\sum_{\ell\ni x} A_\ell^2=O(b^2L)$ by \eqref{scan:risks}.
+It follows that
+\[
+ \operatorname{Var}Y
+ \le W+O(W b^2L+W^2L^{-12})=O(k^2L^{-12}).
+\]
+Thus the event $\mathcal B$ that $Y$ lies outside
+$[k,k+3kL^{-3}]$ has probability $O(L^{-6})$.
+
+The preceding indicators determine every trial probability. Let
+$H_2$ denote binary entropy, with the value at either endpoint
+defined by continuity. We have
+$H_2(q)\ge q\log(1/q)+q-q^2$. At an actual trial
+$q_x=u_xZ_x$ and $\log Z_x\ge0$, so
+\[
+ \mathbb E[q_x\log(1/q_x)]
+ \ge \mathbb E q_x\log(1/u_x)-u_x\mathbb E_x\log Z_x .
+\]
+This uses the convention $0\log(1/0)=0$ and does not require a
+positive lower bound on the nonzero intensities.
+Using $q_x^2\le\beta q_x$ and
+\[
+ \sum_x u_x\log(1/u_x)=W(H(w)-\log W)\le W\log(N/W),
+ \qquad \sum_xu_xR_x=W^3 T(w),
+\]
+the entropy chain rule and Lemma~\ref{scan:retirement} give
+\begin{align}
+ H(\mathcal X)
+ &=\sum_x\mathbb E H_2(q_x) \notag\\
+ &\ge W(1+H(w)-\log W)-W^3T(w)-O(k(b^3+L^{-11})).
+ \label{scan:entropy}
+\end{align}
+In the identity involving $R_x$ every collinear triple is counted
+at its last site. By \eqref{scan:risks},
+$W^3T(w)\le W\max_x R_x=O(kL)$. Replacing $W$ by $k$ in the
+main terms of \eqref{scan:entropy} therefore costs $O(kL^{-2})$.
+
+Every admissible grid set has at most $2n$ points by the row
+constraint. Hence on $\mathcal B$ the logarithm of the number of
+possible outputs is $O(nL)$. On $\mathcal B^c$ an output is specified
+by an admissible $k$-set, its total size, and at most $3kL^{-3}$
+extra sites. Splitting the entropy according to $\mathcal B$
+therefore yields
+\[
+ H(\mathcal X)
+ \le\log 2+O(nL^{-5})+\log|\mathcal F_k|+O(L+kL^{-2})
+ =\log|\mathcal F_k|+O(kL^{-2}),
+\]
+as $k/n=\sqrt{D/L}$. Consequently
+\[
+ \log|\mathcal F_k|
+ \ge k(1+H(w)-\log k)-k^3T(w)-O(k(b^3+L^{-2})).
+\]
+Finally \eqref{scan:triples} gives
+$k^2 T(w)\le aD J(\eta)+(D/L)L^{o(1)}$.
+Combine this with \eqref{scan:grid} and \eqref{scan:smooth}.
+Since $D=O(\log L)$ and $b^3=L^{-3/2+o(1)}$, the total loss per
+site is at most $L^{-1+o(1)}$, as required.
+\end{proof}

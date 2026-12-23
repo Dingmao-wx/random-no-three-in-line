@@ -1,0 +1,152 @@
+\section{The two causes of high chromatic number}\label{finishsharp}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+We have $m_*\asymp n b_n$. All estimates in this proof are
+uniform with fixed constants in (A)--(C).
+
+\paragraph{Lower bounds.}
+Always $\chi_f(R_m)\ge M_m/2$. Take a deterministic set $U$
+attaining \eqref{densdef}. Deleting all non-middle blocks costs
+$O(N\sqrt L)$ triples per vertex by \eqref{ends}. Among middle
+blocks, discard also intersections with $U$ shorter than
+$H_0^{1/2}$. These cost $O(N/H_0^{1/2})$ per vertex by
+\eqref{middle}. Thus on the remaining family
+$d_3\sim\mathfrak d$ in the notation of Theorem~\ref{transfer},
+whose ground size is now $|U|$. By pair uniqueness the count of
+remaining triples per vertex is $O(|U|n/H_0)$, so
+$|U|\gtrsim n H_0 L$. For $p=m/N$ and $n\le m\le nL^B$,
+\[
+ Q_m\asymp_B pn b_n,\qquad \log Q_m\asymp_B\ell,\qquad
+ |U|p/Q_m\gtrsim_B H_0 L/b_n.
+\]
+The maximum squared length sum is $O(\mathfrak d)$ and
+$p(2n/H_0)\log N=o(Q_m)$. Hence \eqref{transfercond} holds
+and $\chi_f(R_m)\ge(1-o(1))Q_m$ with high probability.
+
+For simultaneity take an integer mesh with consecutive ratios
+at most $1+2/L$ and $O_B(L\ell)$ points, including both ends.
+In Theorem~\ref{transfer} the Markov and variance bounds with
+$s_U=|U|p/Q_m$ give exceptions $e^{-s_U}$ and
+$O((|U|p)^{-1/2})$ with relative tolerance $(|U|p)^{-1/4}$
+in the score sum. These permit the union bound. Use monotonicity
+and $Q_{m'}/Q_m\le m'/m$ for $m'\ge m$.
+
+\paragraph{Occupancy and the initial interval.}
+In using Section~\ref{split} at rate $p$, set
+$\lambda=p\max_{F\in\mathcal B}|F|\asymp pn$,
+$P=Np$ and take $K$ from \eqref{scale}.
+For $1\lesssim pn\le 2L^{0.54}$ we have
+$K\asymp L/\ell$, $\lambda\le K^{3/5}$ eventually,
+and $\max_x\sum_{F\ni x}(p|F|)^2=O(p^2 NL)$.
+In particular \eqref{tail} holds by its proof.
+For any fixed $0<\eta<1$ and $j=\lfloor(1-\eta)K\rfloor$,
+each of the disjoint blocks of (A) has probability
+$n^{-1+\eta+o(1)}$ of occupancy $j$ in the independent model.
+Indeed Stirling gives log probability
+$-j\log(j/\lambda)+O(j+\lambda+j^2/n)$.
+Independence and the upper bound by anchoring
+\eqref{tail} at one retained vertex therefore give
+$M=(1+o(1))K$ in probability. For fixed tolerance the failure
+probability is polynomially small in $n$, also for the uniform model
+by coupling with rates $p(1\pm P^{-1/3})$.
+
+For $m$ from $n$ to $c_0 n b_n$ with a sufficiently small fixed
+$c_0>0$, \eqref{strongrange} holds even at twice the upper rate,
+since $K^2\log K\asymp L^2/\ell$. The occupancy lower estimate
+supplies $\mu_{t_0}\to\infty$ there and at all lower rates down
+to $n/(2N)$. The bounded subdivision by $K$ in the proof of
+Theorem~\ref{prefix} gives exact equality simultaneously on this
+initial interval.
+
+\paragraph{Completing the upper bound.}
+Use an independent upper sample at rate $p$ with
+$b_n\lesssim pn\lesssim L^B$. We prove a bound valid on every
+restriction, subject only to numerical conditions on its palette.
+Write $\mathcal A=p^2 NL$. For $pn\le L^{0.54}$ mark blocks of
+occupancy at least $w=K^{9/10}$, writing $S$ for their sampled
+union. The following hold except with probability $O(L^{-10})$.
+\begin{enumerate}
+\item For every restriction and $q\ge K/4$ with
+$(1+1/200)K\le(2+1/4)q$ and restricted maximum at most $2q$,
+the restricted $S$ admits a legal $q$-colouring. Each point
+outside $S$ has at most $K^{1/5}$ neighbours in $S$.
+\item The maximum triple degree is at most $L^{2B+4}$. The set $S$
+with its neighbours has size at most $PL^{-10}$.
+\item Unmarked blocks outside $\mathcal F$ contribute maximum
+degree at most $\mathcal A L^{-0.02}$.
+\end{enumerate}
+The first property uses only the part of Theorem~\ref{strong}
+that colours $S$. Lemmas~\ref{clusters} and~\ref{sparsemarks}
+apply because \eqref{tail} and \eqref{medium} only require a
+polynomial bound on $A/\lambda^2$ here. The small constant in
+\eqref{strongrange} is not needed for this step.
+
+For unmarked blocks use the log moment estimate in the proof
+of Theorem~\ref{strong} with $\theta=1/w$. This gives
+$O(\theta\mathcal A)$ for all unmarked blocks and
+$O(\theta\mathcal A/\sqrt L)$ outside $\mathcal F$ by
+\eqref{ends}. Since $\mathcal A L^{-0.02}/w$ divided by $L$
+tends to infinity, exponential tails give property 3 and the
+required unmarked degree bound. Marked blocks add $O(K^2)$ at
+each site by Lemma~\ref{sparsemarks}.
+By \eqref{medium}, $\E |S|\le P\exp(-\Omega(w\log K))$.
+Markov's inequality and the degree bound give the neighbourhood
+estimate with failure probability smaller than any inverse power
+of $L$ in addition to the preceding exceptions.
+
+For $pn>L^{0.54}$ use $S=\varnothing$ and impose no condition
+in property 1. With probability $1-O(n^{-10})$ all occupancies
+are at most $w=C(pn+L)$ for a sufficiently large constant $C$
+by a binomial tail over $O(n^4)$ blocks. Apply the same moment
+bound truncated at this $w$, since again $\theta w=1$.
+Here $\mathcal A L^{-0.02}/(wL)\to\infty$ by $pn>L^{0.54}$,
+so properties 2 and 3 follow with the same bounds.
+
+Take $b$ as in Theorem~\ref{partial} and use that theorem with
+exponent $2c$, $0<c<1$. By Lemma~\ref{peel} and property 3
+every subset outside $S$ of size at most $PL^{-c}$ has
+triple degeneracy at most $2\mathcal A L^{-\beta}$, decreasing
+$\beta$ to be less than $0.02$. Set
+\[
+ q'=\left\lceil\sqrt{\mathcal A}\, L^{-\beta/4}\right\rceil=o(b),
+ \qquad q=\max\{\lceil M/2\rceil,b+q'\}
+\]
+with $M$ the restricted maximum. If property 1's numerical
+conditions apply and hold, use it to colour the restricted $S$.
+For empty $S$ take the empty colouring. The partial colouring
+misses at most $PL^{-2c}$ sites even after restriction.
+Adding the neighbourhood costs at most $PL^{-10}$ more.
+Corollary~\ref{extend} thus applies with $Q=q$ and $q'$ extra
+colours. Indeed for $r=3$ and sufficiently large fixed $T$,
+$d(4T/q')^2=O_T(L^{-\beta/2})$ at $d=2\mathcal A L^{-\beta}$,
+$\Delta\le L^{2B+4}$ and the number of bans is $o(q')$.
+This proves the claimed restriction bound.
+
+\paragraph{Putting the bounds together.}
+Use the same mesh starting at $\lfloor c_0 n b_n\rfloor$,
+decreasing $c_0$ if necessary. At endpoint $m'$ take an independent
+upper sample of mean $m'+(m')^{2/3}$ coupled by the ordering.
+For fixed $\zeta>0$ take $b=\lceil(1+\zeta)Q_{m'}\rceil$.
+Then \eqref{slack} holds with fixed positive slack, since
+$p=(1+o(1))m'/N$. All exceptions above allow the mesh union
+bound. When marks are used, $M_m\ge(1-1/200)K$ uniformly for
+prefixes in the preceding mesh interval by the lower occupancy
+estimate at its left endpoint and the $1+o(1)$ ratio of the
+two $K$ values. Thus the numerical conditions on $q$ hold.
+This proves the uniform upper estimate in \eqref{fullrange}
+on letting $\zeta$ tend to zero. In the initial interval the
+integer equality and the lower bounds already imply the formula,
+since $M_n\to\infty$ in probability.
+
+On compact positive intervals of $m/m_*$,
+$M_m\sim 2L/\ell$ and $Q_m\sim(m/m_*)L/\ell$ uniformly.
+For $m\le(1-\epsilon)m_*$ beyond the initial interval,
+choose $\zeta$ so small that $b+q'<M_m/2$ throughout. This gives
+the exact integer assertion. The lower bound gives strict failure
+from $(1+\epsilon)m_*$ up to any fixed multiple of $m_*$.
+For the rest with $mn/N\le L^{0.54}$ use $M_m=O(L/\ell)$
+by the upper occupancy estimate and choose the multiple sufficiently
+large. Finally for $mn/N>L^{0.54}$ we have
+$M_m=O(mn/N+L)=o(Q_m)$ by the binomial bound above
+on the same mesh. This completes the proof.
+\end{proof}

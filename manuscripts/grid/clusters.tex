@@ -1,0 +1,317 @@
+\section{Rare large solutions and the second moment}\label{sec:clusters}
+
+There is an obstruction to estimating \eqref{cell:second} by its
+first moment data alone. If the union of two solutions is legal,
+its many decompositions can give a large contribution even when a
+union of that size is extremely unlikely. We compute the exponential
+rate of this contribution and give a way to exclude it.
+
+\subsection{A counting lemma for hereditary families}
+
+Let $R$ be any random subset of a finite ground set, $|R|\le T$,
+and let $Z_i$ count its legal $i$-sets for a hereditary property.
+Write $U_s$ for the number of ordered pairs of legal $k$-sets
+in $R$ with legal union of size $k+s$. For $0<h\le k$ and a function
+$0<\kappa(b)<1$ on the integers in $[h,k]$, discard $X$ if
+there is a legal $Y\subseteq R$ with
+\begin{equation}\label{cl:discard}
+ b=|Y\setminus X|\in[h,k],\qquad t=|X\setminus Y|\le b\kappa(b).
+\end{equation}
+For $B'\subseteq R\setminus X$ legal, let $\tau_X(B')$ be the
+minimum number of points to delete from $X$ to accommodate all
+of $B'$ while preserving legality. If legality is defined by
+forbidden sets of size at most $r\ge2$, let $\nu(V)$ be the
+maximum number of disjoint forbidden sets in $V$.
+
+\begin{lemma}\label{lem:pruning}
+For every realization and $0\le s\le k$,
+\begin{equation}\label{cl:union}
+ U_s=Z_{k+s}\binom{k+s}s\binom ks .
+\end{equation}
+The number discarded, even if only a subfamily of the $k$-sets is
+tested, is at most
+\begin{equation}\label{cl:loss}
+ \sum_{\substack{h\le b\le k,\ 0\le t\le b\kappa(b)\\ k+b-t\le T}}
+ Z_{k+b-t}\binom{k+b-t}{b}\binom{T-k-b+t}{t}.
+\end{equation}
+For retained sets $X,X'$ and every $B'\subseteq X'\setminus X$
+of size $b\ge h$ we have $\tau_X(B')>b\kappa(b)$.
+If $s=|X'\setminus X|>2h$ and $\kappa(b)\ge c$ for
+$s/2\le b\le s$, where $0<c<1$, then
+\[
+       \nu(X\cup X')\ge
+       s\min\left\{\frac1{2(r-1)},\frac{c}{r-1+c}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Choose the two disjoint sets of $s$ omissions in their union to
+obtain \eqref{cl:union}. Given a witness $Y$ of size $k+b-t$,
+choose the $b$ points omitted from it and the $t$ new points
+to form $X$. This gives \eqref{cl:loss}. The assertion about
+$\tau_X$ follows by using a minimum deletion set in the test.
+
+A maximum collection of $\nu$ disjoint forbidden sets covers
+$z$ points of $X'\setminus X$, with $\nu\le z\le(r-1)\nu$
+since each forbidden set meets both differences. If $z\ge s/2$
+we are done. Otherwise take the uncovered $s-z$ points as $B'$.
+Deleting the covered points of $X$ suffices, since no forbidden
+set is disjoint from the collection. Thus
+$r\nu-z\ge\tau_X(B')>c(s-z)$, giving the result.
+\end{proof}
+
+\subsection{First moments at adjacent sizes}
+
+Return to the cell law of Section~\ref{sec:cells} and use its
+assumptions on $d$. Throughout this section let $k$ be an integer
+satisfying $|k-k_0|\le k_0 e^{-d+o(d)}$. Define
+\[
+ \begin{split}
+ H_0&=\mathrm{KL}(\mu_{D_0}\Vert U),\qquad
+ u=2\log(P/k_0)+3-2H_0,\qquad
+ S=k_0e^{-u/2}=B_0e^{H_0-3/2},\\
+ A(x)&=F_p(x)-\tfrac12\chi_{D_x} B_x,\qquad
+ A=A(k),\qquad B_0=k_0^2/P .
+ \end{split}
+\]
+Here $u\sim 2d$, $H_0=O(\log d)$ by \eqref{var:remainder}, and
+$B=B_k\sim B_0$. The symbol $S$ is a number of points.
+
+\begin{lemma}\label{lem:adjacent}
+Uniformly for integers $k\le j\le 4k$,
+\begin{align}
+ \log\mathbb E_{\boldsymbol m} Z_j&=A(j)+o(B),\label{cl:all}\\
+ A(j)&\le A-(2-o(1))d(j-k)+o(B).\label{cl:decay}
+\end{align}
+For $|x-k_0|\le 2k_0e^{-3d/4}$ we have
+\begin{equation}\label{cl:linear}
+ A(x)=-u(x-k_0)-\tfrac12\chi_{D_0}B_0+o(B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:cell} gives the lower estimate in
+\eqref{cl:all}. For the upper estimate condition independent sampling
+on the prescribed counts. The cost in negative log probability is
+$O(J\log N)=o(B)$, as in Proposition~\ref{prop:criterion} (any
+allowed rounding has this bound). For the score $w$ at size $j$,
+the oscillation in any rectangle is $O(G/L)$ with
+$G=\|g_{D_j}\|_\infty$. Indeed the smoothing kernel defining $w$
+has translation modulus at most $O(L^3)$ times the shift in
+$L^1$, and cell diameters are $O(L^{-4})$. Consequently
+$|W(R)|=O(G(P/L+J))=o(k)$ on the conditioning event.
+Apply \eqref{eq:forced} with $b=0$ and $s=j/P$.
+
+For precision near the root, the comparison in
+Section~\ref{sec:tilt} gives, with $D,D'\asymp d$,
+\[
+ \|g_D-g_{D'}\|_1\le C|D-D'|^{1/2},\quad
+ |\chi_D-\chi_{D'}|+|J(\mu_D)-J(\mu_{D'})|
+      \le e^{o(d)}|D-D'|^{1/2}.
+\]
+For the energy estimate the projected densities are bounded by
+twice the original supremum norms, and projection contracts
+$L^1$. Comparison in both directions in the variational formula
+now gives $\Psi'(D)=aJ(\mu_D)$. Thus
+\[
+ F_p'(x)=\log(P/x)-\Psi(D_x)-2aD_xJ(\mu_{D_x}),
+ \qquad F_p'(k_0)=-u .
+\]
+On the interval in \eqref{cl:linear} the derivative changes by
+at most $e^{-3d/8+o(d)}$. Its product with the interval length is
+$o(B)$, and the spatial term changes by $o(B)$. This proves
+\eqref{cl:linear}. On $[k,4k]$ use $\Psi(D)\ge\gamma D$,
+$aJ(\mu_D)\ge\gamma$ and $\gamma D_k\sim d$ to get
+$F_p'(x)\le-(2-o(1))d$. Outside the short interval the possible
+saving $\chi_{D_k}B/2$ is $o(d(j-k))$, proving \eqref{cl:decay}.
+\end{proof}
+
+\subsection{The contribution from legal unions}
+
+Let $U_s(c)$ denote the part of $U_s$ from pairs in a single
+layer $\mathcal A_c$. Write $V(c)$ for the number of ordered pairs
+from that layer in the sample for which the union can be made legal
+by deleting at most $b_n$ points, where $0\le b_n=o(B/d)$.
+
+\begin{theorem}\label{thm:clusters}
+Under the assumptions of Lemma~\ref{lem:adjacent},
+\begin{equation}\label{cl:rate}
+ \log\mathbb E_{\boldsymbol m}\sum_{s=0}^k U_s=A+2S+o(B).
+\end{equation}
+One can choose a layer $c$ satisfying \eqref{cell:first} for which
+\begin{equation}\label{cl:layer}
+ \log\frac{\mathbb E_{\boldsymbol m} U_{\lfloor S\rfloor}(c)}
+               {(\mathbb E_{\boldsymbol m} Z_c)^2}
+ =
+ \log\frac{\mathbb E_{\boldsymbol m} V(c)}
+               {(\mathbb E_{\boldsymbol m} Z_c)^2}+o(B)
+ =2S-A+o(B).
+\end{equation}
+For other layers satisfying \eqref{cell:first} the right side
+remains an upper bound up to $o(B)$.
+\end{theorem}
+\begin{proof}
+For a union of size $k+s$, its number of ordered decompositions
+is at most $\binom{k+s}s\binom ks$. Even allowing $b_n$ deletions,
+the expected number of such unions is at most
+\[
+ \sum_{0\le i\le b_n}\binom{T}{i}\mathbb E_{\boldsymbol m} Z_{k+s-i},
+ \qquad T=\sum_a m_a=P+O(J).
+\]
+Here and below integer indices are understood. The log binomial
+factor is uniformly $o(B)$ by $i\log(eT/i)$ and monotonicity.
+For $k+s-i<k$ the proof of \eqref{cl:all} applies unchanged.
+If $s\le k e^{-3d/4}$, the logarithm of the expected pair count
+at this $s$ is therefore at most
+\[
+ A-us+2s\log(ek/s)+o(B)\le A+2ke^{-u/2}+o(B)
+                         = A+2S+o(B).
+\]
+We used $s^2/k=o(B)$ and $ui=o(B)$, with continuity at $s=0$.
+At larger $s$ the combinatorial term is at most
+$2s\log(2ek/s)\le(3/2+o(1))ds$.
+Apply \eqref{cl:decay} to see that this range contributes at most
+$\exp(A-\Omega(dk e^{-3d/4}))$. Summing costs $O(\log k)=o(B)$.
+For unrestricted legal unions \eqref{cl:union} and Stirling's
+formula at $s=\lfloor S\rfloor$ give the matching lower bound.
+
+We give the additional argument needed to realize the lower bound
+inside one layer. Set $s=\lfloor S\rfloor$ and $j=k+s$. Form a
+single probability vector $v$ on the cells from the scan weights
+$w^{\rm sc}$ at $k$. Drop cells of mass less than $L^{-20}$ and
+renormalize, changing the vector by $O(JL^{-20})$ in $\ell^1$.
+Take $c_a$ and $s_a$ by rounding $kv_a$ and $sv_a$ within one
+unit, keeping zeros and totals. Put $c^+=c+(s_a)_a$. In each
+positive cell $sv_a\ge sL^{-20}=n^{1+o(1)}$, so $s_a\le c_a$.
+
+We claim that both $(i,z)=(k,c),(j,c^+)$ satisfy
+\begin{equation}\label{cl:joint}
+           \log|\mathcal A_z|\ge\log|\mathcal F_i|-o(B).
+\end{equation}
+Use the scan of Section~\ref{sec:scan} with target
+$i'=\lceil i(1+4L^{-3/2})\rceil$, keeping the original weights
+at $k$. Its entropy before trimming is at least
+$\log|\mathcal F_{i'}|-o(B)$. Indeed the scan estimates through
+\eqref{scan:entropy} use the same bound on $M$ and the same grid
+weights. In \eqref{scan:smooth} the cost of using $\mu_{D_k}$
+at $D_{i'}$ above the new minimum, before smoothing, is at most
+\[
+ a|D_{i'}-D_k|\,|J(\mu_{D_{i'}})-J(\mu_{D_k})|
+ \le e^{-3d/2+o(d)}=o(q)
+\]
+by the comparison in Lemma~\ref{lem:adjacent}. The smoothing and
+grid errors remain $L^{-1+o(1)}$ per point.
+
+With probability $1-o(1)$ all raw counts dominate $z$. Indeed on
+each retained cell the target lies at least $2L^{-3/2} W_a$ below
+the intensity $W_a$, for $n$ large. The variance estimate of
+Proposition~\ref{prop:cell} gives total failure probability
+$O(J L^{-9}+J L^{23+o(1)}/k)=o(1)$.
+Restrict also to total sizes in $[i',i'+3i'L^{-3}]$.
+Outside this size interval the entropy contribution is $O(nL^{-5})$
+as in Section~\ref{sec:scan}. Inside it the log support size is
+at most $\log|\mathcal F_{i'}|+O(kL^{-2})$ by encoding the excess
+points. Splitting entropy according to these events, the outputs
+satisfying both requirements have log cardinality at least
+$\log|\mathcal F_{i'}|-o(B)$.
+
+Delete points cell by cell to obtain the prescribed counts.
+Each image has at most $\sum_{t=0}^{r}\binom Nt$ preimages,
+$r=i'-i+\lceil3i'L^{-3}\rceil$. Its logarithm is at most
+$(i'-i)\log(N/i)+O(kL^{-3/2}\log L+kL^{-2})$.
+By \eqref{eq:count} and the derivative estimate for $F_p$,
+$\log|\mathcal F_{i'}|-\log|\mathcal F_i|
+=(i'-i)\log(N/i)+o(B)$. The leading terms cancel, giving
+\eqref{cl:joint}.
+
+The profile comparison in Proposition~\ref{prop:cell} applies
+to both rounded vectors by construction and the stability of
+$\chi_D$. Thus $\log\mathbb E_{\boldsymbol m} Z_{c^+}=A(j)+o(B)$
+and $c$ satisfies \eqref{cell:first}. Each sampled member of
+$\mathcal A_{c^+}$ yields exactly
+\[
+ \prod_a\binom{c_a+s_a}{s_a}\binom{c_a}{s_a}
+\]
+ordered pairs in $\mathcal A_c$ with this union. The logarithm
+is $2s\log(ek/s)+O(s^2/k+J\log k)$ by Stirling's formula and
+rounding. This proves \eqref{cl:layer}.
+\end{proof}
+
+An explicit consequence illustrates the size of the obstruction.
+Fix $0<\beta<2$ and take
+\[
+ k=\left\lfloor k_0-
+          \frac{\chi_{D_0} B_0/2+\beta S}{u}\right\rfloor .
+\]
+Then $A=\beta S+o(B)$, so the expected layer count is exponentially
+large in $S$. Nevertheless the normalized second moment is at least
+$\exp((2-\beta)S+o(B))$ for the layer constructed above. The pairs
+giving this bound occur only when $M\ge k+\lfloor S\rfloor$, an
+event of probability at most $\exp(-(2-o(1))dS)$ by
+\eqref{cl:all} and \eqref{cl:linear}. This example does not disprove
+Proposition~\ref{prop:criterion}'s hypothesis, which permits a
+choice of layer and prescribes a different centering.
+
+\subsection{Removing the exceptional pairs}
+
+The preceding loss of precision can be avoided without estimating
+the full second moment. Put $B_*=\chi_{D_k}B$ and assume
+$A\ge\epsilon B_*$ for a fixed $0<\epsilon<1$. Take any layer
+satisfying \eqref{cell:first}. Fix $0<\xi\le1/8$ and set
+\begin{equation}\label{cl:scale}
+ h=\frac{\epsilon B_*}{40d},\qquad
+ \alpha_b=\frac{\log(k/b)}{d},\qquad
+ \kappa(b)=\frac{2-\alpha_b-\xi}{3+\alpha_b}\quad(h\le b\le k).
+\end{equation}
+Write $\widehat Z_c$ for the number retained by \eqref{cl:discard}.
+
+\begin{proposition}\label{prop:clean}
+For some $c_{\epsilon,\xi}>0$,
+\[
+ \mathbb E_{\boldsymbol m}\widehat Z_c
+ \ge (1-e^{-c_{\epsilon,\xi} B_*})\mathbb E_{\boldsymbol m}Z_c .
+\]
+In Proposition~\ref{prop:criterion} it suffices to impose
+\eqref{cell:target} on pairs outside the two ranges
+\eqref{cell:ends} satisfying the following condition in both orders:
+\begin{equation}\label{cl:test}
+   \tau_X(B')>\kappa(b)b\quad
+   \text{for every } B'\subseteq X'\setminus X,\quad b=|B'|\ge h .
+\end{equation}
+Each such union contains at least $s/11$ disjoint collinear triples,
+where $s=k-|X\cap X'|$. The contribution of a class of pairs is
+the expected number sampled divided by $(\mathbb E_{\boldsymbol m} Z_c)^2$.
+\end{proposition}
+\begin{proof}
+Uniformly over the indicated sizes, $0\le\alpha_b\le1+o(1)$ and
+$1/5<\kappa(b)<2/3$ for large $n$. In \eqref{cl:loss} use
+$T=\sum_a m_a=P+O(J)$. The log of the binomial product is at most
+\[
+ b\log(2ek/b)+t\log(eT/t)
+ \le d\{\alpha_b b+(1+\alpha_b)t+o(b)\}.
+\]
+Indeed $\log(T/k)\sim d$ and $t\log(b/t)\le b/e$, with the
+usual convention at zero. By \eqref{cl:decay} the log of each
+expected summand minus $A$ is at most
+\[
+ d\{-(2-\alpha_b)b+(3+\alpha_b)t+o(b)\}+o(B)
+                    \le-(\xi-o(1))db+o(B).
+\]
+Since $dh=\epsilon B_*/40$, summing at most $(k+1)^2$ terms
+and using \eqref{cell:first} proves the first assertion.
+
+Use the parameters at $p_-$ in Proposition~\ref{prop:criterion}.
+There $A/B_* =15\eta/64+o(1)$, so $\epsilon=\eta/8$ works.
+The end ranges for retained pairs are bounded by those for the
+original layer. Elsewhere $s>2h$. Lemma~\ref{lem:pruning}
+gives \eqref{cl:test} and the matching bound with $r=3$ and
+$c=1/5$ (the constant in the lemma).
+The restricted bound now controls $\mathbb E_{\boldsymbol m}
+\widehat Z_c^2$ after normalization. The change of mean costs
+$o(1)$ in its logarithm. Applying Cauchy--Schwarz to
+$\widehat Z_c$ gives the same hit probability bound as before.
+\end{proof}
+
+For $b$ proportional to $k$, the coefficient in \eqref{cl:test}
+can be taken arbitrarily close to $2/3$ from below. Near $h$ it
+can be taken arbitrarily close to $1/4$. The test depends only
+on the pair and its forbidden triples. The contribution of pairs
+passing it remains open.

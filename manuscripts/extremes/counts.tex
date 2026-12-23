@@ -1,0 +1,207 @@
+\section{The number and overlap of colourings}\label{countsection}
+
+The preceding bounds also count unrestricted legal colourings
+on a typical support. For a sample $X$ write $Z_q(X)$ for the
+number of maps $X\to[q]$ with no monochromatic triple.
+Empty colour classes are permitted. Put $e_* = e([N])$.
+Recall the discrepancy $\Delta$ of Section~\ref{almost},
+now with $b=q$ and $s=|X|$.
+
+\begin{theorem}[Typical count and joint labels]\label{typicalcount}
+Assume (A)--(C). Fix $B\ge1$, $0<\alpha<1$, a positive integer
+$h$ and a deterministic test family $\mathcal S$ as in
+Lemma~\ref{joint}. Let $s$ be deterministic, $p=s/N$,
+$b_n\lesssim pn\lesssim L^B$, and take $X$ uniform of size $s$.
+With probability tending to one the following hold simultaneously
+for all integers $q\asymp pn b_n$ (with fixed comparison constants)
+satisfying
+\begin{equation}\label{palettecond}
+       2q\ge M(X),\qquad
+       p^2\mathfrak d/q^2\le(1-\alpha)\log q .
+\end{equation}
+For some fixed $c>0$,
+\begin{equation}\label{qcount}
+       \log Z_q(X)=s\log q-p^3 e_*/q^2+O(sL^{-c}).
+\end{equation}
+Conditionally on such an $X$, take $h$ independent uniform
+legal $q$-colourings and form their vector $\lambda$ of labels.
+Then
+\[
+    \Pr\big(\Delta(\lambda)>L^{-c}\mid X\big)
+                                    \le \exp(-sL^{-1}).
+\]
+The same conclusions hold for independent sampling at rate $p$,
+using $s=Np$ in the leading terms and $|X|$ in the discrepancy.
+\end{theorem}
+
+\begin{proof}
+Write $F_s(q)=s\log q-(s/N)^3 e_*/q^2$.
+At $k=s/q$, the difference between $\Phi$ with $b=q$ and
+$(s/N)^3 e_*/q^2$ is $O(s\ell/\sqrt L)$.
+Indeed \eqref{ends} bounds the omitted triple count by
+$O(N^2\sqrt L)$, and pair uniqueness bounds the correction
+from cubes to falling factorials by $O(N^2)$.
+Here and below all fixed powers saved in $L$ may be decreased,
+uniformly over the indicated palette range.
+
+\paragraph{Many partial colourings on most supports.}
+First let $b\asymp pn b_n$ satisfy \eqref{slack} with slack
+at least $\alpha/2$. Put $s_0=b\lfloor s/b\rfloor$.
+On a uniform $s_0$-set let $Y$ count allowed labellings
+as in \eqref{balanced}. Lemmas~\ref{one} and~\ref{two} give
+\[
+  \log\E Y\ge F_s(b)-O(sL^{-c_1}),\qquad
+  \log\frac{\E Y^2}{(\E Y)^2}=O(sL^{-c_1})
+\]
+for a fixed $0<c_1<1/5$. Changing $s$ to $s_0$ costs $O(b\ell)$.
+By the second moment inequality the family with
+$Y\ge\E Y/2$ has probability at least $\exp(-O(sL^{-c_1}))$.
+
+For a uniform $s_0$-set its minimum number of exchanges to this
+family changes by at most one per exchange. The transposition
+argument in Theorem~\ref{partial} bounds either tail about the
+mean by $2\exp(-u^2/(2s_0))$. Since distance zero has the last
+displayed probability lower bound, the mean is $O(sL^{-c_1/2})$.
+It follows that except with probability $O(n^{-10})$, a uniform
+$s$-set $X$ contains all but at most $sL^{-c_1/3}$ sites of a
+single such good $s_0$-set $X_0$. Indeed first take a uniform
+$s_0$-subset of $X$. Each of the labellings on $X_0$ restricts
+to $X$ after deleting missing sites and at most $sL^{-1/5}$
+further sites to break all non-middle conflicts. In particular
+at most $sL^{-2a}$ sites of $X$ are missed for some fixed $a>0$
+depending only on the fixed bounds and slack, not on $b$.
+All labellings here share the same source support $X_0$.
+
+\paragraph{Completion with bounded multiplicity.}
+Apply the structural part of Section~\ref{finishsharp} to an
+independent upper sample of mean $s+s^{2/3}$ coupled by a
+uniform ordering. Use Lemma~\ref{peel} with exponent $a$ and
+properties 1--3 there. With high probability the marked set
+restricted to $X$ admits a legal $q$-colouring for every palette
+in \eqref{palettecond}. Indeed when marks are used,
+$M(X)\ge(1-1/200)K$ with high probability, giving the two
+numerical palette conditions there. The marked neighbourhood
+costs $O(sL^{-10})$ sites. Every remaining set outside the marks
+of size at most $2sL^{-2a}$ has triple degeneracy at most
+$2p^2 NL^{1-\beta}$ for a fixed $\beta>0$ after decreasing it.
+Take $a,\beta<1/100$ if necessary (choose $a$ before $\beta$).
+
+Reserve $r=\lceil\sqrt{p^2 NL}\,L^{-\beta/4}\rceil$
+colours and put $b=q-r$. Since $r/q=O(\sqrt\ell L^{-\beta/4})$,
+this $b$ has the required slack $\alpha/2$ for large $n$.
+Take the partial colourings just obtained, dropping the marked
+neighbourhood, and complete each by Corollary~\ref{extend} as
+in Section~\ref{finishsharp}. In particular
+$d(4T/r)^2=O_T(L^{-\beta/2})$ for the indicated degeneracy
+bound $d$, and the bans are $o(r)$. These events hold
+simultaneously: the structural estimates are common to all
+palettes and only the $O(n^{-10})$ exceptions for the distances
+need a union bound over $O(L^{B+1})$ palettes.
+
+Fix a completion per input. Any output determines the input
+on all but at most $2sL^{-2a}$ sites of the fixed $X_0$,
+once their exceptional locations are specified. Thus the
+multiplicity is at most
+\[
+ \sum_{j\le2sL^{-2a}}\binom{s_0}j b^j
+                    \le \exp(O(s L^{-2a}\ell)).
+\]
+No choice of the support $X_0$ is charged here. As
+$|F_s(b)-F_s(q)|=O(s\ell r/q)$, this proves the lower bound
+$\log Z_q(X)\ge F_s(q)-O(sL^{-c_2})$ for some $c_2>0$.
+
+\paragraph{Removing the restrictions on the counted family.}
+With probability tending to one
+$|s^{-1}\sum_{x\in X}\psi(x)-U(\psi)|\le L^{-20}$ by bounded
+differences. Apply Lemma~\ref{joint} with one coordinate,
+$D=L^{-20}$ and $v=0$. Divide by $\binom Ns$ and use Markov's
+inequality with factor $\exp(sL^{-1})$.
+This gives the upper bound in \eqref{qcount}, since every legal
+colouring on these supports is counted. Repeat with
+$v=L^{-a_1}$ for sufficiently small fixed $a_1>0$.
+The negative term $-\kappa sL^{-2a_1}$ dominates all errors,
+including the lower bound error, by choosing $2a_1$ less than
+all their saving exponents. Hence on typical supports a uniform
+legal colouring violates this discrepancy bound with probability
+at most $\exp(-\kappa sL^{-2a_1}/2)$.
+
+For $h\ge2$ discard tuples with a coordinate violating that
+bound, at most $h$ times this fraction. Apply the joint count
+to the rest with $D=L^{-a_1}$ and $v=L^{-a_2}$, taking
+$2a_2<a_1$ and less than all new error exponents.
+Again divide by $\binom Ns$, use the same Markov factor and
+now divide by $Z_q(X)^h$. The exceptional fraction is at most
+$\exp(-\kappa_h sL^{-2a_2}/2)$ for some $\kappa_h>0$.
+All Markov estimates allow the palette union bound, and the
+two fractions together are at most $\exp(-sL^{-1})$.
+Decrease $c$ to cover the count and the discrepancy.
+In the independent model condition on the size within $s^{2/3}$
+of $s$. The fixed-size estimates are uniform there with slack
+$\alpha/2$, the centre changes by $O(s^{2/3}\ell)$ and the
+stronger exceptional fractions absorb the size change.
+\end{proof}
+
+\begin{corollary}[Optimal partitions before the transition]\label{optcount}
+Under (A)--(C), fix $0<a<1$, take $s=\lfloor a m_*\rfloor$
+and a uniform $s$-set $X$. Write $q=\lceil M(X)/2\rceil$.
+With probability tending to one $q$ is optimal, and in probability
+\[
+ \frac{\log Z_q(X)}{s\log q}
+     =1-a^2\frac{e_*}{N\mathfrak d}+o(1).
+\]
+The same formula holds for the number of unlabelled optimal
+partitions. In a convex domain of Theorem~\ref{mask} the right
+side is $1-a^2+o(1)$. On typical supports two independently
+uniform optimal partitions agree, after the best permutation
+of the parts, on a fraction tending to zero in probability.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{dense} and its occupancy estimate give optimality
+and $q\sim L/\ell$ in probability. Thus
+$p^2\mathfrak d/(q^2\log q)\to a^2$ in probability, and the
+simultaneous assertion of Theorem~\ref{typicalcount} permits
+this random $q$. All colours are used by optimality, so passing
+to partitions divides the count by $q!$, with $\log(q!)=o(s)$.
+The endpoint computation in Theorem~\ref{mask} gives
+$e_*/N\sim\mathfrak d$ in convex domains. Finally the constant
+test in $\mathcal T$ bounds the sum of absolute discrepancies
+of the joint frequency table from $q^{-2}$. Hence every
+permutation diagonal has mass at most $1/q+\Delta(\lambda)$.
+Each unlabelled partition has the same number of labellings.
+\end{proof}
+
+The exponent involves the full-set density, while the slack
+condition involves the maximum density. For example, for the
+unequal squares following Proposition~\ref{holes}, the same
+crossing estimate gives $\mathfrak d=(1+O(\delta)+o(1))D_s$
+with the notation of that example. The ratio $e_*/(N\mathfrak d)$
+therefore tends to $17/20$ in the indicated iterated limit.
+The error controls total variation. It may exceed the mass of
+an individual cell or permutation diagonal.
+
+\begin{corollary}[Separated optimal partitions]\label{packopt}
+In the setting of Corollary~\ref{optcount} there is $\rho>0$
+such that for each fixed $0<\epsilon<1$, with high probability
+there exist at least $\exp(\rho\epsilon^2s)$ optimal partitions
+whose pairwise agreement, even after the best relabelling, is
+at most $\epsilon$.
+\end{corollary}
+\begin{proof}
+Work with labelled optima satisfying the one-coordinate bound
+$\Delta\le L^{-a_1}$ from the proof of Theorem~\ref{typicalcount}.
+They comprise at least half the optima on typical supports.
+For two such optima to agree on more than $\epsilon s$ points
+after relabelling, their joint discrepancy must exceed
+$\epsilon-1/q\ge\epsilon/2$ eventually. Apply Lemma~\ref{joint}
+with $h=2$, $D=L^{-a_1}$ and $v=\epsilon/2$ and the same
+Markov bound as before, simultaneously over the candidate palettes.
+After division by the square of the number of retained optima,
+the fraction of offending ordered pairs is at most
+$\exp(-\kappa\epsilon^2 s/8)$ for large $n$. Here the restriction
+to good individual optima is made \emph{before} drawing the pair,
+so no one-coordinate exceptional fraction needs to be added.
+Draw $\lceil\exp(\kappa\epsilon^2s/32)\rceil$ times independently
+from the retained family. A union bound shows that a choice
+without offending pairs exists. Coincident unlabelled partitions
+would agree everywhere, so the resulting partitions are distinct.
+\end{proof}

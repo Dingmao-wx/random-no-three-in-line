@@ -1,0 +1,317 @@
+\section{Dense subsets of a square and a finite geometry}\label{domains}
+
+Here is one sufficient criterion for (C). With $W$ as in
+Lemma~\ref{pairs}, suppose a symmetric nonnegative matrix $M$
+dominates $W$ entrywise and for some fixed $k>0$ and every
+sufficiently small fixed $\xi>0$ has a decomposition
+\begin{equation}\tag{S}\label{majorant}
+ M=A_0+B_0,\qquad \max_{x,y}|(A_0)_{xy}|\lesssim\tau^{-k}/N,
+     \qquad \|B_0\|_{\rm op}\le\tau,\qquad \tau=L^{-\xi}.
+\end{equation}
+For $|U|\le NL^{-a}$ and $0<\xi<a/(k+1)$ sufficiently small,
+$W(U,U)\le M(U,U)=O(\tau |U|)$ by the quadratic form bound.
+Since $6e(U)\le NL\, W(U,U)+O(N\sqrt L\,|U|)$ by \eqref{ends},
+this gives (C). The converse fails even for regular triple
+systems, as we show in Section~\ref{walshsystem}.
+
+\begin{theorem}[Arbitrary dense subsets]\label{mask}
+Let $X_n\subseteq[n]^2$ be deterministic with $N=|X_n|\ge c n^2$
+for fixed $c>0$. Use all collinear triples on $X_n$.
+Theorem~\ref{dense} holds with the density \eqref{densdef}
+computed on $X_n$. All estimates are uniform over such deterministic
+choices, without a joint assertion over choices made after sampling.
+If $X_n$ consists of all grid sites in a convex set, then
+\begin{equation}\label{convexlaw}
+ \mathfrak d=(3/\pi^2+o(1))NL,\qquad
+ m_*\sim\frac{\pi}{\sqrt3}\sqrt{N}\,b_n .
+\end{equation}
+The convex sets may vary with $n$.
+\end{theorem}
+
+\begin{proof}
+Use maximal lines restricted to $X_n$, omitting intersections of
+size less than two. A positive fraction of the rows contain at
+least $cn/2$ sites. The middle blocks come from primitive heights
+$h$ in $[H_0,n/H_0]$. There are at most $4h$ directions per height
+and each line has length at most $2n/h$. This gives (B), including
+the bound outside this range by summing $O(n^2/h)$ per height.
+
+\paragraph{A lower bound valid with arbitrary holes.}
+For any site $x$ in the full square the number of triples with
+$x$ as an outer point is
+\begin{equation}\label{endpoint}
+ E_x=\sum_{y\ne x}(\gcd(|x_1-y_1|,|x_2-y_2|)-1)
+                          =(6/\pi^2)n^2L+O(n^2)
+\end{equation}
+uniformly. Indeed for modulus $d\le n$ the number of other
+sites in the same residue class is $n^2/d^2+O(n/d+1)$. Use
+the totient expansion of Section~\ref{entropy} and sum the errors.
+Consequently if $F$ now runs over \emph{all full square lines}
+with at least two sites, then $\sum_{F\ni x}|F|^2\gtrsim n^2L$.
+Set $a_F=|F\cap X_n|$. H\"older gives
+\[
+ n^4L\lesssim\sum_F a_F |F|^2
+        \le\left(\sum_F a_F^3\right)^{1/3}
+                      \left(\sum_F |F|^3\right)^{2/3}.
+\]
+The full cube sum is $O(n^4L)$. Replacing $a_F^3$ by
+$6\binom{a_F}3$ costs $O(\sum_F |F|^2)=O(n^4)$ by pair uniqueness.
+This gives (A), using (B) for the upper bound.
+
+\paragraph{Exact density for convex sets.}
+For $X_n$ convex in the stated sense, the same gcd count is exact
+on $X_n$, since every intermediate lattice site lies in $X_n$.
+The number in any given residue class is $N/d^2+O(n/d+1)$.
+Indeed compare area with lattice cells of side $d$ and use
+perimeter $O(n)$ for the convex hull of $X_n$, also at $d=1$.
+Thus every site is an endpoint of $(6/\pi^2)NL+O(n^2)$
+triples. Giving half a unit to each endpoint shows the upper
+bound in \eqref{convexlaw} on \emph{every} restriction by the
+load bound. Averaging over $X_n$ gives the matching lower bound.
+
+\paragraph{Verifying (C).}
+On the torus $(\mathbb Z/(8n))^2$ use the symmetric convolution
+matrix $M$ with kernel
+\[
+  \sum_v\frac{2n}{h NL}
+               \sum_{j=1}^{\lfloor n/h\rfloor}\mathbf1_{\{jv\}},
+\]
+where $v$ runs over both signs of all primitive integer vectors of
+height $h=\|v\|_\infty\in[H_0,n/H_0]$. Its row sum is $O(1)$
+by summation over $h$. Its largest entry is at most $2n/(NH_0 L)$
+by uniqueness of the primitive direction, without wraparound.
+Embed the grid in this torus. For distinct sites on a middle
+line $F$, the matrix entry is at least $|F|/(NL)$.
+
+\paragraph{Counting large eigenvalues.}
+Put $\tau=L^{-\xi}$ for $0<\xi<1/20$. At most $O(\tau^{-10})$ frequencies
+$\theta\in(\frac1{8n}\mathbb Z/\mathbb Z)^2$ have eigenvalues
+of absolute value exceeding $\tau$. Indeed split the heights into
+$O(L)$ dyadic intervals $[H,2H)$ starting at $H_0$.
+On at least one interval the absolute contribution is
+$\gtrsim\tau/L$. For each vector the geometric sum is bounded by
+$\min(n/H,1/\|\theta\cdot v\|_{\mathbb R/\mathbb Z})$.
+Thus $\gtrsim\tau H^2$ vectors satisfy
+$\|\theta\cdot v\|_{\mathbb R/\mathbb Z}\le a=C H/(n\tau)$
+with a sufficiently large absolute $C$, since the other terms
+contribute $O(\tau/(CL))$ on this interval.
+
+For each coordinate $z$ of $\theta$, fixing the other vector
+coordinate suitably gives $\gtrsim\tau H$ integers $|j|\le2H$
+with $jz$ in an arc of radius $a$. Two consecutive hits give
+an integer $1\le q\lesssim1/\tau$ with
+$u=\|qz\|_{\mathbb R/\mathbb Z}\le2a$.
+If $u>0$, splitting into progressions modulo $q$ bounds the hit
+count by
+\[
+         O\big(q(1+Hu/q)(1+a/u)\big)
+            =O(q+Hu+Ha+qa/u).
+\]
+Indeed each lifted progression crosses $O(1+Hu/q)$ translates
+of the arc, with $O(1+a/u)$ hits per translate.
+The first three terms are $o(\tau H)$ since $H\le n/H_0$.
+Hence $u\lesssim qa/(\tau H)$, also valid for $u=0$.
+Thus $z$ lies within $O(1/(n\tau^2))$ of a rational with
+denominator $O(1/\tau)$. There are $O(\tau^{-4})$ choices
+per coordinate on the frequency grid, proving the claim.
+
+Write $M=A_0+B_0$ with $A_0$ the sum on these exceptional frequencies.
+The entries of $A_0$ have modulus $O(\tau^{-10}/N)$ by the
+normalization of the Fourier basis.  The remaining
+operator has norm at most $\tau$. Compressing both matrices to
+$X_n$ preserves these bounds. The compression of $M$ therefore
+gives a majorant as in \eqref{majorant} with $k=10$. This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Take $X_n=[n]^2$ in Theorem~\ref{mask}. Then $m_*\sim a_0nb_n$.
+The occupancy estimate and the evaluation of $Q_m$ in
+Theorem~\ref{dense} give the asserted curve, and a fixed reduction
+of the slack absorbs the $o(1)$ in the time scale.
+\end{proof}
+
+\begin{proposition}[Equal size, different thresholds]\label{holes}
+Let $s=\lfloor\delta n\rfloor$ for fixed $0<\delta<1/10$.
+Compare two $s$ by $s$ squares in the lower left and lower right
+corners of the full grid with one $2s$ by $s$ rectangle.
+The two-square set satisfies
+\[
+ \frac{\mathfrak d}{NL}
+           =\frac{3}{2\pi^2}+O(\delta)+o_{n\to\infty}(1)
+\]
+with an absolute constant in $O(\delta)$. Thus as $\delta\downarrow0$
+after $n\to\infty$, the ratio of its threshold scale to that of
+the rectangle tends to $\sqrt2$.
+\end{proposition}
+\begin{proof}
+Each square alone gives density $(3/\pi^2+o(1))s^2L$.
+A line meeting both has slope bounded by $2\delta$ in absolute
+value, and if it contains a triple then two sites lie in one
+square, so its height is at most $s$. Through any site there are
+$O(1+\delta h)$ possible directions of height $h$ and the line
+has $O(s/h)$ sites in the union. The crossing triples incident
+to the site number at most
+$O(s^2\sum_{h\le s}(1+\delta h)/h^2)=O(s^2+\delta s^2 L)$.
+Combine this bound with the endpoint allocation inside each
+square. The rectangle satisfies \eqref{convexlaw}.
+\end{proof}
+
+It can also be essential to maximize over proper subsets.
+Replace the second square by one of side $\lfloor s/2\rfloor$.
+With $D_s=(3/\pi^2)s^2 L$, the density on the entire set is
+$(17/20+O(\delta)+o(1))D_s$. Indeed the contributions of the
+two internal triple counts have ratio tending to $16:1$, their
+areas have ratio tending to four, and the same crossing estimate
+applies. The first square alone has density $(1+o(1))D_s$.
+Thus for sufficiently small fixed $\delta$ the full-set average
+would give an incorrect leading threshold.
+
+\subsection{An explicit example without an ordering on lines}
+
+Let $q$ range over prime powers and $n=q^2$. Regard
+$\mathbb F_{q^2}^2$ as a four-dimensional space over $\mathbb F_q$,
+so $N=n^2$. Its one-dimensional $\mathbb F_{q^2}$-subspaces are
+two-dimensional planes over $\mathbb F_q$ whose nonzero parts
+partition the nonzero vectors. Use the cosets of one such plane
+as the long blocks of size $n$. Choose
+$t=\lfloor qL\rfloor$ other planes arbitrarily. In each, take
+all $q+1$ one-dimensional $\mathbb F_q$-directions and use
+all their affine lines in the whole space as middle blocks.
+Linearity follows from the trivial intersections of distinct
+directions and of each selected plane with the long-block direction.
+
+\begin{corollary}\label{finite}
+For this system $m_*\sim\sqrt6\, n b_n$ and all assertions
+of Theorem~\ref{dense} hold, uniformly in the deterministic choices
+of the $t$ planes.
+\end{corollary}
+\begin{proof}
+There is one long block and there are $t(q+1)$ middle blocks
+through each site. The triple system is regular. Giving one third
+to each point and comparing with the full system gives
+\[
+  \mathfrak d=\frac13\left(\binom{n-1}2+
+                     t(q+1)\binom{q-1}2\right)\sim NL/6.
+\]
+This proves (A), and (B) follows since $q$ dominates any fixed
+power of $H_0$. For (C) take $M_{xy}=q/(NL)$ if $y-x$ is a
+nonzero vector in one of the selected planes, and zero otherwise.
+It has bounded row sum and the required entry bound.
+On any nontrivial additive character the sum over nonzero vectors
+of a plane equals $q^2-1$ if the character is trivial on that
+plane and $-1$ otherwise, by character orthogonality. At most
+one plane can give the first value, since two span the full space.
+Thus the nonconstant eigenvalues have absolute value at most
+$q(q^2+t)/(NL)=o(L^{-1})$. Keeping the constant mode as $A_0$
+gives \eqref{majorant} and hence (C).
+\end{proof}
+
+\section{A block system beyond the spectral criterion}\label{walshsystem}
+
+We construct a family where the small-set bound holds, but
+no majorant as in \eqref{majorant} exists, even if the exponent
+$k$ is arbitrarily large and fixed. We use the classical
+connection between hypercontractivity and expansion of small
+sets on the Boolean cube (see e.g.~\cite{BB}). We give the
+short norm estimate needed here.
+
+\begin{proposition}\label{beyond}
+There are linear block systems with regular triple degrees
+satisfying (A)--(C) with $m_*\sim\sqrt6\,n b_n$, for which
+\eqref{majorant} fails for every choice of middle blocks
+satisfying (B).
+\end{proposition}
+
+\begin{proof}
+Take $d$ a multiple of eight tending to infinity, $n=2^d$ and
+$N=n^2$. Identify $\mathbb F_n$ with the binary $d$-cube by a
+fixed vector space basis. Use the additive group
+$G=\mathbb F_n^2$. The long blocks are the vertical lines.
+Group the $d$ bits of the first coordinate in eights, each
+consisting of four prescribed pairs. Form a coordinate subspace
+$J$ by setting one pair per group to zero and allowing all
+other bits to vary freely. There are
+\[
+ h=4^{d/8}=n^{1/4}\quad\text{such subspaces},\qquad
+ |J|=w=n^{3/4}.
+\]
+Assign $\lfloor h L\rfloor$ different slopes $a\in\mathbb F_n$
+to each $J$, using distinct slopes across the entire construction.
+This is possible for large $n$ since $t=h\lfloor h L\rfloor
+\sim n^{1/2}L$. For each assignment use all cosets of
+\[
+             H_{a,J}=\{(x,ax):x\in J\}
+\]
+as middle blocks. The subgroups meet one another and the
+vertical direction only at zero, so the system is linear.
+Each site lies on one long block and $t$ middle blocks.
+Thus (A) and (B) hold, since $tw^2\sim NL$, $tw\sim n^{5/4}L$,
+and by regularity
+\[
+ \mathfrak d=\frac13\left(\binom{n-1}2+t\binom{w-1}2\right)
+                    \sim NL/6 .
+\]
+
+\paragraph{Internal weight of a small set.}
+Let $T$ average translation by a uniform element of a uniformly
+chosen $H_{a,J}$, including zero. For the indicated middle blocks
+\[
+           W=\frac{tw^2}{NL}T-\frac{tw}{NL}\operatorname{Id}.
+\]
+Use normalized counting measure. Every character is an eigenvector
+of $T$ with eigenvalue the fraction of these subgroups on which
+it is trivial. Write the character as $(-1)^{u(x)+v(y)}$ for
+binary linear functionals $u,v$. If $v\ne0$, the map taking $a$
+to the functional $x\mapsto v(ax)$ is a bijection, since for
+$a\ne0$ multiplication is invertible. Hence for a fixed $J$
+at most $n/w$ slopes can cancel $u$ on $J$. The eigenvalue
+is at most $hn/(wt)=O(1/L)$.
+
+If $v=0$ and $u$ has bit support $I$, the eigenvalue is the
+probability that all bits of $I$ lie in the omitted pairs.
+It vanishes if two pairs are hit in one group. Otherwise it
+equals $4^{-j}$, where $j$ is the number of groups hit, and is
+at most $2^{-|I|}$. Write $P_\theta$ for the operator on the
+binary cube with Walsh multipliers $\theta^{|I|}$. For
+$f=\mathbf1_U$, $\mu=|U|/N$ and $g(x)=\mathbb E_y f(x,y)$,
+Parseval gives
+\[
+ \langle f,T f\rangle
+ \le\langle g,P_{1/2}g\rangle+O(\mu/L)
+ \le\|g\|_{4/3}\|P_{1/2}g\|_4+O(\mu/L)
+ \le\mu^{5/4}+O(\mu/L).
+\]
+Indeed $\|P_{1/2}g\|_4\le\|g\|_2$ by induction on the bits.
+Write $g=g_0+\epsilon g_1$ in the last sign and
+$A=P_{1/2}g_0$, $B=P_{1/2}g_1$ on the remaining bits.
+Averaging $(A+\epsilon B/2)^4$ gives
+$A^4+3A^2B^2/2+B^4/16$. Cauchy--Schwarz and induction bound
+its expectation by $(\|g_0\|_2^2+\|g_1\|_2^2)^2$.
+Also $0\le g\le1$ and $\mathbb E g=\mu$. This proves
+$W(U,U)\lesssim |U|(\mu^{1/4}+L^{-1})$, which gives (C)
+by the triple comparison preceding Theorem~\ref{mask}.
+
+\paragraph{Obstruction to every majorant.}
+For $z=(x,y)$ and $z'=(x',y')$ put
+\[
+ C_{zz'}=\left(d^{-1}\sum_{i=1}^d(-1)^{x_i+x'_i}\right)^2.
+\]
+This is a nonnegative Gram matrix of tensor squares with unit
+diagonal, trace $N$ and sum of entries $N^2/d$. Under $T$ the
+mean of the expression before squaring is $1/4$, because one
+quarter of the bits are fixed. Thus $N^{-1}\operatorname{tr}(TC)
+\ge1/16$ by Jensen's inequality. It follows that
+$N^{-1}\operatorname{tr}(WC)\ge1/16-o(1)$.
+Any other middle family satisfying (B) can remove only
+$O(N\sqrt L)$ in squared block lengths per site, hence only
+$O(L^{-1/2})$ in row weight. As $0\le C_{zz'}\le1$, the same
+lower bound holds for every entrywise majorant $M$ of the
+resulting matrix.
+
+On the other hand \eqref{majorant} and positivity of $C$ give
+\[
+ N^{-1}\operatorname{tr}(MC)\le O(\tau^{-k}/d)+\tau=o(1)
+\]
+by taking $\xi>0$ sufficiently small with $k\xi<1$.
+This is a contradiction.
+\end{proof}

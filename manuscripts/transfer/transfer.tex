@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Detecting planted hyperedges and recovering vertex laws}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\hypersetup{pdftitle={Detecting planted hyperedges and recovering vertex laws}}
+\begin{document}
+\paperheading{Detecting planted hyperedges and recovering vertex laws}
+\begin{abstract}
+We ask when a count of complete hyperedges retains the information
+in an entire random vertex set. For independent vertices we
+add random edges, sampled with probabilities proportional to their
+weights times their null occurrence probabilities. A third moment
+condition on intersecting edges yields the limiting likelihood and
+testing distance for either fixed or Poisson numbers of additions.
+It allows diverging pair overlaps. With sample size fixed, the
+residual variance after projection determines a second testing
+scale. We give the entire testing curve for hypergraphs with
+controlled weighted degrees and codegrees. For fixed graph motifs
+the relevant minimum ranges over subgraphs with at least two edges.
+We compare two alternatives by a Euclidean distance between their
+weighted subset counts. In part of the four-clique window one may
+replace each added clique by four independent triangles. On a
+square grid of side $n$ with sample size $m\sim cn$, adding
+$O(\sqrt n)$ uniform collinear triples before uniform completion
+gives asymptotically the same observed law as drawing their sites
+independently from the one-point marginal.
+A separate finite estimate for signed perturbations of Poisson
+vertex counts verifies a comparison step in the companion isolation
+paper conditional on its geometric inputs.
+\end{abstract}
+
+\paragraph{Reading guide.}
+Sections~\ref{dense}--\ref{gridplant} can be read independently.
+Theorems~\ref{nextT} and \ref{sharedT} address the case in which
+fixing the sample size removes the first signal. Sections 1--3 give finite
+bounds for rare edges and also treat negative coefficients.
+The last section applies the signed bound to a different grid
+statistic, the locations of isolated points.
+
+\section{A finite comparison}
+
+Let $\cH$ be a simple $r$-uniform hypergraph on a finite set $V$,
+$r\ge2$. At each vertex $x$ place an independent Poisson count
+$Z_x$ of mean $\rho_x>0$. A unit is one of the $Z_x$ occurrences
+at $x$. Each choice of one unit at every vertex of an edge is
+an occurrence of that edge. Write
+\[
+ J_e(z)=\prod_{x\in e}z_x,\qquad
+ \lambda_S=\prod_{x\in S}\rho_x,\qquad
+ d_S=\sum_{e\supseteq S}\lambda_{e\setminus S},\qquad
+ \Gamma=\sum_{1\le |S|<r}\lambda_S d_S^2 .
+\]
+The empty product is one. The sum defining $d_S$ runs over
+$\cH$. We write $J=(J_e)_{e\in\cH}$. Let $P_0$ be the law of
+$(Z,W)$, where $W$ is an independent integer-valued variable.
+A constant $W$ is allowed. Define a probability kernel $\cK$
+by taking the $P_0$-law conditional on $J=j$ at every attainable
+$j$, and $P_0$ itself elsewhere. In particular the kernel never
+needs the alternative model.
+
+Take real coefficients $-1\le a_e\le K$ with $K\ge1$ and set
+\[
+ \Pi_a=\bigotimes_{e\in\cH}\Poi((1+a_e)\lambda_e),\qquad
+ m=\sum_e |a_e|\lambda_e .
+\]
+For $a=0$ write $\Pi_0$. For a test on configurations and integers,
+let $T_x$ add one unit at $x$ to the argument, leaving the integer
+unchanged. Put $T_S=\prod_{x\in S}T_x$ and
+\[
+ \Delta_S=\prod_{x\in S}(T_x-I),\qquad
+ D=\sum_e a_e\lambda_e\Delta_e .
+\]
+For a measure $\nu$, write $\nu D f=\nu(D f)$ and
+$\|\nu\|_1=\sup_{|f|\le1}|\nu f|$. Total variation distance
+between probability laws is half this norm. Use $P^J$ for the
+image under $J$, and $\Pi\cK$ for drawing counts from $\Pi$ then
+applying $\cK$.
+
+\newpage
+\begin{theorem}\label{transfer}
+Let $P_t$, $0\le t\le1$, be a path of probability laws absolutely
+continuous in the full variation norm, starting at $P_0$ as above.
+Define
+\[
+ \delta=\int_0^1\sup_{0\le f\le1}
+       |P'_t f-rt^{r-1}P_t D f|\,dt .
+\]
+Let $\mathfrak B_r$ consist of nonempty collections of disjoint,
+nonempty proper subsets of $[r]$, and put
+\[
+ C_{r,K}=K+\sum_{\mathcal B\in\mathfrak B_r} K^{|\mathcal B|},
+ \qquad
+ \epsilon=e^{2^r m}(2\delta+K\sqrt\Gamma)
+             +4e^{2m}(1+C_{r,K})\Gamma .
+\]
+Then
+\begin{align}
+ \|P_0^J-\Pi_0\|_1,\quad\|P_0-\Pi_0\cK\|_1&\le 2\Gamma,\label{base}\\
+ \|P_1^J-\Pi_a\|_1,\quad\|P_1-\Pi_a\cK\|_1&\le\epsilon,\label{alt}\\
+ \left|\TV(P_1,P_0)-\TV(\Pi_a,\Pi_0)\right|
+                                &\le \epsilon/2+\Gamma.\label{two}
+\end{align}
+\end{theorem}
+
+The two experiments have the same limiting discrimination distance
+when $r,K,m$ stay bounded and $\Gamma,\delta\to0$. For a constant
+coefficient $a_e=a$, the edge experiment reduces exactly to
+a comparison of Poisson counts of means $(1+a)\sum_e\lambda_e$
+and $\sum_e\lambda_e$, by conditioning on the total. This includes
+$a=-1$, with the zero count deterministic. The hypothesis on
+$\delta$ is essential. Control of overlaps in the reference model
+alone gives no information about an arbitrary alternative.
+
+\paragraph{Context.}
+The forward comparison concerns a Poisson process of tuples, as in
+the general theory of Decreusefond, Schulte and Th\"ale \cite{DST}.
+We give a direct finite argument. Signed measures in compound Poisson
+approximation are treated by Roos \cite{Roos}. For Stein bounds
+between Gibbs point processes see Schuhmacher and Stucki \cite{SS}.
+For a Bayesian planting approach to the spread lemma see Mossel,
+Niles-Weed, Sun and Zadik \cite{MNSZ}. In Section 3 we estimate
+the posterior of all independent insertion multiplicities.
+Our comparison asks whether one conditional sampling kernel can recover
+the vertex observation under both laws. Positive coefficients are
+allowed here even when weighting a product Poisson law by
+$(1+a)^{Z_x Z_y}$ for $a>0$ would have infinite normalizing constant.
+Indeed the terms with $Z_x=Z_y=k$ already have divergent sum.
+
+\section{Proof of the comparison}
+
+\subsection{Occurrences sharing units}
+
+The expected number of ordered pairs of distinct occurrences in
+$Z$ sharing at least one unit is exactly $\Gamma$. For underlying
+edges $e,f$ and a prescribed nonempty set $S$ of vertices sharing
+the same unit, use the same unit at $S$ and different units at
+$(e\cap f)\setminus S$. Summing Poisson factorial moments gives
+$\lambda_S\lambda_{e\setminus S}\lambda_{f\setminus S}$.
+We exclude $|S|=r$, which would count the identical occurrence.
+This argument includes $e=f$ with different choices of units.
+
+Let $G$ be the event that no two occurrences share a unit.
+It is determined by $J$. Indeed it holds exactly when all counts
+are zero or one and the occupied edges are vertex disjoint.
+If one count exceeds one, varying a single coordinate while fixing
+the others produces two occurrences sharing a unit, since $r\ge2$.
+Two occupied edges sharing a vertex allow the same unit there.
+Thus $P_0(G^c)\le\Gamma/2$.
+
+We verify \eqref{base}. By the product Poisson formula,
+size biasing the configuration by $J_e$ amounts to adding one
+unit at every vertex of $e$. Write $\mathbf1_e$ for this increment
+and $u_e$ for the unit vector on edge space. Then
+\[
+ H_e=J(Z+\mathbf1_e)-J(Z)-u_e\ge0,\qquad
+ \sum_e\lambda_e\E\|H_e\|_1=\Gamma .
+\]
+Indeed the extra occurrences use a nonempty proper subset of the
+new units, with the same sum as above. To see the distance bound
+directly, thin each unit of $J(Z)$ with retention probability $t$
+and add independent Poisson edge counts of means $(1-t)\lambda_e$.
+Differentiating the expectation of a test in $[0,1]$ gives for
+each $e$ the difference of its averaged unit increments at
+$J(Z)+H_e$ and $J(Z)$, multiplied by $\lambda_e$. This follows
+by differentiating one retained unit at a time, using size bias
+for the positive term and shifting the Poisson series for the
+negative term. All first moments are finite. With common thinning,
+the two arguments after thinning differ with probability at most
+$t\E\|H_e\|_1$. The unit increments have modulus at most one.
+Integration of $2t$ gives $\TV(P_0^J,\Pi_0)\le\Gamma$.
+Apply $\cK$ and use $P_0^J\cK=P_0$.
+
+\subsection{From mixed differences to insertion of whole edges}
+
+Define $A=\sum_e a_e\lambda_e(T_e-I)$. All shift operators commute.
+They act on measures on the right, with exponential series converging
+in operator norm. The bounds $\|D\|\le2^r m$ and $\|A\|\le2m$
+hold. Differentiate $P_t\exp((1-t^r)D)$ and integrate. The
+derivative error measure has mass zero, so its full norm is twice
+the supremum over $[0,1]$-valued tests. We get
+\[
+            \|P_1-P_0\exp D\|_1\le 2e^{2^r m}\delta.
+\]
+Write $A-D=\sum_{1\le |S|<r} c_S\Delta_S$ by expansion of $T_e$.
+Then $|c_S|\le K\lambda_S d_S$.
+Under $P_0$ the density of $P_0\Delta_S$ is
+$\prod_{x\in S}(Z_x/\rho_x-1)$, by shifting one Poisson mass
+at a time. These functions are orthogonal for distinct $S$, with
+squared norms $1/\lambda_S$. Cauchy--Schwarz gives
+\[
+ \|P_0(A-D)\|_1\le\left(\sum_S c_S^2/\lambda_S\right)^{1/2}
+                              \le K\sqrt\Gamma.
+\]
+Integrating the derivative of $P_0\exp((1-u)D+uA)$ over $[0,1]$
+and commuting the operators now yields, for $V_*=P_0\exp A$,
+\begin{equation}\label{signed}
+           \|P_1-V_*\|_1\le e^{2^r m}(2\delta+K\sqrt\Gamma).
+\end{equation}
+The measure $V_*$ can have signed masses.
+
+\subsection{Controlling spurious occurrences}
+
+Put $s=\sum_e a_e\lambda_e$. The insertion series for $V_*$ draws
+$Z,W$ as before and adds $k_e$ copies of $\mathbf1_e$ for each
+edge, with signed weight
+\[
+              e^{-s}\prod_e (a_e\lambda_e)^{k_e}/k_e! .
+\]
+Absolute weights are bounded in sum by $e^{2m}$, and their
+normalized law uses independent Poisson numbers of insertions
+of means $|a_e|\lambda_e$. Each insertion comes with its own new
+units. Under this normalized law call an occurrence spurious
+if it uses a new unit and is not precisely one of the insertions.
+We claim
+\begin{equation}\label{spurious}
+                \Pr(\text{some spurious occurrence})
+                                   \le C_{r,K}\Gamma .
+\end{equation}
+
+First omit insertions on edges containing a nonempty proper subset
+$S$ with $d_S>1$. Their expected number is at most
+$K\sum_{S:d_S>1}\lambda_S d_S\le K\Gamma$, where only nonempty
+proper subsets of edges enter the sum. All other insertions are
+independent of the omitted ones. Let $d'_S$ be computed with the
+remaining edges. Then $d'_S\le\min(d_S,1)$ for $1\le|S|<r$.
+
+For any candidate edge $e$, group the vertices using new units
+according to their insertion. This specifies a collection
+$\mathcal B\in\mathfrak B_r$ on the ordered vertices of $e$.
+The blocks are proper since a single insertion supplying all
+$r$ units would give the inserted occurrence itself. The expected
+number of choices with this pattern is at most
+\[
+          \lambda_e K^{|\mathcal B|}\prod_{S\in\mathcal B} d'_S .
+\]
+In fact each block $S$ has total intensity at most
+$K\lambda_S d'_S$ of possible insertions. Distinct blocks need
+different insertion instances, so the product bound follows by
+Poisson factorial moments even when the underlying inserted
+edges coincide. Vertices using old units supply their own means.
+Keep one designated block in the product and use $d'_S\le1$
+for the rest. Summing over candidate edges, including those
+omitted from the insertion process, costs at most
+$K^{|\mathcal B|}\sum_S\lambda_S d_S^2$ for the fixed pattern.
+This proves \eqref{spurious}.
+
+\subsection{Recovering the conditional law}
+
+On the complement of the event in \eqref{spurious} the output
+counts are exactly $J(Z)+k$. On this ideal edge space, replacing
+the old counts by $\Pi_0$ and convolving with the signed insertion
+weights gives precisely $\Pi_a$ by multiplication of exponential
+series. This is a probability law since $a_e\ge-1$. Consequently
+\[
+ \|V_*^J-\Pi_a\|_1
+     \le 2e^{2m}(1+C_{r,K})\Gamma ,
+ \qquad
+ \|V_*|_{G^c}\|_1
+     \le e^{2m}(1/2+C_{r,K})\Gamma .
+\]
+For the first estimate use \eqref{base} and charge two for each
+spurious outcome. For the second, when there is no spurious
+occurrence, new occurrences are unit disjoint from one another
+and from the base. Failure of $G$ then requires a base overlap.
+
+On $G$ the density of $V_*$ relative to $P_0$ equals
+\begin{equation}\label{match}
+                 e^{-s}\prod_{e:J_e=1}(1+a_e).
+\end{equation}
+Indeed an insertion history reaching a specified configuration
+there can use any subset of the occupied edges exactly once each.
+Every endpoint of an occupied edge has count one. Undoing a
+selected edge multiplies its reference mass by $1/\lambda_e$,
+cancelling the intensity factor. Summing over subsets proves the
+formula, including at zero weight. Thus the signed measure and
+$V_*^J\cK$ agree on $G$. As $G$ is read from $J$, the cost of
+reconstruction on $G^c$ is at most $2\|V_*|_{G^c}\|_1$.
+Combining the last two displays with \eqref{signed} proves
+\eqref{alt}. Finally project the two vertex laws to prove the
+lower bound in \eqref{two}, and apply $\cK$ to both edge laws
+for the upper bound. This completes the proof of
+Theorem~\ref{transfer}.
+
+\section{Detecting and identifying planted edges}
+
+Suppose $0\le a_e\le K$. Independently of the reference counts,
+draw independent $L_e\sim\Poi(a_e\lambda_e)$ and form
+$Y=Z+\sum_e L_e\mathbf1_e$. Observe only the set
+$S=\{x:Y_x>0\}$. Let $S_0$ be the corresponding reference set
+and $H_e=\mathbf1_{\{e\subseteq S\}}$. We allow $m$ to grow.
+The vector $L$ records multiplicities. Estimators use only $S$.
+
+\begin{theorem}\label{plant}
+Put $h=(1/2+C_{r,K})\Gamma$ and $q_e=a_e/(1+a_e)$.
+Then
+\begin{align}
+ \TV(\mathcal L(H),\Pi_a)&\le h+\Gamma, \label{H}\\
+ \left|\TV(\mathcal L(S),\mathcal L(S_0))-\TV(\Pi_a,\Pi_0)\right|
+                    &\le 2h+2\Gamma, \label{detect}\\
+ \E\,\TV\left(\mathcal L(L\mid S),\bigotimes_e
+                    \operatorname{Bernoulli}(H_eq_e)\right)&\le h. \label{post}
+\end{align}
+In particular the best probability of identifying the entire
+insertion vector satisfies
+\begin{equation}\label{recover}
+ \left|\sup_{\widehat L}\Pr(\widehat L(S)=L)
+     -\exp\left(-\sum_e\min(a_e,1)\lambda_e\right)\right|
+                                      \le 2h+\Gamma .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The chance that $Y$ is outside $G$ is at most $h$, by the base
+overlap bound and \eqref{spurious}. Outside those two exceptional
+events, $H=J(Y)=J(Z)+L$. Apply \eqref{base} to $J(Z)$ and
+convolve with the law of $L$. This proves \eqref{H} and the
+same bound for $J(Y)$. On $G$ the density \eqref{match} depends
+only on $J$, so the cost in total variation of regenerating
+$(Y,W)$ from its counts $J(Y)$ by $\cK$ is at most $h$.
+This gives the upper bound in \eqref{detect} by \eqref{base}
+and projection to $S$. For the lower bound project to $H$.
+The baseline indicator error is at most $3\Gamma/2$ by
+\eqref{base} and the base overlap bound, and $h\ge\Gamma/2$.
+
+Keep the insertion history in the calculation of \eqref{match}.
+At each good output $Y=y$, the relative weights of the possible
+subsets $F$ of complete edges are $\prod_{e\in F}a_e$.
+Thus the posterior given $Y=y$ is exactly the product in
+\eqref{post}. This product depends only on $S$, so averaging
+over $Y$ conditional on $S$ and charging one on $G^c$ proves
+\eqref{post}. The event $G$ itself need not be visible from $S$.
+
+The largest atom of the product posterior has mass
+$\prod_e \max(q_e,1-q_e)^{H_e}$. The largest atom changes by
+at most the total variation distance. Replacing the posterior by
+the product and then $H$ by $\Pi_a$ costs at most $2h+\Gamma$
+in expectation. The Poisson generating function gives
+\eqref{recover}.
+\end{proof}
+
+\subsection{A Steiner triple system}
+
+\begin{corollary}\label{sts}
+On a Steiner triple system with $N$ vertices take
+$\rho_x=uN^{-2/3}$ for fixed $u>0$. Observe only occupied
+vertices. Compare the reference sample with the union of this
+sample and an independent $\Poi(a\sum_e\lambda_e)$ number of
+uniformly drawn triples with replacement, where $a\ge0$ is fixed.
+The total variation distance is
+\[
+      \TV\big(\Poi(u^3/6),\Poi((1+a)u^3/6)\big)+O_{a,u}(N^{-1/3}).
+\]
+The same estimate holds for the distance between the laws of
+just the number of fully occupied triples.
+\end{corollary}
+\begin{proof}
+Each pair is in one triple and each vertex in $(N-1)/2$ triples.
+Writing $p_0=uN^{-2/3}$ gives
+\[
+ \sum_e\lambda_e=(1-N^{-1})u^3/6,\qquad
+ \Gamma=Np_0\big((N-1)p_0^2/2\big)^2+\binom N2 p_0^4
+                        =O_u(N^{-1/3}).
+\]
+Use \eqref{H} and its baseline version, taking totals for the
+lower bound, and \eqref{detect} with the constant-coefficient
+reduction for the upper bound. Moving either Poisson mean
+to its limit costs $O_{a,u}(N^{-1})$. The reference occupancy
+probability is $1-e^{-p_0}$.
+\end{proof}
+
+\begin{corollary}\label{many}
+Take instead $\rho_x=uN^{-\beta}$ with $3/5<\beta<2/3$ and
+$u>0$ fixed. Put $v=\binom N2\rho_x^3/3$ and take all
+$a_e=\tau/\sqrt v$ for fixed $\tau>0$. The distance between
+the two occupied-set laws tends to $2\Phi(\tau/2)-1$, where
+$\Phi$ is the standard normal distribution function. The number
+of complete triples gives the same limit. The optimal probability
+of identifying all insertions tends to zero.
+\end{corollary}
+\begin{proof}
+Now $v\to\infty$ and
+$\Gamma=O_u(N^{3-5\beta}+N^{2-4\beta})=o(1)$. As above, compare
+Poisson means $v$ and $v+\tau\sqrt v$. Their likelihood ratio
+crosses one at
+$\tau\sqrt v/\log(1+\tau/\sqrt v)=v+\tau\sqrt v/2+O_\tau(1)$.
+The Poisson central limit theorem gives the difference of the two
+tail probabilities at this threshold. In \eqref{recover} the
+exponential is $e^{-\tau\sqrt v}$ eventually, and the additive
+error vanishes.
+\end{proof}
+
+\input{planting}
+\section{Rows and columns in a sampled grid}
+
+Here we state the inputs from the companion draft \cite{Grid}
+explicitly. This calculation checks the last comparison in that
+paper and depends on its geometric estimates.
+
+For the $n$ by $n$ grid let $\mathcal I$ be the vector of isolated
+sites and $M$ the optimum. Take edges to be unordered pairs
+in the same row or column and $\rho_x=\Pr(x\in\mathcal I)$.
+Write $L=\log n$, $\ell=\log L$, $\mu$ for the independent-model
+mean of the number of isolates, and suppose $\mu^2L\ell/n\to b$
+with $0<b<\infty$. Put $c_0=\pi/\sqrt{12}$ and
+$\eta_0=e^{c_0}/(1+c_0)^2$. The inputs are as follows.
+\begin{enumerate}
+\item Equation (12.3) gives $\sum_e\lambda_e\to b/32$ and
+$\max_x d_{\{x\}}=o(1)$. In particular
+\[
+ \Gamma=\sum_x\rho_x d_{\{x\}}^2
+ \le2\Big(\sum_e\lambda_e\Big)\max_x d_{\{x\}}=o(1).
+\]
+\item Let $W$ have the law of $M+U$ with $U$ the independent
+uniform shift in Section 11. Use the path with first coordinate
+a $t$-thinning of $\mathcal I$ plus independent Poisson counts
+of means $(1-t)\rho_x$, and second coordinate $M+U$ from the
+same sample. The path is differentiable in full variation by
+the finite thinning polynomial and the absolutely convergent
+Poisson series. At $t=0$ the coordinates are independent.
+Equation (12.4) gives $\delta=o(1)$ for $a_e=\eta_0-1$.
+In particular its ordered-pair operator equals $2D$, giving
+exactly the factor $2t$ in Theorem~\ref{transfer}.
+\item The restricted moves used after (12.4) remove $U$ at
+cost $o(1)$ in both joint laws. Equation (10.7) allows changing
+the reference means to the independent-model site means at cost
+$o(1)$.
+\end{enumerate}
+Therefore the limiting distance is
+$\TV(\Poi(\eta_0 b/32),\Poi(b/32))$, as in (12.2).
+This conclusion also follows for the spatial observation alone
+by the lower bound using total edge counts. To recover (12.1)
+for $M$, use \eqref{match} and $\|V_*|_{G^c}\|_1=o(1)$.
+The density $e^{-s}\eta_0^{\sum_e J_e}$ is bounded, so extending
+it off $G$ and normalizing costs $o(1)$. The ratio $b/32$ enters
+through the boundary profile. The comparison above does not
+independently evaluate that geometric constant.
+
+\section*{A finite check on the meaning of sufficiency}
+
+The sufficiency statement in Corollary~\ref{twofamilies} is
+asymptotic. For example take $G(5,6)$ and force $k=2$ triangles.
+There are $210$ possible graphs. If $h$ is the number of triangles
+and $j$ the number of unordered pairs of triangles sharing an edge,
+the likelihood relative to the uniform graph is
+\[
+           \frac{210}{100}\left(\frac h{35}+\frac{2j}{5}
+                                   +2\left(\binom h2-j\right)\right).
+\]
+Indeed the ordered pair of draws has union size five
+for a shared edge, six for triangles meeting only at a vertex,
+and three for a repeated triangle. The numbers of completions
+are respectively $5,1,35$. The pairs $(h,j)=(2,1)$ and $(2,0)$
+have likelihoods on opposite sides of one.
+There are $15$ graphs of the second type, by choosing the common
+vertex and pairing the remaining four. Each of the $30$ pairs
+sharing an edge has five completions, one a clique on four vertices
+and four with exactly two triangles, giving $120$ graphs of the
+first type. The five cliques on four vertices have four triangles.
+The total triangle incidence count is $10\cdot35=350$, leaving
+$60$ graphs with one triangle and ten with none.
+The full distance is $178/525$, while the count gives $166/525$.
+Thus the count can lose information even in this regular linear
+example.
+
+\section*{Status and reproducibility}
+This working note accompanies the grid manuscript. Its comparison
+theorem and the results on planting are self-contained.
+The file \texttt{check\_transfer.py} checks finite identities.
+OpenAI Codex was used for research, proof development, writing
+and tests. Independent mathematical review and a priority check
+are pending.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Grid} \emph{Boundary isolation and anti-concentration in the random no-three-in-line problem}, companion research draft, Sections 10--12.
+\bibitem{DST} L. Decreusefond, M. Schulte and C. Th\"ale,
+Functional Poisson approximation in Kantorovich--Rubinstein distance with applications to $U$-statistics and stochastic geometry,
+\emph{Ann. Probab.} \textbf{44} (2016), 2147--2197. \href{https://arxiv.org/abs/1406.5484}{arXiv:1406.5484}.
+\bibitem{Roos} B. Roos, Refined total variation bounds in the multivariate and compound Poisson approximation, \href{https://arxiv.org/abs/1509.04167}{arXiv:1509.04167}.
+\bibitem{SS} D. Schuhmacher and K. Stucki, Gibbs point process approximation: Total variation bounds using Stein's method,
+\emph{Ann. Probab.} \textbf{42} (2014), 1911--1951. \href{https://doi.org/10.1214/13-AOP895}{doi:10.1214/13-AOP895}.
+\bibitem{MNSZ} E. Mossel, J. Niles-Weed, N. Sun and I. Zadik,
+A second moment proof of the spread lemma, \href{https://arxiv.org/abs/2209.11347}{arXiv:2209.11347}.
+\bibitem{BGP} G. Bresler, C. Guo and Y. Polyanskiy,
+Algorithmic decorrelation and planted clique in dependent random graphs:
+the case of extra triangles, \href{https://arxiv.org/abs/2305.09995}{arXiv:2305.09995}.
+\bibitem{Ruc} A. Ruci\'nski, When are small subgraphs of a random graph normally distributed?
+\emph{Probab. Theory Related Fields} \textbf{78} (1988), 1--10.
+\href{https://doi.org/10.1007/BF00718031}{doi:10.1007/BF00718031}.
+\bibitem{JM} H. Javadi and A. Montanari, A statistical model for motifs detection,
+\href{https://arxiv.org/abs/1511.05254}{arXiv:1511.05254}.
+\bibitem{WM} T. L. H. Wee and C. Mao,
+Cluster expansion of the log-likelihood ratio: Optimal detection of planted matchings,
+\href{https://arxiv.org/abs/2512.14567}{arXiv:2512.14567}.
+\bibitem{Jan} S. Janson, A functional limit theorem for random graphs with applications to subgraph count statistics,
+\emph{Random Structures Algorithms} \textbf{1} (1990), 15--37.
+\href{https://doi.org/10.1002/rsa.3240010103}{doi:10.1002/rsa.3240010103}.
+\end{thebibliography}
+\endgroup
+\end{document}

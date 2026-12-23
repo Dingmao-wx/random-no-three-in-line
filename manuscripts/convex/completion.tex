@@ -1,0 +1,318 @@
+\section{From initial counts to the edges that end isolation}\label{lift}
+
+Consider a sequence of fixed simple $r$-uniform hypergraphs on $N$
+vertices, $N\to\infty$, for fixed $r\ge3$. Only the vertices arrive.
+A present vertex is isolated if no incident edge is completely
+present. Give the vertices independent uniform labels
+on $[0,1]$. The starting sample consists of those with labels at
+most $p$, or the first $m=\lfloor Np\rfloor$ vertices of a uniform
+ordering. Let $D_a$ be the degree of $a$ and $w_a(t)$
+the probability that no link $e\setminus\{a\}$ of $a$ is fully
+present in independent sampling at rate $t$. Write $w_a^{-e}(t)$
+for the corresponding probability ignoring just the link from $e$.
+
+Set $\mu=\sum_a p w_a(p)$ and $\nu(a)=p w_a(p)/\mu$. A record
+chooses $a\sim\nu$, an incident edge $e$ uniformly, and $y$ uniformly
+from $e\setminus\{a\}$. A degree-zero choice counts as a failure.
+Assume $\mu\to\lambda\in(0,\infty)$.
+Write $I$ for the initial count in the independent label model.
+We use just one global probability and two local conditions.
+\begin{enumerate}
+\item[(i)] $\Pr(I=0)\to e^{-\lambda}$.
+\item[(ii)] $s=o(\min(p,1-p))$, $Ns\to\infty$. For a random
+record, with high probability, uniformly on $0\le u\le M$ for
+each fixed $M$,
+\begin{equation}\label{hazard}
+ (r-1)D_a p^{r-2}s\,
+ \frac{w_a^{-e}(p+su)}{w_a(p)}
+                   \ge (1-o(1))e^{-u}.
+\end{equation}
+\item[(iii)] For two independent records $(a_i,e_i,y_i)$,
+with high probability their edges are vertex-disjoint and, putting
+$U_0=e_1\cup e_2$,
+\begin{equation}\label{interfere}
+ \sum_{i=1}^2\ \sum_{\substack{f\ni a_i,\ f\ne e_i\\
+         (f\setminus\{a_i\})\cap U_0\ne\varnothing}}
+                       p^{|f\setminus U_0|}=o(1).
+\end{equation}
+In particular the failure probability must vanish.
+\end{enumerate}
+
+\begin{theorem}[Completing edges]\label{transfer}
+Under (ii)--(iii), in either arrival model the following approximation
+holds if and only if (i) holds. The marked configuration of the initial isolates
+is within $o(1)$ in total variation of $\Poi(\mu)$ independent
+records, given independent times as follows. For each record the
+vertices of $e\setminus\{y\}$ have independent uniform labels on
+$[0,p]$ or independent uniform ranks up to $m$. The time of $y$
+is $p+sT$ or $\lceil N(p+sT)\rceil$, respectively, with $T$
+an independent mean-one exponential.
+
+In the true configuration $e$ is the unique first completed edge
+at the isolate $a$, and $y$ completes it. Give the isolate a special
+mark if there is no unique first edge or if some vertex of
+$e\setminus\{y\}$ was absent initially. Record the actual times
+of all vertices of $e$ on success. If the probability of any
+new isolate after the start tends to zero, the records also
+approximate the entire subsequent isolation process in total
+variation. In checking sufficiency, one may replace (i) by
+$\limsup\E[I(I-1)]\le\lambda^2$.
+\end{theorem}
+
+\subsection{A void probability and a coupling}
+
+We use the Palm approach to Poisson process approximation
+\cite{BB}. The point of the following bound is that a coupling
+which rarely deletes a point need not control the expected number
+of extra points it creates.
+
+\begin{lemma}\label{voidlemma}
+Let $\Xi$ be a point process of bounded size on a standard Borel
+space, with intensity $\alpha$ of mass $b>0$, and $K=|\Xi|$.
+Draw $X\sim\alpha/b$. Keeping $\Xi$ independent of $X$, couple it with a
+configuration $\Xi^!$ whose joint law with $X$ is specified by
+\[
+ b\,\E F(X,\Xi^!)=\E\sum_{x\in\Xi} F(x,\Xi-\delta_x).
+\]
+Write $\eta=\Pr(\Xi\not\subseteq\Xi^!)$ counting multiplicities,
+and $\Delta=\Pr(K=0)-e^{-b}$. Then $\Delta\ge-b\eta$, and
+for any integer $l\ge0$, writing $\mathrm{PPP}$ for the Poisson process law,
+\begin{equation}\label{voidbound}
+ d_{\rm TV}(\mathcal L(\Xi),{\rm PPP}(\alpha))
+ \le 2b\left(\eta+\frac{b}{l+1}+
+        \frac{e^b(l+1)(l+2)}{b}(\Delta+b\eta)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $K^!=|\Xi^!|$. For $G(z)=\E z^K$ we have
+$G'(z)=b\E z^{K^!}$. Integrating the derivative of $e^{-bz}G(z)$,
+\[
+ \Delta=b\int_0^1 e^{-bz}\E(z^K-z^{K^!})\ud z .
+\]
+Outside the deletion event the integrand inside the expectation
+is nonnegative. If also $K\le l$ and the configurations differ,
+it is at least $z^l(1-z)$. Thus the parentheses in
+\eqref{voidbound} bound $\Pr(\Xi\ne\Xi^!)$, by Markov's inequality.
+
+For completeness, retain each point independently with probability
+$t$, writing $T_t$ for this operation. Add an independent Poisson
+process $P_t$ of intensity $(1-t)\alpha$. For an event indicator
+$F$ put $\nabla_x F(\xi)=F(\xi+\delta_x)-F(\xi)$. Then
+\[
+ \frac{\ud}{\ud t}\E F(T_t\Xi+P_t)
+ =b\,\E\big[\nabla_X F(T_t\Xi^!+P_t)
+                 -\nabla_X F(T_t\Xi+P_t)\big].
+\]
+Indeed differentiating the finite thinning polynomial singles out
+one point, and differentiating the absolutely convergent Poisson
+series gives the subtracted term. Use common thinning on equal
+configurations. Integration from zero to one bounds the distance
+by $2b\Pr(\Xi\ne\Xi^!)$.
+\end{proof}
+
+\subsection{Preserving the other records}
+
+\paragraph{First intensity.}
+For independent labels let $\Xi$ consist of the successful records
+including their exact labels. Let $\alpha_0$ be the intensity of the
+reference process in Theorem~\ref{transfer}. We first prove
+$\|\alpha-\alpha_0\|_{\rm var}=o(1)$ for the intensity $\alpha$
+of $\Xi$, without (i). Prescribe the labels of one reference edge,
+writing $t=p+su$ for the last label, with $u\le M$. On the other
+vertices require the event $D$ that no other incident edge at $a$
+is complete at $t$, treating $e$ as present. Its probability is
+the true intensity density in the $r$ prescribed labels.
+Links disjoint from $e$ have joint avoidance probability at least
+$w_a^{-e}(t)$. Here a link omits $a$. For the remaining links
+other than the chosen one, the union bound costs $o(1)$ on typical
+records by (iii), since $t/p\to1$. Indeed replacing $U_0$ by $e$
+only decreases the sum. By positive association the bounds multiply.
+The reference density is
+\[
+ \frac{p w_a(p)}{D_a(r-1)}\,p^{-(r-1)}\,\frac{e^{-u}}s
+                  \le (1+o(1))w_a^{-e}(t)
+\]
+by (ii). The same lower comparison holds if $D$ is required at
+$t+o(s)$ uniformly for nonnegative delays of that order, by (ii)
+at the shifted argument. The true mass is at most $\mu$, the
+reference mass. The integral of the positive part of the reference minus the true
+measure is therefore at most $\mu e^{-M}+o(1)$, and the opposite
+part is no larger. Letting $M$ increase proves the variation claim,
+$b=\E K\to\lambda$ and $\E(I-K)=o(1)$. Impossible reference
+labels can be put in a cemetery state.
+
+\paragraph{Coupling at one prescribed record.}
+Choose $X$ with law $\alpha/b$, independently of the original labels.
+Fix its edge $e$, centre $a$ and labels, the last being $t$.
+The required law with this record present is obtained by prescribing
+its labels and conditioning all other vertices on $D$. This follows
+by integrating the density above. Delete the prescribed record
+from the resulting process to obtain $\Xi^!$.
+
+To realize the conditioning, visit the vertices outside $e$ in
+a fixed order. Given the new prefix of presence bits at $t$,
+let $\pi_v$ be the conditional chance of presence of the next
+vertex $v$ under $D$. Then $\pi_v\le t$. Keep an original label
+at most $t$ with probability $\pi_v/t$, using fresh randomness,
+and otherwise replace it by an independent uniform label on $(t,1]$.
+Keep all labels above $t$. This gives the required conditional law
+by the chain rule, since within the two intervals the conditional
+labels are uniform. Every changed label outside $e$ increases.
+
+We bound the risk of losing a second record $X'$ of the original
+process, conditional on its edge $e'$, centre $a'$ and labels
+with last label $t'$. Outside $e'$ the original labels have product
+law conditioned on avoidance at $a'$, an increasing event in the
+numerical labels. Hence any specified set of $j$ such labels is
+at most $t$ simultaneously with probability at most $t^j$, by
+association. This holds even if $t\ne t'$.
+
+Suppose the edges are disjoint. For $v\in e'$ the chance of changing
+its label is controlled as follows. For fixed new prefix, let $A_i$
+be the probability of $D$ over fresh remaining bits with the bit of
+$v$ set to $i$. On attainable prefixes $A_0>0$, and
+\[
+ 1-\pi_v/t\le 1-A_1/A_0
+ \le \sum_{f\ni a,v}
+ {\bf1}\{\text{all earlier vertices of }f\setminus e
+                \text{ present}\}\ t^{j_f},
+\]
+where $j_f$ counts later vertices of $f\setminus e$.
+Indeed the extra constraints when setting the bit to one can fail
+only via such an $f$. Conditioning on success with bit zero can
+only decrease the chance its later bits are all present.
+Earlier new bits are bounded by the original bits. Averaging
+under $X'$ therefore bounds each summand by
+$t^{|f\setminus(e\cup e')|}$, even when the prescribed label of
+$v$ is early. If all labels of $e'$ are preserved, loss of $X'$
+requires an extra edge through $a'$ meeting $e$ to be complete
+by $t'$, as all other labels only increase. Its probability is at
+most $(t')^{|f\setminus(e\cup e')|}$ by the same original-label
+bound, without conditioning on preservation.
+
+Integrating over original records uses their intensity $\alpha$,
+so the expected number lost is at most $b$ times the average of
+these loss probabilities for two independent draws from $\alpha/b$.
+Use the trivial bound one on bad pairs. On bounded time windows
+(iii) controls the sum up to a constant depending on $r$, since
+$t,t'\sim p$. The intensity comparison transfers typicality to
+these draws. Sending $M$ to infinity shows
+$\E|\Xi\setminus\Xi^!|=o(1)$, in particular $\eta=o(1)$.
+
+If (i) holds, $\Delta=o(1)$ since $I=K$ with high probability.
+First fix $l$ in Lemma~\ref{voidlemma}, then send it to infinity.
+Alternatively under the second moment bound,
+\[
+ \E|\Xi^!\setminus\Xi|
+ =\E[K(K-1)]/b-b+\E|\Xi\setminus\Xi^!|=o(1),
+\]
+using $K\le I$ and nonnegativity. The same thinning argument
+applies. Changing intensity to $\alpha_0$ costs $o(1)$ by coupling
+the common part. This proves the label assertion, including special
+marks since $\E(I-K)=o(1)$.
+
+\subsection{From labels to exact ranks}
+
+We first give a stability bound applicable to any family of
+forbidden sets of bounded size.
+
+\begin{lemma}\label{width}
+Let $w(t)$ be the probability that independent sampling at rate
+$t\in(0,1)$ contains no member of a family of nonempty sets of
+size at most $q$ on a finite ground set. Write $H(t)=-\log w(t)$.
+Then
+\[
+ 0\le H'(t)\le \frac{q H(t)}{(1-t)\log(1/(1-t))}.
+\]
+\end{lemma}
+\begin{proof}
+Under the law conditioned on avoidance call an absent bit forced
+if turning it on would violate avoidance. If $F$ counts forced
+bits, differentiation in each coordinate yields
+$(1-t)H'(t)=\E[F\mid\text{avoidance}]$: the contribution to
+$-w'(t)$ is the probability over the other bits that only zero
+succeeds. The relative entropy of the conditioned law with respect
+to product measure is $H(t)$. Expand it by the chain rule in an
+independent uniform random order. For each forced bit choose a
+witness set in the sampled configuration before drawing the order.
+With probability at least $1/q$ the bit is last in that set.
+Then the prefix forces zero, contributing $\log(1/(1-t))$ to
+the conditional divergence. All other contributions are
+nonnegative. Summing proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
+Write $\sigma=\sqrt{p(1-p)/N}$ and $A_p=(1-p)\log(1/(1-p))$.
+Since $Np,N(1-p)\to\infty$,
+\[
+ \sigma=o(\min(p,1-p)),\qquad
+ \sigma\log(Np)=o(A_p).
+\]
+For $p\le1/2$ use $\log(Np)/\sqrt{Np}\to0$.
+For $p>1/2$ split at $1-p=N^{-1/2}$, using
+$\log(1/(1-p))\ge(\log N)/2$ below the split.
+Choose $h\gg\sigma$ with $h=o(\min(p,1-p))$ and
+$h\log(Np)=o(A_p)$, here meaning $h/\sigma\to\infty$.
+
+The expected isolate counts at $p\pm h$ are $\mu+o(1)$.
+Indeed for $w_a(p)\ge(Np)^{-2}$ the ratios $w_a(p\pm h)/w_a(p)$
+are $1+o(1)$ uniformly by integrating Lemma~\ref{width} with
+$q=r-1$. For smaller weights
+$w_a(p-h)\le w_a(p)^{1-O_r(h/A_p)}$, giving total contribution
+$o(1)$ after multiplication by $p+h$. The expected number of
+new isolates on this interval is at most $2h\sum_a w_a(p-h)=o(1)$.
+Subtracting the two means shows that the expected number of
+losses is also $o(1)$. The isolates are therefore unchanged there
+with high probability. The $m$th order statistic belongs to this
+interval with high probability by binomial concentration.
+Consequently the two initial void probabilities differ by $o(1)$.
+This proves necessity in both models.
+
+In fact $h=o(s)$. Otherwise on a subsequence $h\ge c s$ for
+some fixed $c>0$. The first intensity comparison, which did not
+use (i), gives at least $\mu(1-e^{-c})-o(1)$ expected losses
+between $p$ and $p+cs$, a contradiction.
+
+Fix $M>0$ and partition $(p,p+Ms]$ into equal bins of length
+$\beta$ with $h=o(\beta)$ and $\beta=o(s)$. Use also $[0,p]$
+and the remaining interval as bins. Retain successes with final
+label in the window and require no competing edge through their
+centre by the right endpoint of the final bin. These records
+with bin indices are determined by bin memberships alone: the
+other vertices of the chosen edge must already be present at $p$.
+By the delayed first intensity comparison their expected number is
+$\mu(1-e^{-M})+o(1)$. Hence the chance of omitting any initial
+isolate is at most $\mu e^{-M}+o(1)$. The same error bounds the
+difference from binning the actual label records in this window.
+
+Conditional on all memberships, the ranks within each bin are
+uniformly permuted independently. The counts up to every endpoint
+in $[p,p+Ms]$ differ from $N$ times that endpoint by at most
+$2Nh$ with probability $1-o(1)$: each variance is $O(N^2\sigma^2)$
+and we choose the number of bins tending to infinity slowly enough
+that it is $o((h/\sigma)^2)$ and $o(s/h)$. At most a tight number
+of records is involved and their edges are disjoint with high
+probability by the label approximation and (iii). Therefore we can
+replace their ranks by independent uniform integers in the
+corresponding deterministic bins, cut at the floors of $N$ times
+the endpoints. For at most $k$ records the cost is
+$O_{k,r}((Nh+1)/(N\beta))$ by the change of endpoints and the
+collision bound for sampling with replacement. This comparison
+conditions only on memberships, without imposing any further
+event involving the within-bin order.
+
+With probability $1-o(1)$ these retained records give correct
+rank records at $m$: the initial sets of isolates agree, and no
+record label lies in $[p-h,p+h]$ with high probability by the
+label approximation and $h=o(s),h=o(p)$. The orders of completions
+are the actual orders of labels. Apply the deterministic bin
+kernel also to the binned reference process, defining it
+arbitrarily on invalid inputs. Conditional on a final bin the
+exponential density varies by a factor at most $e^{\beta/s}$.
+Thus replacing its uniform integer by the rounded reference
+time costs $O(\beta/s+1/(N\beta))$ per record, allowing for the
+two partial rank cells. The early ranks are already uniform up to
+$m$. Let $N$ and then $M$ tend to infinity. This proves the rank
+comparison. If no later births occur, the records determine
+the entire subsequent process, as asserted.
+\end{proof}

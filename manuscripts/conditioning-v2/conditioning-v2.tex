@@ -1,0 +1,1009 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{22,58,84}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Conditioning a random subset on its number of isolated points}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Conditioning on the number of isolated points}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\grid}{[n]^2}
+\newcommand{\C}{\mathcal C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\ud}{\,{\rm d}}
+\newcommand{\err}{\mathcal E}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft for independent verification, revision 2}\par}
+\vspace{1em}
+{\noindent\LARGE\bfseries\color{ink}Conditioning a random subset on its number\\of isolated points\par}
+\begin{abstract}
+Select $m$ sites uniformly from a finite hypergraph. A selected
+site is isolated if it belongs to no fully selected edge.
+How can one sample conditionally on having no isolated sites
+when that event is exponentially unlikely? We give conditions
+under which one can delete the isolates and fill the vacancies
+uniformly in one pass. The output approximates the full conditional
+sample in total variation. We also obtain relative Poisson
+probabilities and a sampler for prescribed isolation counts.
+A common coupling of the exact conditional laws changes one site per
+step with high probability. On the grid this also identifies the change
+in the optimum under a penalty for isolation. Applications include
+collinear triples on a square grid, Steiner
+triple systems and three-term arithmetic progressions. For exactly $n$
+points on an $n\times n$ grid, the zero-count event has probability
+$\exp(-n^{1-6/\pi^2+o(1)})$. We compare the total weight of
+compatible insertions with the probability of each covered part.
+\end{abstract}
+
+\section{The sampling problem}
+
+Fix a family of nonempty forbidden sets on $N$ sites. Use
+$S_j$ for the first $j$ sites in a uniform random permutation.
+For a set $S$ let $\X(S)$ consist of the sites of $S$ lying in
+no forbidden set contained in $S$. Write
+\[
+ I(S)=|\X(S)|,\quad C(S)=S\setminus\X(S),\quad
+ \V(S)=\{x\notin S:x\in\X(S\cup\{x\})\},\quad U(S)=|\V(S)|.
+\]
+Call $C(S)$ the covered part. Write $I_j=I(S_j)$ and
+$\Q_j=\law(S_j\mid I_j=0)$ when defined.
+In the grid application the forbidden sets are the collinear
+triples. A sample with no isolates can contain many such triples.
+
+\paragraph{Two sampling rules.}
+The first rule takes an ordinary uniform sample of size $m$.
+If it has $k$ isolates, remove all of them and add a uniform
+$k$-subset of the complement of the covered part. One may also
+use the next $k$ sites in the permutation, excluding
+the removed sites, at a small additional cost.
+The second rule targets a prescribed count $k$. Apply the first
+rule at size $m-k$ to obtain $T$, then add $k$ distinct sites
+uniformly from $\V(T)$. Choose without testing for interactions.
+Report failure on an impossible operation or an invalid output,
+with no retry.
+
+\begin{theorem}[Square grid]\label{gridresult}
+Let $N=n^2$, $p=m/N=c/n$ with $c$ in a compact subinterval
+of $(0,\infty)$, $A=6/\pi^2$, and
+\[
+ 0<a<1/2,\qquad Ac^2\ge 1-a .
+\]
+Let $\mu$ be the exact expected isolate count for independent
+sampling at rate $p$, and assume $\mu$ is bounded away from zero.
+Then $\mu=O(n^a)$. Uniformly for integers $0\le k\le B\mu$
+with any fixed $B>0$,
+\begin{equation}\label{relative}
+ \Pr(I_m=k)=(1+o(1))e^{-\mu}\frac{\mu^k}{k!}.
+\end{equation}
+The first rule gives $\Q_m$ up to $o(1)$ in total variation.
+The second gives $\law(S_m\mid I_m=k)$ with the same accuracy,
+including the identities of the isolates if the new points are
+reported as such. Moreover
+\begin{equation}\label{conditional}
+ \TV\big(\law(C(S_m)\mid I_m=k),\Q_{m-k}\big)=o(1).
+\end{equation}
+In independent sampling \eqref{relative} also holds for the
+isolate count. Simply deleting the isolates then gives the
+independent sample conditioned on no isolates up to $o(1)$ in
+total variation.
+\end{theorem}
+
+In particular one may take exactly $m=n$. Then
+$\mu=n^{1-6/\pi^2+o(1)}$ and
+$\Pr(I_n=0)=\exp(-n^{1-6/\pi^2+o(1)})$.
+Rejection from uniform samples would have expected cost
+$(1+o(1))e^\mu$ trials. The one-pass sampler does not need
+to compute $\mu$. The distinction between $m$ and
+$m-k$ in \eqref{conditional} is necessary. The laws of the
+covered part and a sample of size $m$ are supported on different
+sizes when $k>0$.
+
+\paragraph{Scope and antecedents.}
+For context on rare probabilities and concentration see
+Janson and Warnke \cite{JW} and Warnke \cite{W}.
+Liu and Xia \cite{LX} study relative errors for Poisson right
+tails. Here we track individual masses down to zero together
+with the law of the underlying set.
+Isolation uses a presence constraint and several absence
+constraints. In particular it need not be monotone under addition.
+The free-point insertion identity and the single-site line
+decomposition also occur in the related working draft
+\emph{Boundary isolation and anti-concentration in the random
+no-three-in-line problem}. The independent-sampling deletion
+argument at bounded mean is shared with \emph{The $H$-space
+throughout the random graph process}. We give the arguments here.
+The main issues are relative error at rare counts, conditioning
+with a fixed sample size, and the deviation estimates needed for
+the two sampling rules. Proposition~\ref{barrier} shows why a
+sample-size restriction survives even for highly concentrated
+insertion counts.
+
+\section{A criterion for forbidden sets of bounded size}
+
+Let $S$ be an independent sample at rate $p=m/N$, $w=p/(1-p)$.
+The following quantities are evaluated on arbitrary sets $D$.
+Put $B(D)=wU(D)$. For a forbidden set $e$ put $F_e=e\setminus D$.
+Keep the indices $e$ for which $F_e\subseteq\V(D)$ and $|F_e|\ge2$.
+These are the possible conflicts between individually available
+sites. We count repeated residual sets with multiplicity. Put
+\[
+ d_x(D)=w+\sum_{e\ {\rm kept}:\,x\in F_e} w^{|F_e|-1},
+ \qquad d(D)=\max_{x\in\V(D)} d_x(D),
+\]
+with empty maximum $w$. For a parameter $\mu\ge\mu_0>0$ put
+\[
+ E(D)=|B(D)-\mu|+\mu d(D),\quad
+ L=\log N,\quad h_0=\lceil L^2\rceil,\quad H=\lceil(\mu+1)L^3\rceil.
+\]
+We use a range of deviations. In particular the allowed error
+at the largest deviation can be much larger than one.
+
+\begin{theorem}[Conditioning criterion]\label{general}
+Assume bounded forbidden-set size, $p=o(1)$, $H^2=o(m)$, and
+$\epsilon>0$ with $\epsilon L^4=o(1)$. Suppose the ordinary
+independent sample satisfies
+\begin{equation}\label{tail}
+ \Pr(E(S)>\epsilon h)\le e^{-h}\qquad(h_0\le h\le H,\ h\text{ integral}).
+\end{equation}
+All distributional and sampling conclusions of
+Theorem~\ref{gridresult} hold. The fixed-size conclusions also hold
+at each size $m+O(\mu)$ with the same parameter $\mu$.
+Even starting the first rule at a prescribed count $k\le B\mu$
+gives $\Q_m$ up to $o(1)$ in total variation.
+\end{theorem}
+
+\subsection{The law within a covered part}
+
+Write $q(D)=\Pr(S=D)$. Each possible covered part $D$ satisfies
+$C(D)=D$. Given this part, the additional sites form a subset
+$X$ of $\V(D)$ containing none of the kept $F_e$. Call such a
+choice compatible, and write $a_i(D)$ for the number of choices
+of size $i$. Indeed, absence of new forbidden sets is necessary
+and sufficient since all old covered sites remain covered. Thus
+\begin{equation}\label{density}
+ \Pr(C(S)=D,I(S)=i)=q(D)w^i a_i(D),\qquad
+ \Pr(C(S)=D)=q(D)Z_D,\quad Z_D=\sum_i w^i a_i(D).
+\end{equation}
+The conditional law of $X$ is independent sampling on $\V(D)$
+at rate $p$, conditioned on compatibility.
+
+If $E(D)\le\epsilon H$, then $B(D)=(1+o(1))\mu$, $d(D)=o(1)$.
+Uniformly on these sets, with constants depending on the rank,
+\begin{equation}\label{part}
+ B(D)-O(B(D)d(D))\le\log Z_D\le B(D).
+\end{equation}
+In fact $Z_D=(1+w)^{U(D)}$ times the compatibility probability.
+Avoiding each conflict is decreasing, so by product association
+the probability is at least $\prod_e(1-p^{|F_e|})$ over kept indices.
+Use $\sum_e w^{|F_e|}\le B(D)d(D)$ and $\log(1+w)=w+O(w^2)$.
+Product association follows by induction on the bits using
+conditional covariance.
+
+\paragraph{Persistence under insertion.}
+Given $C(S)=D$ in the same range, every $x\in\V(D)$ fails to
+belong to $\V(S)$ with probability at most $d_x(D)$. Indeed
+either $x$ was selected or all other members of one of its
+conflicts were selected. These increasing events are no more
+likely after conditioning on compatibility, by association.
+Consequently
+\[
+ \E[B(D)-B(S)\mid C(S)=D]\le B(D)d(D).
+\]
+Moreover, with conditional probability $1-o(1)$,
+$d(S)\ge d(D)/2$. Choose a maximizing $x$ if one exists.
+Each summand for $x$ survives unchanged if all sites of its
+residual set stay available, and the constant term survives
+if $x$ stays available. The expected lost weight is
+$O(d(D)^2)$ by the rank bound. Markov's inequality proves the
+claim, including the case of an empty maximum by convention.
+With probability at least $1/2$ we therefore have simultaneously
+$d(S)\ge d(D)/2$ and $B(D)-B(S)\le4B(D)d(D)$.
+Thus for an absolute constant $K$ (say $32$),
+\begin{equation}\label{persist}
+ \Pr(K\epsilon h<E(C(S))\le\epsilon H)
+ \le 2e^{-h},\qquad h_0\le h\le H .
+\end{equation}
+Indeed on the simultaneous event $E(D)\le K E(S)$.
+This step keeps the deviation estimate on the ordinary sample
+even though the probability of no isolates can be exponentially small.
+
+\subsection{Relative errors on rare counts}
+
+Write $\pi_i=e^{-\mu}\mu^i/i!$, $b_j=\Pr(I_j=0)$ and
+$P_{j,i}(D)=\Pr(C(S_j)=D,I_j=i)$. For each fixed $A_0>0$,
+uniformly for $i\le A_0\mu$, $|j-m|\le A_0\mu$, we will show
+\begin{equation}\label{compare}
+ P_{j+i,i}=(1+o(1))\frac{\mu^i}{i!}P_{j,0}
+                  +o_{\ell^1}(\pi_i).
+\end{equation}
+Here the multiplier error may vary by atom but is uniformly small.
+The independent version replaces the two measures by
+$\Pr(C(S)\in\cdot,I(S)=i)$ and $\Pr(C(S)\in\cdot,I(S)=0)$.
+
+Call $D$ good if $E(D)\le K\epsilon h_0=o(1)$.
+On good sets
+\begin{equation}\label{count}
+ w^i a_i(D)=(1+o(1))\mu^i/i!.
+\end{equation}
+Indeed $i^2/U(D)=O_{A_0}(\mu w)=o(1)$ and
+$(B(D)/\mu)^i=1+o(1)$. A uniform $i$-subset of $\V(D)$ contains
+a given conflict of size $t$ with probability at most
+$(i/U(D))^t$. Summation costs $O_{A_0}(B(D)d(D))=o(1)$ by
+bounded rank. In \eqref{density}, conditioning on the respective
+sizes $j+i$ and $j$ only introduces the ratio of two binomial
+masses, equal to $1+o(1)$ since $H^2=o(m)$.
+Both masses are $\asymp m^{-1/2}$ by Stirling's formula.
+
+We bound the exceptional mass in \eqref{compare} on both sides
+after division by $\pi_i$. For the independent version we sum
+over all sizes. For fixed sizes an extra factor $O(\sqrt m)$
+suffices. On $E(D)>\epsilon H$ use $a_i(D)\le N^i$, $w\le1$,
+$\pi_i\ge e^{-C_{A_0}\mu}$ and \eqref{tail} applied to $S=D$.
+The resulting bound is $O(\sqrt m)\exp(-H+O_{A_0}(\mu L))$.
+On $K\epsilon h_0<E(D)\le\epsilon H$, use
+$w^i a_i(D)\le B(D)^i/i!$ and \eqref{part}. The two normalized
+masses per set are bounded, before size conditioning, by
+\[
+        q(D) Z_D \exp(C_{A_0} E(D)).
+\]
+Using \eqref{persist} on successive intervals
+$(K\epsilon h,K\epsilon(h+1)]$ bounds the total by
+$O(\sqrt m)\sum_{h\ge h_0}2e^{-h/2}$.
+Both bounds vanish faster than every inverse power of $N$.
+In particular the mass under $P_{j,0}$ outside the good sets
+is $e^{-\mu}o(N^{-c})$ for every fixed $c>0$.
+This proves \eqref{compare}.
+
+\subsection{Normalization and filling}
+
+For $j=m+O(\mu)$, deleting one marked isolate gives the exact
+identity
+\[
+ \E I_j=\frac{j}{N-j+1}\E U(S_{j-1})=(1+o(1))\mu .
+\]
+For the estimate condition \eqref{tail} at $h_0$ on size $j-1$,
+using $B\le N$ and $j/(N-j+1)=(1+o(1))w$.
+Independently $\E I(S)=\E B(S)=(1+o(1))\mu$ by the same
+deletion identity with product weights.
+
+In one permutation, for $j=m+O(\mu)$ and $0\le l=O(\mu)$,
+\begin{equation}\label{stay}
+ \Pr(I_j=\cdots=I_{j+l}=0)
+       \ge(1-o(1))b_j-o(e^{-\mu}).
+\end{equation}
+On a good initial set the available sites only decrease along
+extensions. The probability of hitting any of them in the next
+$l$ positions is at most $l U(S_j)/(N-j)=O(\mu^2/m)=o(1)$.
+Use the exceptional bound just proved for the remaining sets.
+
+We claim
+\begin{equation}\label{base}
+ b_j=(1+o(1))e^{-\mu}\qquad (j=m+O(\mu)).
+\end{equation}
+Fix a large constant $A_0$ and $t=\lfloor A_0\mu\rfloor$.
+Sum \eqref{compare} at total size $j+t$ for $0\le i\le t$,
+enlarging the fixed window constant as needed. Each $b_{j+t-i}$
+is at least $(1-o(1))b_j-o(e^{-\mu})$ by \eqref{stay}.
+Thus $1\ge (1-o(1))e^\mu b_j\sum_{i\le t}\pi_i-o(1)$.
+At size $j$, $b_{j-i}\le (1+o(1))b_j+o(e^{-\mu})$ by the same
+argument. Summing now gives
+$1-(1+o(1))/A_0\le(1+o(1))e^\mu b_j+o(1)$
+by Markov's inequality. Since $\sum_{i\le t}\pi_i\ge1-1/A_0$,
+letting $A_0$ increase proves \eqref{base}. The independent
+case follows from the same sums without any changes of size.
+
+Together with \eqref{compare} this proves \eqref{relative} and
+\eqref{conditional}. For independent sampling the covered part
+given count $i$ is within $o(1)$ of the independent zero-count
+law. Mixing and using the mean bound gives the deletion conclusion.
+In a common permutation the events $I_{m-k}=0$ and $I_m=0$ differ
+on probability $o(e^{-\mu})$ by \eqref{stay} and \eqref{base}.
+Thus adding $k$ uniformly from the complement to a draw from
+$\Q_{m-k}$ gives $\Q_m$ up to $o(1)$ in total variation.
+This proves the first rule using \eqref{conditional} and the
+mean bound. Excluding the removed sites costs at most
+$k^2/(N-m+k)=o(1)$ by coupling for $k=O(\mu)$.
+For the second rule start at size $m-k$. Under $\Q_{m-k}$
+the covered part is good with high probability, so by the proof
+of \eqref{count} a uniform $k$-subset of its available sites is
+compatible with high probability. Conditional on compatibility
+it is uniform among valid choices, just as in \eqref{density}.
+This proves the assertion including the identities and completes
+the proof of Theorem~\ref{general}. \hfill$\square$
+
+\section{Verifying the criterion in triple systems}
+
+All bits are independent with parameter $p$. We write $\|X\|_q$
+for $(\E|X|^q)^{1/q}$. We need a bound involving the sum of
+squared changes, as the largest individual change can be atypical
+of most sites.
+
+\begin{lemma}\label{moment}
+For a function $F$ of the bits let $\Delta_y$ be the absolute
+difference when bit $y$ is forced to one or zero. Put
+$V=p\sum_y\Delta_y^2$, $J=\max_y\Delta_y$. For integers $q\ge2$,
+\[
+ \|F-\E F\|_q\le C\left(\sqrt q\,\|\sqrt V\|_q+q\|J\|_q\right).
+\]
+\end{lemma}
+\begin{proof}
+We include the argument from the power entropy method of
+Boucheron, Bousquet, Lugosi and Massart \cite{BBLM} in the form
+needed here. For $\phi(t)=t^\alpha$ with $1<\alpha\le2$, the
+functional $\E\phi(Z)-\phi(\E Z)$ is convex on nonnegative
+random variables. Indeed for positive variables its second
+variation is nonnegative by Cauchy--Schwarz and concavity of
+$1/\phi''$, then use continuity. By conditioning on one bit and
+applying convexity to the remaining functional, induction bounds
+it by the sum of the expected one-bit functionals.
+On two values $u\ge v$ the latter is at most
+$p(1-p)(u-v)(\phi'(u)-\phi'(v))$ by the tangent inequality.
+
+Use $X=(F-\E F)_+$ or $X=(\E F-F)_+$, $s_q=\|X\|_q$,
+$Z=X^{q-1}$ and $\alpha=q/(q-1)$. The difference in the two
+values of $X$ is at most $\Delta_y$, and both values are at
+most $X+J$ at either realization. Thus for $q\ge3$,
+\[
+ s_q^q-s_{q-1}^q\le q\E[(X+J)^{q-2}V]
+       \le q(s_q+\|J\|_q)^{q-2}\|\sqrt V\|_q^2.
+\]
+For $q=2$ ordinary variance tensorization gives $s_2^2\le\E V$.
+Induct on $q$ with the claimed bound for $s_q$. If it fails for
+a large constant, $s_{q-1}/s_q\le\sqrt{1-1/q}$ by induction
+and $\|J\|_q/s_q\le1/q$. Hence
+$(1-e^{-1/2})s_q^2\le \mathrm e q\|\sqrt V\|_q^2$, a contradiction.
+Add the two one-sided bounds.
+\end{proof}
+
+Let $A_x$ mean that no pair completing a triple through $x$
+is present, ignoring the bit at $x$. Let $W_{xy}$ be the number
+of completions of the pair $x,y$, with zero diagonal. Define
+\[
+ r_{yx}=\ind\{x\ne y,\ \exists z\in S:\{x,y,z\}
+     \text{ is a triple}\},\qquad R_y=\sum_x r_{yx},\qquad
+ L_y=\sum_x r_{yx}\ind_{A_x(S\setminus\{y\})}.
+\]
+Here $A_x(T)$ denotes the test on configuration $T$.
+For $F=U$ one has $\Delta_y\le1+L_y$. Also put
+$T_y=\sum_x W_{yx}\ind_{A_x(S)}$. Then
+\begin{equation}\label{conflict}
+ d(S)\le w+\kappa w\max_y L_y+w^2\max_y T_y.
+\end{equation}
+Here $\kappa$ bounds the number of present completions of any
+pair of available sites. Residual pairs give the middle term and
+residual triples give the last one. In the grid $\kappa=1$ since
+two present completions would make both sites unavailable.
+In the second application $\kappa$ is bounded by a constant.
+For example, with edges $123,124$ and sample $\{3,4\}$,
+$w=1/8$ gives $d=3/8$ while incorrectly substituting one for
+$\kappa$ gives $5/16$. Alternatively one may define $d$ throughout
+Section~2 using distinct residual sets only. Surviving distinct
+sets stay distinct, so the same proof works and the middle
+term then needs no multiplicity factor.
+
+\begin{lemma}\label{thin}
+Let $q$ be even, $q\ge\log N$, $pq=o(1)$. Suppose
+\[
+ \Pr(\bigcap_{x\in F} A_x)\le u^{|F|}
+       \qquad(1\le |F|\le q),\qquad 0<u\le1 .
+\]
+Then, with $\|\cdot\|_2$ inside an expectation denoting the
+Euclidean norm of a vector,
+\begin{align*}
+ \big\|\|L\|_2\big\|_q &\le C\left(u\big\|\|R\|_2\big\|_q+q\sqrt N\right),\\
+ \|\max_y L_y\|_q &\le C\left(u\max_y\|R_y\|_q+q\right),\\
+ \|\max_y T_y\|_q &\le C\left(u\max_y\sum_x W_{yx}+q\max_{x,y}W_{yx}\right).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Introduce independent Bernoulli marks $\xi_x$ of mean $u$,
+independent also of the sample. Expand $(\sum_y L_y^2)^{q/2}$.
+In each monomial let $F$ be the distinct tested sites $x$ and
+$Y$ the distinct indices $y$. The product of the $r$ factors
+is increasing and the joint test is decreasing. By association
+the expectation separates as an upper bound. Forcing all of $Y$
+absent in the joint test can only enlarge its probability, to at
+most $(1-p)^{-|Y|}u^{|F|}\le2u^{|F|}$. Thus we may replace every
+test at $x$ by the \emph{same} mark $\xi_x$ throughout the
+expansion, paying a single factor two on the moment. This also
+works for individual $q$th powers of $L_y$ and $T_y$.
+
+For fixed nonnegative weights $a_x$ the marked sum has $q$-norm
+at most $C(u\sum a_x+q\max a_x)$. Divide by the largest weight
+and take the exponential moment at one, bounded by
+$\exp((\mathrm e-1)u\sum a_x/\max a_x)$. Integration of the
+resulting exponential tail beyond its shift gives the bound.
+Condition on $S$ and apply this to each row. For the first
+assertion use the triangle inequality in $L^{q/2}$ over the
+squared rows before averaging over $S$. For maxima use
+$N^{1/q}\le\mathrm e$.
+\end{proof}
+
+\begin{lemma}\label{square}
+Put $D_1=\max_y\sum_x W_{yx}$ and $D_2=\max_y\sum_x W_{yx}^2$.
+For even $q\ge2$,
+\[
+ \big\|\|R\|_2\big\|_q^2\le
+ C\left(Np^2D_1^2+pND_2+qpD_1^2+q^2D_2\right).
+\]
+\end{lemma}
+\begin{proof}
+Pointwise $\|R\|_2^2\le\sum_{i,j} K_{ij}\ind_{\{i,j\}\subseteq S}$
+where $K=W^\top W$. The maximum entry is at most $D_2$ and each
+row sum at most $D_1^2$ by symmetry. Expand the power $q/2$
+one pair at a time. Given the indices seen in a term so far,
+at most $q$ in number, each new distinct index costs a factor
+$p$. Two new distinct indices cost in total at most $Np^2D_1^2$,
+one new diagonal pair costs at most $pND_2$, one old and one
+new index at most $2qpD_1^2$, and two old indices at most
+$q^2D_2$. Iterate and take the $2/q$ power.
+\end{proof}
+
+We use a simple estimate for pair avoidance. If $J$ is a simple
+graph on sites, with degrees $d_z$, then
+\begin{equation}\label{janson}
+ (1-p^2)^{|J|}\le\Pr(S\text{ spans no edge of }J)
+ \le \exp\left(-p^2|J|+p^3\sum_z\binom{d_z}2\right),
+\end{equation}
+where $|J|$ counts edges. The lower bound is product association.
+For the upper bound test the edges in order. Given success on
+earlier disjoint edges, the current occurrence still has probability
+$p^2$ and its intersection with each adjacent earlier occurrence
+has probability at most $p^3$ by association. Subtract these
+intersection probabilities and condition also on avoiding the
+adjacent edges, dividing by a probability at most one.
+Multiplication of the avoidance bounds gives \eqref{janson}.
+Association follows by induction on the independent bits.
+
+\section{Square grids}
+
+\subsection{Counting pairs on short rays}
+
+Locally in this subsection put $L=\log n$ and $\rho=Ac^2$. At $x\in\grid$ each other site
+has the form $x+jv$, $j\ge1$, for an oriented primitive integer
+vector $v$. Its height is $\|v\|_\infty$. A ray of height $l$
+contains at most $n/l$ other sites and there are $O(l)$ such
+directions.
+
+\begin{lemma}\label{ray}
+Uniformly over $x$ and integers $1\le H\le n$, the number of
+unordered pairs on the same ray from $x$ of height at least $H$ is
+\[
+             A n^2\log(n/H)+O(n^2).
+\]
+\end{lemma}
+\begin{proof}
+For a displacement $z-x\ne0$ put $g=\gcd(|z_1-x_1|,|z_2-x_2|)$.
+It accounts for $g-1$ nearer sites on its ray. Sum first the
+truncated weight $\sum_{d\mid g,\,d\le n/H}\varphi(d)$,
+where $\varphi$ is Euler's totient. Counting congruent sites gives
+\[
+ \sum_{d\le n/H}\varphi(d)
+       \left(n^2/d^2+O(n/d+1)\right)
+       = A n^2\log(n/H)+O(n^2).
+\]
+Here $\sum_{d\le M}\varphi(d)/d^2=A\log M+O(1)$ follows by
+inserting $\varphi(d)/d=\sum_{l\mid d}\mu_{\rm Mob}(l)/l$,
+using the harmonic sum and $\sum_l\mu_{\rm Mob}(l)/l^2=6/\pi^2$.
+On the retained rays $g\le n/H$, so the weight is exactly $g$.
+For a discarded ray of height $l<H$ the total truncated weight
+is at most $\sum_{d\le n/H}\varphi(d)n/(ld)=O(n^2/(lH))$.
+Summing over discarded directions costs $O(n^2)$, as does
+subtracting one per retained site.
+\end{proof}
+
+For one centre $x$, let $D_x$ count all collinear pairs through
+$x$, including those on opposite rays. Distinct lines through
+$x$ contribute independent constraints. For a line with $s$
+other sites its log avoidance probability is
+\[
+ s\log(1-p)+\log(1+sp/(1-p))
+               =-\binom{s}{2}p^2+O(s^3p^3).
+\]
+This follows by Taylor expansion with bounded third derivative
+after division by $s^3$, as $p=O(1/n)$. The sum of $s^3$ is
+$O(n^3)$ by the height count. Hence
+$\log\Pr(A_x)=-p^2D_x+O(1)$ and
+$\Pr(A_x)\lesssim n^{-\rho}$ by Lemma~\ref{ray} with $H=1$.
+If $x$ lies within $n/L^2$ of the lower side, opposite-ray pairs
+contribute only $O(n^2)$. Indeed the horizontal line costs $O(n^2)$,
+and at height $l$ each nonhorizontal direction costs at most
+$(n/l)n/(L^2|v_2|)$. The sum of $1/|v_2|$ at that height is
+$O(\log(2l))$. This proves
+\begin{equation}\label{mean}
+ n^{1-\rho}/L^2\lesssim \mu=p\sum_x\Pr(A_x)
+                           \lesssim n^{1-\rho}.
+\end{equation}
+
+\subsection{Many tests and a range of deviations}
+
+In Theorem~\ref{general} take $h_0\le h\le H$ and $q=2h$.
+Thus $q\le n^a(\log n)^{O(1)}$ by \eqref{mean}.
+For $t\le q$ distinct centres retain only pairs on the same
+ray of height at least $q$ and discard lines through a second
+centre. This deletion costs $O(q(n/q)^2)$ pairs per centre.
+The remaining pair graphs have disjoint edge sets since a common
+pair would determine a shared line. For their union $J$,
+\[
+ |J|\ge t(A n^2\log(n/q)-O(n^2)),\qquad
+ \sum_z d_J(z)^2=O(t^2n^3/q)=O(tn^3).
+\]
+For the latter use Cauchy--Schwarz over centres and sum
+$O(l)(n/l)^3$ over heights $l\ge q$ at one centre.
+By \eqref{janson} the hypothesis of Lemma~\ref{thin} holds with
+$u=C(q/n)^{1-a}$. This applies also to collinear centres.
+
+The same height count gives $D_1=O(n^2\log n)$,
+$D_2=O(n^3)$ and $\max W_{xy}\le n$. By Lemma~\ref{square},
+$\big\|\|R\|_2\big\|_q=O(n^2\log n)$ since $q^2=o(n)$.
+For an individual $R_y$, lines of height below $\sqrt q$ through
+$y$ account for at most $O(n\sqrt q)$ distinct sites regardless
+of occupancy. Higher lines contribute at most
+$\sum_{z\in S} W_{yz}\ind\{\text{height of }yz\ge\sqrt q\}$
+with the diagonal omitted. The weights are $O(n/\sqrt q)$ and
+the mean is $O(n\log n)$. The exponential moment argument of
+Lemma~\ref{thin} gives $\max_y\|R_y\|_q=O(n\sqrt q)$.
+
+Put $F=B(S)=wU(S)$. Then $\E F=\mu$ by deletion.
+Lemmas~\ref{thin} and \ref{square} and \eqref{conflict} give
+\begin{align*}
+ \|\sqrt V\|_q &\lesssim w\sqrt p\left(u n^2\log n+qn\right)
+              \lesssim n^{a-1/2}q^{1-a}\log n,\\
+ \|J_{\rm max}\|_q &\lesssim w(1+un\sqrt q+q)
+              \lesssim n^{a-1}q^{3/2-a},\\
+ \|\mu d(S)\|_q &\lesssim n^{2a-1}q^{3/2-a}\log n ,
+\end{align*}
+where $V,J_{\rm max}$ are the variance proxy and maximum change
+in Lemma~\ref{moment}. Consequently
+\begin{equation}\label{budget}
+ \frac{\|E(S)\|_q}{q}\lesssim
+ \log n\left(n^{a-1/2}q^{1/2-a}
+      + n^{a-1}q^{3/2-a}+n^{2a-1}q^{1/2-a}\right).
+\end{equation}
+At $q\le n^{a+o(1)}$ the three exponents of $n$ are at most
+\[
+ -(1/2-a)(1-a),\qquad -(1/2-a)(2-a),\qquad
+ -(1/2-a)(2-a)
+\]
+up to $o(1)$. They are strictly negative. Thus \eqref{tail}
+holds by Markov's inequality with $\epsilon=n^{-\gamma}$
+for some $\gamma>0$. Also $H^2=o(m)$. This proves
+Theorem~\ref{gridresult} by Theorem~\ref{general}.
+The use of the sum of squared changes in the first term of
+\eqref{budget} is important. Substituting the maximum change at
+every site would lose a factor of order $\sqrt q$ up to logarithms.
+
+\section{Dense regular triple systems}
+
+For a site $x$ let $J_x$ be the graph of pairs completing a triple
+with $x$. We allow nonlinear systems, but control repeated pairs
+of links at distinct sites.
+
+\begin{theorem}\label{regular}
+Consider a sequence of simple $d$-regular triple systems on $N$
+sites, with $d\asymp N$. Suppose that the maximum number of
+triples through a pair is bounded and that
+$|J_x\cap J_y|=O(1)$ uniformly for distinct $x,y$, counting common
+edges. Set $p=m/N\asymp\sqrt{(\log N)/N}$.
+For fixed $0<a<1/2$ assume
+\[
+          \mu_0\le \lambda=m\exp(-dp^2)\le m^a
+\]
+for a constant $\mu_0>0$. All conclusions of
+Theorem~\ref{gridresult} about the two samples and the two rules
+hold with $\lambda$ in place of $\mu$.
+\end{theorem}
+\begin{proof}
+Each $J_x$ has bounded maximum degree. By \eqref{janson},
+$\log\Pr(A_x)=-dp^2+O(dp^3)$, so
+$\mu=\E B_*=\lambda+O(\lambda dp^3)=\lambda+o(1)$.
+Use $q=2h$ in the range of \eqref{tail}, so $q\le m^{a+o(1)}$.
+The union of $t\le q$ link graphs has at least $td-O(t^2)$
+edges and maximum degree $O(t)$. Its sum of squared degrees is
+$O(t^2d)$. Another application of \eqref{janson} gives
+\[
+ \Pr\left(\bigcap_{x\in F}A_x\right)
+ \le \exp\{-tdp^2+O(t^2p^2+t^2dp^3)\}\le(C\lambda/m)^t
+ \qquad(|F|=t)
+\]
+since $qdp^3=o(1)$. Also $R_y\le C|S|$ and $\||S|\|_q=O(m)$.
+Lemma~\ref{thin} gives $\|\max L_y\|_q=O(\lambda+q)$ and
+$\|\max T_y\|_q=O(N\lambda/m+q)$. For $F=B(S)$, Lemma~\ref{moment}
+and \eqref{conflict} imply
+\[
+ \frac{\|E(S)\|_q}{q}\lesssim
+ w(\lambda+q)(\sqrt{m/q}+1)
+  +\frac{\mu}{q}\left(w(1+\lambda+q)+w^2(N\lambda/m+q)\right).
+\]
+Here $w=O((\log N)/m)$, $\mu=\lambda+o(1)$ and $\lambda\le m^a$.
+The right side is $O(m^{a-1/2+o(1)}+m^{2a-1+o(1)})$.
+Thus \eqref{tail} holds with polynomially small $\epsilon$
+and $H^2=o(m)$. Apply Theorem~\ref{general}. Replacing $\mu$
+by $\lambda$ in the Poisson mass costs a factor $1+o(1)$
+uniformly when $k=O(\lambda)$.
+\end{proof}
+
+\paragraph{Two examples.}
+In every Steiner triple system $d=(N-1)/2$, each pair has
+one completion and the links of distinct sites have no common
+edge. For the nonconstant three-term progressions in a cyclic
+group of prime order $N>3$, a pair $u,v$ has three distinct
+completions $(u+v)/2,2u-v,2v-u$. Thus $d=3(N-1)/2$.
+For a common link edge at $x,y$, assign two distinct forms from
+this list to $x,y$. Their coefficient rows are independent
+modulo $N$ since their entries sum to one and the rows are
+distinct. Each of the six assignments determines at most one
+ordered pair $u,v$. This proves the required uniform bound.
+
+\section{What the conditioned sample retains}
+
+Let $M(S)$ be the largest size of a subset of $S$ containing no
+forbidden set, and $\mathcal O(S)$ the collection of all maximizers.
+Every isolate belongs to every maximizer. Thus, deterministically,
+\[
+ M(S)-I(S)=M(C(S)),\qquad
+ \{A\setminus\X(S):A\in\mathcal O(S)\}=\mathcal O(C(S)).
+\]
+The map is a bijection of maximizer families for each sample.
+
+\begin{corollary}\label{optimal}
+Under Theorem~\ref{general}, given $I_m=k$, the joint law of the
+optimum minus $k$ and the full family of maximizers with their
+isolates removed is within $o(1)$ in total variation of the
+optimum and full family under $\Q_{m-k}$, uniformly for
+$k\le B\mu$. The conclusion applies also to the number of
+maximizers and the matrix of their pairwise intersection sizes
+after subtracting $k$ from each entry, up to simultaneous relabelling.
+\end{corollary}
+\begin{proof}
+Apply the deterministic mapping to \eqref{conditional}.
+\end{proof}
+
+\section{One coupling for all prescribed counts}\label{pathsec}
+
+Even uniform marginal approximations need not survive a union
+bound over a growing number of levels. We construct one event of
+high probability on which the samples at all levels are related
+by single exchanges. Each marginal in the existence statement
+is exact.
+
+\begin{theorem}\label{path}
+Under Theorem~\ref{general}, let $b=\lfloor B\mu\rfloor$ for any
+fixed $B>0$. There is a coupling
+\[
+ S^{(k)}\sim\law(S_m\mid I_m=k),\qquad 0\le k\le b,
+\]
+such that with probability $1-o(1)$, simultaneously for all $k$,
+\[
+ S^{(k)}=T_{m-k}\cup\{x_1,\ldots,x_k\},\quad
+ C(S^{(k)})=T_{m-k},\quad \X(S^{(k)})=\{x_1,\ldots,x_k\},
+\]
+where $T_j$ are prefixes of an ordering of $S^{(0)}$ and the
+$x_i$ are distinct sites outside $S^{(0)}$.
+In particular $M(S^{(k+1)})-M(S^{(k)})$ is zero or one on
+this event. In the grid of Theorem~\ref{gridresult},
+\begin{equation}\label{gain}
+ \frac{1}{\mu}\max_{0\le k\le b}
+        \left|M(S^{(k)})-M(S^{(0)})-k\right|
+            \ \longrightarrow\ 0\qquad\text{in probability}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Draw $T_m\sim\Q_m$ and order it uniformly to obtain prefixes $T_j$.
+Draw $x_1,\ldots,x_b$ uniformly without replacement from $\V(T_m)$.
+Consider the following good event:
+\begin{enumerate}
+\item all prefixes from $m-b$ to $m$ are isolate-free,
+\item all $b$ new sites remain isolated in their union with $T_m$,
+\item $E(T_m)\le K\epsilon h_0$.
+\end{enumerate}
+Insufficient choices count as failure. The first assertion holds
+with probability $1-o(1)$ by the all-steps version of
+\eqref{stay} starting at $m-b$, divided by $b_m$ using
+\eqref{base}. The second holds with the same probability by
+the compatibility calculation in \eqref{count} applied at
+size $m+b$ and count $b$, and the third by the exceptional
+mass bound in Section~2 and \eqref{base}.
+On this common event the displayed decompositions hold with
+$S^{(k)}$ given by the proposed unions. The reason is that
+removing sites cannot create a forbidden set through a new site.
+
+Restrict this path law to the good event without renormalizing.
+For any particular $m$-set $S$ having $k$ isolates, its probability
+at level $k$ in this subprobability law is at most
+\begin{equation}\label{dominate}
+ \frac{1}{b_m\binom N{m-k}}
+   \frac{k!}{(\mu (N-m)/(m+1))^k}(1+o(1))
+       =\frac{1+o(1)}{\binom Nm\Pr(I_m=k)}.
+\end{equation}
+Indeed the prefix has to be the specific set $C(S)$, and its
+mass under conditioning at size $m$ is at most its unconditional
+mass divided by $b_m$. Given the ordered old set the first $k$
+new sites as a set have to be $\X(S)$, with probability at most
+$1/\binom{U(T_m)}k$. On condition 3 the latter bound is the second
+factor up to relative $o(1)$, since $k=O(\mu)$,
+$k^2/U(T_m)=o(1)$ and $|(m+1)U(T_m)/(N-m)-\mu|=o(1)$ by condition 3.
+In the equality use \eqref{base}, \eqref{relative} and
+$k^2/\min(m,N-m)=o(1)$. The error is uniform in both $S$ and $k$.
+
+Divide the restricted path measure by a common factor $1+o(1)$,
+at least one, so all its projections are dominated by their target
+laws. Its mass is $1-o(1)$. The residual marginal measures all
+have the same mass. Couple them by the product of their normalized
+versions times this mass, omitting the term if the mass is zero.
+This yields the exact coupling without summing the individual
+errors. This last correction proves existence and is not required
+by either sampling algorithm.
+
+On the good paths $M(S^{(k)})=k+M(T_{m-k})$, proving the
+one-step assertion. Choose one maximizer $F$ of $T_m$ before
+ordering it. For every $k\le b$,
+\[
+ 0\le M(T_m)-M(T_{m-k})\le |F\setminus T_{m-b}|.
+\]
+Under the original path law the right side has mean
+$b\,\E_{\Q_m} M/m$. Restriction and scaling cannot increase its
+unnormalized mean. The estimate below gives $\E_{\Q_m} M/m=o(1)$
+on the grid, so Markov's inequality proves \eqref{gain}.
+\end{proof}
+
+\paragraph{A coarse bound for the grid optimum.}
+We record the short container argument also used in the
+boundary draft, following \cite{BMS,ST}. For each fixed $\eta>0$
+any $W\subseteq\grid$ of size at least $\eta N$ spans
+$\Omega_\eta(n^4\log n)$ triples. Indeed each primitive direction
+$(l,j)$ with $1\le j\le l\le\sqrt n$ partitions the grid into
+at most $2nl$ lines by counting their first sites. Convexity of
+the integer sequence $\binom{i}{3}$ gives
+$\Omega_\eta(n^4/l^2)$ triples per direction. Sum over the
+$\varphi(l)$ directions at height $l$.
+
+For a set $F$ containing no triple, start with all sites active
+and an empty auxiliary graph. While at least $\eta N$ sites
+are active, query membership in $F$ as follows, deleting the
+queried vertex afterwards and breaking ties deterministically.
+If a maximum graph degree is at least $t=\lceil n\sqrt{\log n}\rceil$,
+query a vertex of maximum degree and delete its neighbours too on
+a positive answer. Otherwise query a vertex in the most active
+triples containing no auxiliary edge. On a positive answer add
+the opposite pairs of all those triples to the graph.
+No auxiliary edge can lie in $F$. In the second case at most
+$Ntn$ triples are excluded, so a positive answer adds
+$\Omega_\eta(n^2\log n)$ new edges. Each update raises any degree
+by at most $n$ since two sites determine a line. Counting edges
+at the first deletion of an endpoint, including surviving edges
+at termination, bounds the total number added by $N(t+n)$.
+There are at most $N/t$ positive answers of the first type.
+
+Thus the set $P$ of positive answers has size
+$O_\eta(n/\sqrt{\log n})$, determines the terminal active set
+$W(P)$ by replay, and $F\subseteq P\cup W(P)$ with $P,W(P)$
+disjoint. For fixed $\varepsilon>0$ let $j=\lceil\varepsilon m/2\rceil$.
+By the uniform inclusion probability bound,
+\[
+ \Pr(M(S_m)>\varepsilon m)
+ \le \left(\sum_{i\le O_\eta(n/\sqrt{\log n})}\binom Ni p^i\right)
+         \binom{\lfloor\eta N\rfloor}{j}p^j
+ \le \exp(o(n))(2\mathrm e\eta/\varepsilon)^j .
+\]
+Choose $\eta<\varepsilon/(4\mathrm e)$. This is exponentially
+small in $n$ and survives conditioning at cost
+$(1+o(1))e^\mu=\exp(o(n))$, proving the required mean bound.
+
+\paragraph{Sampling a whole path.}
+In the path construction use the first rule in place of the draw
+from $\Q_m$. Order its output uniformly and draw the new sites
+as before. Report failure on insufficient choices or violation
+of either of the first two good-event conditions. No knowledge of
+the good-set cutoff is needed. This law on entire paths is within $o(1)$
+in total variation of the exact coupling constructed above.
+Indeed replacing the initial draw costs $o(1)$ by contraction,
+and the algorithm with an exact initial draw and the exact
+coupling both dominate the scaled good-path measure.
+This comparison concerns random samples and leaves the optimum
+of the full grid undetermined.
+
+\section{Penalizing isolated sites and conditioning on a lower tail}
+
+Let $P_z$ give each $m$-set a weight proportional to $z^{I}$,
+where $0\le z\le1$ and $0^0=1$. This interpolates between
+$\Q_m$ and uniform sampling. Write $G_m(z)=\E z^{I_m}$.
+
+\begin{corollary}\label{penalty}
+Under Theorem~\ref{general} with $\mu\to\infty$, uniformly in $z$,
+\[
+ G_m(z)=(1+o(1))e^{-(1-z)\mu},\qquad
+ \TV(\law_{P_z}(I),\Poi(z\mu))=o(1).
+\]
+On the grid of Theorem~\ref{gridresult} there is a simultaneous
+coupling $Y_z\sim P_z$ such that
+\[
+ \sup_{0\le z\le1}\left|
+ \frac{M(Y_z)-M(Y_0)}{\mu}-z\right|\longrightarrow0
+ \qquad\text{in probability}.
+\]
+With probability $1-o(1)$ the optima are nondecreasing in $z$.
+\end{corollary}
+\begin{proof}
+Use \eqref{relative} up to $b=\lfloor 2\mu\rfloor$. Beyond $b$
+the unweighted tail is $o(1)$ by the same formula and Poisson
+concentration. Its weighted mass is at most $z^{b+1}o(1)$, and
+$z^{b+1}\le e^{-(1-z)\mu}$. The identical argument for Poisson
+weights proves both estimates after normalization.
+
+Use one uniform random number for all count quantiles $K_z$ under
+$P_z$, independently of the coupling in Theorem~\ref{path}.
+The quantiles are nondecreasing by the increasing likelihood
+ratio for positive $z$, with $K_0=0$. At each fixed $z$,
+$K_z/\mu\to z$ in probability by the first part. A finite mesh
+and monotonicity give uniform convergence in probability.
+Set $Y_z=S^{(K_z)}$, drawing additional exact levels of positive
+mass above $b$ independently if needed. These have the required
+laws because conditioning on the count removes the weight.
+With high probability $K_1\le b$, so \eqref{gain} proves the claim.
+\end{proof}
+
+A different conclusion holds on the integer scale. For
+$0\le q<1$ let $D_q$ have masses $(1-q)q^i$ for $i=0,1,\ldots$.
+
+\begin{corollary}\label{geometric}
+On the grid of Theorem~\ref{gridresult}, suppose $\mu\to\infty$.
+For fixed $0<\varepsilon<1$ and integers $0\le k\le(1-\varepsilon)\mu$,
+let $W_k$ have the law of $M(S_m)$ given $I_m=k$ and take
+$D=D_{k/\mu}$ independent of $W_k$. Uniformly in $k$,
+\[
+ \TV\left(\law\big((k-I_m,M(S_m))\mid I_m\le k\big),
+                     \law(D,W_k-D)\right)=o(1).
+\]
+\end{corollary}
+\begin{proof}
+Relative to the mass at $k$, the mass at $k-i$ is
+$(1+o(1))(k)_i/\mu^i$ by \eqref{relative}, with zero mass for
+$i>k$. For fixed $i$ this differs from $(k/\mu)^i$ by $o(1)$
+uniformly. The summable bound $2(1-\varepsilon)^i$ permits
+normalization. Couple the deficit to $D$ with error $o(1)$,
+independently of the path in Theorem~\ref{path} with $B=1$.
+
+On the original ordered sample choose a maximizer of $T_{m-k+i}$
+using just that unordered set. For $0\le i\le k$ the chance that
+the next $i$ deletions hit it is at most
+$i\,\E_{\Q_m} M/(m-k+i)$ by uniform ordering and inclusion
+in $T_m$. For bounded $i$ this is $o(1)$ even after restriction
+and scaling in the path proof. Off this event, on a good path,
+$M(S^{(k-i)})=M(S^{(k)})-i$. Truncate the geometric tail at a
+large fixed integer and use $W_k=M(S^{(k)})$.
+\end{proof}
+
+\section{A fixed-size obstruction at the square-root scale}
+
+The condition $H^2=o(m)$ entails $\mu=o(\sqrt m)$.
+The following example separates that scale restriction from the
+concentration required in \eqref{tail}.
+
+\begin{proposition}\label{barrier}
+For each fixed $\theta>0$ there are connected triple systems
+without isolated sites, $N=m^2$ and $p=1/m$, satisfying
+\eqref{tail} with $\epsilon=O(m^{-1/2})$, such that
+$\mu=\E I(S)\sim\theta\sqrt m$ and
+\[
+ \Pr(I(S)=0)\sim e^{-\mu},\qquad
+ \Pr(I_m=0)\sim e^{-\mu-\theta^2/2}.
+\]
+The first sampling rule at size $m$ returns a set with no isolates
+with probability tending to $e^{-\theta^2}$.
+\end{proposition}
+
+\begin{proof}
+Set $s=3\lfloor\theta m^{3/2}/3\rfloor$. Take every triple on
+a main set of size $N-s$, with a distinguished site $v$. Partition
+the remaining $s$ sites into disjoint triples $abc$. Include
+$abc$ and $abv$ for each group. The main set contributes
+exponentially little to the independent isolate mean as it needs
+at most two selected sites there to contribute. Each outside
+site has degree at most two, so $\mu=sp+O(sp^3)+o(m^{-1})$.
+
+Write $K$ for the number selected outside. For $h$ in
+\eqref{tail}, except with probability at most $e^{-h}$ there
+are at least three selected main sites and $K\le C(sp+h)$.
+Indeed the main failure has probability $e^{-\Omega(m)}$,
+$H=o(m)$, and $\E e^K\le\exp((\mathrm e-1)sp)$.
+On this event all available sites are outside, $d(S)\le3w$,
+and $s-3K\le U(S)\le s$ since every unhit group remains
+available. Hence $E(S)=O(m^{-1/2}+h/m)$ as required.
+
+A group meeting the sample in one site forces an isolate.
+For independence the probability of hitting no outside site
+is $(1-p)^s\sim e^{-\mu}$. Requiring also at least three
+main sites changes this by a relative $o(1)$. Allowing two or
+three hits per group increases the upper bound only by the factor
+$(1+3w^2+w^3)^{s/3}=1+o(1)$. At fixed size the probability of
+no outside hit is
+\[
+ \frac{\binom{N-s}m}{\binom Nm}
+ =\exp\left(\sum_{i=0}^{m-1}\log(1-s/(N-i))\right)
+ =\exp(-sp-\theta^2/2+o(1)).
+\]
+For a prescribed outside subset of size $j$ the probability
+relative to no hits is $\binom{N-s}{m-j}/\binom{N-s}m
+\le(m/(N-s-m))^j$. The same product bound applies with this
+new activity.
+
+In the initial uniform sample $K/\sqrt m\to\theta$ in
+probability by the hypergeometric variance. The expected number
+of pairs in a common outside group is $O(s/m^2)=o(1)$.
+Thus with high probability the rule removes exactly the $K$
+outside sites. Given such a sample the chance of adding no
+outside site is
+\[
+ \binom{N-m+K-s}K\big/\binom{N-m+K}K
+ =\exp(-Ks/N+o_{\Pr}(1))\ \longrightarrow\ e^{-\theta^2}
+\]
+in probability. The probability of adding two sites in a common
+group is $O(sK^2/(N-m)^2)=o_{\Pr}(1)$. Boundedness gives the
+asserted unconditional limit.
+\end{proof}
+
+This proves a limitation of the general criterion up to logarithmic
+factors. It does not locate the transition for square grids or
+regular systems.
+
+\section*{Verification and provenance}
+The program \texttt{sample\_grid.py} implements both rules and
+the path sampler.
+For a $3\times3$ grid and $m=6$, just $22$ of the $84$ sets have
+no isolates. At $k=0$ the one-pass failure probability is
+$3893/8820$. At $k=2$ the target law is undefined. Four sites
+cannot all be covered since each line contains at most three
+sites and two distinct triples use at least five.
+
+The scripts \texttt{check\_conditioning.py} and \texttt{check\_revision.py} use finite
+counting and rational arithmetic to check the marked deletion identity,
+the conditional density, the sampling rules on small examples,
+persistence, mixed moments and geometric counts. They do not certify a limiting
+estimate. No external dataset is used. OpenAI Codex (GPT-6) assisted
+with conjectures, proofs, manuscript preparation, literature
+comparison and code. Independent mathematical and priority review
+and author declarations remain outstanding.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{BMS} J. Balogh, R. Morris and W. Samotij,
+\href{https://arxiv.org/abs/1204.6530}{Independent sets in hypergraphs},
+arXiv:1204.6530 (2012).
+\bibitem{BBLM} S. Boucheron, O. Bousquet, G. Lugosi and P. Massart,
+\href{https://arxiv.org/abs/math/0503651}{Moment inequalities for functions of independent random variables},
+Ann. Probab. 33 (2005), 514--560.
+\bibitem{JW} S. Janson and L. Warnke,
+\href{https://arxiv.org/abs/1406.1248}{The lower tail: Poisson approximation revisited},
+arXiv:1406.1248 (2014).
+\bibitem{LX} Q. Liu and A. Xia,
+\href{https://arxiv.org/abs/1906.10016}{On moderate deviations in Poisson approximation},
+J. Appl. Probab. 57 (2020), 1005--1027.
+\bibitem{ST} D. Saxton and A. Thomason,
+\href{https://arxiv.org/abs/1204.6595}{Hypergraph containers},
+arXiv:1204.6595 (2012).
+\bibitem{W} L. Warnke,
+\href{https://arxiv.org/abs/1212.5796}{On the method of typical bounded differences},
+arXiv:1212.5796 (2012).
+\end{thebibliography}
+\end{document}

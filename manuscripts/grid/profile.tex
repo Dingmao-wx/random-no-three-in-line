@@ -1,0 +1,386 @@
+\section{Optimality of the spatial correction}\label{sec:profile}
+
+The upper bound in Section~\ref{sec:tilt} uses one particular score.
+Here we optimize over \emph{all} additive scores, with no bound on
+their coefficients. We also count solutions in samples satisfying many
+simultaneous spatial restrictions. The two calculations have the same
+cost. They use different properties of the solution law.
+
+Write $q=k/P$, $B=B_k=kq$ and $\tau=q^{1/4}$. For vectors on the grid
+write $\langle f\rangle=N^{-1}\sum_i f_i$ and
+$\|f\|_2^2=\langle f^2\rangle$. We continue to assume
+$d\to\infty$, $d\le(1-\delta)\log L$ and $k\asymp m$. In particular,
+\[
+ q=e^{-d+o(d)},\qquad L^{-1+o(1)}=o(q),\qquad
+ B\tau^2=n^{1+o(1)},\qquad p=n^{-1+o(1)}.
+\]
+In this section $w$ is the score of Section~\ref{sec:tilt}.
+Set $h=w/\bar w$. For a prescribed real profile $v$ with
+$\max(1,\|v\|_\infty)=e^{o(d)}$, let
+\[
+ t_i=p+(k/N)v_i,\qquad
+ S_f(R)=\sum_i f_i({\bf1}_{i\in R}-t_i).
+\]
+Require $\langle v\rangle=0$ for fixed-size sampling. These target
+probabilities are in $(0,1)$ for large $n$. Take a deterministic
+collection $\mathcal T$ of tests bounded by one in absolute value, with
+$\log|\mathcal T|=o(B\tau^2)$. Include $v$ and $v-h$, each divided
+by the larger of one and its supremum norm. Define
+\[
+ \mathcal E_v=\{|S_f(R)|\le k\tau\ \text{for all }f\in\mathcal T\}.
+\]
+For $Y=1$ or $Z_k$ define
+\[
+ \mathcal L_Y(v)=\inf_{u\in\mathbb R^N}
+                     \log\mathbb E[Y\exp S_u(R)] .
+\]
+
+\begin{theorem}\label{thm:profile}
+Under either sampling law, if $(Y,A,h_Y)$ denotes either
+$(1,0,0)$ or $(Z_k,F_p(k),h)$, then
+\begin{align}
+ \log\mathbb E[Y{\bf1}_{\mathcal E_v}]
+     &=A-\tfrac12 B\|v-h_Y\|_2^2+o(B), \label{pr:tube}\\
+ \mathcal L_Y(v)
+     &=A-\tfrac12 B\|v-h_Y\|_2^2+o(B). \label{pr:dual}
+\end{align}
+Moreover $\|h\|_2^2=\chi_{D_k}+o(1)$. In particular
+$\Pr(\mathcal E_0)\to1$ and
+\begin{equation}\label{pr:typical}
+ \log\mathbb E[Z_k\mid\mathcal E_0]
+             = F_p(k)-\tfrac12 B\chi_{D_k}+o(B).
+\end{equation}
+\end{theorem}
+
+The cost in \eqref{pr:typical} concerns a conditional expectation.
+Individual samples within $\mathcal E_0$ may still have very different
+solution counts. For fixed size, $\|v-h\|_2^2=1+\|v-(h-1)\|_2^2$.
+Thus the contribution of fixing the total size is already present
+in \eqref{pr:tube}.
+
+\subsection{From smoothed entropy to arbitrary grid tests}
+
+The one-point estimate yields a stability statement even for
+functions oscillating on the mesh scale.
+
+\begin{lemma}\label{lem:mesh}
+For any law on $\mathcal F_k$ write $p_0(i)=\Pr(i\in X)/k$ and
+$E=(\log|\mathcal F_k|-H(X))/k$. If $E\le1$, then
+\begin{equation}\label{pr:mesh}
+ \left(\sum_i |p_0(i)-h_i/N|\right)^2\le C E+L^{-1+o(1)} .
+\end{equation}
+For a uniform $X$ and any fixed $|f_i|\le1$,
+\[
+ \Pr\left(\left|\sum_{i\in X}f_i-k\langle fh\rangle\right|
+          > k\tau/20\right)\le 2\exp(-c k\tau^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K=\mathcal S$ be the smoothing channel, $u=K U_N$,
+$m'=Kp_0$ and $G_0=\mathrm{KL}(p_0\Vert U_N)$. By the count,
+$S=\Psi(D)+E+O(L^{-1+o(1)})$ in Lemma~\ref{lem:entropy}.
+Use its submeasure $\nu$, loss $\delta'=1-|\nu|=O(d/L)$,
+and $\sigma=K\nu/|\nu|$. By \eqref{ent:energy}, $J(\sigma)=O(1)$
+and
+\[
+ S\ge G_0+aD J(\sigma)-O(d\log L/L).
+\]
+Since $m'$ is a mixture with weight $1-\delta'$ on $\sigma$,
+\[
+ \mathrm{KL}(m'\Vert u)
+ \ge (1-\delta')\mathrm{KL}(\sigma\Vert U)
+          -H_2(\delta')-O(L^{-3}).
+\]
+Here $u\le(1+O(L^{-3}))U$, and $\mathrm{KL}(\sigma\Vert U)=O(d)$
+by \eqref{ent:claim}. Subtract and apply \eqref{var:gap} to obtain
+\[
+ \big[G_0-\mathrm{KL}(m'\Vert u)\big]
+      +\mathrm{KL}(\sigma\Vert\mu_D)
+ \le E+O(L^{-1+o(1)}).
+\]
+Both terms are nonnegative. Let $K^*$ be the conditional law of
+the input given the output under the uniform grid prior, extended
+arbitrarily off the support of $u$. The chain rule on input and
+output identifies the bracket with the mean divergence of the
+reverse conditional laws. Pinsker and averaging therefore bound
+$\|p_0-K^*m'\|_{\rm TV}$ by the square root of half the bracket.
+Also $\|m'-\sigma\|_{\rm TV}\le\delta'$. Finally
+$K^*(g_D u)$ assigns mass $w_i/N$ at $i$, and
+$\int|d\mu_D-g_D\,du|=O(GL^{-3})$ by \eqref{eq:w} and the
+bound on $u$, where $G=\|g_D\|_\infty$. Normalizing by $\bar w$
+now gives \eqref{pr:mesh}. Apply it to the uniform law conditioned
+on either sign of the deviation, for which $kE$ is the negative
+log probability. Since $L^{-1+o(1)}=o(\tau^2)$, the claim follows,
+including the case $E>1$ by the definition of $E$.
+\end{proof}
+
+We also need a law with small individual inclusion probabilities.
+In the proof of Proposition~\ref{scan:lower}, condition the scan on
+$\mathcal B^c$ and keep the first $k$ selected points. Denote the
+result by $X$. The entropy bookkeeping after \eqref{scan:entropy}
+works with $H(X)$ in place of $\log|\mathcal F_k|$, by first
+encoding these $k$ points and then the extras. Indeed the contribution
+of the first part is $\Pr(\mathcal B^c)H(X)\le H(X)$. Hence
+\begin{equation}\label{pr:scan}
+ H(X)\ge\log|\mathcal F_k|-O(kL^{-1+o(1)}),\qquad
+ \pi_i:=\Pr(i\in X)\le (1+O(L^{-3}))\,k w_i^{\rm sc},
+\end{equation}
+where $w^{\rm sc}$ denotes the grid probability vector of
+\eqref{scan:grid}. The second bound follows from the mean selection
+bound and $\Pr(\mathcal B)=O(L^{-6})$. Thus $h'_i=N\pi_i/k$
+satisfies $\|h'\|_\infty=e^{o(d)}$ and
+$\langle|h'-h|\rangle\le L^{-1/2+o(1)}$ by \eqref{pr:mesh}.
+
+For clarity, the equality of squared norms in Theorem~\ref{thm:profile}
+also follows from the scan. Since $h'$ and $Nw^{\rm sc}$ both have
+mean one, \eqref{pr:scan} implies
+$\langle|h'-Nw^{\rm sc}|\rangle=O(L^{-3})$.
+The scan density $g$ satisfies
+$\int |g-g_D|\,dU=O(\sqrt{D/L})$ by \eqref{scan:smooth},
+\eqref{var:gap} and Pinsker. The grid rule \eqref{scan:grid} and
+the gradient bound there transfer $\int g^2\,dU$ to
+$\|Nw^{\rm sc}\|_2^2$ with error $o(1)$. All densities involved
+are bounded by $L^{o(1)}$, so each preceding $L^1$ comparison
+changes the squared norm by $o(1)$. This proves the equality.
+
+\subsection{Filling the complement with prescribed marginals}
+
+We give two elementary finite facts. They apply to any family on
+a finite ground set. Write $H_2$ for binary entropy.
+
+\begin{lemma}\label{lem:fill}
+Let $0<a_i<1$ on $m'$ sites, with integer sum $s$. There is a law on
+$s$-subsets with these inclusion probabilities, entropy at least
+$\sum_i H_2(a_i)-\log(m'+1)$, and for $|f_i|\le1$, $0<z\le s$,
+\[
+ \Pr\left(\left|\sum_i f_i({\bf1}_{i\in R}-a_i)\right|>z\right)
+       \le 2\exp(-z^2/(8s)).
+\]
+\end{lemma}
+\begin{proof}
+The slice of the unit cube of coordinate sum $s$ is the convex hull
+of its binary vectors, since a vertex cannot have two fractional
+coordinates. The vector $a$ is in the relative interior. Minimize
+\[
+ \log\sum_{|S|=s}\exp\Big(\sum_{i\in S}l_i\Big)-\sum_i a_i l_i
+\]
+on $\sum_i l_i=0$. The objective is coercive there since the slice
+contains a relative ball about $a$. The gradient condition gives the
+desired marginals for the law proportional to $\prod_{i\in S}e^{l_i}$.
+It is a product law with odds $c e^{l_i}$ conditioned on size $s$,
+for any $c>0$. The coefficients of $\prod_i(1+e^{l_i}x)$ are
+log-concave, as multiplication by each linear factor preserves
+log-concavity of a positive sequence by direct expansion.
+Choose $c$ so the two adjacent probability ratios make $s$ a mode.
+The conditioning probability is at least $1/(m'+1)$. Writing $u_i$
+for the unconditioned rates, the entropy of the conditional law is
+\[
+ \sum_i\big[H_2(a_i)+{\rm KL}({\rm Ber}(a_i)\Vert{\rm Ber}(u_i))\big]
+          +\log\Pr_u(|R|=s),
+\]
+which suffices.
+
+Two distinct inclusion indicators have nonpositive covariance.
+Indeed the two-by-two determinant for their law has the sign of
+$e_{s-2}e_s-e_{s-1}^2$, where $e_j$ are the elementary symmetric
+sums of the remaining weights, zero outside their range.
+Exponential tilting by $\sum_i f_i{\bf1}_{i\in R}$ preserves the
+form of the law. Replace $f_i$ by $1+f_i\in[0,2]$, which only shifts
+the sum by a constant. Its variance under each tilt is at most $4s$.
+Integrating the second derivative of the log moment generating
+function twice and optimizing gives the stated tails.
+\end{proof}
+
+\begin{lemma}\label{lem:adjust}
+Let $X$ be any random $k$-subset with inclusion probabilities $\pi_i$,
+and let $a_i=(t_i-\pi_i)/(1-\pi_i)$. Suppose
+$\max_i\pi_i\le1/4$, $\sum_i t_i=P$ and $P$ is integral.
+There are real corrections $c_i(X)$ on $i\notin X$ with
+\[
+ \sum_{i\notin X}(a_i+c_i(X))=P-k,\qquad
+ \mathbb E[{\bf1}_{i\notin X}c_i(X)]=0,\qquad
+ |c_i(X)|\le 8k\max_j|a_j|/N
+\]
+provided $k\le N/2$. If the corrected rates lie in $(0,1)$,
+Lemma~\ref{lem:fill} therefore completes $X$ to a $P$-set with
+unconditional inclusion probabilities $t_i$.
+\end{lemma}
+
+\begin{proof}
+Put $r_X=P-k-\sum_{i\notin X}a_i$ and $u_X=r_X/(N-k)$.
+We have $\mathbb E r_X=0$ and $|r_X|\le 2k\max_i|a_i|$.
+Set $e_i=\mathbb E[{\bf1}_{i\notin X}u_X]$, so $\sum_i e_i=0$.
+Since $\mathbb E u_X=0$, $|e_i|\le\pi_i\|u_X\|_\infty$.
+For distinct sites let $w_{ij}=\Pr(i,j\notin X)\ge1/2$. Define
+\[
+ c_i(X)=u_X+\frac1N\sum_{j\notin X,\ j\ne i}\frac{e_j-e_i}{w_{ij}} .
+\]
+The second terms sum to zero by antisymmetry and their expected
+contribution at site $i$ is $-e_i$. They are bounded in absolute
+value by $\|u_X\|_\infty$. This proves all three assertions.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:profile}}
+
+For simultaneous notation put $j=k$ when $Y=Z_k$, and $j=0$
+when $Y=1$. Use the empty set as the only candidate in the latter
+case. Then $\log|\mathcal F_j|+j\log p=A+o(B)$ by the count, taking
+$\mathcal F_0=\{\varnothing\}$. All comparisons to a product sample
+of rate $p$ below cost at most $\log(N+1)$ for a fixed-size upper
+bound, since the integer mean is a mode.
+
+\paragraph{The upper estimates.}
+Set $u=q(v-h_Y)$ and first work under independent sampling.
+Condition on a fixed $X\in\mathcal F_j$ being included. For
+$K_0=\max(1,\|v\|_\infty,\|h\|_\infty)=e^{o(d)}$, expansion gives
+\[
+ \log\mathbb E[\exp S_u(R)\mid X\subseteq R]
+ = (1-p)\sum_{i\in X}u_i-k\langle v u\rangle
+       +\tfrac12 P\langle u^2\rangle+o(B).
+\]
+The errors are $O(Pq^3K_0^3+pPq^2K_0^2+kpq^2K_0^2)=o(B)$.
+For uniform $X$, the first term equals $k\langle h_Yu\rangle+o(B)$
+except on a fraction at most $2e^{-c k\tau^2}$ by
+Lemma~\ref{lem:mesh}, applied to $u/(2qK_0)$. That exceptional
+fraction is negligible even after weighting by $\exp(O(kqK_0))$,
+since $qK_0=o(\tau^2)$. Summing over candidates gives
+\[
+ \log\mathbb E[Y\exp S_u(R)]
+ \le A-\tfrac12 B\|v-h_Y\|_2^2+o(B).
+\]
+On $\mathcal E_v$, $|S_u(R)|\le 2B K_0\tau=o(B)$.
+This proves both upper estimates.
+
+\paragraph{Exact marginals for the unrestricted infimum.}
+Take $X$ from \eqref{pr:scan} or take $X=\varnothing$ for $j=0$,
+and put $\widehat h_i=N\pi_i/k$ with $\pi_i=\Pr(i\in X)$.
+For the empty candidate $\widehat h=0$. Fill the complement
+independently at rates $a_i=(t_i-\pi_i)/(1-\pi_i)$ for the
+independent model. For fixed size use Lemmas~\ref{lem:adjust}
+and~\ref{lem:fill}, with $j$ as the size of $X$.
+In both cases write $a_i(X)$ for the conditional rates.
+Uniformly for $i\notin X$,
+\[
+ a_i(X)=p+pq(v_i-\widehat h_i)+O(p^2q e^{o(d)}).
+\]
+Indeed the correction is $O(kp/N)$, and $\pi_i=pq\widehat h_i$.
+Thus the rates lie in $(0,1)$ and the final sample has means exactly
+$t_i$. In particular every additive score $S_l$ has mean zero under
+this law, regardless of its coefficients.
+
+Give each incidence $(X,R)$ with $X\subseteq R$ base mass equal to
+the probability of $R$ in the sampling model. These masses sum to
+$\mathbb E Y$. The entropy variational inequality using our constructed
+joint law yields, for every $l$,
+\begin{equation}\label{pr:variational}
+ \log\mathbb E[Y\exp S_l(R)]
+ \ge H(X)+j\log p
+    -\mathbb E\sum_{i\notin X}D_{\rm Ber}(a_i(X)\Vert p)
+    -\log(N+1).
+\end{equation}
+Here $D_{\rm Ber}$ is Bernoulli relative entropy. Indeed the expected
+log base mass includes $j\log p$ on the forced points. The complement
+entropy cancels the remaining cross entropy up to the displayed
+divergences and the possible loss in Lemma~\ref{lem:fill}. At fixed
+size conditioning the base measure only increases its mass on the
+slice. The entropy variational inequality itself follows by Jensen
+applied to the ratio of base mass times the exponential to joint
+probability on its support.
+
+For $|z|\le p/2$ and $p=o(1)$,
+\[
+ D_{\rm Ber}(p+z\Vert p)=\frac{z^2}{2p(1-p)}+O(|z|^3/p^2).
+\]
+Since $Pq^2=B$, the divergence sum in \eqref{pr:variational} is
+$\tfrac12 B\|v-\widehat h\|_2^2+o(B)$ uniformly in $X$.
+Omitting the $j$ sites changes the quadratic term by at most
+$O(kpq^2 e^{o(d)})=o(B)$. As
+$\langle|\widehat h-h_Y|\rangle\le L^{-1/2+o(1)}$ and the suprema
+are $L^{o(1)}$, replacing $\widehat h$ by $h_Y$ costs $o(B)$.
+Use \eqref{pr:scan} to conclude the lower bound in \eqref{pr:dual}.
+
+\paragraph{A conditional estimate for one or more forced sets.}
+The next assertion proves the remaining lower bound and will also
+apply to unions. Let $C$ be a prescribed set with $|C|\le2k$.
+Suppose $g$ is a nonnegative vector with $\langle g\rangle=|C|/k$,
+$\max(1,\|g\|_\infty)=e^{o(d)}$, and
+\begin{equation}\label{pr:good}
+ \left|\sum_{i\in C} f_i-k\langle fg\rangle\right|
+                      \le k\tau/4\qquad(f\in\mathcal T).
+\end{equation}
+Then
+\begin{equation}\label{pr:force}
+ \log\Pr(C\subseteq R,\mathcal E_v)
+ \ge |C|\log p-\tfrac12 B\|v-g\|_2^2+o(B).
+\end{equation}
+Equality holds if $\mathcal T$ also contains $v-g$ divided by
+$\max(1,\|v-g\|_\infty)$. For the upper bound simply repeat the
+exponential estimate above with $u=q(v-g)$, using \eqref{pr:good}
+in place of Lemma~\ref{lem:mesh}.
+
+For the lower bound fill the complement at rates $p+pq(v_i-g_i)$.
+In the fixed-size case their sum over all sites is $P-|C|$.
+Redistribute the rates on $C$ equally among sites of the complement,
+adding $O(kp/N)$ per remaining site, and use Lemma~\ref{lem:fill}.
+In the independent case no redistribution is needed.
+For every test, the mean of $S_f$ under the constructed law has
+absolute value at most $k\tau/4+O(kp)$ by \eqref{pr:good}.
+Lemma~\ref{lem:fill} or Bernstein's inequality in the independent
+case gives probability at most $2\exp(-c B\tau^2)$ of violating
+each constraint. Thus $\mathcal E_v$ fails with probability at most
+$\exp(-c'B\tau^2)$. Conditioning this constructed law on
+$\mathcal E_v$ changes its entropy by $o(1)$ by the binary mixture
+identity and the support bound $2^N$. It changes the expected log
+base probability by $o(1)$ as well, since its absolute value on
+the relevant support is $O(N\log N)$. Apply the same variational
+estimate as in \eqref{pr:variational}, now with $C$ deterministic
+and zero score, on the restricted support. The quadratic expansion
+with $g$ in place of $\widehat h$ proves \eqref{pr:force}.
+
+Take $C=X$ and $g=h_Y$. For a uniform candidate, \eqref{pr:good}
+holds with probability $1-o(1)$ by Lemma~\ref{lem:mesh} and a
+union bound. Summing \eqref{pr:force} proves \eqref{pr:tube}.
+For $v=0$, direct concentration for the original sample gives
+$\Pr(\mathcal E_0)\to1$ by the same tail bounds. This completes
+the proof of Theorem~\ref{thm:profile}.
+
+\subsection{Two consequences}
+
+\paragraph{The best additive bound on a fractional moment.}
+For $0<\theta<1$ consider
+\[
+ \mathcal U_\theta=\inf_{l\in\mathbb R^N}
+ \left\{\theta\log\mathbb E[Z_k e^{-(1-\theta)S_l}]
+ +(1-\theta)\log\mathbb E[e^{\theta S_l}]\right\}.
+\]
+The centering of $S_l$ cancels. H\"older bounds $\log\mathbb E Z_k^\theta$
+by $\mathcal U_\theta$. In both models,
+\begin{equation}\label{pr:holder}
+ \mathcal U_\theta
+ =\theta F_p(k)-\tfrac12 B
+    [\theta b+\theta(1-\theta)(\chi_D-b)]+o(B).
+\end{equation}
+The upper estimate is the choice in Section~\ref{sec:tilt}. For the
+lower estimate choose $v=\theta(h-b)$ and bound each log expectation
+by its own infimum from \eqref{pr:dual}. The quadratic terms add up
+using $\langle h\rangle=1$ and $\|h\|_2^2=\chi_D+o(1)$.
+This proves optimality within this class of H\"older bounds, leaving
+open the value of the fractional moment itself.
+
+\paragraph{Which part of a pair count depends on the sample?}
+Suppose two $k$-sets $X_1,X_2$ have test sums within $k\tau/20$ of
+$k\langle fh\rangle$, and their intersection has test sums within
+$k\tau/20$ of $k\langle fz\rangle$, for all tests in $\mathcal T$.
+Assume $0\le z\le 2h$ and $\langle z\rangle=|X_1\cap X_2|/k$.
+Include the normalized test $v-2h+z$ as in \eqref{pr:force}.
+Then $C=X_1\cup X_2$ satisfies \eqref{pr:good} with $g=2h-z$.
+Consequently
+\[
+ \log\Pr(X_1\cup X_2\subseteq R,\mathcal E_v)
+ = (2k-|X_1\cap X_2|)\log p
+       -\tfrac12 B\|v-2h+z\|_2^2+o(B).
+\]
+This formula handles prescribed pairs without regularity of the
+lines. It gives no assertion that all pairs admit the indicated
+profile, or that exceptional pairs are negligible in a second moment.

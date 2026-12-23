@@ -1,0 +1,290 @@
+\section{From counts to intersections along a random ordering}
+\label{sec:reverse}
+
+We give a general reason why accuracy on the scale $j^2/P$ is
+useful. If the number of solutions in a random restriction is
+sufficiently close to its expectation on a logarithmic scale, two
+independent solutions in the same restriction have nearly the
+intersection size of unrestricted sets, on average over sample
+sizes. Knowing their mean intersection alone would not give
+concentration. We control a covariance matrix by tracking how
+the one-point marginals change under deletion.
+
+\subsection{An inequality for any weighted family}
+
+Assign nonnegative weights, not all zero, to the $j$-subsets of
+an $N$-set. In a uniform ordering write $R_t$ for the first $t$
+points, $Z_t$ for the total weight supported on $R_t$, and
+$L_t=Z_t/\mathbb E Z_t$. Here subscripts denote sample size,
+with $j$ fixed throughout. Given $R_t$ with positive weight,
+take $X,Y$ independently from the supported sets in proportion
+to their weights. Define
+\[
+ \mu_t=j^2/t,\qquad
+ \mathcal R_t=\mathbb E\left[
+       \left|\frac{|X\cap Y|}{\mu_t}-1\right|\ \middle|\ R_t\right].
+\]
+Put $\mathcal R_t=0$ when $Z_t=0$. The result below only uses
+paths with positive weight.
+
+\begin{theorem}\label{thm:reverse}
+Let $j\ge1$, $4j\le a<b\le\min(2a,N)$, $v=j^2/a$ and
+$\ell=\sum_{t=a+1}^b 1/t$. For any $D\ge0$ and $x>0$, outside
+an event of probability at most $2e^{-x}$, one has
+\begin{equation}\label{rev:result}
+ L_a\ge e^{-D}\quad\Longrightarrow\quad
+ \frac1\ell\sum_{t=a+1}^b\frac{\mathcal R_t}{t}
+ \le C\bigl(\sqrt{\delta}+\delta\bigr),\qquad
+ \delta=\frac{D+x+1}{v\ell},
+\end{equation}
+where $C$ is absolute. No hereditary or symmetry assumption on
+the family is needed.
+\end{theorem}
+
+\begin{proof}
+Read the ordering backwards, revealing which point is deleted at
+each step. Given the history down to $R_t$, the next deleted
+point $i$ is uniform on $R_t$. Use $p_i=\Pr(i\in X\mid R_t)$,
+$q_t=j/t$, and write $C_{il}$ for the conditional covariance of
+the indicators of $i,l$ in $X$. Let $C_t$ be the full covariance
+matrix. Define $Q=j/a$ and
+\[
+ E_t=\sum_{i\in R_t}(p_i-q_t)^2,\qquad
+ I_t=\{i\in R_t:p_i\le 2Q\},\qquad
+ B_t=\sum_{i,l\in I_t}C_{il}^2.
+\]
+At zero weight set $E_t=B_t=0$. Write
+$\mathbb E_t$ for conditional expectation given the reverse history.
+
+\paragraph{One-point marginals.}
+Since $\mathbb E Z_t$ is proportional to $\binom tj$, deleting $i$
+multiplies $L_t$ by $r_i=(1-p_i)/(1-q_t)$. The average of $r_i$
+is one, and $0\le r_i\le4/3$. It follows that
+\[
+ 1-\frac1t\sum_i\sqrt{r_i}
+ =\frac1{2t}\sum_i(\sqrt{r_i}-1)^2\ge \frac{E_t}{18t}.
+\]
+Thus $\mathbb E_t\sqrt{L_{t-1}}\le\sqrt{L_t}\exp(-E_t/(18t))$.
+
+\paragraph{Two-point marginals.}
+For $z\ge0$ set
+\[
+ \phi(z)=
+ \begin{cases}
+ z^2,&z\le4Q,\\
+ 8Qz-16Q^2,&z>4Q .
+ \end{cases}
+ \qquad \Phi_t=\sum_{l\in R_t}\phi(p_l),\qquad
+ W_t=L_t\left(1-\frac{\Phi_t}{16v}\right).
+\]
+We have $0\le\Phi_t\le 8Qj=8v$, so $L_t/2\le W_t\le L_t$.
+When point $i$ is deleted and $p_i<1$, the new probability at $l$,
+extended by zero at the deleted point, is
+\[
+                 p_l^{(-i)}=p_l-\frac{C_{il}}{1-p_i}.
+\]
+For $p_i=1$ give the new probabilities arbitrary values, as the
+likelihood multiplier is zero. Since $\sum_i C_{il}=0$ by fixed
+size, $t^{-1}\sum_i r_i p_l^{(-i)}=p_l$. In the convexity
+inequality for $\phi$ at $p_l$, the linear terms therefore cancel
+under this weighting. For $i,l\in I_t$ both probabilities are in
+the quadratic part, since $p_l^{(-i)}\le p_l/(1-p_i)\le4Q$.
+The remainder multiplied by $r_i$ is then
+$C_{il}^2/((1-q_t)(1-p_i))\ge C_{il}^2$.
+All other remainders are nonnegative. Consequently
+\[
+ \mathbb E_t[L_{t-1}\Phi_{t-1}]
+       \ge L_t(\Phi_t+B_t/t),\qquad
+ \mathbb E_t W_{t-1}\le W_t\exp(-B_t/(16vt)).
+\]
+At zero weight the two processes stay zero and we may set $\Phi_t=0$.
+
+Iterating both conditional bounds, with the predictable exponential
+factors moved to the left at each step, gives
+\[
+ \mathbb E\left[\sqrt{L_a}\exp\left(\sum_{t=a+1}^b
+                 \frac{E_t}{18t}\right)\right]\le1,\qquad
+ \mathbb E\left[W_a\exp\left(\sum_{t=a+1}^b
+                 \frac{B_t}{16vt}\right)\right]\le1 .
+\]
+Indeed $\mathbb E\sqrt{L_b}\le1$ and $\mathbb E W_b\le1$.
+By Markov's inequality, except with probability $2e^{-x}$, on
+$L_a\ge e^{-D}$ we have
+\begin{equation}\label{rev:budget}
+ \sum_{t=a+1}^b\frac{E_t}{t}\le18(D/2+x),\qquad
+ \sum_{t=a+1}^b\frac{B_t}{vt}\le16(D+x+\log 2).
+\end{equation}
+
+\paragraph{The actual intersection.}
+On such a path all $Z_t$ in the interval are positive. The
+conditional mean of $|X\cap Y|$ is $\sum_i p_i^2=\mu_t+E_t$,
+and the part outside $I_t$ has mean at most $4E_t$, since there
+$p_i>2q_t$. Put $J_t=|X\cap Y\cap I_t|$ and $z_i=p_i\mathbf1_{i\in I_t}$.
+By independence of $X,Y$,
+\[
+ \operatorname{Var}(J_t\mid R_t)=B_t+2z^\top C_t z .
+\]
+To bound the last term set $y=z-q_t\mathbf1$. Since
+$C_t\mathbf1=0$, Cauchy--Schwarz on the $j$ selected sites gives
+\[
+ z^\top C_t z = y^\top C_t y
+ \le j\sum_i p_i y_i^2 \le 2v E_t .
+\]
+Indeed $p_i\le2Q$ on $I_t$, and off $I_t$ we have
+$p_iq_t^2\le2Q(p_i-q_t)^2$ because $p_i>2q_t$.
+Using $\mu_t\ge v/2$, the triangle inequality now gives
+\[
+ \mathcal R_t\le \frac{2}{v}
+      \left(9E_t+\sqrt{B_t+4vE_t}\right).
+\]
+Average with weights $1/(t\ell)$ and apply Cauchy--Schwarz and
+\eqref{rev:budget} to obtain \eqref{rev:result}.
+\end{proof}
+
+\subsection{The scale of the deficit and the need for averaging}
+
+\begin{proposition}\label{prop:reverse-examples}
+Let $N$ be divisible by four, $a=N/2$, $b=N$,
+$j=o(N)$ with $j/\sqrt N\to\infty$, and $v=j^2/a$.
+There is an unweighted family with $\log L_a=-(1/4+o_{\Pr}(1))v$
+for which, with probability tending to one, $\mathcal R_t\ge1/2$
+at every $a\le t\le N$. There is also a weighted family with
+$L_t\ge1/2$ for every restriction of size $t\ge j$ and
+$\mathcal R_{N-1}\ge 1/8-o(1)$ for every ordering.
+\end{proposition}
+\begin{proof}
+First allow just the $j$-sets in a fixed half $H$ of the ground set.
+Write $h_t=|R_t\cap H|$. Uniformly for $a\le t\le N$ we have
+$h_t/t=1/2+o_{\Pr}(1)$ by the bounded differences inequality
+and a union bound. Two independent solutions have mean intersection
+$j^2/h_t$, giving the first assertion on $\mathcal R_t$. Also
+$h_a=N/4+O_{\Pr}(\sqrt N)$ by the hypergeometric variance. Thus
+\[
+ \log L_a=\log\frac{(h_a)_j(N)_j}{(N/2)_j^2}
+    =-\frac{j^2}{2N}
+       +O_{\Pr}\left(\frac j{\sqrt N}+\frac{j^3}{N^2}\right).
+\]
+Indeed expanding each log falling factorial through the term
+$-j(j-1)/(2h)$ for population $h$ costs $O(j^3/N^2)$ when
+$h\asymp N$. The error is $o_{\Pr}(v)$.
+
+Next use the probability measure giving weight $1/2$ to the
+uniform law on all $j$-sets, and $1/4$ to the uniform law in
+each of the two halves. The first component alone gives
+$L_t\ge1/2$. Every point has marginal $j/N$, so after one
+deletion the two half components have conditional weights
+$1/4+o(1)$ uniformly. The probability of drawing from opposite
+half components is $1/8+o(1)$. Their intersection is empty.
+This proves the second assertion, even though at $t=N$ the
+mean intersection is exactly $j^2/N$.
+\end{proof}
+
+\subsection{Two random solutions in a regular linear system}
+
+\begin{corollary}\label{cor:replicas}
+In the uniform ordering of Theorem~\ref{thm:typical}, take an
+integer $P$ in its range and a target $j$ satisfying
+\eqref{typ:range} at $P$. At each later size $t$ choose two
+independent uniform legal $j$-sets in $R_t$. With probability at
+least $1-\exp(-N^c)$ over the ordering, simultaneously for all
+such $P,j$ with $2P\le N$, the sets exist and
+\begin{equation}\label{rev:blocks}
+ \frac1P\sum_{t=P+1}^{2P}\mathcal R_t
+             \le C d q^{(r-2)/4},\qquad q=j/P .
+\end{equation}
+Here the constants in the range may be adjusted as in
+Theorem~\ref{thm:typical}. In particular, if $d\to\infty$ and
+$t$ is chosen uniformly in this interval, then $|X\cap Y|/(j^2/t)$
+converges to one in mean conditional on a typical ordering.
+\end{corollary}
+\begin{proof}
+Use weight one on legal sets and zero elsewhere. Theorem~\ref{thm:typical}
+and the fixed-size expectation estimate in its proof give
+$\log L_P\ge-2jd^2q^{r/2}$ outside the stated exceptional event.
+Apply Theorem~\ref{thm:reverse} with $a=P$, $b=2P$,
+$D=x=2jd^2q^{r/2}$. We have $q\le1/4$ after increasing $d_*$,
+and $x\ge N^{\Omega(1)}$ after reducing $\xi$ by
+\eqref{sing:scales}. Since $v=jq$ and $\ell\ge1/2$, the error
+in \eqref{rev:result} is $O(dq^{(r-2)/4})$. Replacing harmonic
+by uniform weights costs at most a factor two. A union bound
+over the endpoint and target proves the result.
+\end{proof}
+
+The averaging over sample sizes is part of the conclusion.
+Neither \eqref{rev:result} nor \eqref{rev:blocks} gives the same
+bound at a prescribed individual size.
+
+\subsection{Solutions with prescribed counts in cells}
+
+For spatially inhomogeneous families, even unrestricted sets with
+the prescribed cell counts can have a much larger mean intersection
+than $j^2/t$. The same argument accommodates this change of scale.
+
+\begin{theorem}\label{thm:cell-reverse}
+Partition the ground set into cells $H$ of sizes $N_H$. Every
+positive-weight set must meet cell $H$ in exactly $c_H$ points,
+where $\sum_H c_H=j>0$. Write $n_H(t)=|H\cap R_t|$. Use
+\[
+ L_t=\frac{Z_t}
+ {Z_N\prod_H\binom{n_H(t)}{c_H}/\binom{N_H}{c_H}},
+ \qquad \mu_t=\sum_{H:c_H>0}\frac{c_H^2}{n_H(t)}
+\]
+when all counts are feasible, with $L_t=\mathcal R_t=0$ otherwise.
+Define $\mathcal R_t$ with this new $\mu_t$.
+Fix positive numbers $m_H\ge4c_H$ on the cells with $c_H>0$
+and set $v=\sum_{H:c_H>0}c_H^2/m_H$. For $a<b\le N$ the
+conclusion \eqref{rev:result} holds with the additional hypothesis
+on its left side that
+\begin{equation}\label{rev:caps}
+ m_H\le n_H(a)\le n_H(b)\le4m_H
+           \qquad\text{whenever }c_H>0.
+\end{equation}
+The constant is independent of the number and sizes of cells.
+\end{theorem}
+\begin{proof}
+The denominator is the conditional mean given the counts, so
+$\mathbb E L_b\le1$. Start the reverse process at $b$, killing
+it if the upper bounds in \eqref{rev:caps} fail there, or when
+a lower bound first fails. At a live state replace $q_t,Q$ at
+vertex $i\in H$ by $q_i=c_H/n_H(t)$ and $Q_i=c_H/m_H$.
+Use zero for both on inactive cells. Deletion multiplies $L_t$
+by $(1-p_i)/(1-q_i)$ before killing. These multipliers have
+average one within each occupied cell, and
+$\sum_{i\in H\cap R_t}C_{il}=0$ for each $H,l$ by fixed counts.
+Thus both linear cancellations in the proof of
+Theorem~\ref{thm:reverse} hold cell by cell.
+
+In $E_t$ subtract $q_i$ at $i$. Use $2Q_i$ for the cutoff
+defining $I_t$ and $4Q_i$ for the quadratic part of the potential
+at $i$. We have $\sum_i Q_i p_i=v$, hence $\Phi_t\le8v$.
+After deleting a light point the new marginal at any other light
+point $l$ is at most $2p_l\le4Q_l$. This proves the same two
+one-step upper bounds for $\sqrt{L_t}$ and $W_t$, since killing
+only lowers their next values. In particular \eqref{rev:budget}
+holds on the stipulated event.
+
+Now $v/4\le\mu_t\le v$, $\sum_i p_i^2=\mu_t+E_t$ and
+$C_t(q_i)_i=0$. For any vector $y$, weighted Cauchy--Schwarz gives
+\[
+ y^\top C_t y\le\mathbb E\left[\left(\sum_{i\in X}y_i\right)^2
+                 \middle| R_t\right]
+ \le v\sum_{i:Q_i>0}\frac{p_i y_i^2}{Q_i},
+\]
+since $\sum_{i\in X}Q_i=v$ for every supported set. Take
+$y_i=p_i\mathbf1_{i\in I_t}-q_i$. On light coordinates use
+$p_i/Q_i\le2$, and on the others use
+$p_iq_i^2/Q_i\le p_iq_i\le2(p_i-q_i)^2$.
+Thus $z^\top C_t z\le2v E_t$. The remaining estimates for the
+intersection carry over with absolute constants.
+\end{proof}
+
+For instance, put $m_H=3aN_H/(4N)$ and $b=2a\le N$, assuming
+$m_H\ge4c_H$ on active cells. If the least active $m_H$ grows
+faster than $\log N$, the endpoint means are $4m_H/3$ and
+$8m_H/3$, so the probability of \eqref{rev:caps}
+tends to one by hypergeometric concentration and a union bound.
+Here $v=(4j^2/(3a))\sum_H (N_H/N)(Nc_H/(jN_H))^2$.
+Thus the density squared in the intersection scale is exactly
+the second moment of the prescribed spatial profile. A lower
+bound on the actual weight relative to its conditional mean is
+still required.

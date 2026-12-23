@@ -1,0 +1,183 @@
+\subsection{Distinguishing a planted solution from an ordinary sample}
+\label{sec:testing}
+
+In independent sampling a planted sample is the union of a signal
+set and independent Bernoulli noise. For recovery in this general
+model see Lee, Pernice, Rajaraman and Zadik \cite{LPRZ}. We study
+the error of distinguishing the two laws by a linear threshold.
+Here the planted law chooses $X$ uniformly from $\mathcal F_k$, then
+samples $R$ conditional on containing $X$. Write $\mathbb P_1$ for
+this law of $R$ and $\mathbb P_0$ for ordinary sampling, using the
+same sampling model in both cases. All candidates have the same
+inclusion probability, so $d\mathbb P_1/d\mathbb P_0=Z_k/\mathbb E Z_k$.
+For a real vector $l$ and threshold $s$ write
+$A(l,s)=\{\sum_{i\in R}l_i\ge s\}$.
+
+\begin{theorem}\label{thm:testing}
+Under the hypotheses of Theorem~\ref{thm:profile}, the optimal sum
+of the two error probabilities over additive threshold tests satisfies
+\begin{equation}\label{pr:test}
+ \log\inf_{l,s}\bigl(\mathbb P_0(A(l,s))+
+                   \mathbb P_1(A(l,s)^c)\bigr)
+       =-\tfrac18 B(\chi_D-b)+o(B).
+\end{equation}
+The test $W(R)\ge k(\chi_D-b)/2$ from Section~\ref{sec:tilt}
+achieves this exponent. There is no bound on the coefficients of
+competing tests.
+\end{theorem}
+
+\begin{proof}
+Write $V=\chi_D-b$. For the upper bound apply \eqref{eq:null}
+and \eqref{eq:forced} at $q/2$, using
+$\log\mathbb E Z_k=F_p(k)-bB/2+o(B)$ in the second case.
+Exponential Markov bounds each error by $\exp(-BV/8+o(B))$.
+
+For a lower bound, a comparison of log moment generating functions
+alone would not ensure mass on a specified side of a threshold.
+We construct two auxiliary laws whose likelihood ratios are controlled
+outside sets of very small probability. Their means can be moved
+slightly to either side of a common vector.
+
+First modify the solution law of \eqref{pr:scan}. Its divergence
+from the uniform law on $\mathcal F_k$ is $O(kL^{-1+o(1)})$.
+The negative part of the log likelihood ratio has expectation at
+most $1/e$, by $-x\log x\le1/e$ for $0\le x\le1$.
+Condition the scan law on the log ratio being at most
+$B L^{-\delta/3}$, where $\delta$ is the fixed parameter in the
+sampling range. Since $q\asymp\sqrt d\,e^{-d}$, Markov bounds
+the discarded mass by $L^{-2\delta/3+o(1)}$.
+Denote the new solution law by $\nu$. It satisfies
+\[
+ \max_X\nu(X)\le |\mathcal F_k|^{-1}e^{o(B)},\qquad
+ \|\widehat h\|_\infty=e^{o(d)},\qquad
+ \langle|\widehat h-h|\rangle\le L^{-\delta/3+o(1)},
+\]
+where $\widehat h_i=N\nu(i\in X)/k$. Indeed conditioning multiplies
+each site probability by at most the reciprocal of the retained
+mass, and changes the law of a uniform point of $X$
+in total variation by at most the discarded mass.
+
+Use $v_*=(h-b)/2$ and $t_i^*=p+pq(v_*)_i$. We allow a perturbation
+$v=v_*+u$, where $u$ is supported on at most two sites, has
+$\|u\|_\infty\le1$ and has zero sum for fixed size.
+For label $a=1$ take $X\sim\nu$, $j=k$, $h_Y=h$, $Y=Z_k$.
+For $a=0$ use the empty candidate, $j=0$, $h_Y=0$, $Y=1$.
+Construct the joint law $\mathbb Q_a$ by filling the complement
+as in the proof of \eqref{pr:variational}, with means
+$t_i=t_i^*+pq u_i$. Use the product-weighted slice constructed in
+Lemma~\ref{lem:fill} for fixed size. For comparison let
+$\mathbb P_a^+$ be the base incidence law normalized by $\mathbb E Y$.
+Its sample marginal is $\mathbb P_a$.
+
+Uniformly for every $X$ in the support of the auxiliary law,
+\begin{align*}
+ \mathbb E_{\mathbb Q_a}\left[
+ \log\frac{d\mathbb Q_a}{d\mathbb P_a^+}\ \middle|\ X\right]
+ &\le \log\mathbb Q_a(X)+\log\mathbb E Y-j\log p\\
+ &\quad+\tfrac12 B\|v-h_Y\|_2^2+o(B)
+ \le BV/8+o(B).
+\end{align*}
+The first line uses the complement entropy and divergence calculation
+in \eqref{pr:variational} before averaging over $X$. The modified
+$L^1$ error times the supremum bounds is still $o(1)$.
+For $a=1$ use $\log\mathbb E Y=\log|\mathcal F_k|+k\log p-bB/2+o(B)$.
+For the two labels, respectively,
+$\|v-h\|_2^2-b=V/4+o(1)$ and $\|v\|_2^2=V/4+o(1)$.
+The perturbation changes either squared norm by $o(1)$.
+
+Given $X$, the log likelihood ratio is an additive score plus a
+constant. For independent filling its coefficients are the log odds
+of $a_i(X)$ minus those of $p$, bounded by $q e^{o(d)}$ in absolute
+value. For a fixed size we may subtract a common coefficient.
+Indeed, if the product weights of the slice are $w'_i$, then
+\[
+ \frac{w'_i}{w'_j}
+ =\frac{\Pr(i\in R,\ j\notin R\mid X)}
+        {\Pr(j\in R,\ i\notin R\mid X)}
+ \le\frac{a_i(X)}{a_j(X)(1-a_i(X))}
+\]
+for distinct remaining sites, using the nonpositive covariances
+from Lemma~\ref{lem:fill}. Interchanging $i,j$ shows that the
+log weights have oscillation at most $q e^{o(d)}$, since
+$a_i(X)=p(1+O(q e^{o(d)}))$ and $p=o(q)$.
+Bernstein's inequality or Lemma~\ref{lem:fill} now bounds an upward
+deviation of $B\tau$ by $\exp(-n^{1+o(1)})$: the variance scale
+is at most $Pq^2 e^{o(d)}$ and $B\tau^2 e^{-o(d)}=n^{1+o(1)}$.
+For the slice one may use an upper bound on the coefficient range
+of at least $q$, so the rescaled deviation is at most $k\tau$.
+Thus, with $\mathbb Q_a$-probability at least $1-n^{-10}$,
+\begin{equation}\label{pr:likelihood}
+        \log(d\mathbb Q_a/d\mathbb P_a^+)\le BV/8+o(B).
+\end{equation}
+All errors are uniform in the permitted perturbations.
+
+Finally normalize a score that varies on the sample space. In the independent model
+scale to $\max_i|l_i|=1$. In the fixed-size model subtract the
+minimum and scale to range $[0,1]$, adjusting the threshold.
+A score constant on the sample space has total error one.
+If $\sum_i l_i t_i^*\ge s$, take $a=0$ and perturb to increase
+the mean by $pq$. In the independent model change the coordinate
+of largest absolute coefficient in its sign direction. In the slice
+move this mass from a site of minimum to one of maximum coefficient.
+If $\sum_i l_i t_i^*<s$, take $a=1$ and reverse the perturbation.
+In either case the auxiliary mean is at least $pq$ inside the
+error half-space. The score has range at most $2N$, so the error
+has auxiliary probability at least $pq/(2N)$, also for a strict
+inequality. This is $n^{-3+o(1)}$. Intersect with
+\eqref{pr:likelihood} and change measure to get an error probability
+at least $\exp(-BV/8-o(B))$ under the corresponding original law.
+This proves \eqref{pr:test}.
+\end{proof}
+
+The planted law weights samples by their number of solutions. It is
+generally different from conditioning on the existence of one.
+Theorem~\ref{thm:testing} makes no optimality claim for nonlinear
+decision rules.
+
+\begin{corollary}\label{cor:plant}
+Let a random $k$-set of $[N]$ have any prior $\pi$, and define
+ordinary and planted samples as above, with $\pi$ in place of the
+uniform legal law. Assume $p=N^{-\Omega(1)}$, $k=N^{\Omega(1)}$,
+$q=k/(Np)\to0$ and $\log(1/q)=o(\log N)$. Set $B=kq$ and
+$b=0,1$ for independent and fixed-size sampling, respectively.
+Suppose there is an auxiliary prior $\nu$ with
+\[
+ \nu(X)\le e^{o(B)}\pi(X)\ \text{uniformly},\qquad
+ h_i=(N/k)\nu(i\in X),\qquad \max_i h_i=q^{-o(1)} .
+\]
+Then the logarithm of the optimal sum of threshold errors is at
+least $-B(\|h\|_2^2-b)/8-o(B)$. Equality up to $o(B)$ holds if
+for some constant $c>0$ the original prior satisfies
+\[
+ \Pr_\pi\left(\left|\sum_{i\in X} h_i-k\|h\|_2^2\right|
+              >kq^{1/5}\right)\le \exp(-c k q^{2/5}).
+\]
+\end{corollary}
+
+\begin{proof}
+For the lower bound repeat the midpoint construction in
+Theorem~\ref{thm:testing} with the given $\nu,h$. The log likelihood
+contribution of the prior is now $\log(\nu(X)/\pi(X))\le o(B)$.
+Conditional on $X$ the reference sample law is ordinary sampling
+conditioned to include $X$. Its normalizing log probability is
+$k\log p-bB/2+o(B)$ by the same factorial expansion, since
+$p\|h\|_\infty^2=o(1)$ and $q\|h\|_\infty^3=o(1)$.
+Thus the same conditional entropy comparison applies with no
+approximation of $h$ needed. The likelihood tail is at most
+$\exp(-B q^{1/2+o(1)})$ and the mean perturbation gives an error
+of probability at least $pq/(2N)$ under the auxiliary law.
+The former is superpolynomially small and the latter at least
+inverse polynomial, while $\log N=o(B)$. This proves the lower bound.
+
+For the upper bound use $W_h=\sum_{i\in R}h_i-P$ and the
+threshold $k(\|h\|_2^2-b)/2$. The ordinary centered log moment
+at $q/2$ is at most $B(\|h\|_2^2-b)/8+o(B)$ by the argument
+of \eqref{eq:null}. Conditional on $X$ under the planted law,
+the same bound holds for the centered log moment at $-q/2$
+by the complement calculation in Section~\ref{sec:tilt}.
+The conditional mean is $\sum_{i\in X} h_i-bk+o(k)$ uniformly.
+On the indicated typical event it equals $k(\|h\|_2^2-b)+o(k)$.
+The remaining prior mass is negligible even after multiplication
+by $\exp(O(B\|h\|_\infty))$, since
+$q^{2/5}\gg q\|h\|_\infty$. Exponential Markov finishes the proof.
+\end{proof}

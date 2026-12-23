@@ -1,0 +1,53 @@
+\subsection{Application to linear block systems}
+
+\begin{theorem}\label{cp:sharp}
+Under the upper bounds and growth assumptions of
+Section~\ref{sec:omit}, for all $d\to\infty$ with $d=o(\log N)$,
+in either sampling model,
+\[
+       \chi\le (1+o_{\Pr}(1))\frac{e^d}{(r!d)^{1/(r-1)}} .
+\]
+In the regular case $\chi/b_*(d)\to1$ in probability.
+No expansion condition is imposed.
+\end{theorem}
+
+\begin{proof}
+Write $h=r-1$. For $d>(\log\log N)^2$ use
+Theorem~\ref{om:complete}. In the remaining range work first
+with independent sampling. Apply Theorem~\ref{cp:abstract} with
+$A=\Lambda=e^{hd}$ and $t=\lceil d^2\rceil$. Its degree bounds
+hold since $\Delta_1\le DB^h$ and
+$\Delta_j p^{r-j}\le(Bp)^{r-j}$ for $2\le j<r$, with
+$Bp=e^d D^{-1/h}$ polynomially small. Both restrictions on $t$
+hold, in particular $t\log A=O((\log\log N)^6)$.
+
+At the layer rate $q$ we have
+$d'=\log(BqD^{1/h})=d-\log t+o(1)\sim d$.
+For fixed $\epsilon>0$ take $b=\lceil(1+\epsilon)b_*(d')\rceil$.
+Theorem~\ref{tilt:partial} gives \eqref{cp:loss}, uniformly in
+the deterministic restriction, with some fixed $c>0$. Only the
+mean loss is used. Now
+\[
+ \frac{tb}{b_*(d)}=(1+\epsilon)\frac{tq}{p}
+             \left(\frac{d}{d'}\right)^{1/h}
+             +O\left(\frac{t}{b_*(d)}\right)
+             =1+\epsilon+o(1),\qquad
+ \frac{(A/t)^{1/h}}{b_*(d)}=\left(\frac{r!d}{t}\right)^{1/h}=o(1).
+\]
+This proves the upper bound since $\epsilon$ is arbitrary.
+To pass to a uniform sample of size $P=Np$, dominate it with
+high probability by the independent sample of rate
+$p(1+P^{-1/4})$ using a random ordering. Here $P$ grows polynomially
+by $BD\le2N$ and $D\ge N^\zeta$, and the change in $d$ is $o(1)$.
+For regular systems the largest legal class has size at most
+$(1+o_{\Pr}(1))P/b_*(d)$ by the first moment bound of
+Theorem~\ref{thm:single} as used in Section~\ref{sec:omit}.
+Both sample sizes are $(1+o_{\Pr}(1))P$, giving the reverse bound.
+\end{proof}
+
+In particular, on the connected $q^3$-point example of
+Section~\ref{sec:examples}, take $r=3$ and $p=q^{-3/2}\log q$.
+Then $\chi\sim\log q/\sqrt{6\log\log q}$ in probability. An entire
+layer can retain a positive fraction of its incident pairs internally.
+The completion argument only gives later points of a region higher
+priority when its earlier omissions create many partial edges.

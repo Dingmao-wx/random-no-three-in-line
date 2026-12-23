@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Extremal sets in random restrictions of block systems}
+\hypersetup{pdftitle={Extremal sets in random restrictions of block systems}}
+\begin{document}
+\paperheading{Extremal sets in random restrictions\\of block systems}
+\begin{abstract}
+Let a collection of $B$-element blocks on $N$ vertices be $D$-regular, with each pair of vertices in at most one block. We study the largest subset of a random sample that meets every block in at most $r-1$ points, for fixed $r\ge3$. Assume $B,D$ grow at least polynomially in $N$ and the sample size exceeds $(N/B)D^{-1/(r-1)}$ by a diverging factor bounded by a sufficiently small fixed power of $N$. We locate the maximum to an error smaller than the first finite population correction. The same center applies to independent vertex sampling. In a uniform random ordering, the first appearance of a legal $j$-set occurs $j/2+o_{\Pr}(j)$ positions after the independent first-moment benchmark in the corresponding range. The proof counts admissible sets by an entropy estimate and a compensated scan, then uses matchings of forbidden configurations to bound pairs of nearly coincident sets. A low-rank approximation permits different overlap densities across the system. For irregular systems with repeated pairs, we determine the joint membership patterns of any fixed number of solutions to first order. The region can be nonconvex. For $d=\log(pBD^{1/(r-1)})\to\infty$, $d=o(\log N)$, the chromatic number is asymptotic in probability to $e^d/(r!d)^{1/(r-1)}$. For irregular linear systems the leading term is governed by the densest induced subhypergraph. Fractional colouring has the same leading term. We complete partial colourings by assigning priorities in successive samples. Under polynomial spectral decay we give the growth rate of sunflower packings in the strict feasible region.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a finite affine plane of order $q$. Keep each point independently with probability $p$. An arc is a set of points with no three collinear. If $d=\log(q\sqrt{q+1}\,p)$ tends to infinity and $d=o(\log q)$, the maximum arc size $M$ in the retained set satisfies
+\begin{equation}\label{eq:arc}
+ \frac{(q+1)M^2}{6q^2}
+ =d-\frac12\log d+1-\frac12\log 6+o_{\Pr}(1).
+\end{equation}
+For instance $p=q^{-3/2}\log q$ gives $M\sim\sqrt{6q\log\log q}$ in probability. We obtain a more precise estimate, including the displacement of the maximum from the zero of the logarithmic first moment in the independent model. For sufficiently small fixed $\delta>0$, sampling at $p=q^{-3/2+\delta}$ gives a displacement of $(3/2+o_{\Pr}(1))q^{1/2-\delta}$ towards smaller arcs. See Corollary~\ref{cor:power}.
+
+\subsection{The general setting}
+Let $\mathcal B$ be a collection of subsets of a set of $N$ vertices. Each block contains $B$ vertices, each vertex is in $D$ blocks and any two distinct vertices lie together in at most one block. Assume
+\[
+ B,D\ge N^\zeta\quad\text{for a fixed }\zeta>0,\qquad
+ u=B/N,\qquad T=|\mathcal B|=D/u .
+\]
+Fix $r\ge3$. A set is legal, or admissible, if it meets every block in at most $r-1$ vertices. Equivalently, it is independent in the $r$-uniform hypergraph consisting of every $r$-subset of every block. The linearity assumption is on $\mathcal B$ itself. The hypergraph of forbidden sets may have large codegrees.
+
+Sample either each vertex independently with probability $p$, or exactly $P=Np$ vertices uniformly when this is an integer. Write $M$ for the maximum size of a legal subset of the sample. Use natural logarithms and put
+\[
+ L=\log N,\qquad m_0=u^{-1}D^{-1/(r-1)},\qquad
+ d=\log(P/m_0),\qquad m=m_0d^{1/(r-1)} .
+\]
+In Sections~1--\ref{sec:examples} we take $d\to\infty$ and $d=o(L)$. Section~\ref{sec:hitting} derives a uniform extension for the maximum. Set $A_0=0$ and for $x>0$ let
+\[
+ A_x=\frac{D(xu)^{r-1}}{r!},\quad
+ F(x)=x[\log(P/x)+1-A_x],\quad
+ G_P(x)=P H_2(x/P)-xA_x\quad(0<x\le P),
+\]
+where $H_2(y)=-y\log y-(1-y)\log(1-y)$ with $0\log0=0$. Denote the positive roots of $F$ and $G_P$ by $k_0$ and $\kappa_P$, respectively, and set $q_0=k_0/P$.
+
+\begin{theorem}\label{thm:main}
+Under the preceding hypotheses, there are constants $a,c>0$ such that in both sampling models
+\[
+ \Pr\left(|M-\kappa_P|> k_0 q_0^{(r-1)/2}e^{-ad}/d\right)
+ \le \exp(-N^c)
+\]
+for all sufficiently large $N$. In particular
+\[
+ M=k_0-(1+o_{\Pr}(1))\frac{k_0^2}{2(r-1)dP}.
+\]
+\end{theorem}
+
+The proof under a spectral assumption is Theorem~\ref{corr:theorem}. Sections~\ref{low:section} and~\ref{loc:section} remove that assumption, culminating in Theorem~\ref{loc:theorem}. The error bound concerns the location of the maximum. It does not give its limiting distribution.
+
+\begin{theorem}\label{thm:single}
+Let $C_k$ be the number of legal $k$-sets in the full system. For $k/m$ in any fixed compact subinterval of $(0,\infty)$, there exists $\alpha>0$ such that uniformly
+\begin{equation}\label{eq:single}
+ \log C_k=k\log(N/k)+k-kA_k+O(kN^{-\alpha}).
+\end{equation}
+\end{theorem}
+Propositions~\ref{sing:upper} and~\ref{scan:lower} give the two inequalities. Writing $Z_k$ for the sample count, multiplication by $p^k$ gives $\log\mathbb E Z_k=F(k)+O(kN^{-\alpha})$ for independent sampling. Under fixed-size sampling the corresponding factor is $(P)_k/(N)_k$, where $(n)_k$ denotes a falling factorial. Stirling's formula then gives $G_P(k)+O(kN^{-\alpha})$, reducing $\alpha$ if necessary. The two approximations to the log first moment have distinct positive zeros even to the precision needed for Theorem~\ref{thm:main}.
+
+\subsection{Applications and the role of the overlap}
+For an affine plane $N=q^2$, $B=q$, $D=q+1$, $r=3$. The incidence matrix $A$ satisfies $AA^\top=qI+\mathbf 1\mathbf 1^\top$, so the spectral case suffices. More generally let $s_*=(r!)^{1/(r-1)}$. Evaluating $F$ at fixed multiples of $m$ shows $k_0\sim s_*m$. Since $A_{k_0}=\log(P/k_0)+1$, the conclusion of Theorem~\ref{thm:main} yields
+\[
+ A_M=d-\frac{\log d}{r-1}+1-\log s_*+o_{\Pr}(1).
+\]
+This gives \eqref{eq:arc}. The same general theorem applies to the blocks of any Steiner $2$-design satisfying the growth assumptions, to the lines of higher dimensional affine spaces over growing finite fields of fixed dimension, and to a polynomial number of parallel classes in an affine plane. In the last example keeping $D$ parallel classes means retaining all the lines in each of $D$ distinct directions. These examples impose only the stated cap on line or block occupancies.
+
+For comparison, suppose the system is a disjoint union of two identical planes. Two legal sets can agree on one plane and be different on the other. A bound for the entropy cost of an overlap based on a single global density would then miss the shared constraints within the first plane. In the general argument the overlap is a function on blocks. The distribution of the sample against the same block tests supplies an additional cost. Within a region of almost complete agreement, a matching of forbidden sets in the union measures the obstruction to extending one of the two solutions.
+
+Section~\ref{sec:examples} shows that even a connected system can violate the global pair estimate by an exponential factor. It also gives a connected system with a growing number of large nonconstant singular modes, and a criterion for transferring the correction to systems with modified constraints. In particular, one can replace a polynomially small fraction of the blocks without imposing any incidence conditions on the replacements of comparable size.
+
+Theorems~\ref{thm:typical} and~\ref{thm:reverse} connect the count inside a typical sample to the geometry of its solutions. For $j\asymp m$ satisfying \eqref{typ:range} below $\kappa_P$, the logarithm of the count is $G_P(j)+o(j^2/P)$ with high probability. For two independent uniform solutions of the same size $j$, the intersection concentrates at $j^2/t$ when the sample size $t$ is uniform between $P+1$ and $2P$. The latter implication uses a deletion inequality valid for every weighted family of $j$-sets.
+
+\paragraph{Related work.}
+Roche-Newton and Warren \cite{RNW} and Bhowmick and Roche-Newton \cite{BRN} studied arcs in random subsets of the finite plane. Chen, Liu, Nie and Zeng \cite[Theorem~1.1]{CLNZ} determine the order up to polylogarithmic factors across the sampling range. In particular, at $p=q^{-3/2+\delta}$ for small fixed $\delta>0$ their result gives $q^{1/2}$ up to such factors. Corollary~\ref{cor:power} gives the equivalent $\sqrt{6\delta q\log q}$ and a correction relative to $k_0$ in a smaller range. Nenadov \cite{Nen} bounds the number of arcs of given size for sizes much larger than $q^{1/2}(\log q)^{3/2}$. Chen, Nie, Yu and Zhang \cite{CNYZ} study the general position problem in random subsets of finite vector spaces up to polylogarithmic factors. The general position condition in higher dimension differs from our line constraint. Our emphasis is the range just above $m_0$, the logarithmic precision in \eqref{eq:single}, and the finite population correction. An antecedent for the compensated scan is the ordered sweep in the integer grid studied by Prellberg \cite{Pre}, who also describes earlier compensated processes. Section~\ref{sec:scan} works with a block capacity and estimates the entropy of the output. We give the details since both the accuracy and the range of block sizes matter for the subsequent pair count.
+
+A separate first-order result, Theorem~\ref{thm:capacity}, allows several forbidden sizes and arbitrary deterministic vertex scores. Its proof uses Sections~\ref{sec:scan}, \ref{sec:coupling} and the projection argument of Section~\ref{low:section}. Corollary~\ref{cor:capexample} illustrates why restrictions to subsets and the entropy of concentration both affect the answer. Theorem~\ref{thm:repeat} permits repeated pairs, as in the quadratic graphs of Corollary~\ref{cor:quadratics}. Theorem~\ref{thm:spectrum} characterizes attainable intersections of near-maximizers. Corollary~\ref{cor:specgap} bounds the cost of intermediate overlap via the second eigenvalue. Proposition~\ref{prop:specflat} attains its leading coefficient. Theorem~\ref{thm:patterns} gives a joint region for labelled configurations without regularity. For two arcs sharing half their sites the constant is $\sqrt{24/5}$. Theorems~\ref{thm:colour} and~\ref{thm:packing} treat partitions and growing sunflowers under \eqref{exp:gap}. For partitions without that assumption see Theorem~\ref{cp:sharp}. Theorem~\ref{den:main} identifies the density governing integral and fractional colouring for irregular linear systems. Proposition~\ref{den:example} gives connected examples where the sample size divided by the largest legal size misses the chromatic number by a diverging factor. The completion theorem and its ordered list colouring lemma (Theorem~\ref{cp:abstract} and Lemma~\ref{cp:batch}) can be read independently of the block estimates.
+
+\input{single}
+\input{scanning}
+\input{exposure}
+\input{coupling}
+\input{overlap}
+\input{lowrank}
+\input{local}
+
+\section{Connected examples and changes of constraints}\label{sec:examples}
+
+\subsection{Failure of the global pair bound on a connected system}
+
+\begin{proposition}\label{prop:counter}
+For $r=3$ there are connected regular linear block systems in which
+the logarithm of the pair count exceeds the main term of
+\eqref{eq:pair} by $\Omega(kd)$ for $a=b=c=k/2$ and $k\sim k_0$.
+\end{proposition}
+\begin{proof}
+Start with two disjoint affine planes of order $q$ and choose a line
+$L_i$ and a point $x_i\in L_i$ in each. Exchange $x_1,x_2$ in the
+two chosen lines, leaving all other blocks unchanged. We have
+$N=2q^2$, $B=q$ and $D=q+1$. No new within-plane pair occurs and
+the cross-plane pairs of the new blocks are disjoint. Each plane
+remains connected using two directions different from that of its
+chosen line, and the new blocks connect the planes.
+
+Take $k$ even with $k\sim k_0$, and put $h=k/2$. In the original
+planes independently choose a uniform legal $h$-set $C$ in the
+first and two uniform legal $h$-sets $U,V$ in the second. Translation
+invariance gives $\mathbb E|U\cap V|=h^2/q^2=O(d/q)$.
+The probability that $x_1\in C$ or $x_2\in U\cup V$ is at most
+$3h/q^2$. Thus a fraction $1-o(1)$ of the choices are disjoint and
+avoid the exchanged points. For these choices both $C\cup U$ and
+$C\cup V$ stay legal in the new system.
+
+In a single plane use sample parameter $P/2$, so $m_0$ is halved,
+$d$ is unchanged and the single-plane value of $A_h$ is $A_k$.
+By Theorem~\ref{thm:single},
+\[
+ \log|\mathcal P_{h,h,h}|
+ \ge \tfrac32 k\bigl(\log(N/k)+1-A_k\bigr)+o(k).
+\]
+In contrast, the proposed right side of \eqref{eq:pair} is
+\[
+ \tfrac32 k\bigl(\log(2N/k)+1\bigr)-\tfrac{15}{8}k A_k+o(k).
+\]
+The difference is at least
+$3kA_k/8-(3k/2)\log 2+o(k)=\Omega(kd)$.
+\end{proof}
+
+The common set occupies just one plane. The calculation explains
+why the entropy cost in \eqref{low:blocking} involves the mean
+of a power of the local overlap.
+
+\subsection{A connected example with many large singular values}
+
+Let $q\ge4$ be a prime power. Partition the slopes in $\mathbb F_q$ into $H$ and its complement, with $h=|H|=\lfloor q/2\rfloor$. Put $\epsilon_t=0$ for $t\in H$ and $\epsilon_t=1$ otherwise. On $\mathbb F_q^3$ take the blocks
+\[
+ \{(x,tx+b,i+\epsilon_t x):x\in\mathbb F_q\},
+ \qquad t,b,i\in\mathbb F_q .
+\]
+Thus $N=q^3$ and $B=D=q$. Each point determines $b,i$ once a slope is chosen. Two points with different first coordinates determine at most one slope and hence at most one common block. Distinct points with equal first coordinates share no block. Two directions in $H$ connect each layer of constant third coordinate, and every block of a slope outside $H$ visits every layer. The incidence graph is connected.
+
+Let $z(x,y,j)=f(j)$ for any real function on the field with $\sum_j f(j)=0$. For the incidence matrix $A$, each block sum is $q f(i)$ if $t\in H$ and zero otherwise. Therefore
+\[
+ \frac{AA^\top}{BD}z=\frac hq z .
+\]
+There are $q-1$ independent such vectors, all orthogonal to the constants. The bound \eqref{exp:gap} fails on this entire space. Nevertheless Theorem~\ref{thm:main} applies. For instance, when $r=3$ and $p=q^{-3/2}\log q$ we have $m_0=q^{3/2}$ and $d=\log\log q$. Thus
+\[
+ \frac{M^2}{6q^3}=d-\tfrac12\log d+1-\tfrac12\log 6+o_{\Pr}(1).
+\]
+Rounding $Np$ to an integer in the uniform model changes $d$ by $o(1)$.
+
+\subsection{Transferring the correction to modified constraints}
+
+For a hypergraph $\mathcal H$, let $M_{\mathcal H}(S)$ be the largest size of an independent subset of $S$. The following comparison also applies when the modified hypergraph has no block representation.
+
+\begin{proposition}\label{prop:modify}
+Let $\mathcal H,\mathcal H'$ be hypergraphs on the same $N$ vertices with nonempty edges. Suppose every edge in their symmetric difference contains some member of a family $\mathcal C$ of sets of sizes between $1$ and $R$. Put $w=\sum_{C\in\mathcal C} p^{|C|}$. Under either sampling law, for each integer $t\ge1$,
+\[
+ \Pr\bigl(|M_{\mathcal H}(S)-M_{\mathcal H'}(S)|\ge Rt\bigr)
+ \le \frac{w^t}{t!}.
+\]
+\end{proposition}
+\begin{proof}
+Take a maximal disjoint family of members of $\mathcal C$ contained in $S$. Deleting their union hits every member contained in $S$, so the induced hypergraphs agree after these deletions. Either maximum changes by at most the number of deleted vertices, and both decrease to the same value. A difference of at least $Rt$ therefore requires at least $t$ disjoint members. For each such unordered collection, its joint inclusion probability is at most the product of the $p^{|C|}$. In the uniform law this follows from $(P)_j/(N)_j\le p^j$ for a union of size $j$, with probability zero if $j>P$. Summing over disjoint collections gives at most $w^t/t!$.
+\end{proof}
+
+Let $\mathcal H$ be the forbidden hypergraph of Theorem~\ref{thm:main} and put $\Delta=k_0^2/(2(r-1)dP)$. If $R$ is bounded and $w=o(\Delta)$, the expansion $M_{\mathcal H'}=k_0-(1+o_{\Pr}(1))\Delta$ holds with the original parameters. Indeed, $\Delta$ grows at least polynomially in $N$ since $N\ge1+D(B-1)$ and $d=o(\log N)$. Taking $t=\lceil\max(e^2w,\sqrt\Delta)\rceil$ makes the comparison error at most $e^{-t}$ and $Rt=o(\Delta)$.
+
+For example, one may replace an arbitrary $O(N^{-\delta})$ fraction of the blocks by sets of size at most $2B$, for fixed $\delta>0$, still imposing capacity $r-1$. Take all $r$-subsets of the old and new blocks involved in these changes. Then
+\[
+ w=O\bigl(N^{-\delta}T(Bp)^r\bigr)
+   =O\bigl(N^{-\delta}m_0 e^{rd}\bigr)=o(\Delta),
+\]
+since $\Delta\asymp m_0 d^{2/(r-1)-1}e^{-d}$. No regularity or intersection condition is required of the replacement blocks. Alternatively, arbitrary changes supported on edges meeting a small exceptional set can be controlled using just the singletons of that set.
+
+\input{hitting}
+\input{typical}
+\input{reverse}
+\input{capacity}
+\input{repeated}
+\input{spectrum}
+\input{patterns}
+\input{colour}
+\input{packing}
+\input{localcolour}
+\input{omission}
+\input{tilt}
+\input{completion}
+\input{blockapplication}
+\input{density}
+
+\section{Further directions}
+In the proof for $d=o(\log N)$, polynomial savings dominate every fixed exponential in $-d$. Determining the largest admissible power in Corollary~\ref{cor:power} requires quantitative control of the losses throughout the proof. For bounded block sizes, the terms from repeated vertices require a different estimate. A second problem is to determine the scale of fluctuations within the interval of Theorem~\ref{thm:main}. Even for a finite affine plane this requires finer information on pairs differing in few vertices.
+
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6, December 2026, available via OpenAI) was used
+for mathematical exploration, development and checking of proof arguments,
+drafting and typesetting. Inputs included project research notes
+and the literature cited here. This working draft awaits independent
+human verification.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AMS} G. Araujo-Pardo and L. Mart\'inez-Sandoval, The arc chromatic number for Galois projective planes, affine planes and Euclidean grids, \href{https://arxiv.org/abs/2601.19043}{arXiv:2601.19043} (2026).
+\bibitem{BRN} K. Bhowmick and O. Roche-Newton, Counting arcs in $\mathbb F_q^2$, \emph{Discrete Comput. Geom.} \textbf{72} (2024), 1630--1646. \href{https://doi.org/10.1007/s00454-023-00622-w}{doi:10.1007/s00454-023-00622-w}.
+\bibitem{CLNZ} Y. Chen, X. Liu, J. Nie and J. Zeng, Random Tur\'an and counting results for general position sets over finite fields, \href{https://arxiv.org/abs/2309.07744}{arXiv:2309.07744}, Theorem~1.1.
+\bibitem{CM} J. Cooper and D. Mubayi, Coloring sparse hypergraphs, \href{https://arxiv.org/abs/1404.2895}{arXiv:1404.2895}, Theorem~5.
+\bibitem{CNYZ} Y. Chen, J. Nie, J. Yu and W. Zhang, Maximum in-general-position set in a random subset of $\mathbb F_q^d$, \emph{J. Combin. Theory Ser. B} (2026). \href{https://doi.org/10.1016/j.jctb.2026.05.001}{doi:10.1016/j.jctb.2026.05.001}.
+\bibitem{DFG} M. Dyer, A. Frieze and C. Greenhill, On the chromatic number of a random hypergraph, \emph{J. Combin. Theory Ser. B} \textbf{113} (2015), 68--122. \href{https://doi.org/10.1016/j.jctb.2015.01.002}{doi:10.1016/j.jctb.2015.01.002}.
+\bibitem{Gam} D. Gamarnik, The overlap gap property: a geometric barrier to optimizing over random structures, \href{https://arxiv.org/abs/2109.14409}{arXiv:2109.14409} (2021).
+\bibitem{GS} D. Gamarnik and M. Sudan, Limits of local algorithms over sparse random graphs, \href{https://arxiv.org/abs/1304.1831}{arXiv:1304.1831} (2013).
+\bibitem{MPS} A. Martinsson, K. Panagiotou, P. Su and M. Truji\'c, The chromatic number of dense random block graphs, \href{https://arxiv.org/abs/2007.07700}{arXiv:2007.07700}.
+\bibitem{Nen} R. Nenadov, The number of arcs in $\mathbb F_q^2$ of a given cardinality, \emph{Discrete Comput. Geom.} \textbf{76} (2026), 664--669. \href{https://doi.org/10.1007/s00454-025-00748-z}{doi:10.1007/s00454-025-00748-z}.
+\bibitem{Pre} T. Prellberg, A discrete wavefront construction for the no-three-in-line problem, \href{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629} (2026).
+\bibitem{RNW} O. Roche-Newton and A. Warren, Arcs in $\mathbb F_q^2$, \emph{European J. Combin.} (2022). \href{https://doi.org/10.1016/j.ejc.2022.103512}{doi:10.1016/j.ejc.2022.103512}.
+\bibitem{RV} M. Rudelson and R. Vershynin, Sampling from large matrices: an approach through geometric functional analysis, \emph{J. ACM} (2007), Art. 21. \href{https://arxiv.org/abs/math/0503442}{arXiv:math/0503442}.
+\bibitem{tropp} J. A. Tropp, Freedman's inequality for matrix martingales, \emph{Electron. Commun. Probab.} \textbf{16} (2011), 262--270. \href{https://arxiv.org/abs/1101.3039}{arXiv:1101.3039}.
+\bibitem{Wood} D. R. Wood, Hypergraph colouring and degeneracy, \href{https://arxiv.org/abs/1310.2972}{arXiv:1310.2972} (2014).
+\bibitem{ZHS} Y. Zhou, S. Hu and Z. Sheng, Extracting densest sub-hypergraph with convex edge-weight functions, \href{https://arxiv.org/abs/2207.08340}{arXiv:2207.08340} (2022).
+\end{thebibliography}
+\end{document}

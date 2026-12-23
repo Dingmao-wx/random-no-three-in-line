@@ -1,0 +1,523 @@
+\section{A necessary and sufficient condition for the full pattern}\label{sec:inter}
+
+The loss of a factor $L$ in \eqref{sites:range} comes from charging
+every displaced label at unit cost. We now integrate an interpolation
+between the two processes. A change of one more label then costs
+a second difference of a test averaged against Poisson noise.
+The main geometric point is that, after specifying a reason for
+this change, the rest of the sample still admits a useful coupling.
+
+\begin{theorem}\label{thm:criterion}
+Keep the assumptions of Theorem~\ref{thm:iso}, allowing $c=c_n$
+to vary. In either model the following are equivalent.
+\begin{enumerate}
+\item $\displaystyle B_n=\mu^2 L\ell/n\longrightarrow0$.
+\item $d_{\rm TV}(\mathcal I,\mathcal Z)\to0$.
+\item Both joint approximations in \eqref{sites:result} hold.
+\end{enumerate}
+Equivalently, the criterion is
+$(2Ac^2-1)L+\log L+\log\ell\to+\infty$.
+\end{theorem}
+
+Necessity follows from Theorem~\ref{thm:columns} by projection.
+The final reformulation follows from Theorem~\ref{thm:iso}.
+For sufficiency we may assume
+\begin{equation}\label{int:range}
+             n^{0.49}\le\mu,\qquad B_n=o(1),
+\end{equation}
+since the complementary indices with smaller mean are covered by
+Theorem~\ref{thm:sites}. In particular $\mu\le\sqrt n$ and
+$\max_x w_x=O(\mu L\ell/n)\le n^{-1/2+o(1)}$.
+
+\subsection{A comparison using first and second differences}
+
+Thinning with independent Poisson immigration and orthogonality
+of iterated differences are standard in Poisson analysis. See
+Last \cite{Last} for the general theory. We give the finite calculation
+needed here to compare a process jointly with an integer statistic.
+
+We first work on an arbitrary finite set of indices. Write $B$
+for a random subset, $W$ for an integer statistic, $\rho_x=\Pr(x\in B)$
+and $\rho=\sum_x\rho_x$. Let $(B^x,W^x)$ have their law conditional
+on $x\in B$, coupled to $(B,W)$, and put $B^-_x=B^x\setminus\{x\}$.
+Let $U$ be independent uniform on $\{0,\ldots,T-1\}$ for an integer
+$T\ge1$. Write $\Delta_x f(b,w)=f(b+e_x,w)-f(b,w)$ for a test
+on counting vectors and integers. For $t\in(0,1)$, let
+\[
+ g_{x,t}(b,w)=\E\Delta_x f(t\circ b+Z_{1-t},w+U),\qquad
+ h_{xy,t}(b,w)=\E\Delta_y\Delta_x f(t\circ b+Z_{1-t},w+U),
+\]
+where $t\circ b$ retains each unit independently with probability $t$
+and $Z_s$ consists of independent Poisson variables of means $s\rho_x$.
+All averaging here uses fresh independent randomness. We take
+$0\le f\le1$. In particular $g_{x,t}(b+e_y,w)-g_{x,t}(b,w)
+=t h_{xy,t}(b,w)$.
+
+\begin{lemma}\label{lem:interpolate}
+Let $K$ be a positive integer. For each test and $0<t<1$ suppose
+the label comparison satisfies
+\begin{align}
+ &\sum_x\rho_x\E|g_{x,t}(B^-_x,W^x)-g_{x,t}(B,W^x)|
+ \nonumber\\
+ &\qquad\le e+\sum_{x\ne y}\rho_x\rho_y a_{xy}
+                         \E|h_{xy,t}(B,W)|,                 \label{int:input}
+\end{align}
+with nonnegative $e,a_{xy}$ independent of the test and of $t$.
+Split the matrix $a$ into any finite sum of nonnegative matrices
+$a^{(j)}$. Write $A_j=\sum_{x\ne y}\rho_x\rho_y a^{(j)}_{xy}$
+and $D_j^2=\sum_{x\ne y}\rho_x\rho_y(a^{(j)}_{xy})^2$.
+Then
+\begin{align}
+ d_{\rm TV}((B,W+U),(Z_1,W+U))
+ &\le e+2\sum_x\rho_x\Pr(|W^x-W| >K)\nonumber\\
+ &\quad+C K\sqrt\rho/T+C\sum_j\sqrt{A_j D_j}.
+                                                        \label{int:output}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Differentiate $\E f(t\circ B+Z_{1-t},W+U)$, using one exposed
+Bernoulli unit at a time and the Poisson mass function. The derivative
+is
+\[
+ \sum_x\rho_x \E[g_{x,t}(B^-_x,W^x)-g_{x,t}(B,W)].
+\]
+This follows also by absolute differentiation of the Poisson series
+on compact subintervals. The endpoints follow by continuity.
+
+Write $s=1-t$. At any fixed input, without averaging in the integer
+coordinate, the squared first differences after noise, summed with
+weights $\rho_x$, are at most $1/s$. For the mixed second differences
+over ordered distinct pairs the corresponding bound with weights
+$\rho_x\rho_y$ is $2/s^2$. Indeed, for positive means, the centred,
+standardized Poisson coordinates and their products for unordered
+distinct pairs form an orthonormal family. The coefficient of one
+coordinate equals $\sqrt{s\rho_x}$ times the averaged first
+difference by shifting the Poisson series. For a pair the multiplier
+is $s\sqrt{\rho_x\rho_y}$. Apply Bessel's inequality and then
+Jensen's inequality for any additional averaging. Zero weights
+may be omitted.
+
+For $g_{x,t}(B,W^x)-g_{x,t}(B,W)$ use the endpoint argument
+of Lemma~\ref{lem:sites}. On displacements at most $K$ there are
+at most $4K+2$ possible endpoints determined by $W$ alone.
+The weighted sum of absolute first differences at each is at
+most $\sqrt{\rho/s}$ by Cauchy--Schwarz. Integrate $s^{-1/2}$
+and pay two for larger displacements. For the label term use
+\eqref{int:input}. By the second difference bound, each matrix
+costs at most $\min(2A_j,\sqrt2 D_j/s)$ pointwise in $s$.
+Its geometric mean bound integrates to $O(\sqrt{A_jD_j})$.
+This proves \eqref{int:output}.
+\end{proof}
+
+\subsection{Stability under conditioning on a few pencils}
+
+Return to \eqref{int:range}, with $N=n^2$ and $m=\lfloor cn\rfloor$.
+In this section polylogarithmic bounds have fixed exponents. We
+allow a bounded set $A_0$ of distinct centres. Exclude a set $D$
+consisting of the centres, a polylogarithmic number of whole lines
+through these centres and a polylogarithmic number of additional
+sites. Require at most one sampled point per line through each
+centre. Denote the combined avoidance event by $E$. Write $V$
+for a sample conditional on $E$, either at independent rate $p$
+or uniform at a size $m+O((\log n)^C)$ for fixed $C$.
+The isolation test on $V$ itself still uses every grid line.
+
+\begin{lemma}\label{lem:background}
+The following estimates hold uniformly for these restrictions.
+\begin{enumerate}
+\item Any bounded number $b$ of prescribed distinct sites has
+inclusion probability $O_b(p^b)$. For any $y\notin A_0$, the
+probability that every line through $y$ contains at most one point
+of $V\setminus\{y\}$ is $O(w_y)$, also conditional on inclusion
+of the specified sites whenever feasible.
+\item There is a coupling with the original unrestricted sample $S$
+in the same model such that
+\begin{equation}\label{int:stable}
+ \Pr(\mathcal I(V)\ne\mathcal I(S)
+           \ \text{or}\ |V\triangle S| > n^{1/10})\le n^{-1/12}
+\end{equation}
+for all sufficiently large $n$.
+\item If a deterministic set $P$ of polylogarithmic size is
+adjoined, the probability that the isolation pattern outside $A_0$
+changes is at most $n^{-1/2+o(1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $d(z)=\sum_{x\in A_0}m_x(z)$. On a legal set of $O(n)$
+sites the sum of $d(z)$ is $O(n^{3/2}\sqrt L)$ by Cauchy--Schwarz
+on the occupied lines of each pencil, since no such line occurs
+twice. Consequently at least $N/2$ sites are available for one
+further point. Deletion counting gives the inclusion bound as
+in Lemma~\ref{lem:sitecouple}. In the independent model use
+Harris's inequality. Prescribing inclusion leaves the same type
+of restriction on the other sites, clearing the lines through
+each prescribed point and each centre, and excluding the
+prescribed sites themselves. If a prescribed point other than
+$y$ is present, ignoring it in the test at $y$ gives an upper
+bound.
+
+\paragraph{Comparing avoidance probabilities.}
+For these events, in the independent model let $h=\Pr(E)$.
+Uniform avoidance at any of the stated sizes has probability
+$h(1+\delta_n)$, with $|\delta_n|$
+at most $n^{-1+o(1)}$. Here are details to justify the relative
+precision even when many lines are cleared. If $h_j$ denotes
+uniform avoidance at size $j$, the conditional mean number
+of blocked additions is at most
+$|D|+O(p\sum_z d(z))=n^{1+o(1)}$ for $j\asymp n$ by the inclusion
+bound. Its second moment is at most $n^{2+o(1)}$ using also
+$\sum_z d(z)^2=O(n^3)$. As in Lemma~\ref{lem:precision},
+\[
+ 0\le h_j-h_{j+1}\le h_j n^{-1+o(1)},\qquad
+ |h_{j+2}-2h_{j+1}+h_j|\le h_j n^{-2+o(1)}.
+\]
+The first estimate holds down to $j=0$ by the same counting
+bound. In fact the error factors are fixed powers of $L$ times
+$n^{-1},n^{-2}$ respectively. Thus $h_m\ge\exp(-L^{C'})$
+for some fixed $C'$, and $h_j\sim h_m$ uniformly for
+$|j-m|\le n^{3/5}$. Average the discrete linear expansion around
+$m$ at a binomial sample size as in Lemma~\ref{lem:precision}.
+Its tail outside this interval is $\exp(-\Omega(n^{1/5}))$.
+The linear term uses a signed mean of order one. This proves
+the relative estimate, also for the stated size changes by
+the first bound.
+
+For $y\notin A_0$, let $E_y$ be its pencil test, ignoring $y$.
+In the independent model we have
+\begin{align}
+ \Pr(E_y\mid E)&\le w_y\exp(C b_y),\nonumber\\
+ b_y&=p^2\sum_{z\in D}m_y(z)+
+     \sum_{x\in A_0}\left(p^2m_y(x)^2+
+                    p^3\sum_z m_y(z)m_x(z)\right).       \label{int:excess}
+\end{align}
+Indeed shorten the new pencil at the excluded sites and drop
+its lines through old centres. Since $f(l-1)-f(l)\le lp^2$
+for the binomial capacity-one probability $f$, the first two
+costs suffice. Expose the remaining lines one at a time after
+the old constraints. Each old line meets a new line in at most
+one point. The conditional forbidden-site argument of
+Lemma~\ref{lem:pencil} gives the last cost. Within the new pencil
+the lines omit $y$ and are disjoint. For fixed size one may
+add the exclusion of $y$ to both models in the numerator when
+estimating $\Pr(y\in\mathcal I(V))$ after prescribing $y$.
+For $E_y$ alone one may split according to presence of $y$,
+or simply bound by the probability with $y$ absent divided by
+$1-O(p)$ under the combined constraints. Indeed the inclusion
+bound still holds with this extra pencil ignoring its centre,
+by the same count of available additions. The event with $y$
+absent is of the specified avoidance type.
+
+Uniformly $b_y=O(1)$. To check the first sum, a line not through
+$y$ contributes $O(n^{3/2})$ before multiplication by $p^2$.
+Directions of height at most $\sqrt n$ meet it at most once each,
+giving $O(\sum_{h\le\sqrt n} h n/h)$, and all other sites cost
+at most $\sqrt n$ each. At most $|A_0|$ excluded lines pass
+through $y$. For the cross term use Cauchy--Schwarz as in
+Proposition~\ref{prop:fact}. This proves the first assertion.
+Also $\sum_{y\notin A_0}\pi_y b_y\le\mu n^{-1+o(1)}$ by
+$\max_y\pi_y\le\mu n^{-2+o(1)}$, $|D|\le n^{1+o(1)}$,
+$\sum_y m_y(z)=O(n^2L)$ and $\sum_y m_y(z)^2=O(n^3)$.
+Consequently
+\begin{equation}\label{int:mean}
+                       \E I(V)\le\mu+\mu n^{-1+o(1)}.
+\end{equation}
+Indeed in the independent numerator for inclusion of $y$ and
+$E_y$ together with $E$, first extract $p$ and ignore $y$ in
+the old constraints. This costs at most $(1-p)^{-1}$ in the
+comparison to $E_y\cap E$ by conditioning on absence. In fixed
+size extract the inclusion probability $(m+O(L^C))/N$, then
+use the relative avoidance estimate for $E\cap E_y$ with $y$
+absent, adjusting for the deleted site. Exponentiate the bounded
+errors and sum.
+
+\paragraph{Couplings.}
+In independent sampling expose the sites in a fixed order with
+shared uniform random numbers. Under $E$ each conditional
+probability is at most $p$. Unless excluded or blocked by an
+earlier selected neighbour, it is at least $p(1-pd(z))$ at $z$.
+Indeed given the previous sites and absence at $z$, the chance
+of a later occupied neighbour is at most $pd(z)$ by Harris's
+inequality. The odds for presence are multiplied by the chance
+of no such neighbour. Thus $V\subseteq S$ and
+$\E|S\triangle V|\le p|D|+2p^2\sum_z d(z)=n^{o(1)}$.
+The expected number of original isolates lost is at most
+\[
+       \sum_{z\in D}\pi_z+C\sum_z\pi_z p d(z)
+                                 \le\mu n^{-1+o(1)} .
+\]
+Here an earlier blocker is counted using the joint bound for
+isolation and a prescribed occupant in Lemma~\ref{lem:sitecouple}.
+For the residual rejection probability, conditional on the
+original indicators the current uniform variable at an occupied
+site is still uniform on $[0,p]$.
+
+For fixed size take a stream of independent uniform proposals
+on the whole grid. Let $S$ be its first $m$ distinct sites.
+To generate $V$ of size $m'$ accept proposals sequentially.
+Given the ordered prefix already accepted, reject used or
+unavailable sites. For any other proposal $z$ use as acceptance
+probability the fraction of legal completions of the prefix
+of size $m'-1$ in total that can also accept $z$. Use fresh
+independent coins. The number of accepting completions is proportional
+to the desired next-site probability, by adjoining $z$ and
+uniformly ordering the remainder. Thus the output law is exact.
+The rejection probability at an available $z$ is at most
+$C(1+d(z))/n$ by the inclusion bound for a random completion.
+This bound is uniform over legal prefixes, since deleting a
+nonprefix point still permits at least $N/2$ additions.
+
+The expected total number of rejections is $n^{o(1)}$.
+Indeed each stage has success probability at least $1/2$ by
+the deterministic blocked-site bound and the summed rejection
+probabilities. Averaged over a true prefix the expected number
+unavailable is $n^{1+o(1)}$ by the inclusion bound on the final
+set. Summing the conditional geometric means of the numbers
+rejected proves the claim. Hence $\E|V\triangle S|=n^{o(1)}$,
+since both sets use the same stream, and generating $S$ also
+has $O(1)$ expected repeated proposals.
+
+For clarity, consider the first $m$ proposals, including repeats.
+A site of $S$ first seen there can fail to enter $V$ by exclusion,
+a previous blocker, rejection at an available site or early
+completion. For the first three causes the previous bound on
+expected lost isolates applies with $C p(1+d(z))$ in place of
+$p d(z)$, since the preceding proposals all belong to $S$ and
+the acceptance coins are independent of the stream. Early completion
+affects only the final $|m'-m|$ positions. The number of repeats
+before obtaining $S$ exceeds $L^2$ with superpolynomially small
+probability by domination of the repeat indicators up to $m+L^2$
+by independent indicators of mean $O(1/n)$. The last $O(L^2+|m'-m|)$
+distinct sites in the uniform order of $S$ account for at most
+$\mu n^{-1+o(1)}$ expected isolates. These estimates cover also
+sites first seen after proposal $m$.
+
+Some isolates can be lost to extra proposals accepted in $V$.
+The expected number lost on the event of more than $L^{C''}$
+rejections is negligible for sufficiently large fixed $C''$.
+To see this stronger tail, up to $2m$ proposals the sum of their
+$d$-values is at most $n L^3$ except with superpolynomially
+small probability. The independent summands divided by $n$ are
+bounded with total mean $O(L)$, so the exponential moment bound
+applies. Before this budget is exceeded the conditional rejection
+probabilities are at most $L^{O(1)}/n$ including exclusions and
+blocked sites. Stop on exceeding the budget and use the binomial
+tail bound up to $2m$. This also covers failure to finish by
+$2m$. On the remaining paths all extra sites are among a fixed
+polylogarithmic number of proposals after $S$ is completed.
+These fresh proposals are independent of $S$ before imposing
+the good event. For each original isolate $y$, sum over its
+$O(n^2L)$ ordered collinear partner pairs. An old and a fresh
+partner cost at most $C\pi_y p\,n^{-2+o(1)}$ per pair, and two
+fresh partners at most $\pi_y n^{-4+o(1)}$. This gives the
+same expected loss bound.
+
+In either case \eqref{int:mean}, \eqref{sites:means} and the
+expected loss bound give $\E|\mathcal I(V)\triangle\mathcal I(S)|
+\le\mu n^{-1+o(1)}$ by subtracting means. Markov's inequality
+now gives \eqref{int:stable}.
+
+Finally, a new isolate outside the centres must belong to $P$,
+costing $O(\max_y w_y)$ per point by the first part. For a lost
+isolate $y$ and a fixed added point $z$, an old partner costs
+$O(p^2 w_y m_y(z))$ summed over its possible positions.
+Summing over $y$ gives $n^{-1/2+o(1)}$. Two added partners on
+a line allow at most $n$ choices of $y$, each costing $O(pw_y)$.
+Summing over $P$ proves the third assertion.
+\end{proof}
+
+\subsection{Specifying a changed label}
+
+We verify \eqref{int:input} with $B=\mathcal I(S)$, $W=M(S)$,
+$T=\lceil(1+\sqrt\mu)L^5\rceil$, $K=\lceil L^3\rceil$.
+Write $r_x(z)=p m_x(z)$, and use the kernel
+\begin{equation}\label{int:kernel}
+ a_{xy}=C\left(r_x(y)+L^{10}/n+
+                p^3\sum_z m_x(z)m_y(z)\right),\quad x\ne y .
+\end{equation}
+Here $C$ is a sufficiently large constant. We have
+$\sum_{x\ne y}\rho_x\rho_y a_{xy}\le n^{o(1)}$
+by the averaged calculation in Proposition~\ref{prop:fact},
+\eqref{sites:means} and \eqref{int:range}.
+
+\paragraph{Common ordinary part.}
+Fix $x$. We describe a coupling outside exceptions of total
+probability $o(1)$ after weighting by $\rho_x$ and summing over $x$.
+We may take the source conditional on $x$ absent, at cost $O(p)$
+per $x$ by maximal coupling. Use the rich groups and their total
+occupancy $k$ from Lemma~\ref{lem:sitecouple}, now with this source.
+The contributions of $k>L^2$ and $k=0$ are negligible. The former
+has the same tail as before. The latter has probability $O(w_x)$
+by the single-pencil estimate, and
+$\sum_x\rho_x w_x=O(\mu^2 L\ell/n)=o(1)$.
+
+Given the rich groups and their contents, the ordinary part $O$
+has the law of Lemma~\ref{lem:background} with centre $x$, excluding
+the rich lines. In fixed size it has $m-k$ points. The source is
+$O\cup P_1$, with $P_1$ the rich occupants. The target will have
+the form $O\cup P_2\cup\{x\}$.
+In independent sampling (including $k=0$), keep $O$ and independently draw on each
+rich group from its law given capacity one. This gives the exact
+target since on every other group the source already has that law,
+independently conditional on the list of rich groups. In fixed size,
+draw the rich restriction from a fresh full capacity-one layer at
+size $m-1$ as in Lemma~\ref{lem:sitecouple}. Write $j$ for its size.
+Append $k-1-j$ independent uniform proposals on the whole grid to
+this restriction to form $P_2$. This number is nonnegative since
+$k\ge2$ and $j\le k/2$. All these draws are independent of $O$
+given the rich data.
+
+In fixed size the ideal target just described can be coupled to
+the exact conditional law with error $n^{-1+o(1)}$ per $x$.
+To see this, let $\Omega_s$ denote the allowed ordinary sets of
+size $s$, put $N=n^2$, and start uniformly in $\Omega_s$.
+Append $h$ independent whole-grid proposals. Every valid endpoint
+in $\Omega_{s+h}$ has the same unconditional success mass
+\[
+       \binom{s+h}{s} h!\big/(|\Omega_s|N^h).
+\]
+Indeed every $s$-subset is an allowed prefix and every order
+of the remaining sites succeeds. Thus on failure we may resample
+a fresh uniform endpoint. The same formula at each prefix length
+shows that given survival the current layer is uniform. Its mean
+number of unavailable sites, including the excluded lines, is
+$O(nL^2)$ by deletion counting. Summing over $O(L^2)$ steps
+gives the claimed bound.
+The target rich restriction need only have the stated marginal,
+and the exact completion is conditional on this restriction.
+On the excluded values of $k$ one can use an independent target
+in fixed size. Outside all exceptions the displacement in $W$
+is at most $K$, and $B^-_x=\mathcal I(O\cup P_2)$ because the
+last addition of $x$ creates no triple.
+
+\paragraph{Weights of exceptional occupants.}
+The following bounds use the ideal draws and include the indicator
+$2\le k\le L^2$. For $P=P_1$ or $P_2$, set
+$b_x(z)=r_x(z)+L^2/n$ for $z\ne x$. Then
+\begin{align}
+ \Pr(z\in P)&\le C p b_x(z),\nonumber\\
+ \Pr(z,w\in P)&\le C p^2 b_x(z)
+       \quad\text{if $z,w$ are on different lines through $x$}.
+                                                         \label{int:occ}
+\end{align}
+For $P_1$ witnessing richness at $z$ requires one additional
+occupant on its line, distinct also from $w$ in the second bound.
+For $P_2$ the probability that this line is rich is at most
+$C r_x(z)^2$. Conditional on the rich data one or two prescribed
+rich sites cost $O(p)$ per site by deletion counting or the independent
+law. Each prescribed proposal site costs $O(L^2/n^2)$ by the union
+bound, with the product bound for two distinct sites.
+Use $r_x(z)=O(1)$. These estimates integrate over the data, without
+conditioning on a successful correction.
+
+\paragraph{A common distribution for the second differences.}
+Fix the rich data and both external sets. Compare each
+$\mathcal I(O\cup P)$ with $\mathcal I(O)$ for $P=P_1,P_2$.
+A change at $y\ne x$ is covered by the following events in the
+ordinary sample. We call each event with its specified sites a
+witness. We may drop validity conditions to upper bound nonnegative
+costs.
+\begin{itemize}
+\item For $y\in P$ require the pencil test at $y$ on $O$ and
+$y\notin O$. Its probability is $O(w_y)$.
+\item For $y\in O$ require $y$ isolated in $O$ and choose a partner
+$z\in P$ on a triple through $y$. The other partner $w$ lies in $O$
+or in $P$. With prescribed distinct sites the costs are respectively
+$O(p^2 w_y)$ and $O(pw_y)$, including the presence of $y$.
+\end{itemize}
+These bounds follow from Lemma~\ref{lem:background}(1).
+We use only tuples consistent with the successful construction.
+In the two-external-partner case $z,w$ must be on different lines
+through $x$. Indeed two rich sites on a common line have no ordinary
+point there, and outside the rich lines the construction puts at most
+one external site per line. Any proposal collision or hit on a rich
+line was already paid for.
+
+After averaging over the data, the first type costs at most
+$C p w_y b_x(y)$ by \eqref{int:occ}. For either version of the
+second type the sum is at most
+\[
+ C p^3 w_y\sum_{z\ne y,x} b_x(z)m_y(z)
+                \le C' p w_y
+      \left(p^3\sum_z m_x(z)m_y(z)+L^3/n\right).
+\]
+Thus the total probability mass of witnesses at $y$ is at most
+$\rho_y a_{xy}$ after increasing the constant, by \eqref{sites:means}.
+
+The following detail permits retaining the cancellation from the
+noise. Conditional on any one of these witness events of positive
+probability, remove the prescribed ordinary occupants ($y$ and
+possibly $w$ in the second type). The remaining ordinary sample
+has exactly the restriction in Lemma~\ref{lem:background} with
+centres $x,y$. Indeed exclude the rich lines and the occupied
+lines through $x$, and if $w$ was prescribed also clear its line
+through $y$. No conditioning on the success of a correction or on
+the absence of other witnesses is used. Couple this remainder to
+a fresh unrestricted sample $S_*$ by \eqref{int:stable}.
+By part (3) of the lemma, putting back the prescribed occupants
+and either external set changes no isolation indicators outside
+$\{x,y\}$ except with probability $n^{-1/2+o(1)}$.
+The probability that $S_*$ has an isolate at either centre is
+at most $2\max_z\rho_z$. The rank of the ideal target including
+$x$ differs from $M(S_*)$ by at most $2n^{1/10}$ on the good event,
+since all sets added back have polylogarithmic size.
+
+To apply these statements, telescope the differences of $g_{x,t}$
+by changing one label at a time in a fixed order, passing through
+$\mathcal I(O)$ and keeping the target rank. On a step changing
+$y$ the absolute increment is $t|h_{xy,t}|$ evaluated with $y$
+removed and all other labels at their intermediate values.
+The labels at $x$ are zero throughout. On the good event just
+described the input vector at this step equals $\mathcal I(S_*)$.
+Averaging over $U$ makes the change in the rank argument cost
+$O(n^{1/10}/T)$. Thus under a specified witness the expected
+absolute cost, including the indicator that this step was used
+and that the construction succeeded, is bounded by
+\[
+           \E |h_{xy,t}(B,W)|+O(n^{-1/13}).
+\]
+Indeed on success we use the ideal sets, and in the upper bound
+we drop the success and step indicators before averaging the
+nonnegative reference term. This is why each witness can use
+the same unrestricted law, even though the event of a successful
+coupling could bias the ordinary part. Sum over witnesses.
+The accumulated error is $o(1)$ since their total weighted mass
+is at most $n^{o(1)}$. The initial exceptions cost $o(1)$ by
+boundedness of $g$. This proves \eqref{int:input} with $e=o(1)$,
+uniformly in $t$ and in the test.
+
+\subsection{Summing over directions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+We check the matrix term of Lemma~\ref{lem:interpolate}.
+In \eqref{int:kernel}, the contribution to the cross sum from
+the line $xy$ is at most $r_x(y)^3=O(r_x(y))$ after multiplying
+by $p^3$. The remaining cross term is uniformly $O(n^{-1/16})$
+by the height split in the proof of Theorem~\ref{thm:columns} with
+$H=n^{1/8}$. Together with $CL^{10}/n$ this gives a matrix with
+$A_j\le n^{o(1)}$ and $D_j^2=O(n^{-1/16})A_j$, hence negligible
+cost. We can enlarge nonnegative entries in \eqref{int:input}.
+
+For $H=1,2,4,\ldots$ retain $C r_x(y)$ on pairs of primitive
+height in $[H,2H)$. For fixed $x$ there are $O(H^2)$ directions
+and at most $n/H$ sites per direction. By
+$\max_y\rho_y=O(\mu L\ell/n^2)$, the corresponding matrix satisfies
+\[
+           A_H=O(\mu^2 L\ell/n)=O(B_n),\qquad
+           D_H^2\le (C/H) A_H .
+\]
+Consequently $\sum_H\sqrt{A_H D_H}=O(B_n^{3/4})=o(1)$ by
+geometric summation. Also $K\sqrt\rho/T=o(1)$ and the weighted
+displacement tail is $o(1)$ by the construction. Lemma~\ref{lem:interpolate}
+gives the desired comparison with the independent shift added.
+Changing Poisson means from $\rho_x$ to $\pi_x$ costs
+$O(\mu L^2/n)=o(1)$.
+
+Finally the proof of \eqref{sites:shift} as applied to the restricted
+moves in Theorem~\ref{thm:sites} gives $o(1)$ uniformly up to $T$
+also here. Indeed that step uses $T/\sqrt\lambda=o(1)$ and
+$T n^{-1/2+o(1)}=o(1)$, both valid under \eqref{int:range}.
+Remove the shift, then pass from $M$ to $R$ by the final projection
+argument of that proof. This proves sufficiency.
+\end{proof}

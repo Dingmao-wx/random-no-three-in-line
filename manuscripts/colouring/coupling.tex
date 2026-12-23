@@ -1,0 +1,59 @@
+\section{A one-sided coupling for product measures}\label{sec:coupling}
+
+For a vector $\mathbf p\in(0,1)^N$ let $\mu_{\mathbf p}$ be the law
+of independent vertex sampling with inclusion probabilities $p_i$.
+Write $\mathbb P_p^{\mathrm{ind}}$ when all coordinates have rate $p$.
+
+\begin{lemma}\label{lem:coupling}
+Let $0<p_i^-<p_i<1$ and put
+\[
+ \eta_i=\log\frac{p_i(1-p_i^-)}{p_i^-(1-p_i)} .
+\]
+Any two laws $\nu_-,\nu$ on subsets have a coupling $(R_-,R)$ with
+\[
+ \mathbb E\sum_{i\in R_-\setminus R}\eta_i
+ \le D_{\rm KL}(\nu_-\Vert\mu_{\mathbf p^-})
+         +D_{\rm KL}(\nu\Vert\mu_{\mathbf p}).
+\]
+Each weight is sharp, even with the others fixed.
+\end{lemma}
+
+\begin{proof}
+For $0<y<1$ let $h(x\mid y)$ be the relative entropy of a
+Bernoulli variable of mean $x$ against one of mean $y$.
+For $a,b\in[0,1]$, expansion gives
+\[
+ h(a\mid p_i^-)+h(b\mid p_i)
+ =h(a\mid p_i)+h(b\mid p_i^-)+\eta_i(a-b).
+\]
+Nonnegativity on both sides bounds $\eta_i(a-b)_+$ by the left
+side. Given both prefixes through coordinate $i-1$, let $a,b$
+be the two conditional inclusion probabilities at $i$, each
+evaluated on its own prefix. Use a fresh common uniform variable
+as the threshold for both decisions. This gives the required
+marginals and conditional loss probability $(a-b)_+$. Sum and
+apply the chain rule for relative entropy against the two product
+laws. To see sharpness at coordinate $i$, take the two product
+laws and interchange their rates at that coordinate only.
+Every coupling loses it with probability at least $p_i-p_i^-$,
+and the divergence sum is exactly $\eta_i(p_i-p_i^-)$.
+\end{proof}
+
+\begin{corollary}\label{cor:two-tails}
+Let $M(S)$ be the maximum size of a member of any nonempty hereditary
+family contained in $S$. For $0<p_-<p<1$ and real $b,t$ with $t>0$,
+\[
+ \mathbb P_{p_-}^{\mathrm{ind}}(M\ge b)\,
+ \mathbb P_p^{\mathrm{ind}}(M\le b-t)
+ \le \exp(-\eta t),\qquad
+ \eta=\log\frac{p(1-p_-)}{p_-(1-p)}\ge1-p_-/p.
+\]
+\end{corollary}
+\begin{proof}
+If both events have positive probability, condition each product
+law on its event. The divergence cost is the negative logarithm
+of the event probability. Since intersecting a feasible set with
+$R$ preserves feasibility, $M(R_-)-M(R)\le |R_-\setminus R|$.
+Apply Lemma~\ref{lem:coupling} with constant rates and use
+$\log(p/p_-)\ge1-p_-/p$.
+\end{proof}

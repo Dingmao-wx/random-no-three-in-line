@@ -1,0 +1,684 @@
+\section{The finite population correction without a spectral hypothesis}
+\label{loc:section}
+
+We keep the hypotheses on the regular linear block system and the
+notation of Section~\ref{sec:correct}, dropping \eqref{exp:gap}.
+Thus \(T=D/u\) counts blocks, \(P=Np\) is the expected sample size,
+\(d=\log(P/m_0)\to\infty\), \(d=o(\log N)\), and
+\(\beta=(r-1)/2\). The functions \(F,G_P\) and their positive zeros
+\(k_0,\kappa_P\) are as in \eqref{corr:center}, and \(q_0=k_0/P\).
+
+\begin{theorem}\label{loc:theorem}
+For fixed \(r\ge3\) and \(B,D\ge N^\zeta\), there are constants
+\(a',c>0\) such that in both sampling models
+\begin{equation}\label{loc:window}
+ \Pr\left\{|M-\kappa_P|>
+        \frac{k_0q_0^\beta e^{-a'd}}{d}\right\}\le \exp(-N^c).
+\end{equation}
+For the uniform model \(P\) must be an integer. In particular,
+\eqref{corr:shift} holds without the spectral hypothesis.
+\end{theorem}
+
+The relevant overlap is now a function on the blocks. Two solutions
+can agree throughout one part of the system and differ throughout
+another. A global count of their common vertices misses both a cost
+in the probability of their union and a gain from forbidden edges
+in regions where the solutions nearly agree. We first recover the
+probability cost by restricting the sample to have approximately
+uniform averages against the block tests. We then prove a local
+version of the matching argument.
+
+\subsection{Uniformity of the sample and two choices of level}
+\label{loc:levels}
+
+Work first at fixed integer \(P\). We shall use levels
+\begin{equation}\label{loc:k}
+ k=\left\lfloor \kappa_P-\frac{k_0 w}{(r-1)d}\right\rfloor,\qquad
+ q=k/P,\qquad g_*=G_P(k)/k .
+\end{equation}
+The two choices of \(w\) will be
+\begin{equation}\label{loc:levels-w}
+ (2e^{-r/2}+\eta)q_0^\beta\quad(\eta>0\text{ fixed}),\qquad
+ q_0^\beta e^{-ad}\quad(0<a<1/8).
+\end{equation}
+The first gives an intermediate bound without any matching argument.
+We use the second for Theorem~\ref{loc:theorem}.
+Since \(k_0\sim\kappa_P\sim s_*m\), the derivative estimate following
+Theorem~\ref{corr:theorem} gives
+\begin{equation}\label{loc:scales}
+ \begin{gathered}
+ k\sim k_0,\qquad q\sim q_0,\qquad
+ g_*=(1+o(1))w,\qquad F(k)/k=g_*+O(q)=o(1),\\
+ A_k=\log(1/q)+1+o(1),\qquad
+ kN^{-\alpha}+\log N=o(kdq^r),\qquad kdq^r=o(kw).
+ \end{gathered}
+\end{equation}
+The penultimate bound holds for each fixed \(\alpha>0\), since
+\(k=N^{\Omega(1)}\) and \(q=N^{-o(1)}\). We allow positive exponents
+in polynomial error terms to decrease finitely many times.
+
+Write \(\langle g\rangle=T^{-1}\sum_F g(F)\) for the average over
+blocks. For a block test \(0\le g\le1\) the corresponding point
+test is \(g^\circ(x)=D^{-1}\sum_{F\ni x}g(F)\), with uniform mean
+\(\langle g\rangle\). Write \(U_g(S)=\sum_{x\in S}g^\circ(x)\).
+Use the finite test class in \eqref{low:tests}, including all the
+tests specified below. All the tests are fixed before taking a sample,
+including the ones indexed by possible choices of a cell or profile.
+In particular, for every candidate overlap profile
+\(0\le\theta(F)\le1\) include the test
+\begin{equation}\label{loc:test}
+       -\frac{\log(1-q(2-\theta(F)))}{4q}.
+\end{equation}
+It lies in \([0,1]\) for sufficiently large \(N\).
+Recall from \eqref{low:masks} that \(\gamma=1/32\) and \(\omega=e^{-\gamma d}\). For each such
+profile form the two sets of blocks
+\begin{equation}\label{loc:regions}
+ H'=\{F:1-\theta(F)\le\omega\},\qquad
+ H=\{F:1-\theta(F)\le\omega^4\}.
+\end{equation}
+We include \(\mathbf1_{H'}\) among the tests and put
+\[
+ \alpha_H=\langle\mathbf1_{H'}\rangle,\qquad
+ V_H=\{x:D^{-1}|\{F\ni x:F\notin H'\}|\le\omega\}.
+\]
+The index \(H\) in \(V_H,\alpha_H\) denotes the choice of the
+profile and hence both regions. The number of profiles is bounded
+by the size of the net times the number of possible layer sizes.
+All the additional tests therefore obey the same logarithmic
+cardinality bound as the original class.
+
+Let the tolerance defining a balanced \(k\)-set be \(N^{-\beta_0}\)
+in its normalized test averages. For a sample \(R\) let
+\begin{equation}\label{loc:environment}
+ \mathcal E=\left\{
+  |U_g(R)-P\langle g\rangle|\le PN^{-\beta_0/2}
+                 \text{ for every test }g\right\}.
+\end{equation}
+Write \(Z\) for the number of balanced legal \(k\)-sets in \(R\)
+on \(\mathcal E\), and zero otherwise. Then
+\begin{equation}\label{loc:balanced-first}
+             \log\mathbb E_P Z=G_P(k)+O(kN^{-\alpha}).
+\end{equation}
+Indeed, conditional on a fixed balanced set \(X\) being sampled, the
+remaining \(P-k\) points form a uniform sample from its complement.
+The conditional mean of \(U_g(R)\) differs from \(P\langle g\rangle\)
+by exactly
+\[
+        \frac{N-P}{N-k}\bigl(U_g(X)-k\langle g\rangle\bigr).
+\]
+Its absolute value is at most \(kN^{-\beta_0}\). The deviation needed
+to violate \eqref{loc:environment} is at least \(PN^{-\beta_0/2}/2\)
+for large \(N\). The bounded differences inequality for a random
+permutation gives a failure probability at most
+\(2\exp(-cPN^{-\beta_0})\) per test. The logarithmic test count is
+\(o(PN^{-\beta_0})\), so the conditional failure probability is
+\(\exp(-N^{\Omega(1)})\), uniformly in \(X\). Together with
+\eqref{low:balanced} and the single-set estimate \eqref{corr:first}
+this proves \eqref{loc:balanced-first}.
+
+\subsection{Restricting extensions in a region of high overlap}
+\label{loc:restriction}
+
+For the second choice of \(w\) in \eqref{loc:levels-w}, put
+\begin{equation}\label{loc:allowance}
+ L_0=10,\qquad b_H=\alpha_H+q^{r+2},\qquad
+ h_H=\left\lceil\delta_0 k w b_H/d\right\rceil .
+\end{equation}
+Here \(\delta_0>0\) is a sufficiently small fixed constant to be
+chosen later. In the count \(Z\) retain a set \(X\) only if, for
+every candidate region and every legal \(Y\subseteq R\),
+\begin{equation}\label{loc:extension}
+ Y\setminus X\subseteq V_H
+       \quad\Longrightarrow\quad
+ |Y|-k\le h_H+L_0|X\setminus Y|.
+\end{equation}
+Denote the resulting count by \(Z'\). We claim
+\begin{equation}\label{loc:restricted-first}
+             \log\mathbb E_P Z'=G_P(k)+O(kN^{-\alpha}).
+\end{equation}
+
+To prove this claim, observe first that a balanced \(X\) has
+\[
+ (1-\omega)|X\cap V_H|
+ \le U_{\mathbf1_{H'}}(X)
+ \le k(\alpha_H+N^{-\beta_0}),\qquad |X\cap V_H|\le 2kb_H .
+\]
+The last inequality uses \(q^{r+2}=N^{-o(1)}\).
+If a legal \(Y\) contradicts \eqref{loc:extension}, write
+\(j=|Y|=k+l\) and \(s=|X\setminus Y|\). Then \(l>h_H+L_0s\).
+All \(l+s\) vertices in \(Y\setminus X\) belong to \(V_H\), and
+\(|Y\cap V_H|\le2kb_H+l+s\). For fixed \(Y,R\), one can recover
+\(X\) by deleting \(l+s\) vertices from \(Y\cap V_H\) and inserting
+\(s\) from \(R\). Thus the expected number of offending pairs for
+these parameters is at most
+\begin{equation}\label{loc:extension-cost}
+   \mathbb E_P Z_{k+l}
+   \binom{\lceil2kb_H\rceil+l+s}{l+s}\binom Ps ,
+\end{equation}
+where \(Z_j\) is the unrestricted single-set count.
+
+If \(l\le Ck\) for a fixed large \(C\), the logarithm of the first
+factor is at most
+\[
+ G_P(k)-(2\beta-o(1))dl+O(kN^{-\alpha})
+\]
+by \eqref{corr:first} with upper endpoint \((C+1)k\), concavity and
+\(G'_P(k)=-(2\beta+o(1))d\). Only the single-set estimate is used here.
+Since \(kb_H/l\le d/(\delta_0 w)\), the logarithm of the second
+factor is at most
+\[
+  (1+1/L_0)l\log\bigl(e(2+2d/(\delta_0 w))\bigr)
+       \le (1+1/L_0)(\beta+a+o(1))dl .
+\]
+The logarithm of the last factor is bounded by
+\[
+  (l/L_0)\log(eL_0P/l)
+  \le \frac{1+\beta+a+r+2+o(1)}{L_0}\,dl ,
+\]
+where we used \(b_H\ge q^{r+2}\). Since \(\beta\ge1\) and \(a<1/8\),
+the two positive coefficients sum to
+\(\beta+a+(2r+2+2a)/10+o(1)\le 2\beta-1/20+o(1)\). For \(l>Ck\),
+the discarded expectation is at most
+\(\binom Pk\mathbb E_P Z_{\lfloor Ck\rfloor}\), whose logarithm
+is at most \((1+C-C^r+o(1))kd\). Finally \(h_H\ge kN^{-o(1)}\)
+uniformly, while the logarithm of the total number of choices of
+the region, \(s\) and \(l\) is \(O(kN^{-\alpha})\). It follows that
+the discarded fraction of the first moment is
+\(\exp(-N^{\Omega(1)})\), proving \eqref{loc:restricted-first}.
+The dependence of \(h_H\) on the size of the region will be needed
+in the second moment.
+
+\subsection{A necessary matching condition and its entropy cost}
+\label{loc:matches}
+
+We count ordered pairs of legal \(k\)-sets \(X,Y\), both balanced.
+Write \(U=X\setminus Y\), \(V=Y\setminus X\) and \(C=X\cap Y\).
+In the unrestricted calculation for \(Z\) we use all such pairs.
+In the calculation for \(Z'\) impose the following necessary
+condition for every candidate region. Let \(\nu_H\) be the maximum
+number of disjoint forbidden edges in \(Y\cup(U\cap V_H)\). Then
+\begin{equation}\label{loc:necessary}
+         r(1+L_0)\nu_H\ge |U\cap V_H|-h_H .
+\end{equation}
+Indeed, after deleting the vertices of a maximum matching of
+forbidden edges from this union, the remaining set is legal. Relative
+to \(Y\) its gain in size is \(|U\cap V_H|-r\nu_H\), at most
+\(r\nu_H\) old vertices have been removed and all new vertices
+are in \(V_H\). Apply \eqref{loc:extension} with \(Y\) as the
+reference set. Condition \eqref{loc:necessary} is a restriction on
+the abstract pair alone, independent of the sample.
+
+Fix the size of \(C\) and its cell in \eqref{low:cell}. Apply the
+deletion procedure \eqref{low:price} to the corresponding family
+of abstract pairs. Denote the number of original pairs by \(W_0\),
+their union size by \(K_0\), the maximizing layer count by \(W\),
+its size by \(K\), and the number deleted by \(t=K_0-K\).
+Ignore empty cells. If \(K<k/2\), the bound
+\(\log(W_0p^{K_0})\le-kd\) suffices, even after multiplying by
+\(N+1\) to condition on the sample size. Henceforth \(k/2\le K\le2k\),
+\(\rho=k/K\), and \(\Delta=t/k+N^{-\alpha}\).
+Use the profile \(\theta\) selected by Lemma~\ref{low:lemma} for
+this layer. In particular,
+\begin{equation}\label{loc:profile-size}
+          K_0=k\langle2-\theta\rangle+O(k\Delta).
+\end{equation}
+Indeed, the mean number of vertices of colour \(C\) in the layer
+is \(K\langle f_{0,C}\rangle=k\langle\theta\rangle+O(k\Delta)\)
+by \eqref{low:profiles}. Its original size differs by at most \(t\).
+We use \eqref{low:profiles} at time zero as a deterministic bound,
+since a good history exists and the initial profile is deterministic.
+
+Order a uniformly chosen configuration of the maximizing layer
+uniformly at random, with \(W_j\) denoting the \(j\)-th coloured
+point. For \(0\le i\le K-2\) use \(P_i^{(2)},Q_i,D_i,G_i\) and
+the set of indices \(\mathcal I\) from Lemma~\ref{low:lemma}. Put
+\[
+ \mathcal K=\sum_{i=0}^{K-2}(K-1-i)
+            \mathbb E D_{\mathrm{KL}}(P_i^{(2)}\Vert Q_i).
+\]
+The chain rule and conditional exchangeability give the identity
+\begin{equation}\label{loc:chain}
+       \log W=K H(W_1)-\log K!-\mathcal K ,
+\end{equation}
+where \(H(W_1)\) is Shannon entropy. In fact the expected divergence
+at step \(i\) is the difference between the conditional entropies
+of the next point at steps \(i\) and \(i+1\). The ordered sample has
+entropy \(\log(WK!)\). Since \(P_i^{(2)}(D_i)=0\), on the good
+prefixes the divergence is at least \(Q_i(D_i)\). It follows from
+\eqref{low:blocking} that in both calculations
+\begin{equation}\label{loc:basic-cost}
+        \mathcal K\ge k A_k(2-\langle\theta^r\rangle)-O(kd\Delta).
+\end{equation}
+
+For \(Z'\) we can improve this bound. Use the regions in
+\eqref{loc:regions} attached to the selected \(\theta\) and put
+\(U^+=U\cap V_H\), \(S=Kp_{0,U}(V_H)=\mathbb E|U^+|\).
+Here and below the colours in the random layer refer to the
+surviving vertices. Deletion of \(t\) vertices destroys at most
+\(t\) edges of a fixed matching. Every configuration in the
+maximizing layer therefore has
+\begin{equation}\label{loc:survives}
+         \nu_H\ge \frac{|U^+|-h_H}{r(1+L_0)}-t .
+\end{equation}
+The choice of region after deletion is legitimate because
+\eqref{loc:necessary} was imposed for every candidate profile.
+
+Let \(E_i\) be the event that the next two candidates lie in a
+common block with at least \(r-2\) previously exposed union points
+and have types \(U^+,V\) in either order. With \(v=\gamma d/2\)
+the variational inequality \eqref{corr:tilt} applies to this event.
+It is a statement about two probability laws and uses no spectral
+assumption. By \eqref{low:mixed},
+\begin{align}
+ &(e^v-1)\sum_{i\in\mathcal I}(K-1-i)
+          \mathbb E[\mathbf1_{G_i}Q_i(E_i)] \notag\\
+ &\hspace{25mm}\le O(d\sqrt\omega\, S)+O(kN^{-\alpha}),
+                                                        \label{loc:mixed}
+\end{align}
+where we decreased \(\alpha\) since \(e^v=N^{o(1)}\).
+
+To bound the joint law, for each terminal configuration fix a
+maximum matching in \(Y\cup U^+\) before ordering its points.
+Each edge contains a point in \(U^+\) and one in \(V\), since
+\(X,Y\) are legal. Designate one such pair in each edge. By
+\eqref{corr:edge-weight} its full expected contribution is
+\(2/[r(r-1)]\). Restricting the indices to \(\mathcal I\) loses
+\(O_r(N^{-2\tau})\) per edge, since the probability at each
+index is at most \(2/(K(K-1))\) and the omitted weights sum to
+\(O(k^2N^{-2\tau})\). Distinct edges cannot be counted at the
+same index. Let \(Z_{\rm adj}\) count all adjacent
+designated pairs anywhere in the order. There are at most \(K/r\)
+disjoint pairs, each adjacent with probability \(2/K\), and any
+two simultaneously adjacent with probability \(4/(K(K-1))\).
+Consequently \(\mathbb E Z_{\rm adj}^2=O(1)\), even before discarding
+bad histories. Their total expected cost is bounded by
+\[
+ K(\mathbb E Z_{\rm adj}^2)^{1/2}
+      \Pr\Bigl(\bigcup_{i\in\mathcal I}G_i^c\Bigr)^{1/2}
+        =O(kN^{-\alpha}).
+\]
+History measurability of \(G_i\) now allows us to count actual
+occurrences of \(E_i\) by conditional expectation. By
+\eqref{loc:survives},
+\[
+ \sum_{i\in\mathcal I}(K-1-i)
+       \mathbb E[\mathbf1_{G_i}P_i^{(2)}(E_i)]
+       \ge \frac{2S}{r^2(r-1)(1+L_0)}
+        -C_r(h_H+t)-O(kN^{-\alpha}).
+\]
+Multiply this inequality by \(v\), use \eqref{loc:mixed} and
+retain the full \(Q_i(D_i)\) term in \eqref{corr:tilt}. On all
+other histories use nonnegativity. For some \(c_1,C_1>0\) this gives
+\begin{equation}\label{loc:matching-cost}
+ \mathcal K\ge k A_k(2-\langle\theta^r\rangle)
+      +c_1 d S-C_1d(h_H+t)-O(kd\Delta).
+\end{equation}
+Since \(\sqrt\omega=o(1)\), half the coefficient of \(dS\)
+suffices. We may take
+\[
+ c_1=\frac{\gamma}{2r^2(r-1)(1+L_0)}
+\]
+independently of \(a,\delta_0\) and the price \(J\) in \eqref{low:price}.
+
+\subsection{The entropy of the first point}
+\label{loc:entropy}
+
+We distinguish private points according to how often their incident
+blocks belong to \(H\). The matching argument accounts for points
+in \(V_H\). We control the remaining incidences using a term in the
+initial entropy of \eqref{loc:chain}.
+
+Let \(h(y)=-y\log y\) for \(y>0\) with \(h(0)=0\), and set
+\[
+ D_0(a,y)=a\log(a/y)-a+y\qquad(a\ge0,\ y>0).
+\]
+For each colour \(j\in\{U,V,C\}\) put \(a_{x,j}=Np_{0,j}(x)\).
+Write \(\mathbb E_{x,F}\) for expectation under a uniformly chosen
+incidence, and \(\mathbb E_x\) for uniform point expectation.
+Regularity and equal block lengths make both marginals of an
+incidence uniform. Conditional on \(F\) the average of \(a_{x,j}\)
+is \(f_{0,j}(F)\). With
+\[
+ b_U=b_V=\rho(1-\theta),\qquad b_C=\rho\theta,\qquad
+ J_1=3r,\qquad y_j(F)=\max\{b_j(F),e^{-J_1d}\},
+\]
+define
+\[
+          \mathcal D=K\mathbb E_{x,F}D_0(a_{x,U},y_U(F)).
+\]
+This is a deterministic quantity on the chosen layer. We have
+\begin{align}
+ K H(W_1)
+ &=K\log N+K\sum_{j=U,V,C}\mathbb E_x h(a_{x,j}) \notag\\
+ &\le K\log N+K\sum_{j=U,V,C}\langle h(b_j)\rangle
+       -\mathcal D+O(kd\Delta+ke^{-J_1d}).                   \label{loc:initial}
+\end{align}
+Indeed the tangent identity
+\[
+  h(a)=h(y)+h'(y)(a-y)-D_0(a,y)
+\]
+is exact. The slope at \(y_j(F)\) has absolute value at most
+\(J_1d+2\). Averaging the linear part about \(b_j\) uses
+\(\langle|f_{0,j}-b_j|\rangle=O(\Delta)\), which follows by
+subtraction from \eqref{low:profiles}. For \(0\le b_j<e^{-J_1d}\)
+the tangent at \(e^{-J_1d}\) exceeds \(h(b_j)\) by at most
+\(e^{-J_1d}\), since \(D_0(b_j,e^{-J_1d})\le e^{-J_1d}\).
+We retain the deficit for \(U\) and discard the other two nonnegative
+deficits. No regularity of the pointwise colour probabilities is needed.
+
+For \(Z'\), the deficit supplies the following estimate in conjunction
+with \eqref{loc:matching-cost}:
+\begin{equation}\label{loc:interfaces}
+ \mathcal D+c_1 d S
+ \ge c_2 kd\langle (1-\theta)\mathbf1_H\rangle
+                       -O(dt+kN^{-\alpha})
+\end{equation}
+with \(c_2=c_1\). To prove it write
+\(a_x=a_{x,U}\) and \(\pi_x(H)=D^{-1}|\{F\ni x:F\in H\}|\).
+Take \(x\notin V_H\). If \(a_x\ge\omega^3\), then for \(F\in H\)
+we have \(y_U(F)\le 2\omega^4\), and hence
+\[
+       D_0(a_x,y_U(F))\ge a_x(\gamma d-\log 2-1).
+\]
+If \(a_x<\omega^3\), then for \(F\notin H'\) we have
+\(y_U(F)\ge\omega/2\) since \(\rho\ge1/2\). Now
+\(a_x/y_U(F)\le2\omega^2\), so \(D_0(a_x,y_U(F))\ge c\omega\)
+for large \(N\). More than an \(\omega\) fraction of the blocks
+through \(x\) lie outside \(H'\). This yields an average at least
+\(c\omega^2\), which dominates \(d a_x\) since \(d\omega\to0\).
+Both cases give a lower bound \((\gamma/2)d a_x\pi_x(H)\) for the
+conditional average of the deficit at such \(x\).
+For \(x\in V_H\) we use
+\(S=K\mathbb E_x[a_x\mathbf1_{\{x\in V_H\}}]\).
+After summation, \eqref{loc:interfaces} follows from
+\[
+ K\mathbb E_x a_x\pi_x(H)
+ =K\langle f_{0,U}\mathbf1_H\rangle
+ =k\langle(1-\theta)\mathbf1_H\rangle+O(k\Delta).
+\]
+The two costs in \eqref{loc:interfaces} arise in distinct terms of
+\eqref{loc:chain}. In particular, paying for the incidences outside
+\(V_H\) does not reduce the forbidden-event contribution.
+
+\subsection{Counting a cell and charging the sample for its profile}
+\label{loc:probability}
+
+Write \(x_F=2-\theta(F)\), and set \(\chi=0\) in the calculation
+for \(Z\), \(\chi=1\) in the one for \(Z'\). Combining
+\eqref{loc:chain}, \eqref{loc:basic-cost}, \eqref{loc:matching-cost},
+\eqref{loc:initial} and \eqref{loc:interfaces}, we obtain
+\begin{align}
+ \log W-K\log(N/k)
+ &\le K+k\left\langle
+         2h(1-\theta)+h(\theta)-A_k(2-\theta^r)
+                       \right\rangle\notag\\
+ &\quad+\chi\left(C_1dh_H-c_2 kd
+                    \langle(1-\theta)\mathbf1_H\rangle\right)
+       +O(kd\Delta+ke^{-J_1d}).                              \label{loc:count}
+\end{align}
+For the factorial term use
+\(-\log K!=-K\log K+K+O(\log N)\). The entropy of the target colour
+densities contributes
+\[
+ K\sum_{j=U,V,C}\langle h(b_j)\rangle
+  = k\langle 2h(1-\theta)+h(\theta)\rangle
+      - k\langle x_F\rangle\log\rho .
+\]
+As \(\rho=k/K\in[1/2,2]\), the error in cancelling the logarithms is
+\(O(k\Delta)\) by \eqref{loc:profile-size}. This proves
+\eqref{loc:count}. Here and below a term multiplied by \(\chi=0\)
+is simply omitted.
+
+Apply the price inequality \eqref{low:price} and add
+\(K_0\log(P/k)\). Since \(K_0=k\langle x_F\rangle+O(k\Delta)\),
+\(K=K_0-t\), and \(\log(P/k)=O(d)\), the result is
+\begin{align}
+ \log(W_0p^{K_0})
+ &\le k\left\langle x_F F(k)/k+2h(1-\theta)+h(\theta)
+                        -A_k(\theta-\theta^r)\right\rangle\notag\\
+ &\quad +\chi\left(C_1dh_H-c_2 kd
+                    \langle(1-\theta)\mathbf1_H\rangle\right)
+          -(J-C_3)dt+O(kN^{-\alpha}+ke^{-J_1d}).             \label{loc:base}
+\end{align}
+The constant \(C_3\) accounts for the \(t/k\) terms in \(\Delta\).
+It can be chosen independently of the fixed price \(J\). In the
+exposure estimates the factor \(e^{Jd}=N^{o(1)}\) enters only in
+the bounds that have polynomial slack. The coefficients multiplying
+\(t/k\) in the profile comparison come from losing at most \(t\)
+units of any bounded test. In \eqref{loc:initial} we fixed \(J_1\)
+independently of \(J\). These observations allow \(J\) to be fixed
+sufficiently large at the end.
+
+We next estimate the probability of \(\mathcal E\) for samples
+containing a fixed original pair in this cell. Denote its union
+by \(B_*\) to distinguish it from the colours of the deletion layer.
+Let
+\[
+ l_F=\log(1-qx_F),\qquad l^\circ(v)=D^{-1}\sum_{F\ni v}l_F .
+\]
+We claim that uniformly over the original pairs
+\begin{equation}\label{loc:tilted-test}
+          \sum_{v\in B_*}l^\circ(v)
+          =k\langle x_F l_F\rangle+O(kq\Delta).
+\end{equation}
+Take the test \(g=-l_F/(4q)\) in \eqref{loc:test}. Each original
+parent contributes \(k\langle g\rangle+O(kN^{-\beta_0})\).
+The original intersection contributes
+\(K\langle g f_{0,C}\rangle+O(t+2kN^{-\tau})\).
+In fact, all original intersections in the cell differ in test
+value by at most \(2kN^{-\tau}\), and deletion removes at most \(t\)
+from a nonnegative test. Averaging the surviving test over the
+chosen layer gives \(K\langle g f_{0,C}\rangle\). Now
+\eqref{low:profiles} gives
+\(K\langle g f_{0,C}\rangle=k\langle g\theta\rangle+O(k\Delta)\).
+Subtracting the intersection and multiplying by \(-4q\) proves
+\eqref{loc:tilted-test}.
+
+In the independent model, conditional on \(B_*\subseteq R\), the
+remaining coordinates are still independent. On \(\mathcal E\)
+the sum of \(l^\circ(v)\) over all sampled vertices is at least
+\(P\langle l_F\rangle-4qPN^{-\beta_0/2}\). By exponential Markov,
+\begin{align}
+ \log\mathbb P_p^{\mathrm{ind}}(\mathcal E\mid B_*\subseteq R)
+ &\le \sum_{v\in B_*}l^\circ(v)-P\langle l_F\rangle
+    +p\sum_{v\notin B_*}(e^{l^\circ(v)}-1)+O(kN^{-\alpha})
+                                                              \notag\\
+ &\le -P\left\langle(1-qx_F)\log(1-qx_F)+qx_F\right\rangle
+       +O(kq\Delta+kN^{-\alpha}).                        \label{loc:environment-cost}
+\end{align}
+For the first inequality use \(\log(1+z)\le z\). In the second, the
+cost of restoring \(B_*\) to the last sum is \(O(pkq)\), which has
+a polynomial saving since \(p=N^{-\Omega(1)}\). Jensen's inequality
+gives \(e^{l^\circ(v)}\le D^{-1}\sum_{F\ni v}e^{l_F}\), so the
+restored sum times \(p\) is at most \(-Pq\langle x_F\rangle\).
+Use \eqref{loc:tilted-test} and \(k=Pq\) to obtain the displayed
+expression.
+
+To transfer back to fixed size, first multiply by the unconditional
+survival probability \(p^{K_0}\). Then conditioning the entire event
+on sample size \(P\) costs at most a factor \(N+1\), since the
+integer mean is a mode. Thus we may combine
+\eqref{loc:base} and \eqref{loc:environment-cost}. In particular
+the cost is the average of a function of the local union density.
+The ordinary falling factorial for a union of size \(K_0\) would
+only evaluate this function at the average density.
+
+Define
+\begin{align}
+ R_q(z)&=\frac{(1-qz)\log(1-qz)+qz}{q},\qquad 0\le z\le 2,\notag\\
+ L_q(y)&=(2-y)F(k)/k+2h(1-y)+h(y)
+            -A_k(y-y^r)-R_q(2-y),\qquad 0\le y\le1 .       \label{loc:local}
+\end{align}
+Choose \(J\) large enough to absorb \(C_3dt\) and the \(O(qt)\)
+term in \eqref{loc:environment-cost}. If \(\mathcal C\) denotes the
+contribution of this original cell to the corresponding second
+moment, we have proved
+\begin{align}
+ \log\mathcal C
+ &\le k\left\langle L_q(\theta)
+       -\chi c_2d(1-\theta)\mathbf1_H\right\rangle
+     +\chi C_1 dh_H+O(kN^{-\alpha}+ke^{-J_1d}).               \label{loc:cell}
+\end{align}
+All constants in the terms that involve \(h_H\) and the coefficient
+\(c_2\) can be fixed before choosing \(a,\delta_0\). The number of
+cells, including all intersection sizes, has logarithm
+\(O(kN^{-\alpha})\) by \eqref{low:cell}.
+
+\subsection{Exact cancellation by mutual information}
+\label{loc:mutual}
+
+For \(0\le y\le1\), consider the joint law of a pair of bits having
+probability table
+\[
+ \begin{array}{c|cc}
+       &1&0\\ \hline
+  1&qy&q(1-y)\\
+  0&q(1-y)&1-q(2-y)
+ \end{array}
+\]
+with both marginals \({\rm Bernoulli}(q)\). Write \(I_q(y)\) for
+their mutual information. There is an exact identity
+\begin{equation}\label{loc:cancel}
+              L_q(y)-2g_*=-I_q(y)/q+A_k y^r .
+\end{equation}
+Indeed, \(g_*=F(k)/k-R_q(1)\), and expansion of the four cells gives
+\[
+ \frac{I_q(y)}q
+  =y(\log(1/q)+1)-h(y)-2h(1-y)+R_q(2-y)-2R_q(1).
+\]
+Substitution and \(F(k)/k+A_k=\log(1/q)+1\) prove
+\eqref{loc:cancel}. At \(y=q\) the two bits are independent. In
+particular every normalization term of the small-overlap probability
+is retained pointwise in the block parameter.
+
+We claim
+\begin{equation}\label{loc:small}
+        \sup_{0\le y\le1/4} L_q(y)\le 2g_*+O(dq^r).
+\end{equation}
+For \(y\le e^3q\) this follows simply by nonnegativity of mutual
+information. Conditioning the first bit on being one and retaining
+just that contribution gives
+\[
+ I_q(y)/q\ge D_{\mathrm{KL}}({\rm Ber}(y)\Vert{\rm Ber}(q))
+                    \ge y\log(y/q)-y .
+\]
+For \(e^3q<y\le\sqrt q\) we have \(A_k y^{r-1}=o(1)\).
+For \(\sqrt q<y\le1/4\), we have \(\log(y/q)\ge d/3\) while
+\(A_k y^{r-1}\le d/8\) for large \(N\). In both ranges the negative
+term in \eqref{loc:cancel} absorbs \(A_k y^r\).
+
+For \(y>1/4\) put \(v=1-y\). By \eqref{loc:local},
+\begin{equation}\label{loc:expand}
+ L_q(1-v)-g_*
+  =vF(k)/k+2h(v)+h(1-v)-A_k(y-y^r)
+                         -\bigl(R_q(1+v)-R_q(1)\bigr).
+\end{equation}
+The last parenthesis is nonnegative. If \(v\ge d^{-2}\), then
+\(y-y^r\ge v/4\), and \(2h(v)+h(1-v)\le2v\log(1/v)+v\). Hence
+\(L_q(y)\le g_*\). For \(v<d^{-2}\) use
+\(y-y^r=(r-1)v+O_r(v^2)\) and \(A_kv=O(d^{-1})\) to obtain
+\begin{equation}\label{loc:large}
+ L_q(1-v)\le g_*+
+           v\bigl(2\log(1/v)+1-(r-1)A_k+o(1)\bigr),
+\end{equation}
+with uniform \(o(1)\) and continuity at zero.
+The maximum of \(v(2\log(1/v)+b)\) on \(v\ge0\) is
+\(2e^{b/2-1}\). Consequently
+\[
+ \sup_{y>1/4} L_q(y)
+       \le g_*+(2e^{-r/2}+o(1))q^\beta .
+\]
+With the first choice of \(w\) in \eqref{loc:levels-w} this bound
+is at most \(2g_*\). Summing \eqref{loc:cell} with \(\chi=0\) and
+using \eqref{loc:small} gives
+\begin{equation}\label{loc:intermediate}
+ \log\mathbb E_P[Z^2]\le 2G_P(k)+O(kdq^r).
+\end{equation}
+Here \(e^{-J_1d}=o(dq^r)\) and the logarithmic cost of summing the
+cells is also absorbed. Equations \eqref{loc:balanced-first} and
+\eqref{loc:intermediate} yield a hit probability of at least
+\(\exp(-O(kdq^r))\) without any matching argument. The corresponding
+deterministic uncertainty in \(k\) has size \(O(k_0q_0^\beta/d)\).
+For \(r=3\) this has the same order as the shift in
+\eqref{corr:shift}.
+
+\subsection{Paying for the local extension allowance}
+\label{loc:final}
+
+We now take \(w=q_0^\beta e^{-ad}\) and \(\chi=1\). Fix
+\(a=c_2/8<\min\{1/8,c_2/4\}\). On \(H\), where \(v\le\omega^4\),
+the additional term in \eqref{loc:cell} replaces the coefficient
+of \(v\) in \eqref{loc:large} by one smaller by \(c_2d\).
+The same maximization gives
+\[
+ L_q(1-v)-c_2dv
+     \le g_*+O(q^\beta e^{-c_2d/2})
+     \le 2g_*-w/2 .
+\]
+The last inequality uses \(g_*\sim w\).
+For \(y>1/4\) with \(v>\omega^4\), we already have \(L_q(y)\le g_*\)
+if \(v\ge d^{-2}\). In the remaining range
+\(\omega^4<v<d^{-2}\), use \(2\log(1/v)\le8\gamma d\) in
+\eqref{loc:large}. The bracket is negative for large \(N\).
+Thus every block in \(H'\), including \(H'\setminus H\), has
+a margin of at least \(w/2\) below \(2g_*\) in the integrand
+of \eqref{loc:cell}. On the other blocks use the bound \(g_*\)
+or \eqref{loc:small}. It follows that
+\[
+ \log\mathcal C
+    \le 2G_P(k)-kw\alpha_H/2+C_1dh_H+O(kdq^r).
+\]
+Choose \(\delta_0>0\) with \(C_1\delta_0\le1/4\).
+Then \eqref{loc:allowance} gives
+\[
+       C_1dh_H\le kw\alpha_H/4+O(kwq^{r+2}+d)
+                    \le kw\alpha_H/4+O(kdq^r).
+\]
+This works even if \(\alpha_H\) tends to zero. Summing over cells,
+using \eqref{loc:restricted-first}, and applying Cauchy--Schwarz,
+we obtain
+\begin{equation}\label{loc:hit}
+ \log\mathbb E_P[(Z')^2]\le2G_P(k)+O(kdq^r),\qquad
+ \Pr_P(M\ge k)\ge\frac{(\mathbb E_P Z')^2}{\mathbb E_P[(Z')^2]}
+                    \ge \exp(-O(kdq^r)).
+\end{equation}
+
+For completeness, the transfer from \eqref{loc:hit} uses only the
+single-set estimates and the coupling in Lemma~\ref{lem:coupling}.
+Allow \(P\) to be nonintegral and put
+\[
+ \lambda_*=e^{-(\beta+1/4)d},\qquad
+ P_-=\lfloor(1-\lambda_*)P\rfloor,\qquad
+ P_+=\lceil(1+\lambda_*)P\rceil .
+\]
+The estimates \eqref{corr:scales} hold with \(W=k_0w\) and
+\(\lambda_*\) in place of the perturbation parameter there.
+In particular \(kdq^r+\log N=o(m\lambda_*^2)\),
+\(m\lambda_*=o(k_0w/d)\), and \(m\lambda_*^2=N^{\Omega(1)}\).
+The two centres at \(P_\pm\) differ from their values at \(P\)
+by \(O(m\lambda_*/d)\), by the derivatives of \(F,G_P\).
+The perturbed \(w\)'s are asymptotic to \(w\).
+Applying \eqref{loc:hit} at \(P_-\) and conditioning on the integer
+mean of a binomial sample gives an independent hit event of negative
+log probability \(o(m\lambda_*^2)\) at rate \(P_-/N\), with threshold
+\(k_-\) given by \eqref{loc:k} there.
+Since \(\lambda_*\le 1-P_-/P<\lambda_*+1/P\),
+Corollary~\ref{cor:two-tails} now gives
+\[
+ \mathbb P_p^{\mathrm{ind}}(M\le k_- -2m\lambda_*)
+ \le \exp\{-(2-o(1))m\lambda_*^2\}.
+\]
+For integer
+\(P\), conditioning on the binomial sample size \(P\) costs at most
+a factor \(N+1\) in the failure probability.
+
+For the upper tail use \eqref{corr:first} at size \(P_+\) and level
+\(\lceil\kappa_{P_+}+k_0w/d\rceil\). The probability of hitting that
+level is at most \(\exp(-\Omega(k_0w))\). The probability that the
+independent sample size exceeds \(P_+\) is at most
+\(\exp(-\Omega(P\lambda_*^2))\). Coupling uniform samples by the
+initial segments of a single random permutation gives the upper
+bound in both models. We have proved
+\(|M-\kappa_P|=O(k_0w/d)\) outside an event of probability
+\(\exp(-N^{\Omega(1)})\). Taking \(a'=a/2=c_2/16\) absorbs the fixed factors
+in \eqref{loc:window} and proves Theorem~\ref{loc:theorem}.

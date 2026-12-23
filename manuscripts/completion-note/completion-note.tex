@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Completing partial hypergraph colourings}
+\hypersetup{pdftitle={Completing partial colourings on random vertex sets}}
+\begin{document}
+\paperheading{Completing partial hypergraph colourings\\on random vertex sets}
+\noindent\textit{Review extract from Extremal sets in random restrictions of
+block systems, Section 22. The numbering is shared with the full draft.}
+
+\begin{abstract}
+Let an $r$-uniform hypergraph be sampled at its vertices with
+probability $p$. Suppose its expected degree at a retained vertex
+is at most $A$, with polynomially small conditional expectations
+at sets of two to $r-1$ vertices. For each deterministic restriction
+suppose a sample at rate $1-(1-p)^{1/t}$ can be partially coloured
+with $b$ colours with polynomially small mean loss. We give
+conditions under which the full sample can be coloured with
+$tb+O((A/t)^{1/(r-1)})$ colours with high probability.
+We prove a list colouring lemma for ordered batches, control
+weighted counts of partial edges and use priority updates to limit
+the cost of successive omissions.
+\end{abstract}
+\setcounter{section}{21}
+\input{completion}
+
+\subsection*{Scope of this extract}
+The result here assumes the mean loss bound. Its verification
+for linear block systems is a separate issue. The full draft
+uses Theorem~21.1 for that input and combines the result with
+Theorem~20.1 for larger sampling rates in Theorem~22.5.
+No result from those sections is used to prove Theorem~22.1.
+
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6) was used for mathematical exploration,
+proof development, drafting and typesetting. This review extract
+awaits independent human verification.
+\begin{thebibliography}{9}
+\bibitem{Wood} D. R. Wood, Hypergraph colouring and degeneracy, \href{https://arxiv.org/abs/1310.2972}{arXiv:1310.2972} (2014).
+\end{thebibliography}
+\end{document}

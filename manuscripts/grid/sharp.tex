@@ -1,0 +1,725 @@
+\section{A second term for the random maximum}\label{sec:sharp}
+
+The sufficient condition in \eqref{cell:target} asks for a very
+small second moment error because its last step moves one solution.
+Here we move a distribution on solutions. The squared norm of its
+inclusion probabilities equals the expected size of a pair intersection.
+We will make this exponentially smaller than the size of one solution.
+This change allows a larger error in the second moment.
+
+Throughout this section $d\to\infty$ and $d\le(1-\delta)\log L$,
+where $0<\delta<1$ is fixed. Write $B_0=k_0^2/P$,
+$\chi_0=\chi_{D_0}$ and $u=2\log(P/k_0)+3-2H_0$ as in
+Section~\ref{sec:clusters}. Use $A(j)=F_p(j)-\chi_{D_j} B_j/2$.
+
+\begin{theorem}\label{thm:sharp}
+In either model, under any coupling across $n$, almost surely
+\begin{equation}\label{sharp:main}
+ M=k_0-\frac{\chi_0 B_0}{2u}+o(B_0/d).
+\end{equation}
+For any deterministic integer sequence $j$ with
+$|j-k_0|\le k_0 e^{-d+o(d)}$ and $A(j)\ge\epsilon B_0$ for some
+fixed $\epsilon>0$, almost surely
+\begin{equation}\label{sharp:number}
+                       \log Z_j=A(j)+o(B_0).
+\end{equation}
+\end{theorem}
+
+The error in \eqref{sharp:main} is additive even if $\chi_0$ grows.
+The proof has two separate costs. At small intersections we keep
+the entire spatial gain of a shared point and cancel it by the
+finite population correction. At large intersections a matching of
+forbidden triples forces additional information in the random order
+of the union. We retain the positive part of the divergence from
+large likelihood ratios, in addition to the terms from impossible
+pairs used in Section~\ref{sec:leading}.
+
+\subsection{Moving a distribution of solutions}
+
+\begin{lemma}\label{lem:move}
+Let $S$ be sampled by independent bits on a finite set. Suppose
+that on an event of probability at least $e^{-H}$ the sample has
+size at most $T$ and carries a probability distribution on legal
+$k$-sets with maximum atom at most $1/W$ and mean pair intersection
+at most $R>0$. Assume legality is hereditary. For integral $0<t<k$,
+\[
+ \Pr\left(Z_{k-t}<\frac{W}{2\binom Tt}\right)
+                  \le \exp(H-t^2/(16R)).
+\]
+Here the pair consists of two independent draws given the sample.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D$ denote the event on the left. In a good sample
+write $\pi_i$ for the probability that a draw contains $i$.
+Then $\sum_i\pi_i^2\le R$. For every $S'\in\mathcal D$,
+$\sum_{i\in S\setminus S'}\pi_i\ge t/2$. Otherwise more than
+half the weight loses at most $t$ points. Shorten each such draw
+to a $(k-t)$-subset in $S'$. Each output has at most $\binom Tt$
+preimages, a contradiction. Thus the nonnegative vector
+$\pi/\sqrt R$ of norm at most one witnesses convex distance at least
+$t/(2\sqrt R)$ from $\mathcal D$. Apply Talagrand's product-space
+inequality \cite[Theorem 4.1.1 and Lemma 4.1.2]{Tal} in the form
+$\Pr(\mathcal D)\Pr(d_T(S,\mathcal D)\ge v)\le\exp(-v^2/4)$.
+The assertion is immediate if $\mathcal D$ is empty.
+\end{proof}
+
+\subsection{A bound for a small colour on grid lines}
+
+Take $k$ with $|k-k_0|\le k_0 e^{-d+o(d)}$. Put
+$D=D_k$, $F=F_p(k)$, $B=k^2/P$, $\chi=\chi_D$. In this proof
+$D\sim d/\gamma$, $B=k e^{-d+o(d)}$, $J_D=J(\mu_D)$ and
+$C_D=H_D+3aD J_D\sim3d$ by \eqref{var:euler}.
+Use the retained lines of Section~\ref{sec:leading} with cutoffs
+$L^{A_1}<h_\ell\le n/L^{A_1}$, where $A_1$ is a sufficiently large
+fixed exponent. Keep $m_\ell=1/(nh_\ell)$ and $C_L=N/(6aL)$.
+For a vector $v$ on the grid write $v(\ell)=\sum_{x\in\ell}v_x$.
+
+\begin{lemma}\label{lem:minor}
+For $v\ge0$ of mass $\beta\le1$ and $\max v_x\le M_1/N$, and
+$L^{-1}\le b\le1/2$,
+\begin{equation}\label{sharp:minor}
+ C_L\sum_\ell m_\ell v(\ell)^2
+            \ll b M_1\beta+b^{-12}\beta^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Split the primitive step vectors into dyadic ranges of maximum
+coordinate $H\le h<2H$, allowing partial ranges at the ends. Up to
+a constant and a factor $1/L$, the contribution of one range is at
+most
+\[
+ \frac nH \sum_{\|a'\|_\infty\le2H}\sum_{|j|\le n/H}
+                 \sum_x v_x v_{x+ja'} .
+\]
+We enlarged the sum to all integer vectors, including zero, and
+use zero extension to a torus of side $8n$. This is an upper bound
+also on the diagonal, counting one line per point and direction.
+Set $T=\lfloor n/H\rfloor$. By Fourier inversion the expression
+is bounded by a constant times
+\[
+ \sum_{\theta}|\widehat v(\theta)|^2
+ \frac1{H^2}\sum_{\|a'\|_\infty\le2H}
+       \min\{1,(T\|\theta\cdot a'\|_{\mathbb R/\mathbb Z})^{-1}\},
+\]
+where $\widehat v$ is the unnormalized sum as in
+Lemma~\ref{lem:mix}, on frequencies of denominator dividing $8n$.
+Indeed the sum over $j$ is bounded by the geometric sum estimate,
+and $(n/H)TH^2/(8n)^2=O(1)$.
+
+If the inner average exceeds $b$ then $\gg bH^2$ vectors satisfy
+$\|\theta\cdot a'\|\le C/(bT)=:\Delta$. For either coordinate,
+fixing the other one leaves $\gg bH$ distinct integers $i$ with
+$\|i\theta_j-\xi\|\le\Delta$ for a common shift $\xi$.
+Two of them have gap $1\le q\ll b^{-1}$, so
+$\lambda=\|q\theta_j\|\le2\Delta$.
+A residue class modulo $q$ contains $\gg bH/q$ of these hits.
+For $\lambda>0$ a progression of length $O(H/q)$ and step
+$\pm\lambda$ hits the interval at most
+$O((1+H\lambda/q)(1+\Delta/\lambda))$ times, by lifting it to
+the real line. Since $\Delta=o(b)$ and $q/H=o(b)$ this gives
+$\lambda\ll q\Delta/(bH)$. The same bound holds at zero.
+Thus each $\theta_j$ is within $O(1/(b^2 n))$ of a rational of
+denominator $O(1/b)$. There are $O(b^{-8})$ such two-dimensional
+frequencies on the torus, even allowing different denominators.
+Use $|\widehat v|\le\beta$ there and
+$\sum_\theta|\widehat v|^2=(8n)^2\sum_x v_x^2\le64M_1\beta$
+elsewhere. There are $O(L)$ ranges. This proves the weaker exponent
+in \eqref{sharp:minor}.
+\end{proof}
+
+\paragraph{A discrete tangent with a normalized spatial score.}
+Use the smooth scan construction with smoothing parameter $L^{-8}$
+in place of $L^{-1}$, only for defining a reference probability $w$.
+Define $w_\ell=w(\ell)$, $V_x=C_L\sum_{\ell\ni x}w_\ell^2$,
+$\mathcal J(w)=C_L\sum_\ell w_\ell^3$, and set
+\[
+       h_x=\exp(C_D-3aD V_x),\qquad
+       H_i=N^{-1}\sum_x h_x^i\quad(i=1,2).
+\]
+These $h_x$ are local to this section. Then
+\begin{equation}\label{sharp:score}
+\begin{aligned}
+ \mathcal J(w)&=J_D+O(L^{-1+o(1)}),&
+ \max_x(h_x+V_x+Nw_x)&=e^{o(d)},\\
+ H_1&=1+O(L^{-1+o(1)}),& H_2&=\chi+O(L^{-1+o(1)}).
+\end{aligned}
+\end{equation}
+Indeed write $g$ for the new smooth density. By \eqref{scan:smooth}
+and \eqref{var:gap}, $\|g-g_D\|_1\ll\sqrt D L^{-4}$.
+The density and projections are bounded by $e^{o(d)}$, so the
+potentials differ in $L^1(U)$ by $L^{-4+o(1)}$ as in the proof of
+\eqref{lead:pot}. Their cubic energies differ by the same order.
+The gradient bound for $g$ is now $O(L^{24})$. The line approximation
+and chart quadrature of \eqref{lead:pot} still give
+$V_x=V_{gU}(x)+O(L^{-1+o(1)})$ uniformly: all smoothness factors
+there are fixed powers of $L$ and one may take $A_1>1000$.
+Only the two lost intervals of logarithmic length $O(\log L)$
+contribute at order $L^{-1+o(1)}$. The spatial midpoint errors are
+$n^{-1+o(1)}$. This proves the energy assertion.
+
+For smooth $g$ the angular expression $W(gU,x)$ from
+Section~\ref{sec:variation} equals $V_{gU}(x)$ at every point
+by polar integration. Since $gU\Rightarrow\mu_*$, joint lower
+semicontinuity and Proposition~\ref{var:pointwise} give
+$\inf_Q V_{gU}\ge J_*-o(1)$. Thus
+$\exp(C_D-3aD V_{gU})\le e^{o(d)}$ uniformly, also true almost
+everywhere for $V_{\mu_D}$ by \eqref{var:euler}. With this bound the
+two exponentials and their squares differ in $L^1$ by
+$L^{-4+o(1)}$, by the mean value theorem. Midpoint quadrature for
+the smooth exponential and the uniform discrete error now give
+\eqref{sharp:score}.
+
+\paragraph{Tests for subsets of a solution.}
+Fix a sufficiently small $\omega>0$ such that the central range
+in Proposition~\ref{prop:gap} applies when
+$\min(z,k-z)\ge k e^{-\omega d}$. More precisely take
+$\omega<\min(r_0/8,1/10)$ and use $r=4\omega$.
+Fix $0<\tau<\delta/8$ and put $e_0=L^{-1+\tau}$.
+For any prescribed list of at most $\exp(kL^{-10})$ tests
+$f:\mathcal G_n\to[0,1]$ (here $\mathcal G_n$ denotes the grid),
+all but an $\exp(-c k e_0)$ fraction of $\mathcal F_k$ satisfy
+\begin{equation}\label{sharp:tests}
+        \frac1k\sum_{x\in X}f(x)\le M_1\langle f\rangle+e_0,\qquad
+        M_1=4\max(1,\|g_D\|_\infty)=e^{o(d)}
+\end{equation}
+simultaneously, with $\langle f\rangle=N^{-1}\sum_x f(x)$.
+
+To prove this take the uniform law on a violating family for one
+test and let $E$ be its entropy deficit per point as in
+Lemma~\ref{lem:mesh}. We may assume $E\le e_0$. With its notation
+let $v=\nu/|\nu|$, $\sigma=\mathcal S v$, and $\lambda=1-|\nu|$.
+The mixture bound before \eqref{ent:claim}, \eqref{ent:energy} and
+$\lambda=O(d/L)$ give
+\[
+ \mathrm{KL}(v\Vert U_N)+aD J(\sigma)\le
+                     \Psi(D)+E+L^{-1+o(1)} .
+\]
+Subtract the variational lower bound at $\sigma$ to obtain
+\[
+ \mathrm{KL}(v\Vert U_N)-\mathrm{KL}(\sigma\Vert U)
+       +\mathrm{KL}(\sigma\Vert\mu_D)\le E+L^{-1+o(1)} .
+\]
+The left side is $\mathrm{KL}(v\Vert U_N)-\sum v_i\log u_i'$
+where $u_i'=\exp\int\log g_D\,d(\mathcal S\delta_i)$.
+Jensen gives $u_i'\le\|g_D\|_\infty$ and
+$\langle u'\rangle\le 1+O(L^{-3})$ by the grid smoothing bound.
+The entropy inequality with test $f$ therefore yields
+$\sum v_i f_i\le E+L^{-1+o(1)}+(e-1)\|g_D\|_\infty\langle f\rangle$.
+Restoring the omitted mass costs at most $\lambda$. Hence violation
+requires $E\ge e_0/2$ for large $n$. Sum over the list.
+
+\paragraph{A selected layer.}
+In the rest of the proof suppose $A(k)\ge\epsilon B$ for fixed
+$0<\epsilon<1$. In the cell model use $m_a=\lfloor p N_a\rfloor$.
+We can choose the layer in Proposition~\ref{prop:cell} with
+\begin{align}
+ \log|\mathcal A_c|&\ge\log|\mathcal F_k|-kL^{-1+o(1)},\qquad
+ \frac N{k^2}\sum_a c_a^2/N_a=\chi+O(L^{-1/2+o(1)}),\nonumber\\
+ \log\mathbb E_{\boldsymbol m} Z_c
+ &= A(k)+O(k L^{-1+o(1)}+B L^{-1/2+o(1)}+k e^{-2d+o(d)}).
+                                                        \label{sharp:layer}
+\end{align}
+Indeed \eqref{pr:scan} loses at most $kL^{-1+o(1)}$ in entropy,
+and conditioning on the event of good cell counts (probability
+$1-o(1)$) preserves this order of deficit by the binary mixture
+inequality. The number of layers costs only $O(J\log k)$ in the
+logarithm. The cell approximation there has $L^1$ error $O(1/L)$
+against the original scan density, which differs from $g_D$ by
+$L^{-1/2+o(1)}$ in $L^1$. The suprema are $e^{o(d)}$.
+This gives the squared norm estimate. The explicit falling
+factorial error in that proposition proves the second line.
+All three displayed error scales there are at most
+$k e^{-(1+\kappa)d}$ for some $\kappa>0$ depending on $\delta$.
+
+Keep only sets passing \eqref{sharp:tests} for the list below and
+in $\mathcal B_k(4\omega)$ from Proposition~\ref{prop:gap}.
+This retains a $1-o(1)$ fraction by \eqref{sharp:layer}.
+In the realized cell sample also apply \eqref{cl:discard}, with
+\[
+ h_*=\epsilon B/(40d),\qquad \kappa(b)=1/5
+                      \quad(h_*\le b\le k).
+\]
+This keeps $1-o(1)$ of the original expected count. Indeed the
+proof of Proposition~\ref{prop:clean} now has $\alpha_b\le1+o(1)$
+and $-(2-\alpha_b)+(3+\alpha_b)/5\le-1/5+o(1)$.
+Its error $o(B)$ is negligible against $dh_*$. Consequently for
+two retained solutions with $s=k-z>2h_*$ their union contains
+at least $s/11$ disjoint forbidden triples. Write $Z$ for the
+retained count and $\mathcal M=\mathbb E_{\boldsymbol m}Z$.
+
+\subsection{Two tangents for the entropy of a pair}\label{sec:twotan}
+
+At each fixed $z$ count deterministic ordered pairs from the
+selected layer satisfying the deterministic tests above. In the
+range $2h_*<k-z\le k e^{-\omega d}$ require also the matching
+of size at least $(k-z)/11$. These families include all relevant
+retained pairs. Write $W_0$ for their number and use the maximizing
+deletion layer of \eqref{lead:price}, with price $J_0d$ for a
+sufficiently large fixed $J_0$. Use $K_0=2k-z$, $K=K_0-t$,
+$\rho=k/K$ and the three colours $U,V,C$ of that proof.
+If $K<k/2$ the crude bound there gives
+$\log(W_0p^{K_0})\le-kd$ and we can stop. Otherwise choose
+the atom exponent $B_1>J_0+100$ and $A_1>100B_1+2000$.
+We use $B_1,A_1$ for the exponents called $B,A$ in the net and
+anchor arguments there. In particular \eqref{lead:atom} and
+\eqref{lead:anchor} still hold.
+
+Let $r_i$ be the conditional prediction after $i$ reveals of the
+uniformly ordered surviving configuration. Here and below a letter for a colour is distinct from the uniform measure $U$. For a colour $j$,
+write $r_i^j$ for its spatial subvector. In the anchor calculation
+at $i$ write $u=\rho w_\ell$ on the line in question, and use $x,y,c$
+for the line masses of $r_{i-1}$ on the two groups and their common
+colour respectively. Thus $x-c,y-c$ are the two private masses.
+For an absolute $C$ we have both bounds
+\begin{align}
+ x^3+y^3-c^3 &\ge 3u^2(x+y)-4u^3-Cu\min(c,u)^2,\label{sharp:low}\\
+ x^3+y^3-c^3 &\ge 3u^2(x+y-c)-2u^3
+       -Cu\{\min(x-c,u)^2+\min(y-c,u)^2\}.\label{sharp:high}
+\end{align}
+For the first bound if $c\le u$ use the two tangents. Otherwise
+the minimum at fixed $c$ is at $x=y=c$ after subtracting the
+linear terms, so use $c^3-6u^2c\ge-6u^3$.
+For the second put $v=y-c$, $r=x-c$. The difference from the
+linear expression including its constant is
+\[
+ (x-u)^2(x+2u)+3(c^2-u^2)v+3cv^2+v^3 .
+\]
+Only $c<u$ requires attention. If either private mass is at
+least $u$, use $v^3-3u^2v\ge-2u^3$. Otherwise
+$u-c\le |x-u|+r$ and completing the square absorbs
+$6u|x-u|v$ at cost $O(uv^2)$, proving the bound.
+
+\begin{lemma}\label{lem:clip}
+Suppose a colour has original size $k\alpha$ with
+$0\le\alpha\le e^{-\omega d}$. For $K-i+1\ge k L^{-2}$ let
+$v=r_{i-1}^j/\rho$ and $G$ be the good atom event of
+\eqref{lead:anchor}. A fixed list in \eqref{sharp:tests} can be
+chosen so that
+\begin{equation}\label{sharp:clip}
+ \mathbb E\left[{\bf1}_G C_L\sum_\ell m_\ell
+                \min(v(\ell),w_\ell)^2\right]
+          \ll \alpha e^{-\nu d}+L^{-1+2\tau}
+\end{equation}
+for some fixed $\nu>0$, simultaneously for all pair families above.
+\end{lemma}
+\begin{proof}
+Use the spectral net in the proof of \eqref{lead:deficit}, including
+all $K$. For a net vector divide the line sums by $\rho$ and clip
+to $[0,w_\ell]$, obtaining $g_\ell$. On $G$ some such vector
+satisfies $C_L\sum m_\ell(\min(v(\ell),w_\ell)-g_\ell)^2=O(L^{-20})$
+by that proof. Include the tests
+\[
+     T_x=2C_L\sum_{\ell\ni x}m_\ell g_\ell,\qquad (T_x-y)_+
+                    \quad (y=0\text{ or }y=T_i)
+\]
+normalized by their common bound $e^{o(d)}$, since
+$w_\ell\le e^{o(d)}m_\ell$ and
+$C_L\sum_{\ell\ni x}m_\ell^2=O(1)$. The rank estimate
+$O(nL^{2B_1+38-A_1})$ gives log cardinality at most $kL^{-20}$,
+even with the additional thresholds.
+
+For any extension, the surviving points of this colour are in
+one of the original solutions. Their sum of $T_x$, divided by $k$,
+is at most
+\[
+ \alpha y+ M_1\langle(T-y)_+\rangle+e^{o(d)} e_0
+ \quad\text{for every listed }y .
+\]
+The minimum of the first two terms is
+$\max_{\sum v'_x=\alpha,\ 0\le v'_x\le M_1/N}\sum T_x v'_x$,
+by filling in decreasing order of $T_x$. This inequality transfers
+to $\sum T_x v_x$ up to a random error whose expected maximum is
+$O(L^{-4})$. Indeed the remaining subset has size at least
+$kL^{-2}$ and the permutation bounded difference estimate in
+\eqref{lead:minus} at tolerance $L^{-4}$ has failure probability
+at most $2\exp(-kL^{-10-o(1)})$ per test. Apply the union bound
+and conditional Jensen there. The normalization is correct since
+$1/\rho=K/k$.
+
+Use the quadratic tangent at $g$ for the clipped vector. Its value
+is bounded above by
+$\sum T_x v_x-C_L\sum m_\ell g_\ell^2+O(L^{-20})$.
+Substituting the maximum just obtained, completing the square bounds
+this by the maximum of $C_L\sum m_\ell v'(\ell)^2$ plus the stated
+errors. In \eqref{sharp:minor} take $b=e^{-\omega d/30}$.
+Since $\alpha\le e^{-\omega d}$ both terms are
+$O(\alpha e^{-\nu d})$ for some $\nu>0$. This proves the lemma.
+\end{proof}
+
+\paragraph{Keeping the unused divergence.}
+Let $P_i(a,b)$ denote the conditional law of the next two coloured
+points after $i$ reveals and let $Q_i=r_i\otimes r_i$.
+In $b_i=\mathbb E\sum Q_i\Phi(P_i/Q_i)$ write $b_i^0$ for the
+part with $P_i=0$ and $b_i^+$ for the rest. Terms with $Q_i=0$
+are omitted. Put $w_i'=K-1-i$. The left side of
+\eqref{lead:anchor} may be replaced by $b_i^0$, since the counted
+events have zero conditional probability. The error there still
+uses the whole $b_{i-1}$. Let $b_i^{CC}$ be the part of $b_i^0$
+with both colours common. It obeys the same anchor lower bound
+with the cubic replaced by $c^3$, counting just common anchors
+and common predictions.
+
+Use \eqref{sharp:low} when $z/k=\alpha\le e^{-\omega d}$ and
+\eqref{sharp:high} when $(k-z)/k=\alpha\le e^{-\omega d}$.
+Give each private point multiplicity $m_j=1$. Give a common point
+multiplicity two in the first case and one in the second. Put
+$l=2$ in the first case and $l=1$ in the second. If $n_j$ are
+the surviving colour counts and $q_j$ is the first spatial law
+given colour $j$, set
+\[
+    V^{\rm tot}=\sum_j m_j n_j\sum_x q_j(x)V_x,\qquad
+    R_\alpha=k\{\alpha e^{-\nu' d}+L^{-1+3\tau}\},
+\]
+with fixed $0<\nu'<\nu$ sufficiently small. Empty colours have
+zero terms throughout. The tangent contribution at step $i$ is
+\[
+ D_i'=\frac{i}{C_L}\left(
+       3\rho^2 V^{\rm tot}/K-2l\rho^3\mathcal J(w)\right).
+\]
+For every subset $I$ of steps,
+\begin{align}
+ \sum_{i\in I}w_i' b_i^0
+ &\ge \sum_{i\in I}w_i' D_i'-O(R_\alpha),\label{sharp:steps}\\
+ \sum_i w_i' D_i'&=3aD V^{\rm tot}-2lkaD J_D+O(R_\alpha).
+                                                        \label{sharp:sum}
+\end{align}
+Indeed linear terms have the original first-law expectations by
+exchangeability. The losses from removing $G^c$ are bounded by
+\eqref{lead:atom} times the uniform potential bound. Each clipped
+square costs \eqref{sharp:clip} times $e^{o(d)}$, since
+$u\le e^{o(d)}m_\ell$. The last $k L^{-2}$ steps can be omitted
+at cost $O(kd L^{-4+o(1)})$, and the summed anchor errors are
+$O(K^3L^{-10}/N+K^2 L^{B_1+13-A_1}/n)$ as in
+\eqref{lead:cost}. The factor $(1-L^{-6})^2$ on the linear
+expressions costs $O(kd L^{-6+o(1)})$. The sum identity follows
+from $\sum_i i w_i'=\binom K3$ and \eqref{sharp:score}.
+The same proof using $c^3\ge 3u^2c-2u^3$ gives \eqref{sharp:steps}
+for $b_i^{CC}$ with $l=1$ and just the common part of $V^{\rm tot}$
+with multiplicity one.
+
+Use the first-law reference probabilities
+$\pi_j(x)=h_x^{m_j}/(NH_{m_j})$ and keep
+\[
+          \mathcal D=\sum_j n_j\mathrm{KL}(q_j\Vert\pi_j),
+ \qquad   \mathcal P=\sum_i w_i' b_i^+ .
+\]
+Replacing the first-point spatial entropy in \eqref{lead:chain}
+by its exact value, its potential term $+3aD V^{\rm tot}$ cancels
+\eqref{sharp:sum}. Combining with \eqref{lead:price} gives
+\begin{align}
+ \log(W_0p^{K_0})
+ &\le K\log P-\sum_j\log(n_j!)
+   -C_D\sum_j m_j n_j+2lkaD J_D+\sum_j n_j\log H_{m_j}
+       \notag\\
+ &\quad +t\log(P/k)-J_0dt-\mathcal D-\mathcal P+O(R_\alpha).
+                                                     \label{sharp:master}
+\end{align}
+Here the entropy of the first colour and the ordering factorial
+give the indicated factorials up to $O(\log N)$. Restoring the
+original counts on the right costs at most $t\log k$ in factorials
+against $t\log k$ already subtracted, and at most
+$(2C_D+o(d))t$ from the normalized scores by \eqref{sharp:score}.
+Thus $J_0$ may be fixed large enough to leave a term $-dt$.
+The constants in these restoration costs are independent of $J_0$.
+
+\paragraph{Small intersection.}
+The original counts are $k-z,k-z,z$ and the total multiplicity
+is $2k$. Using $2(k-z)\log(k/(k-z))\le2z$ gives
+\begin{equation}\label{sharp:small}
+   \log(W_0p^{2k-z})\le 2F+z\log(e\chi B/z)+O(R_{z/k})
+             \qquad (0\le z\le k e^{-\omega d}).
+\end{equation}
+Use the continuous convention at zero. In particular, the factor
+$\chi$ comes from $H_2$. Replacing it by a supremum of the density
+would not give the cancellation below.
+
+\paragraph{Large intersection.}
+For $s=k-z$, $2h_*<s\le k e^{-\omega d}$, the counts are
+$s,s,k-s$, all with multiplicity one. The factorials beyond those
+of a single solution cost at most $s\log k-2\log(s!)$ before the
+extra $s\log P$. Thus
+\begin{equation}\label{sharp:prelarge}
+ \log(W_0p^{k+s})\le F+2s\log(k/s)-(2+o(1))ds
+                  -dt-\mathcal D-\mathcal P+o(ds).
+\end{equation}
+Here $\log(P/k)-C_D+2=-(2+o(1))d$ and $R_{s/k}=o(ds)$
+uniformly. Since $\log(k/s)\le d+o(d)$, an extra cost is needed.
+
+\subsection{The entropy cost of a disjoint matching}\label{sec:matchcost}
+
+The information estimate used next works for hypergraphs of any
+fixed rank. A weighted family may be chosen from the entire set
+before ordering, even when the next several draws do not determine
+membership in that family.
+
+\begin{lemma}[A bound using pair loads]\label{lem:pairload}
+Let a random $K$-set on a finite ground set be uniformly ordered
+after its selection. Give its $r$-subsets weights $w(E)\in[0,1]$
+depending on the unordered set, with
+$\sum_{E\supseteq\{x,y\}}w(E)\le D_2$ for all distinct $x,y$.
+Use $r_i,P_i,Q_i,b_i^+$ as in Section~\ref{sec:twotan} for the
+resulting predictions. Let $i+r\le K$, $r\ge2$, and let
+$\mathcal A$ be a set of ordered $r$-tuples specified by the prefix
+of length $i$. For the next $r$ entries $\boldsymbol X$ and $v>1$,
+\begin{align}
+ &\mathbb E[w(\{X_1,\ldots,X_r\}){\bf1}_{\mathcal A}(\boldsymbol X)]
+ \le e^{\binom r2 v}\,\mathbb E r_i^{\otimes r}(\mathcal A)\notag\\
+ &\hspace{25mm}{}+D_2\sum_{a=1}^{r-1}
+ \frac{(r-a)(r-2)!\,u_{i+a-1}}
+      {(i+a-1)_{a-1}(K-i-a-1)_{r-a-1}},       \label{sharp:load}\\
+ &u_j=\Pr_{\,\text{true}}\{P_j/Q_j>e^v\}\le b_j^+/(v-1).\nonumber
+\end{align}
+The ratio in $u_j$ is evaluated at the actual next pair, averaging
+also over the prefix. Falling factorials of order zero equal one.
+\end{lemma}
+\begin{proof}
+The conditional probability of the tuple divided by the product
+of its $r$ one-point predictions at time $i$ equals
+\begin{equation}\label{sharp:factor}
+ \prod_{1\le a<b\le r}
+   \frac{P_{i+a-1}(X_a,X_b)}{Q_{i+a-1}(X_a,X_b)}
+\end{equation}
+on true tuples. Indeed each factor updates the prediction of $X_b$
+on observing $X_a$, by exchangeability of the remaining order.
+Telescope for each $b$. If all factors are at most $e^v$ the
+first term of \eqref{sharp:load} suffices.
+
+For an individual factor condition on the entire unordered set,
+the unordered first $i+a-1$ draws and the two indicated entries.
+The ratio is determined by this information. The preceding $a-1$
+tuple positions are uniform draws from the prefix, and the remaining
+$r-a-1$ positions are uniform draws from the other $K-i-a-1$ points
+outside it, independently. The sum of weights of their possible
+ordered completions is at most $(r-2)!D_2$. Divide by the two
+falling factorials. The unconditional probability of the exceptional
+ratio is $u_{i+a-1}$ even for nonadjacent entries. Sum over $b>a$
+and then $a$. The last bound follows from $\Phi(t)\ge(v-1)t$
+for $t>e^v$.
+\end{proof}
+
+\begin{proposition}\label{prop:matchcost}
+For some fixed $c_1>0$ throughout the preceding large-intersection
+range,
+\begin{equation}\label{sharp:large}
+                   \log(W_0p^{k+s})\le F-c_1 ds .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppose along a sequence the left side is at least $F-o(ds)$.
+By \eqref{sharp:prelarge}, $t=o(s)$,
+$\mathcal D+\mathcal P=o(ds)$ and $\log(k/s)\sim d$.
+The surviving configurations have matchings of at least $s/12$
+collinear triples, since each deletion destroys at most one member
+of a disjoint matching. Fix one such matching deterministically
+from each unordered configuration. Each triple contains both
+private colours. In particular $n_U,n_V\sim s$.
+
+We first show that in an early segment the private predictions
+cannot typically be too concentrated. In the current case all
+$\pi_j$ equal $\pi=h/(NH_1)$. Put
+$V^{\rm priv}=\sum_{j=U,V}n_j\sum_x q_j(x)V_x$.
+The identity
+\[
+ \mathrm{KL}(q_j\Vert\pi)=
+ \mathrm{KL}(q_j\Vert U_N)-C_D+3aD\sum_x q_j(x)V_x+\log H_1
+\]
+implies $V^{\rm priv}=O(s)$. For $0<\xi<1/8$ use the
+common-only anchor bound up to $i\le 2\xi K$ and the full bound
+later. The amount lost from \eqref{sharp:sum} is at most
+\[
+ \frac{3\rho^2 V^{\rm priv}}{KC_L}
+       \sum_{i\le 2\xi K} i w_i'+O(R_{s/k})
+                 \le C\xi^2 ds+o(ds)
+\]
+with $C$ independent of $\xi$. Define $b_i^{\rm priv}$ to be
+the part of $b_i$ whose second point has private colour,
+using the nonnegative $\Phi$ summands. At early steps this part
+is disjoint from $b_i^{CC}$. Keeping it in the entropy bound
+instead of $\mathcal P$, and using the assumed lower bound on
+$W_0$ in the calculation of \eqref{sharp:prelarge}, gives
+\begin{equation}\label{sharp:early}
+      \sum_{i\le2\xi K}w_i' b_i^{\rm priv}
+                      \le C\xi^2 ds+o(ds).
+\end{equation}
+The argument only replaces the lower bounds for the increments,
+so it uses the same maximizing layer.
+
+Let $r_*(j,x)=(n_j/K)\pi(x)$. For $i\le2\xi K$,
+\[
+ \mathbb E\sum_{j=U,V}\sum_x r_*(j,x)
+           \Phi(r_i(j,x)/r_*(j,x))
+ \le \mathcal D/K+\sum_{h<i}b_h^{\rm priv}
+ \le (C'\xi^2+o(1))ds/K .
+\]
+The first inequality follows by telescoping each coordinate of
+the prediction martingale. Its expected increment in relative
+entropy is the corresponding part of $b_h$. This identity includes
+changes in the conditional colour probabilities. Set $\lambda=1/10$.
+Call a private atom heavy at step $i$ if
+$r_i(j,x)>(s/K)e^{\lambda d}/N$. Since $\max N\pi(x)=e^{o(d)}$,
+its contribution to the sum is at least
+$(\lambda d/2)r_i(j,x)$ for large $n$. The expected prediction
+mass of heavy private atoms is therefore at most
+$(C''\xi^2+o(1))s/K$.
+
+Fix an integer $\xi K\le i\le 2\xi K$. After $i-1$ reveals let
+$A',B',C'$ be the next three ordered coloured points. The probability
+they form a matching triple is at least $(s/12)/\binom K3$.
+For any one of these positions, given the prefix and the unordered
+remainder, a specified point there has at most two orders of its
+partners. Thus the probability of a matching triple with any
+private point heavy under $r=r_{i-1}$ is at most
+$(C'''\xi^2+o(1))s/K^3$. Fix $\xi$ sufficiently small. The
+remaining matching probability is at least $c_2 s/K^3$ for an
+absolute $c_2>0$.
+
+Under three independent draws from $r$ the probability of a
+collinear triple containing two private points below the heavy
+threshold is at most
+\[
+ O\left((s/K)^2 e^{2\lambda d} L/N\right).
+\]
+Indeed fix the third point, use $O(NL)$ ordered collinear pairs
+through it by the primitive direction count, and sum over the
+three choices of position. Even multiplied by $e^{3\lambda d}$
+this is $o(s/K^3)$ since $K^2 L/N=O(d)$ and $s/k=e^{-d+o(d)}$.
+
+Apply Lemma~\ref{lem:pairload} at prefix length $i-1$ with
+$r=3$, $D_2=1$, $v=\lambda d$ and the matching indicators for
+weights. Take $\mathcal A$ to require collinearity and two private
+points of different colours below the heavy threshold. The first
+term of \eqref{sharp:load} is negligible by the preceding estimate.
+The two terms in its sum correspond to an exceptional ratio before
+or after revealing the anchor. Thus
+\[
+ \frac{c_2s}{2K^3}\le\frac{2u_{i-1}}{K-i-1}+\frac{u_i}{i}.
+\]
+Since $b_i^+\ge(\lambda d-1)u_i$, summing over these $i$ yields
+$\mathcal P\ge c_3\xi^2 ds$ for a fixed $c_3>0$. This contradicts
+$\mathcal P=o(ds)$, proving the proposition.
+\end{proof}
+
+\subsection{Cancellation and passage to typical samples}
+
+\begin{proposition}\label{prop:sharpsecond}
+For some $0<\lambda_0<\omega/10$, uniformly in the range considered
+with $A(k)\ge\epsilon B$, the retained count satisfies
+\begin{align}
+ \log\frac{\mathbb E_{\boldsymbol m} Z^2}{\mathcal M^2}
+             &\le k e^{-(1+4\lambda_0)d},\label{sharp:second}\\
+ \frac{\mathbb E_{\boldsymbol m}
+       \#\{(X,Y)\text{ retained}: |X\cap Y|> k e^{-(1-\lambda_0)d}\}}
+      {\mathcal M^2}
+             &\le e^{-c_\epsilon B} .\label{sharp:tail}
+\end{align}
+\end{proposition}
+\begin{proof}
+First take $z\le k e^{-\omega d}$. If $z_a$ are the cell
+intersections, the union has cell counts $2c_a-z_a$. Its log
+inclusion probability is at most
+\begin{align*}
+ &(2k-z)\log p-\tfrac12\sum_a(2c_a-z_a)^2/(pN_a)
+       +O(k e^{-2d+o(d)}+J+n^{o(1)})\\
+ &\qquad\le (2k-z)\log p-2\chi B
+ +O(B L^{-1/2+o(1)}+k e^{-2d+o(d)}+z e^{-d+o(d)}).
+\end{align*}
+Indeed use the falling factorial estimate in Proposition~\ref{prop:cell}
+up to twice each count, and $\max c_a/(pN_a)\le e^{-d+o(d)}$.
+Combine \eqref{sharp:layer} and \eqref{sharp:small} and divide
+by $\mathcal M^2$. The log contribution at $z$ is at most
+\begin{equation}\label{sharp:poisson}
+   -\chi B+z\log(e\chi B/z)+O(z e^{-\nu'' d}+k e^{-(1+\nu'')d})
+\end{equation}
+for some $\nu''>0$ depending on $\delta,\omega$. Indeed
+$L^{-1+3\tau}\le e^{-(1+\nu'')d}$ after decreasing $\nu''$.
+The supremum of the two $z$ terms including the linear error
+is $\chi B\exp(O(e^{-\nu'' d}))$. This is the cancellation
+that requires the factor $H_2$ in \eqref{sharp:master}.
+Choose $\lambda_0<\min(\nu''/10,\omega/10)$. Beyond
+$z=k e^{-(1-\lambda_0)d}$ the logarithm in the $z$ term is at
+most $-\lambda_0d/2$ for large $n$. This proves the desired bounds
+in this range with room for the sum over $z$.
+
+For $\min(z,k-z)\ge k e^{-\omega d}$, use \eqref{gap:pair} with
+$r=4\omega$ and the inclusion bound $p^{2k-z}$. The negative term
+of order at least $kd e^{-\omega d}$ dominates $F=k e^{-d+o(d)}$
+and the additive error. For $s=k-z\le k e^{-\omega d}$ and
+$s>2h_*$, the log probability of including the union is at most
+$(k+s)\log p-\chi B/2+o(B)$, since the union contains at least
+$c_a$ points in each cell and the extra conditional factors are
+at most $p$. Now \eqref{sharp:large} gives log contribution after
+normalization at most $-A(k)-c_1ds+o(B)$.
+
+Finally, for $0\le s\le2h_*$, condition on inclusion of a first
+solution before the random deletion test. The number of possible
+partners is at most $\binom ks\binom Ps$ with $P$ rounded up.
+As in \eqref{cell:ends} its logarithm is at most
+$(3+o(1))d(2h_*)$. The normalized contribution thus has logarithm
+at most $-\epsilon B/2$. The number of intersection sizes costs
+$O(\log k)$ in log scale, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+In the cell model the event $Z\ge\mathcal M/2$ has probability at
+least $\tfrac14\exp(-k e^{-(1+4\lambda_0)d})$ by Cauchy--Schwarz.
+Except with probability at most $\exp(-c_\epsilon B/2)$ the
+number of pairs in \eqref{sharp:tail} is at most
+$\mathcal M^2\exp(-c_\epsilon B/2)$, by Markov. Intersect the two
+events. The uniform law on retained solutions then has maximum
+atom at most $2/\mathcal M$ and mean pair intersection at most
+$R=2k e^{-(1-\lambda_0)d}$. Under independent sampling at $p$ the
+cell counts used here cost $O(J\log N)$ in log probability by
+Proposition~\ref{prop:criterion}. The good event therefore has
+probability at least $\exp(-2k e^{-(1+4\lambda_0)d})$.
+The sample size on it is at most $\lceil P\rceil$.
+
+Apply Lemma~\ref{lem:move} with
+$t=\lceil k e^{-(1+\lambda_0)d}\rceil$. Then
+$t^2/(16R)\ge k e^{-(1+3\lambda_0)d}/32$, which dominates
+the negative log probability just obtained. Also
+$\log\binom{\lceil P\rceil}t=O(dt)=o(B)$. Thus except with
+probability $\exp(-n^{c})$ for some $c>0$,
+\[
+                  \log Z_{k-t}\ge A(k)-o(B).
+\]
+For a target $j$ in \eqref{sharp:number}, use this argument at
+$k=j+\lceil2j e^{-(1+\lambda_0)d}\rceil$. The estimates above
+use $\lambda_0$ independent of the sequence and of $\epsilon$,
+and $A(k)=A(j)+o(B_0)$ by \eqref{cl:linear}, so one may halve
+$\epsilon$ first. Now $k-t\ge j$ and shortening once more costs
+$o(B_0)$ in log multiplicity on samples of size at most $2P$,
+by the same binomial estimate. The size bound fails with probability
+$\exp(-\Omega(P))$. Conditioning on the integer mean transfers
+the conclusion to fixed-size sampling at cost at most $N+1$.
+
+For the reverse count inequality, use \eqref{eq:forced} at size $j$
+with tilt $j/P$. On $|W(R)|\le j/d$ the cost of removing this
+tilt is $O(B_j/d)$. Under independent sampling the complement
+has probability at most $\exp(-n^{c'})$ for some $c'>0$ by
+Bernstein's inequality and \eqref{eq:w}. Consequently for every
+fixed $\zeta>0$,
+\[
+          \Pr\{Z_j\ge\exp(A(j)+\zeta B_0)\}
+                                      \le\exp(-n^{c''})
+\]
+for large $n$, also after conditioning on the total size.
+This upper bound requires no positivity of $A(j)$.
+Borel--Cantelli proves \eqref{sharp:number}.
+At integers adjacent to
+$k_0-(\chi_0 B_0/2\pm\zeta B_0)/u$ the corrected log counts
+are $\pm\zeta B_0+o(B_0)$ by \eqref{cl:linear}. The positive
+one gives existence and the negative one rules it out by the
+last probability bound with tolerance $\zeta/2$. Taking a
+countable sequence $\zeta\downarrow0$ gives \eqref{sharp:main}.
+\end{proof}
+
+\begin{corollary}
+For every fixed $C>2$, in the experiment of \eqref{flow:scalar},
+$\mathbb E(Y-h_I)^2=o(1)$ and
+$\mathbb E Y^2=\chi_{D_k}+o(1)$, with the score $h$ and the target
+$k$ of Section~\ref{sec:flow}.
+\end{corollary}
+\begin{proof}
+Use \eqref{flow:finer}, \eqref{sharp:main} and the two exact
+identities after Corollary~\ref{cor:scalar}.
+\end{proof}

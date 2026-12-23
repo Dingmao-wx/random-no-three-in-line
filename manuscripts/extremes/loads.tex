@@ -1,0 +1,140 @@
+\section{A density law for blocks of different lengths}\label{density}
+
+Let $\mathcal B$ be a linear block system as in Section~\ref{general},
+on $N\asymp n^2$ vertices. Write $L=\log n$, $\ell=\log L$,
+$b_n=\sqrt{L/\ell}$ and $H_0=\exp(\sqrt L)$.
+The deterministic parameter is
+\begin{equation}\label{densdef}
+ \mathfrak d=\max_{\varnothing\ne U\subseteq[N]}
+          \frac1{|U|}\sum_{F\in\mathcal B}\binom{|F\cap U|}3 .
+\end{equation}
+We state conditions for a transition between this density and
+the largest sampled block. All constants below are independent of $n$.
+
+\begin{enumerate}
+\item[(A)] Block sizes are at most $n$ and there are $\Omega(n)$
+disjoint blocks of size $\Omega(n)$. Also $\mathfrak d\asymp NL$.
+\item[(B)] There is a subfamily $\mathcal F$, called the middle
+blocks, of maximum size at most $2n/H_0$, with
+\begin{align}
+ \max_x\sum_{F\in\mathcal B:F\ni x}|F|^2&=O(NL),&
+ \max_x\sum_{F\in\mathcal F:F\ni x}|F|&=O(N/H_0),\label{middle}\\
+ \max_x\sum_{F\in\mathcal B\setminus\mathcal F:F\ni x}|F|^2
+                  &=O(N\sqrt L).\label{ends}
+\end{align}
+\item[(C)] Write $e(U)=\sum_{F\in\mathcal B}\binom{|F\cap U|}3$.
+For each fixed $a>0$ there is $b=b(a)>0$ such that
+\begin{equation}\label{localprofile}
+    e(U)\le NL^{1-b}|U|\qquad (|U|\le NL^{-a}).
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Density and maximum occupancy]\label{dense}
+Under (A)--(C) put
+\[
+ m_*=\frac{NL}{\sqrt{\mathfrak d\,\ell}},\qquad
+ Q_m^2\log Q_m=(m/N)^2\mathfrak d,\qquad Q_m>1 .
+\]
+For the prefixes $R_m$ of a uniform ordering, let $M_m$ be the
+largest block occupancy. For every fixed $B\ge1$ and
+$0<\epsilon<1$, simultaneously with high probability,
+\begin{align*}
+ n\le m\le (1-\epsilon)m_* &\ \Longrightarrow\
+                 \chi_2(R_m)=\lceil M_m/2\rceil,\\
+ (1+\epsilon)m_*\le m\le n L^B &\ \Longrightarrow\
+                 \chi_f(R_m)>\lceil M_m/2\rceil .
+\end{align*}
+Moreover, uniformly for $n\le m\le n L^B$, in probability,
+\begin{equation}\label{fullrange}
+   \chi_f(R_m)\sim\chi_2(R_m)\sim\max\{M_m/2,Q_m\}.
+\end{equation}
+The notation means that both ratios tend to one. In particular
+the first failure after the start at $n$, divided by $m_*$,
+converges to one in probability.
+\end{theorem}
+
+For $m=a m_*$ with $a$ in a compact subinterval of $(0,\infty)$,
+$Q_m\sim a L/\ell$. Thus even when $\mathfrak d/(NL)$ oscillates,
+the normalized limiting curve is $\max(1,a)$. Condition (C) is
+only used for colouring the small remainder. Under (A) and (B)
+it is equivalent to the uniform degeneracy saving used there
+(Proposition~\ref{necessity}). It imposes no eigenvalue hypothesis.
+Our companion draft
+on block systems uses maximum block size times maximum point
+degree bounded by $2N$ in its density theorem. The present argument
+allows many length scales and a competing local obstruction.
+For background on densest subsets and flows see~\cite{CQT}.
+
+\subsection{Allocating the density before sampling}
+
+\begin{lemma}\label{pieces}
+For an arbitrary finite linear system, allocate one unit per
+unordered triple in a block to its three sites, allowing fractional
+shares. The least possible maximum site load equals $\mathfrak d$.
+For each integer $J\ge1$ one can partition each block into at most $J$
+pieces and choose shares so that the load $\omega_F(x)$ received
+by $x$ from triples of $F$ is constant on each piece and
+\begin{equation}\label{flat}
+           \sum_{F\ni x}\omega_F(x)
+                  \le\mathfrak d+J^{-1}\sum_{F\ni x}|F|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every set must receive at least its internal triple count. Conversely
+send a unit from the source to each triple, allow unlimited capacity
+to its three sites and give each site a sink capacity $\mathfrak d$.
+If a cut has site set $U$ on the source side, all triples not
+contained in $U$ cost at least one each, and the site capacities
+pay for the others. The max-flow min-cut theorem gives the allocation.
+Within each $F$ bin the original loads in intervals of length
+$|F|^2/J$ starting at zero. They are less than $|F|^2$.
+Average the allocation in $F$ over permutations within the bins,
+transporting both triples and their shares. All triples of the
+block are available, so this is feasible. Each site receives its
+bin average, changing its load by at most $|F|^2/J$ in this block.
+This proves \eqref{flat}.
+\end{proof}
+
+Here is the specific use of this partition. Let $z_D$ be nonnegative
+numbers on pieces of one block $F$, with $z_D\le u |D|$ and
+$z_D\le h(D)=\sum_{x\in D}h(x)$, where $h$ is any nonnegative
+site weight. Then
+\begin{equation}\label{charge}
+ \left(\sum_{D\subset F}z_D\right)^3
+ \le u^2\sum_{x\in F}\big(6\omega_F(x)+3|F|\big)h(x).
+\end{equation}
+Indeed spread $z_D$ equally over $D$ to give weights $z_x\le u$.
+In the ordered cube, each distinct triple product is at most
+$u^2$ times its weighted average of the three $z_x$ using the
+allocated shares. Repeated positions cost at most
+$3(\sum_x z_x^2)(\sum_x z_x)\le3u^2 |F|\sum_x z_x$.
+The resulting coefficients are constant on each piece, permitting
+replacement of $z_D$ by $h(D)$. The partition is fixed before
+the sample and before either colouring. In particular the inequality
+works for all cells of the overlap table at once.
+
+\paragraph{Computing the parameter.}
+The density itself can be evaluated without listing the triples.
+For a proposed price $z\ge0$ per vertex, use
+\[
+  \binom{k}{3}=\sum_{j=2}^{|F|-1}(j-1)(k-j)_+
+                  \qquad (0\le k\le |F|).
+\]
+Give each site $x$ source capacity
+$c_x=\sum_{F\ni x}\binom{|F|-1}{2}$ and sink capacity $z$.
+For each $(F,j)$ in this sum of positive parts, connect every
+site in $F$ to a new node by a directed arc of capacity $j-1$,
+and the node to the sink by an arc of capacity $j(j-1)$.
+For fixed source-side sites $U$ the optimal auxiliary choices
+cost $(j-1)\min(k,j)$ per node with $k=|U\cap F|$. Thus the
+minimum cut with these sites costs
+\[
+    \sum_x c_x+ z|U|-\sum_F\binom{|U\cap F|}3 .
+\]
+Start at the density of the full set. A cut cheaper than
+$\sum_x c_x$ gives a strictly higher price by taking its site
+density. Iteration terminates since the prices belong to a finite
+set. At termination the flow and the attaining set certify both
+inequalities. The number of arcs is $O(N+\sum_F |F|^2)=O(N^2)$.
+The accompanying script implements this specialization of the
+flow approach to densest subsets.

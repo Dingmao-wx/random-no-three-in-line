@@ -1,0 +1,188 @@
+\section{Joint laws of the free counts and the optimum}\label{sec:joint}
+
+We prove Theorem~\ref{thm:joint} and its block analogue. In a fixed-size sample, removing one point before an insertion can change several counts at once. Even a small expected number of such changes need not give a useful error in the Stein equation for a discontinuous test of the remaining optimum. We first show how to smooth the entire vector at a cost controlled by the mean displacement of the moves.
+
+\subsection{A lattice estimate}
+
+Use $\|\cdot\|_1$ for the full variation norm of a signed measure or the integral of the absolute value of a density. Write $\tau_v$ for translation by $v$, $\nabla_i=1-\tau_{e_i}$ for the difference along the $i$th unit vector, and $\phi_T(x)=T^{-k}\phi(x/T)$, where $\phi$ is a fixed nonnegative radial smooth probability density supported in the unit ball of $\mathbb R^k$.
+
+\begin{lemma}\label{lem:lattice}
+Let $P$ be a finitely supported probability on $\mathbb Z^k$, $k\ge2$. Suppose that for finite signed measures on the lattice,
+\begin{equation}\label{eq:div}
+ \nabla_i P=F_i+\sum_{j=1}^k\nabla_j E_{ij}\qquad(1\le i\le k).
+\end{equation}
+Set $F=\sum_i\|F_i\|_1$ and $E=\sum_{ij}\|E_{ij}\|_1$. The histogram $f=P*\mathbf1_{[0,1)^k}$ satisfies, for every $T>0$,
+\[
+ \|f-\phi_T*f\|_1\le C_{k,\phi}\big(TF+\sqrt E\big).
+\]
+\end{lemma}
+
+The square root arises from positivity and a weak type $(1,1)$ bound. For a related use of positivity and weak $L^1$ estimates in the study of differential constraints see De Philippis and Rindler \cite{DPR}. We give the details here because the scale independence of the second term matters.
+
+\begin{proof}
+Let $\sigma_i$ be uniform probability on the unit cube face $x_i=0$ and $u_j$ uniform probability on the segment $[0,e_j]$. The distributional derivative of the cube indicator is $\nabla_i\sigma_i$, and $\partial_j u_j=\nabla_j\delta_0$. Thus
+\[
+ \partial_i f=A_i+\sum_j\partial_j B_{ij},\qquad
+ A_i=F_i*\sigma_i,\qquad B_{ij}=E_{ij}*\sigma_i*u_j .
+\]
+Convolve $f,A_i,B_{ij}$ with a common smooth compactly supported approximate identity, retaining the notation for the convolved functions. Their $L^1$ norms do not increase, $f$ is a probability density, and all these functions belong to $L^2$.
+
+Let $\omega$ denote the surface area of the unit sphere. The radial vector field
+\[
+ K(x)=\frac{x}{\omega|x|^k}\int_{|y|>|x|}\phi_T(y)\,dy
+\]
+is supported in the ball of radius $T$ and has $L^1$ norm at most $T$. Its flux across spheres gives $\operatorname{div} K=\delta_0-\phi_T$. Hence
+\[
+ f-\phi_T*f=A+B,\qquad A=\sum_i K_i*A_i,\qquad
+ B=\sum_{ij}(\partial_j K_i)*B_{ij},\qquad \|A\|_1\le TF .
+\]
+Each operator $Ug=(\partial_j K_i)*g$ satisfies
+\begin{equation}\label{eq:weak}
+ |\{x: |Ug(x)|>\alpha\}|\le C\|g\|_1/\alpha,\qquad \alpha>0,
+\end{equation}
+uniformly in $T$. Indeed $K$ is curl free, so its divergence identity gives the multiplier
+$\xi_i\xi_j(1-\widehat\phi_T(\xi))/|\xi|^2$ for $U$ away from zero. Its modulus is at most two. Off the origin the kernel has gradient bounded by $C|x|^{-k-1}$ by differentiation and scaling.
+
+For completeness, take $g\in L^1\cap L^2$ and select maximal dyadic cubes $C'$ with average of $|g|$ above $\alpha$. Their total volume is at most $\|g\|_1/\alpha$. Replacing $g$ by its average on each cube gives a function bounded almost everywhere by $2^k\alpha$, by maximality and differentiation. Its squared $L^2$ norm is at most $2^k\alpha\|g\|_1$, so Plancherel and Chebyshev give the required estimate for this part. The remainders $b_{C'}$ have integral zero and total $L^1$ norm at most $2\|g\|_1$. Outside the concentric dilate $4\sqrt k\,C'$, subtracting the kernel at the cube centre $z$ bounds $|Ub_{C'}(x)|$ by
+$C\operatorname{diam}(C')|x-z|^{-k-1}\|b_{C'}\|_1$.
+Integration and summation prove \eqref{eq:weak}, since the dilates have controlled total volume. Infinite sums follow by $L^2$ convergence and Fatou's lemma along a subsequence.
+
+Tile space by cubes $Q$ of side $T$. Put
+$m_Q=\int_{3Q}f$ and $b_Q=\sum_{ij}\int_{3Q}|B_{ij}|$.
+On $Q$ the convolution operators only use inputs in $3Q$. Thus \eqref{eq:weak} and a union bound give
+$|\{x\in Q:|B(x)|>\alpha\}|\le C b_Q/\alpha$.
+Since $f\ge0$, the negative part of $f-\phi_T*f$ on $Q$ is at most $\phi_T*f\le Cm_Q/T^k$. It is also at most $|A|+|B|$. Splitting at $\alpha=\sqrt{m_Q b_Q}/T^k$ gives
+\[
+ \int_Q(f-\phi_T*f)_-
+ \le \int_Q|A|+\alpha T^k+C\frac{m_Q}{T^k}\frac{b_Q}{\alpha}
+ \le\int_Q|A|+C'\sqrt{m_Q b_Q}.
+\]
+If either mass vanishes the last bound follows directly. Sum by Cauchy--Schwarz and bounded overlap of $3Q$. Twice the negative mass is the full norm because the difference has integral zero. Finally let the preliminary convolution tend to the identity in $L^1$.
+\end{proof}
+
+\subsection{A comparison using moves on two scales}
+
+\begin{theorem}\label{thm:twoscales}
+On each of a sequence of finite probability spaces let
+$W=(I_1,\ldots,I_s,R)\in\mathbb Z^{k}$, $k=s+1$ fixed, with $I_i\ge0$.
+Write $\mathbf I=(I_1,\ldots,I_s)$ and $M=R+\sum_{i\le s}I_i$.
+For each $i\le k$ let nonnegative weights $a_i(S,S')$ satisfy \eqref{eq:movebalance} with incoming statistic $J_i$, and set $D_i(S)=\sum_{S'}a_i(S,S')$. Require $J_i=I_i$ for $i\le s$. Write
+\[
+ \theta_i=\mu_i\asymp\mu=\sum_{j\le s}\mu_j\quad(i\le s),\qquad
+ \theta_k=\lambda,\qquad \inf\mu>0,\qquad \lambda/\mu\to\infty .
+\]
+Assume for every $i\le k$ that
+\begin{align}
+ \E|J_i-\theta_i|&=O(\sqrt{\theta_i}),&
+ \E|D_i-\theta_i|&=o(\sqrt{\theta_i}),\label{eq:balcost}\\
+ \epsilon_i&=\frac1{\theta_i}\E\sum_{S'}a_i(S,S')
+       \|\Delta W-e_i\|_1=o(1).\label{eq:pathcost}
+\end{align}
+For a vector $\mathbf Z$ of independent $\Poi(\mu_i)$ variables independent of the sample, the joint comparisons \eqref{eq:joint} hold.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be the law of $W$. For a random weight $V$ write $[V](x)=\E[V\mathbf1_{\{W=x\}}]$.
+The incoming measure $[J_i/\theta_i]$ is the weighted law of the actual target divided by $\theta_i$. The corresponding measure for the intended target $W+e_i$ is $\tau_{e_i}[D_i/\theta_i]$. Join each actual target to the intended target by a shortest lattice path. A step from $x$ to $x+e_j$ contributes $\nabla_j\delta_x$ to the difference of endpoint masses, and a reverse step contributes its negative. Weighting and summing gives \eqref{eq:div} with
+\[
+ F_i=[1-J_i/\theta_i]+\tau_{e_i}[D_i/\theta_i-1],
+ \quad \|F_i\|_1=O(\theta_i^{-1/2}),\quad
+ \sum_j\|E_{ij}\|_1\le\epsilon_i .
+\]
+Project the last equation of \eqref{eq:div} onto the last coordinate. Only the difference in direction $k$ survives on the right. Telescoping leaves just two endpoints for this term, so the law $P_R$ satisfies
+\begin{equation}\label{eq:Rshift}
+ \|P_R-\tau_h P_R\|_1\le C|h|/\sqrt\lambda+2\epsilon_k
+ \qquad(h\in\mathbb Z).
+\end{equation}
+
+Let $Q$ be the law of $(\mathbf Z,R)$ and let $f,q$ be the histograms of $P,Q$. First take $\mu\to\infty$. Fix $0<\rho<1$ and set $T=\rho\sqrt\mu$. Lemma~\ref{lem:lattice} gives
+$\|f-\phi_T*f\|_1\le C\rho+o(1)$.
+For a Poisson law of mean $v$ its full variation distance from its unit translate is $\E|1-\Poi(v)/v|\le v^{-1/2}$, where $\Poi(v)$ inside the expectation denotes a Poisson variable. For a histogram the cost of a real shift along one coordinate interpolates linearly between the costs of the two neighbouring integer shifts, by splitting each unit interval. Thus \eqref{eq:Rshift} and the triangle inequality give
+\[
+ \|q-\phi_T*q\|_1
+ \le C(T+1)(\mu^{-1/2}+\lambda^{-1/2})+2\epsilon_k
+ \le C'\rho+o(1).
+\]
+
+To compare the two convolved densities, take any measurable test bounded by one in modulus. Average it over a uniform cube displacement and an independent displacement with density $\phi_T$. The resulting lattice test $h$ is bounded by one and all first differences are $O(1/T)$ by the $L^1$ gradient bound for $\phi_T$. Replace the first $s$ coordinates in order, averaging out the independent coordinates already inserted. The resulting test at step $i$ still has these bounds and ignores coordinates $1,\ldots,i-1$. Solve
+\[
+ \mu_i u(x+e_i)-x_i u(x)=h(x)-\E h(x+(Z_i-x_i)e_i).
+\]
+By the calculation for \eqref{eq:stein}, $\|u\|_\infty=O(1/\sqrt\mu)$ and $\|\Delta_i u\|_\infty=O(1/\mu)$. In any other direction apply the first bound to the corresponding difference of $h$. This gives $O(1/(T\sqrt\mu))$, so all first differences are $O_\rho(1/\mu)$. The balance identity at step $i$ bounds the error by
+\[
+ \|u\|_\infty\E|D_i-\mu_i|+
+ \max_j\|\Delta_j u\|_\infty\,\mu_i\epsilon_i=o_\rho(1).
+\]
+Indeed we compare $u(W+e_i)$ with $u(W(S'))$ along a shortest path, keeping the count coordinates nonnegative. The bounds hold uniformly in the initial test. Summing gives $\|\phi_T*f-\phi_T*q\|_1=o_\rho(1)$. Since $\|P-Q\|_1=\|f-q\|_1$, let $\rho$ decrease to zero.
+
+On subsequences with $\mu$ bounded, omit convolution. The same Stein solution and all its differences are uniformly bounded since the parameters stay in a compact subset of $(0,\infty)$, as follows from the Poisson tail formula preceding \eqref{eq:stein}. Hence the direct comparison costs $o(1)$. These cases suffice by subsequences.
+
+Finally apply the map $(\mathbf i,r)\mapsto(\mathbf i,r+\sum i_j)$ to both laws. In the product model replace $\sum Z_j$ in the last coordinate by $\lfloor\mu\rfloor$. By independence and \eqref{eq:Rshift} this costs $O((1+\sqrt\mu)/\sqrt\lambda)+2\epsilon_k=o(1)$ in full variation. The resulting product has last marginal within $o(1)$ of the law of $M$, by projection. Replacing that marginal proves the second assertion of \eqref{eq:joint}.
+\end{proof}
+
+\subsection{Verification for the two sampling models}
+
+\begin{corollary}\label{cor:jointblocks}
+In the block setting of Section~\ref{sec:permissions}, assume \eqref{eq:flagscales} and $\log G=o(h)$ with either permitted choice of $h$. Then \eqref{eq:joint} holds for both sampling models and any fixed number of deterministic classes satisfying $\mu_i\asymp\mu$. Here $\mu_i$ is the class size times $p\Pr(\operatorname{Bin}(b-1,p)\le r-2)^d$. No lower bound on $\Psi$ is required.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint} and Corollary~\ref{cor:jointblocks}]
+In both models $\E I=O(\mu)$, by conditioning on inclusion of each anchor and using Lemma~\ref{lem:transfer} on the remaining sites in the uniform case. When $\mu\to0$, both count vectors vanish with high probability, which suffices. We can therefore assume $\inf\mu>0$ by passage to subsequences. Put $v=L$ on the grid and $v=\tau$ for blocks.
+
+For $i\le s$ use the free moves of Section~\ref{sec:free} restricted to arriving sites of class $i$. The incoming statistic is exactly $I_i$, by reversing the insertion or exchange at each free site of that class. Let $U_i$ count vacant free insertion sites of the class. In independent sampling put $W_i^*=pU_i/(1-p)$. For the uniform model take $Y$ uniform in $S$, put $T=S-Y$ and set
+\[
+ W_i^*=\frac m{N-m}\big(U_i(T)-\mathbf1_{\{Y\text{ free in } S\text{ and in class }i\}}\big).
+\]
+In each case $D_i=\E(W_i^*\mid S)$, and
+\begin{equation}\label{eq:classweight}
+ \E(W_i^*-\mu_i)^2=o(\mu/v).
+\end{equation}
+Indeed in independent sampling the upper bounds for the variance in \eqref{eq:varB} and after \eqref{eq:blockpair} still apply. Subtract the product of the one-site means for each pair in the class, then sum the nonnegative upper bounds for the errors over all pairs. The diagonal is $O(p\mu)$. On the grid $\mu/n=O(n^{-\gamma})$ for some $\gamma>0$. For blocks $p$ is polynomially small and $\mu/P=\exp(-\Omega(\tau))$. These bounds give the stated little-oh even for bounded $\mu$. Transfer the decreasing $U_i$ at size $m-1$ by Lemma~\ref{lem:transfer}. The prefactor and reinsertion corrections add at most $O((\mu/P)^2+p^2)$ in order, with $P=Np$ in both settings, which is also $o(\mu/v)$.
+
+Write $\delta$ for change on deletion, taken as zero for independent sampling. A deleted free point frees no further point. Otherwise no free point is lost. Consequently $\sum_i|\delta I_i|=|\delta I|$. With $V=|\delta I|+|\delta M|$ the deletion counts of Sections~\ref{sec:verify} and~\ref{sec:blocks} give
+\[
+ \E V=O(\mu v/m)+o(1)=o(1),\qquad \E V^2=O(\mu v).
+\]
+Indeed the bounds for gains count forbidden sets through a specified point, using only the one-site probability and monotone transfer. For losses use $\E I=O(\mu)$. A rank drop costs at most one and has probability at most $\E M/m=o(1)$ by the container bounds, which do not require $\mu\to\infty$. For the second moment use $|\delta I|\le m$.
+
+A free insertion into the remaining sample has precisely the intended effect, since no new forbidden set is formed. Thus the expected weighted displacement error is at most $2\E(W_i^* V)=o(\mu)$ by \eqref{eq:classweight} and Cauchy--Schwarz. This proves \eqref{eq:pathcost} for the first $s$ moves. Also $\E I_i=\E D_i=\mu_i+o(\sqrt\mu)$. Balance tested against $I_i$ gives
+\[
+ \Var I_i=\operatorname{Cov}(D_i,I_i)+
+ \E\sum_{S'}a_i(S,S')\Delta I_i
+ \le o(\sqrt\mu)\sqrt{\Var I_i}+\mu_i+o(\mu).
+\]
+Hence $\Var I_i=O(\mu)$, $\Var I=O(\mu)$ and \eqref{eq:balcost} holds for these moves.
+
+For the last direction use the relaxed moves, writing $J,D$ for $J_k,D_k$. On the grid take $t=L^{1/4}$. Then \eqref{eq:marksize} gives $\lambda/\mu\to\infty$ and $t\ell/\sqrt L\to0$. For blocks choose the permission probability $\delta$ by
+\[
+ \delta\tau=\sqrt{h(1+\log G+\log\tau)}.
+\]
+Here $\delta\tau=o(h)$ and $\delta\tau/(1+\log G+\log\tau)\to\infty$. By \eqref{eq:flagmean}, $\lambda/\mu=\exp(\delta\tau/(r-1)!+o(1))$, giving both scale separation and \eqref{eq:flagmargin}. Thus in either application Proposition~\ref{prop:marks} and its verified hypotheses give
+\[
+ \E(D-\lambda)^2=o(\lambda),\qquad
+ \E(J-\lambda)^2=O(\lambda),\qquad \E H=o(\lambda).
+\]
+
+We still need the absolute change of the original class counts under a relaxed move. For uniform sampling the deletion part has expected weighted cost bounded by $\E[W_g V]$ with $W_g=mU_g(T)/(N-m)$. By \eqref{eq:markvar} or \eqref{eq:flagvar} and transfer at size $m-1$,
+$\E(W_g-\lambda)^2=o(\lambda/v)$, using also $\lambda=O(n^{1-\gamma'})$ for some $\gamma'>0$ on the grid. Hence this cost is $o(\lambda)+o(\sqrt{\lambda\mu})=o(\lambda)$. There is no deletion in the independent case.
+
+During the insertion part only the arriving point can increase a class count. The expected weight of such gains is at most $\E I=O(\mu)$, since reversing a move at a specified free arrival gives total incoming weight at most one per such site, with probabilities included as in \eqref{eq:movebalance}. For the signed change over the whole move we have
+\[
+ \E\sum_{S'} a_k(S,S')\Delta I
+ =\operatorname{Cov}(J-D,I)=O(\sqrt{\lambda\mu})=o(\lambda).
+\]
+Subtracting the deletion contribution now bounds the expected weight of all insertion losses by $o(\lambda)$ too. This controls $\sum_{i\le s}|\Delta I_i|$ in weighted mean. Finally
+$|\Delta R-1|\le 2\mathbf1_{\{\Delta M\ne1\}}+\sum_{i\le s}|\Delta I_i|$.
+This proves \eqref{eq:pathcost} in the last direction. Theorem~\ref{thm:twoscales} applies, and in the block case the observables in the conclusion do not depend on the permissions.
+\end{proof}
+
+\begin{corollary}[Residues of the optimum]\label{cor:residue}
+On the grid let $t\to\infty$, $t=o(\sqrt L/\ell)$ and suppose that $\Xi_n(c)$ defined using this $t$ tends to infinity. Under the partition assumptions of Theorem~\ref{thm:joint}, for any positive integers $q=o(\sqrt{\Xi_n(c)})$,
+\[
+ d_{\rm TV}\big((\mathbf I,M\bmod q),(\mathbf Z,U_q)\big)=o(1),
+\]
+where $U_q$ is uniform on the residues and independent of $\mathbf Z$. In particular, for fixed $0<c\le c_*$ the parity of $M$ is asymptotically fair and conditioning on either parity preserves the Poisson approximation.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:mcom} and \eqref{eq:marksize}, $M$ is within $o(1)$ in total variation of the convolution of some law with $\Poi(\lambda)$, $\lambda\asymp\Xi_n(c)$. The unit shift bound for the latter Poisson law gives $d_{\rm TV}(M,M+j)\le o(1)+Cq/\sqrt\lambda$ uniformly for $0\le j<q$. Reduce modulo $q$ and average over $j$ to obtain the uniform law within $o(1)$. Now use \eqref{eq:joint}. For the last assertion take $t=L^{1/4}$ and $q=2$.
+\end{proof}

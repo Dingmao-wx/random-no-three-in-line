@@ -1,0 +1,224 @@
+\section{An exact reduction to intersection counts}\label{sec:cells}
+
+For an existence proof, an $o(B)$ error in a log second moment
+can be too large. We next obtain an identity with no asymptotic
+error by fixing the numbers of points in small squares. We show
+that a single choice of these numbers retains the spatially corrected
+first moment. The identity isolates a sufficient estimate for the
+opposite inequality in \eqref{eq:displace}.
+
+\subsection{Selecting one layer of solutions}
+
+Partition each coordinate into $l=\lceil L^4\rceil$ consecutive
+intervals of sizes differing by at most one. Index the $J=l^2$
+rectangles by $a$ and denote their sizes by $N_a\asymp N/J$.
+Use a uniform sample of $m_a$ points independently in each cell,
+where $|m_a-pN_a|\le1$. For any vector $c$ of nonnegative integer
+counts summing to $k$, let $\mathcal A_c$ consist of legal sets
+with these counts and let $Z_c$ be the number sampled. Write
+$\mathbb E_{\boldsymbol m}$ for expectation under this cell law.
+
+\begin{proposition}\label{prop:cell}
+Under the assumptions of Theorem~\ref{thm:profile}, there exists
+a deterministic $c$ with
+\begin{align}
+ \log|\mathcal A_c|&=\log|\mathcal F_k|+o(B),&
+ \max_a\frac{Nc_a}{kN_a}&\le e^{o(d)},\notag\\
+ \frac N{k^2}\sum_a \frac{c_a^2}{N_a}
+     &=\chi_{D_k}+o(1),&
+ \log\mathbb E_{\boldsymbol m} Z_c
+     &= F_p(k)-\tfrac12 B\chi_{D_k}+o(B).
+ \label{cell:first}
+\end{align}
+The choice works for all the indicated roundings simultaneously.
+\end{proposition}
+\begin{proof}
+Use the scan before trimming to $k$ points. Write $Y_a$ for the
+number selected in rectangle $a$, $W_a=W\sum_{i\in a}w_i^{\rm sc}$,
+and $b_{\rm sc}$ for $b$ in \eqref{scan:risks}. The same variance
+calculation as for the total size gives
+\[
+ \mathbb E Y_a=W_a(1+O(L^{-16})),\qquad
+ \operatorname{Var}Y_a
+ \le C W_a(1+b_{\rm sc}^2L)+C W_a^2 L^{-12}.
+\]
+Indeed for each fixed first site the sum over second sites of
+the nonnegative error involving $A_{\ell_{xy}}$ can only decrease
+when restricted to the cell. The remaining uniform error is summed
+over pairs inside the cell. As $W_a\le(k/J)e^{o(d)}$, Chebyshev
+and a union bound show that with probability $1-o(1)$,
+\[
+                  \max_a |Y_a-W_a|\le k/(JL).
+\]
+The two contributions to the failure bound are
+$O(J^2L^{2+o(1)}/k)$ and $O(JL^{-10+o(1)})$.
+
+Condition on $\mathcal B^c$ as in \eqref{pr:scan} and keep the first
+$k$ selections. The event just obtained still has probability
+$1-o(1)$. On this event the resulting cell counts $c_a$ satisfy
+\[
+ \sum_a\left|c_a/k-\sum_{i\in a}w_i^{\rm sc}\right|=O(L^{-1}),
+ \qquad \max_a Nc_a/(kN_a)\le e^{o(d)}.
+\]
+Indeed trimming loses only $O(kL^{-3})$ points overall and cannot
+increase any count. The oscillation of the smooth scan density within
+a cell is $O(L^3/l)=O(L^{-1})$. Thus the piecewise constant density
+$Nc_a/(kN_a)$ and $Nw^{\rm sc}$ differ by $O(L^{-1})$ in grid
+$L^1$. Their squared norms differ by $o(1)$, giving the assertion
+about $\chi_{D_k}$ by Section~\ref{sec:profile}.
+
+The union of all the resulting good layers has probability $1-o(1)$
+under the trimmed scan. Its log cardinality is at least
+$\log|\mathcal F_k|-o(B)$ by \eqref{pr:scan}. Splitting by membership
+costs at most $\log 2$, and the entropy on the complement is at
+most $\log|\mathcal F_k|$. There are at most $(k+1)^J$ layers, with
+$J\log(k+1)=o(B)$, so one layer suffices. For this layer
+$c_a/m_a\le q e^{o(d)}=o(1)$ uniformly. Expanding falling factorials,
+\[
+ \sum_a\log\frac{(m_a)_{c_a}}{(N_a)_{c_a}}
+ = k\log p-\frac12\sum_a\frac{c_a^2}{pN_a}+o(B).
+\]
+Indeed the total error is
+$O(\sum_a(c_a/m_a+c_a^3/m_a^2+c_a^2/N_a))=o(B)$,
+including rounding. Adding $\log|\mathcal A_c|$ proves the result.
+\end{proof}
+
+\subsection{An identity for arbitrary families}
+
+Let $\mathcal A$ be any nonempty family with cell sizes $c_a$
+and suppose $2c_a\le m_a\le N_a$. For two independent uniform
+members of $\mathcal A$ let $\rho(z)$ be the probability that their
+intersection has cell counts $z=(z_a)_a$. For $s_a\ge2c_a$ put
+\[
+ H_{\boldsymbol s}(z)=\prod_a
+ \frac{\binom{c_a}{z_a}\binom{s_a-c_a}{c_a-z_a}}
+      {\binom{s_a}{c_a}}
+             \qquad(0\le z_a\le c_a).
+\]
+This is the intersection law for two uniform sets of the same
+cell sizes without any other restrictions in populations $s_a$.
+
+\begin{lemma}\label{lem:identity}
+If $Z$ counts sampled members of $\mathcal A$, then
+\begin{equation}\label{cell:second}
+ \frac{\mathbb E_{\boldsymbol m} Z^2}
+      {(\mathbb E_{\boldsymbol m} Z)^2}
+ =\sum_z H_{\boldsymbol m}(z)\frac{\rho(z)}{H_{\boldsymbol N}(z)} .
+\end{equation}
+The same identity holds with $\rho$ the intersection law of two
+independent draws from any probability on $\mathcal A$ and $Z$
+the sampled mass under that probability.
+\end{lemma}
+\begin{proof}
+For each pair, divide the probability of sampling its union by the
+product of the two marginal inclusion probabilities. In cell $a$
+the factor is
+\[
+ \frac{(m_a)_{2c_a-z_a}}{(N_a)_{2c_a-z_a}}
+ \left(\frac{(N_a)_{c_a}}{(m_a)_{c_a}}\right)^2.
+\]
+Multiplying and cancelling factorials gives exactly
+$H_{\boldsymbol m}(z)/H_{\boldsymbol N}(z)$. Average over pairs.
+\end{proof}
+
+\subsection{Two ranges that do not obstruct a second moment}
+
+Use the uniform law on the layer in Proposition~\ref{prop:cell}.
+Suppose $\log\mathbb E_{\boldsymbol m} Z_c\ge\epsilon\chi_{D_k} B$
+for fixed $0<\epsilon<1$. Write $z_+=\sum_a z_a$ and
+$B_*=\chi_{D_k}B$. In \eqref{cell:second} the total contribution
+from either of the ranges
+\begin{equation}\label{cell:ends}
+ z_+\le B_*/(4L),\qquad
+ k-z_+\le \epsilon B_*/(20d)
+\end{equation}
+is exponentially small in $B_*$.
+
+Indeed $\log(H_{\boldsymbol m}(0)/H_{\boldsymbol N}(0))$
+is $-B_*+o(B)$ by the falling factorial
+expansion in Proposition~\ref{prop:cell} at $c$ and $2c$.
+Increasing one component by one multiplies the ratio by
+$(N_a-2c_a+z_a+1)/(m_a-2c_a+z_a+1)\le 2/p$.
+Since $\log(2/p)\sim L$, the first range follows by summing
+against a probability. For the second, condition on the inclusion
+of a first solution. The number of possible partners differing
+in $s$ points is at most
+$\binom ks\binom{\sum_a m_a}s$. For
+$1\le s\le h_*=\epsilon B_*/(20d)$ its logarithm is at most
+\[
+ h_*\log(e^2 k(P+J)/h_*^2)\le (3+o(1))dh_*,
+\]
+by monotonicity and $\log(1/q)\sim d$, $\log\chi_{D_k}=o(d)$.
+Include $s=0$, sum and divide by $\mathbb E_{\boldsymbol m}Z_c$.
+The result is at most $\exp(-\epsilon B_*/2)$ for large $n$.
+
+\subsection{A sufficient estimate for the reverse bound}
+
+The next proposition states a conditional implication. Its hypothesis
+on intermediate intersections remains open. It uses exact ratios so
+that the error of the single-set count never enters this hypothesis.
+
+\begin{proposition}\label{prop:criterion}
+Write $q_0=k_0/P$, $B_0=k_0 q_0$, $C_0=\chi_{D_0}$ and
+$\Delta=C_0 B_0/(4d)$. For each fixed $0<\eta<1$ put
+\[
+ k=\lfloor k_0-(1+\eta/2)\Delta\rfloor,\qquad
+ \lambda=\eta C_0 q_0/64,\qquad p_-=(1-\lambda)p .
+\]
+Use a layer from Proposition~\ref{prop:cell} at rate $p_-$, with
+$m_a=\lfloor p_- N_a\rfloor$. In \eqref{cell:ends} use the parameters
+at $p_-$ and $\epsilon=\eta/8$. Suppose for every such $\eta$ one can
+choose this layer so that the contribution in \eqref{cell:second}
+outside both ranges in \eqref{cell:ends} is at most
+\begin{equation}\label{cell:target}
+           \exp\{o(k_0 C_0^2 q_0^2/d)\}.
+\end{equation}
+Then under either sampling law $(k_0-M)/\Delta\to1$ almost surely.
+\end{proposition}
+\begin{proof}
+The derivative and stability estimates in Section~\ref{sec:tilt}
+give $F_p(k)=(1+\eta/2+o(1)) C_0 B_0/2$ and
+$\chi_{D_k}=C_0+o(1)$. Since
+$F_{p_-}(k)=F_p(k)+k\log(1-\lambda)$, \eqref{cell:first}
+gives $\log\mathbb E_{\boldsymbol m}Z_c\ge(\eta/8)\chi_{D_k}k^2/(Np_-)$
+for large $n$. Thus the two end ranges are negligible.
+Cauchy--Schwarz gives a hit probability at least
+$\exp(-o(k_0 C_0^2 q_0^2/d))$ under the cell law. Under independent
+sampling at $p_-$ the specified counts cost at most $O(J\log N)$ in
+negative log probability. Indeed the floor of each mean is a mode or
+one below a mode, and the adjacent ratio is bounded since every
+mean diverges. This cost is negligible since $k_0 C_0^2 q_0^2/d=n^{1+o(1)}$.
+
+For completeness, for any hereditary family, independent rates
+$p_-<p$ and $t>0$,
+\[
+ \Pr_{p_-}(M\ge k)\Pr_p(M\le k-t)\le e^{-\lambda t}.
+\]
+Condition on the respective events when both have positive
+probability. Given the two prefixes expose each next bit using the
+same fresh uniform variable and the two conditional success
+probabilities $a,b$. The chance of losing the bit is $(a-b)_+$.
+Writing $D$ for Bernoulli divergence, the identity
+\[
+ D(a\Vert p_-)+D(b\Vert p)
+ =D(a\Vert p)+D(b\Vert p_-)
+     +(a-b)\log\frac{p(1-p_-)}{p_-(1-p)}
+\]
+bounds $\lambda(a-b)_+$ by the left side. Summing and applying the
+entropy chain rule gives the sum of the negative log probabilities
+as an upper bound on $\lambda$ times the expected number lost.
+At least $t$ losses are necessary by heredity, proving the inequality.
+
+Take $t=\eta\Delta/3$. The exponent $\lambda t$ is a positive
+constant times $k_0C_0^2q_0^2/d$, so the lower tail at $k-t$ is
+summable, even after conditioning on the integer mean in the
+fixed-size model. As $k-t>k_0-(1+\eta)\Delta$ for large $n$,
+Borel--Cantelli, a countable sequence $\eta\downarrow0$ and
+\eqref{eq:displace} give the conclusion.
+\end{proof}
+
+At $p=1/n$ the exponent scale in \eqref{cell:target} is of order
+$k_0 C_0^2/L$. The $o(B)$ precision in Theorem~\ref{thm:profile}
+alone is insufficient at this scale. Even the diagonal contribution
+would be misestimated if the two normalizing first moments were
+expanded independently without controlling the errors.

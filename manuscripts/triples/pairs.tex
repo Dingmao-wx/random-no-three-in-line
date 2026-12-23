@@ -1,0 +1,218 @@
+\section{Pairs on the same support}
+
+\begin{proof}[Proof of Proposition~\ref{tr:pair}]
+Consider pairs of members of $\mathcal A$ on a common support,
+with site labels $(j,l)$ from the two colourings. Each pair has
+weight $\theta^{2e(S)}$. A group $H$ refers to a cell $(j,l)$, a
+row, a column or all sites, with scale $m_H=k$ except $m_{\rm all}=s$.
+
+\paragraph{Coding and deletion.}
+Code each cell by its size and a list of
+$\lceil s N^{-100\eta}\rceil$ sites drawn with replacement from
+it, with a special code for the empty cell. Choose a list
+approximating the cell mean of every test in $\mathcal T$ to
+$N^{-50\eta}$, possible by Hoeffding and the test count.
+Fix deterministic choices. The log number of codes is
+$O(b^2 sN^{-100\eta}\log N)$.
+
+In one nonempty code class of total weight $W_0$ allow deletion
+of arbitrary sites, retaining labels. Group the resulting
+configurations by their surviving cell sizes, counting each
+distinct configuration once with weight recalculated on its
+surviving sites. For size $K$ and weight sum $W$ choose a layer
+maximizing
+\[
+        \log W-K\log(n/s)+L_0 K,\qquad
+        L_0=C_1(d+M\log\theta),
+\]
+where $C_1$ is a sufficiently large fixed constant. Then for
+$t=s-K$,
+\begin{equation}\label{tr:delete}
+       \log W_0\le\log W+t\log(n/s)-L_0 t.
+\end{equation}
+If $K<s/2$, the bound $W\le\binom nK b^{2K}\theta^{2KM}$
+already gives $\log W_0\le\log\binom ns+2s\log b-sd$
+by increasing $C_1$, using $K\log(s/K)=O(s)$.
+
+Otherwise draw a configuration proportionally to weight, order
+it uniformly and fix for each unordered configuration one
+extension to the original class. Let $t_H$ be the number deleted
+from $H$, deterministic in this layer. Let $p_{i,H}(x)$ denote
+the conditional probability after $i$ draws of site $x$ in group
+$H$ at the next draw. Write $p_i=p_{i,\rm all}$ and $\mathcal H_i$
+for the history. We have
+\[
+ \E\|p_{K-1}\|_\infty\le
+ \frac{b^2 s}{nK}\exp(L_0)\theta^{2M}=n^{-1}N^{o(1)} .
+\]
+Indeed for each ordered prefix the best extension summed over its
+possible last labels costs at most $b^2\theta^{2M}$ times its
+prefix weight. For each deleted label, the prefix sum uses at most
+$(K-1)!$ times the weight sum of that smaller layer. Equivalently
+sum separately over the $b^2$ possible last labels, charging
+$\theta^{2M}$ per label. Use maximality and divide by $K!W$.
+Deleting two specified sites with specified labels is injective
+into the corresponding smaller layer. Thus for distinct $y,z$
+the probability both occur anywhere in the surviving support is
+at most $(b^2(s/n)e^{L_0}\theta^{2M})^2=p^2 N^{o(1)}$.
+Conditional exchangeability makes $p_i$ a martingale, so by the
+maximal inequality the event $\|p_i\|_\infty\le N^\eta/n$ at all
+times fails with probability $N^{-\eta+o(1)}$.
+
+\paragraph{Conditional tests.}
+Let $\xi_H$ be the expected counting measure of group $H$ in
+the chosen original extension, divided by $m_H$. All rows, columns
+and the all-site measure are probabilities passing
+\eqref{tr:tests} in expectation. A cell measure may have smaller
+mass. Put
+\[
+         u_{i,H}=nKp_{i,H}/m_H.
+\]
+For $K-i\ge sN^{-\eta}$, except on histories of total probability
+$O(N^{-\alpha})$ simultaneously, we have $0\le u_{i,H}\le N^{2\eta}$
+and
+\begin{equation}\label{tr:prediction}
+    -t_H/m_H-O(N^{-35\eta})
+       \le\overline{u_{i,H} f}-\xi_H f\le O(N^{-35\eta})
+                  \qquad(f\in\mathcal T).
+\end{equation}
+Indeed the random remaining test sums, rescaled by $K/(K-i)$
+and divided by $m_H$, differ from their surviving terminal sums
+divided by $m_H$ by at most $N^{-40\eta}$ except with probability
+at most $2\exp(-\Omega(sN^{-81\eta}/b^2))$ per test and time,
+by sampling without replacement. This is conditional on the
+unordered configuration. Take a union bound and then Markov's
+inequality for the conditional probability of failure given each
+prefix. On failure the normalized quantities are bounded by $b$.
+The conditional remaining average is $\overline{u_{i,H} f}$.
+Extension changes each test sum by between zero and $t_H$, and
+the code makes normalized original sums agree within $2N^{-50\eta}$
+by summing the cell errors with their sizes. This proves
+\eqref{tr:prediction}; here and below the good-history conditions
+at time $i$ include their prefix versions. Every $u_{i,H}$ is
+admissible in \eqref{tr:dominate}, by the upper estimate applied
+to rows, columns and all sites and by cell containment.
+
+For each row $j$ apply Lemma~\ref{tr:model} to $(\xi_{jl})_l$ to
+obtain $v_{jl}$. Set $v_H=\1$ for rows, columns and all sites.
+For cells use $v_H=v_{jl}$. Equations \eqref{tr:prediction},
+\eqref{tr:modeltest} and \eqref{tr:clip} permit the replacement
+of any one $u_{i,H}$ by $v_H$ in a trilinear form with any two
+other admissible arguments, at cost
+$t_H/m_H+O(N^{-12\eta})$. This is a uniform assertion along
+each good history.
+
+Let $P$ be the first-point law including both labels, and let
+$\mathcal I$ denote its divergence from the uniform law on
+$U\times[b]^2$. The chain rule gives
+\begin{equation}\label{tr:pay}
+ k\sum_{jl}\overline{v_{jl}\log(b v_{jl})}
+          \le K\mathcal I+t\log b+O(sN^{-10\eta}).
+\end{equation}
+In fact the surviving measures $(K/k)P(x,j,l)$ contribute at most
+$K\mathcal I$ after multiplication by $k$, using the conditional
+divergence of the column given point and row. The expected measures
+of the deleted sites contribute at most $t\log b$ by subadditivity
+of $\mathcal K$. This handles arbitrarily concentrated deleted sites.
+
+\paragraph{Removing the observed prefix.}
+Write $X_{a+1}$ for the site at position $a+1$ and define
+\[
+ C_{i,H}=\sum_{a<i}\1_{\{\text{label at }a+1\in H\}} L_{X_{a+1}}.
+\]
+Uniformly over $i,H$, outside an event of probability
+$O(N^{-\alpha})$,
+\begin{equation}\label{tr:matrix}
+ \left\| C_{i,H}-\sum_{a<i}\sum_x p_{a,H}(x)L_x\right\|
+                                  \le Dp\,N^{-50\eta}.
+\end{equation}
+Stop before a maximum atom violation. The centred matrix increments
+have norm at most $2\ell$, and the predictable square variation has
+norm at most $2KD\ell N^\eta/n=O(Dp\ell N^\eta)$ by $\sum_x L_x^2\preceq2D\ell I$.
+Apply matrix Freedman~\cite{Tropp} to both signs. Its exponent
+is $\Omega((Dp/\ell)N^{-101\eta})$, allowing the union bound.
+On good histories, substituting the predictable sum gives
+\begin{align}
+ p_{i,H}^\top C_{i,H}p_{i,H}
+  &=\frac{2D}{n^2}\left(\frac{m_H}{K}\right)^3
+         \sum_{a<i} T(u_{a,H},u_{i,H},u_{i,H})
+                        +O((Dp/n)N^{-49\eta}),\label{tr:prefix}
+\end{align}
+since $\|p_{i,H}\|_2^2\le N^\eta/n$.
+Replacing all three arguments costs at most
+$3t_H/m_H+O(N^{-12\eta})$ per trilinear form.
+
+\paragraph{Accounting for the weight.}
+Let $P_i$ be the conditional law of the next two labelled sites,
+$Q_i$ the product of its marginals. Let $m$ count the prefix sites completing a
+triple with the candidate pair. Give the pair weight $w_i=1$ if
+$m=0$ (including repeated sites), and zero if $m\ge2$.
+For $m=1$ give it weight $\theta^2$ if neither labelling is
+monochromatic on the triple, and zero otherwise.
+The surviving support is linear by the family restriction,
+so the case $m\ge2$ is impossible under $P_i$. Then
+\[
+  \E_{P_i}\log w_i-\KL(P_i\Vert Q_i)
+         \le\log\E_{Q_i} w_i\le\E_{Q_i}(w_i-1)
+\]
+by relative entropy, since $P_i$ avoids the zero weights.
+Up to a collision correction, the right side is the sum of the quadratic forms in
+\eqref{tr:prefix} with coefficients $\theta^2-1$ for all sites,
+$-\theta^2$ for each row and column, and $\theta^2$ for cells,
+by inclusion-exclusion. For $m\ge2$ the absolute difference
+is at most $C\binom m2$. There are $O(nD\ell)$ choices of a pair
+of candidates and two distinct completing sites. On good histories
+the candidate pair has mass at most $N^{2\eta}/n^2$ under $Q_i$.
+Use the unconditional two-site bound above on the two completing
+sites. Even after summing the weighted times below, the expected
+error is
+\[
+ O(s^2 nD\ell\,p^2 N^{2\eta+o(1)}/n^2)
+        =O(s A p\ell N^{2\eta+o(1)})=O(sN^{-\alpha}).
+\]
+
+Sum the left side in expectation with weights $K-1-i$ for
+$0\le i\le K-2$. At late times or on bad histories use only
+$(K-1-i)\E_{P_i}\log w_i\le2 M\log\theta$ by averaging the
+partner of the next vertex over later positions. Over all times
+this same averaging counts each sampled edge once, at its
+penultimate position. Thus the sum equals
+\[
+  2(\log\theta)\E e(S_K)
+    -\sum_{i=0}^{K-2}(K-1-i)\E\KL(P_i\Vert Q_i)
+\]
+for the surviving support $S_K$. Its upper bound from the good
+histories is
+\begin{align}
+ &\frac{Ds^3}{3n^2}(\theta^2-1)T(\1)
+          -2\theta^2 bJ T(\1)+\theta^2 J\sum_{jl}T(v_{jl})
+                    +O_R(dt+sN^{-\alpha})\notag\\
+ &\qquad=\theta^2 J\sum_j\left(\sum_l T(v_{jl})-b^{-2}T(\1)\right)
+                    +O_R(dt+sN^{-\alpha}).\label{tr:balance}
+\end{align}
+Here $\sum_i i(K-1-i)=\binom K3$, and
+$\theta^2(1-b^{-2})^2=1$. The $1+O(1/K)$ factorial correction,
+the dropped times and histories in the deterministic terms, and
+the matrix errors cost $O(sN^{-\alpha})$ since
+$s^2 Dp/n=O(sA)$ and $b=N^{o(1)}$. Each deletion costs
+$O_R(d)$, using $J/k=O_R(d)$, $(\theta^2-1)D(s/n)^2=O_R(d)$
+and $\sum_H t_H=4t$. These constants do not depend on $C_1$.
+The bad-history and late-time degree charges also cost
+$O(sN^{-\alpha})$.
+
+Lemma~\ref{tr:cubic} and \eqref{tr:pay} now bound
+\eqref{tr:balance} by $K\mathcal I+O_R(dt+sN^{-\alpha})$.
+By exchangeability, the expected divergence of the next labelled
+site from uniform starts at $\mathcal I$ and increases by
+$\E\KL(P_i\Vert Q_i)$ at step $i+1$, by the entropy chain rule.
+The ordered entropy is $\log(W K!)-2(\log\theta)\E e(S_K)$.
+Combining the last two observations gives
+\[
+       \log W\le K\log(nb^2)-\log K!+O_R(dt+sN^{-\alpha}).
+\]
+Use \eqref{tr:delete}, $\log(s!/K!)\le t\log s$ and
+$\log(n^s/(n)_s)=O(s^2/n)$. Choose $C_1$ large enough to
+absorb the deletion cost. Summing over codes then gives
+$\log\sum W_0\le\log\binom ns+2s\log b+O(sN^{-\alpha})$,
+as required after decreasing $\alpha$.
+\end{proof}

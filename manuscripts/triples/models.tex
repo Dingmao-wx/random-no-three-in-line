@@ -1,0 +1,177 @@
+\section{Small families of tests for links}\label{tr:models}
+
+Let $L_x$ be the adjacency matrix of the link of $x$ on $U$
+(with zero row and column at $x$). It has maximum row sum at most
+$\ell$, so $\|L_x\|\le\ell$ and $\sum_x L_x^2\preceq2D\ell I$.
+Indeed each row in the sum of the squares has sum at most
+$\ell$ times its row sum in $\sum_x L_x$, which is at most $2D$. For functions on $U$ write
+\[
+ G_x(v,w)=\frac{v^\top L_x w}{2D},\qquad
+ T(u,v,w)=\overline{uG(v,w)},\qquad T(v)=T(v,v,v).
+\]
+Thus $T$ is symmetric, $G(\1,\1)\le\1$, and
+$T(\1_V)=3e(V)/(nD)\le R |V|/n$. Independent rounding gives
+\begin{equation}\label{tr:round}
+          T(v)\le R\bar v\qquad(0\le v\le1).
+\end{equation}
+All vector $L^2$ distances below use the uniform measure on $U$.
+
+\begin{lemma}\label{tr:net}
+There is a family $\mathcal G$ of functions with values in
+$[0,N^{4\eta}]$, of log cardinality at most $sN^{-1000\eta}$,
+approximating every $G(v,w)$ for $0\le v,w\le N^{2\eta}$ to
+$L^2$ error $N^{-40\eta}$.
+\end{lemma}
+
+\begin{proof}
+By symmetry $G(v,w)=M(v)w$ for
+$M(v)=\sum_x v_x L_x/(2D)$. Each matrix position occurs in at most $\ell$ links.
+By the maximum entry and row sum bounds,
+$\|M(v)\|_{\rm F}^2\le n\ell N^{4\eta}/(2D)$.
+We first encode this matrix in operator norm. Round $v$ down
+on a mesh $N^{-100\eta}$, at operator cost at most $N^{-100\eta}$
+by the row sums. Draw $m=\lceil (n\ell/D)N^{300\eta}\rceil$ independent
+uniform indices and average $n v_x L_x/(2D)$ at the rounded values.
+A centred summand has norm $O(n\ell N^{2\eta}/D)$ and second moment
+matrix of norm $O(n\ell N^{4\eta}/D)$, using the sum of squares bound
+above. The matrix Bernstein bound (or the two signs of matrix
+Freedman~\cite{Tropp}) gives positive probability of operator error
+at most $N^{-60\eta}$. Indeed the exponent is at least a constant
+times $m(D/(n\ell))N^{-124\eta}\gg\log n$.
+The codes cost $O(m\log N)$ in log cardinality.
+
+For each realized approximation code choose one original matrix
+it approximates. The triangle inequality gives error at most
+$4N^{-60\eta}$ for all matrices using this code. Retain eigenvalues
+of the representative of absolute value at least $N^{-50\eta}$.
+The rank is at most $n\ell N^{104\eta}/(2D)$. The image of the allowed
+vectors $w$ in this subspace lies in the $L^2$ ball of radius
+$N^{4\eta}$ by the row sum bound. Net that ball to error
+$N^{-45\eta}$ at log cost $O((n\ell/D)N^{104\eta}\log N)$ by volume,
+then clip to $[0,N^{4\eta}]$. The discarded and approximation errors
+are multiplied by at most $N^{2\eta}$ in $L^2$. The asserted size
+bound follows from $sD/(n\ell)\ge Dp/\ell$.
+\end{proof}
+
+\subsection{Representing an empirical row by probabilities}
+
+Use $\mathcal F=\{\min(g,1):g\in\mathcal G\}\cup\{\1\}$.
+Include in $\mathcal T$ the functions of $\mathcal F$ and
+$N^{-4\eta}g$ for $g\in\mathcal G$. The following lemma specifies
+additional tests. For nonnegative measures on $U$ write $\xi f$
+for integration and $\xi(x)$ for the mass of a point.
+The function
+\[
+ {\cal K}(\xi_1,\ldots,\xi_b)=
+   \sum_{x,l}\xi_l(x)\log\frac{b\xi_l(x)}{\sum_j\xi_j(x)}
+\]
+uses zero for zero summands. It is nonnegative, homogeneous and
+subadditive by the log-sum inequality. It is at most $\log b$
+times total mass.
+
+\begin{lemma}\label{tr:model}
+One can enlarge $\mathcal T$ within the stated size bound so that
+the following holds. If $\xi=\sum_l\xi_l$ is a probability
+measure with $|\xi f-\bar f|\le N^{-30\eta}$ for $f\in\mathcal T$,
+there are functions $v_l\ge0$ with $\sum_l v_l=\1$ satisfying
+\begin{align}
+ |\overline{v_l f}-\xi_l f|&\le N^{-12\eta}
+                           &&(f\in\mathcal F),\label{tr:modeltest}\\
+ \sum_l\overline{v_l\log(bv_l)}&\le
+           {\cal K}(\xi_1,\ldots,\xi_b)+O(N^{-10\eta}).
+                                              \label{tr:modelinfo}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $a$ be an array of real coefficients indexed by $(l,f)$,
+$f\in\mathcal F$, and set
+\[
+ H_l=\sum_f a_{lf}f,\qquad
+ W_a=\log\left(b^{-1}\sum_l\exp H_l\right).
+\]
+We ensure in advance that
+\begin{equation}\label{tr:logsum}
+ |(\xi-\mathrm{Unif})W_a|\le O(N^{-10\eta})
+                      \quad(\|a\|_1\le N^{14\eta}).
+\end{equation}
+Indeed $(H_l)_l/N^{14\eta}$ is a convex combination of zero and
+the functions $\pm f$ placed in single coordinates. An average of
+$\lceil N^{80\eta}\rceil$ such terms approximates it to
+$N^{-35\eta}$ uniformly in $x,l$, by Hoeffding and a union bound.
+For each such average multiplied back by $N^{14\eta}$, include
+its log mean exponential shifted and scaled from
+$[-N^{14\eta},N^{14\eta}]$ to $[0,1]$. Their log number is
+$O(N^{80\eta}\log(2b|\mathcal F|))\le sN^{-500\eta}/2$ eventually.
+The log mean exponential is 1-Lipschitz in supremum norm, giving
+\eqref{tr:logsum}.
+
+Put $\delta=N^{-12\eta}$. Maximize over all $a$ the function
+\[
+       \sum_l \xi_l H_l-\overline{W_a}-\delta\|a\|_1 .
+\]
+At each point the entropy inequality gives
+$\sum_l \xi_l H_l-\xi W_a\le{\cal K}(\xi_1,\ldots,\xi_b)$
+after summation. Hence \eqref{tr:logsum} makes the objective
+strictly negative at radius $N^{14\eta}$, while it vanishes at
+zero. There is an interior maximizer in this ball. With
+$v_l=\exp(H_l)/\sum_j\exp(H_j)$, the one-sided derivatives give
+\eqref{tr:modeltest} and
+$\sum_l(\xi_l H_l-\overline{v_l H_l})=\delta\|a\|_1$.
+Substitute this identity into
+$\sum_l\overline{v_l\log(bv_l)}
+ =\sum_l\overline{v_l H_l}-\overline{W_a}$ to obtain
+\eqref{tr:modelinfo}.
+\end{proof}
+
+\subsection{Clipping and the entropy cost of overlap}
+
+Call $u$ admissible here if $0\le u\le N^{2\eta}$ and
+\begin{equation}\label{tr:dominate}
+  \overline{ug}\le\bar g+N^{-20\eta}\quad(g\in\mathcal G).
+\end{equation}
+This includes every vector in $[0,1]^U$.
+For admissible $v,w$ we have
+\begin{equation}\label{tr:clip}
+       \overline{(G(v,w)-1)_+}\le O(N^{-20\eta}).
+\end{equation}
+Indeed put $u=\1_{\{G(v,w)>1\}}$. By Lemma~\ref{tr:net} and
+\eqref{tr:dominate}, $T(u,v,w)\le T(u,\1,w)+O(N^{-20\eta})
+\le T(u,\1,\1)+O(N^{-20\eta})$. Here the other factor in
+each $L^2$ error has norm at most $N^{2\eta}$. Since
+$T(u,\1,\1)\le\bar u$, the claim follows. Consequently, in
+$T(u,v,w)$ the function $G(v,w)$ can be replaced against any
+$0\le u\le N^{2\eta}$ by a member of $\mathcal F$ at cost
+$O(N^{-18\eta})$, by clipping a net approximant.
+
+\begin{lemma}\label{tr:cubic}
+Write $J=Dk^3/(3n^2)$. For any probability vector $(v_l(x))_{l=1}^b$
+at each point,
+\[
+  \theta^2 J\left(\sum_l T(v_l)-b^{-2}T(\1)\right)
+                  \le k\sum_l\overline{v_l\log(bv_l)}
+\]
+for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+For some fixed $0<\gamma<1/10$,
+$RJ/k\le(1-5\gamma)d$ and $J/k=O_R(d)$.
+Put $a=1/b$, $\tau=e^{-\gamma d}$ and
+$D_a(x)=x\log(x/a)-x+a$. On each triple, for one label, write
+$x,y,z'$ for its three probabilities. Subtract from $xyz'$ the
+affine tangent $a^3+a^2(x+y+z'-3a)$. If all three coordinates
+exceed $\tau$, the remainder is at most $xyz'$. Otherwise it is
+at most $o(1/d)(D_a(x)+D_a(y)+D_a(z'))$, uniformly. To check
+this put $m=\max(x,y,z')$. For $m\le2\tau$ use Taylor's formula,
+the $O(\tau)$ Hessian bound and $D_a(x)\ge(x-a)^2/2$.
+For $m>2\tau$, the remainder is at most $\tau m^2+2a^3$,
+and $D_a(m)\ge m^2/8$ eventually.
+
+The linear parts cancel after summation over labels. For the first
+case apply \eqref{tr:round} to $v_l\1_{\{v_l>\tau\}}$ and use
+$D_a(x)\ge ((1-\gamma-o(1))d)x$ there. In the second case summing
+over edges charges each point at most $D$ times. Recall that
+$T(v)=3\sum_{e}\prod_{x\in e}v(x)/(nD)$.
+Finally $\sum_l D_a(v_l)=\sum_l v_l\log(bv_l)$. The fixed slack
+in $RJ/k$ absorbs both the second case and $\theta^2=1+o(1)$.
+\end{proof}

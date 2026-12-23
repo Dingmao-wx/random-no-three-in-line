@@ -1,0 +1,351 @@
+\section{Counting admissible sets by a scan}\label{sec:scan}
+
+\begin{proposition}\label{scan:lower}
+Let $C_k$ be the number of admissible $k$-sets in the full vertex set.
+Uniformly for $k/m$ in a fixed compact subinterval of $(0,\infty)$,
+there is an $\alpha>0$ such that
+\[
+ \log C_k \ge k\log(N/k)+k-kA_k-O(kN^{-\alpha}).
+\]
+This bound uses only regularity, the common block size, linearity and
+the stated growth assumptions on $B,D,d$.
+\end{proposition}
+
+We construct a random admissible set by examining the vertices in a
+fixed order. When a block has already received $r-2$ points, a failed
+trial on it increases the weights of its remaining vertices. This
+compensates in expectation for the loss of all these vertices if the
+trial succeeds. We will bound the resulting entropy loss by assigning
+each forbidden $r$-set to its last two vertices.
+
+\subsection{The process and its stopping rules}
+
+Identify the vertices with $[N]$ in the order of examination. Set
+\[
+ \begin{gathered}
+ \gamma=\frac{\zeta}{60(r-1)},\qquad
+ W=k(1+2N^{-\gamma/4}),\qquad \mu=W/N,\qquad \lambda=B\mu=Wu,\\
+ \tau=N^{-\gamma},\qquad \rho=N^{-3\gamma},\qquad \beta=N^{-5\gamma}.
+ \end{gathered}
+\]
+For all sufficiently large $N$,
+\begin{equation}\label{scan:scales}
+ \begin{gathered}
+ \lambda\le N^{-40\gamma},\qquad k\ge N^{40\gamma},
+ \qquad D\lambda^{r-1}=O(d),\\
+ T_0:=\beta/\mu,\qquad \log T_0\ge \zeta L/2.
+ \end{gathered}
+\end{equation}
+Indeed $ku\asymp(d/D)^{1/(r-1)}$ and $D(B-1)\le N-1$ by
+linearity, so $k\ge c D^{(r-2)/(r-1)}d^{1/(r-1)}$ for some $c>0$.
+The last bound follows from $\mu=\lambda/B$.
+
+All vertices start active with weight one. At step $i$, if vertex $i$
+is active, we freeze its weight immediately before its trial. We select
+it with conditional probability $q_i$ equal to $\mu$ times this weight,
+using fresh randomness. Write $X_i$ for its selection indicator. For
+each block $E$ containing $i$ with exactly $r-2$ earlier selections,
+multiply the weights of its later active vertices by
+\[
+                        \frac{1-X_i}{1-q_i}.
+\]
+Linearity gives at most one multiplier per vertex per step. Remove
+vertices of weight zero and retire vertices whose weights reach or
+exceed $T_0$. We also impose a global stop specified below. A removed
+or retired vertex, or a vertex still awaiting its trial at a global
+stop, keeps its weight at that time and is skipped. Set $q_i=X_i=0$
+at every skipped step. Thus $q_i\le\beta$, and the output
+$\mathcal X=\{i:X_i=1\}$ is admissible, since a block reaching $r-1$
+selections loses all later active vertices.
+
+Let $Z_x$ be the final frozen weight of $x$. Each weight, stopped
+according to these rules, is a martingale since each multiplier has
+conditional mean one. In particular
+\begin{equation}\label{scan:tilt}
+ \mathbb E Z_x=1,\qquad 0\le Z_x\le 2T_0,\qquad
+ d\mathbb P_x=Z_x\,d\mathbb P
+\end{equation}
+defines a probability law $\mathbb P_x$ with expectation $\mathbb E_x$.
+The upper bound uses $(1-\beta)^{-1}\le 2$.
+
+Write $U_E(i)$ for the product of all multipliers issued by block $E$
+before step $i$, starting at one. For $x\ne i$ let $E_{xi}$ be their
+common block, or $\varnothing$ if there is none. Let $H_{xi}$ indicate
+that $E_{xi}\setminus\{x\}$ contains at least $r-2$ selections strictly
+before step $i$. For an absent block the indicator is zero.
+We monitor two families of sums throughout the scan, taking skipped
+terms to be zero even for a zero denominator.
+\[
+ S_E=\sum_{i\in E}\frac{q_i}{U_E(i)},\qquad
+ Q_{xy}=\sum_{i\notin E_{xy}\cup\{x,y\}}q_iH_{xi}H_{yi}
+ \quad (x\ne y).
+\]
+Stop globally at the end of the first step for which some
+$S_E>\lambda+\tau$ or some $Q_{xy}>\rho$. Denote this event by
+$\mathcal A$. We monitor $Q_{xy}$ even after $x$ or $y$ has been
+examined.
+
+Until a block reaches $r-1$ selections its reciprocal product starts at
+one and decreases only at failed trials with $r-2$ previous selections,
+by exactly $q_i/U_E(i)$. Hence before every actual trial in $E$ we
+have $1/2\le 1-\lambda-\tau\le 1/U_E(i)\le 1$. No trial is performed
+in a saturated block. Each sum can overshoot its threshold by at most
+$\beta$. On every path, including the triggering step,
+\begin{equation}\label{scan:path}
+ \sum_{i\in E}q_i\le P_*:=2(\lambda+\tau+\beta),
+ \qquad Q_{xy}\le 2\rho .
+\end{equation}
+
+\subsection{Joint moments}
+
+\begin{lemma}\label{scan:mixed}
+For each vertex $x$ in a deterministic set $I$ of distinct vertices,
+choose one factor
+\[
+ M_x\in\left\{ Z_x,\ \frac{q_x}{\mu},\ \frac{X_x}{\mu},\
+                 \frac{q_x}{\mu U_E(x)}\right\}.
+\]
+The last factor omits one prescribed block $E$ containing $x$.
+The last three factors are zero if $x$ is skipped. Write $a_{xy}=1$
+if $E_{xy}$ exists and neither endpoint omits it, and $a_{xy}=0$
+otherwise. Then
+\begin{equation}\label{scan:joint}
+ \mathbb E\prod_{x\in I} M_x
+ \le \exp\left(4\sum_{\{x,y\}\subseteq I}(2\rho+a_{xy}P_*)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start each factor at one and follow the weight updates, ignoring
+multipliers from its omitted block if applicable. A $Z_x$ factor
+freezes by the weight rule. For any other factor set it to zero as
+soon as its trial is precluded, even when this happens through the
+omitted block. At an actual trial of $x$, the two factors involving
+$q_x$ simply freeze. For an $X_x/\mu$ factor multiply its current
+value by $X_x/q_x$ and then freeze it.
+
+Given the history before a step $i$, let $b$ be the number of later
+tracked factors due to receive the multiplier from this step, excluding
+omissions. If $b\le1$, the multiplier product has conditional mean
+one. For $b\ge2$ it is at most
+\[
+ (1-q_i)^{-b}\le \exp\left(4q_i\binom b2\right).
+\]
+If the current trial also contributes $X_i/q_i$, only success
+contributes to its conditional expectation and all $b$ updated
+factors then vanish when $b>0$. Any additional killing of factors
+only reduces the product. Dividing the running product by the
+successive predictable exponential bounds gives a nonnegative
+supermartingale starting at one.
+
+A common update to two later factors $x,y$ takes place either on
+$E_{xy}$, which requires $a_{xy}=1$, or on two distinct blocks through
+$i$. In the latter case $i\notin E_{xy}\cup\{x,y\}$ and
+$H_{xi}=H_{yi}=1$. Thus \eqref{scan:path} bounds the sum of the
+$q_i$ charged to this pair by $a_{xy}P_*+2\rho$. The supermartingale
+bound now gives \eqref{scan:joint}.
+\end{proof}
+
+\subsection{Global stopping}
+
+\begin{lemma}\label{scan:global}
+The probability of a global stop is $O(N^{-12})$.
+\end{lemma}
+
+\begin{proof}
+For a block $E$ take $b=\lceil N^{5\gamma/4}\rceil$. In the expansion
+of $S_E^b$, each repeated occurrence of an index beyond the first
+costs at most $\beta$. All distinct factors omit $E$, so
+Lemma~\ref{scan:mixed} gives
+\[
+ \mathbb E S_E^b \le \exp(4b^2\rho)(\lambda+b\beta)^b.
+\]
+Indeed, while summing the ordered indices, each fresh index costs
+$\mu$ and has at most $B$ choices, and each repeat has at most $b$
+choices. Here $b^2\rho=o(1)$ and
+$(\lambda+b\beta)/(\lambda+\tau)\le N^{-\gamma}$ for large $N$.
+Markov's inequality gives a superpolynomially small probability for
+$S_E>\lambda+\tau$.
+
+Fix $x\ne y$ and now take a sufficiently large \emph{fixed} integer
+$b$. On a path with $Q_{xy}>\rho$ form an ordered list of $b$
+contributing trials $i$. At each trial mark $r-2$ earlier selected
+vertices in each of $E_{xi}\setminus\{x\}$ and
+$E_{yi}\setminus\{y\}$ as witnesses. Require every new trial to be
+distinct from all previous trials and witnesses, allowing reuse of
+witnesses. At each step the excluded trial mass is $O_r(b\beta)$,
+less than $\rho/2$ for large $N$. Choosing even a single valid
+witness set on each side of every available trial shows that the
+sum of the products of the $b$ trial probabilities over such lists
+is at least $(\rho/2)^b$.
+
+For an upper bound, sum over all deterministic lists with the
+specified incidence, ordering and distinctness conditions. Give each
+trial weight $q_i$ and each witness weight $X_j$. The two witness
+blocks of any trial are distinct and intersect only at the trial,
+since $i\notin E_{xy}$. In particular all trial and witness indices
+avoid $x,y$. Merge repeated indicators and bound $q_iX_i\le q_i$.
+By Lemma~\ref{scan:mixed} the expected weight of a list with $v$
+distinct indices is at most $2\mu^v$ for large $N$, since $v\le
+(2r-3)b$ and $P_*+\rho=o(1)$.
+
+To sum $\mu^v$, fix any prefix and charge $\mu$ only for new indices.
+If either of the next two witness blocks contains an old index,
+there are $O_{r,b}(1)$ possibilities for that block by linearity.
+The trial then has total weight $O_{r,b}(B\mu)$, and each side's
+witness choices cost at most $O_{r,b}(1)$, since an old witness
+has boundedly many choices and a new one costs at most $B\mu$
+after summation. Otherwise all witnesses are new and mutually
+distinct. There are at most $DB$ trials available, so this case costs
+at most
+\[
+ DB\mu (B\mu)^{2r-4}=D\lambda^{2r-3}
+                     =O(d\lambda^{r-2}).
+\]
+The total extension cost is $O_{r,b}(\lambda+d\lambda^{r-2})\le
+N^{-20\gamma}$ by \eqref{scan:scales}. Thus
+$\mathbb P(Q_{xy}>\rho)\le 2(2N^{-20\gamma}/\rho)^b$.
+Choosing $b$ with $17\gamma b>15$ and summing over all pairs
+and blocks proves the claim. The number of blocks is at most
+$\binom N2$ since no pair occurs twice.
+\end{proof}
+
+\subsection{Retirement and tilted first moments}
+
+For a vertex $x$ let
+\[
+ \begin{aligned}
+ I_x&=\sum_{E\ni x}\ \sum_{\substack{i\in E\\ i<x}}
+ q_i\sum_{\substack{S\subseteq E\cap[i-1]\\ |S|=r-2}}
+ \prod_{j\in S}X_j,\\
+ R_x&=\sum_{E\ni x}\binom{|E\cap[x-1]|}{r-1}\mu^{r-1}.
+ \end{aligned}
+\]
+The deterministic sum $R_x$ results from replacing each trial or
+indicator in $I_x$ by $\mu$, with $i$ the largest of the $r-1$
+indices. In particular $R_x\le D\lambda^{r-1}=O(d)=o(L)$.
+
+\begin{lemma}\label{scan:retirement}
+Uniformly in $x$,
+\[
+ (1-O(N^{-9}))\mu\le \mathbb E X_x=\mathbb E q_x\le\mu,\qquad
+ \mathbb E_x\log Z_x\le (1+O_r(N^{-\gamma}))R_x .
+\]
+\end{lemma}
+
+\begin{proof}
+Under $\mathbb P_x$ the weight $Z_x$ is positive almost surely.
+All its nontrivial multipliers before freezing are therefore from
+failed trials, each preceded by $r-2$ selections in its block.
+Using $-\log(1-q_i)\le (1+2\beta)q_i$ gives
+\begin{equation}\label{scan:logweight}
+                   0\le\log Z_x\le(1+2\beta)I_x .
+\end{equation}
+Applying Lemma~\ref{scan:mixed} to $Z_x$ and the factors of each
+summand of $I_x$ yields
+$\mathbb E_x I_x\le\exp(O_r(P_*+\rho))R_x$, proving the asserted
+logarithmic bound.
+
+For the tail estimate take $b=\lceil L\rceil$. Each block contributes
+at most $(r-1)P_*$ to $I_x$ by admissibility and \eqref{scan:path}.
+Let $V_b$ be the sum of ordered products of $b$ summands of $I_x$
+from pairwise distinct blocks. On $I_x>\zeta L/4$, each successive
+choice of a summand has remaining mass at least
+$\zeta L/4-b(r-1)P_*\ge\zeta L/5$. Hence $V_b\ge(\zeta L/5)^b$ there.
+The indices of these summands are all distinct and different from
+$x$, because blocks through $x$ are disjoint away from $x$.
+Applying Lemma~\ref{scan:mixed} with the extra factor $Z_x$ and
+then dropping the distinct-block restriction in the deterministic
+sum gives
+\[
+ \mathbb E_x V_b\le \exp(O_r(b^2(P_*+\rho))) R_x^b .
+\]
+The exponential factor is $1+o(1)$, and $5R_x/(\zeta L)=o(1)$.
+Consequently $\mathbb P_x(I_x>\zeta L/4)=O(N^{-10})$.
+By \eqref{scan:scales} and \eqref{scan:logweight} this bounds the
+probability under $\mathbb P_x$ that $x$ retires. Furthermore
+$\mathbb P_x(\mathcal A)\le2T_0\mathbb P(\mathcal A)=O(N^{-11})$
+by \eqref{scan:tilt}, Lemma~\ref{scan:global} and $T_0\le N$.
+Removal at weight zero has $\mathbb P_x$-probability zero.
+Since $q_x=\mu Z_x$ on an actual trial and is zero otherwise,
+$\mathbb E q_x=\mu\,\mathbb P_x(x\text{ is tried})$.
+This proves the first assertion.
+\end{proof}
+
+\subsection{Entropy of the output}
+
+\begin{proof}[Proof of Proposition~\ref{scan:lower}]
+Write $M_{\mathcal X}=|\mathcal X|$. By Lemmas~\ref{scan:mixed}
+and~\ref{scan:retirement},
+\[
+ \begin{aligned}
+ \mathbb E M_{\mathcal X}&=W(1+O(N^{-9})),\\
+ \operatorname{Var} M_{\mathcal X}
+ &\le W+O\big(W^2(P_*+\rho+N^{-9})\big)=O(k^2N^{-\gamma}).
+ \end{aligned}
+\]
+In the second line we used
+$\mathbb E X_xX_y\le\mu^2\exp(4(2\rho+P_*))$ for $x\ne y$.
+Let $\mathcal B$ be the event that $M_{\mathcal X}$ lies outside
+$[k,k+3kN^{-\gamma/4}]$. By Chebyshev's inequality and
+Cauchy--Schwarz,
+\begin{equation}\label{scan:size}
+ \mathbb P(\mathcal B)=O(N^{-\gamma/2}),\qquad
+ \mathbb E[M_{\mathcal X}\mathbf 1_{\mathcal B}]=O(kN^{-\gamma/2}).
+\end{equation}
+For the latter bound, center at the mean and use
+$\sqrt{\operatorname{Var}(M_{\mathcal X})\mathbb P(\mathcal B)}$
+to bound the centered contribution.
+
+Every trial probability is determined by the preceding indicators.
+With natural logarithms, the binary entropy satisfies
+$H_2(q)\ge q\log(1/q)+q-q^2$ for $0\le q\le1$.
+At a performed trial $q_x=\mu Z_x$, and $\log Z_x\ge0$
+whenever $Z_x>0$. Thus
+$\mathbb E[q_x\log(1/q_x)]\ge
+\mathbb E q_x\log(1/\mu)-\mu\mathbb E_x\log Z_x$,
+with the entropy contribution at zero taken to be zero.
+Since $q_x^2\le\beta q_x$, the entropy chain rule and
+Lemma~\ref{scan:retirement} give
+\[
+ \begin{aligned}
+ H(\mathcal X)&=\sum_x\mathbb E H_2(q_x)\\
+ &\ge W(1+\log(N/W))-(1+O_r(N^{-\gamma}))\sum_x\mu R_x
+                  -O(kLN^{-9}+k\beta).
+ \end{aligned}
+\]
+Each forbidden $r$-set lies in a unique block. Its largest vertex
+is $x$ in the sum below, and its second largest vertex is the trial
+index in the definition of $I_x$. It follows that
+\[
+ \begin{aligned}
+ \sum_x\mu R_x
+ &=T\binom Br\mu^r
+ =\frac{W D(Wu)^{r-1}}{r!}\big(1+O_r(B^{-1})\big)\\
+ &=k A_k+O(kdN^{-\gamma/4}).
+ \end{aligned}
+\]
+Replacing $W$ by $k$ in $W(1+\log(N/W))$ costs
+$O(kLN^{-\gamma/4})$. We have proved
+\begin{equation}\label{scan:entropy}
+ H(\mathcal X)\ge k\log(N/k)+k-kA_k-O(kLN^{-\gamma/4}).
+\end{equation}
+
+To pass to sets of size exactly $k$, first record whether
+$\mathcal B$ occurs and the size of the output.
+On $\mathcal B^c$ the set is determined by its first $k$ vertices
+in the fixed order, an admissible $k$-set, and a list of at most
+$3kN^{-\gamma/4}$ additional vertices. On $\mathcal B$ we use the
+entire ordered list. The support bound for conditional entropy
+therefore gives
+\[
+ H(\mathcal X)\le \log 2+\log(N+1)+\log C_k
+        +3kLN^{-\gamma/4}
+        +L\,\mathbb E[M_{\mathcal X}\mathbf 1_{\mathcal B}].
+\]
+Here $C_k\ge1$ since $\mathcal B^c$ has positive probability.
+This estimate allows the largest admissible set to be much larger
+than $k$. Combining \eqref{scan:size} and \eqref{scan:entropy} and
+using \eqref{scan:scales} proves the proposition, for instance with
+$\alpha=\gamma/8$.
+\end{proof}

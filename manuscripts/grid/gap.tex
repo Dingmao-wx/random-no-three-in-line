@@ -1,0 +1,329 @@
+\section{Location, overlap gaps and sensitivity to resampling}\label{sec:gap}
+
+We return to the unweighted problem. The loss in \eqref{lead:cubic} comes from treating the common part of two sets as if it could fill some lines completely while avoiding all the others. We prove that every split of the reference measure mixes on the grid lines. The argument uses divisors of both coordinate differences and the fact that a nontrivial rational frequency cannot occur for every modulus.
+
+\begin{theorem}\label{thm:gap}
+Assume $d\to\infty$, $d\le C_0\log L$ with $C_0$ fixed. Let $k_0$ be the positive zero of $F_p$, and fix $0<\sigma<s_*$. There is a constant $b>0$ such that, writing
+\[
+ \delta=e^{-bd},\qquad \eta=e^{-bd/10},\qquad
+ j_*=\lfloor(1-\delta)k_0\rfloor ,
+\]
+the following hold in either model except with probability at most $\exp(-n^{c})$ for some $c>0$.
+\begin{enumerate}
+\item We have
+\begin{equation}\label{gap:location}
+ j_*\le M\le (1+\delta)k_0,\qquad
+ |\log Z_j-F_p(j)|\le j\delta^{10}\quad
+             (\sigma m\le j\le j_*,\ j\text{ integral}).
+\end{equation}
+\item Any two legal sets $X,Y$ in the sample of sizes at least $j_*$ satisfy
+\begin{equation}\label{gap:ogp}
+             |X\cap Y|<\eta j_*
+                \quad\text{or}\quad |X\cap Y|>(1-\eta)j_* .
+\end{equation}
+The second alternative defines an equivalence relation. Among the sets of size $j_*$ the logarithm of the number of equivalence classes is $(1+o(1))F_p(j_*)$, where $F_p(j_*)\sim 2d\delta j_*$.
+\item For a pair of samples as specified below, with the same probability guarantee, every legal $X$ in the first and $Y$ in the second of sizes at least $j_*$ satisfy
+\begin{equation}\label{gap:chaos}
+                             |X\cap Y|<\eta j_* .
+\end{equation}
+In the independent model take independent pairs of bits across sites, with both marginals $p$ and joint inclusion probability $p\theta$, $0\le\theta\le1-\eta$. In the fixed-size model take a uniform ordered pair of $P$-sets with prescribed intersection at most $(1-\eta)P$.
+\end{enumerate}
+\end{theorem}
+
+At $p=1/n$, \eqref{gap:location} gives $M/k_0=1+O((\log n)^{-b/2})$ almost surely. At the same time, replacing just $\lceil\eta n\rceil$ uniformly chosen points of a uniform $n$-sample by a uniform set of the same size in its complement gives \eqref{gap:chaos}. Both assertions concern the same regime. The location is stable even though the optimal sets change extensively. For the independent model, resampling a fraction $2\eta$ of the bits independently gives $\theta=1-2\eta(1-p)$. The overlap gap for large independent sets in random graphs was studied by Gamarnik and Sudan \cite{GS}, and Gamarnik \cite{Gam} surveys its relation to algorithmic stability. Here the forbidden triples are deterministic and the sites are sampled. Corollary~\ref{cor:gapdegree} gives a consequence for approximation by polynomials.
+
+\subsection{Mixing of arbitrary splits}
+
+Work uniformly for $k/m$ in a fixed compact subinterval of $(0,\infty)$. Use $w,m_\ell,V_x,A,B$ and the retained lines of Section~\ref{sec:leading}. Write $v_\ell=\sum_{x\in\ell}v_x$ and
+\[
+             C_L=\frac{N}{6aL},\qquad
+             \mathcal J(v)=C_L\sum_\ell v_\ell^3 .
+\]
+For congruences use integer grid coordinates $0,\ldots,n-1$ on each axis.
+
+\begin{lemma}\label{lem:mix}
+There is an absolute constant $c_*>0$ such that for $0\le v\le w$ with $\sum_x v_x=\alpha$,
+\begin{equation}\label{gap:mix}
+        \mathcal J(v)\le \sum_x v_x V_x
+                 -c_*\min(\alpha,1-\alpha)+O(n^{-1/4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $u=w-v$. For integers $n^{1/20}<r\le n^{1/10}$ define
+\[
+ H_r=\sum_{x\equiv y\bmod r} v_x u_y,\qquad
+                  \Lambda=\tfrac1{20}\log n.
+\]
+Congruence is in both coordinates. We claim
+\begin{equation}\label{gap:residues}
+ \sum_r\varphi(r)H_r\ge
+ \big(6/\pi^2-1/2-o(1)\big)\Lambda\,\alpha(1-\alpha)
+                  -O(n^{-1/2})
+\end{equation}
+with $\varphi$ Euler's totient. The error is uniform over all splits, including ones determined by residues.
+
+Use $\widehat v(\theta)=\sum_x v_x e^{2\pi i\theta\cdot x}$ for $\theta\in(\mathbb R/\mathbb Z)^2$. Take the distinct nonzero frequencies with denominator at most $n^{1/10}$, where the denominator is the least positive integer clearing both coordinates. There are $O(n^{3/10})$ of them. Two distinct such frequencies differ in at least one coordinate by distance at least $n^{-1/5}$ modulo one. The same statement holds with zero included. For each nonzero difference $\theta$, summation by parts along this coordinate gives
+\[
+                     |\widehat w(\theta)|\le n^{-4/5+o(1)} .
+\]
+Indeed the sum over parallel rows of endpoint weights and successive absolute differences along each row is $O(L^{3+o(1)}/n)$ by the smoothness bound before \eqref{scan:smooth} and the normalization \eqref{scan:grid}. The geometric sum costs $O(n^{1/5})$. The Gram matrix of the distinct characters in $L^2(w)$ therefore has norm at most $1+o(1)$ by the row sums. For $b_x=v_x-\alpha w_x$ apply the resulting Bessel bound to $b_x/w_x$, using zero where $w_x=0$:
+\[
+ \sum_{\theta\ne0}|\widehat b(\theta)|^2
+       \le(1+o(1))\sum_{x:w_x>0} b_x^2/w_x
+       \le(1+o(1))\alpha(1-\alpha).
+\]
+Here the frequency sum is over the indicated distinct characters.
+
+By finite Fourier inversion $r^2 H_r=\sum_{r\theta=0}\widehat v(\theta)\overline{\widehat u(\theta)}$. The zero term is $\alpha(1-\alpha)$. Each nonzero term is $-|\widehat b(\theta)|^2+O(n^{-4/5+o(1)})$, using $|\widehat b|\le2$. After multiplication by $\varphi(r)/r^2$ and summation the errors total $O(n^{-1/2})$. The zero term has coefficient
+$\sum_r\varphi(r)/r^2=(6/\pi^2)\Lambda+O(1)$
+by expanding $\varphi(r)/r=\sum_{s\mid r}\mu_{\rm Mob}(s)/s$ and summing the harmonic series. Here $\mu_{\rm Mob}$ is the M\"obius function and $\sum_s\mu_{\rm Mob}(s)/s^2=6/\pi^2$. A frequency of denominator $l\ge2$ has coefficient at most
+$\sum_{r:\,l\mid r}1/r\le \Lambda/l+O(1)$.
+This proves \eqref{gap:residues}.
+
+For distinct $x,y$ let $g$ be the greatest common divisor of the two absolute differences. Their line has height $h=\|x-y\|_\infty/g$. The total totient weight of the moduli counted for this pair is at most $\sum_{r\mid g}\varphi(r)=g$, and $g\le n/h=Nm_\ell$. The height is at most $n^{19/20}$ if the pair contributes. For each $x$ there are $O(nL^A)$ possible $y$ on lines with $h\le L^A$, including the diagonal, by summing over heights. Discarding these pairs loses at most $n^{-4/5+o(1)}$ from the left of \eqref{gap:residues}, since $\max w_x\le n^{-2+o(1)}$ and $\sum_r\varphi(r)=O(n^{1/5})$. All remaining contributing lines are retained. Thus for an absolute $c_1>0$, putting $s=\min(\alpha,1-\alpha)$, we have
+\[
+          C_L\sum_\ell m_\ell v_\ell u_\ell
+                       \ge c_1s-O(n^{-1/2}).
+\]
+By Cauchy--Schwarz the square of the left side is at most
+\[
+ \left(C_L\sum_\ell w_\ell v_\ell u_\ell\right)
+ \left(C_L\sum_\ell m_\ell^2\min(v_\ell,u_\ell)\right).
+\]
+The second factor is $O(s)$, since $C_L\sum_{\ell\ni x}m_\ell^2=O(1)$ uniformly by counting normals at each height. For $s\ge n^{-1/4}$ this gives a lower bound proportional to $s$ for the first factor. Finally
+$\sum_x v_x V_x-\mathcal J(v)=C_L\sum_\ell v_\ell u_\ell(w_\ell+v_\ell)$.
+For smaller $s$ nonnegativity suffices.
+\end{proof}
+
+
+\subsection{A pair estimate up to the first moment root}
+
+\begin{proposition}\label{prop:gap}
+There exist $c_2,r_0>0$, depending only on $C_0$ and the compact interval for $k/m$, with the following property. Suppose $F=F_p(k)\ge0$. For each fixed $0<r\le r_0$ there is a deterministic family $\mathcal B_k(r)\subseteq\mathcal F_k$ with
+\begin{equation}\label{gap:exception}
+ \frac{|\mathcal F_k\setminus\mathcal B_k(r)|}{|\mathcal F_k|}
+                   \le \exp(-k e^{-3rd}).
+\end{equation}
+Let $W_0(z)$ count ordered pairs from this family meeting in $z$ sites. For $\alpha=z/k$ and $s=\min(\alpha,1-\alpha)$,
+\begin{equation}\label{gap:pair}
+       \log(W_0(z)p^{2k-z})
+              \le (2-\alpha)F-c_2 kds+k e^{-rd/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+All exponentially small errors below have exponents uniform on the given compact range. We first choose fixed small tolerances and a large deletion price. Then $r_0$ can be taken sufficiently small relative to these choices. In particular any fixed power saving $L^{-\nu}$ used below is negligible for our purposes, since $L^{-\nu}=O(e^{-4r_0d})$ upon reducing $r_0$.
+
+\paragraph{Two tails of the potential.}
+Write $J_D=J(\mu_D)$ and $H_D=\mathrm{KL}(\mu_D\Vert U)$. For each fixed $\epsilon>0$,
+\begin{equation}\label{gap:tails}
+ \sum_x w_x (|V_x-J_D|-\epsilon)_+=O(e^{-c_\epsilon d}).
+\end{equation}
+For the upper tail use \eqref{lead:pot} and $J_D\to J_*$. For the lower tail, \eqref{var:euler} and $\log\|g_D\|_\infty=o(D)$ give $V_{\mu_D}\ge J_D-o(1)$ almost everywhere under $U$. The weighted integral comparison in the proof of \eqref{lead:pot} applies to the lower positive part as well. It costs $L^{-1/2+o(1)}$. Also $\max V_x\le e^{o(d)}$ by the bound on $g$ before \eqref{scan:smooth} and the sum of the squared $m_\ell$ through a point. Taking $\epsilon<c_*/4$ in \eqref{gap:tails}, Lemma~\ref{lem:mix} gives
+\begin{equation}\label{gap:cut}
+ \sup_{\substack{0\le v\le w\\\sum_xv_x=\alpha}}\mathcal J(v)
+                \le \alpha J_D-\tfrac12 c_*s+O(e^{-c_3d})
+\end{equation}
+for some $c_3>0$. For $\alpha\le1/2$ bound $\sum v_x V_x$ from above directly. Otherwise subtract the lower bound on $\sum(w_x-v_x)V_x$ from $\mathcal J(w)=J_D+O(L^{-1/2+o(1)})$.
+
+\paragraph{The family of tests.}
+Use the layer rule \eqref{lead:price} with a fixed $J_0$ large enough below and the corresponding $B,A$ of Section~\ref{sec:leading}. Use
+\[
+ l_x=\log\max(Nw_x,e^{-2d})
+\]
+in place of its earlier clipped version. Then $\max l_x=o(d)$, $\sum w_x l_x=H_D+O(L^{-1/2+o(1)}+e^{-2d})$ as in \eqref{lead:row}, and for any fixed small $\epsilon'>0$,
+$\sum w_x(-l_x-\epsilon'd)_+\le e^{-\epsilon'd}/e$.
+Include $l$, this last positive part, the upper excess potential of \eqref{lead:row} with threshold $J_*+1$, all the tests in \eqref{lead:deficit} and the tests specified next.
+
+For a vector $v'$ with nonnegative entries, mass at most one and $\|v'\|_\infty\le L^B/N$, and $\rho=k/K$ with $k/2\le K\le2k$, consider the line vector
+$h_\ell=\min(w_\ell,v'(\ell)/\rho)$. Here $h_\ell$ denotes a mass, not the primitive height. From the net used for \eqref{lead:deficit}, take the line sums of each net vector divided by $\rho$ and clip them to $[0,w_\ell]$. For some resulting vector $g$ we have
+\[
+             C_L\sum_\ell m_\ell(h_\ell-g_\ell)^2=O(L^{-20})
+\]
+by the same spectral estimate. For every such $g$ include the tests
+\begin{equation}\label{gap:tests}
+ G_x=3 C_L\sum_{\ell\ni x}g_\ell^2,\qquad (G_x-y)_+
+                     \quad(y=0\text{ or }y=G_i\text{ for some }i).
+\end{equation}
+Their norms are at most $3\max V_x$ and the additional factor $N+1$ in cardinality is harmless.
+
+Define $\mathcal B_k(r)$ by the requirement that for each test the average on the set differs from its $w$-average by at most $e^{-rd}$. All tests have norm at most $e^{o(d)}$. Lemma~\ref{lem:mesh} and $\|w-h/N\|_1\le L^{-1/2+o(1)}$ for the profile score $h$ of Section~\ref{sec:profile} imply \eqref{gap:exception}. Indeed conditioning on either sign of a violation costs at least $k e^{-(2r+o(1))d}$ in entropy, and the log number of tests is at most $kL^{-4}$. Use the auxiliary parameter of the proof of \eqref{lead:row} when needed. Here and below $r_0$ is small enough to make the mesh errors negligible.
+
+\paragraph{The predicted common part.}
+Keep the notation of \eqref{lead:price}--\eqref{lead:anchor}. In the maximizing layer each surviving coloured configuration has an extension to an original pair. Let $C'$ and $C$ denote its surviving and original intersections. Use the good atom event $G^{\rm at}$ in \eqref{lead:anchor}, and consider a step with $K-i+1\ge k L^{-2}$. Write $v'$ for the subvector of the prediction at time $i-1$ on the common colour, so $c_\ell=v'(\ell)$. We claim
+\begin{equation}\label{gap:common}
+ \mathbb E\left[\mathbf1_{G^{\rm at}}C_L\sum_\ell
+                  \min(w_\ell,c_\ell/\rho)^3\right]
+     \le \alpha J_D-\tfrac12 c_*s+O(e^{-rd}+L^{-1/4}+e^{-c_3d}) .
+\end{equation}
+On the good event choose $g$ as above. The linewise tangent identity and $h_\ell\le c_\ell/\rho$ give
+\[
+ C_L\sum_\ell h_\ell^3
+ \le \sum_x G_x v'_x/\rho -2C_L\sum_\ell g_\ell^3+O(L^{-8}).
+\]
+Indeed $h^3-3g^2h+2g^3=(h-g)^2(h+2g)$ and $w_\ell\le L^{o(1)}m_\ell$.
+
+Uniformly over the tests $G_x$ in \eqref{gap:tests}, the difference between $\sum G_x v'_x/\rho$ and the conditional expectation of $k^{-1}\sum_{x\in C'}G_x$ given the prefix has expected maximum absolute value $O(L^{-1/4})$. This is the remaining-subset argument of \eqref{lead:minus}, applied to the common colour. In particular it applies to the prefix-dependent choice of $g$. On every extension and for each permitted $y$,
+\[
+ \frac1k\sum_{x\in C'}G_x
+ \le\alpha y+\frac1k\sum_{x\in X}(G_x-y)_+
+ \le\alpha y+\sum_xw_x(G_x-y)_++e^{-rd}.
+\]
+Minimizing the last bound over the thresholds gives
+$\max_{0\le v\le w,\ \sum v_x=\alpha}\sum_xG_x v_x+e^{-rd}$,
+by filling in decreasing order of $G_x$ and splitting ties. For each such $v$ the tangent bound gives
+$\sum_xG_x v_x-2C_L\sum g_\ell^3\le\mathcal J(v)$.
+Apply \eqref{gap:cut} to prove \eqref{gap:common}. The deterministic supremum is nonnegative, so restriction to the good event is harmless.
+
+
+\paragraph{The cost of a partial overlap.}
+On each retained line, with the notation of \eqref{lead:cubic},
+\[
+ x^3+y^3-c^3\ge 2u^3-\min(c,u)^3
+                 -3u^2\big((u-x)_++(u-y)_+\big).
+\]
+For $c\le u$ use the tangent of each positive cube, and for $c>u$ use $x,y\ge c$. Apply \eqref{lead:minus} to both deficits with threshold $J_*+1$ and tolerance $e^{-rd}$ in place of $L^{-1/4}$ for membership in the family. Its right side becomes
+$(J_*+1)t/K+O(e^{-rd}+L^{-1/4}+e^{-c_4d})$ for some $c_4>0$, by the same proof. The conditional sampling error remains $O(L^{-1/4})$. Combining with \eqref{gap:common} and summing \eqref{lead:anchor} as for \eqref{lead:cost} now gives
+\begin{align}
+ \sum_i(K-1-i)b_i
+ \ge kaD\big((2-\alpha)J_D+\tfrac12 c_* s\big)
+             -6aD(J_*+1)t-O(kd e^{-rd}).          \label{gap:charge}
+\end{align}
+In particular the common cube has coefficient $\rho^3\binom K3/C_L=kaD(1+O(1/K))$. Here we reduced $r_0$ below $c_3,c_4$ and the fixed exponents in the potential and atom estimates. The coefficients of $t$ and $s$ do not depend on the deletion price.
+
+For the spatial term we have
+\[
+ \mathbb E\sum_{x\in X'\cup Y'} l_x
+ \ge (2-\alpha)kH_D-(\epsilon'+o(1))dks-o(d)t-O(k e^{-rd}).
+\]
+Indeed the original two sums each equal $kH_D+O(k e^{-rd})$. If $\alpha\le1/2$, the common sum is at most $z\max l_x$. If $\alpha>1/2$, subtract from one original sum the contribution of its $k-z$ private sites, which is bounded below by $-\epsilon'd(k-z)-O(k e^{-rd})$ by the negative-tail test, taking $r_0<\epsilon'$. Use $H_D=o(d)$ in both cases. The loss on the deleted sites is at most $t\max l_x$.
+
+In \eqref{lead:chain} the normalization error for the new clipping is $O(K e^{-2d}+\log N)$. The extra factorial terms from the three colours are
+\[
+   k\big(2(1-\alpha)\log(1/(1-\alpha))+\alpha\log(1/\alpha)\big)
+                         \le 3ks\log(e/s),
+\]
+with zero by continuity at $s=0$. After adding $t\log(P/k)$, the other factorial terms are bounded as before by $(2-\alpha)k(\log(P/k)+1)$. Substitute in \eqref{lead:price} and use $\Psi(D)=H_D+aD J_D$. Since $D/d$ ranges over a fixed compact subinterval of $(0,\infty)$, choose $\epsilon'$ sufficiently small and $J_0$ sufficiently large to obtain
+\[
+  \log(W_0(z)p^{2k-z})\le(2-\alpha)F
+           -c_5 kds+3ks\log(e/s)-dt+O(kd e^{-rd})
+\]
+with some $c_5>0$, for $K\ge k/2$. For $K<k/2$ the crude bound following \eqref{lead:price} gives at most $-kd$ by increasing $J_0$ if necessary. Finally the supremum of $3s\log(e/s)-c_5 ds/2$ over $s\ge0$ is $3e^{-c_5 d/6}$. Reducing $r_0$ again proves \eqref{gap:pair} for some $0<c_2<1$.
+\end{proof}
+
+\subsection{The count and the geometry of the solutions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Take a compact interval for $k/m$ containing $[\sigma,s_*]$ in its interior. Since $\Psi(D)=\gamma D+o(D)$, $k_0/m\to s_*$. The function $F_p(x)/x$ is strictly decreasing, and the slope of $\Psi$ between any two arguments tending to infinity is $\gamma+o(1)$ by testing the minimizers against each other. Consequently for any fixed small $b>0$,
+\begin{equation}\label{gap:root}
+ \frac{F_p(j_*)}{j_*}=(2+o(1))d\delta,\qquad
+ \frac{F_p(\lceil(1+\delta)k_0\rceil)}{\lceil(1+\delta)k_0\rceil}
+                              =-(2+o(1))d\delta .
+\end{equation}
+Choose $b<\min(r_0/100,1/(200 C_0))$. The second estimate and Theorem~\ref{thm:count} prove the upper bound on $M$ by Markov's inequality.
+
+For $\sigma m\le j\le j_*$ let $p_-=(1-\delta^{12})p$, $t=\lceil j\delta^{12}\rceil$ and $k=j+t$. Then $F_{p_-}(k)=F_p(j)+O(jd\delta^{12})>0$. Apply Proposition~\ref{prop:gap} at $p_-$ with $r=r_0$, using a slightly enlarged compact interval and bound on $d/\log L$ from the start. Counting sampled members $W$ of the specified family in independent sampling gives
+\[
+ \log\mathbb E W=F_{p_-}(k)+O(kL^{-1+o(1)}),\qquad
+ \log\frac{\mathbb E W^2}{(\mathbb E W)^2}=o(j\delta^{24}).
+\]
+Indeed the factor $-\alpha F_{p_-}(k)$ is nonpositive after normalization and the $k+1$ intersection sizes cost only $O(\log k)$. Here $d_- =d+\log(1-\delta^{12})=d+o(1)$. By Cauchy--Schwarz the probability of $W\ge\mathbb EW/2$ and sample size at most $2P$ is at least $\exp(-o(j\delta^{24}))$, using the binomial tail bound for the size.
+
+Apply the directed coupling in the proof of Theorem~\ref{thm:typgrid}. Losing at most $t$ sites produces at least $(\mathbb EW/2)/\binom{\lfloor2P\rfloor}t$ distinct $j$-sets. The logarithm of the binomial coefficient is $O(jd\delta^{12})$. The probability that this lower bound fails at $p$ is at most $\exp(-j\delta^{24}/2)$, since the coupling exponent is at least $t\delta^{12}$. This gives the lower count in \eqref{gap:location}. The upper count follows from Theorem~\ref{thm:count} and Markov. All the tails survive conditioning on the integer mean and a union bound over $j$, since $j e^{-C d}=n^{1+o(1)}$ for each fixed $C$.
+
+
+\paragraph{Exclusion of intermediate overlaps.}
+Take $k=j_*$ and $F=F_p(k)$. We first use $r=b/4$. The expected number of sampled solutions outside $\mathcal B_k(r)$ is bounded by
+\[
+            \exp\{F+O(kL^{-1+o(1)})-k\delta^{3/4}\},
+\]
+which is at most $\exp(-k\delta^{3/4}/2)$ by \eqref{gap:root}. For $\eta\le\alpha\le1-\eta$, \eqref{gap:pair} bounds the logarithm of the expected number of pairs for a given intersection by
+\[
+                2F-c_2kd\eta+k\delta^{1/8}\le -c_2kd\eta/2
+\]
+in independent sampling. The same upper bound holds in a single fixed-size sample by the inclusion probability. Summing proves the gap at size $k$. For larger sets one can choose $k$-subsets preserving any intersection of size at most $k$, and can choose identical subsets for larger intersections. This proves \eqref{gap:ogp}. Transitivity follows since if two overlaps with a third set exceed $(1-\eta)k$, the remaining intersection has size greater than $2(1-\eta)k-M>\eta k$ by \eqref{gap:location}. Reflexivity and symmetry are immediate.
+
+\paragraph{Counting the classes.}
+Now use the finer family at $r=3b$. Its expected number of sampled exceptions is at most $\exp(F-k\delta^9/2)$. By Markov and \eqref{gap:location}, except with the stated tail at least $\exp(F-2k\delta^{10})$ sampled solutions belong to this family. For $\alpha>1-\eta$, \eqref{gap:pair} gives
+\[
+ (2-\alpha)F-c_2 kds+k\delta^{3/2}
+        = F+s(F-c_2kd)+k\delta^{3/2}\le F+k\delta^{3/2}.
+\]
+By Markov, after summing over intersection sizes, the number of such ordered pairs in the finer family is at most $\exp(F+2k\delta^{3/2})$ except with probability $\exp(-n^{c'})$ for some $c'>0$. This count includes identical pairs. It is the sum of the squares of the sizes of the restricted classes. Cauchy--Schwarz bounds the number of classes below by
+$\exp(F-4k\delta^{10}-2k\delta^{3/2})$. The total count bounds it above, proving the assertion.
+
+\paragraph{Two samples.}
+Use the coarse family at $r=b/4$ in each sample. The probability of sampling an ordered pair of solutions with $z$ common sites in the independent pair model is $p^{2k-z}\theta^z$. At $\alpha\ge1/2$ the extra factor costs at least $k\eta/2$ in the negative logarithm, dominating $2F+k\delta^{1/8}$ by \eqref{gap:root}. The range $\eta\le\alpha\le1/2$ is excluded by the preceding intermediate-overlap bound. Thus \eqref{gap:chaos} holds at size $k$ and then also for larger sets by taking subsets.
+
+For prescribed sample intersection $l$ take $\theta=l/P$. Condition the independent pair model on its four category counts equalling their means $l,P-l,P-l,N-2P+l$. This has probability at least $(N+1)^{-4}$ since the integral mean vector is a mode of the multinomial law. Indeed moving one count from a coordinate above its mean to one below increases the probability on the support. The conditional law is the required uniform pair. This completes the proof.
+\end{proof}
+
+The exponent $b$ in \eqref{gap:location} is small. The relative displacement in \eqref{eq:displace} has the finer scale $e^{-d+o(d)}$. We return to the corresponding second moment after the next application.
+
+\subsection{A consequence for polynomial approximation}
+
+In the next result a selector is any rule returning the indicator vector of a legal $j_*$-set in its sample, or the zero vector. For example one may take the first such set in a deterministic ordering whenever one exists. The rule and the approximant may use a common independent seed. Squared norm is the sum of squared errors over the $N$ sites.
+
+\begin{corollary}\label{cor:gapdegree}
+Let $f$ be any selector in either sampling model. Let $g$ be any vector of real polynomials in the sample inclusion bits, each of total degree at most
+\[
+                D'=\left\lfloor \frac{\log(1/\eta)}{16\eta}\right\rfloor
+\]
+conditional on the seed. Then
+\begin{equation}\label{gap:degree}
+    \mathbb E\|f-g\|_2^2\ge
+       \mathbb E\|f\|_2^2-O(\sqrt{\eta}\,j_*).
+\end{equation}
+In particular, if the rule succeeds with probability tending to one, the minimum squared error is $(1+o(1))j_*$.
+\end{corollary}
+
+\begin{proof}
+Condition on the seed. Choose a reversible transition from a sample $S$ to $S'$ as follows. For independent sampling refresh each bit with probability $2\eta$. For uniform sampling put $h=\lceil 2\eta P\rceil$ and $l=P-h$. Keep a uniform $l$-subset $U$ of $S$ and choose a uniform $P$-set $S'$ containing $U$. Conditional on $U$, the two sets are independent uniform completions. The expected number of additional common sites is $h^2/(N-l)$. The probability that the intersection exceeds $(1-\eta)P$ is therefore $O(\eta P/N)$ by Markov, and at each intersection size the pair is uniform. In both models \eqref{gap:chaos} implies
+\begin{equation}\label{gap:noise}
+            \mathbb E\langle f(S),f(S')\rangle\le O(\eta j_*).
+\end{equation}
+
+Write $T$ for the conditional expectation operator of the transition. For independent sampling, products of distinct centered bits give an orthogonal eigenbasis with eigenvalue $(1-2\eta)^j$ for degree $j$. For the fixed-size model let $V_j$ be the span of monomials of degree at most $j$ restricted to the slice, and put $V_{-1}=\{0\}$. On $V_j\cap V_{j-1}^\perp$ the eigenvalue is
+\begin{equation}\label{gap:slice}
+                     \frac{(l)_j}{(P)_j}
+                     \frac{(N-P)_j}{(N-l)_j},
+                   \qquad 0\le j\le P ,
+\end{equation}
+using falling factorials. To see this, take the monomial for containment of a $j$-set $A$. Given $U$, the probability $A\subseteq S'$ is $(h)_i/(N-l)_i$ with $i=|A\setminus U|$. As a multilinear polynomial of the membership bits of $U$ on $A$, its top coefficient is
+$\sum_i(-1)^i\binom ji(h)_i/(N-l)_i=(N-P)_j/(N-l)_j$
+by inclusion--exclusion for avoiding a fixed $j$-set when sampling $h$ of $N-l$ points. Averaging back to $S$ contributes $(l)_j/(P)_j$ in top degree and preserves the lower-degree space. Self-adjointness proves \eqref{gap:slice}. The space $V_P$ already contains every function on the slice.
+
+All eigenvalues are nonnegative. For $j\le D'$ we have $D'=n^{o(1)}$, $P=n^{1+o(1)}$ and $P/N\to0$, so each paired factor in \eqref{gap:slice} is at least $1-4\eta$ for large $n$. The eigenvalues up to degree $D'$ in either model are at least $\exp(-8\eta D')\ge\sqrt\eta$. Hence \eqref{gap:noise} bounds the sum of the squared $L^2$ norms of the degree-at-most-$D'$ projections by $O(\sqrt\eta\,j_*)$. Orthogonal projection and averaging over the seed prove \eqref{gap:degree}. For the final assertion use also $g=0$.
+\end{proof}
+
+This concerns direct squared-error approximation of the chosen indicator vector. It leaves open the effect of arbitrary nonlinear rounding or repair. For low-degree algorithms for independent sets in sparse random graphs see Wein \cite{Wein}.
+
+\subsection{Reduction of the displacement problem to two end intervals}
+
+\begin{corollary}\label{cor:gapends}
+Use the parameters of Proposition~\ref{prop:criterion}, including $p_-$, the integer $k$, $\epsilon$ and the cell populations $m_a=\lfloor p_-N_a\rfloor$. In this paragraph $B_*$ and $d$ are evaluated at $k,p_-$ as in \eqref{cell:ends}. There is a fixed $\omega_0>0$ with the following property. In the sufficient condition of Proposition~\ref{prop:clean} one need only estimate ordered pairs in the two intervals
+\begin{equation}\label{gap:ends}
+ \frac{B_*}{4L}<z_+<k e^{-\omega_0d},
+    \qquad
+ \frac{\epsilon B_*}{20d}<k-z_+<k e^{-\omega_0d}.
+\end{equation}
+That is, if the combined contribution there from pairs satisfying \eqref{cl:test} in both orders is bounded by \eqref{cell:target} for the layers and parameters required in Proposition~\ref{prop:criterion}, its conclusion follows.
+\end{corollary}
+
+\begin{proof}
+Fix any layer $c$ satisfying \eqref{cell:first}. We have $B_*/k=e^{-d+o(d)}$ and $0\le F_{p_-}(k)=O(B_*)$ by the proof of Proposition~\ref{prop:criterion}. Choose $r$ as in Proposition~\ref{prop:gap} with $3r<1$ and put $\omega_0=r/4$. Discard all sets outside $\mathcal B_k(r)$ as well as those discarded by \eqref{cl:discard}. The additional deterministic deletion costs at most a fraction
+\[
+       \exp\{-k e^{-3rd}+o(B_k)\}=o(1)
+\]
+of the original expected count, since $|\mathcal A_c|=|\mathcal F_k|\exp(o(B_k))$ and every set in this layer has the same inclusion probability. By Proposition~\ref{prop:clean} the two deletions together retain a $1-o(1)$ fraction of the original expectation.
+
+For a given intersection size $z=z_+$ with $\min(z,k-z)\ge k e^{-\omega_0d}$, each prescribed union is sampled with probability at most $p_-^{2k-z}$ by the rounding convention and sampling without replacement in each cell. Thus even before normalizing, the logarithm of the expected number of retained ordered pairs at this size is at most
+\[
+       2F_{p_-}(k)-c_2 kd e^{-\omega_0d}+k e^{-rd/2}
+                       \le -\tfrac12 c_2 kd e^{-\omega_0d}.
+\]
+This remains negligible after summing and dividing by the square of the retained expectation, which diverges. The extreme ranges \eqref{cell:ends} were already negligible for the whole layer. In the remaining two intervals every retained pair passes \eqref{cl:test}, and replacing the original normalizing expectation by the retained one costs $o(1)$ in its logarithm. The same second moment and coupling proof as in Proposition~\ref{prop:clean} finishes the implication.
+\end{proof}
+
+The precision required by \eqref{cell:target} on \eqref{gap:ends} is still open. Section~\ref{sec:sharp} obtains a different sufficient precision by controlling the intersection of two draws in a successful sample.

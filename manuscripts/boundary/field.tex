@@ -1,0 +1,294 @@
+\section{A boundary formula for pair and triple sums}\label{sec:field}
+
+We now evaluate the two lattice sums in \eqref{win:distance}.
+Pairs on lines of small but nonzero slope relative to a side
+contribute to the activity correction. In contrast, only the
+coordinate directions contribute to the leading triple count.
+We first give a deterministic result for nonuniform weights on
+the square. Its hypotheses do not refer to the isolation process.
+
+\subsection{A weighted lattice estimate}
+
+Assign every site to a nearest side, using any fixed rule for
+ties. Use normal and tangential coordinates $(t,y)=(Fa/n,b/n)$
+on that side, with $F=L\ell$. Let $\nu$ be a probability on the
+sites, varying with $n$. Put $H_n(x)=n^2\nu(x)/F$ and
+$G_\nu(x)=\sum_z\nu(z)m_x(z)$. Suppose that
+\begin{enumerate}
+\item On each side $s$, $H_n$ converges locally uniformly in these
+coordinates to a continuous $h_s(t,y)$ on $(0,\infty)\times(0,1)$.
+\item $H_n\le C$ everywhere and $H_n\le C e^{-\delta t}$ outside
+a set $E$ with $\nu(E)=o(\ell^{-2})$, for fixed $\delta>0$.
+Also $h_s(t,y)\le C e^{-\delta t}$.
+\item $\max_x G_\nu(x)=O(F\ell)$.
+\end{enumerate}
+Write $w_s(t)=\int_0^1 h_s(t,y)\,dy$ and
+$f_s(y)=\int_0^\infty h_s(t,y)\,dt$.
+Take continuous functions $\phi,\psi$ on $[0,1]$ with
+$\phi(r)=\beta r+O(r^2)$ near zero. For a collinear triple $e$
+let $m(e)$ be the number of grid sites on its line minus one.
+
+\begin{theorem}\label{thm:field}
+Under these assumptions, with $m_x(x)=0$,
+\begin{align}
+ \sum_x\nu(x)\left(\frac nF\sum_z\nu(z)\phi(m_x(z)/n)\right)^2
+ &\longrightarrow\sum_s\int_0^\infty\!\!\int_0^1 h_s(t,y)
+ \big(\phi(1)w_s(t)+A\beta f_s(y)\big)^2\,dy\,dt ,
+ \label{field:pair}\\
+ \frac{n^2}{F^2}\sum_{e\in\mathcal C}
+             \psi(m(e)/n)\prod_{x\in e}\nu(x)
+ &\longrightarrow\frac{\psi(1)}6
+                 \sum_s\int_0^\infty w_s(t)^3\,dt .
+ \label{field:triple}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We first justify restricting all sites to compact rectangles
+$D_s=[\epsilon,K]\times[\epsilon,1-\epsilon]$ in the four charts.
+On the complement of $E$ the stripe estimate in the proof of
+\eqref{sites:stripe}, with widths $\lceil n/F\rceil$ and
+exponentially decaying weights, gives
+$G_{\nu|_{E^c}}\le CF$ everywhere. Here restrictions retain
+their original masses. By symmetry
+\[
+ \sum_x\nu(x)G_{\nu|_E}(x)^2/F^2
+ \le C\ell^2\nu(E)=o(1).
+\]
+For a discarded subset $D\subseteq E^c$ the same bound with the
+outer sum restricted to $E^c$ is $O(\nu(D))$, using the bound
+$CF$ on both factors. Since $|\phi(r)|\le C r$, these estimates
+control the inner sum in weighted $L^2$ and allow restriction
+of the outer sum too. For triples meeting a discarded set $D$,
+bound one of the other two site masses by $CF/n^2$. The scaled
+absolute contribution is at most
+$C\sum_{x\in D}\nu(x)G_\nu(x)/F=O(\nu(D)^{1/2})$.
+The mass outside the rectangles tends to zero as $K\to\infty$
+and $\epsilon\downarrow0$ after $n\to\infty$, by the envelope
+and counting cells. We can thus restrict directly to the full
+rectangles, including any exceptional sites in them.
+
+\paragraph{Triple sum.}
+Write $W=n/F$. On a line of primitive direction with both
+coordinates nonzero, let $h$ and $j$ be the larger and smaller
+absolute components. Its intersection with the four strips
+of width $KW$ has size at most $C_K(1+\min(n/h,W/j))$.
+For a fixed site $x$ the sum of squares of the numbers of other
+retained sites on such lines through $x$ is at most
+\[
+ C_K\left(nW+\sum_{h\le n}\sum_{j\le h}\min(n/h,W/j)^2\right)
+                  =O_K(nWL)=o(n^2).
+\]
+Indeed only $O_K(nW)$ lines contain a second retained site.
+Split the inner sum at $Wh/n$ to bound it by $O(Wn/h)$,
+also when $Wh/n<1$. Multiplication by $(CF/n^2)^2$ and
+the scaling in \eqref{field:triple} makes this negligible.
+
+A column in a vertical rectangle has mass
+$(F/n)(\int_\epsilon^{1-\epsilon} h_s(t,y)\,dy+o(1))$
+uniformly there and misses the horizontal rectangles eventually.
+Columns through the horizontal rectangles away from the vertical
+strips have mass $O_K(1/n)$, so their cubes are negligible after
+scaling. The same reasoning applies to rows. In passing from cubes
+to triples, repeated-site terms on either axis have total cost
+$O((F/n^2)(F/n))$ before scaling, by the maximum site and line
+masses. A Riemann sum over the columns and rows proves
+\eqref{field:triple} on removing the cutoffs.
+
+\paragraph{The pair sum near one side.}
+Take the left rectangle and $x=(a,b)$ in it, with coordinates
+converging to $(t,y)$ and $\epsilon<y<1-\epsilon$.
+Its own column gives exactly the limiting contribution
+$\phi(1)\int_\epsilon^{1-\epsilon}h_s(t,z)\,dz$ to the rescaled
+inner sum. Contributions from the other rectangles are $o(1)$.
+For example on an opposite strip the horizontal difference $i$
+has size at least $n/2$, so $m_x(z)\le2\gcd(|i|,|j|)$
+for vertical difference $j$. For adjacent rectangles use the
+vertical difference, which has size at least $\epsilon n/2$.
+For an interval of $O_K(W)$ large differences,
+\[
+ \sum_i\sum_{|j|\le n}\gcd(|i|,|j|)
+       \le C n\sum_i\tau(|i|)=O_K(n(WL+\sqrt n))=o(n^2).
+\]
+Here $\tau$ counts divisors. Pair each divisor with its complement
+to sum over divisors at most $\sqrt n$, including rounding errors.
+This bound suffices since the field is bounded by $C n^{-2}$
+times the corresponding sum of line sizes.
+
+Off the column in the same rectangle we may replace $\phi(r)$
+by $\beta r$ with $o(1)$ error. Indeed the error is bounded by
+$C n^{-3}\sum_z m_x(z)^2$ over these sites. Directions of height
+above $H$ give $O(1/H)$ by the cubic line sum. Each remaining
+nonvertical direction contains $O_K(W)$ sites in the strip,
+giving $o(1)$ for fixed $H$.
+
+\paragraph{The logarithmic range of slopes.}
+Put $U=\sqrt\ell$. For the same rectangle write
+$z=(a+i,b+j)$ with $i\ne0$. In the sum
+$n^{-2}\sum_z H_n(z)m_x(z)$ we may restrict to
+\begin{equation}\label{field:slopes}
+     W/\sqrt U\le |i|\le K W,\qquad UW\le |j|\le n/U .
+\end{equation}
+Indeed $|j|<UW$ lies in a box of radius $O_K(UW)$ about $x$.
+For a primitive direction of height $h$ there are at most
+$O_K(UW/h)$ other sites there, each costing at most $n/h$.
+Summing gives $O_K(n UW L)=o(n^2)$. For $|j|>n/U$ use
+$m_x(z)\le U\gcd(|i|,|j|)$ and sum the divisor bound over
+$1\le |i|\le KW$, costing $O_K(U n W L)=o(n^2)$.
+For $0<|i|<w=W/\sqrt U$ a direction of height $h$ and absolute
+horizontal component $r>0$ contributes at most
+$C(n/h)\min(n/h,w/r)$, without a rounding term since the
+interval is centred at $x$ and the origin is omitted.
+Summing as in \eqref{sites:stripe} gives
+$O(nw L\log(en/w))=o(n^2)$.
+
+On \eqref{field:slopes} the ray away from the left edge reaches
+a horizontal edge first, since $|i|/|j|\le K/U$. The other ray
+has length in units of the displacement at most $K\sqrt U$.
+Consequently, uniformly in this range, with $g=\gcd(|i|,|j|)$,
+\[
+ m_x(z)=(1+o(1))\,\frac{n g}{|j|}
+  \begin{cases}
+      1-y & ij>0,\\
+      y   & ij<0.
+  \end{cases}
+\]
+Indeed the longer ray gives at least a constant times $U$
+steps, so floors have negligible relative error.
+Also $H_n(z)=h_s((a+i)/W,y)+o(1)$ by uniform continuity.
+
+For either sign of $i$, on any subinterval $I$ of the allowed
+horizontal differences of length $|I|=O_K(W)$, we have
+\begin{equation}\label{field:gcd}
+ \frac1n\sum_{i\in I}\sum_{UW\le j\le n/U}
+            \frac{\gcd(|i|,j)}j = A|I|/W+o(1)
+\end{equation}
+uniformly. Expand the gcd as the sum of $\varphi(d)$ over
+common divisors. With $1\le d\le KW$, the left side becomes
+\[
+ \frac1n\sum_{d\le KW}\frac{\varphi(d)}d
+       \left(\frac{|I|}d+O(1)\right)
+       \left(\log(F/U^2)+O(d/(UW))\right).
+\]
+The combined error is $O_K((W\log F+WL/U)/n)=o(1)$.
+Use \eqref{eq:totient}, $\log W\sim L$ and
+$\log(F/U^2)\sim\ell$ for the main term.
+By step approximation this applies with the continuous weight
+$h_s((a+i)/W,y)$. For each sign of $i$ the two signs of $j$
+give coefficients summing to one. The removed central interval
+has vanishing scaled width. This proves that the noncolumn term
+in the field tends to $A\beta\int_\epsilon^K h_s(r,y)\,dr$.
+
+The stripe bound gives a uniform bound on the field for fixed
+rectangles. Dominated convergence in the scaled cells, reflection
+and then removal of the cutoffs give \eqref{field:pair}.
+\end{proof}
+
+\subsection{The limiting curve}
+
+Let $c_2=\pi/\sqrt{18}$, $\alpha=Ac_2^2=1/3$,
+$\eta=e^{c_2}/(1+c_2)^2$, and
+$f(y)=H_{c_2}(y)/\int_0^1 H_{c_2}(z)\,dz$.
+Define the constants
+\begin{align}
+ T_2&=\eta^3\alpha^2/288,\nonumber\\
+ V_2&=\frac{(1-\eta)^2\alpha^2}{48}
+ +\frac{(1-\eta)\alpha c_2 A}{16}\int_0^1 f(y)^2\,dy
+ +\frac{c_2^2 A^2}{16}\int_0^1 f(y)^3\,dy . \label{field:constants}
+\end{align}
+
+\begin{corollary}\label{cor:curve}
+Suppose $(3Ac^2-1)L+\log F\to s\in\mathbb R$ and put
+$b=K(c_2)^3 e^{-s}$. Then $\tau_n\to bT_2$, $v_n\to bV_2$.
+In both sampling models the distances in
+Theorem~\ref{thm:secondwindow}, with or without the integer
+statistic, for the original pair law tend to
+\[
+ 1-\exp(-bT_2)\E\min\{1,\exp(bT_2+\sqrt{bV_2}Z-bV_2/2)\}.
+\]
+\end{corollary}
+\begin{proof}
+Here $c\to c_2$ and $C_n\to b$ by Theorem~\ref{thm:iso}.
+Take $\nu(x)=\pi_x/\mu$. Proposition~\ref{prop:profile} gives
+on each side $h_s(t,y)=(\alpha/4)e^{-\alpha t} f(y)$.
+Continuity in the interior follows from \eqref{eq:Dy} by
+dominated convergence and from the uniformly convergent series
+in \eqref{eq:H}. The sequential form of the profile gives local
+uniformity by compactness. The envelope and exceptional-set
+estimates are those of Sections~\ref{sec:sites} and
+\ref{sec:window}. Use
+$\phi(r)=1-e^{c_2r}/(1+c_2r)^2$ and $\psi=(1-\phi)^3$.
+Changing $c$ to $c_2$ costs $O(|c-c_2|r)$ per pair kernel
+and $O(|c-c_2|)$ in the triple kernel, harmless by the scale
+bounds at the start of Section~\ref{sec:window}.
+The two left sides are then $v_n/C_n+o(1)$ and
+$\tau_n/C_n+o(1)$, respectively. Since $\beta=c_2$,
+$w_s(t)=(\alpha/4)e^{-\alpha t}$ and $f_s(y)=f(y)/4$,
+integration gives \eqref{field:constants}.
+\end{proof}
+
+\subsection{A test based on the boundary profile}
+
+In the second window a test attaining the limiting distance
+can be evaluated without computing the pair interactions in
+the observed pattern. For a site $x$ with coordinates $(t,y)$
+use the weight
+\[
+ r_x=\frac{\mu F}{4n}
+ \left((1-\eta)\alpha e^{-\alpha t}+A c_2 f(y)\right).
+\]
+Use the continuous extension of $f$ at the endpoints, given by
+the same integrals and series. For a configuration $Y$ write
+$S(Y)=\sum_x r_x(Y_x-\pi_x)$ and let $B(Y)$ indicate that
+some row or column contains three distinct occupied sites.
+
+\begin{corollary}\label{cor:score}
+Under the hypotheses of Corollary~\ref{cor:curve} put
+$v=bV_2$ and $\tau=bT_2$. The event
+\[
+           B(Y)=0,\qquad S(Y)>-v/2-\tau
+\]
+has probability under the isolation law minus probability under
+$Q$ tending to the full limiting distance. Using $B$ alone
+gives the strictly smaller limiting distance $1-e^{-\tau}$.
+\end{corollary}
+
+\begin{proof}
+The proof of \eqref{field:pair} gives
+$\sum_x\pi_x(d_x-r_x)^2=o(1)$. Indeed the scaled field on
+each truncated rectangle converges in weighted $L^2$ to the
+truncated profile there, the discarded parts have vanishing
+norm as the rectangles expand, and the squared norm acquires
+the bounded factor $C_n$ on returning to the original scale.
+The noncoordinate part of \eqref{field:triple} is negligible,
+so by the insertion bound $B=\mathbf1_{\{J>0\}}$ with probability
+$1-o(1)$ under $Q$.
+
+For clarity, let $U_a=\sum_x a_x Y_x$ for any real weights
+$\max|a_x|=O_*(q)$, with $q=n^{-1/3}$. Tilting $Q$ by
+$\exp(z U_a)$ for bounded real $z$, the first moment expansion
+at the end of Section~\ref{sec:window} gives
+\[
+ \E_z U_a=\sum_x\pi_x a_x(1+z a_x-d_x)+O_*(\mu q^3).
+\]
+Indeed the new activities are $\pi_x e^{z a_x}$ and this
+changes each interaction sum by $O_*(q^2)$.
+Integrating with $a_x=r_x-d_x$ shows that the centred
+$U_a$ tends to zero in probability under $Q$, since its
+centred exponential moments tend to one. Taking $a_x=r_x$
+at $z=0$ and using $\sum_x\pi_x r_x d_x\to v$ gives
+$S=H-\E_Q H-v+o_P(1)$ under $Q$.
+
+Consequently the log density of $Q^*$ relative to $Q$ on
+$J=0$ equals $S+v/2+\tau+o_P(1)$ under $Q$, and the density
+vanishes on $J>0$. The proposed event differs from the
+density-above-one event on a set of $Q$-probability $o(1)$,
+since $v>0$ and the limiting normal law has no atom at the
+cutoff. Its $Q^*$-probability of disagreement also vanishes
+by the bounded second moment of the density (use the tilt
+at two). Apply Theorem~\ref{thm:secondwindow} to replace
+$Q^*$ by the isolation law. Finally $B=0$ surely for actual
+isolates and has limiting probability $e^{-\tau}$ under $Q$.
+The strict gap follows from the positive probability that
+$\tau+\sqrt v Z-v/2<0$ in Corollary~\ref{cor:curve}.
+\end{proof}

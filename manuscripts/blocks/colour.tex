@@ -1,0 +1,159 @@
+\section{Colouring the whole sample}\label{sec:colour}
+
+Return to the regular linear model of Section~1 with one forbidden size $r$. Throughout this section and the next we assume \eqref{exp:gap} and use
+\[
+ \begin{gathered}
+ d=\log(P/m_0)\to\infty,\quad d=o(\log N),\quad
+ m=m_0d^{1/(r-1)},\\
+ s_*=(r!)^{1/(r-1)},\quad
+ E(k)=kA_k=md\,\psi(k/m),\quad \psi(x)=x^r/r!.
+ \end{gathered}
+\]
+In particular the definition of $d$ has reverted to the convention of Section~1. Write $\chi$ for the minimum number of legal sets partitioning the sample, and $K_h(0)$ for the largest common size of $h$ disjoint legal sets.
+
+\begin{theorem}\label{thm:colour}
+In both sampling models,
+\begin{equation}\label{col:result}
+ \chi=(1+o_{\Pr}(1))\frac{P}{s_*m},\qquad
+ \sup_{h\ge1}\left|\frac{K_h(0)}m-
+                \min\left(s_*,\frac{P}{hm}\right)\right|
+                    =o_{\Pr}(1).
+\end{equation}
+\end{theorem}
+
+For instance, for the lines of an affine plane with $r=3$ and $p=q^{-3/2}\log q$, the minimum number of arcs partitioning the sample is asymptotic in probability to $\log q/\sqrt{6\log\log q}$. For partitions of entire finite planes see Araujo-Pardo and Mart\'inez-Sandoval \cite{AMS}. For the chromatic number of a hypergraph formed by sampling edges see Dyer, Frieze and Greenhill \cite{DFG}. Here all constraints are fixed before sampling vertices.
+
+The lower bound on $\chi$ follows from the maximum. For the upper bound we first count balanced colourings, allowing an error in the log second moment which is small compared with $P$ but can diverge. Concentration then leaves a small set of uncoloured vertices. The estimate needed to finish that set must hold simultaneously for every possible remainder.
+
+\subsection{An entropy bound for a growing alphabet}
+
+We give a version of the exposure estimate that will also count possible extensions of a core. Use at most $N^{o(1)}$ letters with fixed populations $n_a$ of total $K\le mN^{o(1)}$. Forbid any permutation-invariant collection $\mathcal W$ of words of length $r$ on each block, with the same rule on all blocks. Constant words are optional. Impose also an upper bound $L_0=N^{o(1)}$ on total occupancy of each block. Put
+\[
+ Q(n)=\frac{Du^{r-1}}{r!}\sum_{\omega\in\mathcal W}
+                                \prod_{j=1}^r n_{\omega_j}.
+\]
+\begin{lemma}\label{lem:colentropy}
+Suppose throughout the box $0\le n'_a\le n_a$ each decrease of one positive count by one changes $Q$ by at most $o(\log N)$, uniformly. The number $W(n)$ of legal labelled sets of these populations satisfies, for some $\alpha>0$,
+\begin{equation}\label{col:word}
+       \log W(n)\le K\log N-\sum_a\log(n_a!)-Q(n)+O(mN^{-\alpha}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Maximize the excess over the main terms in \eqref{col:word} in the integer box as in Proposition~\ref{exp:pairprop}, and use $K,n$ for the maximizing layer during this proof. Put $\lambda=mu$ and $\kappa=\zeta/(4(r-1))$ as in Section~\ref{sec:exposure}. For $K<mN^{-\kappa}$ use $Q(n)\le Du^{r-1}K^r/r!$ and the trivial count. Otherwise deletion of any fixed number $b$ of specified points with letter counts $b_a$ costs at most $N^{-b+o(1)}\prod_a(n_a)_{b_a}$ in the ratio of the smaller layer to the maximizing one. The box and occupancy cap are preserved. Summing over letters, and using the last-prefix argument for one deletion, gives \eqref{exp:sparse}. The entropy calculation \eqref{exp:entropy} uses the full letter distribution with Stirling error $N^{o(1)}$.
+
+We specify the uniformity checks for the divergence term. In \eqref{exp:moments} the same-block term in the second moment now costs at most $L_0^{O(r)}$ times a first moment, and all factors $(K/m)^b$ for bounded positive $b$ are at most $N^{o(1)}$. The factorial proof of \eqref{exp:local} and the atom bound are unaffected. The norm bound for $Y_i$ in the proof of \eqref{exp:matrix} becomes $O_r(B(1+L_0)^r)$, and converting witness indicators to counts in \eqref{exp:conditional} costs at most $(1+L_0)^r$. Thus each coefficient of the recursion for $E_l$ there gains at most $N^{o(1)}$, including the factor $K/m$. The fixed polynomial savings in that proof persist, taking the small exponent $\varepsilon$ there strictly inside its stated range.
+
+For a prefix word of length $l$, count increasing exposure times in a block with exactly these letters in order. The weight lies between zero and $w_{l,F}(i)$. The replacement estimates \eqref{exp:variance}--\eqref{exp:replace} apply with this weight, using the total unlabelled second moment. In the recursion, appending one required letter multiplies the shorter count by the indicator of that letter in the block at the new step. The bad-history increments are bounded by the terminal unlabelled counts as for \eqref{exp:recursion}. Thus the expected sum of these weights is
+\[
+ T\binom il u^l\prod_{j=1}^l(n_{\omega_j}/K)
+                       +O(T\lambda^l N^{-\alpha}) .
+\]
+The errors still sum with polynomial saving since $K\ge mN^{-\kappa}\ge N^\kappa$ and $K/m\le N^{o(1)}$. Using the last two letters for the ordered candidates in \eqref{exp:weighted} gives the term $Tu^r\binom Kr\prod_j(n_{\omega_j}/K)$ per forbidden word up to $O(mN^{-\alpha})$. When there are exactly $r-2$ old points in the block, the ordered word is unique. Blocks with more old points and diagonal pairs have the errors of \eqref{exp:inclusion} multiplied by at most $(1+L_0)^{O(r)}$, still with polynomial savings. Distinct candidates have at most one common block. Summing over $N^{o(1)}$ words and replacing $\binom Kr$ by $K^r/r!$ proves the required divergence bound and the lemma.
+\end{proof}
+
+\subsection{Balanced colourings with a small exceptional set}
+
+Take an integral $P$ and a number $b$ of colours such that $P/(bm)$ lies in a fixed compact subinterval of $(0,s_*)$. Write $k_i$ for the equitable class sizes, each $\lfloor P/b\rfloor$ or $\lceil P/b\rceil$, in a fixed order, with sum $P$. In particular $\log b=d+o(d)$. Let $Z$ count ordered legal partitions of a uniform $P$-sample with those sizes.
+
+\begin{lemma}\label{lem:colbalanced}
+For some constant $c>0$, with probability at least $1-\exp(-N^{c})$ one can colour all but $Pe^{-cd}$ sampled sites with $b$ colours, each used at most $\lceil P/b\rceil$ times.
+\end{lemma}
+
+\begin{proof}
+First we have
+\begin{equation}\label{col:mean}
+ \log\mathbb EZ\ge\log\frac{P!}{\prod_i k_i!}-\sum_i E(k_i)
+                                           -O(mN^{-\alpha}).
+\end{equation}
+Assign each of the $N$ vertices independently and uniformly to one of $b$ domains. With probability $1-o(1)$ every domain size $N_i$ equals $(N/b)(1+O(N^{-\nu}))$ and every block meets every domain in $(B/b)(1+O(N^{-\nu}))$ points, by binomial tails for a sufficiently small fixed $\nu>0$.
+
+Within domain $i$, the scan of Section~\ref{sec:scan} gives at least
+$\exp(k_i\log N_i-\log(k_i!)-E(k_i)-O(mN^{-\alpha}))$
+legal $k_i$-sets. To check this use $N_i$ sites, the same degree $D$, and the maximum restricted block size $B'_i$. The hypotheses \eqref{scan:scales} hold with $W=k_i(1+2N^{-\gamma'/4})$, intensity $W/N_i$, $\lambda=B'_i W/N_i$ and a sufficiently small fixed $\gamma'>0$. Indeed $B'_i/N_i=u(1+O(N^{-\nu}))$, $k_i\asymp m$ and both $B'_i,D$ grow polynomially. The moment and retirement bounds use only the maximum size, linearity and $D\lambda^{r-1}=O(d)=o(\log N_i)$. In \eqref{scan:entropy} the sum of forbidden weights is at most $T(B'_i W/N_i)^r/r!=E(k_i)+O(mN^{-\alpha})$. Thus the trimming argument is unchanged. Each ordered collection of disjoint sets of sizes $k_i$ is assigned to its designated domains with probability $b^{-P}$. Multiply the within-domain counts, take expectations, and multiply by $b^P$. Division by $\binom NP$ gives \eqref{col:mean}, absorbing $O(P^2/N)$ and all subpolynomial factors by reducing $\alpha$.
+
+For two such colourings let $z_{ij}$ be their common cell sizes. Apply Lemma~\ref{lem:colentropy} to the letters $(i,j)$, forbidding a word when either all first indices or all second indices agree. The occupancy cap $b(r-1)$ is automatic. The cost is
+\[
+          2\sum_i E(k_i)-\sum_{ij}E(z_{ij}),
+\]
+by inclusion-exclusion. The one-deletion bound throughout the box is $O(d)$ since both row and column sizes are $O(m)$. Each ordered pair colours all $P$ vertices of its union. By \eqref{col:mean} and division of the pair count by $\binom NP$,
+\begin{equation}\label{col:table}
+ \frac{\mathbb E Z^2}{(\mathbb E Z)^2}
+ \le e^{O(mN^{-\alpha})}
+       \sum_z\frac{\prod_i(k_i!)^2}{P!\prod_{ij} z_{ij}!}
+                                               e^{\sum_{ij}E(z_{ij})},
+\end{equation}
+where the sum is over tables with both margins $(k_i)$. Put $a_{ij}=k_i k_j/P$. By Stirling the logarithm of the factorial ratio is
+$-\sum_{ij}(z_{ij}\log(z_{ij}/a_{ij})-z_{ij}+a_{ij})+O(b^2\log N)$.
+Choose a fixed small $\eta>0$ so $E(k_i)/k_i\le(1-3\eta)d$. For $z_{ij}\ge k_i e^{-\eta d}$ the logarithm $\log(z_{ij}/a_{ij})$ is at least $(1-\eta-o(1))d$, so that cell's divergence pays for $E(z_{ij})$. On all other cells together the cost is at most $Pd e^{-(r-1)\eta d}$. There are at most $(P+1)^{b^2}$ tables. Consequently $\Pr(Z>0)\ge\exp(-Pe^{-c_0d})$ for some $c_0>0$ by Cauchy--Schwarz.
+
+Let $Y$ be the fewest vertices one must omit to obtain a colouring with the stated caps. It changes by at most one under a swap. In an ordered sample without replacement, couple continuations after two possible next draws by transposing those draws. The exposure martingale thus has increments bounded by one, giving either tail at distance $t$ at most $\exp(-t^2/(2P))$. The lower bound on $\Pr(Y=0)$ forces $\mathbb EY\le\sqrt2 Pe^{-c_0d/2}$. Apply the upper tail and decrease $c$ to obtain the assertion, using $P\ge N^{2\kappa}$ and $d=o(\log N)$.
+\end{proof}
+
+\subsection{Colouring arbitrary remainders}
+
+Write $R$ for a uniform $P$-sample. For $S\subseteq R$ put
+$X_j(S)=\sum_F\binom{|F\cap S|}j$, the number of $j$-sets on blocks for $j\ge2$. Let $p=P/N$ as before.
+\begin{lemma}\label{lem:colsmall}
+There are constants $C,\theta>0$ such that with probability tending to one every nonempty $S\subseteq R$ satisfies
+\begin{equation}\label{col:small}
+   X_r(S)\le C |S|\left(1+D(Bp)^{r-1}(|S|/P)^\theta\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove the analogous bounds for $2\le j\le r$ successively with decreasing positive exponents $\theta_j$ and $r-1$ replaced by $j-1$. We have $Bp=D^{-1/(r-1)}e^d\le N^{-c_1}$ and $pBD\ge N^{c_1}$ for some $c_1>0$. With high probability every block meets $R$ in at most a fixed $L_0$, by the bound $T(Bp)^{L_0}$ on the probability that some block has at least $L_0$ sampled vertices. Take $L_0$ sufficiently large.
+
+\paragraph{The initial pair estimate.}
+Let $A$ denote the incidence matrix, $\Delta=D(B-1)$ and $H=AA^\top-DI-(\Delta/N)\mathbf1\mathbf1^\top$. Off the diagonal, $AA^\top$ is the adjacency matrix of collinear pairs by linearity. The entries of $H$ have absolute value at most one, each squared row norm is at most $2DB$, and $\|H\|\le DB N^{-c_2}$ for some $c_2>0$ by \eqref{exp:gap} and polynomial growth of $B$.
+
+For any fixed bipartition of the ground set into $U,V$, with probability tending to one,
+\[
+           \|H_{U\cap R,V\cap R}\|
+             =O\big(p\|H\|+\sqrt{pDB\log N}\big).
+\]
+The failure bound is uniform in the chosen bipartition. To see this, first use independent sampling. For a matrix $B_0$ with squared column norms at most $L_1$, restricting its columns at rate $p$ gives squared norm at most $2p\|B_0\|^2+56L_1\log N$ except with probability $O(N^{-10})$. Apply the trace argument for \eqref{exp:predictable} to the independent sampled column outer products. Apply this bound first to the columns in $V$ of $H_{U,V}$. The resulting squared row norms are simultaneously $O(pDB)$ with the same failure order by scalar binomial-type tails for independent summands in $[0,1]$. Apply the column bound to the transpose, conditionally and independently sampling the rows in $U$. This proves the displayed estimate, also after conditioning on total size $P$.
+
+For such a restriction the number of adjacent pairs of any $S\subseteq R$ crossing the bipartition is at most $C|S|pDB(|S|/P+N^{-c_3})$ for some $c_3>0$, by testing the two indicators. To pass to all internal pairs, take an independent fair bipartition. Given $R$ choose any offending $S$ for four times this bound on $X_2$. At least one quarter of its pairs cross with conditional probability at least $1/3$, by expectation. Hence the probability that an offending set exists is at most three times the failure probability for the crossing bound. This proves the claim at $j=2$ with $\theta_2$ sufficiently small, since $|S|/P\ge1/N$.
+
+\paragraph{Growing the witnesses.}
+Fix $j\ge3$ and assume the preceding bound for $j-1$. Put $s=|S|$, $u_s=s/P$ and $A_j(s)=1+D(Bp)^{j-1}u_s^{\theta_j}$, with $0<\theta_j<\theta_{j-1}$. For any $U\subseteq S$ define the link count of $x\notin U$ by
+\[
+                    L_U(x)=\sum_{F\ni x}\binom{|F\cap U|}{j-1}.
+\]
+Under the preceding bound for $U$,
+\[
+ \frac{p B X_{j-1}(U)}{s A_j(s)}
+ \le C'\frac{Bp+D(Bp)^{j-1}u_s^{\theta_{j-1}}}{A_j(s)}
+ \le C'' u_s^\sigma
+\]
+for $\sigma=\min(c_1,\theta_{j-1}-\theta_j)>0$. Choose $0<\xi<1/4$ so that $(1-\xi)(1+\sigma)>1$.
+
+Suppose some $S$ has minimum $j$-degree exceeding $K A_j(s)$ for a sufficiently large fixed $K$, meaning that every point lies in more than this many $j$-sets counted in $X_j(S)$. Under the block occupancy cap, for any one point these sets supply at least $K A_j(s)/C_1$ disjoint $(j-1)$-sets after removal of that point. Indeed use one per incident block, with $C_1$ depending only on $L_0,j$. Select a seed $U$ in $S$ at independent rate $\xi/8$. For each vertex, the number of these disjoint witnesses contained in $U$ dominates a binomial count with the indicated number of trials rounded down and probability $(\xi/8)^{j-1}$. The containment estimate applies whether or not the vertex itself was drawn. Thus for some fixed $b_0>0$ depending on $\xi,j,L_0$, the expected number failing the threshold $b_0 K A_j(s)$ on their witness count is at most $\xi s/8$ by increasing $K$. Some seed together with all failing vertices has size at most $\xi s$. Enlarge the seed to this union. Every vertex of $S$ outside it now has $L_U(x)\ge b_0 K A_j(s)$.
+
+Expose $R$ as $P$ ordered distinct points. For fixed indices of $S$ and $U$, expose $U$ first. Unless its induction bound fails, the fraction of the population available for all the remaining points of $S$ is at most
+\[
+         \frac{B X_{j-1}(U)}{(N-|U|)b_0 K A_j(s)}
+                   \le (C_2/K) u_s^{1+\sigma},
+\]
+since $\sum_{x\notin U}L_U(x)\le B X_{j-1}(U)$. We only require the bound on $U$ here, without conditioning on the rest of the sample. Sampling without replacement gives an upper bound by the power $s-|U|$ of this fraction. A union bound over the index sets costs at most
+\[
+ \sum_{s=1}^P\left[
+    2e(C_2/K)^{1-\xi}u_s^{(1-\xi)(1+\sigma)-1}
+                 \right]^s=o(1).
+\]
+Choose $K$ so the constant is below $1/2$, and use convergence for each fixed $s$ and geometric domination. Finally if $X_j(S)>KsA_j(s)$, iteratively deleting vertices of degree at most $K A_j(s)$ would leave a nonempty set of minimum degree above this threshold. Its own size threshold is no larger. This proves the induction and the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colour}]
+First use the fixed-size model. Write $b_*=P/(s_*m)$. The maximum-size estimate gives $\chi\ge(1-o_{\Pr}(1))b_*$. Take $b=\lceil(1+\epsilon)b_*\rceil$ in Lemma~\ref{lem:colbalanced}. We show that the exceptional set of size at most $Pe^{-cd}$ needs only $o(b_*)$ additional colours.
+
+By \eqref{col:small}, in any remainder of size $s$ at least half the vertices have degree at most $2r C(1+D(Bp)^{r-1}(s/P)^\theta)$. Colour that half, reserving a fresh palette each time. A hypergraph of maximum degree $D'$ with edges of size $r$ is colourable with $O_r((1+D')^{1/(r-1)})$ colours by the symmetric Lov\'asz local lemma. Under independent uniform colours each monochromatic edge event has probability $b^{1-r}$ for $b$ colours and depends on at most $rD'$ others. Stop this halving when $D(Bp)^{r-1}(s/P)^\theta\le1$. At that point every induced subhypergraph has bounded average degree, so a bounded number of colours suffices by deletion and reverse greedy colouring. The earlier palettes cost in total
+\[
+             O_r\big(e^d e^{-c\theta d/(r-1)}\big)=o(b_*),
+\]
+by geometric summation and $D(Bp)^{r-1}=e^{(r-1)d}$. Let $\epsilon\downarrow0$.
+
+For the disjoint sets the upper bound follows from $M$ and size. For each deterministic $h$ with $P/(hm)$ tending to a finite positive value use
+$b=\lceil(1+\epsilon)\max(h,b_*)\rceil$ in Lemma~\ref{lem:colbalanced}. At most $o(b)$ classes have size below $(1-\epsilon)P/b$, by the cap and total deficit. Trim $h$ of the others to the same size. Let $\epsilon$ tend to zero. Monotonicity in $h$ gives uniform convergence: use a fixed fine mesh of $P/(hm)$ from a small positive constant to $2s_*$ with integer rounding of $h$, then use the size bound below the mesh and the maximum bound above it. Finally sandwich the independent sample between uniform samples of sizes $\lfloor P(1-P^{-1/4})\rfloor$ and $\lceil P(1+P^{-1/4})\rceil$ in the same random ordering with probability tending to one. Both quantities are monotone under inclusion and the normalizations change by relative $o(1)$, proving \eqref{col:result}.
+\end{proof}

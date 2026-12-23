@@ -1,0 +1,211 @@
+\section{The two sampling ranges and sharpness}
+
+\subsection{A loss estimate at every site}
+For use when $d$ is large, we first convert Theorem~\ref{tr:partial}
+to a weaker bound at every point.
+
+\begin{lemma}\label{tr:point}
+If $\rho\le R$, there is a partial $b$-colouring of $R_p$ with
+\[
+   \Pr(x\text{ omitted}\mid x\in R_p)\le C_{\epsilon,R}
+                         (\log d)/d
+\]
+for every vertex, with $b$ as in Theorem~\ref{tr:partial}.
+\end{lemma}
+\begin{proof}
+By the separation argument used in Theorem~\ref{tr:partial},
+it suffices for each choice of nonnegative weights $w_x$ to
+bound the expected omitted weight by
+$O_{\epsilon,R}(p(\log d)/d)\sum_x w_x$. Omit zero weights.
+Partition the logarithmic weight axis periodically into intervals
+of length $d$ separated by gaps of length $4\log d$. A uniform
+shift shows that one can discard the gaps at a cost at most
+$4p(\log d)/d$ times the total weight in expectation.
+Use Theorem~\ref{tr:partial} independently in each interval,
+permuting the common palette uniformly and independently.
+Within intervals the losses cost at most $pe^d N^{-c}\sum_x w_x$.
+A triple meeting two or three retained intervals is monochromatic
+with probability at most $Cp^3/b^2$, using the pair bound if two
+sites are in one interval. Delete a lightest site of each such
+monochromatic triple. Its weight is at most $d^{-4}$ times that
+of the heaviest. Charging to the latter costs at most
+$CDp^3 b^{-2} d^{-4}\sum_x w_x=O_R(pd^{-3})\sum_x w_x$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{tr:main}]
+It suffices to work on a subsequence with $\rho\to\rho_0$,
+taking a fixed $R>\rho_0$ at most one if $\rho_0<1$ and $R=1$
+otherwise. In both ranges below combine $t$ independent layers
+with disjoint palettes at rate $q=1-(1-p)^{1/t}$. Then
+$d'=\log(q\sqrt D)=d-\log t+o(1)\sim d$, so the layer hypotheses
+hold. For fixed $\epsilon>0$, the primary palettes together cost
+\[
+  t\lceil(1+\epsilon)\sqrt R B(d')\rceil
+          =((1+\epsilon)\sqrt R+o(1))B(d)
+\]
+since $tq\sim p$ and $\log t=o(d)$.
+
+For $d\le(\log\log N)^2$ take $t=\lceil d^2\rceil$ and apply
+Theorem~\ref{cp:abstract} with $r=3$. Here $p\Delta_2\le p\ell\le N^{-\zeta/2}$,
+$p$ is polynomially small, $t\log A=o(\log N)$, and
+Theorem~\ref{tr:partial} at rate $q$ supplies \eqref{cp:loss}.
+The remaining cost $O((A/t)^{1/2})$ is $o(B(d))$.
+
+For $d>(\log\log N)^2$ take $t=\lceil d^6\log N\rceil$ and
+apply Lemma~\ref{tr:point} independently to the layers, with
+conditional loss $\delta=O_{\epsilon,R}((\log d)/d)$.
+Keep the first available colour of every site that receives
+one. Every remaining site belongs to some layer omission set
+$O_i$. For a fixed centre choose an ordering of each pair in
+its link. Count witnesses consisting of a pair $(x,y)$ and
+indices $(i,j)$ with $x\in O_i$, $y\in O_j$. The expected
+number with $i\ne j$ is at most $D(tq\delta)^2$ by independence.
+
+With high probability, simultaneously at all centres, the number
+of witnesses with $i=j$ and the number using any given index
+in either place are each at most $C A/t$. To see this, replace
+omissions by full layer memberships. Each of the two counts has
+mean at most $2Dtq^2=O(A/t)$. All sites belong to at most a
+fixed $l$ layers with high probability, by $N(tq)^l=o(1)$ for
+large fixed $l$. For each link and each site the number
+of its link neighbours in the union sample is bounded by a fixed
+constant with high probability, simultaneously: the probability
+of at least $m$ neighbours is at most $(p\ell)^m/m!$, so take
+$m>8/\zeta$. Thus any list of $k$ distinct witnesses contains
+at least $c k$ witnesses with disjoint sites, by greedy selection,
+since any site participates in at most $ml^2$ witnesses.
+For either full count above, the unconditional expected number
+of unordered families of $j$ site-disjoint witnesses is at most
+$(2Dtq^2)^j/j!$, by independence on distinct sites. With $j$ a
+sufficiently large constant times $A/t$ this is at most $2^{-j}$.
+Use $A/t\gg\log(Nt)$ and increase $C$ to prove the claim.
+
+For distinct indices let $W$ be the largest number of witnesses
+one can keep using each index at most $\lceil C A/t\rceil$ times.
+Its expectation is at most $D(tq\delta)^2$. Changing one whole
+layer, including its random choices, changes $W$ by at most
+$\lceil CA/t\rceil$, by discarding witnesses using that layer.
+Bounded differences gives an upper deviation $A/d^2$ with failure
+probability $\exp(-\Omega(t/d^4))$, sufficient for all centres.
+Thus the remainder has maximum degree $O(A(\delta^2+d^{-2}))$
+with high probability. Colour it with a fresh palette of
+$O(1+\sqrt A(\delta+1/d))=o(B(d))$ colours by the symmetric
+local lemma: for $m$ uniform colours a triple is monochromatic
+with probability $m^{-2}$ and has at most three times the maximum
+degree many neighbours.
+
+Let $\epsilon\downarrow0$ and $R\to\rho_0$. This proves the
+upper bound on all subsequences. For a uniform sample use a random
+ordering and dominate its size by an independent sample at rate
+$p(1+(Np)^{-1/4})$ with high probability. The change of $d$ is
+$o(1)$.
+\end{proof}
+
+\subsection{Hosts attaining the constant}
+\begin{proof}[Proof of sharpness in Theorem~\ref{tr:main}]
+For $D=N^{1/2}$ or $D=N^{3/2}$ first choose each triple independently with
+probability
+\[
+        u=(1-N^{-1/10})D/\binom{N-1}2 .
+\]
+The maximum degree is at most $D$ with high probability by Chernoff
+and a union bound. The edge count is $(1+o_{\Pr}(1))ND/3$.
+For $D=N^{3/2}$ all pair degrees are $(2+o(1))N^{1/2}$
+simultaneously with high probability by Chernoff, so we may take
+$\ell=4N^{1/2}$. In this case keep the host unchanged, with
+$\rho\to1$ in probability. Only for $D=N^{1/2}$ remove all
+triples that share a pair with any other chosen triple.
+In the latter case the resulting host is linear, and the expected number removed is
+$O(N^4u^2)=O(D^2)=o(ND)$, so $\rho\to1$ in probability.
+
+Let $P=Np$. Before removing triples, sample the vertices independently
+of the host, in either model. With high probability the sample has
+size $(1+o(1))P$. Conditional on its sites, the expected number
+of independent sets of size $k_0=\lceil(1+\epsilon)P/B(d)\rceil$
+before removal is at most
+\[
+ \binom{|S|}{k_0}\exp\left(-u\binom{k_0}3\right)
+ \le\exp\{k_0[(1+o(1))d-((1+\epsilon)^2+o(1))d]\}=o(1)
+\]
+for fixed $\epsilon>0$, since $D(k_0/N)^2/3\sim(1+\epsilon)^2d$.
+For $D=N^{1/2}$ the expected number of removed triples in the sample
+is $O(p^3D^2)=o(P/B(d))$ since $A=N^{o(1)}$. For $D=N^{3/2}$ the count is zero. Every independent
+set in the pruned sample can be made independent before pruning
+by deleting at most this actual number of vertices. Consequently
+the largest independent set after pruning has size at most
+$(1+o_{\Pr}(1))P/B(d)$. The fractional chromatic number is at
+least sample size divided by this maximum, by summing the covering
+constraints. First take a diagonal sequence of vanishing errors
+in the two joint probability statements. By averaging over hosts,
+choose a deterministic pruned host at each $N$ satisfying the
+degree and density requirements with both conditional failure
+probabilities tending to zero. The upper bound already proved
+applies to this sequence.
+\end{proof}
+
+\subsection{Why a qualitative codegree bound can fail}\label{tr:boundary}
+
+\begin{proposition}\label{tr:failure}
+For every $g=g(N)\to\infty$ with $g=o(\log N)$, there are
+connected regular triple systems along a sequence of $N$, with
+degree $D\sim\sqrt N$, and sampling rates with
+\[
+ A=Dp^2\to\infty,\quad A=N^{o(1)},\quad
+ \Delta_2/\sqrt D\le e^{-g},\quad p\Delta_2\le e^{-g}
+\]
+such that $\chi/B(d)\to\infty$ in probability in both models.
+\end{proposition}
+\begin{proof}
+Let $N=3n$ with $n$ odd, $D_0=\lfloor\sqrt N\rfloor$, and
+take three disjoint copies of $\mathbb Z/n\mathbb Z$. Insert
+the triples
+\[
+       (x,x+i,x+2i),\qquad 0\le i<D_0,
+\]
+in the three respective copies, for every $x$. These triples
+give degree $D_0$ everywhere. Each cross pair occurs at most once
+since two is invertible. The offsets zero and one already connect
+all vertices.
+
+Put $m=\lfloor\sqrt{D_0}\exp(-2g)\rfloor=N^{1/4+o(1)}$.
+Within each copy add every triple lying in any cyclic interval
+of $m$ consecutive sites, counting each triple once. Such a
+triple has a unique first site after the cyclic gap of length
+greater than $n/2$, since $m<n/2$. Thus there are exactly
+$n\binom{m-1}2$ added triples per copy. By translation symmetry
+the common degree is $D=D_0+3\binom{m-1}2\sim\sqrt N$.
+A pair in one copy can be completed only within distance $m-1$
+of its first specified site, so $\Delta_2\le 2m$.
+
+Take
+\[
+ k=\left\lfloor\frac{\log N}{16(g+\log\log N)}\right\rfloor,
+ \qquad A=\min(k,e^g),\qquad p=\sqrt{A/D}.
+\]
+Then $k,A\to\infty$, $k=o(m)$, and $p\Delta_2\le
+2e^{-3g/2}\le e^{-g}$ eventually. For each of $\lfloor n/m\rfloor$
+disjoint intervals in the first copy, the probability of exactly
+$k$ retained sites is at least
+\[
+ (mp/k)^k(1-p)^m\ge N^{-1/8-o(1)} .
+\]
+Indeed $mp=o(1)$, $mp\ge e^{-2g}/2$ eventually and
+$\log k\le\log\log N$. Independence over the $N^{3/4+o(1)}$
+intervals gives such an interval with high probability. It
+requires at least $k/2$ colours, whereas
+$B(d)=\sqrt{2A/(3\log A)}=o(k)$. Applying the same calculation
+at rate $p(1-(Np)^{-1/4})$ and using the monotone event of
+at least $k$ sites in an interval proves the fixed-size claim.
+\end{proof}
+
+Thus no prescribed subpolynomial saving can replace the polynomial
+saving uniformly over all divergent $A=N^{o(1)}$. This does not
+identify the threshold when the growth rate of $A$ is fixed.
+
+\paragraph{Further questions.}
+The product comparison \eqref{tr:prefix} uses that exposing one
+site of a triple leaves a matrix. It would be useful to obtain
+a similar compression for longer edges without assuming that
+they arise from large blocks. Even for triples, a deterministic
+parameter giving matching upper and lower bounds for all hosts
+would need to account for the group example in the introduction.

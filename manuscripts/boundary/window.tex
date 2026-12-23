@@ -1,0 +1,870 @@
+\section{The second window and the obstruction from triples}\label{sec:window}
+
+The following refinement removes the fixed power margin from
+Theorem~\ref{thm:gibbs}. We keep $c$ in a compact subset of
+$(0,1]$ and use the pair weights $u_{xy}=1-a_{xy}$ of
+Section~\ref{sec:gibbs}. Write $\mathcal C$ for the unordered
+collinear triples of distinct grid sites and $F=L\ell$. Put
+\begin{align}
+ C_n&=\mu^3 F^2/n^2,\quad d_x=\sum_y\pi_y a_{xy},\quad
+ v_n=\sum_x\pi_x d_x^2,\nonumber\\
+ t_e&=\prod_{x\in e}\pi_x\prod_{\{x,y\}\subset e}u_{xy},
+             \qquad \tau_n=\sum_{e\in\mathcal C}t_e. \label{win:scales}
+\end{align}
+Let $Q=\mathsf Q(\pi)$ and let $Q^*$ be $\mathsf Q((\pi_x e^{d_x})_x)$
+conditioned on the support containing no member of $\mathcal C$.
+We use the same symbols for independent draws. In particular
+the second law changes both the activities and the allowed supports.
+
+\begin{theorem}\label{thm:secondwindow}
+In either model, for $W=M$ or $W=R$ separately,
+if $C_n=O(1)$ then
+\[
+ d_{\rm TV}((\mathcal I,W),(Q^*,W))=o(1).
+\]
+For a standard normal $Z$ one has
+\begin{equation}\label{win:distance}
+ d_{\rm TV}((\mathcal I,W),(Q,W))
+ =1-e^{-\tau_n}\E\min\{1,\exp(\tau_n+\sqrt{v_n}Z-v_n/2)\}+o(1).
+\end{equation}
+The same formula holds without $W$. In particular the pair law
+$Q$ has vanishing error if and only if $C_n\to0$, equivalently
+\[
+             (3Ac^2-1)L+\log L+\log\ell\longrightarrow+\infty .
+\]
+\end{theorem}
+
+Thus the fixed endpoint $c=\pi/\sqrt{18}$ belongs to the region
+of vanishing error. The distance formula uses finite lattice sums,
+so no convergence assumption on their ratios is needed. The
+correction for triples will come from a third difference of a test.
+Terms involving just two sites require a more accurate estimate
+than the uniform comparison of Section~\ref{sec:gibbs}.
+
+\subsection{Scales and transverse intersections}
+
+We have $\tau_n\asymp C_n$ and $v_n=O(C_n)$. To see this,
+use $\nu(y)=\pi_y/\mu$ and $G(x)=\sum_y\nu(y)m_x(y)$ from
+\eqref{sites:stripe}. In fact
+\[
+                    \sum_x\nu(x)G(x)^2=O(F^2).
+\]
+The part from the nonexceptional sites in that proof has maximum
+$O(F)$. The remaining part has maximum $O(F\ell)$ and its
+$\nu$-mean is bounded by $O(F\ell)$ times the exceptional mass,
+by symmetry. That mass is $O(F/L^{6/5}+F e^{-c_1L^{1/5}})=o(\ell^{-2})$.
+This proves the assertion. Use $a_{xy}\le Cp m_x(y)$ for $v_n$,
+and bound the mass of a third site by $\max\pi_y=O(\mu F/n^2)$
+in the triple sum. The rectangle of Theorem~\ref{thm:columns}
+gives the matching lower bound on triples.
+
+When $C_n\to\infty$, Theorem~\ref{thm:gibbs} proves the distance
+formula since its right side tends to one. For $\mu\le n^{2/3-\epsilon}$
+that theorem also suffices: we will use the comparison between $Q$ and $Q^*$ in the last
+subsection, which tends to
+zero when $C_n\to0$. Thus by subsequences in proving the first
+assertion it suffices to consider
+\begin{equation}\label{win:range}
+               C_n=O(1),\qquad \mu=n^{2/3+o(1)}.
+\end{equation}
+Write $q=n^{-1/3}$. We use $O_*(a)$ for $O(a L^C)$ with some
+fixed $C$, and allow $n^{o(1)}$ explicitly for larger losses.
+Thus $\mu\le q^{-2}$ eventually, $\mu/n\le q$ and
+$\max w_x=O_*(q)$. We keep $\rho_x=\Pr(x\in\mathcal I)$.
+
+Two elementary improvements are useful. For distinct $x,y$,
+\begin{equation}\label{win:det}
+ p^3\sum_{z\notin xy}m_x(z)m_y(z)\le n^{-1+o(1)},\qquad
+ p^2\sum_{z\in D}m_x(z)\le n^{-1+o(1)}
+\end{equation}
+if $D$ is any one grid line not through $x$ in the second estimate.
+For the first take dyadic heights $H\le J$ in the two pencils,
+interchanging centres if necessary. Fix the first primitive
+direction $v$ of height in $[H,2H)$. The nonzero determinant
+$\det(v,w)$ of the intersecting directions divides
+$\det(v,y-x)\ne0$, since the intersection is a lattice point.
+There are $n^{o(1)}$ choices by the divisor bound. For each,
+the choices of $w$ differ by multiples of $v$, giving
+$O(1+J/H)$ choices. The $O(H^2)$ choices of $v$ therefore
+yield at most $HJn^{o(1)}$ sites. Each costs $O(1/(nHJ))$.
+For the second bound fix the primitive direction of $D$ instead
+and take $y$ on $D$. At height $J$ in the pencil through $x$
+there are at most $(1+J)n^{o(1)}$ intersections. This proves
+\eqref{win:det}. Consequently for any two or three distinct sites
+$S_0$ not containing a collinear triple,
+\begin{equation}\label{win:local}
+ \Pr(S_0\subseteq\mathcal I)
+ =\prod_{x\in S_0}\rho_x
+       \left(\prod_{\{x,y\}\subseteq S_0}u_{xy}+O(n^{-1+o(1)})\right).
+\end{equation}
+Clear the joining lines as in Lemma~\ref{lem:pencil}.
+Each replaces the two single-site tests by the factor calculated
+in Section~\ref{sec:gibbs}. Their intersections away from anchors
+cost $O(p)$ each. Shortening other pencils and their mutual
+comparison cost \eqref{win:det}, using $f(j-1)-f(j)\le jp^2$.
+For fixed size use the relative avoidance calculation of
+Lemma~\ref{lem:background} after prescribing the anchors.
+
+\subsection{Smoothing at fixed sample size}\label{win:smoothing}
+
+We need a slightly longer range of shifts than in Section~\ref{sec:gibbs}.
+Set $T=\lceil\sqrt\mu\exp(L^{1/8})\rceil$.
+For $B=\mathcal I(S)$ we claim
+\begin{equation}\label{win:smooth}
+ \sup_{0\le j\le 4T}d_{\rm TV}((B,M),(B,M+j))=o(1).
+\end{equation}
+Use the restricted relaxed insertions of Theorem~\ref{thm:sites},
+with $t=L^{1/4}$ and free arrivals removed. Any isolate destroyed
+on insertion belongs to $\mathcal Y$ on an exceptional slope
+through the arriving anchor. Its two coordinates are bounded
+away from both ends by a fixed fraction of $n$, by the slope
+and anchor restrictions. Thus its $w_y$ is at most
+$n^{-1/3-\delta}$ for some fixed $\delta>0$ by
+\eqref{eq:single} and \eqref{eq:sidelower}. The insertion loss
+bound in that proof, using $\sum_y m_x(y)=O(n^2L)$, is now
+$O(\lambda L n^{-1/3-\delta})$. This proves the required
+improvement in independent sampling.
+
+In uniform sampling discard exchanges whose deletion changes $B$.
+For a uniform $m$-set $S$ let $a(S)$ be the fraction of these
+bad deletions among all deletions. For an $(m-1)$-set $V$ let
+$b(V)$ be the fraction of reverse additions changing $B$. They
+have common mean $b_0=O(\mu L/n)$ by the deletion count. We claim
+\[
+ \Var a(S)+\Var b(V)=O_*(1/n).
+\]
+With superpolynomially high probability at every site $z$ the
+sample has at most $L^5$ collinear partner pairs through $z$
+and $\sum_{y\in S}m_z(y)\le nL^3$. The former follows from
+the rich-line occupant tail in Lemma~\ref{lem:sitecouple}
+(or the disjoint-pair bound at $L^2$ occupants). The latter
+follows by the exponential moment bound for independent sampling,
+with summands divided by $n$ bounded by one and mean sum $O(L)$,
+then conditioning on size. The same estimates hold at size $m-1$.
+
+For two such sets differing by a swap, pass through the intersection.
+Changing one vertex changes the triple lists only at that vertex
+and its $O_*(1)$ partners in occupied triples. A deletion is bad
+if it removes an isolate or removes all triples of another
+nonisolated vertex. Thus only $O_*(1)$ deletion decisions change,
+by including also the partners in the changed lists.
+An addition is bad if it is free or creates a triple at an old
+isolate. Its free status can change only on lines through the
+swapped site and another sample point, at most $O_*(n)$ choices.
+For a changed isolate the same line sum applies. For an unchanged
+isolate a new obstruction must use the swapped site, already
+counted. Both fractions thus change by $O_*(1/n)$.
+Expose the uniform sample in order and couple two possible
+continuations by transposition. By conditional Jensen each
+expected squared martingale increment is bounded by the mean
+squared swap difference under this coupling. Both marginal
+samples are uniform, so the exceptional sets are negligible.
+Sum over $O(n)$ steps.
+
+For precision write $g'_x$ for the relaxed insertion indicator
+minus the free insertion indicator on the anchor class. Its
+vacant count at $V$, times $m/(N-m)$, differs from the mean
+$\lambda'$ of the restricted moves in mean absolute deviation
+by $O(\sqrt\lambda)$, by the same two vacant-count estimates
+as in Theorem~\ref{thm:sites} (the possible reinsertion costs
+$O(1/n)$). Hence the discarded outgoing weight differs from
+$\lambda'a(S)$ in mean absolute deviation by $O(\sqrt\lambda)$,
+averaging over the deleted point. At the incoming end sum
+$g'_x(S-x)b(S-x)$ over $x\in S$, with prefactor
+$(N-m+1)/(N-m)$ and reinsertion error $O(m/(N-m))$.
+Replacing $b(S-x)$ by $b_0$ costs in expectation at most
+\[
+        O(\lambda)\sqrt{\Var b(V)}+O(\sqrt\lambda)
+\]
+by reversing the last insertion and using the vacant-count
+estimate with $|b(V)-b_0|\le1$. Thus both retained weights
+have mean absolute deviation $O(\sqrt\lambda+\lambda n^{-1/2}L^C)$
+about $(1-b_0)\lambda'$. The bad rank weight can only decrease.
+Now \eqref{sites:shift} gives \eqref{win:smooth} since
+$T/\sqrt\lambda=o(1)$. We shall add an independent shift $U$
+equal to the sum of two independent uniforms on
+$\{0,\ldots,T-1\}$.
+
+
+\subsection{A second order expansion of conditioning}\label{win:conditioning}
+
+We give details because a bound on the probability of changing
+one more label loses a power at this scale. In this subsection
+write $P$ for expectation at $(B,M)$ and $P_x$ for expectation
+at $(B\setminus\{x\},M)$ given $x\in B$. Define
+\[
+ b_{xy}=P_x B_y-\rho_y,\qquad
+ c_{xyz}=(P_x-P)((B_y-\rho_y)(B_z-\rho_z))\quad(y\ne z).
+\]
+Here $B_i$ inside an expectation denotes the coordinate of its
+input. For later use we work with time-dependent tests $g_x$
+bounded by a constant, averaged in the integer argument by $U$,
+on $0\le t\le 10L$. Say an error is negligible if its integral
+in absolute value is $o(1)$ uniformly in the original test.
+We require the following two bounds, with
+$G_x$ the unaveraged test. The constant $C$ in the bounds may
+change:
+\begin{align}
+ \sum_x\rho_x P|G_x(B,M+j)|&\le L^C\sqrt\mu
+                           &&(j\in\mathbb Z),\label{win:ranktest}\\
+ \sum_z\rho_z P|\Delta_z\Delta_y g_x(B,M)|
+                         &\le L^C\sqrt\mu
+                           &&(x\ne y,\ z\notin\{x,y\}
+                           \text{ in the sum}).\label{win:layertest}
+\end{align}
+In \eqref{win:ranktest} and \eqref{win:layertest} we allow
+an integrable factor $1+t^{-1/2}$ on the right. We require
+\eqref{win:ranktest} also when up to two specified units are
+added to $B$, the same units for all $x$.
+
+\begin{lemma}\label{lem:winexpand}
+Under these conditions, up to a negligible error,
+\begin{align}
+ \sum_x\rho_x(P_x-P)g_x
+ ={}&\sum_{x\ne y}\rho_x b_{xy}P\Delta_y g_x\nonumber\\
+ &+\sum_x\rho_x\sum_{\{y,z\}\subseteq\G\setminus\{x\}}
+                  c_{xyz}P\Delta_y\Delta_z g_x .       \label{win:expand}
+\end{align}
+Also $\sum_{y\ne z,\ y,z\ne x}|c_{xyz}|=O_*(q^2)$ uniformly.
+For a bounded test $f$ averaged by $U$ we have the simpler bound
+\begin{equation}\label{win:one}
+ (P_x-P)f=\sum_{y\ne x} b_{xy}P\Delta_y f
+                      +O_*(q^2+1/T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We specify the intermediate laws and the errors when passing
+between them.
+
+\paragraph{Restricted samples.}
+Use the restrictions of Lemma~\ref{lem:background} with any
+subset of the lines in each pencil tested, and a fixed bounded
+number of centres. Exclude the centres, polylogarithmically many
+sites and polylogarithmically many lines through the centres.
+Use Bernoulli sampling or a uniform legal layer at size
+$m+O_*(1)$. Write $V$ for this sample. We may adjoin
+$O_*(1)$ specified sites and mask the isolation coordinates of
+the centres. A pattern may also use different such lists on
+different deterministic classes of sites, with a bounded number
+of classes. Its rank coordinate is the optimum with any one
+such list. These conventions include intermediate vectors when
+changing labels in a fixed order.
+
+For any resulting pair $(B',M')$ there is a coupling with
+$(B,M)$ such that
+\begin{equation}\label{win:stable}
+          \E |B'\triangle B|=O_*(q),\qquad
+          \E |M'-M|=O_*(1).
+\end{equation}
+Indeed the proof of \eqref{gb:stable} uses upper bounds on the
+degrees of the forbidden-pair graph, on the number of cleared
+sites and on sums over tested lines. For a partial pencil
+use zero for the untested line degrees in that graph. In the
+availability estimate only occupied tested lines are counted.
+The avoidance probability comparisons are relative with error
+$O_*(1/n)$ by the same two-difference proof. In bounding the
+isolation mean keep the new isolation pencil complete. All
+loss estimates are unchanged, with $\max w_y=O_*(q)$ and
+$\mu/n\le q$. Removing the centres costs at most their original
+isolation probabilities. For a deterministic list the last
+paragraph of Lemma~\ref{lem:background} bounds the expected
+number of changes, by summing the individual probabilities.
+The same coupling works for each list. All these estimates
+use only powers of $L$ besides the displayed scales.
+
+\paragraph{Changing a deterministic list.}
+To add one specified point, change the rank separately, then
+telescope from the old vector to the new one by single labels.
+We can take the list disjoint from the random part. If necessary
+split on its intersection with $V$, conditioning on the entire
+intersection, removing the specified occupants and clearing their
+tested lines in the random part. This gives another permitted
+restriction and the occupants can be put in the lists.
+For the change at $y$, the signed step probability times its
+conditional expectation multiplies $\Delta_y f$ with coordinate
+$y$ set to zero. The sum of the absolute step probabilities is
+$O_*(q)$ by \eqref{win:stable}. The conditional input is again
+of the stated kind with $y$ an extra masked centre. Here are the
+details. If $y$ is added and isolated, test its pencil and clear
+all lines joining it to the list. If an old isolate $y$ is
+lost, first prescribe $y$ when random and impose its old pencil
+test, clearing its lines to the old list. The line to the
+incoming site must already have one partner. It is either
+specified or a unique random occupant, on whose position we
+split. Remove all prescribed random occupants, clearing their
+lines in each tested pencil and putting them back in the
+appropriate lists. Impossible branches have zero mass. The
+intermediate labels other than $y$ use the old or new list,
+with no restriction on whether another step occurs. This also
+works for a class of labels and for reversing a list change.
+Only a bounded number of extra classes and centres is needed
+at either depth below.
+
+\paragraph{Changing a uniform layer.}
+Let $a(V)$ count legal additions at the lower layer. The upper
+law is obtained by weighting the lower layer by $a/\E a$ and
+adding uniformly, by deletion counting. Thus the difference
+of expectations is a mean of list changes plus the bias
+$\E[(a/\E a-1)f]$. In the first part split on the proposed
+site, taking the lower layer conditional on its availability.
+This just clears its site and the tested lines through it.
+The total weight is one. The bias costs $O_*(1/n)$ on bounded
+tests, since $\E(N-a)=O_*(n)$ and $\E a\ge N/2$.
+
+More explicitly, for the layer expectations $E_j$ and the
+same test $f$ evaluated on a set, the identity used here is
+\[
+ (E_{j+1}-E_j)f=
+ \sum_r\frac{\Pr_j(r\text{ available})}{E_j a}
+ E_j[f(V+r)-f(V)\mid r\text{ available}]
+ +\frac{\operatorname{Cov}_j(a,f)}{E_j a}.
+\]
+Terms of zero weight are omitted. On a single partial pencil,
+partition the nonexcluded sites into the tested groups and
+singleton groups for all remaining sites. If $l_v$ is the
+size of the group of $v$, then
+$a(V)=N'-\sum_{v\in V}l_v$ with $N'$ the nonexcluded size.
+Thus the bias is exactly
+\[
+ -\sum_v \frac{l_v\Pr_j(v\in V)}{E_j a}
+             \big(E_j[f\mid v\in V]-E_j f\big).
+\]
+Its absolute coefficient sum is $O_*(1/n)$ by the squared
+line-size bound. In particular each biased law in the outer
+expansion has at most one prescribed random occupant.
+
+For linear tests of the labels the sum of absolute errors
+from the bias over all coordinates is $O_*(q/n)$.
+Indeed $N-a$ counts unavailable sites. For a site outside the
+deterministic exclusions, unavailability is a union of
+occupancy of the site and occupancy of one of a bounded number
+of tested lines. Each tested line contains at most one point.
+Split by inclusion-exclusion into prescribed occupants, merging
+coincidences. The total absolute mass after dividing by $\E a$
+is $O_*(1/n)$ since a union of boundedly many events has
+this bound up to a fixed factor times its own probability.
+Each term compares two laws satisfying \eqref{win:stable}.
+This proves the linear estimate.
+
+\paragraph{Adding restrictions.}
+Start by excluding the centres and any individual forbidden
+sites. Then empty each specified line. Finally impose the tested
+lines one at a time, omitting those already empty.
+For a line under consideration split on its occupant list.
+An emptying compares each list with the empty list. A capacity
+test compares the lists of size at least two with the conditional
+mixture of lists of size at most one, with total comparison
+weight the probability of size at least two. The sum of these
+weights over tested lines is $O_*(1)$ by the two-site inclusion
+bound and $\sum_v m_v^2=O(n^2L)$ for each pencil. Lists of
+more than $L^2$ occupants cost less than every inverse power,
+even after summing polynomially many bounded-degree polynomial
+tests. In fixed size use successive deletion counting, with
+at least $N/2$ additions, to bound a specified $j$-set by
+$(C/n)^j$ for $j\le L^2$; in independent sampling use Harris.
+
+Given a list on the current line, the outside law has that
+line excluded and, in fixed size, the size reduced by the list
+length. It also clears tested lines from other centres through
+the list sites. For one centre there are no such additional
+restrictions. The comparisons then consist exactly of list
+changes and the layer changes above. For multiple centres we
+can drop these extra clearings at total cost $O_*(n^{-1/2})$
+in bounded tests and in the sum of absolute changes of the
+coordinate means. To verify this, the probability of a hit on
+the extra clearings before imposing them is at most
+\[
+       Cp\sum_{z\ {\rm in\ list}}\sum_{w\ {\rm other\ centre}}m_w(z),
+\]
+using only transverse lines. Common lines need be processed
+only once and a centre on the current line has no transverse
+constraint there. For an emptying, average using $O(p)$ per
+occupant and the $O(n^{3/2})$ transverse sum from
+Lemma~\ref{lem:background}. For capacity tests the weighted
+probability of a listed $z$ is $O(p^2 m_x(z))$ for a line
+through $x$, on either side of the comparison. For the small
+side this follows by multiplying the rich probability by the
+conditional $O(p)$ inclusion bound with that line tested.
+Thus the sum is $O_*(n^{-1/2})$ by the height split in
+\eqref{win:det} (even $n^{-1+o(1)}$ suffices).
+For the coordinate-mean assertion split by the full list of occupants of the
+extra tested lines. Each contains at most one occupant, so this
+prescribes only $O_*(1)$ sites and clears whole lines.
+Each conditional outcome satisfies \eqref{win:stable}, so
+the mean-vector cost is at most $O_*(q)$ times the hit bound.
+For an individual exclusion before tests there is just the
+mixture according to presence, with the same list and size
+comparisons. The initially excluded centres may throughout be
+masked, at cost $O_*(q/n)$ each for the original labels.
+
+\paragraph{The first expansion.}
+These comparisons show that for any restricted input
+$(B',M')$ and bounded test averaged by $U$,
+\begin{equation}\label{win:restricted}
+ \E f(B',M')-Pf=
+ \sum_z(\E B'_z-\rho_z)P\Delta_z f
+                 +O_*(n^{-1/2}+q^2+1/T).
+\end{equation}
+Indeed list steps have total absolute mass $O_*(q)$ and their
+conditional inputs may be replaced by $P$ using \eqref{win:stable}
+at cost $O_*(q+1/T)$ per unit mass. Rank changes cost
+$O_*(1/T)$. The same decomposition on coordinate tests identifies
+the signed masses up to the summed linear errors above. For a
+single centre there is no $n^{-1/2}$ error. In particular this
+gives \eqref{win:one}, since $P_x$ tests one full pencil and
+puts the centre back for the rank alone.
+
+\paragraph{Tracking the quadratic coefficient.}
+For the path from $P$ to $P_x$ mask $x$ throughout. Its original
+mass $\rho_x=O_*(q/n)$ can simply be charged on bounded tests.
+There are only single-centre restrictions before a label step.
+Apply \eqref{win:restricted} to the conditional input of each
+step at $y$, acting on $\Delta_y g_x$. Its total error over
+centres is
+\[
+ O_*(\mu q(n^{-1/2}+q^2+1/T))=o(1)
+\]
+even after integration. The terms for $z=x,y$ in this expansion
+cost $O_*(\mu q^2/n)$ since the corresponding coordinates are
+masked. The coefficient on a distinct unordered pair $y,z$
+is the sum over steps changing one of them of signed step
+mass times the conditional mean of the other coordinate minus
+its original mean (inside the multiplication). This is exactly
+the same calculation as telescoping the test
+$(B_y-\rho_y)(B_z-\rho_z)$. Its total absolute coefficient
+mass for fixed $x$ is $O_*(q^2)$ by \eqref{win:stable}.
+The only outstanding errors in identifying the coefficients
+are the layer biases. On linear tests they cost $O_*(q/n)$
+per centre. We detail the quadratic tests next.
+
+For any of the one-centre laws in a layer bias, including
+conditioning on a prescribed occupant, write $Y$ for its labels.
+There are nonnegative numbers $e_y$ with $\sum e_y=O_*(q)$
+such that for distinct unmasked $y,z$, writing $J_{yz}$ for
+the indicator that $yz$ contains the centre $x$ or a prescribed
+point distinct from $y,z$, and
+$K_{yz}=p^3\sum_v m_y(v)m_z(v)$,
+\begin{align}
+ |\E(Y_y-\rho_y)(Y_z-\rho_z)|
+ &\le C\rho_y\rho_z(p m_y(z)+L^C/n+J_{yz}+K_{yz})\nonumber\\
+                &\quad+C(e_y\rho_z+e_z\rho_y+e_ye_z).           \label{win:center}
+\end{align}
+Here the bias can be taken with no external list except the
+prescribed occupants, since the layer is changed with the
+current line empty. To see the bound, charge the prescribed
+sites $O(w_y)$ each in $e_y$, by the single and double pencil
+upper comparisons, ignoring prescribed sites in the tests.
+Charge $\rho_y$ for excluded sites, including points blocked
+by a prescribed occupant on a tested line. For the remaining
+sites charge $\rho_y$ times the sum of
+\[
+ p m_x(y),\qquad p^2\sum_{v\ {\rm excluded}}m_y(v),\qquad
+ p^3\sum_v m_x(v)m_y(v),\qquad
+ \sum_{v\ {\rm prescribed}} p m_y(v).
+\]
+Their weighted sum is $O_*(q)$ by the line sums in
+Lemma~\ref{lem:background}. For the upper comparison drop
+joining lines, shorten at exclusions and use the forbidden-site
+proof of Lemma~\ref{lem:pencil}. For the lower comparison clear
+joining lines and lines to the prescribed occupants, paying
+the corresponding $O(p m)$ costs, and use Harris on the
+remaining tests. The same bounds apply to single-site means.
+All displayed log costs are bounded for one centre and a
+bounded number of prescribed occupants.
+
+There are two reasons to remove the pairs with $J_{yz}=1$
+before applying the lower comparison. An occupied third point
+on $yz$ precludes joint isolation. Also, if $x\in yz$ and
+that line is tested, its capacity precludes joint inclusion
+even though the centre is absent. For either exception use
+only the upper bound and add $C\rho_y\rho_z$ for the pair.
+For each such $v$ (including $v=x$) the entire charge is at most
+\[
+ C(\max_y\rho_y)^2\sum_{D\ni v}(|D|-1)^2
+                  =O_*(q^2),
+\]
+where $D$ runs over grid lines. This also allows charging
+untested lines through the centre without deciding their status. The mutual cross term of
+the two new pencils is bounded by $K_{yz}$.
+Relative size transfer costs $O_*(1/n)$. This proves the bound
+by expanding the centred product.
+
+The sum of \eqref{win:center}, including the extra terms, is
+$O_*(\mu^2/n+\mu q+q^2)$. Each layer bias has absolute
+coefficient mass $O_*(1/n)$ in front of such laws. This proves
+the claimed $O_*(q^2)$ bound for the true $c_{xyz}$.
+For the test error multiply by $P|\Delta_y\Delta_z g_x|$
+and sum with weights $\rho_x$. In the mutual terms the
+envelope is independent of $x$, so sum first over $x$ using
+\eqref{win:ranktest} at the four shifted label inputs.
+Here we require that bound also at $B+e_y,B+e_z,B+e_y+e_z$,
+as will be checked below. The $e_y\rho_z$ terms use
+\eqref{win:layertest} in $z$ and both the collinearity charges and the $e_ye_z$ terms use
+boundedness. The resulting integrated cost is
+\[
+ O_*\big((\sqrt\mu\,\mu^2/n+\mu q\sqrt\mu+\mu q^2)/n\big)=o(1).
+\]
+
+Finally consider the separate rank changes in this outer path.
+Their sizes and the total comparison weights are $O_*(1)$.
+A shift by one changes the triangular average by a signed
+average of endpoint values with total weight $O(1/T)$.
+Replacing the input labels by $B$ costs $O_*(q/T)$ by
+\eqref{win:stable}; replacing the rank by $M$ costs
+$O_*(1/T^2)$ by the second uniform average. For a variable
+increment, bound by the sum over all possible unit positions
+before replacing inputs. By \eqref{win:ranktest} the total
+integrated cost is $O_*((\sqrt\mu+\mu q)/T+\mu/T^2)=o(1)$.
+This completes the proof.
+\end{proof}
+
+
+\subsection{Difference estimates at the second scale}
+
+Use the birth and death chain of Section~\ref{sec:gibbs} with
+activities $\lambda_x=\pi_x e^{d_x}$ and semigroup $P_t$,
+acting only on the pattern. For $0\le f\le1$ set
+$G_x=\Delta_x P_t f$, $g_x(b,w)=\E_U G_x(b,w+U)$.
+The following estimates hold uniformly for $t\le10L$.
+The pointwise-in-time proof of Lemma~\ref{lem:gbdiff} gives
+\eqref{win:ranktest}, also with any two extra units, since
+$\sum_x\rho_x\E\sum_y a_{xy}B_y=O_*(\mu q)$ and each added
+unit costs $O_*(q)$ after summation. The same proof with $z$
+as the varying index and the other units already inserted
+gives \eqref{win:layertest}. Here $\mu q\le\sqrt\mu$ and the
+weights $\lambda_x,\rho_x,\pi_x$ are uniformly comparable.
+
+We record three bounds. All sums use distinct indices and the
+absolute values of the differences are taken before expectation.
+First,
+\begin{equation}\label{win:weak}
+ \int_0^{10L}\sum_{x,y}\rho_x\rho_y
+                  P|\Delta_y g_x|\,dt\le O_*(n^{5/6}).
+\end{equation}
+Second, the integral of the same sum with a nonnegative weight
+$k_{xy}$ is $o(1)$ if $\max k_{xy}\le n^{-\delta}$ for a
+fixed $\delta>0$ and $\sum\rho_x\rho_y k_{xy}\le n^{o(1)}$.
+We justify both statements next.
+
+We detail the refinement, since for rare but strongly interacting
+pairs the mutual effect alone need not be small. Generate
+independent conflict bits of probability $a_{xy}$ between
+each pair of particles (including proposals). Accept an arrival
+if it has no conflict with a living accepted particle. This
+gives exactly the chain since new bits are fresh. Write $I_x$
+for the operation of adding an initial particle minus doing
+nothing, and $J_x$ for adding a live proposal as in the proof
+of Lemma~\ref{lem:gbdiff} minus doing nothing. Apply these
+operators before taking expectations of the terminal test.
+They commute in expectation, with fresh bits between extra
+particles. Put $E_x=I_x-e^{-t}J_x$. Conditional on all original
+data, its expected effect vanishes unless the extra particle
+has a conflict with an original initial particle or proposal:
+without such a conflict its only effect is its own survival.
+Couple the two versions with the same bits to original particles.
+The potential conflict probability is at most
+\[
+        R_x=\sum_z a_{xz}(B_z+N_z),
+\]
+where $N_z$ counts all original proposals by time $t$.
+For two insertions, absent their mutual bit, the two families
+of potential conflicts are independent given the original data.
+If one family is empty the signed effect $E_xE_y$ cancels
+after averaging its lifetime. Hence the double error is bounded
+in absolute expectation by $C\E(R_x R_y+a_{xy})$.
+For the mixed term $E_xJ_y$, condition on the initial state
+and rank. The conditional expected $E_x$ test given the entire
+original driving process has squared mean in $L^2$ at most
+$C\E\min(1,R_x)$, by boundedness. Inserting a proposal at $y$
+in this test draws all its bits, including those to the extra
+$x$ in the conditional averaging. Thus the first Bessel bound
+for $J_y$ applies to this very test. The counts used for Bessel
+are those of the live proposals, with untested bits drawn
+independently conditional on the counts, times and types.
+
+In particular, with $v=1-e^{-\min(t,1)}$ the $J_xJ_y$ terms
+cost $O(\mu/v)$ in the sum in \eqref{win:weak}, the two mixed
+terms $O_*(\mu\sqrt{\mu q/v})$, and the double errors
+$O_*(\mu^2q^2+\mu q)$. For the last bound use
+$\sum_x\rho_x R_x\le O_*(q)(|B|+\sum N_z)$ and
+$\E|B|^2=O(\mu^2)$. The mixed bound follows by Cauchy--Schwarz
+in $y$ and then $x$. Integrate above $n^{-3}$ and use boundedness
+below it. These three bounds prove \eqref{win:weak}.
+
+For the second assertion use the simpler single-error comparison
+of Lemma~\ref{lem:gbdiff}, retaining the mutual bit explicitly.
+Write $F_{xy}$ for the expected mixed live-proposal difference
+and $D_x$ for the expected terminal difference from simply
+adjoining $x$ at time $t$, conditional on the initial state.
+Then
+\[
+ F_{xy}=u_{xy}\E_b\Delta_x\Delta_y f(X_t,w)
+        -\tfrac12 a_{xy}(D_x+D_y)
+        +O(\E_b(R_x+R_y)),
+\]
+where $X_t$ is the unaltered chain. When the bit is set, only
+the earlier of the two live proposals is accepted in the absence
+of other conflicts, with either ordering equally likely. Initial
+particles have no mutual test, so their mixed difference is
+$e^{-2t}$ times the terminal mixed difference up to the same
+error. Divide by $u_{xy}$, bounded away from zero. The $F_{xy}$
+term costs $O((\sum\rho_x\rho_y k_{xy}^2)^{1/2}/v)$ by Bessel.
+For $D_x$ use the first proposal bound, giving
+$\sum_x\rho_x\E|D_x|=O_*(\sqrt{\mu/v}+\mu q)$.
+Its coefficient after summing in $y$ is at most
+$O_*(q)\max k_{xy}$, and the $R$ errors cost $O_*(q)n^{o(1)}$.
+Integration as above proves the second assertion.
+
+Third, suppose $k_{xyz}\ge0$, $\max k_{xyz}\le n^{-1+o(1)}$
+and $\sum\rho_x\rho_y\rho_z k_{xyz}\le n^{o(1)}$. Then
+\begin{equation}\label{win:third}
+ \int_0^{10L}\sum_{x,y,z}\rho_x\rho_y\rho_z k_{xyz}
+                    P|\Delta_z\Delta_y g_x|\,dt=o(1).
+\end{equation}
+Discard triples with two interactions larger than $n^{-1/12}$.
+Their total weight is at most
+$O_*(n^{-1+o(1)}\mu(qn^{1/12})^2)=o(1/L)$ by the row bound.
+Permute so that $a_{xy},a_{xz}\le n^{-1/12}$. With $x$ fixed
+apply the two-proposal calculation in $y,z$ starting at $B$ and
+$B+e_x$. The extra initial unit costs at most $C(a_{xy}+a_{xz})$
+in the error. Bessel followed by Cauchy--Schwarz in $x$ costs
+\[
+ O\left(\sqrt{\mu\sum_{x,y,z}\rho_x\rho_y\rho_z k_{xyz}^2}/v\right)
+                  \le n^{-1/6+o(1)}/v .
+\]
+For the mutual bit the coefficient after summing in $z$
+is at most $n^{-1+o(1)}O_*(q)$, to be multiplied by
+$O_*(\mu(\sqrt{\mu/v}+\mu q))$ by the first bound at the two
+initial states. This proves \eqref{win:third} on integration.
+
+
+\subsection{Matching the two laws}
+
+Let $P^*$ be expectation at $(Q^*,M)$ with independent coordinates.
+Write $\widetilde P,\widetilde P^*$ for the laws with $U$ added
+to the integer. For the generator $\mathcal L$ of the chain with
+activities $\lambda_x$, we claim that for $D=\widetilde P$ or
+$\widetilde P^*$, up to a negligible error,
+\begin{equation}\label{win:evolve}
+ D\mathcal L P_t f
+       =3\sum_{e\in\mathcal C}t_e D\Delta_e P_t f,\qquad
+                 \Delta_e=\prod_{x\in e}\Delta_x .
+\end{equation}
+We verify this first for the actual law. Its left side is
+\[
+       \sum_x \lambda_x P(A_x g_x)-\sum_x\rho_x P_x g_x .
+\]
+All errors below refer to the integrated estimates just proved.
+Use \eqref{win:expand} on the second term. In its linear
+coefficient replace $b_{xy}$ by $-\rho_y a_{xy}$ by
+\eqref{win:local} and \eqref{win:weak}. In its quadratic
+coefficient use
+\begin{align}
+ c_{xyz}/(\rho_y\rho_z)
+ \ \rightsquigarrow\ 
+ &a_{xy}a_{xz}u_{yz}+(a_{xy}+a_{xz})a_{yz}
+              -\mathbf1_{\{\{x,y,z\}\in\mathcal C\}}
+                            u_{xy}u_{xz}u_{yz}.            \label{win:coeff}
+\end{align}
+Indeed let $R(S)=\Pr(S\subseteq B)/\prod_{v\in S}\rho_v$.
+Expanding the centred test gives exactly
+\[
+ \frac{c_{xyz}}{\rho_y\rho_z}
+ =R(\{x,y,z\})-R(\{x,y\})-R(\{x,z\})-R(\{y,z\})+2 .
+\]
+For $u=u_{xy},v=u_{xz},w=u_{yz}$ the algebra is
+$uvw-u-v-w+2=(1-u)(1-v)w+(2-u-v)(1-w)$.
+On a collinear triple subtract the entire $uvw$, since its
+joint probability is zero. Thus the error is
+$n^{-1+o(1)}$ pointwise by \eqref{win:local} even for collinear
+indices, whose triple probability is zero. Its total weighted
+absolute mass is $O_*(1)$ by Lemma~\ref{lem:winexpand},
+$\mu q^2\le1$, the row bound and $\tau_n=O(1)$.
+Hence \eqref{win:third} applies.
+
+Expand $A_x(B)$ in its product through the quadratic term. The
+integrated cubic remainder is $O_*(\mu q^3)=o(1)$ by the
+three-site upper bound and Bonferroni's inequalities. In the
+linear term use
+\[
+ P(B_y g_x)=\rho_y\left[
+ P g_x(B+e_y,M)+\sum_{z\ne y} b_{yz}P\Delta_z g_x(B+e_y,M)
+                       +O_*(q^2+1/T)\right]
+\]
+by \eqref{win:one}. The term $z=x$ is negligible by
+$|b_{yx}|\le C\rho_x$ and $\max\rho_x=O_*(q/n)$.
+Replacing $b_{yz}$ by $-\rho_z a_{yz}$ costs at most
+$n^{-1+o(1)}\mu^3 O_*(q/\mu)=o(1)$ using the row sum.
+In the quadratic term use
+\[
+ P(B_yB_z g_x)=\rho_y\rho_z\left[
+ u_{yz}P g_x(B+e_y+e_z,M)+O_*(q+1/T)+O(n^{-1+o(1)})\right].
+\]
+This follows from \eqref{win:local} and \eqref{win:stable}
+after removing the two prescribed isolates. They impose two
+pencils and clear their joining line. These replacements cost
+$o(1)$ since $\mu q/T$ times any fixed power of $L$ tends
+to zero.
+
+We spell out the lower differences in the expansion. The
+coefficient of $P g_x$ after subtracting the death term is
+$\lambda_x(1-\sum_y\rho_y a_{xy}+O_*(q^2))-\rho_x
+=O_*(\rho_x q^2)$ by \eqref{sites:means}. Its sum against
+the tests is negligible by \eqref{win:ranktest}.
+The leading $-\rho_x\rho_y a_{xy}P\Delta_y g_x$ cancels
+the linear conditional term. All further first differences
+have coefficients bounded, after division by $\rho_x\rho_y$,
+by a constant times
+\[
+ O_*(q)a_{xy}+\sum_z\rho_z a_{xz}a_{zy}.
+\]
+Indeed these are the terms from changing the activity,
+from keeping one difference in the quadratic birth term,
+and from the conditional correction in the linear birth term.
+This envelope has maximum $O_*(q)$ and total weighted mass
+$O_*(\mu q^2)$, so the second bound following \eqref{win:weak}
+applies. In the mixed differences the activity can now be
+changed back to $\rho_x$ at cost $O_*(\mu q^3)$.
+For one fixed $x$ and unordered pair $\{y,z\}$, divide by
+$\rho_x\rho_y\rho_z$ and keep only $P\Delta_y\Delta_z g_x$.
+The three birth contributions, in order, are
+\[
+ \begin{array}{ll}
+  \text{quadratic product at }x             & a_{xy}a_{xz}u_{yz},\\
+  \text{linear product at }x,\text{ conditioning at }y & a_{xy}a_{yz},\\
+  \text{linear product at }x,\text{ conditioning at }z & a_{xz}a_{yz}.
+ \end{array}
+\]
+The latter signs are positive because the linear product and
+the conditional correction each have a minus sign. These cancel exactly the first two
+terms of \eqref{win:coeff}. The last term has three choices
+of centre. Using \eqref{sites:means} gives \eqref{win:evolve}.
+
+For $Q^*$ the identity \eqref{gb:palm} holds with the extra
+indicator that addition is allowed, by shifting the defining
+mass function. In particular all factorial intensities are
+bounded by the activity products. The only contribution to
+the generator is from proposed births that complete a forbidden
+triple. For use here put
+\[
+ h_x=\sum_{\{y,z\}:\{x,y,z\}\in\mathcal C}\lambda_y\lambda_z .
+\]
+Then $\max h_x=O_*(q^2)$ by $\sum_v m_v^2=O(n^2 L)$,
+$\sum_x\lambda_x h_x=O(1)$ by the bound on $\tau_n$,
+and any line has mass $O_*(q)$.
+Counting completed pairs with multiplicities instead of
+indicating their existence costs $O_*(q)$ in total.
+Indeed two disjoint pairs cost $\sum_x\lambda_x h_x^2$.
+Pairs sharing one site require another point on the same
+line, costing at most $O_*(q)$ times the first count.
+Repeated units at a site cost $O(\max\lambda_x)$ times it
+by the factorial bounds.
+
+Apply the two insertion identities to a completed pair $y,z$
+at $x$. This supplies $\lambda_y\lambda_z u_{yz}$ and
+the birth factor at $x$ supplies $u_{xy}u_{xz}$. All background
+acceptance factors can be replaced by one at expected cost
+$O_*(q)$ per unit of triple weight, using the row bound and
+the factorial estimates. Failure of the inserted pair to be
+legal costs at most $h_y+h_z$ plus the mass on $yz$.
+Thus the resulting test is $g_x(B+e_y+e_z,M)$ under $P^*$.
+Here $B$ denotes the input vector. The term without differences
+has coefficient $O(\lambda_x h_x)$, negligible by the first
+difference estimate. Terms with just one more difference have
+normalized pair coefficient bounded by the mass on the joining
+line and total weight $O(1)$, so are negligible by the second
+bound after \eqref{win:weak}. Those bounds apply to $P^*$
+as well: they only use upper first and second factorial moments,
+which follow from the insertion identities. This leaves the
+same mixed difference as before, proving \eqref{win:evolve}.
+
+For either input law one may replace $D\Delta_e P_t f$ by
+$e^{-3t}D P_t\Delta_e f$ with uniform error $O(td)$,
+$d=\max_x\sum_y\lambda_y a_{xy}=O_*(q)$.
+Carry the three extra initial particles independently until
+death: the probability of altering an ordinary acceptance
+decision is at most $3td$, as in Lemma~\ref{lem:gbdiff}.
+There is no mutual test of initial particles. Because
+$\tau_n=O(1)$ the integrated error is negligible. At $10L$
+the two evolved laws have distance $o(1)$ by contraction
+and their common integer marginal. Integrate the backward
+equation from $t$ to $10L$, subtract and take the supremum over
+tests. The distance $D_t$ between the evolved laws satisfies
+\[
+            D_t\le o(1)+C\tau_n\int_t^{10L}e^{-3s}D_s\,ds .
+\]
+All integrated bounds were uniform over tests on each subinterval.
+The backward equation under expectation is justified by the
+finite mean population and the bounded test. Gronwall's
+inequality gives $D_0=o(1)$. Now remove $U$ by \eqref{win:smooth}.
+As at the end of Section~\ref{sec:gibbs}, the total mass under
+the comparison law is within $T$ of $\lfloor\mu\rfloor$ with
+high probability by the marginal approximation and
+Lemma~\ref{lem:precision}. This gives the claim for $R$ as well.
+
+\subsection{Computing the distance}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:secondwindow}]
+Work on any subsequence on which $C_n=O(1)$ and
+$(v_n,\tau_n)\to(v,\tau)$. Under $Q$ write
+$H=\sum_x d_x Y_x$ for $Y\sim Q$, and let $J$ count triples
+from $\mathcal C$ in its support. Then
+\[
+           (H-\E H,J)\Longrightarrow
+                   (\sqrt v Z,\Poi(\tau))
+\]
+with independent coordinates. We include details to allow
+$v=0$ or $\tau=0$.
+
+For fixed bounded real $s$ the exponential tilt by $sH$ gives
+activities $\gamma_x=\pi_x e^{s d_x}$. By \eqref{gb:palm}
+and the product expansion up to first order, in the tilted law
+\[
+ \E_s Y_x=\gamma_x(1-\sum_y\gamma_y a_{xy}+O(d_{\max}^2)),
+        \qquad d_{\max}=\max d_x=O_*(\mu/n).
+\]
+Indeed factorial moments of order two are bounded by activity
+products, the linear approximation applies to individual units,
+and the first moments differ relatively from the activities
+by $O(d_{\max})$. Thus $\E_s H-\E H=s v_n+O(\mu d_{\max}^3)$,
+uniformly on bounded intervals, with error $o(1)$. Integration
+gives $\log\E\exp(s(H-\E H))=s^2v_n/2+o(1)$.
+
+Under each such tilt $J$ has factorial moments tending to
+the powers of $\tau$. The insertion identity gives the product
+of activities and internal pair weights on prescribed distinct
+sites times $1+O_j(d_{\max})$ for any fixed $j$ sites.
+This is also valid for presence probabilities by subtracting
+repeated-unit errors of relative order $O_j(\max\gamma_x)$.
+Replacing activities by $\pi_x$ changes fixed products by
+$1+o(1)$. For disjoint triples the cost of discarding interactions
+between different triples is $o(1)$: fixing the first triple,
+a cross factor $a_{xy}$ summed over the second costs at most
+$C d_{\max}\max h_y$. The estimates on $h$ above hold also
+for smaller $\mu$. Repeated or intersecting triples have
+negligible product weight. In the factorial moment, charging
+each distinct site only once, order each connected component
+starting with two intersecting distinct triples if it is
+nontrivial. The first costs $O(1)$ and the second at most
+$O(\max h_x+\max_{\rm line}\sum_{x\ {\rm on\ line}}\gamma_x)=o(1)$.
+Further intersecting triples cost at most a constant, even
+when all three sites are old. This proves the moment claim.
+Using exponential tilts for each fixed $s$ now gives the joint
+limit: on $J=j$ the centred exponential moments converge to the
+normal moments times the limiting probability of $j$, by
+discreteness and the preceding tilt calculation.
+
+The density of $Q^*$ relative to $Q$ is proportional to
+$\exp(H-\E H)\mathbf1_{\{J=0\}}$. Its normalizing expectation
+tends to $\exp(v/2-\tau)$ by the tilt at $s=1$.
+Integrating the minimum of one and the normalized density
+gives the stated overlap. In particular it tends to one for
+$C_n\to0$, which also completes the reduction for smaller
+$\mu$ using Theorem~\ref{thm:gibbs}. The distance is bounded
+below by $1-e^{-\tau_n}+o(1)$ on bounded subsequences.
+Together with separation for $C_n\to\infty$ this proves
+necessity. Projection and the joint comparison give the
+same result with or without the optimum. Finally substitute
+Theorem~\ref{thm:iso} into $C_n$ for the logarithmic criterion.
+\end{proof}

@@ -1,0 +1,535 @@
+\section{Low-rank approximation and local overlap}\label{low:section}
+
+We now drop \eqref{exp:gap}.  Throughout this section $k\sim k_0$,
+$q=k/P$, $\lambda=ku$ and $\kappa=\zeta/(4(r-1))$.  Write
+$\langle g\rangle=T^{-1}\sum_F g(F)$ for the block average and put
+\[
+ U_g(S)=\sum_{x\in S}\frac1D\sum_{F\ni x}g(F).
+\]
+A uniform vertex followed by a uniform incident block gives the
+uniform block law.  Thus the mean contribution per vertex to $U_g$
+is $\langle g\rangle$.  We will balance the two sets in a pair
+against a small family of such tests.  The corresponding statistics
+of the intersection will determine a block-dependent overlap
+profile.
+
+\subsection{A net of block profiles}
+
+Let $\tau=\kappa/10$ and let $\Pi$ be the orthogonal projection onto
+the sum of the eigenspaces of $AA^\top$ with eigenvalues at least
+$DBN^{-\tau}$.  It fixes constants.  Its rank $R_0$ and its
+diagonal satisfy
+\begin{equation}\label{low:rank}
+ R_0\le\frac{4N^{1+2\tau}}{DB}\le kN^{-10\tau},\qquad
+ \max_x\Pi_{xx}\le\frac{4N^{2\tau}}{DB}.
+\end{equation}
+Indeed, $AA^\top-DI$ is a symmetric zero-diagonal matrix with
+entries in $\{0,1\}$ and row sum $D(B-1)$.  Each diagonal entry of
+its square is $D(B-1)$, while on the image of $\Pi$ the square
+has eigenvalues at least $(DBN^{-\tau}/2)^2$.  Comparing diagonals
+and traces proves the bounds, using $kDB/N=D\lambda\ge N^{2\kappa}$
+from \eqref{sing:scales}.
+
+In the linear space $\{A^\top\Pi z/u:z\in\mathbb R^N\}$, take
+an internal $N^{-5}$-net $\mathcal N$ of the closed ball of radius
+$N^3$ in the supremum norm.  It covers $A^\top\Pi z/u$ for every
+subprobability vector $z$, since each coordinate is bounded by
+$\sqrt B/u$.  A maximal separated set and the volume bound for
+disjoint balls of radius $N^{-5}/2$ give
+\begin{equation}\label{low:net}
+                    \log|\mathcal N|=O(R_0L).
+\end{equation}
+Write $[a]_0^b=\min(b,\max(0,a))$.  Allow $\rho=k/K$ for all
+integers $k/2\le K\le 2k$.  The candidate profiles are
+$\theta=[g_0]_0^\rho/\rho$, with $g_0\in\mathcal N$.  For each
+profile define
+\begin{equation}\label{low:masks}
+\begin{aligned}
+ \gamma&=1/32,\qquad \omega=e^{-\gamma d},\\
+ H&=\{F:1-\theta(F)\le\omega^4\},\qquad
+ H'=\{F:1-\theta(F)\le\omega\},\\
+ \alpha_H&=\langle\mathbf 1_{H'}\rangle,\qquad
+ V_H=\left\{x:\frac1D\#\{F\ni x:F\notin H'\}\le\omega\right\}.
+\end{aligned}
+\end{equation}
+The pair $(H,H')$ will be called a mask.  We keep the profile as
+part of its index even when two profiles give the same $H$.
+
+Choose $0<\beta_0<\min(\tau,\alpha_0/4)$, where $\alpha_0$ is
+a common exponent in \eqref{sing:entropy} and \eqref{eq:single}.
+Choose
+$0<\varepsilon<\min(\tau,\beta_0)/(1000r)$.
+Form a family $\mathcal G$ of block tests taking values in $[0,1]$.
+Include the following functions for every allowed $\rho,\theta$,
+$f,g\in\mathcal N$ and $b\in\{\rho,\rho\theta,\rho(1-\theta)\}$,
+\begin{equation}\label{low:tests}
+\begin{gathered}
+ 1,\qquad \theta^h\ (0\le h\le r),\qquad
+ \mathbf 1_{H'},\qquad
+ \frac{-\log(1-q(2-\theta))}{4q},\\
+ \mathbf 1_{f>b},\qquad \min(1,|f-b|),\qquad
+ \frac{[f-4]_0^{N^\varepsilon}}{N^\varepsilon},\qquad
+ \frac{[f]_0^4[g]_0^4}{16}.
+\end{gathered}
+\end{equation}
+Here $h$ is integral, and the logarithmic test lies in $[0,1]$ for
+large $N$ since $q=o(1)$.  We have $\log|\mathcal G|=O(R_0L)$.
+All choices above precede sampling and the choice of a pair.
+
+Call a $k$-set $X$ balanced if
+$|U_g(X)-k\langle g\rangle|\le kN^{-\beta_0}$ for every
+$g\in\mathcal G$.  Let $\mathcal B_k$ denote the balanced legal
+$k$-sets.  If $\mathcal F_k$ is the full legal layer, then
+\begin{equation}\label{low:balanced}
+ \frac{|\mathcal F_k\setminus\mathcal B_k|}{|\mathcal F_k|}
+      \le \exp(-\Omega(kN^{-2\beta_0})).
+\end{equation}
+To prove this, fix one test and one direction of deviation.  Take
+all subsets of legal $k$-sets exhibiting this deviation, and write
+$\mathcal D_j$ for the resulting $j$th layer.  If the family is
+nonempty, maximise
+\[
+ \log|\mathcal D_j|-j\log(N/k)+Jdj,\qquad 0\le j\le k ,
+\]
+where $J$ is a sufficiently large fixed constant.  If $j\le k/2$
+at the maximum, the bound $\binom Nj\le(eN/j)^j$ gives
+$\log|\mathcal D_k|\le k\log(N/k)+O(k)-Jdk/2$, sufficient by
+\eqref{eq:single}.  Otherwise, for a uniform set of the maximising
+size $j$, deletion of $h$ specified vertices gives inclusion
+probability at most $(ke^{Jd}/N)^h$.  Counting ordered prefixes
+as in Section~\ref{sec:exposure}, the expected maximum last atom is
+at most $ke^{Jd}/(Nj)$.  Lemma~\ref{lem:single} applies since
+$e^{Jd}=N^{o(1)}$.  With $J_0$ the divergence of the first vertex
+from the uniform law, it gives
+\[
+ \log|\mathcal D_j|\le j\log(N/j)+j-jA_j-jJ_0+O(kN^{-\alpha_0}).
+\]
+As $j\log(k/j)\le k-j$ and $kA_k-jA_j\le rA_k(k-j)$,
+maximality and \eqref{eq:single} yield
+\[
+ \log\frac{|\mathcal D_k|}{|\mathcal F_k|}
+ \le -(Jd-rA_k)(k-j)-jJ_0+O(kN^{-\alpha_0}).
+\]
+Take $Jd-rA_k\ge d$.  If $k-j\ge kN^{-\beta_0}/2$, the first
+term suffices.  Otherwise every set of the maximising layer has
+deviation from $j\langle g\rangle$ of the prescribed sign and
+magnitude at least $kN^{-\beta_0}/2$, by extending it to a witness
+at size $k$.  The test on a uniform first vertex thus differs in
+mean from the uniform ground-set law by at least $N^{-\beta_0}/2$.
+Pinsker's inequality gives $J_0\ge N^{-2\beta_0}/2$.  The union
+bound over tests and signs proves \eqref{low:balanced} by
+\eqref{low:rank}.
+
+Partition all sets of at most $k$ vertices into at most
+$\exp(kN^{-4\tau})$ cells, each of constant cardinality of the
+individual sets, so that within any cell
+\begin{equation}\label{low:cell}
+        |U_g(C)-U_g(C')|\le 2kN^{-\tau}
+                  \qquad(g\in\mathcal G).
+\end{equation}
+Indeed, for a nonempty $C$ draw an ordered sample of
+$\lceil kN^{-5\tau}\rceil$ vertices uniformly with replacement
+from $C$.  Multiply each empirical test mean by $|C|$.
+Hoeffding's inequality and the union bound over $\mathcal G$
+give simultaneous errors at most $kN^{-\tau}$ with positive
+probability, since $kN^{-7\tau}\gg R_0 L$.  Assign to each $C$
+its size and one such sample.  The logarithm of the number of
+codes is $O(kN^{-5\tau}L)$, and the empty set gets its own code.
+
+\subsection{The maximising layer and its profile}
+
+Fix any nonempty subfamily of ordered pairs $X,Y\in\mathcal B_k$
+with intersections $C=X\cap Y$ in one cell, and write $W_0$ for
+its size.  Each pair has private colours $U=X\setminus Y$,
+$V=Y\setminus X$, shared colour $C$, and union size
+$K_0=2k-|C|$.  We may impose extra deterministic restrictions on
+the original pairs.  Take the downward closure by deleting vertices
+while preserving every surviving colour.  Count distinct resulting
+triples once each, layer by layer according to their three colour
+counts.  Choose a layer maximising
+$\log W-K\log(N/k)+JdK$, where $W$ and $K$ denote the number of
+triples and the union size in that layer.  Here $J$ may be any
+sufficiently large fixed number.  With $t=K_0-K$,
+\begin{equation}\label{low:price}
+ \log W_0-K_0\log(N/k)
+       \le \log W-K\log(N/k)-Jdt .
+\end{equation}
+If $K<k/2$, use $W\le\binom NK3^K$ and $t\ge k/2$ to obtain
+$\log(W_0p^{K_0})\le-kd$ for large enough $J$, since
+$\log(P/k)\sim d$.  We henceforth assume $K\ge k/2$.
+
+Sample a triple uniformly in this layer and order it uniformly.
+Use the notation of Section~\ref{sec:exposure} for the surviving
+colours, including $X=U\cup C$ and $Y=V\cup C$.  As before,
+deletion gives the two bounds \eqref{exp:sparse}, now with upper
+bounds $(3ke^{Jd}/N)^h$ and $3ke^{Jd}/(NK)$, respectively.
+The moment, local count and maximum atom bounds
+\eqref{exp:moments}--\eqref{exp:atom} therefore hold without a
+spectral hypothesis.
+
+Write $\rho=k/K$ and $f_{i,B'}(F)=p_{i,B'}(F)/u$ for each group
+$B'$ of colours.  This notation also applies to restrictions on
+both colour and location.  In particular $\langle f_{i,B'}\rangle$
+is the conditional mass $s_i(B')$.  Choose $g_0\in\mathcal N$
+within $N^{-5}$ of $A^\top\Pi p_{0,C}/u$, and use the profile
+$\theta=[g_0]_0^\rho/\rho$ and mask \eqref{low:masks} determined
+by this choice.  These objects are fixed by the layer before
+ordering or even sampling a triple.  Write
+\[
+ U^+=U\cap V_H,\qquad S=Kp_{0,U}(V_H)=\mathbb E|U^+|,\qquad
+ \mathcal I=\{0\le i\le K-2:K-i\ge kN^{-\tau}\}.
+\]
+Retain the forbidden event $D_i$ of Section~\ref{sec:exposure}.
+Let $E_i$ be the event that the two candidates belong to $U^+,V$
+in either order and share a block with at least $r-2$ revealed
+vertices.
+
+\begin{lemma}\label{low:lemma}
+Fix $J$ and the nonempty subfamily before drawing the ordered
+triple. The probability estimate below is for each such choice
+separately. No union bound over subfamilies is required.
+For some $\alpha>0$ put $\Delta=t/k+N^{-\alpha}$.
+There exist events $G_i\in\mathcal H_i$, $i\in\mathcal I$, with
+$\Pr(\bigcup_{i\in\mathcal I}G_i^c)=O(N^{-\alpha})$.
+On $G_i$,
+\begin{equation}\label{low:profiles}
+ \big\langle |f_{i,X}-\rho|+|f_{i,Y}-\rho|
+                   +|f_{i,C}-\rho\theta|\big\rangle=O(\Delta).
+\end{equation}
+In particular this holds deterministically at $i=0$.  Moreover,
+\begin{align}
+ \sum_{i\in\mathcal I}(K-1-i)\mathbb E[\mathbf 1_{G_i}Q_i(D_i)]
+ &\ge kA_k(2-\langle\theta^r\rangle)-O(kd\Delta),
+                                      \label{low:blocking}\\
+ \sum_{i\in\mathcal I}(K-1-i)\mathbb E[\mathbf 1_{G_i}Q_i(E_i)]
+ &\le C_r d\omega S+O(kN^{-\alpha}). \label{low:mixed}
+\end{align}
+The constants multiplying $t/k$ in \eqref{low:profiles} and
+$dt$ in \eqref{low:blocking} are independent of the fixed price
+$J$.
+\end{lemma}
+
+\subsection{Projecting the conditional laws}
+
+We prove Lemma~\ref{low:lemma} in several steps.  Exponents denoted
+by $\alpha$ may be decreased finitely many times.  We first give
+the replacement for \eqref{exp:variance}.  For each $i<K$ and
+$0\le l\le r-2$, with $w_{l,F}(i)=\binom{|F\cap S_i|}{l}$, we
+will have
+\begin{equation}\label{low:matrix}
+ \sum_F w_{l,F}(i)
+ \left(f_{i,B'}(F)-\frac{(A^\top\Pi p_{i,B'})_F}{u}\right)^2
+       \le T\lambda^l N^{-\tau/4}
+\end{equation}
+simultaneously on a set of paths of probability $1-O(N^{-\alpha})$.
+In fact this bound works for every subvector $0\le p_{i,B'}\le p_i$.
+
+The projected vector may charge revealed locations.  To bound this
+effect first apply the argument for \eqref{exp:predictable} to
+$Y_i=\Pi e_x e_x^\top\Pi$ for the newly revealed $x$.  The argument
+only requires positive semidefinite increments and a uniform
+operator norm bound.  Here $\|Y_i\|=\Pi_{xx}$ and
+$\mathbb E_iY_i=\Pi\operatorname{diag}(p_i)\Pi$.  Thus on the
+maximum atom event of \eqref{exp:atom}, outside another event of
+probability $O(N^{-10})$, all prefixes satisfy
+\[
+ \|\Pi\operatorname{diag}(\mathbf 1_{S_j})\Pi\|
+ \le C\left(kN^{-1+\varepsilon}+\frac{LN^{2\tau}}{DB}\right)=:a_0 .
+\]
+Fix $j<K$, $0\le v\le p_j$ and $z=(I-\Pi)v$.  Then
+$\|z\|_2^2\le\|v\|_2^2$ and
+$\sum_{x\in S_j}z_x^2\le a_0\|v\|_2^2$, since $v$ vanishes on $S_j$.
+
+Use the matrices $\mathcal M_l(i)$ and the increments $Y_i$ of
+Section~\ref{sec:exposure} for $1\le l\le r-2$.  Both
+\eqref{exp:predictable} and \eqref{exp:conditional} hold without
+\eqref{exp:gap}, and the latter holds for arbitrary $z$.
+To recover the quadratic form of the actual increments, use
+\[
+ (v_F^\top z)^2\le2((v_F-e_x)^\top z)^2+2z_x^2 .
+\]
+At a newly revealed $x$ the sum of the weights $w_{l-1,F}(i)$
+over $F\ni x$ is at most $C_rD\lambda^{l-1}N^\varepsilon$ by
+\eqref{exp:local}.  Up to any prefix of length at most $j$ the
+additional total error is bounded by
+$C_rD\lambda^{l-1}N^\varepsilon a_0\|v\|_2^2$.
+For $v\ne0$ let $E_l$ be the maximum of
+$z^\top\mathcal M_l(i)z/(DB\lambda^l\|v\|_2^2)$ over $i\le j$.
+The definition of $\Pi$ gives $E_0\le N^{-\tau}$.  Summing
+\eqref{exp:conditional} as before gives
+\[
+ E_l\le C_rN^\varepsilon E_{l-1}
+   +C_r\left(\frac{N^{2\varepsilon}}{B^2}
+        +\frac{L}{D\lambda^l}
+        +\frac{N^\varepsilon a_0}{B\lambda}\right).
+\]
+For the last summand, use $k/N=\lambda/B$ and
+$D\lambda\ge N^{2\kappa}$ to bound it by
+$O(N^{2\varepsilon}/B^2+LN^{2\tau+\varepsilon-2\kappa}/B^2)$.
+Thus $E_l\le N^{-\tau/2}$.  Since $z\perp\mathbf 1$ and
+$\|v\|_2^2\le N^{-1+\varepsilon}$, division by $u^2$ gives
+\eqref{low:matrix}.  These pathwise comparisons are simultaneous
+in $j,v$, even though $v$ may depend on the observed prefix.
+
+\subsection{One-sided estimates after deletion}
+
+For any test $g\in\mathcal G$ and colour group $B'$,
+$\langle gf_{i,B'}\rangle$ is the conditional mean of the next
+vertex test with a factor indicating membership in $B'$.
+Given the terminal triple, the remaining $K-i$ vertices are a
+uniform subset.  By Hoeffding's inequality for sampling without
+replacement their test average differs from the full ordered
+sample average $U_g(B')/K$ by more than $N^{-\tau}$ with
+probability at most $2\exp(-c(K-i)N^{-2\tau})$.
+Taking a union over the tests, the fixed colour groups and
+$i\in\mathcal I$ still gives probability at most
+$\exp(-\Omega(kN^{-3\tau}))$ by \eqref{low:rank}.
+For each prefix take the conditional probability of any such
+failure at that time.  Markov's inequality and a union bound over
+times make these conditional probabilities at most $N^{-\tau}$
+except on a set of superpolynomially small probability.  Thus
+on the remaining histories, simultaneously,
+\[
+ \left|\langle gf_{i,B'}\rangle-
+          \mathbb E_i[U_g(B')/K]\right|\le2N^{-\tau}.
+\]
+Indeed the conditional mean of the remaining average equals the
+conditional mean of the next term.
+
+Every terminal triple extends to a pair in the original cell by
+adding $t$ vertices with their original colours.  For $B'=X,Y$,
+the original sets are balanced and deletion can only decrease
+nonnegative tests.  Consequently
+\begin{equation}\label{low:upper}
+ \langle g(f_{i,B'}-\rho)\rangle
+       \le C N^{-\beta_0}\quad (g\in\mathcal G).
+\end{equation}
+The corresponding two-sided bound is $O(t/k+N^{-\beta_0})$.
+Also the range of $U_g(C)$ on terminal triples is at most
+$2kN^{-\tau}+2t$ by \eqref{low:cell}.  Hence
+\[
+ |\langle g(f_{i,C}-f_{0,C})\rangle|
+       \le C(t/k+N^{-\tau}).
+\]
+
+Put $\chi=\min(\tau/8,\beta_0)$.  Each $f_{i,B'}$ has an
+approximant $f\in\mathcal N$ with
+$\langle|f-f_{i,B'}|\rangle=O(N^{-\tau/8})$ by
+\eqref{low:matrix} at $l=0$.  For any target $b$ in
+\eqref{low:tests}, using $\mathbf 1_{f>b}$ in place of the sign
+test for the true function costs at most this mean absolute
+error in estimating $\langle(f_{i,B'}-b)_+\rangle$.
+Thus \eqref{low:upper} gives an $O(N^{-\chi})$ upper bound on
+$\langle(f_{i,B'}-\rho)_+\rangle$ for $B'=X,Y$.  For $i=0$
+these bounds and \eqref{low:matrix} are deterministic, since
+they hold on at least one good path.  As $f_{0,C}\le f_{0,X}$,
+clipping $g_0$ to $[0,\rho]$ gives
+\[
+            \langle|f_{0,C}-\rho\theta|\rangle=O(N^{-\chi}).
+\]
+Using the two-sided test estimates with the sign tests and the
+constant test now proves \eqref{low:profiles}. Here one uses
+$\langle|z|\rangle=2\langle z_+\rangle-\langle z\rangle$
+for each of the three differences.
+
+We also need private colour estimates with no deletion error.
+For any original intersection $C_0$ and any $g\in\mathcal G$,
+\[
+             U_g(C_0)\ge K\langle gf_{0,C}\rangle-2kN^{-\tau}.
+\]
+Indeed this holds with the first term replaced by $U_g(C)$ for
+each surviving triple, by extending it and using \eqref{low:cell}.
+Average over the terminal law.  A surviving $V$ is contained in
+$Y_0\setminus C_0$ for some original pair $X_0,Y_0$.  Subtracting
+the preceding lower bound from the balance upper bound on $Y_0$
+and applying the conditional test estimate gives
+\begin{align*}
+ \langle gf_{i,V}\rangle
+ &\le \rho\langle g\rangle-\langle gf_{0,C}\rangle
+                   +O(N^{-\beta_0}+N^{-\tau})\\
+ &\le \rho\langle g(1-\theta)\rangle+O(N^{-\chi}).
+\end{align*}
+Taking the corresponding sign test gives
+\begin{equation}\label{low:one}
+ \big\langle(f_{i,X}-\rho)_++(f_{i,Y}-\rho)_+
+                 +(f_{i,V}-\rho(1-\theta))_+\big\rangle
+      =O(N^{-\chi}).
+\end{equation}
+The use of surviving private colours matters here, since deleting
+a common vertex never turns it into a private vertex.
+
+\subsection{Propagation of the actual witness counts}
+
+We will bound weighted block sums for the ordinary counts
+$w_{l,F,B'}(i)=\binom{|S_i\cap F\cap B'|}{l}$ of
+Section~\ref{sec:exposure}.  In particular,
+$w_{l,F}(i)=w_{l,F,\mathrm{all}}(i)$.  For $1\le l\le r-2$
+and $g\in\mathcal G$, the conditional mean increment of
+$\sum_F g(F)w_{l,F,B'}(i)$ is
+\begin{equation}\label{low:increment}
+             u\sum_F g(F)f_{i,B'}(F)w_{l-1,F,B'}(i).
+\end{equation}
+The actual increment at a fresh vertex is at most
+$C_rD\lambda^{l-1}N^\varepsilon$ while the prefix bound
+\eqref{exp:local} holds.  Subtract the conditional mean and
+stop taking increments at the first prefix violating that bound.
+By the bounded differences inequality for martingales, the stopped
+sum at each time exceeds $T\lambda^lN^{-\tau}$ in absolute value
+with probability at most
+\[
+  2\exp(-c_r kN^{-2\tau-2\varepsilon}),
+\]
+since $T\lambda^l=kD\lambda^{l-1}$ and $K\le2k$.
+A union bound over all tests, prefix lengths, witness orders and
+the finitely many colour groups is valid by \eqref{low:rank}.
+Thus, outside a set of probability $O(N^{-\alpha})$, at every
+time the true weighted sum for $l\ge1$ differs from the cumulative
+sum of \eqref{low:increment} by at most $T\lambda^l N^{-\tau}$.
+
+We claim that for all $0\le l\le r-2$, $i\in\mathcal I$ and
+$g\in\mathcal G$, on these good histories,
+\begin{equation}\label{low:weights}
+ \sum_F w_{l,F}(i)g(F)
+       \le C_rT\lambda^l\big(\langle g\rangle+N^{-\alpha}\big).
+\end{equation}
+First, the maximum atom bound gives
+$f_{i,\mathrm{all}}\le N^\varepsilon$.  Using it in
+\eqref{low:increment} and inducting from $l=0$ yields the
+preliminary bound
+\[
+  \sum_F w_{l,F}(i)g(F)
+    \le C_rT\lambda^l N^{r\varepsilon}
+                   \big(\langle g\rangle+N^{-\tau}\big).
+\]
+Here summation over earlier times contributes at most $Ku\le2\lambda$
+at each stage.  Next, by \eqref{low:one} and $2\rho\le4$,
+$\langle(f_{i,\mathrm{all}}-4)_+\rangle=O(N^{-\chi})$.
+Choose a net approximant $f$ to the low-rank projection of
+$f_{i,\mathrm{all}}$ as above.  By \eqref{low:matrix} and the
+preliminary bound for $g=1$,
+\[
+ \sum_F w_{l,F}(i)|f(F)-f_{i,\mathrm{all}}(F)|
+       \le C_rT\lambda^l N^{-\tau/8+r\varepsilon/2}.
+\]
+This estimate also holds for the approximants of every other
+prediction group.  Apply the preliminary bound to the test
+$[f-4]_0^{N^\varepsilon}/N^\varepsilon$, multiply back by
+$N^\varepsilon$ and use the last display.  It follows that
+\begin{equation}\label{low:large}
+ \sum_F w_{l,F}(i)(f_{i,\mathrm{all}}(F)-4)_+
+                 \le C_rT\lambda^l N^{-c_0}
+\end{equation}
+with $c_0=\chi/2>3\varepsilon$.  Indeed, the three error terms after
+division by $T\lambda^l$ are of orders
+$N^{-\tau/8+r\varepsilon/2}$, $N^{-\chi+r\varepsilon}$ and
+$N^{-\tau+(r+1)\varepsilon}$.  Returning to
+\eqref{low:increment}, bound $f_{i,\mathrm{all}}$ by
+$4+(f_{i,\mathrm{all}}-4)_+$ and use \eqref{low:large} for the
+second term.  Induction gives \eqref{low:weights}.
+
+All estimates to this point may be checked on the observed
+prefix.  More precisely, take $G_i$ to require, up to time $i$,
+the local count and maximum atom bounds, \eqref{low:matrix},
+the conditional test approximation used for
+\eqref{low:upper}, and the stopped martingale bounds just proved.
+The failure probability of at least one of these events is
+$O(N^{-\alpha})$.  For $i\in\mathcal I$, every preceding time
+also belongs to $\mathcal I$, so the recursions on $G_i$ are valid
+throughout the required range.
+
+For $B'=X,Y,C$, put $b_X=b_Y=\rho$ and $b_C=\rho\theta$.  For
+$m'=1,2$, we obtain
+\begin{equation}\label{low:weightedprofile}
+ \sum_F w_{l,F}(i)
+        |f_{i,B'}(F)^{m'}-b_{B'}(F)^{m'}|
+         \le C_rT\lambda^l\Delta.
+\end{equation}
+Here $b_X,b_Y$ denote constant block functions.  To verify this,
+use \eqref{low:weights} with $\min(1,|f-b_{B'}|)$, where $f$ is
+a net approximant of the projected prediction.  The unweighted
+mean of the test is $O(\Delta)$ by \eqref{low:profiles} and
+\eqref{low:matrix} at $l=0$.  The weighted error in replacing $f$
+by $f_{i,B'}$ is polynomially small by \eqref{low:matrix} and
+Cauchy--Schwarz, using \eqref{low:weights} for $g=1$.
+For $z,b\in[0,4]$, $|z^{m'}-b^{m'}|\le
+16\min(1,|z-b|)$ for either exponent.  Clipping the prediction to this
+interval costs at most $2N^\varepsilon$ times the left side of
+\eqref{low:large}.  This proves \eqref{low:weightedprofile} after
+decreasing $\alpha$.
+
+Write $\psi_{B'}=b_{B'}/\rho$.  For $0\le l\le r-2$ and
+$0\le h\le r-l$ we now have
+\begin{equation}\label{low:witness}
+ \sum_F w_{l,F,B'}(i)\psi_{B'}(F)^h
+  = T\binom il(\rho u)^l\langle\psi_{B'}^{h+l}\rangle
+                   +O(T\lambda^l\Delta).
+\end{equation}
+For $l=0$ this is equality, with the zeroth power taken as one.
+The powers used as tests are all in \eqref{low:tests}.  For the
+inductive step use \eqref{low:increment}, replace $f_{i,B'}$ by
+$\rho\psi_{B'}$ using \eqref{low:weightedprofile} at order $l-1$,
+and apply the preceding order with power $h+1$.  The accumulated
+error is $O(T\lambda^l\Delta)$ since $Ku\le2\lambda$ and the
+martingale discrepancy is $O(T\lambda^lN^{-\tau})$.  This proves
+\eqref{low:witness} for the actual witness counts.
+
+\subsection{The two candidate events}
+
+Set $l=r-2$.  For each $B'=X,Y,C$, \eqref{low:weightedprofile}
+and \eqref{low:witness} with $h=2$ give
+\[
+ \sum_F w_{l,F,B'}(i)p_{i,B'}(F)^2
+ =T\binom il(\rho u)^r\langle\psi_{B'}^r\rangle
+                         +O(T\lambda^l u^2\Delta).
+\]
+Use this in the inclusion--exclusion bound
+\eqref{exp:inclusion}.  Its diagonal error on $G_i$ is
+$O_r(D\lambda^l N^{-1+2\varepsilon})$, by \eqref{exp:local}.
+The error from blocks with at least $r-1$ old vertices has
+expectation on $G_i$ at most
+\[
+ u^2 N^{2\varepsilon}\mathbb E M_{r-1,\mathrm{all}}(i)
+       \le T\lambda^{r-1}u^2N^{2\varepsilon+o(1)}
+\]
+by \eqref{exp:moments}.  Both errors are polynomially smaller than
+$T\lambda^l u^2$ by \eqref{sing:scales}.  Multiply by $K-1-i$
+and sum.  The omitted last $O(kN^{-\tau})$ terms in the main sum
+and all the bad histories cost $O(kN^{-\alpha})$, since
+$k^2T\lambda^l u^2=O(kd)$.  Finally,
+\[
+ T(\rho u)^r\sum_{i=0}^{K-2}(K-1-i)\binom il
+       = T(\rho u)^r\binom Kr = kA_k+O(d),
+\]
+which proves \eqref{low:blocking}.
+
+For the private pair, use
+$Q_i(E_i)\le 2u^2\sum_F w_{l,F}(i) f_{i,U^+}(F)f_{i,V}(F)$.
+On $G_i$ we have
+\begin{align*}
+ \sum_F w_{l,F}(i) f_{i,U^+}(F)f_{i,V}(F)
+ &\le C_r T\lambda^l
+  \big(\langle[f_{i,U^+}]_0^4[f_{i,V}]_0^4\rangle+N^{-\alpha}\big)\\
+ &\le C'_r T\lambda^l\big(\omega s_i(U^+)+N^{-\alpha}\big).
+\end{align*}
+For the first line, clip both factors at $4$ using
+\eqref{low:large} and the maximum bound $N^\varepsilon$ on the
+other factor.  Replace the clipped functions by their clipped net
+approximants using \eqref{low:matrix} and Cauchy--Schwarz as in
+\eqref{low:weightedprofile}.  The product divided by $16$ is a
+test in \eqref{low:tests}, so \eqref{low:weights} applies.
+Reverse the replacement in its unweighted average using
+\eqref{low:matrix} with $l=0$.  For the second line, on $H'$ use
+$\rho(1-\theta)\le2\omega$ and \eqref{low:one}, keeping the
+first factor bounded by $4$ in the error.  On the complement use
+\[
+ \langle\mathbf 1_{(H')^c} f_{i,U^+}\rangle
+   =\sum_{x\in V_H}p_{i,U}(x)
+         \frac{\#\{F\ni x:F\notin H'\}}D
+   \le\omega s_i(U^+).
+\]
+Finally $\mathbb E s_i(U^+)=S/K$ by exchangeability, since the
+mask was fixed before sampling.  Multiplication by $2u^2(K-1-i)$
+and summation give \eqref{low:mixed}.  The fixed $J$ entered only
+in the sparsity factors $e^{Jd}=N^{o(1)}$, all of which were
+absorbed in polynomial error bounds.  This proves
+Lemma~\ref{low:lemma}.

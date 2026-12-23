@@ -1,0 +1,878 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,pict2e}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Isolation in convex lattice domains}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\G}{\mathcal G_n}
+\newcommand{\rank}{\mathcal M}
+\hypersetup{pdftitle={Boundary layers and the last isolated point in convex lattice domains}}
+\newcommand{\bd}{\partial K}
+\newcommand{\ud}{\,d}
+\newcommand{\HH}{H_{K,c}}
+\begin{document}
+\paperheading{Boundary layers and the last isolated point\\in convex lattice domains}
+\begin{abstract}
+Expose the lattice points of a dilated planar convex body in
+uniform random order. A point is isolated until it belongs to a
+fully exposed collinear triple. At density $c/n$ the area determines
+the power of $n$ in the expected number of isolates. A supporting
+line integral explains why a disk and a fixed polygon differ by
+a factor of $\log\log n$. We realize every intermediate power
+with a single fixed body and identify the transition for regular
+polygons. Near extinction we approximate the isolation process,
+including the triples ending isolation, in total variation.
+Given only the final arrival ending isolation, even an optimal
+list of $n$ guesses for the last isolate succeeds with probability
+tending to zero. Given both other sites of the triple, $n$ guesses
+suffice with probability tending to one. We also determine the
+arrival density at lattice resolution. On a disk its fourth complex
+moment identifies the lattice axes. For general hypergraphs
+under local hypotheses, a single void probability characterizes
+the marked Poisson approximation for labels and exact ranks.
+\end{abstract}
+
+\section{What changes when the boundary changes?}
+
+Let $K$ be a compact convex body of area $V>0$ in the plane.
+Write $\G=nK\cap\mathbb Z^2$, $N=|\G|$. Retain each site independently
+with probability $p=c/n$, or take a uniform sample of size
+$\lfloor pN\rfloor$. All estimates for $c$ are uniform on compact
+subintervals of $(0,\infty)$. Write $I$ for the number of retained
+sites in no retained collinear triple. Put
+\[
+ A=6/\pi^2,\qquad L=\log n,\qquad \ell=\log L,\qquad
+ U=n^{1-AVc^2}/L,\qquad c_*=(AV)^{-1/2}.
+\]
+The following three bodies can all be scaled to the same area. Here
+$\alpha>1$, and constants in the last column are given below.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Boundary & Typical location near extinction & $\E I/U$ to first order\\
+\midrule
+Circle & along the circle & $C_{\rm sm}(c)$\\
+Finitely many segments & along the sides & $C_{\rm pol}(c)/\ell$\\
+Sides of lengths $\sim B j^{-\alpha}$ as below &
+near one limit point & $C_\alpha(c)/\ell^{1-1/\alpha}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the normal scale is $n/L$. Only a shrinking part of
+the boundary contributes.
+
+\paragraph{A criterion at a supporting line.}
+At a boundary point $z$ with unique outward unit normal $\nu_z$ put
+\[
+ s_z(y)=\nu_z\cdot(z-y),\qquad
+ \beta_K(z)=\int_K \frac{dy}{s_z(y)}\ \in(0,\infty].
+\]
+Use arclength $d\sigma$, $1/\infty=0$ and the positive weight in
+\eqref{weight}.
+
+\begin{theorem}[Boundary criterion]\label{fixed}
+In either model, for fixed $K$,
+\[
+ \frac{\E I}{U}=C_{\rm sm}(c)+o(1),\qquad
+ C_{\rm sm}(c)=\frac1{Ac}\int_{\bd}\frac{\HH(z)}{\beta_K(z)}\ud\sigma(z).
+\]
+Always $U/\ell\ll\E I\ll U$. For a fixed polygon of side lengths $b_E$,
+\[
+ \E I\sim \frac{U}{\ell} C_{\rm pol}(c),\qquad
+ C_{\rm pol}(c)=\frac1{Ac}\sum_E\frac{1}{b_E}\int_E\HH(z)\ud\sigma(z).
+\]
+\end{theorem}
+
+\begin{theorem}[All intermediate powers]\label{all}
+Take the closed convex hull of points on the unit circle with the
+origin in its interior. Apart from finitely many sides, suppose its
+boundary consists of successive chords $E_j$ of lengths
+$b_j\sim B j^{-\alpha}$, $B>0$, converging to a single point $z_*$,
+and the limit point itself. With the circle normal at $z_*$, put
+$\beta_*=\int_K dy/s_{z_*}(y)$. Then $0<\beta_*<\infty$ and
+\begin{equation}\label{series}
+ \E I\sim \frac{U}{\ell^{1-1/\alpha}} C_\alpha(c),\qquad
+ C_\alpha(c)=\frac{\HH(z_*)}{Ac}
+       (B/\beta_*)^{1/\alpha}\int_0^\infty\frac{du}{1+u^\alpha}.
+\end{equation}
+The area can be prescribed by a fixed dilation, using the dilated
+lengths, support distances and weight in the formula.
+\end{theorem}
+
+For instance choose angular gaps proportional to $j^{-\alpha}$ on
+an arc of angle $\pi/2$, include both ends and split the remaining
+arc into three equal gaps. The limit vertex can have two supporting
+directions. The normal in Theorem~\ref{all} is specified even there.
+
+\begin{theorem}[Regular polygons approaching a disk]\label{reg}
+Let $K=K_n$ be a regular $q=q_n$-gon centred at zero of area $\pi$,
+with arbitrary rotation and $q\to\infty$. Write $D$ for the unit
+disk, $b_q$ for the side length and $W_n=2\pi+b_q\ell$. Then
+\[
+ \E I\sim\frac{U}{Ac W_n}\int_{\partial D} H_{D,c}(z)\ud\sigma(z).
+\]
+Relative to the unit disk the mean is asymptotic to
+$(1+\ell/q)^{-1}$ times the disk mean, along every such sequence.
+\end{theorem}
+
+Points without a unique normal have arclength zero by one-sided
+differentiability of convex graphs. The scale $U$ is attained exactly when $\beta_K$ is finite on a set
+of positive arclength. For a disk of radius $R$ one has $\beta=2\pi R$ by integrating the
+width $2\sqrt{2Rs-s^2}$ against $ds/s$. More generally, a containing
+tangent disk suffices for finiteness. A supporting segment of positive
+length forces divergence by taking its convex hull with an interior point.
+
+\paragraph{Extinction.}
+In each positive equivalent write $\E I\sim C(c)U/g_n$,
+where $g_n$ is $1$, $\ell$, $\ell^{1-1/\alpha}$ or $W_n$,
+respectively. The functions $C$ are continuous.
+\begin{theorem}[Poisson limit and last occurrence]\label{poi}
+In either model, if
+\begin{equation}\label{window}
+ AVc^2L=L-\log L-\log g_n+v+o(1),\qquad v\in\mathbb R,
+\end{equation}
+then $I$ converges to $\Poi(C(c_*)e^{-v})$, with spatial intensities
+given in Section~\ref{marks}. For a uniform ordering of $\G$, let
+$J$ be the last sample size at which an isolate is present. Then
+\[
+ \Pr\{AV(nJ/N)^2 L-L+\log L+\log g_n\le v\}
+       \longrightarrow \exp\{-C(c_*)e^{-v}\}.
+\]
+For any fixed body, even without a positive equivalent above,
+$I/\E I\to1$ in probability if the mean diverges, and $I$ has a
+Poisson limit if the mean has a finite limit.
+\end{theorem}
+
+We can locate the window even when the boundary has no simple
+description. Let $z(x)$ be the radial projection of $x$ from a fixed
+interior point $o$ onto $\bd$. Its value at $o$ does not matter.
+For every fixed body put
+\begin{equation}\label{intrinsic}
+ B_n(c)=c L\int_K H_{K,c}(z(x))\exp\{-Ac^2 L F_K(x)\}\ud x ,
+\end{equation}
+where $F_K$ is the integral of the product of opposite radial lengths
+defined in Section~\ref{site}.
+
+\begin{theorem}[Exact locations at several times]\label{time}
+For every fixed $K$, $\E I\sim U B_n(c)$ in both models. One may
+use $g_n=1/B_n(c_*)$ and $C(c_*)=1$ for the count and last occurrence
+in Theorem~\ref{poi}, including when $C_{\rm sm}=0$.
+
+Use either this choice or any of the explicit windows above.
+Let $v_0<\cdots<v_m$ be fixed and $p_i=c_i/n$ solve \eqref{window}
+at $v_i$ with zero error. Observe the isolates at those times,
+using independent uniform arrival labels with cutoffs $p_i$, or
+the prefixes of lengths $\lfloor Np_i\rfloor$ of a uniform ordering.
+In either case the joint law of the $m+1$ site-count vectors has
+total variation distance $o(1)$ from the following law.
+At each $a\in\G$ independently place a Poisson number of particles
+of mean $p_0 w_n(a/n)$, using the conditional isolation probability
+at $p_0$. Give them independent mean-one exponential lifetimes
+starting at $v_0$. Record the surviving particles at all observation
+times.
+\end{theorem}
+
+The approximation retains exact lattice coordinates. It implies, for
+example, that in a window of starting mean tending to $\lambda_0>0$
+the limiting covariance at times $v_i\le v_j$ is
+$\lambda_0 e^{-(v_j-v_0)}$, using also the moment bounds below.
+
+The same approximation separates the location of the last isolate
+from the instant when it disappears. Define $w_a^*$ using independent
+sampling at $p=c_*/n$, and let $\pi_n(a)=w_a^*/\sum_b w_b^*$.
+
+\begin{corollary}[The last point]\label{winner}
+In a uniform ordering there is with probability tending to one a
+unique isolate at step $J$. Call it $Z$, with any tie rule. For
+the windows in Theorem~\ref{time} let
+$Y=AV(nJ/N)^2 L-L+\log L+\log g_n$. Then
+\[
+ \sup_{B\subseteq\G,\ v\in\mathbb R}
+ \left|\Pr(Z\in B,Y\le v)-\pi_n(B)\exp\{-C(c_*)e^{-v}\}\right|\to0 .
+\]
+In particular, for the accumulating chords the last point lies
+on a radial sector with side index of order $\ell^{1/\alpha}$ in
+probability, with the rescaled density in Section~\ref{marks}.
+\end{corollary}
+
+For a site $a$ let $\mathcal P(a)$ be the ordered pairs $(b,y)$
+of distinct other sites collinear with $a$. Write $p(v)$ for $c/n$
+solving \eqref{window} exactly.
+\begin{theorem}[The completing triple]\label{death}
+Start at fixed $v_0$ in Theorem~\ref{time}. With high probability
+no later arrival is isolated, and each initial isolate $a$ loses
+isolation in a unique triple $(a,b,y)$ with $b$ already present
+initially and $y$ the new arrival. In either model the following
+experiment approximates the entire subsequent isolation process
+in total variation, including those ordered triples and the
+arrival times of their three vertices.
+\begin{enumerate}
+\item Use the initial Poisson particles of Theorem~\ref{time}.
+Independently for each particle at $a$, choose $(b,y)$ uniformly
+from $\mathcal P(a)$.
+\item Set $p=p(v_0)$, $s=1/(2AV n^2 p L)$. Take two independent
+uniform labels on $[0,p]$ for $a,b$ and label $y$ by $p+sT$ for an
+independent mean-one exponential $T$. The particle disappears on
+arrival of $y$.
+\item For the ordering use instead independent uniform ranks
+up to $\lfloor Np\rfloor$ for $a,b$ and rank
+$\lceil N(p+sT)\rceil$ for $y$.
+\end{enumerate}
+Use a failure state for impossible records.
+Let $B,Y'$ be the companion and new arrival for the final isolate
+$Z$ in the ordering, with arbitrary defaults on undefined outcomes.
+Then
+\begin{equation}\label{lasttriple}
+ d_{\rm TV}\left(\mathcal L(Z,B,Y',J+1),\
+       \pi_n(da)\,{\rm Unif}(\mathcal P(a))\otimes
+          \mathcal L(\lceil Np(G)\rceil)\right)\to0 ,
+\end{equation}
+where $\Pr(G\le v)=\exp\{-C(c_*)e^{-v}\}$ and an out-of-range
+rank is given an arbitrary default.
+\end{theorem}
+
+Section~\ref{arithmetic} gives the geometric limit and an arithmetic
+consequence. The logarithm of the gcd of the displacement $Y'-Z$,
+divided by $\log n$, converges to the uniform law on $[0,1]$.
+The process argument applies to general hypergraphs, including
+regular linear systems of fixed uniformity at least three and
+diverging degree (Theorem~\ref{linear}). In fact, under the single-record and two-record hypotheses of
+Theorem~\ref{transfer}, the probability of no initial isolates in
+independent sampling suffices for both models. The example after
+Theorem~\ref{linear} allows a diverging second moment. At fixed degree, common
+transversals determine which isolates disappear together and
+give a criterion for a Poisson count (Theorem~\ref{bounded}).
+
+\paragraph{What can an observer infer?}
+In Section~\ref{posterior} we compute the optimal success
+probability for locating $Z$ with a list of $\lfloor n^\theta\rfloor$
+guesses. With $Y'$ alone the limit rises linearly from zero to one
+on $1\le\theta\le2$. With both $B,Y'$ the rise occurs on
+$0\le\theta\le1$. The answer comes from the number of triples
+sharing a pair, and is unchanged by observing the last rank.
+Section~\ref{marginal} determines the law of $Y'$ alone.
+On the disk it encodes the angular law of $Z$ through the
+Poisson kernel, even though it poorly localizes an individual $Z$.
+
+\paragraph{Context and scope.}
+Primitive lattice directions enter exact segment counts in boxes
+\cite{HM}. Chord power integrals and radial mean bodies are studied
+in \cite{GC}. Our integral pairs opposite radii through a given
+point. It measures how many triples have that point in the middle.
+For a different spatial model where isolation governs a threshold see
+\cite{Pen}. For guessing with side information and a different
+criterion based on moments of the number of guesses see \cite{Kuz}. The square case and the comparison between pencils of
+lines are shared with our working manuscript \emph{Boundary isolation
+and anti-concentration in the random no-three-in-line problem}.
+We give the arguments needed here. The present extension concerns
+the geometry of isolation. It does not extend results on the largest
+subset in general position to general domains.
+
+\section{The probability at one site}\label{site}
+
+All bodies used together lie in a fixed ball and contain a ball of
+fixed positive radius centred at an interior point $o$, which we
+may take to be zero for the regular polygons. Write $R_0$ for a
+fixed strict upper bound on their diameters. For $x\in K$ let
+$\rho_x(u)$ be the radial length from $x$ in unit direction $u$.
+For $u_\theta=(\cos\theta,\sin\theta)$ set
+\[
+ f_x(\theta)=\rho_x(u_\theta)\rho_x(-u_\theta),\qquad
+ F_K(x)=\int_0^\pi f_x(\theta)\ud\theta .
+\]
+For a primitive integer vector $a$ taken up to sign let
+$\rho^\pm_a(x)=\rho_x(\pm a/|a|)$, with Euclidean norm $|a|$.
+Put $g(t)=\log(1+t)-t+t^2/2$ and
+$C_\varphi=\lim_{m\to\infty}(\sum_{d\le m}\varphi(d)/d^2-A\log m)$,
+where $\varphi$ is the totient. For $z\in\bd$ define
+\begin{align}
+ D_K(z)&=V(C_\varphi-1+A\log R_0)
+ + A\int_0^{R_0} s\left(\#\{a\in\mathbb Z^2\setminus\{0\}:z+sa\in K\}
+                         -V/s^2\right)\ud s,\nonumber\\
+ P_K(z)&=\sum_{a\ {\rm prim.}/\pm}
+       \rho_a^+(z)\rho_a^-(z)/|a|^2,\nonumber\\
+ \HH(z)&=\exp\left\{-c^2[D_K(z)+P_K(z)]
+ +\sum_{a\ {\rm prim.}/\pm}
+     g\left(c\frac{\rho^+_a(z)+\rho^-_a(z)}{|a|}\right)\right\}.\label{weight}
+\end{align}
+Only the tangent direction can contribute to $P_K$, and then only
+on a straight segment parallel to a lattice vector. The last series
+converges uniformly since $g(t)=O(t^3)$ for bounded nonnegative $t$.
+Covering by lattice cells gives a counting error $O(1+1/s)$ inside
+the parentheses, since the cells meeting the boundary lie in a
+strip of bounded width about a convex curve of length $O(1/s)$.
+Thus $D_K$ is bounded. Changing $R_0$ cancels between the two
+terms. In particular the weight stays between positive constants.
+
+\begin{proposition}\label{local}
+Given that $nx\in\G$ is retained in the independent model, let
+$w_n(x)$ be its isolation probability. Uniformly over the sites,
+\[
+ \log w_n(x)=-Ac^2 L(V+F_K(x))+O(1).
+\]
+If $x\to z\in\bd$ for a fixed body and $c\to c_0>0$, then
+\begin{equation}\label{profile}
+ n^{AVc^2}\exp\{Ac^2 L F_K(x)\}w_n(x)\longrightarrow H_{K,c_0}(z).
+\end{equation}
+The same assertion holds for the polygons in Theorem~\ref{reg}
+with $F_{K_n}$ on the left and $H_{D,c_0}$ on the right when $z\in\partial D$.
+\end{proposition}
+\begin{proof}
+For every primitive direction set $m_a^\pm=\lfloor n\rho_a^\pm(x)/|a|\rfloor$,
+$m_a=m_a^++m_a^-$. The other sites on different lines are disjoint.
+Hence, writing $B_x=\sum_a m_a^+m_a^-$ and
+$S_x=\sum_a[\binom{m_a^+}{2}+\binom{m_a^-}{2}]$, we have
+\[
+ w_n(x)=\prod_{a:m_a>0}(1-p)^{m_a-1}(1+(m_a-1)p),\qquad
+ \log w_n(x)=-p^2(S_x+B_x)+O(1).
+\]
+After adding $p^2\binom{m_a}{2}$ to the log of a single factor, the
+remainder is $O(p^3 m_a^3)=O(|a|^{-3})$ by Taylor's formula and
+converges to the corresponding $g$ term. Indeed radial lengths in
+each fixed direction converge at the boundary points considered.
+For a fixed body every point strictly between $z$ and the ray
+endpoint is either interior or in the relative interior of a
+supporting segment. In the latter case a neighbourhood on the inner
+side is in $K$ by the triangle to $o$, and the translated point
+remains in that half-plane. Exterior points stay exterior.
+For a disk limit, positive rays have interior intermediate points
+and the polygons lie between concentric disks of radii tending to one.
+
+For the same-ray term, count the lattice points strictly between the
+site and each other point. The identity $\sum_{d\mid k}\varphi(d)=k$
+applied to the gcd of the coordinate differences gives
+\[
+ S_x=\sum_{2\le d\le n R_0}\varphi(d)
+   \#\{a\in\mathbb Z^2\setminus\{0\}:x+(d/n)a\in K\}.
+\]
+The estimates $\sum_{d\le m}\varphi(d)=Am^2/2+O(m\log(2m))$ and
+$\sum_{d\le m}\varphi(d)/d^2=A\log m+C_\varphi+o(1)$ follow on
+inserting $\varphi(d)/d=\sum_{j\mid d}\mu_{\rm M}(j)/j$ with
+the M\"obius function, summing integers and harmonic numbers,
+respectively, and using $\sum(1+\log j)/j^2<\infty$.
+Subtract $Vn^2/d^2$ inside the count. The normalized difference
+for $d<\epsilon n$ costs $O(\epsilon)$ by the strip bound.
+For $d\ge\epsilon n$ only finitely many rays enter, with convergent
+endpoints. The totient estimates give a weighted Riemann sum of
+density $As\ud s$ on this range. Thus $S_x/n^2-AV L$ is uniformly
+bounded and tends to $D_K(z)$ in the fixed case, or $D_D(z)$ in
+the disk limit. The $-1$ accounts for $d=1$.
+
+We give the angular estimate for the opposite-ray term. The variation
+of $\rho_x(u_\theta)$ on a full turn is bounded by the perimeter
+plus a constant depending only on $R_0$. For interior $x$ this
+follows by tracing the boundary in order and bounding radial
+differences by chord lengths. For boundary $x$ the same argument
+on the nonzero arc allows two additional jumps. Thus $f_x$ has
+uniformly bounded variation. For $R\ge2$,
+\begin{equation}\label{angular}
+ \sum_{a\ {\rm prim.}/\pm,\ |a|\le R}
+   \frac{f_x(\arg a)}{|a|^2}
+  = A F_K(x)\log R+E_K(x)+O(\log(2R)/R),
+\end{equation}
+where $E_K$ is uniformly bounded. Indeed, a sector of angular length
+$\theta$ in a half-circle contains $A\theta R^2/2+O(R\log(2R))$
+primitive vectors by the boundary-cell bound and M\"obius inversion,
+uniformly in its endpoints. Use half-open angular intervals and
+integrate against the bounded-variation weight (either convention
+at jumps has the same error by the singleton bound). This gives
+$A R^2 F_K(x)/2+O(R\log(2R))$ before division by $|a|^2$.
+Partial summation gives \eqref{angular}, including the uniform tail.
+
+At a boundary limit $F_K(x)\to0$ by dominated convergence. Holding
+$R$ fixed in \eqref{angular} and then increasing it shows that
+$E_K(x)\to P_K(z)$, with the disk interpretation in the moving case.
+Replacing the two floors in $B_x/n^2$ by their arguments up to
+$R_0 n$ incurs error $O(1)$ in general, since the error per direction
+is at most $C/(n|a|)$. Near a boundary limit, directions of length
+at most $\epsilon n$ cost $O(\epsilon)$ and the remaining error is
+bounded by the unfloored sum over the annulus. By \eqref{angular}
+this is $A F_K(x)\log(R_0/\epsilon)+o(1)=o(1)$ for fixed $\epsilon$.
+Consequently $B_x/n^2-A L F_K(x)$ tends to $P_K(z)$.
+Together these estimates prove the proposition.
+\end{proof}
+
+\section{The width of the layer}
+
+For $x,y\in K$, let $T_x(y)$ be the largest $t\in[0,1]$ such that
+$x+t(x-y)\in K$. Then
+\begin{equation}\label{integral}
+                   F_K(x)=\int_K T_x(y)\ud y .
+\end{equation}
+Indeed, on a line with radii $a\ge b$ the two polar integrals are
+$\int_0^a \min(r,b)\ud r=ab-b^2/2$ and
+$\int_0^b \min(r,a)\ud r=b^2/2$. Their sum is $ab$.
+This also shows that $F$ transforms by the absolute determinant under
+an invertible affine map.
+
+Write $x=(1-\delta)z+\delta o$, $z\in\bd$, $0<\delta<1$.
+Use a supporting normal at $z$ and put $h=s_z(o)$, $d=\delta h$.
+The Jacobian in these coordinates is $(1-\delta)h\ud\delta\ud\sigma$,
+by parametrizing the boundary by arclength and taking the determinant
+almost everywhere. Both $h$ and $1/h$ are bounded. A ball of radius
+$a_0\delta$ about $x$ lies in $K$, where $a_0$ is an inradius at $o$.
+For $s=s_z(y)>d$ the supporting line gives $T_x(y)\le d/(s-d)$.
+In particular
+\begin{equation}\label{bounds}
+ c_1\delta\le F_K(x)\le C\delta\log(e/\delta),\qquad
+                  T_x(y)/d\le 2/s_z(y).
+\end{equation}
+The lower estimate uses the ball and the upper one integrates by
+parallel sections of bounded length.
+
+At a point with unique normal, for every interior $y$ one has
+$T_x(y)/d\to1/s_z(y)$. To see the lower bound, take
+$t=(1-\epsilon)d/s_z(y)$. The candidate point has depth at least
+$\epsilon d$ and tangential displacement $O_y(d)$ from $z$. The
+boundary is a differentiable graph with zero slope in these
+coordinates, so the point is inside for small $d$. Thus
+\begin{equation}\label{deriv}
+       F_K(x)/d\longrightarrow\beta_K(z)
+\end{equation}
+by dominated convergence for a finite integral and Fatou's lemma
+for an infinite one.
+
+\paragraph{Passing from cells to area.}
+Use cells of side $1/n$ centred at the scaled lattice points and
+write $x'$ for the centre of the cell containing $x$. Replacing the
+union of sampled-domain cells by $K$ costs $O(1/n)$ in area.
+The normalized weight $n^{AVc^2}w_n(x')$ is bounded by
+Proposition~\ref{local}. We may discard $\delta<L^{-3}$ at cost
+$O(L^{-3})$ in its integral. Elsewhere
+\[
+                 L|F_K(x')-F_K(x)|=O(L^4/n)=o(1).
+\]
+Indeed $K-x'$ lies between the dilates of $K-x$ by factors
+$1\pm O(1/(n\delta))$, by the interior ball. The radii satisfy the
+same inclusions. Hence with $Q_n(x)=n^{AVc^2}w_n(x')$ on the
+remaining cells, set to zero on the discarded strip, we have
+\begin{equation}\label{area}
+ \frac{\E I}{U}=c L\int_K Q_n(x)\ud x+o(1/\ell),\qquad
+ Q_n(x)\asymp \exp\{-Ac^2 L F_K(x)\}\quad(\delta\ge L^{-3}).
+\end{equation}
+Here and until Section~\ref{marks} expectations use independent
+sampling. The two bounds on the mean follow from \eqref{bounds},
+using $\delta\asymp1/(L\ell)$ for the lower bound. Taking $t=Ld$,
+the integrand after substitution is dominated by $C e^{-c_2t}$.
+At fixed $t>0$ the limit along $c\to c_0$ is
+$H_{K,c_0}(z)e^{-Ac_0^2\beta_K(z)t}$, taken as zero for infinite
+$\beta_K$. Integration proves the first formula of Theorem~\ref{fixed}.
+
+\paragraph{An integral valid without a regularity assumption.}
+For a fixed body the weight $H_{K,c}$ is continuous on the boundary.
+Indeed the fixed-direction argument in Proposition~\ref{local}
+works for boundary starting points too, and the integral defining
+$D_K$ converges by cutting off $s<\epsilon$ and then using the
+finitely many radial endpoints. For $P_K$, directions of length
+above $R$ contribute at most $R_0^2/R^2$ since at most one is
+nonzero. Thus on $L^{-3}\le\delta\le L^{-1/2}$,
+\[
+ Q_n(x)=(1+o(1)) H_{K,c}(z(x))\exp\{-Ac^2 L F_K(x)\}
+\]
+uniformly by compactness and \eqref{profile}. Outside this band
+both integrals after multiplication by $L$ cost $o(1/\ell)$, by
+\eqref{bounds}. This proves the equivalent \eqref{intrinsic} since
+$1/\ell\ll B_n(c)\ll1$. For $c=c_*+O(\ell/L)$ the ratio
+$B_n(c)/B_n(c_*)$ tends to one, since on the band
+$F_K=O(\ell/\sqrt L)$ and the weights are uniformly continuous
+in $c$. This proves the asserted centering for the mean.
+
+\section{Finite, shrinking and accumulating sides}\label{sides}
+
+On a side $E$ of length $b$ write $z$ at fractional arclength
+$r\in(0,1)$ and $\eta=\min(r,1-r)$. Use the preceding coordinates
+with the side normal. Let $w(s)$ be the length of the section at
+depth $s$ from $E$. Two estimates control all the transitions.
+
+First, on the section of the triangle with base $E$ and apex $o$ at
+depth $s<h$, write $y=(1-s/h)z'+(s/h)o$, $z'\in E$. The line from
+$y$ through $x$ meets the supporting line at
+\[
+                     z+\frac{d(1-s/h)}{s-d}(z-z').
+\]
+For $s\ge 2d/\eta$ this belongs to $E$ and $T_x(y)=d/(s-d)$.
+Consequently for $0<u<h$,
+\begin{equation}\label{base}
+ \frac{F_K(x)}d\ge
+ b\int_{2d/\eta}^{u}\frac{1-s/h}{s-d}\ud s ,
+\end{equation}
+where an empty integral is zero. The construction is shown below.
+\begin{center}
+\setlength{\unitlength}{0.86pt}
+\begin{picture}(320,145)(-8,-17)
+\color{ink}
+\linethickness{0.6pt}
+\polyline(0,0)(140,120)(240,0)(0,0)
+\polyline(80,0)(140,120)(200,0)
+\color{black!45}\linethickness{0.4pt}
+\Line(84,72)(200,72)\Line(220,72)(262,72)
+\Line(14,12)(230,12)\Line(233,12)(262,12)
+\Line(256,0)(256,72)\Line(248,0)(262,0)
+\color{black}
+\put(267,68){\small $s$}\put(267,8){\small $d$}
+\put(267,-4){\small $0$}
+\put(144,117){\small $o$}\put(80,-13){\small $z$}
+\put(197,-13){\small $z'$}\put(111,-14){\small side $E$}
+\put(80,0){\circle*{3}}\put(200,0){\circle*{3}}
+\color{red!65!black}\linethickness{1.2pt}
+\Line(70.4,0)(164,72)
+\put(70.4,0){\circle*{4}}\put(86,12){\circle*{4}}\put(164,72){\circle*{4}}
+\put(60,-13){\small $w$}\put(73,17){\small $x$}\put(168,77){\small $y$}
+\end{picture}\par
+\small The ray from $y$ through $x$ reaches $w\in E$ when $s\ge 2d/\eta$.\\
+Diagram prepared with OpenAI Codex using \LaTeX{} drawing commands.
+\end{center}
+Second, an upper bound on the
+contribution from $s\le u$ for $2d<u$ is
+\begin{equation}\label{cap}
+ \frac1d\int_0^{2d} w(s)\ud s+\int_{2d}^{u}\frac{w(s)}{s-d}\ud s .
+\end{equation}
+
+\begin{lemma}\label{edge}
+For a fixed polygon and $z$ in the relative interior of a fixed
+side, $F_K(x)/d\sim b\log(1/d)$ as $d\downarrow0$.
+For the chords $E_j$ of Theorem~\ref{all} with $j\to\infty$ or the
+sides of Theorem~\ref{reg} with $q\to\infty$, uniformly along
+sequences with $\eta$ bounded below and $d\to0$,
+\[
+            F_K(x)/d=b\log(1/d)+\beta+o(1),
+\]
+where $\beta=\beta_*$ or $2\pi$, respectively. For the accumulating
+chords assume in addition $d=o(b)$.
+\end{lemma}
+\begin{proof}
+For fixed sides use $w(s)=b+O(s)$ near zero, \eqref{base},
+\eqref{cap}, and the bound $2V/u$ on the contribution from $s>u$.
+For shrinking chords the enclosing circle, with radius bounded
+uniformly, gives $w(s)\le b+C\sqrt s$ by the formula for its sections.
+Thus for fixed small $u$ the near contribution to $F_K(x)/d$ lies
+between
+\[
+ b\log(1/d)-O_\eta(b(1+|\log u|))
+ \quad\text{and}\quad
+ b\log(1/d)+O(b(1+|\log u|)+\sqrt u).
+\]
+The logarithmic coefficient in the upper bound is exactly $b$
+because the second integral uses $1/(s-d)$.
+
+On $s>u$ in the accumulating example the line through any such $y$
+reaches the supporting line within $O(d/u)=o(b)$ of $z$, hence
+on the side. Dominated convergence
+on $s>u$ gives $\int_{K\cap\{s_{z_*}>u\}}dy/s_{z_*}(y)$, since the
+chord normals converge to the circle normal. This integral increases
+to $\beta_*\le2\pi$ for the unit circle.
+
+For regular polygons take a subsequence on which the side normals
+converge to $z_0\in\partial D$. For each fixed $y$ interior to $D$
+of limiting depth greater than $u$, the trial point
+$x+(1-\epsilon)d(x-y)/s_z(y)$ belongs to the polygon eventually.
+Indeed the normals of sides with slack at $x$ less than $C_u d$
+converge uniformly to $z_0$, since the inradius tends to one and
+$x\to z_0$. Their slack at $x$ is at least $d$, by radial
+contraction from the centre. The outward displacement in those
+directions is at most $(1-\epsilon/2)d$ eventually. Other sides
+allow the full displacement by choosing $C_u$ sufficiently large.
+The upper bound from the supporting line gives convergence on
+$s>u$, as before. Finally let $u\downarrow0$ in the near and far
+bounds. The disk integral is independent of $z_0$.
+\end{proof}
+
+\paragraph{Uniform integration near vertices.}
+In \eqref{area} the range $\delta>L^{-1/2}$ has exponentially small
+contribution in $\sqrt L$. On all sides together the part with
+$\eta<\sqrt\delta$ contributes $O(L^{-1/2})$ to $\E I/U$,
+by integrating $C L\sqrt\delta\,e^{-c_3 L\delta}$ and using the
+bounded perimeter. On the remaining part, \eqref{base} with
+$u=h/2$ and \eqref{bounds} yield
+\begin{equation}\label{maj}
+             Q_n(x)\le C\exp\{-c_4 Ld(1+b\ell)\}.
+\end{equation}
+In fact $\log(\eta/d)\ge\tfrac12\log(1/\delta)-O(1)$.
+A side thus contributes at most $C b/(1+b\ell)$ on the remaining
+part. The discarded terms, including the cell error, are $o(1/\ell)$.
+
+\paragraph{Fixed polygons.}
+Put $t=L\ell d$. For fixed $t>0$ and $0<r<1$,
+$L F_K(x)\to b t$. The majorant \eqref{maj} is integrable in $t$
+for each of the finitely many sides. The area formula gives
+$C_{\rm pol}(c)$ on integrating over $t$ and then arclength.
+For the unit square, $b=1$, $P_K(0,y)=y(1-y)$ and the count in
+\eqref{weight} for $s\le1$ is
+$(1+\lfloor1/s\rfloor)(1+\lfloor y/s\rfloor+
+\lfloor(1-y)/s\rfloor)-1$. There are no additional lattice vectors
+for $s>1$. The four sides therefore give the same square constant
+as the direct count.
+
+\paragraph{Accumulating chords.}
+Let $J_0=(B\ell/\beta_*)^{1/\alpha}$. Consider $j/J_0\to u>0$
+finite, $t=Ld>0$ fixed and $r\in(0,1)$ fixed. Here $b_j\ell\to
+\beta_*u^{-\alpha}$ and $d=o(b_j)$, so
+\[
+    L F_K(x)\to \beta_*(1+u^{-\alpha})t,\qquad x'\to z_* .
+\]
+Sum in \eqref{area} by treating side $j$ as a step of length $1/J_0$
+in $u$. On multiplying by $\ell^{1-1/\alpha}$ the factor from
+arclength is $\ell^{1-1/\alpha}J_0 b_j\to
+(B/\beta_*)^{1/\alpha}\beta_*u^{-\alpha}$.
+After integration in $r,t$ the majorant is
+$C\min(1,u^{-\alpha})$ by \eqref{maj}, using the step
+$((j-1)/J_0,j/J_0]$. Finitely many extra sides contribute $O(1/\ell)$
+before rescaling. Dominated convergence, first on compact
+$u$-intervals away from zero and then on the tails, gives
+\eqref{series}. This proof also works after dilation, with the
+circle bound for $\beta_*$ multiplied by the dilation factor.
+
+\paragraph{Growing regular polygons.}
+Here $b_q=2\sqrt{\pi\tan(\pi/q)/q}\sim 2\pi/q$.
+Use $t=L W_n d$. Since $\log W_n=O(1+\log\ell)$ and
+$b_q\log W_n/W_n\to0$, Lemma~\ref{edge} gives $L F_{K_n}(x)\to t$
+for fixed $t>0$ away from the endpoints in fractional arclength.
+Parametrize the boundary by polar angle $\theta$ and write
+$z_\theta=(\cos\theta,\sin\theta)$. The arclength derivative is
+the inradius times $\sec^2$ of the angle to the side normal, hence
+$1+o(1)$ uniformly off the vertices. The weight converges to
+$H_{D,c_0}(z_\theta)$ along any convergent sequence of angles, by
+Proposition~\ref{local}. This disk weight is continuous by the
+same radial convergence and the integral bound in \eqref{weight}.
+For $\eta\ge\epsilon$ convergence on compact positive $t$-intervals
+is uniform by subsequences. The omitted $\eta<\epsilon$ costs
+$O(\epsilon)$ after rescaling by $W_n$, by \eqref{maj} and the
+vertex estimate. The same bound gives exponential tails in $t$.
+Letting $\epsilon\downarrow0$ proves Theorem~\ref{reg}.
+
+\section{Dependence, spatial limits and last occurrence}\label{marks}
+
+\paragraph{From one site to many.}
+In this section index sites by their integer coordinates $a$, and
+abbreviate $w_n(a/n)$ to $w_a$. For distinct sites $a,b$ let
+$m_a(b)$ count sites other than $a$ on their line, and put
+$m_a(a)=0$. Summing by primitive length, with $O(h)$ directions
+of length in $[h,h+1)$ and $O(n/h)$ other sites per direction, gives
+\[
+ \sum_b m_a(b)=O(n^2 L),\qquad \sum_b m_a(b)^2=O(n^3).
+\]
+The array is symmetric. For fixed distinct $a_1,\ldots,a_k$ without
+a collinear triple, let $P$ be their simultaneous isolation
+probability given their presence. In independent sampling,
+\begin{equation}\label{pair}
+ \left|\log\frac P{\prod_i w_{a_i}}\right|
+ \le C_k\sum_{i<j}
+  \left[p m_{a_i}(a_j)+p^3\sum_b m_{a_i}(b)m_{a_j}(b)\right].
+\end{equation}
+Indeed, clear the joining lines of all other sites. The logarithm of
+the cost is bounded in absolute value by the first sum up to constants.
+In each pencil delete those lines and the cleared sites. The remaining
+blocks must each contain at most one occupied site. Their individual
+probabilities $f(m)=\Pr(\operatorname{Bin}(m,p)\le1)$ are bounded
+below and $0\le f(m-1)-f(m)\le mp^2$. Thus the change in their log
+product from $\prod_i w_{a_i}$ also costs at most a constant times
+the first sum, counting removed sites once per pencil. Positive
+association of decreasing events in a product measure gives the
+lower bound (condition on one coordinate at a time).
+
+For the upper bound expose constraints one at a time. For a block
+$B$ of pencil $i$, condition on preceding constraints and reveal
+everything outside $B$. Each preceding block meets $B$ in at most
+one site. Some $K_B$ sites are now forced empty and the others are
+independent with probability $p$. Before the outside reveal, the
+conditional expected number forced is at most
+$p\sum_{b\in B}\sum_{j\ne i}m_{a_j}(b)$ by a union bound, since a
+decreasing event cannot increase the marginal occupancy. The increase
+in success probability is at most $|B|p^2$ times that expectation.
+Divide by $f(|B|)$ and sum over the disjoint blocks within each pencil,
+using $|B|\le m_{a_i}(b)$ for $b\in B$. This gives \eqref{pair}.
+
+Let $\mu=p\sum_a w_a$. By the universal bounds and
+Proposition~\ref{local}, $\max_a w_a/\sum_b w_b=O(L\ell/n^2)$.
+For two independent sites chosen with these weights the mean of the
+pair error in \eqref{pair} is $O(L^4\ell^2/n)$, by summing first over
+the sites for each $b$. It is uniformly bounded by Cauchy--Schwarz.
+Repeated sites have probability $O_k(L\ell/n^2)$, and a collinear
+triple has probability $O_k(L\ell/n)$ by fixing two sites first.
+Thus the falling factorial moments satisfy
+\[
+                 \E(I)_k=\mu^k(1+O_k(L^4\ell^2/n)).
+\]
+The error in absolute value is still $O_k(\mu^k L^4\ell^2/n)$ if
+the indices are restricted to prescribed sets and the product on
+the right uses the corresponding restricted means.
+
+For uniform sampling, condition on the specified sites being present.
+Isolation is then decreasing in the other sites. Bracket their count
+using Bernoulli samples at $(c\pm L/\sqrt n)/n$ in a common ordering.
+The failure probability is $\exp(-\Omega(L^2))$ by binomial tails,
+since $N=Vn^2+O(n)$. This beats every inverse polynomial, including
+after summing over all specified tuples. Inclusion probabilities for
+the specified sites agree up to a factor $1+o(1)$. Moreover
+$|\partial_c\log w_a|=O(L)$ uniformly, by differentiating the product
+in Proposition~\ref{local} and summing $O(m_a(b)^2/n^2)$ once per
+line. Thus even the individual means have ratio $1+o(1)$ across
+the perturbations. This proves the same asymptotics with relative
+error $o(1)$ for unrestricted moments and additive error $o(\mu^k)$
+for restricted moments. In particular all stated mean estimates
+transfer. The second moment and the Poisson method of moments now
+give the count assertions of Theorem~\ref{poi}.
+
+\paragraph{Spatial intensities in the window.}
+Use radial projection from $o$ to specify $z$ and use $d=\delta h$
+as above. Ties at vertices may be broken deterministically.
+Mark every isolated point with the indicated coordinates. Under
+\eqref{window} the resulting finite point measure converges to a
+Poisson process whose intensity is $c_*e^{-v}$ times the entry below.
+Here $H=H_{K,c_*}$ and $\lambda=Ac_*^2$.
+\begin{enumerate}
+\item If $C_{\rm sm}>0$, use $(z,t)$ with $t=Ld$. The entry is
+\[
+                H(z)e^{-\lambda\beta_K(z)t}\ud\sigma(z)\ud t .
+\]
+Use zero density at infinite $\beta_K$.
+\item For fixed polygons use the side, $z$ and $t=L\ell d$.
+On side $E$ the entry is
+$H(z)e^{-\lambda b_E t}\ud\sigma(z)\ud t$.
+\item For Theorem~\ref{all} use $u=j/J_0$, fractional arclength $r$
+and $t=Ld$. The entry on $(0,\infty)\times(0,1)\times(0,\infty)$ is
+\[
+ H(z_*) (B/\beta_*)^{1/\alpha}\beta_* u^{-\alpha}
+  e^{-\lambda\beta_*(1+u^{-\alpha})t}\ud u\ud r\ud t.
+\]
+The finitely many other sides have vanishing mass. In particular the
+limiting marginal density for $u$ given a single isolate is proportional
+to $1/(1+u^\alpha)$.
+\item For Theorem~\ref{reg} use polar angle $\theta$ and $t=L W_n d$.
+The entry is $H_{D,c_*}(z_\theta)e^{-\lambda t}\ud\theta\ud t$.
+\end{enumerate}
+
+Indeed, inserting bounded continuous test functions in the area
+calculations proves convergence of the intensity measures. To justify
+using the actual cell centres for the marks, the radial gauge about
+$o$ is Lipschitz with constant at most $1/a_0$ by subadditivity.
+Projection is therefore Lipschitz on the outer half of the radial
+range. At a point of unique normal the nearby normals converge to
+that normal by compactness. Thus a cell perturbation changes $Ld$
+by $o(1)$ at fixed $t$ in the first case. In the polygon cases, away
+from the discarded endpoints, the side is unchanged for the fixed
+sides and the relevant accumulating chords ($b_j\asymp1/\ell$ on
+compact $u$-intervals). For the regular polygons $h$ is constant
+across all sides. These facts and the integrable bounds above
+justify the replacements, including tightness at the ends of the
+coordinate ranges. Exceptional marks on vertices or endpoints can
+be kept in the closure, with zero limiting mass. The restricted
+factorial moments give independent Poisson counts on disjoint
+continuity sets. Approximation on compact sets by step functions
+and the tail bounds give weak convergence of the finite point measures.
+
+\paragraph{Last occurrence.}
+Let $c$ solve \eqref{window} with no error and $j=\lfloor cN/n\rfloor$.
+By exchangeability the probability of isolation on arrival at step
+$i$ is $\E I_i/i$, where $I_i$ counts isolates at that step.
+It is nonincreasing by fixing the arriving point and adding predecessors.
+For $j\le i\le i_0=\lceil 2c_* N/n\rceil$ the explicit equivalents give
+$\E I_i/i\le C_v n^{-1}\exp(-c_5 L(i-j)/n)$ with $c_5>0$.
+For the intrinsic window, monotonicity of
+$\exp(-Ac^2L F_K)$ in $c$ and the uniform weight bounds give
+$B_n(c')\le C B_n(c)$ whenever $c\le c'\le 3c_*$, so the same
+estimate holds. This sums to $O_v(1/L)$. The arrival probability at $i_0$ is
+$O(n^{-4}/L)$ and there are $O(n^2)$ subsequent arrivals.
+An old point cannot regain isolation. Thus $\{J\le j\}$ differs
+from $\{I_{j+1}=0\}$ by probability $o(1)$, proving Theorem~\ref{poi}.
+
+\input{completion}
+\input{regular}
+\input{bounded}
+\input{arrival}
+
+\paragraph{Example with a half-Cauchy law.}
+Take the construction following Theorem~\ref{all} with angular
+gaps $3/(\pi j^2)$ on the unit circle. These sum to $\pi/2$,
+and the chord lengths satisfy $b_j\sim 3/(\pi j^2)$. Thus
+$J_0=\sqrt{3\ell/(\pi\beta_*)}$. If $J_{\rm side}$ is the index
+of the radial sector of the final isolate, assigned zero on the
+finitely many other sides, then for $x>0$,
+\[
+ \Pr(J_{\rm side}\le xJ_0,\ Y\le v)\longrightarrow
+ \frac{2}{\pi}\arctan(x)\exp\{-C_2(c_*)e^{-v}\}
+\]
+in the explicit window $g_n=\sqrt\ell$. Here the half-Cauchy
+factor comes from the normalized integral in \eqref{series}.
+The random index records the site of the last isolate. The new arrival is described by Proposition~\ref{gcd}.
+
+\input{location}
+
+\section*{Verification and data availability}
+All examples use explicit mathematical constructions. No external
+dataset is used. The accompanying \texttt{check\_convex.py} tests finite line counts,
+one-site probabilities and geometric identities. The separate script
+\texttt{check\_arrival.py} tests the recording and counting steps. The file
+\texttt{check\_location.py} checks finite posterior probabilities,
+list bounds and the divisor averaging step. The two rational sums in
+Corollary~\ref{fourth} are certified by \texttt{check\_fourth.py}.
+The script \texttt{check\_void.py} tests the coupling and the finite
+inequalities of Section~\ref{lift}. The scripts are included
+with this draft and use only the Python standard library. These
+finite checks do not certify any limiting argument.
+
+\newpage
+\section*{Use of AI and status of this draft}
+OpenAI Codex (GPT-6) was used in developing conjectures and proofs,
+drafting and revising the text, preparing the geometric diagram,
+writing verification scripts and comparing related literature.
+The sources include working notes and related drafts from the same
+research project. The mathematical arguments, source permissions
+and publication declarations await independent author review.
+
+\begin{thebibliography}{9}
+\bibitem{AGG} R. Arratia, L. Goldstein and L. Gordon,
+\href{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf}{Two moments suffice for Poisson approximations: the Chen--Stein method},
+\emph{Ann. Probab.} \textbf{17} (1989), 9--25.
+\bibitem{BB} A. D. Barbour and T. C. Brown,
+\href{https://user.math.uzh.ch/barbour/pub/Barbour/BBrown_PointProcess.pdf}{Stein's method and point process approximation},
+\emph{Stochastic Process. Appl.} \textbf{43} (1992), 9--31.
+\bibitem{GC} G. Xiong and W.-S. Cheung,
+Chord power integrals and radial mean bodies,
+\emph{J. Math. Anal. Appl.} \textbf{342} (2008), 629--637.
+\href{https://doi.org/10.1016/j.jmaa.2007.12.033}{doi:10.1016/j.jmaa.2007.12.033}.
+\bibitem{HM} P. Haukkanen and J. K. Merikoski,
+Some formulas for numbers of line segments and lines in a rectangular
+grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041} (2011).
+\bibitem{Kuz} S. Kuzuoka,
+On the conditional smooth R\'enyi entropy and its applications in
+guessing and source coding, \href{https://arxiv.org/abs/1810.09070}{arXiv:1810.09070} (2018).
+\bibitem{LZ} V. Lotito and T. Zambelli,
+\href{https://doi.org/10.1016/j.cis.2020.102252}{Pattern detection in colloidal assembly: A mosaic of analysis techniques},
+\emph{Adv. Colloid Interface Sci.} \textbf{284} (2020), 102252.
+\bibitem{Pen} M. D. Penrose, Connectivity of soft random geometric
+graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897} (2013).
+\bibitem{Tian} F. Tian,
+On partial Steiner $(n,r,\ell)$-system process,
+\href{https://arxiv.org/abs/2007.12490}{arXiv:2007.12490} (2020).
+\end{thebibliography}
+\end{document}

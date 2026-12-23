@@ -1,0 +1,106 @@
+\section{Partial colouring as two weighted estimates}
+
+Fix constants $0<R\le1$ and $\epsilon>0$, and assume $\rho\le R$.
+Use $b=\lceil(1+\epsilon)\sqrt R B(d)\rceil$. A partial colouring
+leaves some sampled sites uncoloured and is proper on the rest.
+A set is monochromatic only if all of its sites receive a colour.
+
+\begin{theorem}\label{tr:partial}
+For any deterministic $U$ of size $n$ one can partially colour
+$R_p\cap U$ with $b$ colours so that for fixed $c,C>0$,
+uniformly in $U$,
+\begin{equation}\label{tr:loss}
+ \E\,\#\{\text{omissions}\}\le pnN^{-c},\qquad
+ \Pr(x,y\text{ monochromatic})\le Cp^2/b
+                       \quad(x\ne y\text{ in }U).
+\end{equation}
+The probabilities include the randomness of the colouring.
+\end{theorem}
+
+Put $\eta=\zeta/10^5$. For $n<DN^{-\eta}/\ell$ assign independent
+uniform colours and remove one point of every monochromatic edge.
+There are at most $n^2\ell$ triples, so even the expected number of
+sampled triples is at most $pn A N^{-\eta}$. For the rest of the
+argument work on the induced system on $U$ with $n\ge DN^{-\eta}/\ell$.
+Write
+\begin{equation}\label{tr:notation}
+ \begin{gathered}
+ s=b\left\lceil\frac{np+(np)^{2/3}}{b}\right\rceil,\qquad
+ k=s/b,\qquad z=b^{-2},\quad\theta=(1-z)^{-1},\\
+ M=C_0(A+\log N),\qquad L=\log\binom ns+s\log b .
+ \end{gathered}
+\end{equation}
+Here $C_0$ is a sufficiently large fixed constant. In particular
+\[
+ s,k,Dp/\ell\ge N^{40000\eta},\quad
+ p\ell\le N^{-90000\eta},\quad s/(np)=1+O(N^{-10000\eta}),
+ \quad M\log\theta=o(\log N).
+\]
+We use $\alpha>0$ for an exponent that may decrease a finite number
+of times. All polynomial savings are uniform in $U$. Factors
+$A,b,\log N,e^{O(d)}$ and their fixed powers are $N^{o(1)}$.
+
+For a family $\mathcal T$ of deterministic functions $U\to[0,1]$
+with $\log(2+|\mathcal T|)\le sN^{-500\eta}$, write $\bar f$ for
+the uniform average. Let $\mathcal A$ be the proper colourings of
+$s$ points inducing a linear triple system of maximum degree at most $M$, each class
+of size $k$ and every class $C$ satisfying
+\begin{equation}\label{tr:tests}
+           \left|k^{-1}\sum_{x\in C}f(x)-\bar f\right|
+                         \le N^{-30\eta}\quad(f\in\mathcal T).
+\end{equation}
+We write $e(X)$ for the edge count on the support of a colouring.
+For a uniform $s$-subset $S$ let
+\[
+ Z(S)=b^{-s}\theta^{e(S)}
+              \#\{X\in\mathcal A:\operatorname{supp}X=S\}.
+\]
+
+\begin{proposition}\label{tr:pair}
+For a choice of $\mathcal T$ as above,
+$\log\E Z(S)^2\le sN^{-\alpha}$.
+\end{proposition}
+\begin{proposition}\label{tr:scan}
+For every such $\mathcal T$ there is a law on $X\in\mathcal A$
+with
+\[
+ H(X)+\E e(X)\log\theta\ge L-sN^{-\alpha},\qquad
+ \Pr(x,y\text{ monochromatic in }X)\le C p^2/b\quad(x\ne y).
+\]
+Here $H$ denotes Shannon entropy in nats.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{tr:partial}]
+Assign arbitrary nonnegative costs to unordered pairs. Let $V$
+be $Cp^2/b$ times the sum of costs, with $C$ from
+Proposition~\ref{tr:scan}. The subfamily of colourings with total
+monochromatic cost at most $2V$ has probability at least one half
+in that law. By Cauchy--Schwarz and Proposition~\ref{tr:pair},
+$\sum_{\mathcal A}\theta^{e(X)}\le\exp(L+sN^{-\alpha})$.
+On each side of the split, conditional entropy plus expected
+log weight is at most the log of the corresponding weight sum,
+by nonnegative relative entropy. The split costs at most $\log 2$.
+Proposition~\ref{tr:scan} thus gives the low-cost side weight
+at least $\exp(L-O(sN^{-\alpha}))$. Applying Cauchy--Schwarz
+to its normalized count on $S$ gives existence there with
+probability at least $\exp(-O(sN^{-\alpha}))$.
+
+Let $Y$ be the fewest deletions needed to colour the remainder
+properly with total cost at most $2V$, discarding all other
+restrictions. A swap changes $Y$ by at most one, by deleting the
+new point. Expose the $s$ sites in order. The conditional completions
+for any two choices at a step couple by transposing those sites.
+Azuma's inequality gives
+$\Pr(Y=0)\le\exp(-(\E Y)^2/(2s))$, so $\E Y=O(sN^{-\alpha/2})$.
+In a uniform ordering take $S$ first and an independent binomial
+size for the sample prefix. Restrict the colouring to this prefix
+if its size is at most $s$, and omit everything otherwise. The
+exception has probability $\exp(-\Omega((np)^{1/3}))$ by Chernoff.
+
+This gives a uniform mean loss bound for every cost vector.
+The vectors of pair probabilities attainable with this loss
+bound are compact and convex by randomization on finite sets.
+Separation from the lower orthant with upper endpoints $2Cp^2/b$
+would use a nonnegative normal, contradicting the cost conclusion.
+This gives one law satisfying all the bounds.
+\end{proof}

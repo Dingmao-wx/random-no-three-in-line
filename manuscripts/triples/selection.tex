@@ -1,0 +1,368 @@
+\section{A compensated selection process}\label{tr:select}
+
+\begin{proof}[Proof of Proposition~\ref{tr:scan}]
+Put $F=N^{1000\eta}$. In the host restricted to $U$, call
+two sites exceptional as a pair if their link graphs have more
+than $D/F$ edges in common. For fixed $x$ the sum of its link
+intersection sizes with all other links is at most $D\ell$,
+by counting the possible third sites of each link edge. Thus
+every site has at most $F\ell$ exceptional partners. Delete all
+triples containing an exceptional pair for the duration of the
+scan. Write $\mathcal H'$ for the resulting system and $e'$ for
+its induced edge count. All link calculations in this section
+use $\mathcal H'$ unless stated otherwise. At the end we will
+remove one endpoint of each selected exceptional pair, recovering
+legality in the original system. Even at pair degree two this
+precaution can matter: two centres may have the same matching
+as their entire link.
+
+First propose independently a uniform label in $[b]$ at each
+site. Write $\mathcal C$ for this assignment. Include the constant
+one among the tests. Outside an event smaller than every inverse
+power of $N$, every test sum on every proposed class differs from
+$n\bar f/b$ by at most $nN^{-45\eta}/b$, and in each link at
+most $2D/b^2$ pairs have both labels equal to the centre's.
+The former follows by Hoeffding and the test count. For the latter,
+condition on the centre label. The count has mean at most
+$D/b^2$, and changing one proposal affects at most the degree
+of that site in the link. The squared sensitivities sum to at
+most $2D\ell$, so bounded differences gives failure probability
+at most $\exp(-\Omega(D/(\ell b^4)))$. Fix a good assignment until we average over
+proposals below.
+
+\paragraph{Trials and stopping.}
+Take a fixed order on $U$, and put
+\[
+     \mu=(s/n)(1+2N^{-35\eta}),\qquad
+     \beta=\mu N^\eta,\qquad \sigma=N^{-100\eta}.
+\]
+Each site starts with weight one. At site $i$ freeze its weight
+and select it with probability $q_i$ equal to $\mu$ times that
+weight, using a fresh uniform random number. Write $X_i$ for the
+indicator. For a later active site $x$, update its weight only
+when there is at least one triple $\{y,i,x\}$ with $y<i$ and $X_y=1$.
+If there is a unique such witness, multiply by
+\[
+             v=\begin{cases}0&\text{if the proposals agree on the triple},\\
+                        \theta&\text{otherwise}\end{cases}
+       \quad\text{on success},\qquad
+             \frac{1-q_i v}{1-q_i}\quad\text{on failure}.
+\]
+If there are several witnesses, make just one update with $v=0$
+on success and the corresponding failure multiplier $1/(1-q_i)$.
+This more restrictive rule will simplify the entropy bound.
+Remove sites of weight zero, and retire those of weight at least
+$N^\eta$, keeping their weights frozen. Skipped trials have
+$q_i=X_i=0$. Hence $q_i\le\beta$ and all multipliers are
+nonnegative with conditional mean one. The selected set is proper in $\mathcal H'$,
+since a monochromatic triple would kill its last site at its
+second trial.
+
+Let $H_{ix}$ indicate that $x$ is due an update at $i$, known
+before the trial. Stop globally after any step at which for some
+nonexceptional pair $x,x'$ the cumulative sum of $q_i H_{ix}H_{ix'}$ exceeds
+$\sigma$. Freeze all remaining sites and skip their trials.
+Thus each such sum is always at most $2\sigma$.
+The probability of stopping is smaller than any inverse power.
+Indeed the selected sites are contained in the independent
+$\beta$-sample obtained from the same uniform variables.
+Write $Y_y$ for the indicators of that dominating
+sample. For two fixed nonexceptional endpoints, a common update
+at $i$ requires earlier selected witnesses $y,z$ with
+$\{i,y\}$ in the first link and $\{i,z\}$ in the second link.
+The cumulative sum is therefore bounded by
+\[
+           \beta\sum_{i,y,z}Y_y Y_z
+\]
+over these choices, even dropping the order restrictions.
+For $y=z$ there are at most $2D/F$ terms, with multiplicity at
+most $\ell$ at any one site. For $y\ne z$ there are at most
+$2D\ell$ terms, at most $2\ell^2$ touching any one site and at
+most $2\ell$ on any fixed unordered pair.
+In a fixed $j$th moment expansion, charge $\beta$ for each new
+site and the prefactor $\beta$ for each term. For each extension
+the costs for diagonal terms using a new or old site, and for
+off-diagonal terms using two, one or zero new sites, are at most
+a constant depending on $j$ times
+\[
+ D\beta^2/F,\quad \ell\beta,\quad
+ D\ell\beta^3,\quad \ell^2\beta^2,\quad\ell\beta ,
+\]
+respectively. All are $O(N^{-900\eta})$ by
+$D\beta^2\le N^{3\eta}$ and $\ell\beta\le N^{-89000\eta}$.
+Taking $j$ sufficiently large, Markov at $\sigma$ and a union
+bound over centres prove the stop estimate.
+
+\paragraph{Joint bounds.}
+The weight of any point, frozen no later than its own trial,
+is a martingale with mean one bounded by $2N^\eta$. For distinct sites, no two forming an
+exceptional pair, take one factor per site, either its weight frozen
+at a prescribed time up to its trial, $q_i/\mu$, or $X_i/\mu$.
+Under this pair restriction the expected product of $m$ such factors is $O_m(1)$ for fixed
+$m$. We will use the following additional version for
+$m=O(\log N)$. Group the factors in pairs or singletons. Kill
+the product if a tracked indicator success issues a nontrivial
+update to a still moving tracked weight outside its group. Then
+\begin{equation}\label{tr:joint}
+                \E\,\text{surviving product}\le2\theta^{2m}.
+\end{equation}
+
+To prove this, follow the moving weights until freezing. For
+a tracked trial factor $X_i/\mu$ multiply the pretrial weight by
+$X_i/q_i$ at a positive trial. For $q_i/\mu$ just freeze there.
+At skips use zero for trial factors. On an ordinary step (no
+tracked indicator trial) the conditional multiplier expectation
+equals one if at most one tracked weight is updated, apart from
+possible killing. With $a\ge2$ updates it differs from one before
+killing by at most $C q_i (a+1)^2(1+\theta^m)$ by expanding
+the failure product, since $m\beta=o(1)$. The sum of $q_i$ on
+these steps is at most $2\binom m2\sigma$. The predictable upper
+factors thus have product $1+O(N^{-100\eta+o(1)})$, since
+$\theta^m=N^{o(1)}$. At a tracked indicator trial only success
+contributes, costing at most $\theta^m$ for fixed products or
+$\theta^2$ under the killing rule. Dividing successively by these
+predictable bounds gives a nonnegative supermartingale, proving
+both assertions. The fixed product bound also holds if frozen
+weights are kept instead of setting skipped factors to zero.
+
+\paragraph{Controlling retirement.}
+For a centre $x$ sum over pairs $y<i$ in its link, on any prefix
+containing both sites. Use the two nondecreasing sums
+\[
+ V_x=\sum X_y X_i,\qquad
+ I_x=\sum_{\mathcal C(y)=\mathcal C(i)=\mathcal C(x)} X_y q_i .
+\]
+For each fixed $J_0>0$, simultaneously at all centres except with
+probability $O(N^{-J_0})$,
+\begin{equation}\label{tr:stars}
+        V_x\le C_{J_0}(A+\log N),\qquad
+        I_x\le(\eta/8)\log N .
+\end{equation}
+We give the details of the logarithmic moment argument.
+Call two vertex-disjoint link pairs conflicting if two endpoints,
+one from each pair, are exceptional together, or if there is
+a triple using one from each and a third site selected in the
+prefix. That witness may itself be among the four endpoints.
+A single link pair cannot be exceptional since triples containing
+exceptional pairs were dropped.
+
+For a fixed integer $j$, consider ordered lists of $j$ conflicts,
+marking a cross triple and witness when that is the reason for
+conflict. Require the four link sites of each new conflict to
+avoid all sites previously used, including marked witnesses.
+Weight the list by its term weights and all witness indicators.
+Its total expected weight, even on the full scan, is at most
+\begin{equation}\label{tr:conflict}
+      O_j(1)\big[D F\ell^2\beta^4+D^2\ell\beta^5\big]^j .
+\end{equation}
+Indeed the dominating sample and $q_i\le\beta$ allow charging
+$\beta$ per distinct site. For an exceptional cross pair there
+are $O(D F\ell^2)$ choices: the first link pair, an exceptional
+partner of one endpoint, and the other link pair through it.
+For a triple with a new witness outside the four sites use
+$O(D^2\ell)$ choices, paying for five sites. With a previously
+used witness or the centre itself, use $O_j(D\ell^2)$ choices
+since the first endpoint and witness determine at most $\ell$
+second endpoints. If the witness lies among the four sites,
+the cross triple contains one entire link pair. Choose that pair
+first, then the third site and its link partner in at most
+$\ell^2$ ways. These cases prove the display. Its bracket is
+at most $N^{-500\eta}$ eventually, by the bounds on $\beta$ above.
+
+For $V_x$ all positive terms have weight one. Except with
+probability $O(N^{-J_0-3})$ at a fixed centre no such list
+of positive terms exists for sufficiently large fixed $j$.
+Also, with the same error, the maximum degree in the link on
+selected sites is bounded by a fixed constant $C$ depending on
+$J_0$. In the dominating sample the probability of at least $C$
+neighbours of any specified site in a fixed link is at most
+$(\ell\beta)^C/C!$. Remove link pairs touching the sites of a
+maximal list. This costs $O_j(C)$ terms and leaves no conflicts
+among disjoint positive terms.
+
+For $I_x$ work at the first crossing of its threshold. Its mass
+is $O(\log N)$ there, since one step adds at most $\ell\beta$.
+The total term mass incident to any fixed vertex is at most
+$\ell\beta$. Except with probability $O(N^{-J_0-2})$ the ordered
+conflict mass (the sum of products of conflicting term weights)
+there is at most $N^{-\eta}$. Indeed each fixed list prefix excludes
+$O_j(\ell\beta\log N)$ mass. If the conflict mass exceeds
+$N^{-\eta}$ there are at least $N^{-\eta}/2$ weighted extensions
+at each step, choosing one reason for each conflict. Apply
+\eqref{tr:conflict} on the full scan and Markov at
+$(N^{-\eta}/2)^j$. No conditioning on the crossing is needed.
+
+Put $l=\lceil\log N\rceil$. Off these exceptional events, a
+crossing of either threshold $H$ in \eqref{tr:stars} yields
+at least $(H/2)^l$ total mass of ordered conflict-free $l$-tuples
+of vertex-disjoint terms. For $V_x$ choose successively after
+removing the bounded list, discarding at most $2C$ terms per
+choice and taking $C_{J_0}$ sufficiently large. For $I_x$
+draw proportionally to the term weights at the crossing. The
+chance of an intersection or conflict is at most
+$l^2(2\ell\beta/H+N^{-\eta}/H^2)=o(1)$.
+Each such tuple survives the killing rule in \eqref{tr:joint}
+through all its trials. A cross update would require a selected
+earlier witness already in the prefix. Thus summing that bound
+over deterministic tuples gives respective expected upper bounds
+\[
+    2\theta^{4l}(D\mu^2)^l,\qquad
+    2\theta^{4l}(2D\mu^2/b^2)^l
+\]
+for the surviving weights, without conditioning on the crossing.
+The first divided by $(H/2)^l$ is at most $N^{-J_0-2}$ by
+increasing $C_{J_0}$, and the second is smaller than any inverse
+power since $D\mu^2/b^2=O_R(d)=o(\log N)$. This proves
+\eqref{tr:stars}.
+
+A failure with multiple witnesses can increase the weight even
+without matching labels. To account for it put
+\[
+ J_x=\beta\sum_i\sum_{\substack{y<z\\
+        \{i,y\},\{i,z\}\in L_x}}Y_yY_z ,
+\]
+where $L_x$ is the link at $x$. The off-diagonal moment argument
+in the stop estimate applies with both links equal to $L_x$:
+the counts are still at most $2D\ell$ in total, $2\ell^2$
+through a site and $2\ell$ per pair. Thus $J_x\le\sigma$
+simultaneously except with probability smaller than any inverse
+power. Each such failure costs at most $2q_i\le2\beta$ in log
+weight and has at least one pair of earlier witnesses. All positive
+log increments up to retirement at $x$ are therefore bounded by
+$2I_x+2J_x+V_x\log\theta$, including the triggering step.
+Since $(A+\log N)\log\theta=o(\log N)$, retirement has probability
+smaller than every fixed inverse power. Also the degree bound $M$
+holds with probability $1-O(N^{-20})$ for a fixed large $C_0$,
+by choosing $J_0=20$.
+
+\paragraph{Entropy and signed cancellation.}
+For every triple $y<i<x$ we have, conditional on the proposals,
+\begin{equation}\label{tr:signed}
+                 \E[X_y q_i q_x]=\mu^3(1+O(N^{-\alpha})).
+\end{equation}
+All pairs of these three sites are nonexceptional. Track their
+normalized factors as above, keeping frozen weights at skipped sites.
+At ordinary steps the absolute conditional drift is at most the
+pretrial product times $Cq_j$ when there are simultaneous updates,
+and zero otherwise. The sum of these latter charges is at most
+$6C\sigma$. The products themselves are bounded by $O(N^{3\eta})$
+before trial $y$. After $y$ a normalized indicator may be large,
+so use the following expectation argument. Divide by the successive
+predictable upper factors $1+Cq_j$ at simultaneous steps and a
+constant at the indicator step. Their total product is bounded
+and the resulting process $Z$ is a nonnegative supermartingale.
+For predictable nonnegative $a_j$ with pathwise sum at most $u$,
+$\E\sum_j a_j Z_{j-1}\le u\E Z_0$, by summation by parts using the
+remaining budget $u-\sum_{k\le j}a_k$. Thus ordinary drifts sum
+to $O(\sigma)$ in expectation.
+
+At the tracked indicator trial $y$ a later tracked site can be
+updated only through an additional earlier witness, since $i,x$
+are both still ahead. The probability of any such witness is at
+most $2\ell\beta$ by domination. The absolute conditional drift
+there is at most a constant times the pretrial product, yielding
+$O(N^{3\eta}\ell\beta)$ in expectation. The effect of keeping
+rather than killing skips is negligible by the stop and retirement
+estimates and the polynomial bound on normalized factors.
+Removal at zero has no effect. This proves \eqref{tr:signed}.
+
+Let $\mathcal X$ be the selected labelled set. Conditional on a good
+proposal assignment its entropy is the sum of the expected binary
+trial entropies. The mean size is $n\mu$ up to an arbitrarily
+small inverse power by the martingale weights and skip bounds.
+Since $q_i\le\beta$, the entropy equals
+\[
+    n\mu(1-\log\mu)-\E\sum_x X_x\log(q_x/\mu)+O(sN^{-\alpha}),
+\]
+where skipped terms are zero. Expanding the log as a sum of updates,
+success increments on selected endpoints contribute at most
+$e'(\mathcal X)\log\theta$. Every such increment corresponds to
+a distinct completed triple. Write $v_{yix}$ for the multiplier
+prescribed by a single witness. For the expected failure cost
+we claim
+\[
+      \mu^3\sum_{\{y,i,x\}\in\mathcal H',\, y<i<x}(1-v_{yix})
+                                  +O(sN^{-\alpha}).
+\]
+Indeed on $X_x=1$ the endpoint was active at $i$. With a unique
+witness expand the log as $(1-v_{yix})q_i+O(q_i^2)$.
+For a fixed triple the expected quadratic error is $O(\beta^4)$
+by domination on the two sites $y,x$. Removing $1-X_i$ from
+the linear term costs the same by domination on $y,i,x$.
+With $m\ge2$ witnesses the discrepancy between the actual log
+on failure and the sum of individual linear terms is
+$O(\binom m2\beta)$. The two witnesses and $x$ must be selected,
+so this adds $O(nD\ell\beta^4)$ in expectation by counting
+pairs of triples with the same last two sites. This is
+$O(sN^{-\alpha})$ since $D\mu^2=N^{o(1)}$ and $\ell\beta$
+is polynomially small. The remaining expectation for each
+triple uses $\E[X_y q_i X_x]=\E[X_y q_i q_x]$ by conditioning.
+Apply \eqref{tr:signed}, noting $nD\mu^3=O(s A)$.
+
+Average over all proposals, outputting the empty set on bad
+assignments. For every retained triple $\E v_{yix}=(1-b^{-2})\theta=1$ before
+discarding the negligible event. To recover all proposed labels
+given $\mathcal X$ requires at most
+$(n-\E|\mathcal X|)\log b$ entropy. Hence
+\begin{equation}\label{tr:energy}
+ H(\mathcal X)+\E e'(\mathcal X)\log\theta
+       \ge n\mu(1-\log\mu+\log b)-O(sN^{-\alpha})
+       \ge L-O(sN^{-\alpha}).
+\end{equation}
+
+\paragraph{Tests and trimming.}
+For fixed coefficients $a_x\in[0,1]$ sum $a_x\mu$ times the
+current weights, replacing a trial weight times $\mu$ by $X_x$
+at its trial and retaining frozen weights at skips. This is a
+martingale. Its increment at trial $i$ is $X_i-q_i$ times
+\[
+      a_i+\sum_{x:H_{ix}=1}
+            a_x\mu\,(\text{current weight at }x)\frac{v_{ix}-1}{1-q_i}.
+\]
+Write $S_i=\sum_{x:H_{ix}=1}\mu\,(\text{current weight at }x)$.
+The coefficient has absolute value at most $1+3S_i$.
+If $m_{iy}$ is the number of triples containing $i,y$, then
+$S_i\le\beta\sum_{y\ne i}m_{iy}Y_y$. This dominating sum has
+mean at most $2D\beta^2$, each summand at most $\ell\beta$.
+By Bernstein, simultaneously $S_i\le N^{5\eta}$ except with
+probability smaller than every inverse power. Stop before
+$S_i$ exceeds this bound, using only the actual predictable sum.
+The stopped martingale has jumps $O(N^{5\eta})$ and variance
+budget $O(sN^{11\eta})$ since $\sum_i q_i\le n\beta$.
+Scalar Freedman at deviation $kN^{-40\eta}$ has exponent
+$\Omega(sN^{-91\eta}/b^2)$, sufficient for all tests multiplied
+by each proposed class indicator. Outside the common failure
+event, stops and retirements, all selected class sizes are in
+$[k+kN^{-35\eta},k+3kN^{-35\eta}]$.
+
+Before trimming the classes, remove one site per selected
+exceptional pair and one per pair of selected original triples
+sharing a pair, taking the union of these removals.
+Their expected number is at most
+\[
+          O(nF\ell\beta^2+nD\ell\beta^4)
+                             \le sN^{-1000\eta}
+\]
+by domination. By Markov the total removed is at most
+$kN^{-35\eta}$ except with probability $O(N^{-900\eta})$.
+Now the induced system is linear, and every surviving original
+edge belongs to $\mathcal H'$. Trim arbitrarily to $k$ in each
+class. The proposal and martingale errors and the number removed
+per class imply \eqref{tr:tests}.
+
+Condition on these successes and the degree bound in $\mathcal H'$
+before trimming. The cost to \eqref{tr:energy} is $O(sN^{-\alpha})$:
+on the discarded event use $O((1+|\mathcal X|)\log N)$ bits to
+list the configuration, $\E|\mathcal X|^2=O(s^2 N^{2\eta})$ by
+domination and Cauchy--Schwarz. For the energy use
+$M|\mathcal X|\log\theta$ on the degree event and $N^3\log\theta$
+on its exceptional event of probability $O(N^{-20})$.
+All trimming costs $O(sN^{-35\eta}(\log N+M\log\theta))$ for
+listing deleted sites and losing incident edges of $\mathcal H'$.
+The final edge count agrees with the original system on the retained
+support. For a prescribed nonexceptional pair the probability of
+common proposals is $1/b$ and joint selection given good proposals
+has probability $O(\mu^2)$ by the two-factor estimate. Exceptional
+pairs never survive together. Conditioning loses at most a factor
+two, proving Proposition~\ref{tr:scan}.
+\end{proof}

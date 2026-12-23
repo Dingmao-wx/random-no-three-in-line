@@ -1,0 +1,1750 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Chromatic transitions in random grids and block systems}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\whp}{with high probability}
+\hypersetup{pdftitle={Chromatic transitions in random grids and linear block systems}}
+\begin{document}
+\paperheading{Chromatic transitions in random grids\\and linear block systems}
+
+\begin{abstract}
+Sample $n$ points uniformly without replacement from an $n$ by $n$ integer grid.
+Let $M$ be the largest number of sampled points on any line.
+With probability tending to one, the sample can be partitioned into exactly
+$\lceil M/2\rceil$ sets in general position. Moreover $M$ is attained by
+a row or a column. We obtain a distribution formula and identify the
+step at which a growing palette first becomes insufficient in a random
+ordering. In a uniform ordering let $T$ be the first sample size
+at or after $n$ for which this line bound fails. We obtain
+$T\sim(\pi/\sqrt3)n\sqrt{\log n/\log\log n}$ in probability.
+More generally, we obtain a density law for linear block systems
+with blocks of different lengths. It gives the leading integer
+and fractional chromatic numbers on every deterministic positive
+density subset of the square, up to sample sizes of $n$ times
+any fixed power of $\log n$. The relevant density is the maximum
+number of collinear triples per site in a restriction before sampling.
+For convex domains the threshold depends to first order only on
+the number of sites. Two separated squares can have a different
+threshold from a rectangle of the same size.
+The proof partitions blocks according to a fractional allocation
+of triple costs. A small-set bound on deterministic triple counts
+is equivalent to the uniform degeneracy estimate used to colour
+the remainder. A construction over binary fields separates this
+condition from a stronger spectral criterion. Below the transition
+we count optimal partitions and show that two uniform optima
+typically agree on a vanishing fraction of sites even after the
+best permutation of the parts.
+\end{abstract}
+
+\section{The colouring problem}
+
+For $R\subseteq[n]^2$ let $\chi_h(R)$ be the fewest colours needed so that
+no line contains more than $h$ points of any one colour. Let $M(R)$ be
+the largest number of points of $R$ on a line, and $M_0(R)$ the analogous
+maximum over rows and columns. In particular, $\chi_2$ is the minimum
+number of parts in a partition into sets with no three collinear.
+The elementary lower bound is $\lceil M(R)/h\rceil$.
+
+\begin{theorem}\label{grid}
+Let $h\ge2$ be fixed, $L=\log n$ and $\lambda=np$. For any fixed $C>0$
+assume $\lambda\ge L^{-C}$ and
+\[
+ \lambda\le c\,\sqrt{L/\log L}\quad(h=2),\qquad
+ \lambda=o(L)\quad(h\ge3),
+\]
+where $c>0$ is a sufficiently small absolute constant in the first case.
+Sample independently at rate $p$, or uniformly with size $\lfloor n^2p\rfloor$.
+Then \whp,
+\[
+      M(R)=M_0(R),\qquad
+      \chi_h(R)=\left\lceil M_0(R)/h\right\rceil .
+\]
+Uniformly for integers $q\ge0$,
+\begin{equation}\label{law}
+ \Pr(\chi_h(R)\le q)
+   =\exp\{-2n\Pr(\Bin(n,p)\ge hq+1)\}+o(1).
+\end{equation}
+In particular, for $p=1/n$ we have
+$\chi_2(R)\sim\log n/(2\log\log n)$ in probability.
+\end{theorem}
+
+Here \emph{with high probability} means with probability tending to one.
+Section~\ref{process} proves the equality with $\lceil M/h\rceil$
+simultaneously over an interval of sample sizes and derives the
+distribution of a first failure time.
+
+
+Write $\ell=\log L$, $b_n=\sqrt{L/\ell}$ and let $\chi_f$
+denote fractional colouring at capacity two. The next theorem
+locates the change of behaviour up to constant factors.
+
+\begin{theorem}\label{transition}
+Let $R_m$ be the first $m$ points of a uniform ordering.
+For some absolute $c'>0$, every fixed $a>\pi/\sqrt3$ and every fixed
+$B\ge1$, the following hold simultaneously \whp:
+\begin{align*}
+ n\le m\le c'nb_n\quad&\Longrightarrow\quad
+       \chi_2(R_m)=\lceil M(R_m)/2\rceil,\\
+ anb_n\le m\le nL^B\quad&\Longrightarrow\quad
+       \chi_f(R_m)>\lceil M(R_m)/2\rceil .
+\end{align*}
+Throughout $n\le m\le nL^B$, on the same event,
+\[
+ \chi_f(R_m)\asymp_B\chi_2(R_m)
+      \asymp_B L/\ell+(m/n)b_n .
+\]
+\end{theorem}
+
+In particular the first failure of equality after time $n$ has
+order $nb_n$ with high probability. Equality need not be assumed monotone in $m$.
+The upper bound on this time uses a weighted count of legal subsets.
+The weights test the whole sample, including points that a largest
+legal set could preferentially omit.
+
+
+\begin{theorem}[Sharp change of scale]\label{sharp}
+Write $a_0=\pi/\sqrt3$. For any fixed $0<\epsilon<a_0$ and
+$B\ge1$, with probability tending to one, simultaneously,
+\begin{align*}
+ n\le m\le(a_0-\epsilon)nb_n&\ \Longrightarrow\
+           \chi_2(R_m)=\lceil M(R_m)/2\rceil,\\
+ (a_0+\epsilon)nb_n\le m\le nL^B&\ \Longrightarrow\
+           \chi_f(R_m)>\lceil M(R_m)/2\rceil.
+\end{align*}
+The first failure of the integer equality at or after $n$,
+divided by $nb_n$, thus tends in probability to $a_0$.
+Uniformly for $a$ in compact subintervals of $(0,\infty)$, at
+$m=\lfloor anb_n\rfloor$ both $\chi_2(R_m)$ and $\chi_f(R_m)$,
+divided by $L/\ell$, converge in probability to
+\[
+                         \max\{1,a/a_0\}.
+\]
+\end{theorem}
+
+The proof of Theorem~\ref{transition} ends in Section~\ref{change}.
+The proof of Theorem~\ref{sharp} proceeds through a more general
+result. For a deterministic subset $X$ of positive density in
+the grid, write $N=|X|$ and $\mathfrak d$ for the largest ratio
+of the number of collinear triples to the number of points in
+a nonempty subset of $X$. Then the transition occurs at
+\[
+                    m_*=\frac{NL}{\sqrt{\mathfrak d\,\ell}} .
+\]
+Theorems~\ref{dense} and~\ref{mask} give the hypotheses for general
+blocks and their verification even when the grid has arbitrary
+holes. Lemma~\ref{pieces} converts an optimal allocation of triple
+costs into tests for the joint distribution of two colourings.
+A separate ingredient, Lemma~\ref{inherit}, transfers a bound
+on internal pair weights to all small subsets of a random sample.
+Proposition~\ref{necessity} characterizes when the resulting
+uniform control of triple degeneracy holds. Section~\ref{domains}
+gives the square constant, and Section~\ref{walshsystem} constructs
+a family beyond the spectral sufficient condition.
+
+\paragraph{How many optima?}
+For fixed $0<a<1$ take $s=\lfloor a a_0 n b_n\rfloor$ sites
+of the square in random order and put $q=\lceil M(R_s)/2\rceil$.
+With high probability the number of optimal unlabelled partitions
+is $q^{(1-a^2+o(1))s}$. In particular, knowing the optimum
+palette size from one crowded line leaves exponentially many
+possible partitions. Section~\ref{countsection} proves the count
+and a joint distribution result for any fixed number of independent
+uniform colourings of the same sample.
+
+\paragraph{Context.}
+Wood~\cite{Wood} studied this colouring problem on the full square.
+Payne and Wood~\cite{PW} considered general-position subsets and
+colourings for arbitrary planar point sets. Pham, Le Quang-Ham and Xue~\cite{PLX}
+obtain large general-position sets under bounds on block sizes and
+triple counts in a linear hypergraph. Here we cover \emph{every}
+sampled point at the integer lower bound.
+Counting solutions and comparing colourings on a common instance
+are familiar in random graph and hypergraph colouring
+\cite{BCE,DFG}. Here randomness enters through the sampled sites
+of a fixed triple system, and the palette grows with $n$.
+The comparison between a local obstruction and the chromatic number
+also occurs for random geometric graphs~\cite{MM}, where the constraints
+are defined by pairwise distances. We use the negative dependency
+principle for injections of Lu and Sz\'ekely~\cite{LS} and include
+the argument for the product space we need.
+
+\section{A criterion for linear block systems}\label{general}
+
+Let $\cB$ be a finite collection of blocks of size at least two covering $N$
+vertices. Two distinct blocks intersect in at most one vertex.
+For a sample $R$ use $M$ and $\chi_h$ as above, with lines
+replaced by blocks. Put
+\[
+ P=Np,\qquad \lambda=p\max_{F\in\cB}|F|,\qquad
+ A=\max_x\sum_{F\ni x}(p|F|)^h,\qquad
+ \mu_t=\sum_{F\in\cB}\Pr(\Bin(|F|,p)\ge t).
+\]
+For $P>1$ define $K>\lambda$ uniquely by
+\begin{equation}\label{scale}
+                K\log(K/\lambda)=\log P .
+\end{equation}
+The parameter $A$ bounds $h!$ times the expected number of forbidden
+$(h+1)$-sets through a specified retained point.
+
+\begin{theorem}\label{generalmain}
+Fix $h\ge2$, put $\delta=1/(100h)$ and $t_0=\lceil(1-\delta)K\rceil$.
+There exists $c_h>0$ such that if
+\begin{equation}\label{conditions}
+ P\to\infty,\quad K^h\ge\log P,\quad \lambda=o(K),\quad
+ A\le c_h K^h,\qquad \mu_{t_0}\to\infty ,
+\end{equation}
+then under independent sampling at rate $p$ or uniform sampling of
+$\lfloor P\rfloor$ vertices we have \whp
+\[
+           t_0\le M\le(1+\delta)K,\qquad
+           \chi_h=\lceil M/h\rceil .
+\]
+Uniformly in positive integers $t$,
+$\Pr(M<t)=\exp(-\mu_t)+o(1)$.
+\end{theorem}
+
+The criterion allows different block sizes and degrees, without a
+spectral assumption. Its last condition ensures there are sufficiently
+many opportunities to see an extreme block. A single long block may
+determine $\lambda$ without producing an extreme occupancy.
+For example, the last condition follows if there are $P^{1-o(1)}$
+blocks of sizes at least a fixed fraction of the maximum and at least
+$2K$. Indeed the probability of exactly $t_0$ hits on such a block of
+size $m$ is at least $(mp/t_0)^{t_0}(1-p)^m
+\ge P^{-1+\delta+o(1)}$, using $p=o(1)$ and $K=o(\log P)$.
+
+\section{A deterministic colouring lemma}
+
+Fix a sample and designate some blocks as large. Use their intersections
+with the sample throughout. Connect two large blocks if they share a
+sampled vertex. Call the cardinality of the union of a component its
+size. The remaining blocks give a hypergraph $H$ of all their
+$(h+1)$-subsets.
+
+\begin{lemma}\label{slots}
+For fixed $h\ge2$ there is $\kappa_h>0$ with the following property.
+Suppose $q$ is sufficiently large, every large block has at most $hq$
+vertices and each component has size at most $(h+1/4)q$.
+In each component at most $\lfloor q/(4h)\rfloor$ vertices belong to
+more than one large block. If $\Delta(H)\le\kappa_h q^h$, there is a legal
+$q$-colouring.
+\end{lemma}
+
+\begin{proof}
+Partition the vertices into groups, each with its own set of slots
+labelled by colours from $[q]$. Assign vertices injectively into
+the slots of their group. Distinct slots can have the same colour.
+We arrange that every such assignment respects all large blocks.
+
+If a component contains a block of size at least $(h-1/2)q$, make that
+block one group with $h$ slots per colour. All other vertices of the
+component together form a group with one slot per colour, since their
+number is at most $3q/4$. Each other block meets the first group in at
+most one vertex and has at most one vertex per colour outside it.
+This is where $h\ge2$ enters.
+
+Otherwise set $s=\lfloor q/(4h)\rfloor$. Give all multiply covered
+vertices in the component a single group with one slot in each of the
+first $s$ colours. Give each large block its own group of private
+vertices with $h$ slots in each of the remaining colours. These suffice
+since $h(q-s)\ge(h-1/4)q$. Use singleton groups with all $q$ colours
+for vertices in no large block. Omit empty groups. Every group has
+at least $q/(8h)$ slots and at most $h$ slots of any colour.
+
+Independently choose uniform injections in the groups. Write $r=h+1$.
+For each edge of $H$ take all feasible specifications of the exact slots
+of its vertices giving them one colour. Each specification defines a
+bad event. Join two events whenever they use a common vertex or a
+common slot in the same group. Condition on a bad event by forcing its
+assignments successively, first completing the injections with dummy
+vertices to independent uniform bijections. Swap the specified vertex
+with the current occupant of its prescribed slot. The remaining
+bijection is uniform by counting preimages, and previously forced
+assignments are unchanged. A nonneighbouring event already true survives
+every swap, since neither the vertex nor the slot being forced is used
+by it. Thus conditioning on the event can only decrease the probability
+of avoiding any subfamily of its nonneighbours.
+
+For $D=16h^2$, any event has probability at most $(16h/q)^r$ by
+exposing at most $r$ slots. For a given edge there are at most $qh^r$
+events. Hence the sum of the probabilities through a vertex is at most
+$D^r\Delta(H)/q^h$. Through a given slot there are at most $hq$
+possible occupants, at most $\Delta(H)$ edges per occupant and at most
+$h^{r-1}$ specifications per edge with that assignment, giving the
+same bound. Choose $\kappa_h=1/(16rD^r)$. The sum over neighbours is
+then at most $1/8$.
+
+For completeness set $x_i=2\Pr(E_i)$ for event $E_i$. For large $q$,
+$x_i<1$ and $\Pr(E_i)\le x_i\prod_{j\sim i}(1-x_j)$.
+Inductively, conditional on avoiding any subfamily excluding $i$,
+the probability of $E_i$ is at most $x_i$. First condition on avoiding
+the nonneighbours, using the swap inequality and Bayes' rule. The
+additional denominator for avoiding the neighbours is bounded below
+by the product of their $1-x_j$ by induction on smaller subfamilies.
+If there are no neighbours in the subfamily the swap inequality
+suffices. Positivity of avoidance follows at each stage by the chain
+rule. This proves the lemma.
+\end{proof}
+
+\section{Controlling the sampled blocks}
+
+We work first with independent sampling. Assume \eqref{conditions}
+except for its last requirement, and allow $A\le 2c_h K^h$.
+Write $u=\log(K/\lambda)$, so $u\to\infty$, $Ku=\log P$ and
+$K=P^{o(1)}$. All estimates below also hold if the sampling rate
+is multiplied by $1+o(1)$, retaining the original $K,u$ and allowing
+a factor $1+o(1)$ in the bound on $A$.
+
+\subsection{Components of large blocks}
+
+Fix $\epsilon>0$ small, to be chosen in Section~\ref{light}.
+Designate blocks with at least $\epsilon K$ retained vertices as large.
+For integers $j$ with $j/K$ in a fixed compact subinterval of
+$(0,\infty)$, uniformly at each vertex $x$,
+\begin{equation}\label{tail}
+ \sum_{F\ni x}\binom{|F|}{j}p^j
+ \le \frac{A\lambda^{j-h}}{j!}\le P^{-j/K+o(1)}.
+\end{equation}
+Indeed $\log(j!)\ge j\log j-j$ and
+$\log(A/\lambda^h)\le hu+O_h(1)=o(\log P)$.
+
+\begin{lemma}\label{clusters}
+Except with probability $P^{-\delta+o(1)}$ or smaller, each component
+contains fewer than $b=\lceil4/\epsilon\rceil$ large blocks and has
+size at most $(1+\delta)K$.
+\end{lemma}
+
+\begin{proof}
+A retained vertex followed by $j$ other retained vertices from an
+incident block has expected number of choices bounded by $P$ times
+\eqref{tail}. In particular, except with probability $P^{-2+o(1)}$,
+no block has more than $3K$ retained vertices.
+
+Order any connected collection of at most $b$ distinct large blocks
+so each after the first meets the preceding union in the sample.
+Start with one retained vertex of the first block. For each step
+choose an anchor among the already listed vertices, then a new block
+through the anchor, then the $j_i$ previously unlisted sampled vertices
+of that block. A witness for the collection is obtained by listing
+all these vertices. Linearity gives $\epsilon K-b\le j_i\le3K$,
+and the size of the union is $1+\sum_i j_i$. For a fixed vector
+of counts the expected number of such witnesses is at most
+\[
+                 P(1+3bK)^b P^{-\sum_i j_i/K+o(1)} .
+\]
+For this upper bound we require only presence of the listed vertices,
+never absence of unlisted ones. New lists are disjoint from the earlier
+ones, so their probability cost is exactly $p^{j_i}$ before summing
+choices using \eqref{tail}. This counting avoids conditioning on a
+previous search for large blocks.
+
+There are $P^{o(1)}$ possible count vectors. A component with at least
+$b$ blocks contains a connected collection of $b$ of them, with
+$\sum_i j_i\ge4K-O_b(1)$. For any smaller component exceeding the
+size bound, $\sum_i j_i>(1+\delta)K-1$. Summing proves the claim.
+\end{proof}
+
+\subsection{The remaining degree}\label{light}
+
+Set $a=\kappa_h/(2h)^h$. We show that by taking $\epsilon$ and then
+$c_h$ sufficiently small, \whp
+\begin{equation}\label{degree}
+                         \Delta(H)\le aK^h .
+\end{equation}
+Conditional on retaining $x$, the counts $X_F$ of other retained
+vertices on the blocks through $x$ are independent binomials.
+Their means $m_F$ are at most $p|F|$. Put $w=\epsilon K$ and
+$\theta=u/(8w^{h-1})$. For any one of these counts $X$ with mean $m$,
+\begin{equation}\label{moment}
+ \log\E\exp\left(\theta\binom Xh\mathbf1_{\{X\le w\}}\right)
+                     \le C_{h,\epsilon}\theta m^h .
+\end{equation}
+To prove this, for $X\le e^4 m$ the exponential is bounded by
+$\exp(e^{4h}\theta m^h)$. In the remaining range it suffices to
+bound the expectation of the excess over one. For $j\ge h$,
+$e^4m<j\le w$,
+\[
+ \theta j^{h-1}\le\tfrac14\log(j/m).
+\]
+Indeed $z^{h-1}/\log(z/m)$ is increasing there and
+$\log(w/m)\ge u+\log\epsilon-o(1)\ge u/2$.
+Use $e^z-1\le ze^z$ for $z\ge0$ and
+$\Pr(X=j)\le(em/j)^j$. For $j\ge2h$ the contribution is at most
+\[
+ \theta j^h e^j(m/j)^{3j/4}
+   =\theta m^h e^j(m/j)^{3j/4-h}.
+\]
+For $j\ge4h$ this is at most $\theta m^h e^{-j}$.
+For the finitely many $h\le j<4h$ use instead
+$\Pr(X=j)\le m^h/h!$ and $\theta\le1/(8\epsilon^{h-1})$,
+which follows from $Ku=\log P\le K^h$. This gives
+$O_{h,\epsilon}(\theta m^h)$ in total for these terms.
+Combining the estimates proves \eqref{moment}, also trivially for $m=0$.
+
+The degree at $x$ from blocks outside the large family is at most the
+sum of the truncated variables in \eqref{moment}. Choose
+$\epsilon$ so that $a/(16\epsilon^{h-1})>3$, then $c_h$ with
+$3C_{h,\epsilon}c_h\le a/2$. Independence and exponential Markov
+give a conditional failure probability at most
+$\exp(-a\theta K^h/2)\le P^{-3}$. Summing over vertices with their
+retention probabilities proves \eqref{degree}.
+
+\subsection{Counting exceedances}
+
+Let $W$ count blocks with at least $t$ retained points. Write
+$\pi_F=\Pr(|R\cap F|\ge t)$ and $\mu=\sum_F\pi_F$.
+For $t_0\le t\le 2K$ we claim
+\begin{equation}\label{zero}
+             |\Pr(W=0)-e^{-\mu}|\le P^{-1+\delta+o(1)} .
+\end{equation}
+When $\mu>0$, choose a block $F$ with probability $\pi_F/\mu$.
+Increase its sample count to one having the conditional law given
+at least $t$ hits, by quantile coupling and a uniform ordering within
+$F$. Leave the exterior unchanged. The expected final count in $F$
+is at most $t+2$ for large $P$. Indeed, when $\pi_F>0$, the ratio
+of successive masses above $t$ is at most
+$\lambda/((t+1)(1-p))=o(1)$ since $p\le\lambda/t=o(1)$.
+Let $W^s$ be the resulting count. For any function $f$,
+$\E[Wf(W)]=\mu\E f(W^s)$ by conditioning.
+
+An additional block can cross the threshold only through a newly
+retained vertex of $F$, and must have $t-1$ other hits outside $F$
+by linearity. By \eqref{tail}, conditional on the change within $F$,
+the expected number of such blocks per added point is at most
+$P^{-1+\delta+o(1)}$. Also $\max_F\pi_F\le P^{-1+\delta+o(1)}$ by
+the binomial bound. Consequently
+\[
+        \E|W^s-1-W|\le P^{-1+\delta+o(1)}.
+\]
+For $g(z)=\E z^W$ on $[0,1]$, we have $g'(z)=\mu\E z^{W^s-1}$,
+so $|g'(z)-\mu g(z)|\le\mu\E|W^s-1-W|$. Integrate after multiplying
+by $e^{-\mu z}$ to get \eqref{zero}. The case $\mu=0$ is immediate.
+
+\begin{proof}[Proof of Theorem~\ref{generalmain}]
+The estimate \eqref{zero} at $t_0$ gives $M\ge t_0$ \whp.
+For $t<t_0$ use monotonicity. For $t>2K$ even $\mu_t=o(1)$,
+by choosing a retained anchor and applying \eqref{tail} at
+$\lfloor 2K\rfloor-1$. This proves the distribution formula for
+independent sampling.
+
+For a uniform sample use a common random ordering with independent
+samples of rates $p_\pm=p(1\pm P^{-1/3})$, coupled by uniform
+marks. Under \eqref{conditions}, $p\le\lambda/t_0=o(1)$ eventually.
+With probability $1-o(1)$ the uniform sample lies between them by
+binomial concentration. For $t_0\le t\le2K$, the means $\mu_t$ for
+these rates agree up to relative $o(1)$ whenever positive. Indeed
+for a block of size $m$ and rate $z$ the derivative of its tail
+probability is $(t/z)\Pr(\Bin(m,z)=t)$ by differentiation. The
+logarithmic change is at most $t\log(p_+/p_-)=o(1)$.
+This implies absolute $o(1)$ change in the zero probability formula
+even for divergent means. Squeezing gives the uniform model assertion.
+
+For both models we can use the large blocks designated at the upper
+rate for every intermediate sample. Component sizes, counts of shared
+points and degrees in the remaining hypergraph can only decrease upon
+restriction with this designation fixed. By Lemma~\ref{clusters} each
+component has at most $\binom b2$ shared vertices and size at most
+$(1+\delta)K$. All blocks outside the designation have fewer than
+$\epsilon K$ points. On the event $M\ge t_0$, put $q=\lceil M/h\rceil$.
+Then $(1+\delta)K\le(h+1/4)q$, $\binom b2\le\lfloor q/(4h)\rfloor$
+eventually and $aK^h\le\kappa_h q^h$. Lemma~\ref{slots} gives the
+upper bound, and a fullest block gives the reverse inequality.
+\end{proof}
+
+
+\section{An extra logarithm in the degree bound}\label{split}
+
+We strengthen Theorem~\ref{generalmain} at capacity two. The improvement
+is needed to reach the order of the transition on the square.
+In this section write $h=2$ and take $\delta=1/200$.
+
+\begin{theorem}\label{strong}
+For any fixed $D_0\ge2$, suppose $P\to\infty$, $K\to\infty$,
+$\mu_{t_0}\to\infty$ and
+\begin{equation}\label{strongrange}
+ P^{-D_0}\le p\le P^{-1/D_0},\qquad
+ K^{-D_0}\le\lambda\le K^{3/5},\qquad
+ A\le c_*K^2\log K .
+\end{equation}
+For a sufficiently small absolute $c_*>0$, all conclusions of
+Theorem~\ref{generalmain} hold. Moreover, with probability
+$1-O(P^{-\delta/2})$, every restriction of the sample can be coloured
+with any integer $q\ge K/4$ such that its maximum occupancy is at most
+$2q$ and $(1+\delta)K\le(2+1/4)q$.
+\end{theorem}
+
+The last assertion does not require the assumption on $\mu_{t_0}$.
+We keep $u=\log(K/\lambda)$, so
+$(2/5)\log K\le u\le(1+D_0)\log K$. The constants in probability
+estimates may depend on $D_0$. As before all upper estimates hold
+at rates $p(1+o(1))$ with the original scales. In particular
+\eqref{tail}, Lemma~\ref{clusters} and \eqref{zero} remain valid,
+since the additional $\log K$ in the bound on $A$ costs only
+$O(\log\log K)$ in the logarithm of \eqref{tail}.
+
+\subsection{Avoiding a small collection of colours at each point}
+
+The ordinary colouring theorem of Cooper and Mubayi
+\cite[Theorem 5]{CM} gives $O(\sqrt{\Delta/\log f})$ colours
+for a triple system with maximum degree at most $\Delta$ and
+maximum pair degree at most $\sqrt\Delta/f$, for growing $f$
+in the polynomial range used below. See also Delcourt and Postle~\cite{DP} for list colouring
+in a more general matching framework. We give the elementary
+reduction to ordinary colouring for our special lists.
+A prescribed upper bound on
+the maximum degree can be made exact by rounding up and adding a
+disjoint star of triples with otherwise disjoint vertices.
+
+\begin{lemma}\label{avoid}
+For a sufficiently small absolute $a>0$, a triple system of
+maximum degree at most $aK^2\log K$ and maximum pair degree at most
+$K^{9/10}$ can be coloured from $\lfloor K/4\rfloor$ common colours
+while avoiding any prescribed set of at most $K^{1/5}$ colours
+at each vertex, for large $K$.
+\end{lemma}
+\begin{proof}
+Partition the colours as evenly as possible into
+$m=\lceil K^{1/4}\rceil$ palettes. Each vertex independently chooses
+a uniform palette containing none of its forbidden colours.
+Each choice probability is at most $2/m$. Put $d=K^{9/10}$ and
+$D=aK^2\log K$.
+
+For each vertex $x$, split its link graph (the pairs completing $x$
+to a triple) into at most $\lceil2d\rceil$ matchings by greedy edge
+colouring. For each matching of size $s$ and each palette the
+number of pairs both assigned there is a sum of independent
+indicators of mean at most $4s/m^2$ in total. Require this count to be
+at most $12s/m^2+K^{1/4}$. Also for each pair of positive degree
+require at most $6d/m$ possible third vertices in each palette.
+Each failure has probability $\exp(-\Omega(K^{1/4}))$ by the
+exponential moment bound for independent indicators
+$\E e^X\le\exp((e-1)\E X)$ for their sum $X$.
+Each test involves $O(D+d)$ vertices, and each vertex occurs
+in $O(mD)$ tests, counting incidences through its triples.
+The local lemma argument of Lemma~\ref{slots}, now using ordinary
+independence outside intersecting variable sets, makes all tests
+hold simultaneously.
+
+In each part the degrees are at most
+$12D/m^2+\lceil2d\rceil K^{1/4}\le 14D/m^2$ and pair degrees at most
+$6d/m$. Apply the quoted theorem with
+$\Delta=\lceil14D/m^2\rceil$ and $f=K^{1/20}$.
+Indeed $6d/m\le\sqrt\Delta/f$ eventually for fixed $a>0$.
+The resulting $O(\sqrt a K/m)$ colours fit in that part's palette
+for small enough $a$. Distinct parts have disjoint palettes.
+\end{proof}
+
+\subsection{How many previously coloured neighbours can a point see?}
+
+Write $w=K^{9/10}$. Call a block marked if it contains at least
+$w$ sampled vertices and let $S$ be the union of their sampled
+vertices. Two sampled vertices are neighbours here only if they
+lie in a sampled triple in some block. We need to control neighbours
+in $S$ reached along \emph{unmarked} blocks, even for points in $S$.
+
+\begin{lemma}\label{sparsemarks}
+Except with probability $O(P^{-2})$ the following bounds hold for
+all sampled vertices $x$.
+\begin{enumerate}
+\item The marked blocks through $x$ together contain at most $20K$
+sampled vertices other than $x$.
+\item Along unmarked blocks $x$ has at most $K^{1/5}$ neighbours
+in $S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use independent sampling. The bounds for later restrictions
+will keep both the marks and $S$ fixed at this upper sample.
+For $j\ge w/2$, the first inequality of \eqref{tail} gives
+\begin{equation}\label{medium}
+ \sum_{F\ni y}\binom{|F|}{j}p^j\le \exp(-ju/2)
+\end{equation}
+uniformly in $y$. Indeed $\log(j/\lambda)\ge u-(\log K)/10-O(1)$
+and $\log(A/\lambda^2)=O_{D_0}(\log K)$.
+For the first assertion condition on retaining $x$ and use
+independence of the counts $X_F$ of other points on its blocks.
+The log moment generating function at $u/4$ of
+$\sum_{F\ni x}X_F\mathbf1_{\{X_F\ge w-1\}}$ is at most
+$\sum_{j\ge w-1}\exp(-ju/4)=o(1)$ by \eqref{medium}.
+The failure probability summed over sampled anchors is
+at most $P\exp(-5Ku+o(1))$.
+
+Fix $x$ and a deterministic block $F$ missing $x$. For each
+$y\in F$, if there is a block $B_y$ through $x,y$, the probability
+that $y$ is sampled with some further sample point of
+$B_y\setminus\{x,y\}$ is at most $p^2|B_y|$. The tests for different
+$y$ are independent since the $B_y$ are distinct and disjoint
+off $x$. Dropping undefined terms, their expected sum is at most
+\[
+       p^2\sum_{y\in F}|B_y|
+           \le p\sqrt{|F|A}\le\sqrt{p\lambda A}
+           \le P^{-1/(2D_0)+o(1)} .
+\]
+There are at most $N^3\le P^{3+3D_0}$ choices of $x,F$, by
+linearity. The factorial moment bound for independent indicators
+therefore shows, except with probability $O(P^{-3})$, that no
+such pair has more than a constant $C(D_0)$ successful tests.
+
+It remains to count the distinct marked blocks missing $x$
+which contain a neighbour of $x$. Suppose there are at least
+$b'=\lceil K^{3/20}\rceil$. Select $b'$ such blocks $F_i$ and
+sampled triples $x,y_i,z_i$ with $y_i\in F_i$.
+Conditional on $x$ being sampled, the total probability weight
+of the ordered lists of these triples, charging each new site
+once, is at most
+\[
+              (A+4b'\lambda+4(b')^2)^{b'} .
+\]
+Indeed two new sites cost at most $A$ after summing choices.
+One old site gives at most $4b'$ choices of position and site
+and fixes its line with $x$. Two old sites give at most $4(b')^2$
+choices. This is a witness count, with no conditions on absent
+sites.
+
+Given these lists, each $F_i$ must have at least $j=\lceil w/2\rceil$
+further sampled points after removing the listed sites and all
+intersections with the other chosen blocks. At most $3b'+1$
+sites are thereby removed from each block. These further lists
+are disjoint. For any fixed tuple of distinct blocks the probability
+cost, summed over further lists, is at most
+$\prod_i\binom{|F_i|}{j}p^j$. Sum over blocks through the prescribed
+$y_i$, dropping distinctness only in this product bound.
+By \eqref{medium} the additional factor is at most
+$\exp(-b'ju/2)$. Since $b'j/K\to\infty$, even after multiplying
+by $P$ and the preceding list bound the result is $O(P^{-3})$.
+A neighbour in $S$ reached on an unmarked block belongs to a marked
+block missing $x$, by linearity. Thus there are at most
+$C(D_0)b'\le K^{1/5}$ such neighbours, proving the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strong}]
+Use the marks at the upper sample. For the triple system from
+unmarked blocks, the maximum pair degree is at most $w$.
+Its maximum degree is at most $aK^2\log K$ except with
+probability $O(P^{-2})$. Indeed apply \eqref{moment} with
+$h=2$, truncation at $w$ and $\theta=1/w$.
+The same proof works with an absolute constant since
+$\theta j\le1$ up to the cutoff and $\theta\le1$.
+Thus the log moment at a retained point is at most
+$C\theta A$ (enlarging $C$ for a perturbed rate).
+Choose $c_*<a/(2C)$. The union bound is at most
+$P\exp(-aK^2\log K/(2w))=O(P^{-2})$.
+
+Now work on these events and those of Lemmas~\ref{clusters}
+and~\ref{sparsemarks}. Use any restriction and any $q$ in the
+last assertion. First colour its vertices in $S$.
+Use Lemma~\ref{slots} with large blocks those originally of size
+at least $\epsilon K$, a subset of the marked family.
+On $S$, the remaining marked blocks give degree at most
+$20K\epsilon K$ by the first part of Lemma~\ref{sparsemarks}.
+Unmarked blocks give degree at most $\binom{\lfloor K^{1/5}\rfloor}2$
+there by the second part. Choose fixed $\epsilon>0$ so small
+that the sum is at most $\kappa_2(K/4)^2$ eventually.
+All component bounds hold as before. This gives a legal colouring
+on $S$.
+
+At each remaining point forbid every colour used on a neighbour
+in $S$ along an unmarked block. Lemma~\ref{avoid} applies to the
+remaining vertices with the first $\lfloor K/4\rfloor$ colours.
+No mixed triple can be monochromatic, and marked blocks are
+contained in $S$ on the sample. This proves the simultaneous
+assertion, including for a uniform sample by domination at $p_+$
+(the coupling failure is exponentially small in $P^{1/3}$).
+Use \eqref{zero} and the argument following it for the maximum
+and the distribution, then take $q=\lceil M/2\rceil$.
+\end{proof}
+
+\section{Rows and columns on the square}
+
+\begin{proof}[Proof of Theorem~\ref{grid}]
+Take as blocks all maximal grid lines with at least two sites.
+Here $P=n\lambda$ and $\log P\sim L$. Since $\lambda=o(L)$,
+\eqref{scale} gives $K/\lambda\to\infty$ and $K=o(L)$.
+The lower bound on $\lambda$ gives $K\gg_C L/\log L$, in particular
+$K^h\ge\log P$ eventually. At primitive direction height
+$j=\max(|v_1|,|v_2|)$ there are at most $4j$ unoriented directions.
+Each line has at most $\lceil n/j\rceil\le2n/j$ points. Thus
+\[
+ A\le 2^{h+2}\lambda^h\sum_{j=1}^n j^{1-h}.
+\]
+For $h\ge3$ this is $o(K^h)$. For $h=2$ and $\lambda\le1$ it is
+also $o(K^2)$. For $\lambda\ge1$ we have $K\ge L/(2\log L)$
+eventually. For $h=2$ and sufficiently small absolute $c$,
+$A\le c_*K^2\log K$ since $\log K\sim\log L$. Also
+$K^{-D_0}\le\lambda\le K^{3/5}$ and
+$P^{-D_0}\le p\le P^{-1/D_0}$ with $D_0$ sufficiently large
+depending on $C$. The $n=P^{1-o(1)}$ rows give $\mu_{t_0}\to\infty$
+as in Section~\ref{general}. Apply Theorem~\ref{strong} for $h=2$
+and Theorem~\ref{generalmain} otherwise.
+
+Write $b_t=\Pr(\Bin(n,p)\ge t)$ and $u_t=2nb_t$. For
+$t_0\le t\le 2K$ the total expected number of oblique lines with
+at least $t$ points satisfies
+\begin{equation}\label{oblique}
+                  \mu_t-u_t=O(u_t/t).
+\end{equation}
+Indeed, for $m\le n$, comparison of the individual binomial masses
+at any $j\ge t$ gives
+\[
+ \frac{\Pr(\Bin(m,p)\ge t)}{b_t}
+ \le (m/n)^t(1-p)^{m-n}\le (m/n)^{t/2},
+\]
+using $2np=o(t)$ and $1-m/n\le\log(n/m)$ for $m>0$.
+The two diagonal directions have at most four lines of each
+length, so contribute $O(nb_t/t)$. For height $j\ge2$ there are
+at most $2nj$ lines per direction by starting on a boundary strip.
+Also $\lceil n/j\rceil/n\le j^{-1/2}$ uniformly for large $n$,
+since $j^{-1/2}-j^{-1}\ge(1-1/\sqrt2)n^{-1/2}$.
+It remains to sum $O(nb_t)\sum_{j\ge2}j^{2-t/4}=o(nb_t/t)$.
+
+Let $t_*$ be the first integer with $u_{t_*}<\sqrt K$.
+The estimate from the rows and \eqref{tail} give
+$t_0<t_*\le2K$ for large $n$. With high probability some row has at
+least $t_*-1$ points, by independence of the rows and
+$u_{t_*-1}\ge\sqrt K$. By \eqref{oblique} no oblique line has $t_*$
+points or more \whp. Both conclusions transfer to uniform samples
+by using the lower and upper rates respectively, with the same
+thresholds and the tail comparison in the proof of
+Theorem~\ref{generalmain}. Thus $M=M_0$ \whp.
+
+For \eqref{law} use \eqref{oblique} and
+$|e^{-\mu_t}-e^{-u_t}|\le e^{-u_t}(\mu_t-u_t)$ in the central range,
+and monotonicity outside it. More generally $M/K\to1$ in probability:
+for any fixed $0<\eta<1$, use the row lower estimate with
+$\lceil(1-\eta)K\rceil$ and \eqref{tail} with a retained anchor at
+$\lfloor(1+\eta)K\rfloor-1$. For $\lambda=1$,
+$K\sim L/\log L$, giving the last assertion.
+\end{proof}
+
+\section{The first failure of a palette}\label{process}
+
+Let $R_m$ be the first $m$ sites of a uniform ordering of the grid.
+At each step we allow a fresh colouring of the entire prefix.
+
+\begin{theorem}\label{prefix}
+For fixed $C>0$ and sufficiently small absolute $c'>0$, \whp
+\[
+ \chi_2(R_m)=\lceil M(R_m)/2\rceil
+ \quad\text{simultaneously for }\quad
+ nL^{-C}\le m\le c'n\sqrt{L/\log L} .
+\]
+\end{theorem}
+\begin{proof}
+Use uniform marks to generate the ordering. Consider rates from
+$L^{-C}/(2n)$ to $2c'\sqrt{L/\log L}/n$, with $2c'<c$.
+The corresponding values of $K$ are increasing, continuous and
+between two positive constant multiples of $L/\log L$.
+Monotonicity follows in \eqref{scale} since increasing $p$
+lowers the left side for fixed $K$ and raises the right side.
+Choose a bounded number of consecutive intervals of rates with
+endpoint ratios $K_+/K_-\le1+\delta$. At each lower endpoint
+we have $M\ge(1-\delta)K_-$ \whp. At the upper endpoint use the restriction assertion of
+Theorem~\ref{strong}, whose hypotheses hold by the grid estimates. For every prefix in it, $q=\lceil M/2\rceil$ satisfies
+\[
+ (1+\delta)K_+\le(2+1/4)q,\qquad q\ge K_+/4 .
+\]
+Thus each prefix admits the required colouring. All endpoint events hold jointly
+\whp, and binomial concentration at the two outermost rates covers
+the stated range of prefix sizes.
+\end{proof}
+
+\begin{corollary}\label{hit}
+Let $q=q_n$ be an integer, $t=2q+1\to\infty$, $t\le n$ and let $p_0$
+solve $2n\Pr(\Bin(n,p_0)\ge t)=1$. Suppose
+$L^{-C}\le np_0\le (c'/2)\sqrt{L/\log L}$.
+Write $T$ for the first $m$ with $\chi_2(R_m)>q$.
+With high probability $T$ equals the first time a row or column has
+$t$ points. For each fixed real $x$,
+\[
+              \Pr\{t\log(T/(n^2p_0))>x\}\longrightarrow e^{-e^x}.
+\]
+\end{corollary}
+\begin{proof}
+With $K$ at $p_0$, the row tail bounds at $(1\pm\eta)K$ used above
+give $t\sim K$. Write $p_x=p_0\exp(x/t)$. The logarithmic derivative
+of the binomial tail with respect to the rate on log scale is
+$t$ times the ratio of the mass at $t$ to the tail. Uniformly for
+$|x|\le(\log t)/2$ that ratio is $1-o(1)$ by successive mass ratios,
+since $np_0=o(t)$. Thus $2n\Pr(\Bin(n,p_x)\ge t)$ tends to $e^x$
+for fixed $x$ and equals $t^{\pm1/2+o(1)}$ for $x=\pm(\log t)/2$.
+Apply \eqref{law} at $\lfloor n^2p_x\rfloor$ for the limit.
+
+At the two outer times with $x=\pm(\log t)/2$, the palette therefore
+suffices at the earlier time and fails at the later one \whp.
+Theorem~\ref{prefix} applies throughout, increasing $C$ by one if
+needed. At the later time \eqref{oblique} and the upper
+rate coupling exclude every oblique exceedance \whp.
+Here $K(p_x)\sim K(p_0)$ directly from \eqref{scale}. Monotonicity
+then proves the identity of the first times.
+\end{proof}
+
+\paragraph{A finite obstruction.}
+Equality need not hold for a prescribed subset. Delete the five sites
+$(1,1),(2,2),(3,3),(4,5),(5,4)$ from $[5]^2$. Every row and column has
+four points and neither full diagonal remains, so $M=4$. Yet two
+colours do not suffice. Here is a reproducible finite certificate.
+Number the remaining points $0,\ldots,19$ in row order. For each pair
+form the set of indices on its line by the zero determinant test.
+Keeping distinct sets of size at least three gives a family $\mathcal D$
+of size 24. Each row must have exactly two red points. With
+$\mathcal P=\binom{\{0,1,2,3\}}2$, the following loop counts zero valid
+choices, also checked by the accompanying script.
+\begin{quote}
+Initialize $z=0$. For each $(A_0,\ldots,A_4)\in\mathcal P^5$, set
+$S=\bigcup_{i=0}^4(4i+A_i)$. If $|D|-2\le |S\cap D|\le2$ for every
+$D\in\mathcal D$, increase $z$ by one. Return $z$.
+\end{quote}
+
+
+\section{A fractional obstruction from the entire sample}\label{entropy}
+
+We prove the converse on the scale of Theorem~\ref{grid}. Write
+$\chi_f$ for the fractional chromatic number at capacity two.
+This is the minimum total weight on legal subsets with nonnegative
+weights covering every sampled vertex to weight at least one.
+Our argument uses entropy of a randomly ordered legal set.
+We state the estimate for arbitrary linear block families. A choice
+of one number per block gives a vertex score without solving for
+an extremal spatial distribution.
+
+\subsection{An entropy inequality with prescribed block weights}
+
+On $N\ge2$ vertices, prescribe $z_F\ge0$ and put
+\[
+ V_x=\frac12\sum_{F\ni x}z_F^2,\quad
+ V=\max_x V_x,\quad T=\frac16\sum_F z_F^3,\quad
+ B=\sum_F z_F^2,\quad Z=\max_F z_F.
+\]
+For a random legal $k$-set $X$ let
+$I=k\log N-\log(k!)-H(X)$, with entropy in nats.
+
+\begin{lemma}\label{ent}
+For $r\ge1$ and $0<\eta\le1/2$, with an absolute constant $C$,
+\begin{align}
+ (1+CV/r)I &\ge
+ (1-\eta)^2\E\sum_{x\in X}V_x -2T-CV \notag\\
+ &\hspace{5mm}{}-Ck\left(V/r+ e^rB/N+Z\eta^{-2}\log N\right).
+ \label{tang}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $k<3$ the claim is immediate. Order the set uniformly, with
+successive points $X_1,\ldots,X_k$. Write $p_i$ for the prediction
+of the next site given the first $i$, and $U$ for the uniform
+site law. By conditional exchangeability the predictions are a
+martingale up to $i=k-1$. Put $G_i=\E D_{\rm KL}(p_i\Vert U)$,
+$b_i=G_{i+1}-G_i=\E D_{\rm KL}(p_{i+1}\Vert p_i)$ and $w_i=k-1-i$.
+The divergence identity follows by conditioning the cross term.
+The chain rule gives
+\[
+ I=\sum_{i=0}^{k-1}G_i=kG_0+\sum_{i=0}^{k-2}w_i b_i,\qquad
+             \sum_{i=0}^{k-2} b_i\le\log N .
+\]
+
+For $1\le i\le k-2$ let $p'=p_{i-1}$ and let $s_x$ be the next
+prediction after revealing $X_i=x$. With the star denoting
+ordered distinct triples from one block,
+\[
+                 b_i\ge i\,\E\sum_{x,y,z}^{*}p'(x)s_x(y)s_x(z).
+\]
+Indeed, in $D_{\rm KL}(p_{i+1}\Vert p_i)$ each site of positive
+$p_i$-mass ruled out by $X_{i+1}$ contributes that entire mass,
+using the nonnegative summands with function
+$\Phi(t)=t\log t-t+1$. For candidates $y,z$ with positive
+$p_i$-mass, a block containing them contains at most one earlier
+point. Such a block is unique by linearity. We may therefore sum
+the exclusions over earlier points. These have equal expectations
+since $p_i$ depends only on the unordered prefix.
+
+Call an ordered pair of distinct positive-mass sites bad if
+$|s_x(y)/p'(y)-1|>\eta$. This is symmetric by exchangeability.
+The expected sum of $p'(x)p'(y)$ on bad pairs is at most
+$C\eta^{-2}b_{i-1}$ by the bound $\Phi(t)\ge c\eta^2$ outside
+$[1-\eta,1+\eta]$. Retain only atoms of $p'$ of size at most
+$e^r/N$, obtaining $v$. The expected discarded mass is at most
+$(G_{i-1}+1/e)/r$, by bounding the negative part of
+$\sum p'(x)\log(Np'(x))$.
+
+In a block let $m=v(F)$, let $B_F$ be the sum of $v(x)v(y)$
+on bad ordered pairs there and $Y_F$ the sum of the triple
+products of $v$ over ordered distinct triples without a bad pair.
+For any $u\ge0$,
+\[
+ Y_F\ge3u^2m-2u^3-48\big((e^r/N)u^2+u B_F\big).
+\]
+Indeed $Y_F\ge m^3-3(e^r/N)m^2-3mB_F$, which suffices for
+$m\le4u$ by convexity. For $m>4u$ this gives $Y_F\ge m^3/2$
+if $e^r/N\le m/12$ and $B_F\le m^2/12$. Otherwise the claimed
+right side is nonpositive.
+
+Use $u=z_F/k$ and sum over blocks. On good triples each prediction
+costs at most a multiplicative loss of $\eta$ in the lower bound. Thus
+$b_i\ge i(1-\eta)^2\E\sum_F Y_F$. Restoring the discarded mass
+in the linear term costs at most
+$6V(G_{i-1}+1/e)/(rk^2)$ before multiplication by $i$.
+Sum with weights $w_i$. Since $\E p'=p_0$,
+$\sum_i iw_i=\binom k3$ and $\max_i iw_i\le k^2$, the linear
+term before the prediction factor is
+\[
+            \frac{(k-1)(k-2)}{k^2}\E\sum_{x\in X}V_x .
+\]
+Replacing the prefactor by one costs at most $3V$. The negative
+cubic term costs at most $2T$. The mass correction is at most
+$CV(I+k)/r$ and the repeated-site error at most $Cke^r B/N$.
+By linearity $\E\sum_F B_F\le C\eta^{-2}b_{i-1}$, so bad pairs
+cost at most $Ck Z\eta^{-2}\log N$. This gives \eqref{tang}.
+\end{proof}
+
+\subsection{A density criterion for fractional colouring}
+
+Take any deterministic subfamily of the blocks, optionally after
+restriction to a deterministic subset of the ground set. Discard
+blocks of size below two. Let $N$ in this subsection be the number
+of vertices of this restriction, $m_-$ and $m_+$ the minimum and
+maximum retained block sizes before sampling, and
+\[
+                d_3=\frac1{6N}\sum_F |F|^3 .
+\]
+Thus $d_3$ is asymptotic to the number of forbidden triples per
+vertex if $m_-\to\infty$. The discarded constraints can only
+increase the fractional chromatic number when restored.
+
+\begin{theorem}\label{transfer}
+Suppose $Q\to\infty$, $s=Np/Q\to\infty$ and
+\begin{align}
+ p^2 d_3&\sim Q^2\log Q,\qquad
+ \max_x\sum_{F\ni x}|F|^2=O(d_3),\notag\\
+ \log Q&=o(\log m_-),\qquad p m_+\log N=o(Q).
+ \label{transfercond}
+\end{align}
+For independent vertex sampling at rate $p$ or a uniform sample
+of size $\lfloor pN_{\rm all}\rfloor$ from the original $N_{\rm all}$
+vertices, $\chi_f\ge(1-o(1))Q$ \whp.
+\end{theorem}
+
+\begin{proof}
+Put $P=Np$, $z_F=s|F|/N$ and $r=(\log m_-)/2$.
+Then $T=(1+o(1))s\log Q$, $V=O(\log Q)=o(r)$,
+$Z\log N=o(1)$ and
+\[
+       e^r B/N\le 6 e^r (p/Q)^2 d_3/m_-=o(1).
+\]
+Choosing $\eta\downarrow0$ sufficiently slowly makes the
+parenthesis in \eqref{tang} tend to zero.
+Write $\beta=(1-\eta)^2/(1+CV/r)=1-o(1)$ and
+$w_x=\beta V_x-\log Q$.
+
+For either sampling law, a specified set of size $k$ is present
+with probability at most $p^k$. We have
+\begin{equation}\label{weightedZ}
+ \log\E\sum_{\substack{I\subseteq R\\ I\ {\rm legal}}}
+                  \exp\left(\sum_{x\in I}w_x\right)
+       \le 2T+O(V)+s e^{o(1)} .
+\end{equation}
+Indeed at size $k$ choose the law on legal sets proportional to
+the displayed weight, skipping empty layers. The log sum of
+weights on the ground set is its entropy plus the expected score.
+Apply \eqref{tang}, dividing by $1+CV/r$, and add $k\log p$.
+This gives at most
+$2T+O(V)+k\log s-\log(k!)+o(1)k$ uniformly in $k$.
+Exponentiating and summing proves \eqref{weightedZ}.
+
+By Markov's inequality, \whp\ every sampled legal set has score
+at most $2T+O(V+s)$. The same upper bound holds for the positive
+parts of the scores by deleting negative sites. On the other hand
+$\sum_x V_x=3NT/s$. Thus the total signed score on the sample
+has mean $3\beta QT-P\log Q+O(\log Q)$ and variance
+$O(P\log^2 Q)$, also without replacement by the finite population
+variance formula. With high probability it is $(2+o(1))P\log Q$.
+Since $V+s=o(T)$, every fractional cover has total weight at least this signed
+score divided by $2T+O(V+s)$, by summing the positive scores in
+its sets. This yields the result.
+\end{proof}
+
+For instance take an affine plane of order $v$ and any
+$D\ge v^\xi$ directions, with fixed $0<\xi<1$.
+Keep all lines in these directions. Here $N=v^2$,
+$d_3=Dv^2/6$, and the maximum sum in \eqref{transfercond} is
+$Dv^2$. With $p=e^t/(v\sqrt D)$, $t\to\infty$, $t=o(\log v)$,
+we have $Q\sim e^t/\sqrt{6t}$, $s\sim v\sqrt{6t/D}$ and
+$p m_+\log N/Q=O(\sqrt{t/D}\log v)=o(1)$.
+The criterion uses no further information on the chosen directions.
+
+\subsection{The lattice constant}
+
+\begin{theorem}\label{fraction}
+For the square and either sampling model, let $1\le\lambda=np=n^{o(1)}$.
+Define $Q>1$ by
+\[
+                Q^2\log Q=\frac3{\pi^2}\lambda^2 L .
+\]
+Then $\chi_f\ge(1-o(1))Q$ \whp.
+\end{theorem}
+\begin{proof}
+Put $N=n^2$, $P=n\lambda$, $s=P/Q$ and $r=\sqrt{L\log Q}$.
+Then $\log Q\to\infty$, $\log Q=o(L)$,
+$s^2L/N=(\pi^2/3)\log Q$ and $r=o(L)$.
+Keep only lines of primitive height in
+$[e^{2r},ne^{-2r}]$, with a further size restriction to be imposed below.
+We claim
+\begin{equation}\label{cube}
+             \sum_{\rm kept}|F|^3=(18/\pi^2+o(1))n^4 L .
+\end{equation}
+
+For all lines with at least two sites the sum of $|F|(|F|-1)(|F|-2)$
+is six times the number of collinear triples. Count each triple
+by its two outer points. Axis directions give $O(n^4)$, and the
+other directions give, including the factor six,
+\[
+   12\sum_{i,j=1}^{n-1}(n-i)(n-j)(\gcd(i,j)-1)
+    =12\sum_{d=2}^{n-1}\varphi(d)
+                    \left(\sum_{1\le k<n/d}(n-kd)\right)^2 .
+\]
+The inner sum is $n^2/(2d)+O(n)$, giving total error $O(n^4)$.
+Use $\sum_{d\le n}\varphi(d)/d^2=(6/\pi^2)\log n+O(1)$,
+obtained by inserting $\varphi(d)/d=\sum_{b\mid d}\mu(b)/b$
+with the M\"obius function and summing the harmonic series.
+The difference between cubes and falling factorials is $O(n^4)$
+in total by pair uniqueness. At height $j$ there are at most
+$4j$ directions and for one direction the line sizes sum to
+at most $N$ and are at most $2n/j$. Thus the omitted cubes
+cost $O(n^4(1+r))$, proving \eqref{cube}.
+
+For the kept family, discard lines shorter than $e^r$.
+At height $j$ there are at most $2nj$ lines in each direction,
+so the discarded cubes cost at most
+$O(n e^{3r}(ne^{-2r})^3)=o(n^4)$ in total. Hence
+$d_3\sim(3/\pi^2)n^2L$. Through any point, summing the squared
+lengths by height gives $O(n^2 L)$. Finally $m_-\ge e^r$,
+$\log Q=o(r)$ and $m_+\le2ne^{-2r}$, so
+$p m_+\log N/Q\le4(s/n)L e^{-2r}=o(1)$.
+Theorem~\ref{transfer} proves the claim.
+\end{proof}
+
+\section{The change of scale}\label{change}
+
+\begin{proof}[Proof of Theorem~\ref{transition}]
+The first assertion is Theorem~\ref{prefix}. We give details of
+the uniformity needed for the other assertions. Write $\lambda=m/n$.
+
+\paragraph{Two lower bounds.}
+At $m=n$ we have $M\sim L/\ell$ \whp. Any fractional colouring
+has weight at least $M/2$, by adding the cover constraints on a
+fullest line. This gives a lower bound of order $L/\ell$ for every
+later prefix. Also, simultaneously over $1\le\lambda\le L^B$,
+\begin{equation}\label{simul}
+        \chi_f(R_m)\ge(1-o(1))Q(\lambda)
+\end{equation}
+\whp. Indeed the proofs of Theorems~\ref{transfer} and~\ref{fraction} are uniform in this
+range. One can take Markov loss $s$ in the log partition bound
+and relative tolerance $P^{-1/4}$ in the total score, with failure
+probabilities at most $e^{-s}$ and $O(P^{-1/2})$ respectively.
+Use a geometric mesh of ratio $1+1/L$ starting at $m=n$, rounding
+down and adding the upper endpoint. There are $O_B(L\ell)$ tests.
+Fractional chromatic number is monotone under restriction and
+$Q(\lambda')/Q(\lambda)\le\lambda'/\lambda$ for $\lambda'\ge\lambda$.
+This proves \eqref{simul}. Since $\log Q\asymp_B\ell$ in this range,
+$Q\asymp_B\lambda b_n$.
+
+\paragraph{Failure of the line bound.}
+At $\lambda=a b_n$ we have $\log Q\sim\ell$ and hence
+$Q\sim(\sqrt3\,a/\pi)L/\ell$.
+For every fixed $A>a$, simultaneously up to $m=Anb_n$ we have
+$M\le(2+o(1))L/\ell$ \whp. Indeed at the upper endpoint choose
+an anchor and use \eqref{tail} with $K\sim2L/\ell$ at
+$j=\lfloor(1+\eta)K\rfloor$, for each fixed $\eta>0$.
+That estimate needs only $A_{\rm deg}=\max_x\sum_{F\ni x}(p|F|)^2$
+polynomial in $K$ here, by its proof. Use the upper rate coupling
+for a uniform sample. This proves strict failure from $anb_n$
+through $Anb_n$. At $\lambda=L^{3/5}$ the same argument gives
+$M\le 3L/\ell$ \whp, since $K\sim(5/2)L/\ell$.
+Choose $A$ large enough that $\sqrt3 A/\pi>2$ to cover the
+intervening range by monotonicity.
+
+Finally $M=O(\lambda+L)$ simultaneously for
+$L^{3/5}\le\lambda\le L^B$, by a binomial tail bound at a sufficiently
+large multiple of $\lambda+L$, the upper coupling, and a union
+bound over at most $n^4$ lines and the same mesh.
+Here $(\lambda+L)/(\lambda b_n)=o(1)$ uniformly.
+Together with \eqref{simul} this proves the second assertion.
+
+\paragraph{An upper bound for all prefixes.}
+Divide the ordering into batches of size
+$m_0=\lfloor c'nb_n\rfloor$, using enough complete batches to
+cover the desired range. Each batch is marginally a uniform sample.
+At this rate $K\sim2L/\ell$, and with failure probability
+$O(P^{-\delta/2})$ each can be coloured with $\lceil K\rceil$
+colours by Theorem~\ref{strong} and Lemma~\ref{clusters}
+at the upper rate. In fact every block has size at most
+$(1+\delta)K$ on the latter event, and $c'$ can be chosen
+to satisfy \eqref{strongrange}. There are only polynomially many
+batches in $L$. Use disjoint palettes for them and restrict the
+last colouring at any desired time. The resulting bound
+$O((1+m/m_0)L/\ell)$ proves the claim.
+\end{proof}
+
+\input{loads}
+
+\section{Almost covering the sample}\label{almost}
+
+We prove the upper bound in Theorem~\ref{dense}. Throughout
+Sections~\ref{almost}--\ref{finishsharp} use (A)--(C), with
+$P=Np$, $b_n\lesssim pn\lesssim L^B$ for fixed $B\ge1$ unless
+otherwise indicated. Constants may depend on these bounds and
+on fixed positive slack. In the counting proof a line means a
+block and unqualified block sums use $\mathcal F$.
+Call an error negligible here
+if it is $O(L^{-C})$ for every fixed $C$. For example a fixed
+power of $L$ times $H_0^{-1/10}$ is negligible.
+
+\begin{theorem}\label{partial}
+Let $b$ be an integer with $b\asymp pn b_n$ and
+\begin{equation}\label{slack}
+            \frac{p^2\mathfrak d}{b^2}
+                         \le(1-\alpha)\log b
+\end{equation}
+for fixed $0<\alpha<1$. With high probability one can colour
+all but at most $PL^{-c}$ points of the sample with $b$ colours
+at capacity two, for some $c>0$, in either model.
+\end{theorem}
+
+We give the counting proof in detail. It uses a compensated scan
+as in related work on the deterministic grid~\cite{scan}, and
+exposure and deletion arguments shared with our other drafts.
+No counting estimate from those drafts is assumed.
+
+\subsection{Tests adapted to the allocation}
+
+Double counting \eqref{middle} and \eqref{ends} gives
+\begin{equation}\label{middlecube}
+ \sum_{F\in\mathcal F}|F|^3=O(N^2L),\qquad
+ \sum_{F\notin\mathcal F}|F|^3=O(N^2\sqrt L).
+\end{equation}
+Use the pieces of Lemma~\ref{pieces} with $J=\lceil L\rceil$.
+For a signed measure $v$ on the sites define
+\[
+ \|v\|_*=\frac1{NL}\sum_F |F|^2
+                         \sum_{D\text{ piece of }F}|v(D)|.
+\]
+This seminorm is at most $C\|v\|_1$ by \eqref{middle}.
+
+\begin{lemma}\label{tests}
+There is a deterministic set $\mathcal T$ of real site functions
+bounded by a constant, including the constant one, with
+$\log|\mathcal T|\le nH_0^{-1/3}$, such that
+\[
+       \|v\|_*\le\max_{f\in\mathcal T}|v(f)|+O(H_0^{-1/25})
+\]
+whenever $\|v\|_1\le 4$, $\|v\|_\infty\le L^C/N$ for any fixed $C$
+and $n$ sufficiently large depending on $C$.
+\end{lemma}
+\begin{proof}
+Use the positive semidefinite matrix
+$T=(NL)^{-1}\sum_F |F|\sum_{D\subset F}\mathbf1_D\mathbf1_D^\top$,
+where the inner sum is over pieces. Its row sums are bounded,
+the diagonal is $O(1/H_0)$, and the sum of squared off-diagonal
+entries is $O(n/H_0)$ by pair uniqueness and
+$\sum_F |F|^4\le(2n/H_0)\sum_F |F|^3$.
+The projection onto eigenvalues at least $H_0^{-1/8}$ has rank
+$O(nH_0^{-3/4})$, by applying the off-diagonal matrix to an
+orthonormal basis of its range. Take an $n^{-10}$-net of the
+radius-four ball there. For each net point $z$ use the test
+\[
+       f_z(x)=\frac1{NL}\sum_{F\ni x}|F|^2
+                       \operatorname{sgn}z(D_F(x)),
+\]
+where $D_F(x)$ contains $x$. Volume comparison gives the size bound.
+For $z$ approximating the projection of $v$,
+$(v-z)^\top T(v-z)=O(H_0^{-1/8}L^C/N+n^{-20})$.
+Cauchy--Schwarz bounds $\|v-z\|_*$ by the square root of this
+quantity times $(\sum_F J|F|^3/(NL))^{1/2}$.
+Choosing the signs of $z$ costs at most $2\|v-z\|_*$, as required.
+\end{proof}
+
+\subsection{The first moment}
+
+Take $s=bk$ an integer with $s=P+O(b)$. Thus $b=O(L^{B+1})$,
+$k\asymp n/b_n$ and $\log b\asymp_B\ell$. Set
+\[
+        \Phi=\frac b6(k/N)^3\sum_F|F|^3,\qquad
+        H_s=\log\binom Ns+s\log b .
+\]
+Allow a labelled $s$-set with each colour occurring $k$ times if
+there is no monochromatic middle triple, there are at most
+$sL^{-1/5}$ other monochromatic triples, and for each class $X_j$
+\begin{equation}\label{balanced}
+       |\mathbf1_{X_j}(f)-k U(f)|\le k L^{-40}
+                   \quad(f\in\mathcal T),
+\end{equation}
+where measures act by summation and $U$ is uniform on all $N$ sites.
+
+\begin{lemma}\label{one}
+The number $W_1$ of allowed labelled sets satisfies
+$\log W_1\ge H_s-\Phi-O(sL^{-2})$.
+\end{lemma}
+\begin{proof}
+Independently for each colour run the following scan on all $N$
+sites in the same fixed order. Use
+$\mu=(k/N)(1+2L^{-60})$. Each future site has a weight initially
+one. An active site $i$ at its turn is selected with probability
+$q_i=\mu$ times its current weight, with indicator $X_i$.
+Freeze its weight just before the trial. On each incident middle
+line with exactly one previous selection multiply the weights of
+later active sites by $(1-X_i)/(1-q_i)$. Zero weights are frozen.
+Freeze and skip any site reaching $L^C$ for a sufficiently large
+fixed $C$. For any skipped trial use $X_i=q_i=0$.
+There is at most one update per site at a step, and no middle
+line receives three selections.
+
+Put $\rho=H_0^{-1/4}$. For each pair $x,y$ monitor the sum of
+$q_i$ over steps at which both are due an update from different
+lines. Stop the whole colour scan after the first step at which
+any sum exceeds $\rho$, freezing and skipping remaining sites.
+The overshoot is $o(\rho)$, since $q_i\le\beta=\mu L^C$.
+For updates on the same line the total is at most
+$2n\beta/H_0=o(\rho)$.
+
+\paragraph{Joint moments and stopping.}
+Write $Z_x$ for the frozen weight. Each weight is a martingale,
+$\E Z_x=1$ and $Z_x\le 2L^C$. On distinct sites take any one
+of $Z_x,q_x/\mu,X_x/\mu$ per site. For $j$ such sites the
+expected product is bounded by $\exp(O(j^2\rho))$.
+Indeed follow the weights, killing the last two types on skipping.
+At its trial the indicator type multiplies by $X_i/q_i$.
+If $a$ tracked factors are updated, their product multiplier
+has expected value at most $\exp(4q_i\binom a2)$, and a simultaneous
+indicator multiplier either has mean one alone or kills the product
+on success. Dividing by the successive predictable bounds gives
+a supermartingale. Each pair is charged at most $3\rho$ in trial
+mass. Additional killing can only decrease the expectation.
+
+For a monitored pair on a path exceeding $\rho$, choose an ordered
+list of $l=\lceil L\rceil$ contributing trials. For each list entry
+record one earlier selected witness on each of its two lines.
+Require the next trial to avoid all previously listed indices,
+including witnesses. This excludes at most $3l\beta<\rho/2$ in
+trial mass at each choice. Thus, weighting each list by the product of its trial
+probabilities and witness indicators, the total is at least $(\rho/2)^l$.
+For a deterministic list on $v$ distinct sites its expected weight
+is at most $2\mu^v$ by the joint bound, merging repeated indicators
+and using $X_i q_i\le q_i$. To sum this cost, charge $\mu$ only
+for new indices. If a witness line contains a previously used index
+it has $O(l)$ possibilities by linearity (the centres themselves
+never occur). The new trial costs at most $2n\mu/H_0$ on this line
+and each witness costs $O(l+1)$ after summation. Otherwise both
+witnesses are fresh, and the total extension cost is at most
+\[
+     (2n\mu/H_0)\sum_{F\ni x}|F|^2\mu^2
+                         =O(\ell n\mu/H_0).
+\]
+Here the two witness lines meet only in the trial. The extension
+cost in either case is at most $H_0^{-3/4}$ for large $n$.
+The stop probability, even summed over pairs, is at most
+$2N^2(2H_0^{-3/4}/\rho)^l\le n^{-20}$.
+
+\paragraph{Entropy of a scan.}
+Under the probability measure with density $Z_x$, all updates
+of $x$ before freezing were failures. Thus
+$\log Z_x\le(1+2\beta)I_x$ almost surely there, where
+\[
+ I_x=\sum_{F\ni x}\sum_{j<i<x,\ i,j\in F} X_j q_i,
+ \qquad R_x=\mu^2\sum_{F\ni x}\binom{|F\cap[1,x-1]|}2 .
+\]
+The joint bound gives $\E[Z_x I_x]\le(1+O(\rho))R_x$.
+Uniformly $R_x\le C_0\ell$ by \eqref{middle}, independently of $C$.
+Each line contributes at most $4n\beta/H_0$ to $I_x$, since it
+has at most two selections. On $I_x>C\ell/2$ the sum of ordered
+products of $\lceil\ell\rceil$ terms from distinct lines is at
+least $(C\ell/3)^{\lceil\ell\rceil}$. Under the tilted law the
+expectation of that sum is at most $2R_x^{\lceil\ell\rceil}$,
+since the lines through $x$ are disjoint off $x$.
+Taking $C$ sufficiently large makes the tilted probability of
+retirement at most $L^{-500-10B}$. A global stop costs at most
+$2L^C n^{-20}$ under the tilt. In particular
+$\mu(1-O(L^{-500-10B}))\le\E X_x\le\mu$.
+
+By the entropy chain rule and the binary entropy bound
+$H_2(q)\ge q\log(1/q)+q-q^2$, the entropy of a scan is at least
+\[
+ N\mu(1+\log(1/\mu))
+ -(1+O(\rho+\beta))\mu\sum_x R_x-O(k L^{-490}+k\beta).
+\]
+Indeed at an actual trial $q_x=\mu Z_x$, so the lost logarithmic
+term is at most $\mu\E[Z_x\log Z_x]$, since positive weights
+are at least one. Each middle triple is charged at its last site.
+Summing over the $b$ colours gives at least $H_s-\Phi-O(sL^{-50})$
+by Stirling, $\Phi=O(s\ell)$ and $\sum_F\binom{|F|}3\le\sum_F |F|^3/6$.
+
+
+\paragraph{Simultaneous tests and trimming.}
+We justify the concentration needed to keep the entropy bound.
+For a fixed test $f$, track the sum of $\mu f(x)$ times the
+weights of unexamined active sites, keeping frozen skipped weights
+in this sum and replacing actual trials by $f(x)X_x$ at examination.
+This is a martingale, since all update and trial increments have
+conditional mean zero. The expected total frozen skipped mass
+(without $f$) is $O(kL^{-500-10B})$ per scan by the tilt estimate.
+Its effect is bounded simultaneously on all tests.
+
+Just before any trial $i$, the number of sites to update is at most
+$\sum_{j<i}X_j |F_{ij}|$ using zero for missing middle lines.
+This sum is dominated by the corresponding sum for independent
+Bernoulli variables of parameter $\beta$, by using the same trial
+uniforms. Its mean is $O(\beta NL)$ by \eqref{middle}, and each
+summand is at most $2n/H_0$. Thus except with probability $n^{-20}$
+all these counts are at most $n L^{C+5}$, by the exponential bound
+for independent variables scaled to $[0,1]$. Stop the test
+martingales before exceeding that count. Their increments are
+centred Bernoulli differences times predictable coefficients bounded
+by $C'(1+2\beta nL^{C+5})=L^{O(1)}$. The sum of conditional
+variances is at most $N\beta L^{O(1)}=n L^{O(1)}$.
+The probability of a deviation exceeding $k L^{-70}$ is at most
+$2\exp(-n L^{-O(1)})$. Indeed for centred increments $Y$ bounded
+by $D$ and total predictable variance at most $V$, iterate
+$e^z\le1+z+2z^2$ for $|z|\le1$ with exponential parameter
+$\min(1/D,kL^{-70}/(4V))$ in each sign.
+This permits the union over $\mathcal T$ and the scans.
+
+The expected number of coincident pairs from different scans is
+at most $Nb^2\mu^2=L^{O(1)}$. For the number $Y$ of monochromatic
+triples outside the middle range, the joint bound gives
+\[
+             \E Y^{1000}\le 2(C_1s\ell/\sqrt L)^{1000}.
+\]
+To check this, expand in ordered triples with colour, charging
+$\mu$ only for each fresh site-colour pair. A completely fresh
+triple costs $O(b\mu^3 N^2\sqrt L)$ by \eqref{middlecube}.
+If one old site-colour pair is prescribed, two fresh sites cost
+$O(\mu^2 NL)$ by the first bound of \eqref{middle}. With two prescribed pairs
+a fresh site costs at most $n\mu$. Old indices have boundedly many
+choices and the joint estimate applies to at most 3000 indices.
+All costs are bounded by the claimed base after increasing $C_1$.
+
+Consequently, except with probability $O(L^{-100})$, each scan has
+size between $k+kL^{-60}$ and $k+3kL^{-60}$, satisfies the test
+bounds with centre $N\mu U(f)$ and error $O(kL^{-70})$, there are
+fewer than $kL^{-60}$ coincident pairs overall, and
+$Y\le sL^{-1/5}$. Here we used Markov's inequality also for the
+frozen skipped mass. Delete collisions and trim each class to $k$.
+The result is allowed. On success the deleted list costs
+$O(s L^{-59})$ nats to specify. On failure encode the whole
+labelled output by its size and list, at expected cost on that
+event $O(sL^{-49}+\log N)$ by Cauchy--Schwarz, since the total size
+has second moment $O(s^2)$ by the joint estimate. The success flag
+costs at most $\log 2$. This proves the lower bound on $\log W_1$.
+\end{proof}
+
+\input{joint}
+
+\begin{proof}[Proof of Theorem~\ref{partial}]
+For a uniform $s$-set the probability of admitting an allowed
+labelling is at least $W_1^2/(\binom Ns W_2)$ by Cauchy--Schwarz.
+This is at least $\exp(-O(sL^{-c_1}))$ for some $c_1>0$
+by Lemmas~\ref{one} and~\ref{two}. On this event one can keep
+at least $s-sL^{-1/5}$ points legally coloured by deleting
+one point per remaining offending triple.
+The maximum number that can be kept changes by at most one
+under a single exchange of sites. Exposing the set in order and
+coupling continuations by a transposition gives tails about
+the mean bounded by $2\exp(-u^2/(2s))$ at distance $u$.
+For $0<c_2<\min(c_1/2,1/5)$ the upper tail thus forces the mean
+to be at least $s-2sL^{-c_2}$, and the lower tail gives the
+claim at size $s$. Use a common random ordering for the other
+sizes. The extra loss is at most the difference in sizes,
+which is $O(b+P^{2/3})$ with high probability. Decrease the
+exponent to absorb constants. For later use the failure probability
+is $O(n^{-10})$, by the displayed concentration bound and a binomial
+tail at deviation $P^{2/3}$ in the independent model.
+\end{proof}
+
+
+\section{Colouring an arbitrary small remainder}\label{rem}
+
+\subsection{An assignment lemma for hypergraphs}
+Given a hypergraph, assign each edge to one of its vertices.
+Let $d$ bound the number assigned at any vertex. We can take $d$
+to be the degeneracy, by deleting vertices of low degree and
+assigning each edge to its first deleted vertex. Wood~\cite{deg}
+shows that degeneracy alone can require $d+1$ colours even at
+fixed uniformity. We will also use the maximum degree.
+
+\begin{lemma}\label{owned}
+Let a finite $r$-uniform hypergraph have such an assignment and
+maximum degree $\Delta$, where $r\ge2$. Given positive integers
+$q,T$ with $q\ge4T$, each vertex may forbid up to $q/(4T)$ of the
+$q$ common colours. A legal colouring avoiding monochromatic edges
+and respecting the bans exists if
+\[
+       4(1+r\Delta)^2\big[d(4T/q)^{r-1}\big]^T\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Split the colours as evenly as possible into $T$ disjoint palettes.
+For every vertex and palette independently choose one of its
+allowed colours uniformly. There are at least $q/(4T)$ choices.
+For a vertex to fail in a palette, some edge assigned to it must
+be monochromatic in the trial on that palette. The probability is
+at most $d(4T/q)^{r-1}$ by conditioning on the vertex colour.
+Failure in all palettes depends on variables at at most
+$1+r\Delta$ vertices, each used for at most $1+r\Delta$ such
+events. The symmetric local lemma avoids all failures.
+At each vertex keep one successful choice. On a monochromatic
+edge all kept choices would come from the same palette,
+contradicting success at the assigned vertex.
+\end{proof}
+
+
+\begin{corollary}[Extending a partial colouring]\label{extend}
+In an $r$-uniform hypergraph of maximum degree $\Delta$, suppose
+a set $S$ has a legal colouring using $Q$ colours and each vertex
+outside $S$ has at most $q/(4T)$ neighbours in $S$. Let $N[S]$
+consist of $S$ and all vertices sharing an edge with it.
+Suppose there is a legal $b$-colouring of all but $u$ vertices
+and $Q\ge b+q$. If every set outside $S$ of size at most
+$u+|N[S]\setminus S|$ induces a hypergraph admitting the assignment
+of Lemma~\ref{owned} with parameters $d,q,T$ satisfying that lemma,
+then the colouring of $S$ extends to a legal $Q$-colouring.
+\end{corollary}
+\begin{proof}
+Keep the partial colouring only off $N[S]$, relabelling into the
+first $b$ colours. On the remaining uncoloured vertices apply
+Lemma~\ref{owned} with the next $q$ colours, banning the colours
+of neighbours in $S$. Edges meeting $S$ cannot be monochromatic
+unless contained in $S$, where the given colouring is legal.
+Outside $S$ any edge meeting both palettes sees two colours.
+\end{proof}
+
+\subsection{Transferring small-set bounds to a random restriction}
+
+For a symmetric nonnegative matrix $K$ with zero diagonal write
+$K(x,U)=\sum_{y\in U}K_{xy}$ and
+$K(U,V)=\sum_{x\in U}K(x,V)$. In particular $K(U,U)$ counts
+ordered pairs. The next estimate does not require a block system.
+We use small subsets to specify candidate sets, as in the
+container method~\cite{BMS,ST}. Here the objects to be excluded
+are sets of high internal weight, and the second subset is
+chosen after removing vertices of high weight in the first
+candidate set.
+
+\begin{lemma}[Weighted restriction]\label{inherit}
+Let $K$ be as above on $N\asymp n^2$ sites, with row sums at
+most one and entries at most $pL^{-8}$, where $0<p\le1$.
+Suppose $L^{-1}\le\delta\le1$, $0<u\le1$ and
+\[
+ K(U,U)\le 2^{-24}\delta^3|U|
+       \qquad\text{for all } |U|\le4uN/\delta .
+\]
+In a sample $R$ of independent sites at rate $p$, except with
+probability $O(n^{-10})$,
+\[
+ K(E,E)\le 2\delta p|E|
+      \qquad\text{for every } E\subseteq R,\quad |E|\le upN .
+\]
+\end{lemma}
+\begin{proof}
+Except with probability $O(n^{-12})$, $K(x,R)\le2p$ for every
+$x$, by the scalar Chernoff bound after scaling the summands
+to $[0,1]$. A violation gives, by repeatedly deleting sites of
+internal weight less than $\delta p$, a nonempty set $D\subseteq R$
+of size $s\le upN$ with $K(x,D)\ge\delta p$ throughout $D$.
+Indeed each deletion costs less than $2\delta p$ in ordered weight.
+Necessarily $s\ge\delta L^8\ge L^7$.
+
+Put $\rho=L^{-4}$. For any $Y\subseteq D$ we may choose
+$S\subseteq Y$ with $|S|\le2\rho s$ such that
+\[
+ K(x,S)\ge \rho K(x,Y)/2
+          \quad\text{whenever } K(x,Y)\ge\delta p/2.
+\]
+To see this, sample $Y$ with probability $\rho$. Markov's
+inequality bounds the chance of excess size by $1/2$. The
+lower tail for each specified row is at most
+$\exp(-\rho\delta L^8/16)$, so a union bound suffices.
+This is a deterministic existence statement for each $Y$.
+
+First use $Y=D$ and define
+\[
+ U=\{x:K(x,S)\ge\rho\delta p/2\},\qquad
+ H=\{x\in U:K(x,U)>2^{-10}\delta\}.
+\]
+Then $D\subseteq U$ and $|U|\le4s/(\delta p)$ by the column sums.
+The hypothesis gives $|H|\le2^{-14}\delta^2|U|
+\le2^{-12}\delta s/p$. If $|D\cap H|\ge\delta s/16$,
+the single set $S$ has specified a set $H$ in which $R$ must
+have at least $\delta s/16$ sites.
+
+Otherwise $K(D,D\cap H)\le2p|D\cap H|<\delta ps/8$.
+Consequently at least $s/2$ sites of $D$ have weight at least
+$\delta p/2$ into $Y=D\setminus H$. Take the second subset
+$S'\subseteq Y$ as above. Now $R$ contains at least $s/2$ sites
+of
+\[
+ V=\{x\in U: K(x,S')\ge\rho\delta p/4\},\qquad
+ |V|\le\frac{4}{\rho\delta p}\sum_{y\in S'}K(y,U)
+       \le s/(128p).
+\]
+For fixed $s$ the number of possible specifications by one or
+two subsets is $\exp(O(\rho sL))$. For each fixed specification
+satisfying the indicated size bounds the appropriate binomial
+tail is $\exp(-\Omega(\delta s))$ or smaller. We do not
+condition on the specifying subsets being sampled.
+Since $\rho L=o(\delta)$ and $s\ge L^7$, summation proves the claim.
+\end{proof}
+
+\subsection{Pairs on middle lines}
+
+In the independent sample $R$, set
+\[
+ T_2(E)=p\sum_F |F|\binom{|E\cap F|}2,\qquad
+ D_2(x,E)=p\sum_{F\ni x}|F|\,|(E\setminus\{x\})\cap F|.
+\]
+Set $\mathcal A=p^2 NL$, so
+$L^2/\ell\lesssim\mathcal A\lesssim L^{2B+1}$.
+In this section take $0<c<1$, decreasing the exponent in
+Theorem~\ref{partial} if necessary.
+\begin{lemma}\label{pairs}
+For some $0<\xi<c/20$, except with probability $O(n^{-4})$ we have
+$D_2(x,R)\le L^{2B+2}$ at every site and
+\[
+ T_2(E)\le \mathcal A L^{-\xi/2}|E|
+              \quad(E\subset R,\ |E|\le PL^{-c}).
+\]
+\end{lemma}
+\begin{proof}
+Let $W_{xy}=|F|/(NL)$ on distinct pairs in a middle block $F$,
+and zero otherwise. Its row sums are bounded by \eqref{middle}
+and its entries are $O(1/(nH_0 L))$. In particular $K=W/C$
+satisfies the row and entry hypotheses of Lemma~\ref{inherit}
+for a sufficiently large constant $C$. The scalar row bound
+in its proof gives $D_2(x,R)=O(\mathcal A)$.
+
+For $a_F=|U\cap F|$ the Cauchy--Schwarz inequality gives
+\[
+ NL\, W(U,U)=\sum_F |F|a_F(a_F-1)
+ \le\left(\sum_F |F|^2 a_F\right)^{1/2}
+     \left(\sum_F a_F(a_F-1)^2\right)^{1/2}.
+\]
+The first sum is $O(NL|U|)$. In the second sum use
+$a(a-1)^2=6\binom a3+a(a-1)$ and
+$\sum_F a_F(a_F-1)=O(N|U|/H_0)$ by \eqref{middle}.
+Thus for $|U|\le NL^{-c/2}$,
+$W(U,U)=O(L^{-b(c/2)/2}|U|)$ by (C).
+Take $0<\xi<\min(c/20,b(c/2)/8)$, $\delta=L^{-\xi}$ and
+$u=L^{-c}$. Then $4u/\delta\le L^{-c/2}$, and the hypothesis
+on internal weights in Lemma~\ref{inherit} holds for large $n$.
+Since $T_2(E)=pNL\,W(E,E)/2$, its conclusion proves the result.
+\end{proof}
+
+\subsection{From pairs to triples}
+
+\begin{lemma}\label{peel}
+For some $\beta>0$, except with probability $O(n^{-4})$ every
+$E\subset R$ of size at most $PL^{-c}$ induces a middle triple
+system of degeneracy at most $\mathcal A L^{-\beta}$.
+\end{lemma}
+\begin{proof}
+Take $0<\beta<\xi/4$ and put $d=\mathcal A L^{-\beta}$. Work on the event
+of Lemma~\ref{pairs} and the event that all middle lines have at
+most $L$ sampled points. The latter holds with high probability
+by a binomial tail bound over $O(n^4)$ lines of mean
+at most $2pn/H_0$. A failure yields a set of size $s\le PL^{-c}$
+inducing a connected triple system of minimum degree at least
+$d$, by taking a component. In particular $s\ge\sqrt d$.
+Connectivity uses the graph joining points in a common triple
+of the system.
+
+\paragraph{A small connected subset.}
+Independently mark the vertices of this system with a small
+constant probability $\rho>0$. At a vertex of degree $D$, the
+number of incident edges with both other points marked has
+mean $\rho^2 D$ and variance $O(DL)$, since each pair occurs
+in at most $L$ edges. The expected number of vertices falling
+below $\rho^2d/2$ is $o(s)$, by Chebyshev's inequality. Thus we
+can choose at most $2\rho s$ marks with at most $\rho s$ failures.
+Include all failures with the marks to form $U$. Every point
+outside $U$ is adjacent to $U$ and completes at least $\rho^2d/2$
+triples on pairs from $U$.
+
+The graph on $U$ joining vertices at distance at most three
+in the original graph is connected. Indeed map every vertex to a
+nearest member of $U$ and follow any connecting path. Take a
+spanning tree on $U$ in this graph and include a realizing path
+for each tree edge, with a whole triple for each path step.
+The resulting set $V$ contains $U$, is connected by triples inside
+$V$, and has size $v\le1+6(|U|-1)\le18\rho s$.
+
+\paragraph{Counting the possible subsets.}
+For fixed $v$ the expected number of such sampled connected sets
+with a specified subset $U\subseteq V$, imposing $D_2(x,V)\le L^{2B+2}$
+at all sites, is at most
+\[
+                        P(C L^{2B+2})^v .
+\]
+Here the count includes all choices of the subset. To see this,
+start at a sampled root and explore in breadth first order.
+For each processed vertex expose incident triples in $V$ adding
+one or two new vertices until all its neighbours have been seen.
+Record the ordered discovery tree with the children grouped by
+triple. There are at most $4^v$ plane rooted trees and at most
+$2^v$ ways to cut the child lists into groups. Given the earlier
+images, two fresh children cost at most
+$p^2\sum_{F\ni x}|F|^2=O(\mathcal A)$ including order. One fresh child
+uses an earlier vertex and costs at most $D_2(x,V')\le L^{2B+2}$
+with $V'$ the already discovered set. Omit prefixes violating
+the bound. These are sums of weights over embeddings, charging
+$p$ once per new site, with no exposure of absent sites.
+The $2^v$ choices of $U$ are absorbed in $C$.
+
+For any such $U$, at most $2T_2(U)/(p\rho^2d)$ sites outside
+$V$ can complete the required number of triples. Thus the cost
+of choosing the remaining $s-v$ sampled sites is at most
+\[
+  \left(\frac{2eT_2(U)}{\rho^2 d(s-v)}\right)^{s-v}
+                 \le (C_\rho L^{-\xi/2+\beta})^{s-v}.
+\]
+Here we discard $U$ violating the deterministic pair bound.
+Choose $\rho$ small enough that $18\rho<1/2$ and
+$18(2B+2)\rho<(\xi/2-\beta)/4$. For $s>L^2$ the product of the two
+bounds is at most $P\exp(-\Omega(s\ell))$.
+For smaller $s$, use instead
+$T_2(U)\le 2pn s^2/H_0$ by pair uniqueness. This gives
+$P\exp(-\Omega(s\sqrt L))$ for the product.
+Since $\sqrt d\,\sqrt L\gg L$ (with ratio tending to infinity),
+summing over $s,v$ gives $O(n^{-10})$ off the initial exceptions.
+\end{proof}
+
+\begin{proposition}[Converse for the remainder estimate]\label{necessity}
+Assume (A) and (B). Put $p=b_n/n$ and sample independently.
+Condition (C) is equivalent to the following assertion. For
+every fixed $0<c<1$ there is $\beta>0$ such that with probability
+tending to one every $E\subseteq R$ of size at most $PL^{-c}$
+has middle triple degeneracy at most $\mathcal A L^{-\beta}$.
+\end{proposition}
+\begin{proof}
+One direction is Lemma~\ref{peel}. Conversely fix $a>0$, choose
+$0<c<\min(a,1)$ and let $0<b<\min(\beta,1/2)$.
+If \eqref{localprofile} fails for this $a,b$ along a subsequence,
+fix a violating deterministic set $U$ on each such system.
+Write $s=|U|$. By \eqref{ends} the number $t$ of middle triples
+on $U$ is at least $sNL^{1-b}/2$ for large $n$.
+In particular $s\gtrsim nL^{(1-b)/2}$ by $t\le\binom s3$,
+so $ps\to\infty$.
+
+Let $Z$ count sampled middle triples in $U$. Its mean is $p^3t$
+and
+\[
+ \operatorname{Var} Z
+    =O\big(p^3 t(1+pn+p^2 NL)\big).
+\]
+Indeed a fixed triple meets $O(n)$ other triples in two sites
+and $O(NL)$ in one, by linearity and \eqref{middle}. Disjoint
+triples are independent. The squared coefficient of variation
+is $O(L^b/(ps))=o(1)$ by the choice of $b$.
+Thus with probability tending to one $Z\ge p^3t/2$ and
+$|R\cap U|\le2ps\le PL^{-c}$. The induced middle system there
+has at least $\mathcal A L^{-b}/8$ edges per vertex. Degeneracy
+is at least this ratio, by assigning each edge to its first
+deleted vertex. This contradicts the assertion for $c$.
+\end{proof}
+
+The converse concerns simultaneous control of all small remainders.
+It gives no necessity statement for the chromatic formula itself.
+
+\input{threshold}
+\input{domains}
+\input{counts}
+
+\section*{Scope and open question}
+The conclusions concern optimal offline colourings. The colours
+may change between prefixes. At the transition the leading terms
+of the two lower bounds agree. Determining the width of the
+transition and the law of fluctuations of the first failure
+of equality remains open. These results leave the maximum
+general-position subset problem on the full grid unresolved.
+
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6) was used in mathematical exploration, proof
+development, testing and drafting. This working paper awaits
+independent human verification.
+
+\section*{Verification materials}
+The accompanying file \texttt{JointCharge.lean} checks five local
+inequalities in the argument for Lemma~\ref{joint} in Lean 4.19.
+They concern the first matching coordinate, the light term in one
+row, exponential tilting at a single atom, its sum on a list
+and the reserved fraction of the divergence.
+The script \texttt{check\_joint.py} independently checks finite
+instances of the anchor identity, the joint correction and the
+passage to unlabelled partitions. Neither check certifies the
+asymptotic theorems.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{BMS} J. Balogh, R. Morris and W. Samotij,
+\href{https://arxiv.org/abs/1204.6530}{Independent sets in hypergraphs}.
+\bibitem{BCE} V. Bapst, A. Coja-Oghlan and C. Efthymiou,
+\href{https://arxiv.org/abs/1411.0610}{Planting colourings silently}.
+\bibitem{BB} B. Barak, F. G. S. L. Brand\~ao, A. W. Harrow, J. A. Kelner,
+D. Steurer and Y. Zhou,
+\href{https://arxiv.org/abs/1205.4484}{Hypercontractivity, sum-of-squares proofs, and their applications}.
+\bibitem{CM} J. Cooper and D. Mubayi,
+\href{https://arxiv.org/abs/1404.2895}{Coloring sparse hypergraphs},
+Theorem 5 in the preprint.
+\bibitem{CQT} C. Chekuri, K. Quanrud and M. R. Torres,
+\href{https://chekuri.cs.illinois.edu/papers/densest-subgraph-soda22.pdf}{Densest subgraph: supermodularity, iterative peeling, and flow}.
+\bibitem{DP} M. Delcourt and L. Postle,
+\href{https://arxiv.org/abs/2204.08981}{Finding an almost perfect matching in a hypergraph avoiding forbidden submatchings}.
+\bibitem{DFG} M. Dyer, A. Frieze and C. Greenhill,
+\href{https://arxiv.org/abs/1208.0812}{On the chromatic number of a random hypergraph}.
+\bibitem{LS} L. Lu and L. Sz\'ekely,
+\href{https://people.math.sc.edu/lu/papers/randinj.pdf}{Using Lov\'asz
+Local Lemma in the space of random injections} (2007).
+\bibitem{MM} C. McDiarmid and T. M\"uller,
+\href{https://arxiv.org/abs/1101.6065}{On the chromatic number of random geometric graphs}.
+\bibitem{PW} M. S. Payne and D. R. Wood,
+\href{https://arxiv.org/abs/1208.5289}{On the general position subset selection problem}.
+\bibitem{PLX} Thang Pham, Le Quang-Ham and Boqing Xue,
+\href{https://arxiv.org/abs/2610.34254}{General-position sets and linear hypergraphs}.
+\bibitem{scan} T. Prellberg,
+\href{https://arxiv.org/abs/2612.12629}{A discrete wavefront construction for the no-three-in-line problem}.
+\bibitem{ST} D. Saxton and A. Thomason,
+\href{https://arxiv.org/abs/1204.6595}{Hypergraph containers}.
+\bibitem{deg} D. R. Wood,
+\href{https://arxiv.org/abs/1310.2972}{Hypergraph colouring and degeneracy}.
+\bibitem{Wood} D. R. Wood,
+\href{https://users.monash.edu.au/~davidwo/papers/Wood-GridColouring.pdf}{A note on colouring the plane grid},
+\emph{Geombinatorics} 13 (2004), 193--196.
+\end{thebibliography}
+\end{document}

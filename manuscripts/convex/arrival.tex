@@ -1,0 +1,158 @@
+\section{The last triple in a convex lattice domain}\label{arithmetic}
+
+\begin{proof}[Proof of Theorems~\ref{death} and~\ref{time} and
+Corollary~\ref{winner}]
+Return to the hypergraph of all collinear triples. Use $p=p(v_0)$,
+$s=1/(2AVn^2 pL)$ and $\delta=L/n^{3/2}$ for the birth estimate.
+Here $Ns\asymp n/L$ and $\sqrt{p\log N/N}=o(\delta)$.
+The mean and void estimates in Section~\ref{marks} give (i)
+with $\lambda=C(c_*)e^{-v_0}$, using $C(c_*)=1$ in the intrinsic
+window. The arrival estimates there also exclude later births in
+the ordering. For labels, the prefix at $p$ contains at least
+$\lfloor N(p-\delta)\rfloor$ vertices except with probability
+$\exp(-\Omega(L^2))$. The earlier start changes the window parameter
+by $o(1)$, so the same birth estimate applies.
+
+\paragraph{Single records.}
+At $x=a/n$ the degree satisfies
+\[
+ D_a=S_x+B_x=A n^2 L(V+F_K(x))+O(n^2)
+\]
+by the proof of Proposition~\ref{local}. For a centre of law $\nu$
+the band $L^{-3}\le\delta_x\le L^{-1/2}$ of Section 3 has probability
+$1-o(1)$, writing $\delta_x$ for radial depth relative to $o$.
+On this band $F_K(x)=o(1)$, so $2D_a p s=1+o(1)$.
+At $t=p+su$ for bounded $u\ge0$ we have
+$AVn^2L(t^2-p^2)=u+o(1)$.
+Thus \eqref{profile} gives $w_a(t)/w_a(p)=(1+o(1))e^{-u}$
+uniformly there, by compactness, including for growing regular
+polygons. Omitting the chosen link only increases $w_a(t)$, so
+\eqref{hazard} follows.
+
+\paragraph{Interference between records.}
+The two other sites in a record are uniform as an ordered pair
+from $\mathcal P(a)$. Each marginal given $a$ at $b\ne a$ equals
+\[
+                  \frac{m_a(b)-1}{2D_a}.
+\]
+By symmetry, the row sum bound for $m_a(b)$ and
+$D_a\gtrsim n^2 L$, either unconditional marginal has maximum
+$O(\|\nu\|_\infty)=O(L\ell/n^2)$. Thus independent records
+typically do not share sites. An unintended collinear triple
+in the union of two disjoint records has two sites in one record
+and one in the other. Fix the two sites in the first of these. The probability
+the third lies on their line is $O(n\|\nu\|_\infty)=o(1)$.
+There are only boundedly many choices.
+
+On the remaining event \eqref{interfere} is bounded by a sum of
+$p m_a(b)$ over centres $a$ and other prescribed sites $b$.
+Within a record its expected contribution per pair is at most
+\[
+            \frac{p}{2D_a}\sum_b m_a(b)^2=O(1/L).
+\]
+Across records it is $O(p n^2L\|\nu\|_\infty)=o(1)$.
+This proves (iii) by Markov's inequality. Theorem~\ref{transfer}
+now gives the asserted process law. For fixed observation times
+$(p(v_i)-p)/s=v_i-v_0+o(1)$, and rounding costs at most $1/(Ns)$
+in these units. A bounded expected number of independent exponential
+lifetimes hits the resulting vanishing intervals with probability
+$o(1)$. This proves the snapshot assertion of Theorem~\ref{time}.
+
+\paragraph{The exact last rank.}
+Let $C=C(c_*)$. We may replace $\nu$ by $\pi_n$ at a cost $o(1)$
+in total variation. On the same band the ratio of the corresponding
+unnormalized weights is $(1+o(1))n^{AV(c_*^2-(np)^2)}$
+by \eqref{profile}, since $L|c_*^2-(np)^2|=O(\ell)$ and
+$F_K(x)=O(\ell/\sqrt L)$. Both omitted fractions vanish.
+We may likewise replace $\mu$ by $Ce^{-v_0}$.
+
+For the moment keep $v_0$ fixed. The largest value of $v_0+T$
+among the particles has the law of $G$ above $v_0$, with the
+remaining probability $\exp(-Ce^{-v_0})$ assigned to an empty
+configuration. Indeed the number above $v\ge v_0$ is Poisson
+of mean $Ce^{-v}$. The winning record has the same spatial law
+as a single record, independently of this maximum given nonemptiness.
+Ties after rounding have probability $O_{v_0}(1/(Ns))$ by the
+bounded density and the bounded second moment of the particle count.
+
+It remains to justify replacing the linearized clock by $p(G)$
+in \emph{total variation} before rounding. On any $[v_0,M]$ the map
+$g\mapsto(p(g)-p)/s$ converges uniformly to $g-v_0$ with derivative
+$p/p(g)\to1$ uniformly. Changing variables in the continuous density
+of $G$ on this interval therefore gives convergence in $L^1$,
+including the two short intervals at the ends of the images.
+Rounding cannot increase variation. Let $M\to\infty$ and then
+$v_0\to-\infty$ to remove the two tails. With no later births
+and a unique last death, its rank is exactly $J+1$. This proves
+\eqref{lasttriple}. Transforming back to the window coordinate
+changes $G$ by $O(L/n)$ on compact intervals, yielding
+Corollary~\ref{winner} by continuity of the distribution function
+and the spatial intensities of Section~\ref{marks}.
+\end{proof}
+
+\subsection{The arithmetic and geometry of the incoming point}
+
+For nonzero $v\in\mathbb Z^2$ put
+$g_0(v)=\gcd(|v_1|,|v_2|)$. The next description uses a boundary
+point $z$ of the fixed body or of the limiting disk.
+\begin{proposition}\label{gcd}
+For any sequence $a/n\to z$, choose $(b,y)$ uniformly from
+$\mathcal P(a)$. With probability tending to one both sites are
+on the same ray from $a$. Write $\theta$ for the direction of
+$y-a$ and $R(\theta)=\rho_z(u_\theta)$. Jointly
+\[
+ \left(\theta,\frac{|b-a|}n,\frac{|y-a|}n,
+          \frac{\log g_0(y-a)}{\log n}\right)
+ \ \Longrightarrow\
+       \big(\Theta,R(\Theta)U_1,R(\Theta)U_2,U_3\big)
+\]
+where $\Theta$ has density $R(\theta)^2/(2V)$ on $[0,2\pi)$,
+and $U_1,U_2,U_3$ are independent standard uniforms independent
+of $\Theta$. In particular for the last triple
+$\log g_0(Y'-Z)/\log n$ converges to the standard uniform law.
+The distance in total variation between $(Z,Y')$ and $Z$ paired
+with an independent uniform site tends to one.
+\end{proposition}
+
+\begin{proof}
+Opposite rays contribute $2B_{a/n}=o(n^2L)$ by Section~\ref{site}.
+For an oriented primitive vector $v$ set $h=|v|$, $\theta=\arg v$
+and $m_v=\lfloor n\rho_{a/n}(u_\theta)/h\rfloor$.
+Its weight in the same-ray count is $m_v(m_v-1)$. Replacing
+this by $n^2\rho_{a/n}(u_\theta)^2/h^2$ up to $R_0n$ costs
+$O(n^2)$ in total by summing $O(n/h)$ per vector.
+For any angular interval $D$ and $0<l<t<1$, the sector estimate
+in \eqref{angular}, now on the full circle with weight
+$\mathbf1_D\rho_{a/n}^2$ of uniformly bounded variation, gives
+\[
+ \frac1{n^2L}\sum_{\substack{\theta\in D\\n^l<h\le n^t}}
+     m_v(m_v-1)\ \longrightarrow\
+                 A(t-l)\int_D R(\theta)^2\ud\theta .
+\]
+Here radial convergence holds for almost every angle, and
+$\int R^2=2V$ by polar integration. Since the total divided by
+$n^2L$ tends to $2AV$, the omitted end ranges carry vanishing
+limiting mass as $l\downarrow0,t\uparrow1$.
+
+Given $v$, take two distinct uniform integers in $[1,m_v]$.
+Multiplied by $h/n$ they are the two scaled distances. On
+$n^l<h\le n^t$ and $\rho_{a/n}\ge\epsilon$ they can be coupled
+to independent uniforms on $[0,\rho_{a/n}]$ with error at most
+$2h/n$ except with probability $1/m_v=o(1)$. Rays with
+$\rho_{a/n}<\epsilon$ carry $O(\epsilon^2)+o(1)$ mass.
+For the same sector estimate with any fixed Lipschitz function
+of $\rho_{a/n}$ inserted, the variation is still uniformly bounded.
+Thus the sector convergence holds jointly with the ray length,
+by bounded convergence and approximation on $[0,R_0]$.
+The second integer equals $g_0(y-a)$, so its log divided by $L$
+is $1-\log h/L+o_{\Pr}(1)$ since the scaled distance has no
+limiting atom at zero. This gives the stated independent uniform.
+
+The law $\pi_n$ concentrates near the boundary, so the gcd limit
+transfers by compactness and \eqref{lasttriple}. For example the
+event $g_0(Y'-Z)>L$ has probability tending to one. For any fixed
+centre and an independent uniform site, excluding coincidence, its
+probability is bounded by
+$O(n^{-2}\sum_{L<d\le R_0n}(1+n/d)^2)=o(1)$ by counting congruent
+sites. Coincidence has probability $1/N$. This proves the separation.
+\end{proof}

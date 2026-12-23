@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Colouring and sunflower packings in random samples}
+\hypersetup{pdftitle={Colouring and sunflower packings in random restrictions of block systems}}
+\begin{document}
+\paperheading{Colouring and sunflower packings in random\\restrictions of block systems}
+{\small\itshape Focused reading edition of \emph{Extremal sets in random restrictions of block systems}.
+The proofs are shared with that draft. Section and equation numbers are local.\par}
+\begin{abstract}
+We sample vertices of a regular linear block system and ask how many
+colours suffice to avoid $r$ points of one colour in a block. Under
+polynomial growth of block sizes and degrees and polynomial spectral
+decay, we determine the chromatic number to first order in a sparse
+range. The average class can be as large to first order as a maximum
+legal set. We also study legal sets sharing a prescribed core and
+otherwise disjoint. For cores and petals of positive limiting sizes
+on the extremal scale, the secant slope of $t^r/r!$ decides strict
+feasibility and its derivative at the core determines the exponential
+growth rate of the number of petals in the feasible region.
+\end{abstract}
+
+\section{From one large set to a family}
+Keep each point of an affine plane of order $q$ independently with
+probability $q^{-3/2}\log q$. An arc contains no three collinear points.
+How many arcs suffice to partition the retained set? How many arcs
+can share half their points in a common core if the remaining parts
+must be disjoint? Both questions involve a growing number of sets.
+
+Theorem~\ref{thm:colour} gives a partition into
+$(1+o_{\Pr}(1))\log q/\sqrt{6\log\log q}$ arcs.
+For the second question take $h\to\infty$ with
+$\log h/\log\log q\to\rho\ge0$. Corollary~\ref{cor:packscale}
+gives the largest common arc size, divided by $\sqrt{q\log\log q}$,
+as
+\[
+ \min\{\sqrt{24/7},\sqrt{8(1-\rho)_+}\}+o_{\Pr}(1).
+\]
+The change at $\rho=4/7$ comes from a constraint on the number of
+points that can individually extend the same core.
+For context on counting arcs and maxima in random subsets of finite
+vector spaces see \cite{RNW,BRN,CLNZ,CNYZ}. We discuss related colouring
+models in Section~\ref{sec:colour}.
+
+\subsection{Model and scales}
+Let $\mathcal B$ be a collection of subsets of a set of $N$ vertices. Each block contains $B$ vertices, each vertex is in $D$ blocks and any two distinct vertices lie together in at most one block. Assume
+\[
+ B,D\ge N^\zeta\quad\text{for a fixed }\zeta>0,\qquad
+ u=B/N,\qquad T=|\mathcal B|=D/u .
+\]
+Fix $r\ge3$. A set is legal, or admissible, if it meets every block in at most $r-1$ vertices. Equivalently, it is independent in the $r$-uniform hypergraph consisting of every $r$-subset of every block. The linearity assumption is on $\mathcal B$ itself. The hypergraph of forbidden sets may have large codegrees.
+
+Sample either each vertex independently with probability $p$, or exactly $P=Np$ vertices uniformly when this is an integer. Write $M$ for the maximum size of a legal subset of the sample. Use natural logarithms and put
+\[
+ L=\log N,\qquad m_0=u^{-1}D^{-1/(r-1)},\qquad
+ d=\log(P/m_0),\qquad m=m_0d^{1/(r-1)} .
+\]
+Assume $d\to\infty$, $d=o(L)$ and the spectral condition
+\eqref{exp:gap}. In the affine plane $N=q^2$, $D=q+1$, $B=q$ and
+the point--block incidence matrix satisfies
+$AA^\top=qI+\mathbf1\mathbf1^\top$, giving \eqref{exp:gap}.
+For $r=3$ the above choice of $p$ gives $d=\log\log q+o(1)$ and
+$m\sim\sqrt{q\log\log q}$.
+
+\subsection{A counting input}
+Write $(n)_k=n!/(n-k)!$ for a falling factorial, and put
+$A_x=D(xu)^{r-1}/r!$ for $x\ge0$.
+
+\begin{theorem}\label{thm:single}
+Let $C_k$ be the number of legal $k$-sets in the full system. For $k/m$ in any fixed compact subinterval of $(0,\infty)$, there exists $\alpha>0$ such that uniformly
+\begin{equation}\label{eq:single}
+ \log C_k=k\log(N/k)+k-kA_k+O(kN^{-\alpha}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{scan:lower} gives the lower bound.
+For the upper bound take $(a,b,c)=(k,0,0)$ in
+Proposition~\ref{exp:pairprop} and apply Stirling's formula.
+The $O(\log k)$ remainder is absorbed by reducing $\alpha$,
+since $k$ grows polynomially.
+\end{proof}
+
+The inclusion probability of a given $k$-set is at most $p^k$
+in either model. For $k/m\to t>(r!)^{1/(r-1)}$, the log expected
+number of legal $k$-sets is therefore at most
+$md(t-t^r/r!+o(1))$. Markov's inequality gives
+$M/m\le (r!)^{1/(r-1)}+o_{\Pr}(1)$.
+The reverse bound follows from the largest class of the colouring
+in Theorem~\ref{thm:colour}, whose proof needs only the upper bound.
+
+\subsection{How the proofs fit together}
+The scan in Section~\ref{sec:scan} yields many legal sets even
+after restricting the vertices to nearly equal random domains.
+Section~\ref{sec:exposure} bounds the number of pairs with each
+overlap. Section~\ref{sec:colour} extends the entropy estimate to
+growing alphabets, applies it to the table of intersections of two
+colourings, and controls every possible uncoloured remainder.
+For Theorem~\ref{thm:packing} we instead condition on a common core.
+The estimates for pairs give control of petal overlaps even on
+the scale $m/h$. The coupling in Section~\ref{sec:coupling} converts
+the resulting small success probability into a high probability
+statement with a small loss in the sizes.
+
+\input{scanning}
+\input{exposure}
+\input{coupling}
+\input{colour}
+\input{packing}
+
+\section*{Scope of the conclusions}
+The limit in Corollary~\ref{cor:packscale} uses $h\to\infty$ even when
+$\rho=0$. One cannot infer the answer for two sets by setting $\rho=0$.
+At a fixed positive core and petal size, the critical case $b(x,y)=1$
+of Theorem~\ref{thm:packing} is open here. Neither result addresses the
+unrestricted sunflower conjecture. For ordinary integer grids, the
+lengths of the lines and the incidences at individual points vary.
+Applying the present arguments to those grids would require new
+estimates, in particular for arbitrary remainders in the colouring proof.
+
+\clearpage
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6, December 2026, available via OpenAI) was used
+for mathematical exploration, development and checking of proof arguments,
+drafting and typesetting. Inputs included project research notes
+and the literature cited here. This working draft awaits independent
+human verification.
+
+\begin{thebibliography}{9}
+\bibitem{AMS} G. Araujo-Pardo and L. Mart\'inez-Sandoval, The arc chromatic number for Galois projective planes, affine planes and Euclidean grids, \href{https://arxiv.org/abs/2601.19043}{arXiv:2601.19043} (2026).
+\bibitem{BRN} K. Bhowmick and O. Roche-Newton, Counting arcs in $\mathbb F_q^2$, \emph{Discrete Comput. Geom.} \textbf{72} (2024), 1630--1646. \href{https://doi.org/10.1007/s00454-023-00622-w}{doi:10.1007/s00454-023-00622-w}.
+\bibitem{CLNZ} Y. Chen, X. Liu, J. Nie and J. Zeng, Random Tur\'an and counting results for general position sets over finite fields, \href{https://arxiv.org/abs/2309.07744}{arXiv:2309.07744}, Theorem~1.1.
+\bibitem{CNYZ} Y. Chen, J. Nie, J. Yu and W. Zhang, Maximum in-general-position set in a random subset of $\mathbb F_q^d$, \emph{J. Combin. Theory Ser. B} (2026). \href{https://doi.org/10.1016/j.jctb.2026.05.001}{doi:10.1016/j.jctb.2026.05.001}.
+\bibitem{DFG} M. Dyer, A. Frieze and C. Greenhill, On the chromatic number of a random hypergraph, \emph{J. Combin. Theory Ser. B} \textbf{113} (2015), 68--122. \href{https://doi.org/10.1016/j.jctb.2015.01.002}{doi:10.1016/j.jctb.2015.01.002}.
+\bibitem{RNW} O. Roche-Newton and A. Warren, Arcs in $\mathbb F_q^2$, \emph{European J. Combin.} (2022). \href{https://doi.org/10.1016/j.ejc.2022.103512}{doi:10.1016/j.ejc.2022.103512}.
+\bibitem{tropp} J. A. Tropp, Freedman's inequality for matrix martingales, \emph{Electron. Commun. Probab.} \textbf{16} (2011), 262--270. \href{https://arxiv.org/abs/1101.3039}{arXiv:1101.3039}.
+\end{thebibliography}
+\end{document}

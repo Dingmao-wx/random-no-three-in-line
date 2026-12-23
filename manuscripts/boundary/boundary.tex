@@ -1,0 +1,1057 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Boundary isolation in a random grid}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\G}{\mathcal G_n}
+\newcommand{\rank}{\mathcal M}
+\hypersetup{pdftitle={Boundary isolation and anti-concentration in the random no-three-in-line problem}}
+\begin{document}
+\paperheading{Boundary isolation and anti-concentration\\in the random no-three-in-line problem}
+\begin{abstract}
+Retain each point of an $n$ by $n$ square grid independently with probability $c/n$. Let $M$ be the maximum number of retained points with no three collinear, and let $I$ count the retained points belonging to no collinear triple. We show that $\E I\sim K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ with an explicit constant. Near extinction the isolated points form a boundary layer. We determine their limiting Poisson process and the last time an isolated point is present in a uniform random ordering.
+
+Even given the exact value of $M$, the conditional law of $I$ approaches a Poisson law in mean total variation, including when $\E I$ diverges. For varying $c$ in a compact subset of $(0,\infty)$, the entire isolation pattern admits this approximation exactly when $(12c^2/\pi^2-1)\log n+\log(\log n\log\log n)\to\infty$. In that window the distance is determined by pairs in common rows or columns. A repulsive law on all pairs approximates the full pattern at a second threshold, including equality at $c=\pi/\sqrt{18}$. We obtain the limiting distance in the second window from two boundary integrals. Only coordinate lines contribute to the leading triple count, while oblique lines also affect the activity change. At $c=\pi/\sqrt6$, isolated points disappear with high probability while the interquartile range of $M$ grows faster than every power of $\log n$. These results also hold for uniform samples of size $\lfloor cn\rfloor$. The proof uses directed exchanges that can occasionally lower the optimum. We extend the method to regular linear block systems and derive fluctuation bounds for the largest arc in a random subset of an affine plane.
+\end{abstract}
+
+{\small\noindent\textit{2020 Mathematics Subject Classification.} Primary 05D40. Secondary 52C10, 60C05.\par}
+
+\section{Introduction}
+
+How many points can one keep from a random sample of a square grid while avoiding collinear triples? We study the fluctuations of this maximum through points that can be added to every admissible set. Our first result identifies where these points occur. Near their disappearance, the rescaled distance to the boundary is exponential, while the position along a side retains information about individual lattice directions.
+
+Let $\G=\{0,\ldots,n-1\}^2$. For $S\subseteq\G$, let $I(S)$ be the number of vertices of degree zero in the hypergraph on $S$ whose edges are the collinear triples. Write $M(S)$ for its independence number. In the Bernoulli model each point is present with probability $p=c/n$, independently. In the uniform model $S$ is a uniformly random subset of size $\lfloor cn\rfloor$. We use natural logarithms and write
+\[
+ L=\log n,\quad \ell=\log L,\quad A=6/\pi^2,\quad c_* = A^{-1/2},
+ \qquad \Lambda_n(c)=\frac{n^{1-Ac^2}}{L\ell}.
+\]
+All limits are as $n\to\infty$. Uniformity in $c$ means uniformity on compact subintervals of $(0,\infty)$.
+
+\begin{theorem}[Isolation]\label{thm:iso}
+Let $c=c_n$ stay in a fixed compact subinterval of $(0,\infty)$. For both models there is a common continuous function $K(c)>0$, given by \eqref{eq:K}, such that $\E I\sim K(c)\Lambda_n(c)$ uniformly in $c$. If $\Lambda_n(c)\to\infty$, then $I/\E I\to1$ in probability. If
+\begin{equation}\label{eq:window}
+ Ac^2 L=L-\log L-\log\ell+v+o(1),\qquad v\in\mathbb R,
+\end{equation}
+then $I$ converges in distribution to $\Poi(K(c_*)e^{-v})$. If $\Lambda_n(c)\to0$, then $I=0$ with probability tending to one.
+\end{theorem}
+
+Only points that are present can be isolated. Thus a new point can create an isolate as well as destroy old ones. To describe the last occurrence, expose the grid in a uniformly random order and let $S_j$ be the first $j$ points. Set $J_n=\max\{j:I(S_j)>0\}$.
+
+\begin{theorem}[Last occurrence]\label{thm:last}
+For every real $v$,
+\[
+ \Pr\!\left(A(J_n/n)^2 L-L+\log L+\log\ell\le v\right)
+ \longrightarrow \exp\{-K(c_*)e^{-v}\}.
+\]
+\end{theorem}
+
+An isolated point belongs to every largest admissible set. Thus $M=I+R$, where $R$ is the optimum after all isolated points have been removed. The two terms can be dependent. We can nevertheless replace $I$ in this sum by an independent random variable at two levels of precision.
+
+\begin{theorem}[Poisson smoothing and anti-concentration]\label{thm:anti}
+Suppose $c=c_n$ stays in a compact subinterval of $(0,\infty)$ and $\Lambda_n(c)\to\infty$. Write $\mu$ for the exact mean of $I$ in the Bernoulli model at $p=c/n$. Let $Z\sim\Poi(\mu)$ be independent of the sample. In either sampling model,
+\[
+ d_{\rm TV}(I,Z)+d_{\rm TV}(M,R+Z)=o(1),\qquad
+ \sup_{k\in\mathbb Z}|\Pr(M=k)-\Pr(R+Z=k)|=o(\mu^{-1/2}).
+\]
+In particular
+\[
+ \sup_k\Pr(M=k)\le\frac{1+o(1)}{\sqrt{2\pi\mu}},
+ \qquad \liminf_{n\to\infty}\frac{\Var M}{\mu}\ge1 .
+\]
+Moreover,
+\begin{equation}\label{eq:vardec}
+ \Var I\sim\mu,\qquad \Var M=(1+o(1))(\mu+\Var R).
+\end{equation}
+The interquartile range is $\Omega(\sqrt\mu)$. For exactly $n$ sampled points the largest atom is $O(n^{-(1-6/\pi^2)/2}\sqrt{L\ell})$.
+\end{theorem}
+
+The comparison uses the actual law of $R$ in each sampling model. It gives a lower bound on fluctuations without identifying the full limiting law of $M$. The asymptotic equivalent in Theorem~\ref{thm:iso} suffices for the scale bounds but need not approximate $\mu$ to within $o(\sqrt\mu)$ as required for centering.
+
+The fluctuation bound from free points can be increased. A point can be part of a collinear triple and still enlarge an optimum. We allow certain pairs on a selected range of slopes and count the points passing this weaker test.
+
+\begin{theorem}[Fluctuations beyond isolation]\label{thm:beyond}
+Let $c$ range in a fixed compact subinterval of $(0,\infty)$. There is a constant $\kappa>0$ depending only on this interval such that the following holds. Put
+\[
+ t=\kappa\frac{\sqrt L}{\ell},\qquad
+ \Xi_n(c)=\Lambda_n(c)\exp\{Ac^2t/128\}.
+\]
+If $\Xi_n(c)\to\infty$, then in either model
+\[
+ \sup_k\Pr(M=k)=O(\Xi_n(c)^{-1/2}),\qquad
+ \Var M=\Omega(\Xi_n(c)),\qquad
+ \Var R\sim\Var M .
+\]
+In particular, for $0<c<c_*$ fixed, $\Var R/\mu$ grows faster than any fixed power of $\log n$. At $c=c_*$ there are no isolated points with high probability, yet the interquartile range of $M$ grows faster than any fixed power of $\log n$.
+\end{theorem}
+
+For instance, take the compact interval $[c_*/2,2c_*]$ and set $Ac_n^2=1+\theta/(\sqrt L\,\ell)$ with fixed $0<\theta<\kappa/128$. Then $\Lambda_n(c_n)\to0$ while $\log\Xi_n(c_n)\sim(\kappa/128-\theta)\sqrt L/\ell$. Thus the fluctuation bound extends above $c_*$.
+
+Section~\ref{sec:relax} also proves a local Poisson comparison for the relaxed test when $t\to\infty$ more slowly, with $t=o(\sqrt L/\ell)$ and $\Xi_n(c)\to\infty$ at this smaller $t$. The argument uses the size of an optimum to bound the number of insertions that it obstructs. It does not assume independence between the optimum and the candidate points.
+
+The method also has a version without a geometric boundary. Section~\ref{sec:permissions} gives a comparison for linear block systems in which certain insertions can fail. In the affine plane, for example, the largest arc has interquartile range larger than every power of $\log q$ throughout the range \eqref{eq:affnew}, where isolated points are already absent with high probability.
+
+The two fluctuation scales together give information about conditioning on the optimum. Knowing $M$ exactly could in principle reveal, for example, the parity of $I$. The next result rules out such dependence in total variation.
+
+\begin{theorem}[Isolation given the optimum]\label{thm:joint}
+In the setting of Theorem~\ref{thm:iso}, partition the grid deterministically into a fixed number $s$ of classes, possibly depending on $n$. Let $\mathbf I=(I_1,\ldots,I_s)$ count isolated points in the classes. Write $\mu_i$ for their exact Bernoulli means, and assume $\mu_i\asymp\mu=\sum_j\mu_j$ for all $i$. Let $\mathbf Z$ have independent $\Poi(\mu_i)$ coordinates and be independent of the sample. In either sampling model,
+\begin{equation}\label{eq:joint}
+ d_{\rm TV}\big((\mathbf I,R),(\mathbf Z,R)\big)
+ +d_{\rm TV}\big((\mathbf I,M),(\mathbf Z,M)\big)=o(1).
+\end{equation}
+\end{theorem}
+
+One may take the whole grid as one class, or group points by their nearest side with deterministic tie breaking, by Proposition~\ref{prop:profile}. The second distance in \eqref{eq:joint} equals
+\[
+ \sum_m\Pr(M=m)\, d_{\rm TV}\big(\mathcal L(\mathbf I\mid M=m),\mathcal L(\mathbf Z)\big),
+\]
+where the sum runs over attained values. This does not assert uniformity over individual rare values. For example, conditioning on $M$ being even preserves the approximation whenever the conditioning probability stays bounded below. The two joint comparisons are separate, since observing both $R$ and $M$ determines $I$.
+
+We can also retain the precise location of every isolated point. Theorems~\ref{thm:sites} and~\ref{thm:columns} give \eqref{eq:joint} with one class per site for fixed $c\ge\pi/\sqrt{12}$. For smaller fixed $c$ the distance tends to one even after discarding the optimum. For varying $c$, Theorem~\ref{thm:criterion} gives the exact criterion $\mu^2L\ell/n\to0$ by interpolating with independent Poisson noise. If $\mu^2 L\ell/n\to b\in(0,\infty)$, Theorem~\ref{thm:transition} gives the limiting distance through a Poisson count of pairs of mean $b/32$ under the product law.
+
+There is a second change of behaviour below the Poisson window.
+Theorem~\ref{thm:gibbs} weights each pair by $e^r/(1+r)^2$,
+where $r$ is the expected sample size on its line off one endpoint.
+This gives a product with the actual optimum marginal even for
+$\mu\le n^{2/3-\epsilon}$ and $c\le1$, for fixed $\epsilon>0$.
+Here the independent approximation already fails when $\mu^2 L\ell/n$
+diverges. For fixed $c<\pi/\sqrt{18}$ a triple in a column
+separates the pair law from the true pattern. Theorem~\ref{thm:secondwindow} includes equality on the
+side of vanishing error. It gives a second window in which
+the error is governed by both a shift of the activities and
+the exclusion of collinear triples. Corollary~\ref{cor:curve} evaluates the limiting distance using a deterministic estimate for weighted lattice sums.
+
+\paragraph{Related work.}
+Guy and Kelly \cite{GK} investigated the classical no-three-in-line problem by a probabilistic argument. Counting lattice segments by their primitive step is also central to the rectangular grid formulas of Haukkanen and Merikoski \cite{HM}. Here the contribution of the two opposite rays through a \emph{specified} point determines a second spatial scale, in addition to the logarithmic cost from points on the same ray.
+The Poisson approximation for isolated vertices in spatial graphs has a long history, including Penrose's work on soft random geometric graphs \cite{Penrose}. In the grid a single point can share a triple with points at any distance. We use that two pencils of lines, after removal of their common line, intersect one block at a time. The distinction between concentration on a few integers and fluctuations on a growing scale has been studied for random graph independence numbers, for instance by Bohman and Hofstad \cite{BH}. Here the randomness lies in the vertex set of a deterministic hypergraph. Section~\ref{sec:free} treats the corresponding sampling question for general hereditary families. Section~\ref{sec:blocks} applies the method to block occupancy constraints, including arcs in a finite affine plane. Corollary~\ref{cor:window} gives joint asymptotic independence of $I$ and $R$ in the bounded-mean window in both settings. For multivariate discrete normal approximation under local dependence see Barbour and Xia \cite{BX}. Our target in Section~\ref{sec:joint} retains the actual law of a global optimum. We use a lattice smoothing estimate and two families of directed moves to prove Theorem~\ref{thm:joint} and a corresponding result for block systems.
+
+\section{Isolation at a prescribed site}\label{sec:site}
+
+Work first in the Bernoulli model. For $x\in\G$ let $w_x$ be the probability of isolation given that $x$ is present. For each primitive integer direction $v$ taken up to sign, let $a_v,b_v$ count the lattice points on the two open rays from $x$ in that direction. Write $m_v=a_v+b_v$ and
+\[
+ D_x=\sum_v\binom{m_v}{2},\qquad B_x=\sum_v a_v b_v.
+\]
+There are at most $4h$ directions of height $h=\|v\|_\infty$ and $m_v\le n/h$. In particular $\sum_v m_v^3=O(n^3)$ and $\sum_v m_v^2=O(n^2L)$. Distinct lines through $x$ are disjoint off $x$, so
+\begin{equation}\label{eq:single}
+ w_x=\prod_{v:m_v>0}(1-p)^{m_v-1}(1+(m_v-1)p),
+ \qquad \log w_x=-p^2D_x+O(1).
+\end{equation}
+For the error, the absolute remainder per line is at most $C p^3m_v^3$ by Taylor's formula. This estimate also holds when $p m_v$ is bounded away from zero.
+
+\begin{lemma}\label{lem:side}
+Uniformly in $x$, $D_x-B_x=An^2 L+O(n^2)$. After reflecting and interchanging coordinates, let $x=(a,b)$ with $0\le a\le b\le(n-1)/2$. Then
+\begin{align}
+ B_x&\le C\{n^2+na\log(en/a)L\},\label{eq:sideupper}\\
+ B_x&\ge c_0 n a L\log(eb/a) \quad\text{if } a\ge n/L^2.\label{eq:sidelower}
+\end{align}
+At $a=0$ the term involving $a\log(en/a)$ is interpreted as zero.
+\end{lemma}
+\begin{proof}
+On a single ray choose the farther point first. For $z\ne x$ the number of choices strictly between $x$ and $z$ equals the greatest common divisor of the absolute coordinate differences, minus one. Writing $\varphi$ for Euler's totient gives
+\begin{equation}\label{eq:gcd}
+ D_x-B_x=\sum_{d=2}^{n}\varphi(d)
+ \bigl(|\{z\in\G:z\equiv x\bmod d\}|-1\bigr).
+\end{equation}
+Congruences are coordinatewise. The expression in parentheses is $n^2/d^2+O(n/d)$, uniformly. We use
+\begin{align}
+ \sum_{d\le m}\varphi(d)/d^2 &= A\log m+C_\varphi+o(1),\label{eq:totient}\\
+ \sum_{d\le m}\varphi(d)&=A m^2/2+O(m\log(2m)).\nonumber
+\end{align}
+Both follow by inserting $\varphi(d)/d=\sum_{j\mid d}\mu(j)/j$ with the M\"obius function $\mu$. In the first sum the inner harmonic sum is $\log(m/j)+\gamma_{\rm E}+O(j/m)$ and $\sum_j(1+\log j)/j^2<\infty$. This proves the same-ray estimate.
+
+For a direction with $u=|v_1|>0$ the product is at most $(n/h)\min(a/u,n/h)$. For $u=h$ sum directly, and for $|v_2|=h$ use
+$\sum_{u\le h}\min(a/u,n/h)\le C a\log(en/a)$, splitting at $ah/n$. The vertical direction contributes at most $n^2$. This proves \eqref{eq:sideupper}.
+
+For the lower bound take dyadic $\sqrt n\le R\le a/8$ and $\delta=2^{-i}$ with $a/b\le\delta\le1$. Use directions $(u,h)$ with
+$R\le h<2R$ and $\delta h/2<u\le\delta h$. This region has at least $c_1\delta R^2$ coprime pairs. Indeed M\"obius inversion gives its area times $A$ with error $O(R\log R)$ by counting points in dilates of a polygon, and $\delta\ge L^{-2}$. The two ray lengths are at least constant multiples of $n/R$ and $a/(\delta R)$, even after rounding. Thus each region contributes at least $c_2na$. The regions are disjoint and their number is of order $L\log(eb/a)$.
+\end{proof}
+
+\subsection{The profile along an edge}
+
+Use coordinates $x=(a,b)$ measured from the left edge, where $aL\ell/n\to t\in(0,\infty)$ and $b/n\to y\in(0,1)$. Here $b$ need not be the distance to the nearer horizontal edge. Define
+\begin{equation}\label{eq:Dy}
+ D(y)=C_\varphi-1+
+ A\int_0^1 s\left[
+ (1+\lfloor1/s\rfloor)(1+\lfloor y/s\rfloor+\lfloor(1-y)/s\rfloor)
+       -1-s^{-2}\right]\,ds .
+\end{equation}
+The integrand including the factor $s$ is bounded. Write $\lambda_v(y)$ for the length of the interval of real $z$ such that $(0,y)+zv\in[0,1]^2$. Put
+\begin{align}
+ g(z)&=\log(1+z)-z+z^2/2,\nonumber\\
+ H_c(y)&=\exp\left\{-c^2[D(y)+y(1-y)]+\sum_v g(c\lambda_v(y))\right\},\label{eq:H}\\
+ K(c)&=\frac4{Ac}\int_0^1 H_c(y)\,dy .\label{eq:K}
+\end{align}
+The sum is absolutely convergent since $\lambda_v(y)\le 1/\|v\|_\infty$. In particular $H_c$ is bounded above and away from zero, uniformly on compact $c$-ranges.
+
+\begin{proposition}\label{prop:profile}
+If $c=c_n\to c_0>0$, then at these sites
+\[
+ n^{Ac^2}w_x\longrightarrow H_{c_0}(y)\exp(-Ac_0^2t).
+\]
+Furthermore $p\sum_x w_x\sim K(c)\Lambda_n(c)$.
+\end{proposition}
+\begin{proof}
+Subtract $n^2/d^2$ inside the parentheses in \eqref{eq:gcd}. After division by $n^2$, the terms with $d<\delta n$ contribute $O(\delta)$ to this difference. On $d\ge\delta n$ the two counts of coordinates congruent to $x$ are
+\[
+ 1+\lfloor a/d\rfloor+\lfloor(n-1-a)/d\rfloor,\qquad
+ 1+\lfloor b/d\rfloor+\lfloor(n-1-b)/d\rfloor.
+\]
+Away from finitely many jumps their limits as functions of $s=d/n$ give the factors in \eqref{eq:Dy}. Using the second totient estimate in \eqref{eq:totient} for the weighted Riemann sum and then sending $\delta$ to zero proves
+$(D_x-B_x)/n^2-A L\to D(y)$. The $-1$ in $C_\varphi-1$ accounts for the missing $d=1$ term.
+
+We next prove
+\begin{equation}\label{eq:cross}
+ B_x/n^2\longrightarrow y(1-y)+At .
+\end{equation}
+The vertical direction gives $y(1-y)$ in the limit, and the horizontal contribution is $O(an)$. Write $a'=n-1-a$, $b'=n-1-b$. For $(u,h)$ with $1\le u\le a$, $1\le h\le n$ and $\gcd(u,h)=1$ the product of the lengths is
+\[
+ \lfloor\min(a/u,b/h)\rfloor\lfloor\min(a'/u,b'/h)\rfloor .
+\]
+All other positive slopes give zero. Dropping both floors costs at most
+$O(an\log(en/a))=o(n^2)$ in total, by summing $2n/\max(u,h)$.
+For $h<u$ use the bound $an/u^2$ and for $h>bu/a$ use $n^2/h^2$. These two ranges together contribute $O_y(anL)=o(n^2)$.
+In the middle range $u\le h\le bu/a$, we have $a'>b'$ eventually, and the product without floors equals $ab'/(uh)$. M\"obius inversion, with $\tau(u)$ denoting the divisor count, gives
+\[
+ \sum_{\substack{u\le h\le bu/a\\(u,h)=1}}\frac1h
+ =\frac{\varphi(u)}u\log(b/a)+O(\tau(u)/u).
+\]
+Multiplying by $1/u$ and summing over $u\le a$ gives
+$A\log a\log(b/a)+O(1+\log(b/a))$, since $\sum_{u\ge1}\tau(u)/u^2<\infty$. Now $\log a\sim L$ and $\log(b/a)\sim\ell$, so the positive slopes contribute $At(1-y)$ after normalization. Reflecting the second coordinate gives $Aty$ from the negative slopes. This proves \eqref{eq:cross}.
+
+For any fixed $v$, $m_v/n\to\lambda_v(y)$. Adding $p^2\binom{m_v}{2}$ to the logarithm of the corresponding factor in \eqref{eq:single} leaves a term tending to $g(c_0\lambda_v(y))$. The uniform majorant $C\|v\|_\infty^{-3}$ permits summation. This proves the local assertion.
+
+For the sum, assign each point to a nearest side, breaking ties deterministically. Now let $a\le b$ denote the two distances as in Lemma~\ref{lem:side}. The summands $n^{Ac^2}w_x$ are bounded. Points with $a<n/L^2$ contribute $O(n^2/L^2)$, and those with $a\ge n/L^{4/5}$ contribute $O(n^2\exp(-c_1 L^{1/5}))$ by \eqref{eq:sidelower}. Among the remaining points, those with $b\le n/L^{2/5}$ number $O(n^2/L^{6/5})$. All three bounds are $o(n^2/(L\ell))$. Elsewhere $\log(eb/a)\ge(2/5)\ell$, so the summands are bounded by $C\exp(-c_2 aL\ell/n)$.
+On each side, use the scaled normal distance $t$ and the tangential coordinate $y$ in the original orientation. The cell area is $L\ell/n^2$. Dominated convergence for the corresponding step functions gives the asserted asymptotic, since $4c\int_0^\infty e^{-Ac^2t}\,dt=4/(Ac)$. The argument works along every convergent sequence of parameters in a compact interval, and $K$ is continuous by \eqref{eq:H} and dominated convergence.
+\end{proof}
+
+\section{Dependence between pencils of lines}
+
+The following comparison uses the geometry at the specified sites. All probabilities in the proof of the lemma are in the Bernoulli model. For $z\ne x$ let $m_x(z)$ be the number of points other than $x$ on the line through $x,z$, with $m_x(x)=0$.
+
+\begin{lemma}\label{lem:pencil}
+Fix distinct points $x_1,\ldots,x_s$, where $s\ge2$ is fixed. Let $P_s$ be the conditional probability that they are all isolated given that all are present. If three are collinear then $P_s=0$. Otherwise
+\begin{equation}\label{eq:comp}
+ \left|\log\frac{P_s}{\prod_i w_{x_i}}\right|
+ \le C_s\left(p\sum_{i<j} m_{x_i}(x_j)
+       +p^3\sum_{i<j}\sum_z m_{x_i}(z)m_{x_j}(z)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $T$ be the union of the lines joining two specified points, with the specified points removed. Every point of $T$ must be absent. For each $x_i$ take all the other lines through it, delete $T$ and $x_i$ from them, and call the resulting blocks group $i$. Blocks within a group are disjoint. Blocks in different groups meet in at most one point. It remains to demand at most one occupied site per block.
+
+Write $f(m)=\Pr(\operatorname{Bin}(m,p)\le1)$. Clearing $T$ costs a factor $(1-p)^{|T|}$. The events for the remaining blocks are decreasing and hence positively correlated by the product inequality of Harris \cite{Harris}. Their product of probabilities is at least $\prod_i w_{x_i}$. This gives the lower bound. For the upper bound, shortening blocks or deleting the joining lines changes the logarithm of the product by $O_s(p\sum_{i<j}m_{x_i}(x_j))$. Indeed $f(m)$ is bounded below for $m\le n$, $f(m-1)-f(m)\le mp^2$, and at most $|T|+s\le C_s\sum_{i<j}m_{x_i}(x_j)$ sites have been removed per group.
+
+Add the remaining blocks one by one. Suppose $B$ is in group $i$. Condition on all earlier constraints and then reveal all sites outside $B$. Any old block meets $B$ in at most one point. Thus some $K_B$ sites in $B$ are forced empty and the rest are independent Bernoulli sites. Under the earlier constraints alone, the probability that any given site is present is at most $p$ by negative correlation of increasing and decreasing events. By the union bound,
+\[
+ \E(K_B\mid\text{earlier constraints})
+ \le p\sum_{z\in B}\sum_{j\ne i}m_{x_j}(z).
+\]
+Consequently the conditional success probability is at most $f(|B|)+|B|p^2\E(K_B\mid\text{earlier constraints})$. Divide by $f(|B|)$, use $|B|\le m_{x_i}(z)$ for $z\in B$, and sum logarithms over the disjoint blocks of each group. This proves \eqref{eq:comp}.
+\end{proof}
+
+\begin{proposition}\label{prop:fact}
+In the Bernoulli model let $\mu_n=p\sum_xw_x$. For every fixed positive integer $s$,
+\begin{equation}\label{eq:fact}
+ \E(I)_s=\mu_n^s\{1+O_s(L^4\ell^2/n)\},\qquad
+ \Var I\le\mu_n+O(\mu_n^2 L^4\ell^2/n),
+\end{equation}
+where $(I)_s$ denotes the falling factorial. In the uniform model $\E(I)_s\sim\mu_n^s$.
+\end{proposition}
+\begin{proof}
+The right side of \eqref{eq:comp} is bounded uniformly for fixed $s$. Indeed $\sum_z m_x(z)^2=\sum_v m_v^3=O(n^3)$, so Cauchy--Schwarz applies. Under two independent uniform choices of sites, the expected contributions of the two terms for one pair are $O(L/n)$ and $O(L^2/n)$, respectively. For the latter, use
+$\sum_x m_x(z)=O(n^2L)$ for each $z$, by summing the squared line populations at $z$.
+
+Let $\pi(x)=w_x/\sum_z w_z$. By \eqref{eq:single}, Lemma~\ref{lem:side} and Proposition~\ref{prop:profile}, $\max_x\pi(x)\le C L\ell/n^2$. Under independent choices from $\pi$ the mean pair error is thus $O(L^4\ell^2/n)$. The probability of a repeated site is $O_s(L\ell/n^2)$, and the probability of a collinear triple of distinct sites is $O_s(L\ell/n)$ by conditioning on the first two sites. Exponentiate \eqref{eq:comp}, using boundedness of its right side, and average. This proves the factorial moment estimate. The case $s=2$ gives the variance bound.
+
+For the fixed sample size, condition on the $s$ specified sites being present. Simultaneous isolation decreases as sites are added to the remaining population. Couple a uniform sample there to Bernoulli samples with parameters $(c\pm L/\sqrt n)/n$ using a common random ordering. The probability that the two counts fail to bracket $\lfloor cn\rfloor-s$ is at most $\exp(-\Omega(L^2))$ by binomial tail bounds. This error remains negligible after multiplication by $n^{2s}$. The probabilities that all specified sites are included have ratio $1+o(1)$ between any two of the three models. The two perturbed values of $\Lambda_n$ are both asymptotic to $\Lambda_n(c)$. The asserted equivalence follows.
+\end{proof}
+
+\subsection{The limiting point process}
+
+Give each site the label of its nearest side and coordinates $(t,y)$ as in the proof of Proposition~\ref{prop:profile}. Under \eqref{eq:window}, in either model the point measure of isolated sites converges in distribution for the weak topology of finite measures on the four disjoint copies of $[0,\infty)\times[0,1]$ to a Poisson point process. Its intensity on each copy is
+\begin{equation}\label{eq:point}
+ c_* e^{-v}H_{c_*}(y)e^{-t}\,dt\,dy .
+\end{equation}
+In particular the normal distance of a point of the limiting process, conditional on the total count being one, has the standard exponential law.
+
+Indeed, fix finitely many disjoint rectangles whose boundaries have zero intensity. The weighted sum in Proposition~\ref{prop:profile}, restricted to any of them, tends to the integral in \eqref{eq:point}. Restrict each index of the factorial moment calculation to its prescribed rectangle. All absolute error estimates are bounded by their unrestricted counterparts, which tend to zero in the window. The resulting joint factorial moments converge to the products of powers of the respective intensities. This identifies independent Poisson counts by the method of moments. The uniform model follows by the same bracketing for specified sites, since the perturbation of the window coordinate is $O(L^2/\sqrt n)=o(1)$. The integrable tail bound in Proposition~\ref{prop:profile} gives tightness in the normal coordinate. Step-function approximation on compact rectangles now gives convergence of the point measures. Taking the total count and applying the first and second moment bounds outside the window proves Theorem~\ref{thm:iso}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:last}]
+Choose $j=\lfloor n\sqrt{(L-\log L-\log\ell+v)/(AL)}\rfloor$. By exchangeability the probability that the $i$th arriving point is isolated on arrival is exactly $\E I(S_i)/i$. This probability is nonincreasing in $i$, as one sees by fixing the arriving point and increasing its set of predecessors. For $j\le i\le i_0=\lceil 2c_* n\rceil$ the uniform mean estimate gives
+\[
+ \frac{\E I(S_i)}{i}\le \frac{C_v}{n}\exp(-c_1 L(i-j)/n)
+\]
+with $c_1>0$. Its sum is $O_v(1/L)$. At $i_0$ the probability is $O(n^{-4}/(L\ell))$, so the sum over all later arrivals is $o(1)$. A previously present point cannot regain isolation. Consequently the events $J_n<j$ and $I(S_j)=0$ differ with probability $o(1)$. The same holds at $j+1$, and both indices satisfy \eqref{eq:window}. Theorem~\ref{thm:iso} proves the claim.
+\end{proof}
+
+\section{Free points and Poisson smoothing}\label{sec:free}
+
+Let $\mathcal A$ be a nonempty hereditary family on a ground set of size $N$. For a sample $S$ set $M(S)=\max_{X\subseteq S,\,X\in\mathcal A}|X|$. A point is \emph{free} in $S$ if it lies in no inclusion-minimal forbidden subset of $S$. Let $I(S)$ count these points, $C(S)$ be the set left on removing all of them, and $R(S)=M(S)-I(S)$. Adding a free point to an admissible subset preserves admissibility, so $R(S)=M(C(S))$. Moreover, deleting a free point does not change $C(S)$, since the collection of minimal forbidden subsets present is unchanged.
+
+Write $S+x=S\cup\{x\}$ and $S-y=S\setminus\{y\}$. Let $U(S)$ count the points $x\notin S$ free in $S+x$, and put
+\[
+ B(S)=\begin{cases}
+ \dfrac{p}{1-p}U(S)&\text{for independent sampling at rate }p,\\[3pt]
+ \dfrac{m}{N-m}U(S)&\text{for a uniform sample of size }m.
+ \end{cases}
+\]
+We assume $0<p<1$ or $0<m<N$. In the uniform model put
+\[
+ D(S)=\frac1{N-m}\sum_{y\in S}\#\{x\notin S:x\text{ is free in }S-y+x\},
+ \quad V(S)=\frac1m\sum_{y\in S}|I(S-y)-I(S)|.
+\]
+Thus $D\ge B$. In the independent model put $D=B$.
+
+\begin{proposition}[Free point comparison]\label{prop:free}
+Consider a sequence of such families and sampling laws. Suppose for some deterministic $\mu\to\infty$ that
+\begin{equation}\label{eq:conditions}
+ \E|B-\mu|=o(\sqrt\mu),\qquad |\E I-\mu|=o(\sqrt\mu).
+\end{equation}
+In the uniform model suppose also $\E V+\E M/m=o(1)$. Let $Z\sim\Poi(\mu)$ be independent of the sample. Then
+\begin{equation}\label{eq:smooth}
+ \sup_h|\E h(I,R)-\E h(Z,R)|=o(1),
+\end{equation}
+where $|h|\le1$ and $|h(i,r+1)-h(i,r)|\le1/\sqrt\mu$. In the independent model one can compare $(I,C)$ with $(Z,C)$ in total variation without any regularity condition. In both models,
+\begin{equation}\label{eq:tv}
+ d_{\rm TV}(I,Z)+d_{\rm TV}(M,Z+R)=o(1).
+\end{equation}
+Here and below total variation compares laws. Furthermore in both cases
+\begin{equation}\label{eq:local}
+ \sup_{k\in\mathbb Z}\sqrt\mu\,|\Pr(M=k)-\Pr(Z+R=k)|=o(1).
+\end{equation}
+
+In addition, for every integer $k$, one has the finite inequality
+\begin{equation}\label{eq:atomfinite}
+ \mu\,a_k\,\Pr(M=k)\le \E(I-\mu)_++2\E|B-\mu|,
+ \quad a_k=\begin{cases}
+ 1&\text{independent},\\
+ (1-k/m)_+&\text{uniform}.
+ \end{cases}
+\end{equation}
+Here $v_+=\max(v,0)$. The finite inequality requires none of the asymptotic hypotheses.
+\end{proposition}
+
+\begin{proof}
+For independent sampling the ratio of the probabilities of $S+x$ and $S$ gives
+\begin{equation}\label{eq:add}
+ \E[I f(I,C)]=\E[B f(I+1,C)]
+\end{equation}
+for every test function $f$. For uniform sampling direct each exchange $S\to S-y+x$ towards the sample having $x$ free in it. Both orientations may be allowed. The incoming degree is $(N-m)I$, since each free point can be exchanged backwards with any point outside the target sample. The outgoing degree is $(N-m)D$. In particular $\E D=\E I$ in both models and $\E(D-B)=o(\sqrt\mu)$ under \eqref{eq:conditions}.
+
+For the finite inequality take the cut $\{M\ge k+1\}$. For independent sampling sum the differences of its indicator over free additions, weighted as in \eqref{eq:add}. Every such addition increases $M$ by one. For uniform sampling sum the differences over directed exchanges and divide by $N-m$. The target rank is $1+M(S-y)$, hence the increments are zero or one. When $M(S)=k$, deleting any point outside one fixed optimum and inserting any point counted by $U(S)$ crosses the cut. In either case
+\[
+ a_k\E[B\,\mathbf1_{\{M=k\}}]\le
+ \E[(I-D)\mathbf1_{\{M\ge k+1\}}]
+ \le \E[D\,\mathbf1_{\{M=k\}}].
+\]
+The last bound counts all moves from level $k$. The middle term is also at most $\E(I-\mu)_++\E|B-\mu|$. For $0\le k\le m$ in the uniform case, and for all $k$ in the independent case, $a_k\le1$. This proves \eqref{eq:atomfinite}, the remaining cases being trivial.
+
+We give the Poisson Stein calculation (see also \cite{CDM}) for \eqref{eq:smooth} explicitly. Write $\pi_j=\Pr(Z=j)$ and $\bar h(r)=\E h(Z,r)$. Solve
+\[
+ \mu f(i+1,r)-i f(i,r)=h(i,r)-\bar h(r)
+\]
+by $f(0,r)=0$ and $f(i+1,r)=\sum_{j\le i}\pi_j(h(j,r)-\bar h(r))/(\mu\pi_i)$. Uniformly for $\mu\ge1$,
+\begin{equation}\label{eq:stein}
+ \|f\|_\infty=O(\mu^{-1/2}),\qquad
+ \|\Delta_i f\|_\infty+\|\Delta_r f\|_\infty=O(\mu^{-1}),
+\end{equation}
+where $\Delta$ denotes a forward difference. Indeed the numerator is at most twice the smaller of the two Poisson tails in absolute value. For $|i-\mu|\le2\sqrt\mu$, Stirling's formula gives $\pi_i\gg1/\sqrt\mu$. Otherwise summing the smaller tail by successive probability ratios gives $|f(i+1,r)|=O(1/|i-\mu|)$. Thus $|(i-\mu)f(i,r)|=O(1)$ and the equation bounds $\Delta_i f$. Apply the first bound to $\Delta_r h$ to obtain the last bound.
+
+For independent sampling \eqref{eq:add} bounds the comparison error by $\|f\|_\infty\E|B-\mu|$. The second argument can be the whole set $C$, since it is unchanged, proving the total variation claim. For uniform sampling rewrite $\E[I f(I,R)]$ as a sum over outgoing exchanges evaluated at the target, divided by $N-m$ and averaged over $S$. The terms with $x$ not counted by $U(S)$ contribute at most $\|f\|_\infty\E(D-B)$. The remaining expression is
+\[
+ \E\left[B\frac1m\sum_{y\in S} f(I(S-y)+1,R(S-y))\right].
+\]
+Replace $B$ by $\mu$ at cost $o(1)$ before comparing the arguments. By \eqref{eq:stein} the error from replacing those arguments by $(I+1,R)$ is $O(\E V+\E M/m)$. Indeed, deletion changes the rank by at most one, and a decrease requires deleting a member of every optimum. This proves \eqref{eq:smooth}.
+
+Taking $h$ depending only on $i$ proves the first comparison in \eqref{eq:tv}. For the second use $h(i,r)=g(i+r)$ with arbitrary $|g|\le1$. The same proof works because $\|\Delta_r f\|_\infty=O(\mu^{-1})$ still holds. Indeed, $u(i)=f(i+1,r)$ solves the equation with right hand side
+$g(i+r+1)-\bar h(r)+f(i+1,r)$. Subtract the equation for $f(i,r+1)$. The difference of the right hand sides is the centered version of $f(i+1,r)$, since each right hand side has Poisson mean zero. The first bound in \eqref{eq:stein} applied by scaling gives $|u(i)-f(i,r+1)|=O(\mu^{-1})$ for $i\ge1$ (the equation does not use the value at zero). Now use the bound on $\Delta_i f$.
+
+For the local assertion we first show that $X=(I-\mu)/\sqrt\mu$ is uniformly integrable along the sequence. For fixed $K>0$ let $g(i)$ be $(i-\mu)/(K\sqrt\mu)$ truncated to $[-1,1]$. Repeat the outgoing sum above with $g$ in place of $f$, using $|g|\le1$ and its Lipschitz constant. This gives
+\[
+ \E[Ig(I)]=\mu\E g(I+1)+o(\sqrt\mu)
+\]
+since the errors are bounded by $\E(D-B)+\E|B-\mu|+\sqrt\mu\,\E V/K$ in the uniform case, and just $\E|B-\mu|$ in the independent case. Thus
+$\E[|X|\mathbf1_{\{|X|>K\}}]\le\E[Xg(I)]\le1/K+o(1)$.
+
+Write $X_Z=(Z-\mu)/\sqrt\mu$. Uniformly in $k$,
+\begin{align*}
+ \frac1{\sqrt\mu}\E[(I-D)\mathbf1_{\{M\ge k+1\}}]
+ &=\E[X_Z\mathbf1_{\{Z+R\ge k+1\}}]+o(1)\\
+ &=\sqrt\mu\,\Pr(Z+R=k)+o(1).
+\end{align*}
+Indeed $\E|D-\mu|=o(\sqrt\mu)$. Truncate $X$ and $X_Z$ at height $K$ in absolute value, then replace the step by a linear ramp of width $\varepsilon\sqrt\mu$ in the sum of the two arguments. For fixed $K,\varepsilon$ the comparison \eqref{eq:smooth} applies after constant rescaling. The ramp error is $O(K\varepsilon)+o(1)$ by \eqref{eq:tv} and the maximal Poisson mass bound. Send $\varepsilon$ to zero and then $K$ to infinity, using uniform integrability and $\E X_Z^2=1$. The final equality follows from the Poisson recursion and independence.
+
+In the two cut bounds, replacing $B,D$ by $\mu$ costs $o(\sqrt\mu)$. This proves \eqref{eq:local} for independent sampling. In the uniform case restrict first to $0\le k\le\varepsilon m$, where $a_k\ge1-\varepsilon$. Since $\sqrt\mu\Pr(Z+R=k)=O(1)$, the scaled difference there is $O(\varepsilon)+o(1)$ for $\varepsilon<1/2$. Above this range both scaled masses are $o(1)$ by the upper cut bound and $\Pr(M>\varepsilon m)=o(\mu^{-1/2})$. To see the latter, note $\mu\le2m$ eventually by \eqref{eq:conditions} and $I\le m$. In the exposure martingale for a random ordered sample, couple two possible next points by transposing them in the remaining order. An exchange changes $M$ by at most one, so the increments are bounded by one. Since $\E M=o(m)$, Azuma's inequality \cite{Azuma} bounds the tail by $\exp(-\varepsilon^2 m/8)$ eventually. Let $\varepsilon$ tend to zero.
+\end{proof}
+
+
+\begin{lemma}[Transfer by monotonicity]\label{lem:transfer}
+Let $P=Np\to\infty$, $p=o(1)$ and $m=\lfloor P\rfloor$. Write $S_j$ for a uniform $j$-sample and $S_p$ for an independent sample. For any decreasing real statistic $H$, any real $a$ and $j=P+O(1)$,
+\[
+ \E(H(S_j)-a)^2\le 3\E(H(S_p)-a)^2
+\]
+for all sufficiently large $N$. If $H$ is nonnegative, also $\E H(S_j)\le3\E H(S_p)$.
+\end{lemma}
+\begin{proof}
+Take a uniform random ordering and an independent $K\sim\operatorname{Bin}(N,p)$ so that $S_p$ has the law of the first $K$ points. The events $K\le j$ and $K\ge j$ each have probability at least $1/3$ eventually by the binomial central limit theorem. Conditional on the ordering, use the former event if $H(S_j)\ge a$ and the latter otherwise. For the last assertion use just the former event.
+\end{proof}
+
+\section{Verifying the comparison on the square grid}\label{sec:verify}
+
+Put $N=n^2$, $p=c/n$, $m=\lfloor cn\rfloor$ and $\mu=p\sum_x w_x$ as in Proposition~\ref{prop:fact}. In this section $c$ stays in a compact subinterval of $(0,\infty)$ and $\mu\to\infty$. We will use $\mu=O(n^{1-\delta})$ for some $\delta>0$, from Proposition~\ref{prop:profile}.
+
+\subsection{Vacant sites and single deletions}
+
+In the independent model $\E B=\mu$. For distinct $x,y$ both to be vacant and available, the other sites on their joining line must contain at most one retained point. For both points to be isolated conditional on both being present, the same line must contain no other retained point. All remaining constraints are identical and independent of the other sites of the joining line. Thus, with $P_2$ as in Lemma~\ref{lem:pencil},
+\[
+ \Pr(x,y\text{ both counted by }U)
+ =(1-p)^2 P_2\left(1+\frac{(m_x(y)-1)p}{1-p}\right).
+\]
+Using \eqref{eq:comp} and the same weighted pair average as in Proposition~\ref{prop:fact}, the off-diagonal contribution to $\E B^2$ is $\mu^2(1+O(L^4\ell^2/n))$. The diagonal contribution is $p\mu/(1-p)$. Consequently
+\begin{equation}\label{eq:varB}
+ \Var B=O(p\mu+\mu^2 L^4\ell^2/n)=o(\mu).
+\end{equation}
+
+We need the transfer to a fixed sample size at finer precision than a relative $o(1)$. The variable $U$ decreases under inclusion. Lemma~\ref{lem:transfer} applied to $pU/(1-p)$ at sizes $m,m-1$ therefore gives a squared deviation from $\mu$ bounded by three times the right side of \eqref{eq:varB}. Changing the prefactor to $m/(N-m)$ has relative cost $O(1/n)$ and adds at most $O(\mu^2/n^2)$ to the order of the bound. For $I$, count free points by deleting one uniform point from a uniform sample. The exact relation
+\[
+ \E I(S_m)=\frac m{N-m+1}\E U(S_{m-1})
+\]
+follows by inserting the last point in a uniform ordering. Thus \eqref{eq:conditions} holds.
+
+Write $J$ for the number of sampled vertices belonging to exactly one sampled triple. Deleting $y$ can create isolation at $x$ only when $x$ belonged to exactly one triple and that triple contained $y$. Indeed, all triples through $x$ would have to contain $y$, and two such triples would leave three collinear points after the deletion. Hence $mV\le I+2J$. To bound $\E J$, prescribe $x$ and two other points on a line through it. Their joint inclusion has probability $O(p^3)$. Conditional on this, all other lines through $x$ must contain at most one further sampled point each. These decreasing constraints have probability at most
+\[
+ O(w_x(p))
+\]
+by Lemma~\ref{lem:transfer} on the remaining population, since the omitted line factor is bounded below. Summing over $D_x=O(n^2 L)$ pairs per site gives $\E J=O(\mu L)$. Thus $\E V=o(1)$.
+
+\subsection{A container estimate for the uniform sample}
+
+We give a short specialization of the hypergraph container method of Balogh, Morris and Samotij \cite{BMS} and Saxton and Thomason \cite{ST}. We only need that for every fixed $0<\varepsilon<1$,
+\begin{equation}\label{eq:smallrank}
+ \Pr(M>\varepsilon m)\le\exp(-\Omega_\varepsilon(n)).
+\end{equation}
+Fix a small constant $\rho>0$. Every set of at least $\rho N$ sites spans $\Omega_\rho(n^4 L)$ triples. Indeed, each positive primitive direction of height $h\le\sqrt n$ partitions the grid into at most $2nh$ lines, by counting sites whose predecessor lies outside the grid. By discrete convexity the triples in this direction number $\Omega_\rho(n^4/h^2)$. Summing over the directions $(h,j)$ with $1\le j\le h$ and $\gcd(h,j)=1$ gives the claim by \eqref{eq:totient}.
+
+Given an admissible set $F$, start with all vertices active and an empty simple graph on them. Maintain that $F$ contains no active graph edge. Put $t=\lceil n\sqrt L\rceil$. While at least $\rho N$ vertices are active, do the following, breaking ties in a fixed order.
+\begin{enumerate}
+\item If a graph degree is at least $t$, query a vertex of largest graph degree. If it belongs to $F$, record it and remove all its neighbors. Remove the queried vertex in either case.
+\item Otherwise consider the active collinear triples containing no graph edge. Query a vertex of largest degree in these triples. If it belongs to $F$, record it and add each opposite pair in its triples as a graph edge. Remove the queried vertex in either case.
+\end{enumerate}
+The invariant follows from admissibility. In the second case the number of excluded triples is at most $Ntn=o(n^4 L)$ since a pair lies in fewer than $n$ triples. Hence a recorded vertex there creates $\Omega_\rho(n^2 L)$ distinct new edges. One such update increases any degree by at most $n$, so graph degrees never exceed $t+n$. Charge each edge to the first endpoint removed, or to either endpoint if both survive to termination. Each vertex receives at most $t+n$ charges, so all edge creations number at most $N(t+n)$. The first case records at most $N/t$ vertices. Altogether the recorded set $T$ has size $O_\rho(n/\sqrt L)$. It determines all query answers by membership and hence determines the final active set $W(T)$, disjoint from $T$, of size less than $\rho N$. We have $F\subseteq T\cup W(T)$.
+
+For $j=\lceil\varepsilon m/2\rceil$ an admissible sample subset of size greater than $\varepsilon m$ requires $T$ and at least $j$ points of $W(T)$ to be sampled. Since the probability of including $i+j$ specified sites is $(m)_{i+j}/(N)_{i+j}\le(m/N)^{i+j}$, a union bound gives at most
+\[
+ \left(\sum_{i\le C_\rho n/\sqrt L}\binom Ni (m/N)^i\right)
+ \binom{\lfloor\rho N\rfloor}{j}(m/N)^j
+ \le \exp(o(n))(2e\rho/\varepsilon)^j.
+\]
+Here $\binom Ni(m/N)^i\le(em/i)^i$ for $i>0$. Taking $\rho<\varepsilon/(4e)$ proves \eqref{eq:smallrank} and hence $\E M/m=o(1)$.
+
+\subsection{An asymptotic variance decomposition}
+
+The distributional approximation alone does not control second moments. We derive \eqref{eq:vardec} from the same directed moves with their random weights. In the uniform model let $Y$ be uniform in $S$ conditional on $S$, and set
+\[
+ W=\frac m{N-m}\left(U(S-Y)-\mathbf1_{\{Y\text{ free in }S\}}\right),
+ \qquad \delta F=F(S-Y)-F(S).
+\]
+Here $W$ weights all the permitted insertions after deleting $Y$, excluding reinsertion of $Y$. For independent sampling take $W=B$ and $\delta F=0$. The incoming and outgoing sums used in Proposition~\ref{prop:free} give the exact identities
+\begin{equation}\label{eq:weighted}
+ \E W=\E I,\quad \E I^2=\E[W(I+1+\delta I)],\quad
+ \E[IR]=\E[W(R+\delta R)].
+\end{equation}
+In the independent model these follow directly from \eqref{eq:add}.
+
+In both models
+\begin{equation}\label{eq:weight}
+ \E(W-\mu)^2=O\left(p\mu+\mu^2 L^4\ell^2/n\right)=o(\mu/L).
+\end{equation}
+For the uniform case $S-Y$ is uniform of size $m-1$. Use the mean-square transfer at size $m-1$ above. The scaled indicator subtracted in $W$ is $O(1/n)$, so its contribution in mean square is $O(n^{-2})$ using $(a+b)^2\le2a^2+2b^2$. This proves \eqref{eq:weight}.
+
+The deletion estimate gives $\E|\delta I|=O(\mu L/m)=o(1)$ in the uniform model. Since $|\delta I|\le m$, also $\E(\delta I)^2=O(\mu L)$. The rank drops with probability at most $\E M/m=o(1)$. Thus for $F=I,R$ we have $\E|\delta F|=o(1)$ and $\E(\delta F)^2=O(\mu L)$, trivially also for independent sampling. By Cauchy--Schwarz and \eqref{eq:weight},
+\[
+ |\E[W\delta F]|\le \mu\E|\delta F|
+ +\sqrt{\E(W-\mu)^2\,\E(\delta F)^2}=o(\mu).
+\]
+Writing $\sigma_F=\sqrt{\Var F}$, centering \eqref{eq:weighted} now gives
+\[
+ |\sigma_I^2-\mu|\le o(\mu)+o(\sqrt\mu)\,\sigma_I,\qquad
+ |\operatorname{Cov}(I,R)|\le o(\mu)+o(\sqrt\mu)\,\sigma_R.
+\]
+The first inequality implies $\sigma_I/\sqrt\mu\to1$. In the second use $2\sqrt\mu\,\sigma_R\le\mu+\sigma_R^2$. Expanding $\Var(I+R)$ proves \eqref{eq:vardec}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:anti}]
+All hypotheses of Proposition~\ref{prop:free} have been checked. The maximal mass of $Z+R$ is at most that of $Z$, asymptotic to $(2\pi\mu)^{-1/2}$ by Stirling's formula. This proves the atom bound by \eqref{eq:local}. It implies the interquartile bound. The variance lower bound follows from \eqref{eq:vardec}.
+\end{proof}
+
+\section{An application to regular linear block systems}\label{sec:blocks}
+
+The comparison also applies to an occupancy constraint with no boundary geometry. We use lower-case $b,d$ for block size and point degree to distinguish them from the exchange weights $B,D$.
+
+\begin{theorem}\label{thm:blocks}
+Suppose there are $N$ points, every block has $b$ points, every point belongs to $d$ blocks, and any pair of points belongs to at most one common block. Fix $r\ge3$. Forbid all $r$-sets in a block. Use independent sampling at rate $p$ or a uniform sample of size $m=\lfloor P\rfloor$, where $P=Np$. Assume
+\[
+ b\to\infty,\qquad u=bp\to0,\qquad
+ \tau=d u^{r-1}\to\infty,\qquad
+ \mu=P\Pr(\operatorname{Bin}(b-1,p)\le r-2)^d\to\infty.
+\]
+Then the comparisons \eqref{eq:tv} and \eqref{eq:local}, the atom bound of Theorem~\ref{thm:anti} and the variance decomposition \eqref{eq:vardec} hold for the maximum $M$ under this constraint, with $I$ counting free points and $R=M-I$.
+\end{theorem}
+
+\begin{proof}
+Set $f=\Pr(\operatorname{Bin}(b-1,p)\le r-2)$ and $w=f^d$. The blocks through a point are disjoint away from it, so the independent mean is exactly $\mu=Pw$. The first excluded binomial term gives
+\[
+ w=\exp\{-(1+o(1))\tau/(r-1)!\}.
+\]
+We retain the exact $\mu$ in all probability comparisons.
+
+For distinct points $x,y$, let $j_{xy}$ indicate a shared block, let $\Gamma(x)$ consist of the other points in the blocks through $x$, and put $h_{xy}=|\Gamma(x)\cap\Gamma(y)|$. We claim
+\begin{equation}\label{eq:blockpair}
+ \Pr(x,y\text{ both counted by }U)
+ \le(1-p)^2w^2\exp\{C(j_{xy}u^{r-1}+h_{xy}p u^{2r-4})\}.
+\end{equation}
+Condition on both points being vacant. Discard the common block if present, losing at most $f^{-2}$ compared with the product. Impose first the remaining constraints through $x$, then those through $y$. Each new block intersects each earlier block in at most one random site. As in Lemma~\ref{lem:pencil}, after revealing the exterior, an intersection site can be forced empty only if at least $r-2$ exterior sites in its earlier block are occupied. Conditional on the earlier decreasing constraints this has probability $O(u^{r-2})$ by Harris's inequality and a union bound. Each forced deletion increases the single-block success probability by at most $O(pu^{r-2})$, by requiring the deleted site and $r-2$ other sites. Divide by $f$, bounded away from zero, and sum over at most $h_{xy}$ intersections. This proves \eqref{eq:blockpair}.
+
+The exponent is uniformly $O(u^{r-1}+\tau u^{r-2})=o(\tau)$ since $h_{xy}\le db$. For a uniform ordered distinct pair, the means of $j_{xy}$ and $h_{xy}$ are at most $2db/N$ and $2(db)^2/N$, respectively, by regularity. Hence the mean exponent is $O((\tau u+\tau^2)/P)$. Using $e^z-1\le ze^z$ for $z\ge0$, and including the diagonal as in \eqref{eq:varB}, gives
+\[
+ \Var B=O\bigl(p\mu+\mu^2 e^{o(\tau)}\tau^2/P\bigr)
+\]
+in the independent model. This is $o(\mu)$ because $\mu/P=w$ and $p=o(1)$. By Lemma~\ref{lem:transfer} the scaled counts $mU/(N-m)$ at sizes $m,m-1$ have squared deviation $o(\mu)$ from $\mu$, since the change of prefactor has relative size $O(1/P)$. Hence $\E(W-\mu)^2=o(\mu)$ in both models. In particular \eqref{eq:conditions} follows from $\E I=\E W$.
+
+For uniform sampling let $Y$ be a uniform member of $S$. Removing $Y$ loses at most one free point, with probability $\E I/m=o(1)$. Each newly free point $x$ must have belonged to some forbidden $r$-set $E\subseteq S$ containing $Y$. There are $O(Ndb^{r-1})$ choices of $(E,x,Y)$, and the probability that $E$ is sampled and its designated point is deleted is $O(p^r/m)$. Given this, freedom of $x$ after deletion requires the occupancy constraints in all blocks through $x$ except the one containing $E$. Conditional on $E\subseteq S$ and the designated deletion, the remaining $m-r=(N-r)p+O(1)$ points are uniform outside $E$. By Lemma~\ref{lem:transfer} on this remaining population the probability of these constraints is $O(w)$, since omitting one factor costs $f^{-1}$. Thus
+\[
+ \E V=\E|\delta I|=O(w+\tau w)=o(1).
+\]
+
+For the rank bound we check the hypotheses of the container theorem \cite[Theorem 2.2]{BMS}. Let $\mathcal H$ be the $r$-uniform hypergraph of forbidden sets. For fixed $0<\rho<1$ the family of sets of size at least $\rho N$ is increasing. Each such set has average block occupancy at least $\rho b$ and so spans at least a positive fraction (depending on $\rho,r$) of all edges by discrete convexity. Thus the size and edge density requirements hold with a common sufficiently small positive constant. Put $a=1/(bd^{1/(r-1)})$. We have
+\[
+ e(\mathcal H)/N\asymp db^{r-1},\qquad
+ \Delta_1=r e(\mathcal H)/N,\qquad
+ \Delta_j\le\binom{b-j}{r-j}=O_r(a^{j-1} e(\mathcal H)/N)
+ \quad(2\le j\le r).
+\]
+The last bound uses linearity and $d^{1-(j-1)/(r-1)}\ge1$. The theorem gives each independent set a fingerprint of size $O_{\rho,r}(aN)=o(P)$ inside it, with the rest contained in a set of size less than $\rho N$ determined by the fingerprint. Removing the fingerprint from this last set makes them disjoint. Since $a/p=\tau^{-1/(r-1)}\to0$, the union bound proving \eqref{eq:smallrank} now gives $\Pr(M>\varepsilon m)\le\exp(-\Omega_\varepsilon(m))$ for fixed $\varepsilon>0$ and $\rho$ sufficiently small. Therefore $\E M/m=o(1)$ and Proposition~\ref{prop:free} applies.
+
+For the variance we verify $\E[W|\delta I|]=o(\mu)$ directly. The contribution of losing a free point is $o(\mu)$ by Cauchy--Schwarz, since $\E W^2=O(\mu^2)$ and the loss probability is $o(1)$. For gains repeat the count of $(E,x,Y)$, specifying also a vacant insertion site $z\notin S$ counted in $W$. After conditioning on $E$ and the deletion, both $x$ and $z$ must satisfy the constraints for freedom on $S-Y$ (with $z$ inserted). Discard blocks through either anchor meeting $E$ away from that anchor, and any shared block. At most $2r+1$ blocks are discarded by linearity. The remaining conditions depend neither on sites in $E$ nor on the occupancy bit at $z$, since $z$ is treated as an anchor. They are decreasing in the remaining sample. Dropping the vacancy requirement on $z$ and applying Lemma~\ref{lem:transfer} there, the proof of \eqref{eq:blockpair} bounds the conditional probability by $O(w^2)e^{o(\tau)}$ uniformly. The extra site has at most $N$ choices and weight $m/(N-m)=O(p)$. Hence the gain contribution is at most
+\[
+ O\left(Ndb^{r-1}\frac{p^r}{m}\,Np\,w^2\right)e^{o(\tau)}
+ =O(\mu\tau w)e^{o(\tau)}=o(\mu).
+\]
+A rank drop has probability $o(1)$, so the same weighted conclusion holds for $|\delta R|$. Centering \eqref{eq:weighted} as before proves \eqref{eq:vardec}.
+\end{proof}
+
+For example, take all affine lines in $\mathbb F_q^2$ with $r=3$ and $p=q^{-3/2}\sqrt{\alpha\log q}$, $0<\alpha\le1$ fixed. Then $b=q$, $d=q+1$, $\tau\sim\alpha\log q$ and
+\[
+ \mu\sim q^{(1-\alpha)/2}\sqrt{\alpha\log q}.
+\]
+Indeed $d\log f=-d\binom{q-1}{2}p^2+O(du^3)=-\alpha(\log q)/2+o(1)$. For $\alpha<1$ the local comparison thus gives a polynomially vanishing bound on the largest atom of the maximum arc size, even at fixed sample size. Our estimates concern fluctuations. For related results on the location of the maximum see Roche-Newton and Warren \cite{RNW} and Chen et al.\ \cite{Chen}. For the enumeration of arcs see also Nenadov \cite{Nen}.
+
+\subsection{Independence in the window of bounded mean}
+
+\begin{corollary}\label{cor:window}
+In the grid window \eqref{eq:window} put $\lambda=K(c_*)e^{-v}$. Alternatively, assume the hypotheses of Theorem~\ref{thm:blocks} with $\mu\to\infty$ replaced by $\mu\to\lambda\in(0,\infty)$. In either sampling model, for $Z_\lambda\sim\Poi(\lambda)$ independent of the sample,
+\[
+ d_{\rm TV}\bigl((I,R),(Z_\lambda,R)\bigr)\longrightarrow0 .
+\]
+In particular the limiting probability of no free point is $e^{-\lambda}$. In the uniform ordering of either system, the probability that the last occurrence of a free point is strictly before $m=\lfloor Np\rfloor$ also tends to $e^{-\lambda}$.
+\end{corollary}
+\begin{proof}
+In both settings $\E|B-\mu|+|\E I-\mu|=o(1)$, and for uniform sampling $\E V+\E M/m=o(1)$. Indeed the second moment bounds for $B$, the monotone transfers, the single deletion estimates and the container arguments above are unchanged when $\mu$ stays in a compact subinterval of $(0,\infty)$. In the grid window the required mean convergence follows from Proposition~\ref{prop:profile}. For any test $|h(i,r)|\le1$, the Poisson equation in the proof of Proposition~\ref{prop:free} with fixed parameter $\lambda$ has a solution bounded by a constant depending only on $\lambda$, by the same tail ratios. Its two first differences are thus bounded as well. The exchange comparison in that proof, replacing $B$ by $\lambda$, now gives an $o(1)$ error uniformly over all such $h$. This proves the joint assertion.
+
+For the last occurrence in the grid use the proof of Theorem~\ref{thm:last}. In the block system assign independent uniform arrival times in $[0,1]$ to all points. Let $w(t)=f(t)^d$ with $f(t)=\Pr(\operatorname{Bin}(b-1,t)\le r-2)$. Conditional on its arrival time $t$, a point is free on arrival with probability $w(t)$. Set $t_0=p(1-P^{-1/3})$. With probability $1-o(1)$ fewer than $m$ points arrive by $t_0$, by Chebyshev's inequality. The expected number of free arrivals after $t_0$ is $N\int_{t_0}^1 w(t)\,dt$.
+
+To bound this integral observe that $-f'(t)$ is a positive constant times $t^{r-2}(1-t)^{b-r}$. It is log-concave for all sufficiently large $b$. Hence $-f'/f$ is nondecreasing. Indeed $f(t)/(-f'(t))$ is the integral over $0\le h\le1-t$ of $(-f'(t+h))/(-f'(t))$, whose integrand is nonincreasing in $t$ at fixed $h$. On $[t_0,p]$ direct differentiation gives
+\[
+ -(\log w)'(t)=\frac{d(b-1)\binom{b-2}{r-2}t^{r-2}(1-t)^{b-r}}{f(t)}
+ \asymp \tau/p.
+\]
+Since $Pw(p)\to\lambda$ and $\log w(p)\sim-\tau/(r-1)!$, we have $\tau=O(\log P)$ and $w(t_0)\sim w(p)$. Monotonicity therefore gives
+\[
+ N\int_{t_0}^1 w(t)\,dt\le C Nw(t_0)p/\tau=o(1).
+\]
+Thus with probability tending to one no new free point arrives after step $m$. A point already present cannot regain freedom. The asserted probability follows from the zero-count limit at step $m$.
+\end{proof}
+
+For affine lines in $\mathbb F_q^2$ with $r=3$, take
+\[
+ p=q^{-3/2}\sqrt{\log q+\log\log q+2v},\qquad v\in\mathbb R\text{ fixed}.
+\]
+The expansion of $d\log f$ above gives $-(\log q+\log\log q+2v)/2+o(1)$. Since $P\sim\sqrt{q\log q}$, we have $\lambda=e^{-v}$. Thus the probability of no isolated point tends to $\exp(-e^{-v})$. If $J_q$ denotes the last step with an isolated point in a uniform ordering of the plane, we also obtain
+\[
+ \Pr\left(\frac{J_q^2/q-\log q-\log\log q}{2}\le v\right)
+ \longrightarrow \exp(-e^{-v}).
+\]
+Indeed the integer threshold is $\lfloor P\rfloor$, and increasing $P$ by one changes $v$ by $o(1)$ and leaves the limit of $\mu$ unchanged.
+
+\section{Fluctuations beyond isolation}\label{sec:relax}
+
+\subsection{A comparison for insertions that usually increase the rank}
+
+We first give a general criterion. On a finite probability space consider directed moves from a sample $S$ to a sample $S'$, with nonnegative weights $a(S,S')$. Write $D(S)=\sum_{S'}a(S,S')$ and let $J(S)$ be a nonnegative integer statistic. Assume the balance identity
+\begin{equation}\label{eq:movebalance}
+ \E[J f(S)]=\E\sum_{S'}a(S,S')f(S')
+\end{equation}
+for all functions $f$. Write $\Delta F=F(S')-F(S)$ for a move and assume that $M$ is integer-valued with $|\Delta M|\le1$ on all moves. Put
+\[
+ H(S)=\sum_{S'}a(S,S')\mathbf1_{\{\Delta M\ne1\}} .
+\]
+In contrast to free insertions, a move may now decrease $M$.
+
+\begin{proposition}\label{prop:marks}
+Let $\lambda\to\infty$. Assume
+\begin{align}
+ \E(D-\lambda)^2&=o(\lambda),&
+ \E\sum_{S'}a(S,S')|\Delta J-1|&=o(\lambda),\label{eq:move1}\\
+ \E(H-\varepsilon_n\lambda)_+&=o(\sqrt\lambda)
+ &&\text{for some }\varepsilon_n\to0,\quad\varepsilon_n\ge0.\label{eq:move2}
+\end{align}
+Put $Q=M-J$, and let $Z$ be an independent Poisson variable of mean $\lambda$. Then
+\begin{gather}
+ d_{\rm TV}(M,Q+Z)+d_{\rm TV}(J,Z)=o(1),\quad
+ \sup_k\sqrt\lambda\,|\Pr(M=k)-\Pr(Q+Z=k)|=o(1),\label{eq:mcom}\\
+ \Var J\sim\lambda,\qquad \Var M=(1+o(1))(\lambda+\Var Q).\label{eq:mvar}
+\end{gather}
+\end{proposition}
+\begin{proof}
+We have $\E J=\E D=\lambda+o(\sqrt\lambda)$ and $\E H=o(\lambda)$. The weighted expected absolute change of $Q$ is $o(\lambda)$, since $|\Delta Q|\le|\Delta J-1|+2\mathbf1_{\{\Delta M\ne1\}}$. Taking $f=J,Q$ in \eqref{eq:movebalance} gives
+\[
+ \Var J=\operatorname{Cov}(D,J)+\lambda+o(\lambda),\qquad
+ \operatorname{Cov}(J,Q)=\operatorname{Cov}(D,Q)+o(\lambda).
+\]
+Cauchy--Schwarz bounds each covariance with $D$ by $o(\sqrt\lambda)$ times the standard deviation of the other argument, giving \eqref{eq:mvar}.
+
+For the Stein equation in Proposition~\ref{prop:free}, use $\lambda$ as parameter and $(J,Q)$ as arguments. Negative values of $Q$ cause no change in the bounds on the integer second argument. For tests in \eqref{eq:smooth}, as well as $h(i,r)=g(i+r)$ with $|g|\le1$, the solution satisfies \eqref{eq:stein}. Replacing the target arguments in \eqref{eq:movebalance} by $(J+1,Q)$ costs at most
+\[
+ \frac C\lambda \E\sum_{S'}a(S,S')\bigl(|\Delta J-1|+|\Delta Q|\bigr)=o(1).
+\]
+Replacing $D$ by $\lambda$ then costs $O(\lambda^{-1/2})\E|D-\lambda|=o(1)$. This gives both total variation comparisons and \eqref{eq:smooth} with the new variables.
+
+For each integer $k$ put $F_k=\E[(J-D)\mathbf1_{\{M\ge k+1\}}]$. The truncation and ramp argument following \eqref{eq:stein} gives, uniformly in $k$,
+\[
+ F_k=\lambda\Pr(Q+Z=k)+o(\sqrt\lambda).
+\]
+Indeed $(J-\lambda)/\sqrt\lambda$ is bounded in second moment by \eqref{eq:mvar}, so the uniform integrability required there holds. By \eqref{eq:movebalance}, $F_k$ counts upward crossings minus downward crossings. Write $H_-$ for the weight of moves decreasing $M$. Then
+\[
+ \E[D\mathbf1_{\{M=k\}}]-F_k=
+ \E[H\mathbf1_{\{M=k\}}+H_-\mathbf1_{\{M=k+1\}}].
+\]
+In particular
+\[
+ 0\le \E[D\mathbf1_{\{M=k\}}]-F_k
+ \le \E[H\mathbf1_{\{M\in\{k,k+1\}\}}].
+\]
+With $p_k=\Pr(M=k)$ this yields
+\[
+ |\lambda p_k-\lambda\Pr(Q+Z=k)|
+ \le\varepsilon_n\lambda(p_k+p_{k+1})+o(\sqrt\lambda).
+\]
+Taking a supremum and using the maximal Poisson mass bound first gives $\sup_k p_k=O(\lambda^{-1/2})$. Substitution proves the local assertion.
+\end{proof}
+
+\begin{corollary}[A fixed fraction of failed moves]\label{cor:fixed}
+Under \eqref{eq:move1}, suppose \eqref{eq:move2} holds with a constant $0\le\varepsilon_n=\varepsilon<1/2$ in place of a sequence tending to zero. Then $\sup_k\Pr(M=k)=O_\varepsilon(\lambda^{-1/2})$ and $\Var M=\Omega_\varepsilon(\lambda)$.
+\end{corollary}
+\begin{proof}
+The identity for $\Var J$ uses only \eqref{eq:move1} and balance. Hence $\Var J\sim\lambda$ and $|F_k|\le\E|J-D|=O(\sqrt\lambda)$. The crossing identity yields
+\[
+ (1-2\varepsilon)\lambda\sup_k p_k\le O(\sqrt\lambda)+o(\sqrt\lambda).
+\]
+The atom bound implies that two independent copies differ by at least $c_\varepsilon\sqrt\lambda$ with probability at least $1/2$, for sufficiently small $c_\varepsilon>0$. This gives the variance bound.
+\end{proof}
+
+\subsection{A relaxed test on a boundary strip}
+
+Let $1\le t\le\sqrt L/\ell$, define $\Xi_n(c)$ by the formula in Theorem~\ref{thm:beyond} at this $t$ and assume $\Xi_n(c)\to\infty$. All implicit constants below are uniform in this range. Put $a_n=n/(L\ell)$ and consider the anchors
+\[
+ \mathcal X=\G\cap([a_n,2a_n]\times[n/4,n/2]),\qquad
+ \mathcal Y=\{y\in\G:n/4\le y_1\le n/2\}.
+\]
+An exceptional direction is a primitive $(h,j)$ with
+\[
+ \sqrt n\le h\le\sqrt n\,e^t,\qquad 0<j\le h/4 .
+\]
+For an anchor $x$ let $g_x(S)$ indicate that among the sites of $S\setminus\{x\}$, every pair collinear with $x$ has exceptional direction and both endpoints in $\mathcal Y$. All such pairs are allowed, even on a line with more than two other sites. For $x\notin\mathcal X$ let $g_x=0$. Define
+\[
+ J(S)=\sum_{x\in S}g_x(S),\quad U_g(S)=\sum_{x\notin S}g_x(S),
+ \quad v_x=\Pr_p(g_x=1),\quad \lambda=p\sum_x v_x ,
+\]
+where $\Pr_p$ denotes independent sampling. Both $g_x$ and $U_g$ are decreasing under inclusion.
+
+For each $x\in\mathcal X$ and exceptional direction, the number of allowed endpoints on its line is $l=n/(4h)+O(1)$, since the slope restriction keeps the entire specified segment inside the square. Write $m_v$ for the number of other sites on the line and $s=p/(1-p)$. The ratio between its new success probability and its old one is
+\[
+ 1+\frac{\sum_{i\ge2}\binom li s^i}{1+m_v s}.
+\]
+Its logarithm equals $c^2/(32h^2)+O(h^{-3}+(nh)^{-1})$ since $m_v=O(n/h)$. The number of choices of $j$ is $\varphi(h)/4+O(\tau(h))$ by M\"obius inversion, with $\tau(h)$ the divisor count. Summing, using \eqref{eq:totient} and $\sum_{h\ge1}\tau(h)/h^2<\infty$, gives
+\[
+ v_x=w_x\exp\{Ac^2t/128+o(1)\}\asymp W,\qquad
+ W=n^{-Ac^2}\exp\{Ac^2t/128\}.
+\]
+The error from $(nh)^{-1}$ is $O(n^{-1/2}e^t)=o(1)$. The comparison for $w_x$ on this strip follows from \eqref{eq:single} and \eqref{eq:sideupper}. Thus
+\begin{equation}\label{eq:marksize}
+ \lambda\asymp a_nW\asymp\Xi_n(c),\qquad \lambda=O(n^{1-\delta})
+\end{equation}
+for some $\delta>0$ depending only on the compact parameter range.
+
+\subsection{Two-anchor estimates and the change in the mark count}
+
+For distinct $x,x'\in\mathcal X$ put
+\[
+ e_{xx'}=p\,m_x(x')+p^3\sum_z m_x(z)m_{x'}(z).
+\]
+The proof of Lemma~\ref{lem:pencil} yields
+\begin{equation}\label{eq:twomarks}
+ \Pr_p(g_x=g_{x'}=1)\le v_xv_{x'}(1+C e_{xx'}),\qquad
+ e_{xx'}=O(1),\quad \sum_{x'\ne x}e_{xx'}=O(nL^2).
+\end{equation}
+For clarity, discard the common line, at logarithmic cost $O(pm_x(x'))$ since the empty-line probability is a lower bound. On every remaining line we forbid a specified collection of pairs. Revealing outside the next line still forces some sites empty and leaves the others independent. A forced site requires an occupied partner on an earlier line. Deleting one site changes a line probability by at most $m_v p^2$, and every line probability is bounded below by a positive constant. Thus the same upper comparison applies to the remaining lines. The boundedness follows by Cauchy--Schwarz as before. The row sum follows from $\sum_z m_x(z)=O(n^2 L)$ and the same estimate with the two arguments reversed.
+
+For either a single or a double test the following conditioning rule will be useful. Prescribing a bounded number of occupied sites and then setting their bits to zero in the test only enlarges the event. In the independent model the resulting probability is at most $(1-p)^{-O(1)}$ times the original probability. In a uniform sample of size $m+O(1)$ the same upper bound holds up to a constant, by Lemma~\ref{lem:transfer} on the remaining population. Here $N=n^2$ and $m=\lfloor cn\rfloor$.
+
+In the independent model put $D=pU_g/(1-p)$. Its mean is $\lambda$ and
+\begin{equation}\label{eq:markvar}
+ \E(D-\lambda)^2=O\bigl(p\lambda+\lambda^2 L^4\ell^2/n\bigr)=o(\lambda).
+\end{equation}
+Indeed the off-diagonal term is bounded using \eqref{eq:twomarks}, ignoring vacancy at the two anchors and paying a relative $1+O(p)$ for the prefactor. The weighted average of $e_{xx'}$ is $O(nL^2/|\mathcal X|)$ by \eqref{eq:marksize}. The diagonal is $O(p\lambda)$.
+
+Use the following moves. In the independent model add each vacant marked anchor with weight $p/(1-p)$. In the uniform model exchange $y\in S$ for $x\notin S$ with weight $1/(N-m)$ when $g_x(S-y)=1$. As in \eqref{eq:add} and its exchange counterpart the incoming identity \eqref{eq:movebalance} holds. In the uniform case,
+\[
+ D=\frac1{N-m}\sum_{y\in S}\bigl(U_g(S-y)-g_y(S-y)\bigr),\qquad
+ B_g=\frac m{N-m}U_g(S)\le D .
+\]
+Both $D$ and $B_g$ have squared deviation $o(\lambda)$ from $\lambda$. This follows from \eqref{eq:markvar} and Lemma~\ref{lem:transfer} at sizes $m,m-1$, averaging by Jensen for $D$. The relative prefactor change is $O(1/n)$, and the subtracted term is $O(1/n)$.
+
+For an addition of a marked anchor $x$, another marked point $z$ can lose its mark only if a further sampled site lies on the line through $x,z$. In the independent model the weighted expected number of lost marks is at most
+\[
+ C p^3\sum_{x\ne z\in\mathcal X} v_xv_z m_x(z)
+ =O(\lambda^2 L^2\ell/n)=o(\lambda).
+\]
+Here the two occupied sites and the insertion weight cost $O(p^3)$ by the conditioning rule, and we used the row sum of $m_x$. The same estimate holds for insertion after deletion in the uniform model. Indeed, average first over $y$ uniform in $S$. Then $T=S-y$ is uniform of size $m-1$, and each candidate in $T^c$ has weight at most $m/(N-m)=O(p)$ in the resulting sum.
+
+It remains to bound mark changes between $T$ and $T+y$ with the insertion weight included. Conditional on $T$, $y$ is uniform outside it. Write $V_T$ for the number of marks of $T$ destroyed by inserting $y$. Averaging over $T,y$ gives
+\[
+ \E V_T\le \frac{Cp^2}{N-m+1}
+ \sum_{z\in\mathcal X}v_z\sum_{y\ne z}m_z(y)
+ =O(\lambda L/n)=o(1).
+\]
+Indeed a destroyed mark at $z$ requires $z$ and a partner on the line through $z,y$ to be present in $T$. Also $\Pr(g_y(T)=1)=O(\lambda/n)$ by the single test bound, or by averaging $U_g(T)$. Consequently for $V=|J(T+y)-J(T)|$ we have $\E V=o(1)$ and $\E V^2\le m\E V=O(\lambda L)$. The total insertion weight conditional on $T,y$ in this representation is at most $mU_g(T)/(N-m)$. Its squared deviation from $\lambda$ is $o(\lambda/L)$ by \eqref{eq:markvar}, \eqref{eq:marksize} and the same transfer. Cauchy--Schwarz gives $\E[mU_g(T)V/(N-m)]=o(\lambda)$. This proves both parts of \eqref{eq:move1}.
+
+\subsection{Bounding the number of blocked insertions}
+
+We need a quantitative version of \eqref{eq:smallrank}. In both models, for a sufficiently large constant $C_0$,
+\begin{equation}\label{eq:rough}
+ \Pr(M>C_0 n\ell/\sqrt L)\le\exp(-\Omega(n\ell^2/\sqrt L)).
+\end{equation}
+For this purpose retain only triples with primitive step of height between $n^{1/4}$ and $\sqrt n$. A pair has codegree $O(n^{3/4})$. At density $s/2\ge1/(2L)$ the convexity argument preceding \eqref{eq:smallrank} gives $\Omega(s^3 n^4 L)$ triples with an absolute constant, since $sn/\sqrt n\to\infty$ uniformly and this height range still contributes $\Theta(L)$ in \eqref{eq:totient}.
+
+Run the same graph procedure in stages $s=1,1/2,1/4,\ldots$ while $s>1/L$. Start each stage with at most $sN$ active vertices, clear its auxiliary graph, and stop the stage at at most $sN/2$ active vertices. Use threshold $T_s=\lceil s n\sqrt L\rceil$. In the second case of the procedure at most $O(sNT_s n^{3/4})=o(s^3n^4 L)$ triples are excluded, uniformly. Thus each recorded vertex in that case creates $\Omega(s^2 n^2 L)$ edges. The total number of edges created is $O(sN(T_s+n^{3/4}))$ by the same charging argument. Each case therefore records $O(n/\sqrt L)$ vertices per stage. The union of all recorded sets determines the query answers, hence the terminal set of size at most $N/L$. There are $O(\ell)$ stages.
+
+Put $i_0=C_1 n\ell/\sqrt L$ for the resulting fingerprint bound and take $j=\lceil C_0 n\ell/(2\sqrt L)\rceil$ with $C_0>2C_1$. In either model the union bound is at most
+\[
+ \sum_{0\le i\le i_0}\binom Ni p^i\binom{\lfloor N/L\rfloor}{j}p^j
+ \le \exp\{O(i_0\ell)\}\left(\frac{eNp}{Lj}\right)^j .
+\]
+The logarithm of the last base is at most $-\ell/3$ eventually. Choosing $C_0$ large enough proves \eqref{eq:rough}.
+
+Fix $y\in\mathcal Y$. For $y\in S$ let $H_y$ count vacant marked anchors $x$ for which $xy$ has exceptional direction and its line contains a second site of $S\cap\mathcal Y$ distinct from $y$. We prove, uniformly in $y$ and in either sampling model, that for a constant $C_2$,
+\begin{equation}\label{eq:load}
+ \E[(H_y-C_2\lambda t)_+\mid y\in S]=o(\sqrt\lambda).
+\end{equation}
+Let $X_v$ be the anchors on the exceptional line through $y$ of direction $v=(h,j)$, let $N_v=|X_v|$, and let $l_v$ count the possible second sites in $\mathcal Y$ on this line, excluding $y$. Put
+\[
+ b_y=\sum_v\sum_{x\in X_v}v_x p l_v .
+\]
+Since $h\le n^{1/2+o(1)}$, we have $N_v\le C a_n/h$, $l_v\le Cn/h$. In particular
+\[
+ \sum_v N_v/h=O(a_n t),\qquad
+ \sum_v N_v^2/h=O(a_n^2/\sqrt n),\qquad b_y=O(\lambda t).
+\]
+
+First use independent sampling, conditional on $y$ being present. Requiring precisely one of the $l_v$ sites and no other site on the line besides $y$ and that witness, including vacancy of $x$, gives
+\[
+ \E_p[H_y\mid y\in S]\ge (1-O(n^{-1/2}))b_y .
+\]
+Indeed $p n/h=O(n^{-1/2})$, and the product of the remaining line probabilities is at least $v_x$.
+
+For the second moment, the diagonal is $O(\lambda t)$ by prescribing one witness and using the single test bound. Distinct anchors on the same line also need just one witness. Their total contribution is $O(W^2\sum_v N_v^2/h)=O(\lambda^2/\sqrt n)$ by \eqref{eq:twomarks}. For two different lines the two witnesses must be distinct. Prescribe them at cost $p^2$, then set them and $y$ to vacant in the two tests for an upper bound. By \eqref{eq:twomarks} the cross terms are at most
+\[
+ (1+O(p))b_y^2+
+ C\sum_{v\ne v'}\sum_{x\in X_v,\ x'\in X_{v'}}
+  v_x v_{x'} (p l_v)(p l_{v'})e_{xx'}.
+\]
+For each $x$, the inner sum over $x'$ of $(p l_{v'})e_{xx'}$ is $O(\sqrt n L^2)$ since every $x'$ occurs on at most one such line. The error term is therefore $O(b_y W\sqrt n L^2)$. Combining the estimates gives
+\[
+ \E_p[(H_y-b_y)^2\mid y\in S]
+ \le C\bigl(\lambda t+(\lambda t)^2 L^4/\sqrt n\bigr)
+\]
+by $W\asymp\lambda/a_n$ and $t\ge1$. Choose $B_0=C_3\lambda t\ge2 b_y$ uniformly. The mean excess above $B_0$ is at most twice this second moment about $b_y$ divided by $B_0$, hence $O(1+\lambda t L^4/\sqrt n)=o(\sqrt\lambda)$ by \eqref{eq:marksize}.
+
+For a uniform sample containing $y$, thin the other $m-1$ points uniformly to $k$ points, with $(m-1)/2\le k\le m-1$. Each counted anchor survives if one fixed witness survives, since its mark is decreasing and it remains vacant. Thus the conditional expected count after thinning is at least $H_y/2$. Jensen's inequality bounds the initial mean excess above $2B_0$ by twice the thinned mean excess above $B_0$. Average this inequality over $k\sim\operatorname{Bin}(N-1,p)$ restricted to the indicated range. This range has probability bounded below, so the independent estimate proves \eqref{eq:load}.
+
+Choose one optimum $T(S)$ deterministically. A vacant marked point whose insertion into $T(S)$ creates a triple contributes to $H_y$ for some $y\in T(S)\cap\mathcal Y$. Thus the number of such points is at most
+\[
+ C_2\lambda t M+\sum_{y\in S\cap\mathcal Y}(H_y-C_2\lambda t)_+.
+\]
+Multiply by the insertion prefactor $p/(1-p)$ or $m/(N-m)$, both $O(1/n)$. The second term then has expectation $o(\sqrt\lambda)$ by \eqref{eq:load}. When $M\le C_0 n\ell/\sqrt L$, the first term after multiplication is $O(\lambda t\ell/\sqrt L)$. Its contribution on the exceptional event is negligible even using $M\le N$.
+
+In the uniform model moves marked only after deletion have total weight $D-B_g$ of expectation $o(\sqrt\lambda)$. Among the other moves, deleting a point of $T(S)$ has weight at most $(M/m) B_g$. By \eqref{eq:rough} this is at most $O(\ell/\sqrt L)\lambda$ up to a nonnegative error of expectation $o(\sqrt\lambda)$, using $\E|B_g-\lambda|=o(\sqrt\lambda)$. Every remaining move avoiding a blocked insertion raises $M$ by one. Thus, for some fixed $C_4>0$ independent of $t$,
+\[
+ \E\left(H-C_4\lambda t\ell/\sqrt L\right)_+=o(\sqrt\lambda).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:beyond}]
+Choose $\kappa=\min(1,1/(4C_4))$ and $t=\kappa\sqrt L/\ell$. Apply Corollary~\ref{cor:fixed} with $\varepsilon=1/4$ and use \eqref{eq:marksize}. This gives the stated bounds on the maximal atom and the variance. For the separate comparison with $t=o(\sqrt L/\ell)$ and $\Xi_n(c)\to\infty$, Proposition~\ref{prop:marks} gives \eqref{eq:mcom} and \eqref{eq:mvar} with the exact parameter $\lambda=p\sum_x v_x$.
+For the original isolated count, $\Var I=o(\lambda)$ even when $\Lambda_n(c)$ does not diverge. Indeed for $\mu\to\infty$ use \eqref{eq:vardec} and $\mu/\lambda=O(\exp(-Ac^2t/128))$. For bounded $\mu$ use the first two factorial moments in Proposition~\ref{prop:fact}, in either model. These cases suffice by taking subsequences. Hence $|\sqrt{\Var R}-\sqrt{\Var M}|\le\sqrt{\Var I}=o(\sqrt{\Var M})$. Finally $t/\ell\to\infty$ and the interquartile interval carries mass at least $1/2$. This proves all assertions.
+\end{proof}
+
+\section{Randomly relaxed block constraints}\label{sec:permissions}
+
+We now replace the selected lattice directions of Section~\ref{sec:relax} by random permissions. These are auxiliary random variables used in the proof. The optimization problem still enforces every original constraint.
+
+Use the regular linear block system and the two sampling models of Section~\ref{sec:blocks}. The original mean of free points need not diverge. Take fixed $r\ge3$, block size $b$ and point degree $d$. As before put $u=bp$, $P=Np$ and $\tau=du^{r-1}$. Assume
+\begin{equation}\label{eq:flagscales}
+ a=1/(r-1),\quad m_0=\frac N{bd^a},\qquad
+ b,d\ge N^\zeta,\qquad \tau\to\infty,\quad \tau=O(\log N),
+\end{equation}
+for some fixed $\zeta>0$. In particular $P=m_0\tau^a$ and $m_0\ge(1-1/b)d^{1-a}$ by linearity. Define $h=\tau^a/\log\tau$. In the special case
+\begin{equation}\label{eq:densepairs}
+ r=3,\qquad d(b-1)/(N-1)\ge\theta_0>0
+\end{equation}
+we may instead take $h=\tau/\log\tau$. Put $G=\max(1,m_0/b)$.
+
+\begin{theorem}\label{thm:flagged}
+Under \eqref{eq:flagscales}, assume $\log G=o(h)$ for the chosen scale. There is a constant $\eta>0$ such that, if
+\[
+ \Psi=P\exp\left\{-\frac{\tau-\eta h}{(r-1)!}\right\}\longrightarrow\infty,
+\]
+then in both sampling models
+\[
+ \sup_k\Pr(M=k)=O(\Psi^{-1/2}),\qquad
+ \Var M=\Omega(\Psi),\qquad \Var(M-I)\sim\Var M.
+\]
+Here $I$ counts the free points for the original constraints. In particular, if their independent mean diverges, the variance lower bound improves the free-point scale by a factor growing faster than every fixed power of $\tau$.
+\end{theorem}
+
+To see the extent of the improvement, write $s=(r-1)!\log m_0$ and regard $h$ as a function of $\tau$. At $\tau=s+\beta h(s)$ for fixed $0<\beta<\eta$, assuming the size conditions above, $h(\tau)\sim h(s)$. The independent mean of $I$ is $\tau^a\exp(-\beta h(s)/(r-1)!+o(1))=o(1)$ by the binomial expansion below. In contrast $\log\Psi\sim(\eta-\beta)h(s)/(r-1)!$. In the uniform sample the mean of $I$ is also $o(1)$ by the monotone transfer conditional on a specified point being present.
+
+For an affine plane of order $q$ take $r=3$ and $b=q,d=q+1,N=q^2$. Write $L_q=\log q$. At
+\begin{equation}\label{eq:affnew}
+ p=q^{-3/2}\sqrt{L_q+\beta L_q/\log L_q},\qquad 0<\beta<\eta,
+\end{equation}
+the mean number of free points tends to zero, while
+$\log\Psi\sim(\eta-\beta)L_q/(2\log L_q)$. Thus the interquartile range of the largest arc grows faster than every power of $\log q$ even above the window of Corollary~\ref{cor:window}. The interquartile range has the same growth property at the window itself. For a system with partial pair coverage, retain a fixed positive fraction of the parallel classes of an affine plane, with all lines in each retained class. These systems also satisfy \eqref{eq:densepairs} with the corresponding point degree.
+
+\subsection{Two bounds on the size of an optimum}
+
+\begin{lemma}\label{lem:coarseblock}
+Under \eqref{eq:flagscales}, with probability at least $1-\exp(-N^{c_1})$ for some $c_1>0$, we have
+\[
+ M\le C m_0\log\tau .
+\]
+Under both \eqref{eq:flagscales} and \eqref{eq:densepairs} the bound improves to $M\le C\sqrt{d\log\tau}$.
+\end{lemma}
+\begin{proof}
+For the first bound, reduce an active set $W$ of $v$ vertices to at most half its size at each step, starting from the full ground set and stopping when $v\le N/\tau^2$. At each step divide the intersection of every block with $W$ into disjoint groups of size $l=\lfloor bv/(8N)\rfloor$, discarding the remainder. Use fixed orders. Here $l\to\infty$ uniformly. At most $(Nd/b)l\le dv/8$ incidences are discarded. Every subset of $W$ of size at least $v/2$ therefore retains at least $3dv/8$ incidences. There are at most $dv/l$ groups, so discrete convexity shows that each such subset spans $\Omega_r(dv l^{r-1})$ edges in the hypergraph of all $r$-sets within groups. The total edge count is $O_r(dv l^{r-1})$.
+
+The maximum degree is $O_r(d l^{r-1})$ and the maximum $j$-degree for $2\le j\le r$ is $O_r(l^{r-j})$ by linearity. These are the degree conditions of \cite[Theorem 2.2]{BMS} with parameter $1/(ld^a)$, since $d^{1-a(j-1)}\ge1$. The increasing family of sets of size at least $v/2$ meets both density conditions with a fixed positive constant. A legal set is independent in this auxiliary hypergraph. Thus it has a fingerprint of size $O(v/(ld^a))=O(m_0)$ inside its current portion, with the rest in a determined set of size at most $v/2$. Remove the fingerprint from that container and iterate on the remainder.
+
+There are $O(\log\tau)$ stages, with disjoint fingerprints of total size at most $i_0=C_1m_0\log\tau$. Given the union, there are at most $(C_2\log\tau)^i$ assignments of its $i$ elements to stages, allowing empty stages and padding the sequence to a fixed length. For $j=\lceil C_3m_0\log\tau\rceil$, the probability of a sampled legal set of size at least $i_0+j$ is bounded by
+\[
+ \left(\sum_{i\le i_0}\binom Ni(C_2 p\log\tau)^i\right)
+ \left(\frac{eP}{j\tau^2}\right)^j.
+\]
+Indeed the final active set is disjoint from the recorded points, and inclusion probabilities of specified vertices are at most the independent ones. The first factor is $\exp(O(i_0\log\tau))$ and the last base is at most $1/\tau$ eventually. Take $C_3$ sufficiently large.
+
+For the stronger bound let $A$ be the zero-diagonal adjacency matrix of pairs in a common block. We first show that, except with probability $\exp(-\Omega(k\log\tau))$, every sampled $k$-set $F$ has at least $\theta_0 k^2/2$ ordered adjacent pairs, where $k=\lceil C_4\sqrt{d\log\tau}\rceil$. An arbitrary deterministic $F$ need not have this property.
+
+For a probability vector $z$, writing $z(E)=\sum_{x\in E}z_x$, the incidence matrix identity and Cauchy--Schwarz give
+\[
+ z^\top A z=\sum_E z(E)^2-d\sum_x z_x^2\ge db/N-d\|z\|_\infty .
+\]
+Suppose $g=\mathbf1_F/k$ violates the desired density. Start with $z$ uniform and set $\gamma=\theta_0/16$, $s_0=\lceil16\log\tau/\gamma^2\rceil$. At each step choose a coordinate $x$ and sign $\sigma$ with $\sigma(A(g-z))_x>\gamma$. Update $z_y$ proportionally to $z_y\exp(\sigma\gamma A_{xy})$. Each log weight changes by at most $\gamma$, so throughout these steps $d\|z\|_\infty\le (d/N)e^{s_0\gamma}=o(1)$ by \eqref{eq:flagscales} and linearity. If no coordinate were available, symmetry would give $|g^\top A g-z^\top A z|\le2\gamma$, a contradiction.
+
+Each update increases $\sum_y g_y\log(Nz_y)$ by at least $\gamma^2/2$. Indeed the log normalizer is at most $\sigma\gamma(Az)_x+\gamma^2/2$, by Taylor's formula since its second derivative in the exponent parameter is the variance of a zero-one variable. After $s_0$ updates at least $\gamma k/4$ points of $F$ have $\log(Nz_y)\ge s_0\gamma^2/4$, since each log weight is at most $s_0\gamma$. These high-weight points lie in a set of size at most $N\tau^{-4}$ determined by $s_0$ coordinates and signs. A union bound with $j_0=\lceil\gamma k/4\rceil$ costs at most
+\[
+ (2N)^{s_0}\left(\frac{eP}{j_0\tau^4}\right)^{j_0}
+ \le\exp(-\Omega(k\log\tau)),
+\]
+using $P\asymp\sqrt{d\tau}$ and $\log N=o(k)$. This proves the density claim.
+
+Suppose now that $F$ is legal and satisfies this density bound. Choose $s=\lceil\sqrt{d\log\tau}\rceil$ anchors in $F$ so that at least $c_2 k$ other points of $F$ are adjacent to at least $c_2s$ anchors, for a constant $c_2>0$ depending only on $\theta_0$. Indeed the expected number of incidences across a uniform such split is at least $\theta_0 s(k-s)/2$. Use $C_4\ge 3$ sufficiently large and average over the nonanchors.
+
+In the entire ground set keep only nonanchors with this many anchor neighbors and delete all points on two-anchor blocks. Join two remaining points when they are on a common block with an anchor. The indicated $c_2 k$ points survive and form an independent set in this graph. For any active set of $v$ remaining points the sum of occupancies in the at most $sd$ single-anchor blocks is at least $c_2sv$. No graph edge is counted twice. Hence, by convexity, the induced average degree is at least $c_3sv/d$ while $v\ge N/\tau$, since $N/\tau\gg d$ with ratio tending to infinity.
+
+Query a maximum-degree vertex with deterministic ties. If it belongs to the independent set, record it and delete its neighbors. Delete the queried vertex in either case. Until at most $N/\tau$ points remain each recorded vertex decreases the active size by a factor at most $1-c_3s/d$. Thus $O(d\log\tau/s)=O(s)$ points are recorded. The anchors and the records determine the terminal set. Their number together is at most $C_5s$, independent of $C_4$. Taking $C_4$ large, at least $j_1=\lfloor c_2 k/2\rfloor$ sample points must remain in the terminal set. The probability is at most
+\[
+ \left(\sum_{i\le C_5s}\binom Ni(2p)^i\right)
+ \left(\frac{eP}{j_1\tau}\right)^{j_1}
+ \le \exp(-\Omega(k\log\tau)).
+\]
+Here the factor $2^i$ specifies anchors versus records. The first factor costs $\exp(O(s\log\tau))$ and the logarithm of the last base is at most $-(\log\tau)/3$ eventually. This proves the second assertion.
+\end{proof}
+
+\subsection{The mark and its stability}
+
+Independently for every incidence $(x,E)$, give $x$ permission to ignore $E$ with probability $\delta$. Keep all permissions fixed during a move. A point $x$ is marked if every block through it without permission contains at most $r-2$ sampled points other than $x$. Write $J$ for the number of sampled marked points, $U_g$ for the number of vacant marked points, and
+\[
+ f=1-(1-\delta)\Pr(\operatorname{Bin}(b-1,p)\ge r-1),\qquad
+ w=f^d,\qquad \lambda=Pw .
+\]
+We first work with $0<\delta\le1/2$ and $\lambda\to\infty$. These definitions of $f,w$ are local to this section. Under independent sampling a specified point is marked with probability $w$. Uniformly,
+\begin{equation}\label{eq:flagmean}
+ \log w=-(1-\delta)\tau/(r-1)!+o(1),
+\end{equation}
+since the error is $O_r(\tau/b+\tau u+\tau^2/d)$.
+
+Use the directed moves of Section~\ref{sec:relax} with this test. Namely in the independent model insert each vacant marked point with weight $p/(1-p)$. In the uniform model each exchange $S\to S-y+x$ with $x$ marked in $S-y$ has weight $1/(N-m)$, where $m=\lfloor P\rfloor$. The state includes the permissions, and \eqref{eq:movebalance} holds conditional on them. In particular the distribution of $M$ is unchanged. For independent sampling $D=pU_g/(1-p)$. In the uniform model
+\[
+ B_g=\frac{mU_g(S)}{N-m}\le D
+ =\frac1{N-m}\sum_{y\in S}\bigl(U_g(S-y)-\mathbf1_{\{y\text{ marked in }S\}}\bigr).
+\]
+
+For two distinct points $x,z$ the bound \eqref{eq:blockpair} holds with the new $w$. Indeed first fix the permissions, perform the comparison on the remaining blocks and then average. The product probabilities factor because permissions at distinct anchors are independent. The common block may be discarded at cost $1+O(u^{r-1})$. The exponent is $o(1)$ uniformly by \eqref{eq:flagscales}. The pair average computed in Section~\ref{sec:blocks} gives
+\begin{equation}\label{eq:flagvar}
+ \E(D-\lambda)^2=O(p\lambda+\lambda^2\tau^2/P)=o(\lambda/\tau)
+\end{equation}
+under independent sampling. Conditional on fixed permissions $U_g$ is decreasing. Apply Lemma~\ref{lem:transfer} to $pU_g/(1-p)$ at sizes $m,m-1$ with the same deterministic center $\lambda$, then average over permissions. Thus \eqref{eq:flagvar} holds for $D$ and $B_g$ in the uniform model too, allowing additionally $O((\lambda/P)^2+p^2)$ from changing prefactors and excluding reinsertion. In particular $\E(D-B_g)=o(\sqrt\lambda)$.
+
+Here are details for the second part of \eqref{eq:move1}. Prescribing any bounded number of occupied sites costs $O(p^j)$ for $j$ such sites. Conditional on them, the probability of one or two specified marks is at most $O(w)$ or $O(w^2)$, respectively. For an upper bound set the prescribed bits to vacant in the tests, use Lemma~\ref{lem:transfer} on the remaining population in the uniform case and pay at most $(1-p)^{-j}$ to return to independent sampling on all sites. The two-mark estimate follows from the same comparison as above, setting both anchors vacant.
+
+Inserting a marked point $x$ can destroy a mark at a sampled $z$ only if some block through both contains an additional $r-2$ sampled sites. The weighted expected number of losses is at most
+\[
+ O(Ndb^{r-1}p^r w^2)=O(\lambda\tau w)=o(\lambda).
+\]
+In the uniform case this counts the insertions into $T=S-Y$, where $Y$ is uniform in $S$. In this representation every allowed insertion has weight $m/(N-m)=O(p)$. To account for the deletion, let $V=|J(T+Y)-J(T)|$. A marked arrival contributes at most $O(w)$ in expectation. For other changes, count the same configurations with only the mark at $z$ required, and with $Y$ uniform outside $T$. This gives
+\[
+ \E V=O(w+Ndb^{r-1}p^{r-1}w/(N-m+1))=O(w\tau),\qquad
+ \E V^2\le m\E V=O(\lambda\tau).
+\]
+The total insertion weight is at most $mU_g(T)/(N-m)$, with squared deviation $o(\lambda/\tau)$ from $\lambda$ by the transfer above. Cauchy--Schwarz gives $\E[mU_g(T)V/(N-m)]=o(\lambda)$. This proves \eqref{eq:move1}.
+
+\subsection{Counting blocked insertions on occupied blocks}
+
+Call a block full if it contains at least $r-1$ sampled points. For such a block $E$, let $L_E$ count the vacant marked points of $E$. Each of these points has permission to ignore $E$. For any specified $r-1$ sites of $E$ conditioned present, the independent mean of $L_E$ is
+\[
+ l=(b-r+1)(1-p)\delta f^{d-1}\asymp b\delta w .
+\]
+All other blocks through an anchor in $E$ are disjoint from $E$ off that anchor. For two different anchors in $E$ the two groups of remaining blocks intersect in at most $\min(db,d^2)$ sites. The same comparison as \eqref{eq:blockpair}, with the shared block already omitted and its two permissions paid for, gives
+\[
+ \E_p[(L_E)_2\mid\text{specified sites present}]\le l^2 e^{C\xi},
+ \qquad \xi=\min(db,d^2)p u^{2r-4}.
+\]
+In particular the mean squared deviation from $l$ is $O(l+l^2\xi)$ since $\xi\le\tau u^{r-2}=o(1)$. After fixing those $r-1$ sites the count is decreasing in the remaining sample for every permission pattern. Lemma~\ref{lem:transfer} therefore gives the same order of squared deviation in the uniform model. In both cases the expected positive part above $2l$ is $O(1+l\xi)$ by dividing the squared deviation by $l$.
+
+A union bound over the witnessing $r-1$ sites and then over blocks yields
+\begin{equation}\label{eq:flagcut}
+ p\,\E\sum_{E\text{ full}} (L_E-2l)_+
+ \le C p\frac{Nd}{b}u^{r-1}(1+l\xi)
+ =O(P\tau/b+\lambda\delta\tau\xi).
+\end{equation}
+The second term is $o(\sqrt\lambda)$. To check this even for very large blocks, note
+\[
+ \xi=\tau u^{r-2}\min(1,d/b),\qquad
+ \sqrt{\lambda}\le\sqrt{Gb\tau^a w},\qquad
+ \sqrt b\min(1,d/b)\le\sqrt d .
+\]
+Thus $\sqrt\lambda\,\tau\xi$ is bounded by a fixed power of $\tau$ times $\sqrt{Gw}\,d^{a-1/2}$. This tends to zero even with the polynomial factor, since $a\le 1/2$, $\log G=o(h)$ and $w=\exp(-\Omega(\tau))$. For the first term we use
+\begin{equation}\label{eq:flagmargin}
+ \lambda/(G^2\tau^{2+2a})\to\infty.
+\end{equation}
+Indeed $P/b\le G\tau^a$. This extra margin will follow from the choice of $\delta$.
+
+Fix an optimum $F$ of the original sample. Only blocks with $r-1$ points of $F$ can prevent insertion into $F$. Let $K(F)$ count them. With failure probability smaller than every inverse power of $N$, each point lies in at most $Cdu^{r-2}$ blocks containing at least $r-2$ other sampled points. For a fixed point under independent sampling these are independent events of probability $O(u^{r-2})$ and $du^{r-2}=d^a\tau^{1-a}$ grows polynomially. Apply a binomial tail bound, transfer the increasing event by conditioning the independent sample size to be at least $m$, and take a union bound. In the transfer, the conditional probability of the event given size at least $m$ dominates its probability at size $m$, and this conditioning costs a bounded factor. Consequently, on this event and the size event of Lemma~\ref{lem:coarseblock},
+\[
+ K(F)\le C M d u^{r-2},\qquad
+ p\,l K(F)\le C\lambda\delta\tau M/P
+ \le C\lambda\delta\tau/h
+\]
+for $h=\tau^a/\log\tau$. Under \eqref{eq:densepairs}, use $K(F)\le\binom M2$ instead. As $P\asymp\sqrt{d\tau}$ this gives
+\[
+ p\,l K(F)\le C\lambda\delta u M^2/P\le C\lambda\delta\log\tau
+ =C\lambda\delta\tau/h
+\]
+for the stronger choice $h=\tau/\log\tau$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flagged}]
+Take $\delta=2\eta h/\tau$ with $\eta>0$ sufficiently small. By \eqref{eq:flagmean},
+$\lambda=\Psi\exp(\eta h/(r-1)!+o(1))$, so \eqref{eq:flagmargin} holds since $\log G+\log\tau=o(h)$. A blocked vacant marked point is counted in at least one of the $K(F)$ blocks. The associated weight is bounded by a constant times $p$ per point. By \eqref{eq:flagcut} and the bounds on $K(F)$, the total blocked weight is at most $C\eta\lambda$ plus a nonnegative error with expectation $o(\sqrt\lambda)$. The exceptional size and degree events cost a negligible amount since all weights are polynomially bounded. In the uniform model add $D-B_g$ and $(M/m)B_g$ to account for new marks after deletion and for deletions from $F$, as in Section~\ref{sec:relax}. The first has expectation $o(\sqrt\lambda)$ and the second is $o(\lambda)$ up to an error with expectation $o(\sqrt\lambda)$ by Lemma~\ref{lem:coarseblock} and \eqref{eq:flagvar}. Thus \eqref{eq:move2} holds with fixed $\varepsilon=1/4$ upon decreasing $\eta$. Corollary~\ref{cor:fixed} proves the atom and variance bounds, in fact with $\lambda$ in place of $\Psi$.
+
+The independent mean of $I$ is $\mu=P\exp(-\tau/(r-1)!+o(1))=o(\lambda)$. When $\mu\to\infty$ use Theorem~\ref{thm:blocks}. For bounded $\mu$ the independent second moment of $I$ is $O(\mu+\mu^2)$ by \eqref{eq:blockpair}. The same bound holds under uniform sampling by conditioning on one or two specified sites and using Lemma~\ref{lem:transfer} on the decreasing conditional tests. Thus $\Var I=o(\lambda)$ along every subsequence, and the triangle inequality for standard deviations finishes the proof.
+\end{proof}
+
+If $\delta\tau=o(h)$ and \eqref{eq:flagmargin} holds, the proof instead gives \eqref{eq:move2} with a vanishing sequence. Proposition~\ref{prop:marks} then yields the local comparison and variance decomposition with $Q=M-J$ and the exact parameter $\lambda$. Here the law of $Q$ includes the random permissions.
+
+\input{joint}
+\input{sites}
+\input{interpolation}
+\input{transition}
+\input{gibbs}
+\input{window}
+\input{field}
+
+\section{Further questions}
+Can one strengthen the averaged assertion of Theorem~\ref{thm:joint} to a uniform estimate for central values of $M$? How do the pair weights in Theorem~\ref{thm:transition} change for other lattice domains?
+Theorem~\ref{thm:beyond} shows that isolated points account for a vanishing fraction of the variance on the grid when their mean diverges. What is the right order of the variance? Our proof counts obstructions via individual endpoints of a pair in an optimum. Controlling the two endpoints together might allow a wider range of exceptional directions. In block systems it remains to remove the size condition $\log G=o(h)$ in Theorem~\ref{thm:flagged} or to determine what replaces it for smaller blocks. Another question concerns other convex lattice domains. For the square the factor $\ell$ comes from slopes between the tangential and normal scales in \eqref{eq:cross}. Curvature changes the shorter ray in precisely this range.
+
+\section*{Use of AI tools}
+OpenAI Codex (GPT-6, December 2026, available via OpenAI) was used
+for mathematical exploration, development and checking of proof arguments,
+drafting, typesetting and preparation of finite verification code. Inputs included project research notes
+and the literature cited here. This working draft awaits independent
+human verification.
+
+\paragraph{Data availability.}
+All inputs for the proofs are specified in the paper. The accompanying script
+\texttt{check\_finite.py} generates the finite examples and checks identities using Python 3.10 or later without external packages. No external dataset is needed.
+
+\paragraph{Funding and competing interests.}
+\emph{Draft for author review. Funding sources, the role of any funders and competing interests remain to be confirmed for all authors.}
+
+\begin{thebibliography}{99}
+\bibitem{Azuma} K. Azuma, Weighted sums of certain dependent random variables, \emph{Tohoku Math. J.} (2) \textbf{19} (1967), 357--367. \href{https://doi.org/10.2748/tmj/1178243286}{doi:10.2748/tmj/1178243286}.
+\bibitem{BMS} J. Balogh, R. Morris and W. Samotij, Independent sets in hypergraphs, \href{https://arxiv.org/abs/1204.6530}{arXiv:1204.6530} (2012).
+\bibitem{BX} A. D. Barbour and A. Xia, Multivariate approximation in total variation using local dependence, \href{https://arxiv.org/abs/1807.06715}{arXiv:1807.06715} (2018).
+\bibitem{BH} T. Bohman and J. Hofstad, Two-point concentration of the independence number of the random graph, \emph{Forum Math. Sigma} \textbf{12} (2024). \href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/twopoint-concentration-of-the-independence-number-of-the-random-graph/60A162502D15EE912CB7C2256C256D15}{Publisher's version}.
+\bibitem{CDM} S. Chatterjee, P. Diaconis and E. Meckes, Exchangeable pairs and Poisson approximation, \href{https://arxiv.org/abs/math/0411525}{arXiv:math/0411525} (2004).
+\bibitem{Chen} Y. Chen, J. Nie, J. Yu and W. Zhang, Maximum in-general-position set in a random subset of $\mathbb F_q^d$, \emph{J. Combin. Theory Ser. B} (2026). \href{https://doi.org/10.1016/j.jctb.2026.05.001}{doi:10.1016/j.jctb.2026.05.001}.
+\bibitem{CX} L. H. Y. Chen and A. Xia, Stein's method, Palm theory and Poisson process approximation, \emph{Ann. Probab.} \textbf{32} (2004), 2545--2569. \href{https://doi.org/10.1214/009117904000000027}{doi:10.1214/009117904000000027}.
+\bibitem{DPR} G. De Philippis and F. Rindler, On the structure of $\mathcal A$-free measures and applications, \emph{Ann. of Math.} (2) \textbf{184} (2016), 1017--1039. \href{https://annals.math.princeton.edu/2016/184-3/p10}{Publisher's version}.
+\bibitem{GK} R. K. Guy and P. A. Kelly, The no-three-in-line problem, \emph{Canad. Math. Bull.} \textbf{11} (1968). \href{https://doi.org/10.4153/CMB-1968-062-3}{doi:10.4153/CMB-1968-062-3}.
+\bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041} (2011).
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{Last} G. Last, Stochastic analysis for Poisson processes, \href{https://arxiv.org/abs/1405.4416}{arXiv:1405.4416} (2014).
+\bibitem{Nen} R. Nenadov, The number of arcs in $\mathbb F_q^2$ of a given cardinality, \emph{Discrete Comput. Geom.} \textbf{76} (2026), 664--669. \href{https://doi.org/10.1007/s00454-025-00748-z}{doi:10.1007/s00454-025-00748-z}.
+\bibitem{Penrose} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897} (2013).
+\bibitem{RNW} O. Roche-Newton and A. Warren, Arcs in $\mathbb F_q^2$, \emph{European J. Combin.} (2022). \href{https://doi.org/10.1016/j.ejc.2022.103512}{doi:10.1016/j.ejc.2022.103512}.
+\bibitem{SS} D. Schuhmacher and K. Stucki, Gibbs point process approximation: Total variation bounds using Stein's method,
+\emph{Ann. Probab.} \textbf{42} (2014), 1911--1951. \href{https://doi.org/10.1214/13-AOP895}{doi:10.1214/13-AOP895}.
+\bibitem{ST} D. Saxton and A. Thomason, Hypergraph containers, \href{https://arxiv.org/abs/1204.6595}{arXiv:1204.6595} (2012).
+\end{thebibliography}
+\end{document}
