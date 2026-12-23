@@ -38,7 +38,25 @@ AI assistance included mathematical exploration, proof drafting, writing and cod
 
 ---
 
-# Counting and overlap in the random no-three-in-line problem
+## Lean supplement for conditioning, revision 2
+
+[Formal statements and proofs](lean/Conditioning.lean) · [Tests and axiom queries](lean/CheckConditioning.lean) · [Axiom report](reports/conditioning-axioms.txt)
+
+| Location | Lean declarations | Scope |
+|---|---|---|
+| Section 2.1, equation (4) | `split`, `join`, `fibre_sum`, `level_mass` | Exact correspondence and sum at a prescribed count, with arbitrary weights by sample size. |
+| Corollary 8 | `best_iff`, `recover`, `best_size` | Adding all isolates gives a bijection of maximizer families and an exact size shift. |
+| Theorem 9 | `path_step` | Assuming nested covered sets, loss of at most one covered site and one additional isolate, the optimum increases by zero or one. |
+
+The probability limits, existence of the coupling and grid concentration estimates remain outside the supplement. Lean 4.19.0 checked 14 theorems and three examples against cached Mathlib. To reproduce with the pinned dependencies, run from the repository root
+
+```sh
+cd lean
+lake build Conditioning
+lake env lean CheckConditioning.lean
+```
+
+## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
 
