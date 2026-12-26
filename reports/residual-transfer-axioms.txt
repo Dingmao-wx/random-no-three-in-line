@@ -1,0 +1,6 @@
+'Conditioning.Stein.avg_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.avg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.forget_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.independent_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.replace_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.transfer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Conditioning.Stein.hit_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.hit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.hit_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.hit_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.atom_solution' depends on axioms: [propext, Classical.choice, Quot.sound]

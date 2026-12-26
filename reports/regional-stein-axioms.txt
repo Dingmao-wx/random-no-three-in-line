@@ -1,0 +1,6 @@
+'Conditioning.Square.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.mean_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.stein_rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.rate_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_regional_stein' depends on axioms: [propext, Classical.choice, Quot.sound]

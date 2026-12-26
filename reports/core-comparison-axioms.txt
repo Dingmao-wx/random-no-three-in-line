@@ -1,0 +1,6 @@
+'Conditioning.Stein.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.avg_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.avg_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.core_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

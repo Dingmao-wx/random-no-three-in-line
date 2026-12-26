@@ -1,0 +1,155 @@
+def Conditioning.Stein.number.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α → ℕ :=
+fun {α} [DecidableEq α] H R s => (R ∩ iso H s).card
+def Conditioning.Stein.remainder.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α → Finset α :=
+fun {α} [DecidableEq α] H R s => s \ (R ∩ iso H s)
+def Conditioning.Stein.eligible.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → α → Finset α → ℝ :=
+fun {α} [DecidableEq α] H x s => if x ∈ iso H (insert x s) then 1 else 0
+def Conditioning.Stein.potential.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → ℝ → Finset α → ℝ :=
+fun {α} [DecidableEq α] H R p s => ∑ x ∈ R, p * eligible H x s
+def Conditioning.Stein.Invariant.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → (Finset α → β) → Prop :=
+fun {α} {β} [DecidableEq α] H R L => ∀ (s : Finset α), ∀ x ∈ R, x ∈ iso H (insert x s) → L (insert x s) = L s
+def Conditioning.Stein.mean : ℝ → (ℕ → ℝ) → ℝ :=
+fun μ h => ∑' (j : ℕ), poissonMass μ j * h j
+def Conditioning.Stein.jointGap.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} →
+    [inst : DecidableEq α] →
+      [inst : Fintype α] → Finset (Finset α) → Finset α → ℝ → ℝ → (Finset α → β) → (β → ℕ → ℝ) → ℝ :=
+fun {α} {β} [DecidableEq α] [Fintype α] H R p μ L h =>
+  (avg p Finset.univ fun s => h (L s) (number H R s)) - avg p Finset.univ fun s => mean μ (h (L s))
+Conditioning.Stein.size_identity.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α]
+  (H : Finset (Finset α)) (R : Finset α) {L : Finset α → β} (p : ℝ) (hl : Invariant H R L) (f : β → ℕ → ℝ) :
+  (avg p Finset.univ fun s => ↑(number H R s) * f (L s) (number H R s)) =
+    avg p Finset.univ fun s =>
+      potential H R p s * f (L s) (number H R s + 1) +
+        p * ↑(number H R s) * (f (L s) (number H R s) - f (L s) (number H R s + 1))
+Conditioning.Stein.solution_bound {μ : ℝ} {h : ℕ → ℝ} (hm : 0 < μ) (hh : ∀ (j : ℕ), |h j| ≤ 1) (k : ℕ) :
+  |solution μ h k| ≤ 6 / √μ
+Conditioning.Stein.atom_solution {μ : ℝ} (hm : 0 < μ) (k i : ℕ) : |solution μ (hit k) i| ≤ 1 / μ
+Conditioning.Stein.core_comparison.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α]
+  (H : Finset (Finset α)) (R : Finset α) {p μ : ℝ} {L : Finset α → β} (hp : 0 ≤ p) (hu : p ≤ 1) (hm : 0 < μ)
+  (he : (avg p Finset.univ fun s => ↑(number H R s)) = μ) (hl : Invariant H R L) {h : β → ℕ → ℝ}
+  (hh : ∀ (b : β) (j : ℕ), |h b j| ≤ 1) :
+  |jointGap H R p μ L h| ≤ 6 / √μ * (√(avg p Finset.univ fun s => (μ - potential H R p s) ^ 2) + 2 * p * μ)
+def Conditioning.Square.potentialVar : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} R p => avg p Finset.univ fun s => (regionMean R p - potential (triples n) R p s) ^ 2
+Conditioning.Square.potential_uniform {n : ℕ} {c C d : ℝ} (R : Finset (Point n)) (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d)
+  (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) : potentialVar R (d / ↑n) ≤ regionMean R (d / ↑n) * (d / ↑n + varRate n c C)
+def Conditioning.Square.varRate : ℕ → ℝ → ℝ → ℝ :=
+fun n c C => varCost C * ((Real.log ↑n + 1) ^ 2 / ↑n ^ (6 / Real.pi ^ 2 * c ^ 2))
+def Conditioning.Square.steinRate : ℕ → ℝ → ℝ → ℝ :=
+fun n c C => 6 * (√(C / ↑n + varRate n c C) + 2 * √(C ^ 3 / ↑n))
+Conditioning.Square.regional_stein.{u_1} {n : ℕ} {c C d : ℝ} (R : Finset (Point n)) (hn : 0 < n) (hc : 0 < c)
+  (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) {β : Type u_1} {L : Finset (Point n) → β}
+  (hl : Invariant (triples n) R L) {h : β → ℕ → ℝ} (hh : ∀ (b : β) (j : ℕ), |h b j| ≤ 1) :
+  |jointGap (triples n) R (d / ↑n) (regionMean R (d / ↑n)) L h| ≤ steinRate n c C
+Conditioning.Square.uniform_regional_stein {c : ℝ} (hc : 0 < c) (C : ℝ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (R : Finset (Point n)) (h : Finset (Point n) → ℕ → ℝ),
+        (∀ (b : Finset (Point n)) (j : ℕ), |h b j| ≤ 1) →
+          |jointGap (triples n) R (d / ↑n) (regionMean R (d / ↑n)) (remainder (triples n) R) h| < ε
+def Conditioning.Square.countsIn : {n : ℕ} → Regions n → Finset (Point n) → List ℕ :=
+fun {n} U s => List.map (fun R => number (triples n) R s) U
+def Conditioning.Square.poissonProduct : {n : ℕ} → ℝ → Regions n → (List ℕ → ℝ) → ℝ :=
+fun {n} p x x_1 =>
+  List.brecOn (motive := fun x => (List ℕ → ℝ) → ℝ) x
+    (fun x f x_2 =>
+      (match (motive := (x : Regions n) → (List ℕ → ℝ) → List.below (motive := fun x => (List ℕ → ℝ) → ℝ) x → ℝ) x,
+          x_2 with
+        | [], f => fun x => f []
+        | R :: U, f => fun x => x.1 fun t => mean (regionMean R p) fun j => f (j :: t))
+        f)
+    x_1
+def Conditioning.Square.vectorGap.{u_1} : {n : ℕ} →
+  ℝ → Regions n → {β : Type u_1} → (Finset (Point n) → β) → (β → List ℕ → ℝ) → ℝ :=
+fun {n} p U {β} L h =>
+  (avg p Finset.univ fun s => h (L s) (countsIn U s)) - avg p Finset.univ fun s => poissonProduct p U (h (L s))
+Conditioning.Square.uniform_core_vector {c : ℝ} (hc : 0 < c) (C : ℝ) (s : ℕ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Regions n),
+        List.Pairwise Disjoint U →
+          List.length U ≤ s →
+            ∀ (h : Finset (Point n) → List ℕ → ℝ),
+              (∀ (b : Finset (Point n)) (t : List ℕ), |h b t| ≤ 1) → |vectorGap (d / ↑n) U (core (triples n)) h| < ε
+Conditioning.Square.vector_stein.{u_1} {n : ℕ} {c C d : ℝ} (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) {U : Regions n} (hs : List.Pairwise Disjoint U) {β : Type u_1} {L : Finset (Point n) → β}
+  (hl : ∀ R ∈ U, Invariant (triples n) R L) {h : β → List ℕ → ℝ} (hh : ∀ (b : β) (t : List ℕ), |h b t| ≤ 1) :
+  |vectorGap (d / ↑n) U L h| ≤ ↑(List.length U) * steinRate n c C
+def Conditioning.Square.residual : {n : ℕ} → Finset (Point n) → ℕ :=
+fun {n} s => M (core (triples n) s)
+def Conditioning.Square.optimumMean : ℕ → ℝ → (ℕ → ℝ) → ℝ :=
+fun n p g => avg p Finset.univ fun s => g (M s)
+def Conditioning.Square.mixedMean : ℕ → ℝ → (ℕ → ℝ) → ℝ :=
+fun n p g => avg p Finset.univ fun s => mean (regionMean Finset.univ p) fun j => g (Square.residual s + j)
+Conditioning.Square.optimum_atom (n : ℕ) (p : ℝ) (k : ℕ) :
+  optimumMean n p (hit k) = ∑ s ∈ {s ∈ Finset.univ.powerset | M s = k}, bernWeight Finset.univ p s
+Conditioning.Square.mixed_atom (n : ℕ) (p : ℝ) (k : ℕ) :
+  mixedMean n p (hit k) =
+    avg p Finset.univ fun s =>
+      if Square.residual s ≤ k then poissonMass (regionMean Finset.univ p) (k - Square.residual s) else 0
+Conditioning.Square.local_smoothing {n : ℕ} {c C d : ℝ} (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) (k : ℕ) :
+  √(gridExpectation n d) * |optimumMean n (d / ↑n) (hit k) - mixedMean n (d / ↑n) (hit k)| ≤ steinRate n c C / 6
+Conditioning.Square.uniform_optimum {c : ℝ} (hc : 0 < c) (C : ℝ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      (∀ (g : ℕ → ℝ), (∀ (j : ℕ), |g j| ≤ 1) → |optimumMean n (d / ↑n) g - mixedMean n (d / ↑n) g| < ε) ∧
+        ∀ (k : ℕ), √(gridExpectation n d) * |optimumMean n (d / ↑n) (hit k) - mixedMean n (d / ↑n) (hit k)| < ε
+def Conditioning.Stein.Translation.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → ℝ → ℝ → Prop :=
+fun {α} [Fintype α] p r a b =>
+  ∀ (g : ℕ → ℝ),
+    (∀ (i : ℕ), |g i| ≤ 1) →
+      ∀ (i j : ℕ),
+        |(avg p Finset.univ fun s => g (r s + i)) - avg p Finset.univ fun s => g (r s + j)| ≤ a * |↑i - ↑j| + b
+def Conditioning.Stein.Comparison.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → (Finset α → β) → ((β → ℝ) → ℝ) → ℝ → Prop :=
+fun {α} {β} [Fintype α] p r V Q e =>
+  ∀ (h : ℕ → β → ℝ),
+    (∀ (i : ℕ) (v : β), |h i v| ≤ 1) →
+      |(avg p Finset.univ fun s => h (r s) (V s)) - avg p Finset.univ fun s => Q (h (r s))| ≤ e
+Conditioning.Stein.transfer_sum.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] {p : ℝ} [DecidableEq α]
+  {r : Finset α → ℕ} {V : Finset α → β} {Q : (β → ℝ) → ℝ} {a b e : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1)
+  (hc : Comparison p r V Q e) (ht : Translation p r a b) (D : β → ℕ) (j : ℕ)
+  (hq : ∀ (g : β → ℝ), (∀ (v : β), |g v| ≤ 1) → |Q g| ≤ 1) :
+  Comparison p (fun s => r s + D (V s)) V Q (5 * e + 2 * ((a * avg p Finset.univ fun s => |↑(D (V s)) - ↑j|) + b))
+def Conditioning.Stein.imbalance.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℝ → Flow α → ℝ :=
+fun {α} [Fintype α] p q =>
+  ∑ s ∈ Finset.univ.powerset,
+    (|∑ t ∈ Finset.univ.powerset, q s t - bernWeight Finset.univ p s| +
+      |∑ t ∈ Finset.univ.powerset, q t s - bernWeight Finset.univ p s|)
+def Conditioning.Stein.displacement.{u_1} : {α : Type u_1} → [inst : Fintype α] → (Finset α → ℕ) → Flow α → ℝ :=
+fun {α} [Fintype α] r q => ∑ s ∈ Finset.univ.powerset, ∑ t ∈ Finset.univ.powerset, q s t * |↑(r t) - ↑(r s + 1)|
+Conditioning.Stein.flow_translation.{u_1} {α : Type u_1} [Fintype α] (p : ℝ) (r : Finset α → ℕ) (q : Flow α)
+  (hq : ∀ (s t : Finset α), 0 ≤ q s t) : Translation p r (imbalance p q) (2 * displacement r q)
+def Conditioning.Square.covered : {n : ℕ} → Regions n → Finset (Point n) :=
+fun {n} x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : Regions n) → List.below x → Finset (Point n)) x with
+      | [] => fun x => ∅
+      | R :: U => fun x => R ∪ x.1)
+      f
+Conditioning.Square.residual_comparison {n : ℕ} {c C d : ℝ} (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) {U : Regions n} (hs : List.Pairwise Disjoint U) :
+  Comparison (d / ↑n) Square.residual (countsIn U) (poissonProduct (d / ↑n) U) (↑(List.length U) * steinRate n c C)
+Conditioning.Square.joint_optimum_bound {n : ℕ} {c C d : ℝ} (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) {U : Regions n} (hs : List.Pairwise Disjoint U) (hf : covered U = Finset.univ) {a b : ℝ}
+  (ht : Translation (d / ↑n) Square.residual a b) (j : ℕ) {h : ℕ → List ℕ → ℝ}
+  (hh : ∀ (i : ℕ) (t : List ℕ), |h i t| ≤ 1) :
+  |vectorGap (d / ↑n) U M h| ≤ 5 * (↑(List.length U) * steinRate n c C) + 2 * (a * countOffset n (d / ↑n) j + b)
+Conditioning.Square.joint_optimum_flow {n : ℕ} {c C d : ℝ} (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) {U : Regions n} (hs : List.Pairwise Disjoint U) (hf : covered U = Finset.univ)
+  (q : Flow (Point n)) (hq : ∀ (s t : Finset (Point n)), 0 ≤ q s t) {h : ℕ → List ℕ → ℝ}
+  (hh : ∀ (i : ℕ) (t : List ℕ), |h i t| ≤ 1) :
+  |vectorGap (d / ↑n) U M h| ≤
+    5 * (↑(List.length U) * steinRate n c C) +
+      2 * (imbalance (d / ↑n) q * (√(regionVariance Finset.univ (d / ↑n)) + 1) + 2 * displacement Square.residual q)
+'Conditioning.Stein.core_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_core_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_optimum_flow' depends on axioms: [propext, Classical.choice, Quot.sound]

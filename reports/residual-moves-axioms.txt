@@ -1,0 +1,5 @@
+'Conditioning.Stein.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.interval_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.interval_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.flow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.flow_translation' depends on axioms: [propext, Classical.choice, Quot.sound]

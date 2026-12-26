@@ -312,3 +312,42 @@ name = "ConditionalProcess"
 
 [[lean_lib]]
 name = "ProcessLaplace"
+
+[[lean_lib]]
+name = "PoissonFlux"
+
+[[lean_lib]]
+name = "PoissonEquation"
+
+[[lean_lib]]
+name = "PoissonAtom"
+
+[[lean_lib]]
+name = "FreeInsertion"
+
+[[lean_lib]]
+name = "CoreComparison"
+
+[[lean_lib]]
+name = "PencilPotential"
+
+[[lean_lib]]
+name = "PotentialVariance"
+
+[[lean_lib]]
+name = "RegionalStein"
+
+[[lean_lib]]
+name = "RegionalProduct"
+
+[[lean_lib]]
+name = "OptimumSmoothing"
+
+[[lean_lib]]
+name = "ResidualTransfer"
+
+[[lean_lib]]
+name = "ResidualMoves"
+
+[[lean_lib]]
+name = "OptimumJoint"

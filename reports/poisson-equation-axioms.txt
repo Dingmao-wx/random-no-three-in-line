@@ -1,0 +1,8 @@
+'Conditioning.Stein.mean_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.center_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.center_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.center_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.center_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.solution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.stein_equation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'Conditioning.Square.covered_iff' depends on axioms: [propext, Quot.sound]
+'Conditioning.Square.counts_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.product_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.residual_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.offset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_optimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_optimum_flow' depends on axioms: [propext, Classical.choice, Quot.sound]

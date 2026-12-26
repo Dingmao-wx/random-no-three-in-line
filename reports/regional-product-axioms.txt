@@ -1,0 +1,4 @@
+'Conditioning.Square.tail_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.vector_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.core_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_core_vector' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'Conditioning.Stein.pm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.pm_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.lower_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.upper_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.near_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.left_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.right_flux' depends on axioms: [propext, Classical.choice, Quot.sound]

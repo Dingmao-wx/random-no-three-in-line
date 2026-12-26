@@ -1,0 +1,6 @@
+'Conditioning.Square.eligible_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.number_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.potential_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.budget_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.potential_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.potential_expand' depends on axioms: [propext, Classical.choice, Quot.sound]

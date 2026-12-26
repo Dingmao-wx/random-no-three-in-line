@@ -16,6 +16,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Point process.** The [Janossy recursion](reports/process.md) proves convergence against every bounded continuous functional of the random counting measure in both models. Given any fixed number of isolates, their limiting locations have the same independent sampling law throughout the critical window. The Laplace functional is also verified.
 
+**Bernoulli isolation and the optimum.** The [comparison theorem](reports/stein.md) decouples counts in disjoint regions from the entire nonisolated sample, even for unbounded means. It gives a uniform local approximation for the optimum and a finite criterion for replacing the nonisolated sample by the original optimum in the independence statement. The grid estimates needed to apply the latter criterion are still at manuscript level.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -512,6 +514,30 @@ lake env lean CheckPoissonMixture.lean
 lake env lean CheckConditionalProcess.lean
 lake env lean CheckProcessLaplace.lean
 lake env lean --trust=0 PrintProcess.lean
+```
+
+### Poisson comparison with the core and optimum
+
+See the [argument, scope and axiom checks](reports/stein.md) and [printed theorem statements](reports/stein-statements.txt).
+
+```sh
+cd lean
+lake build PoissonFlux PoissonEquation PoissonAtom FreeInsertion CoreComparison PencilPotential
+lake build PotentialVariance RegionalStein RegionalProduct OptimumSmoothing ResidualTransfer ResidualMoves OptimumJoint
+lake env lean CheckPoissonFlux.lean
+lake env lean CheckPoissonEquation.lean
+lake env lean CheckPoissonAtom.lean
+lake env lean CheckFreeInsertion.lean
+lake env lean CheckCoreComparison.lean
+lake env lean CheckPencilPotential.lean
+lake env lean CheckPotentialVariance.lean
+lake env lean CheckRegionalStein.lean
+lake env lean CheckRegionalProduct.lean
+lake env lean CheckOptimumSmoothing.lean
+lake env lean CheckResidualTransfer.lean
+lake env lean CheckResidualMoves.lean
+lake env lean CheckOptimumJoint.lean
+lake env lean --trust=0 PrintStein.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

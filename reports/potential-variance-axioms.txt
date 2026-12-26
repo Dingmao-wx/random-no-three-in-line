@@ -1,0 +1,4 @@
+'Conditioning.Square.region_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.region_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.potential_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.potential_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
