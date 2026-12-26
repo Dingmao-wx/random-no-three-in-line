@@ -45,3 +45,6 @@ name = "BinomialWindow"
 
 [[lean_lib]]
 name = "GoodCore"
+
+[[lean_lib]]
+name = "Truncation"

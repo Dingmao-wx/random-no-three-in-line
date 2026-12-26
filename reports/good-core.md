@@ -2,6 +2,8 @@
 
 The [Lean file](../lean/GoodCore.lean) gives a quantitative sufficient condition on a finite hypergraph. All errors below are explicit. The ordinary deviation tails, truncation bounds and parameter choices must still be established in applications.
 
+The [alternative cutoff criterion](truncation.md) derives the truncation bounds from the other hypotheses and a numerical inequality. The direct interface below remains available for sharper model-specific estimates.
+
 ## What the theorem delivers
 
 Write $I$ for isolate count and $C$ for the covered set. A subscript on a probability indicates a uniform sample of that size. Let $Z_j$ be the family of isolate-free $j$-sets, $b_j=\Pr_j(I=0)$ and $\pi_i=e^{-\mu}\mu^i/i!$.

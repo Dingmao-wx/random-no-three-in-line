@@ -190,6 +190,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckGoodCore.lean
 ```
 
+### Deriving count truncation from the first level
+
+[Criterion and proof](reports/truncation.md) · [Lean proofs](lean/Truncation.lean) · [Tests and queries](lean/CheckTruncation.lean) · [Axiom report](reports/truncation-axioms.txt)
+
+The alternative `WindowInputs.conclusions` derives both count truncation bounds from a numerical cutoff and the existing ordinary tail estimates. The conditional limit theorem `uniform_fixed_size` treats a common final size and a varying count. Applying it still requires verifying the finite inputs for every requested accuracy.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss Partition BinomialWindow GoodCore Truncation
+lake env lean CheckTruncation.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

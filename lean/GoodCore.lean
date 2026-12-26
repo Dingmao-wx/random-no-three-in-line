@@ -320,7 +320,7 @@ theorem ordinary_budget {p e M ρ : ℝ} {s R m N : ℕ}
 
 /-! Collect the hypotheses once for a center j. The tail estimates
 are independent of the varying initial size s. -/
-structure OrdinaryWindow (v : Finset α) (hv : v.Nonempty) (m R j T r : ℕ)
+structure WindowInputs (v : Finset α) (hv : v.Nonempty) (m R j T r : ℕ)
     (p μ A e : ℝ) where
   center : Center v p m
   sparse : p ≤ 1/2
@@ -356,10 +356,14 @@ structure OrdinaryWindow (v : Finset α) (hv : v.Nonempty) (m R j T r : ℕ)
     ordinaryTail H v hv p μ (t n) ≤ M k * ρ^n
   cost : ∀ k ≤ T, farFactor v.card m k p μ * ordinaryTail H v hv p μ cutoff +
     2*M k/(1-ρ) ≤ e*poissonMass μ k
+  shift : (T : ℝ)/((j-T : ℕ)+1 : ℝ) * (2*poissonMass μ 1/Real.exp (-μ)) ≤ e
+
+/-- The direct interface allows sharper truncation estimates when available. -/
+structure OrdinaryWindow (v : Finset α) (hv : v.Nonempty) (m R j T r : ℕ)
+    (p μ A e : ℝ) extends WindowInputs H v hv m R j T r p μ A e where
   poissonLo : 1-e ≤ ∑ k ∈ range (T+1), poissonMass μ k
   poissonHi : (∑ k ∈ range (T+1), poissonMass μ k) ≤ 1
   observed : 1-e ≤ ∑ k ∈ range (T+1), levelProb H v j k
-  shift : (T : ℝ)/((j-T : ℕ)+1 : ℝ) * (2*poissonMass μ 1/Real.exp (-μ)) ≤ e
 
 namespace OrdinaryWindow
 variable {H} {hv : v.Nonempty} {m R j T : ℕ} {p e : ℝ}
