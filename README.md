@@ -300,6 +300,20 @@ lake env lean CheckTotientMesh.lean
 lake env lean CheckEdgeResidues.lean
 ```
 
+### Opposite rays and the full degree in the boundary layer
+
+[Theorem and proof](reports/opposite-rays.md) · [Slope sums](lean/SlopeSum.lean) · [Scaling limits](lean/SlopeLimit.lean) · [Grid correspondence](lean/SlopePairs.lean)
+
+Complete periods of coprime heights give an explicit error bound for each sign of the slope. The two contributions combine with the axes and the same-ray profile to determine the centered degree at positive scaled distance from the edge.
+
+```sh
+cd lean
+lake build SlopeSum SlopeLimit SlopePairs
+lake env lean CheckSlopeSum.lean
+lake env lean CheckSlopeLimit.lean
+lake env lean CheckSlopePairs.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

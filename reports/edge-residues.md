@@ -60,6 +60,6 @@ $$
 D_{(0,b)}/n^2-A\log n\longrightarrow D(y)+y(1-y).
 $$
 
-For points at positive distance from the edge, the limit of the opposite-ray term must be established separately. The logarithmic remainder from individual directions is also needed for the isolation probability multiplier. The uniform theorem above is for the same-ray term only.
+The [opposite-ray proof](opposite-rays.md) gives the full centered degree limit at positive scaled distance from the edge. The logarithmic remainder from individual directions is also needed for the isolation probability multiplier. The uniform theorem above is for the same-ray term only.
 
 [Mesh checks](../lean/CheckTotientMesh.lean) · [Mesh axioms](totient-mesh-axioms.txt) · [Grid checks](../lean/CheckEdgeResidues.lean) · [Grid axioms](edge-residues-axioms.txt)

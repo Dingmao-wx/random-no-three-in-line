@@ -81,3 +81,12 @@ name = "TotientMesh"
 
 [[lean_lib]]
 name = "EdgeResidues"
+
+[[lean_lib]]
+name = "SlopeSum"
+
+[[lean_lib]]
+name = "SlopeLimit"
+
+[[lean_lib]]
+name = "SlopePairs"
