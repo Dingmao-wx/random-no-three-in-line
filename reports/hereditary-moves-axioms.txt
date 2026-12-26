@@ -1,0 +1,7 @@
+'Conditioning.Bridges.rank_bound' depends on axioms: [propext, Quot.sound]
+'Conditioning.Bridges.rank_mono' depends on axioms: [propext, Quot.sound]
+'Conditioning.Bridges.rank_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.rank_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blocked_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.rank_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.detect_certifies' depends on axioms: [propext, Classical.choice, Quot.sound]

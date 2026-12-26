@@ -1,0 +1,6 @@
+'Conditioning.Bridges.flow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flow_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.white_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flow_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flow_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

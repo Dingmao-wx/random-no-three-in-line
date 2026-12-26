@@ -1,0 +1,5 @@
+'Conditioning.Bridges.keep_tally' depends on axioms: [propext, Quot.sound]
+'Conditioning.Bridges.tally_insert' depends on axioms: [propext, Quot.sound]
+'Conditioning.Bridges.tally_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.tally_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.tally_free' depends on axioms: [propext, Classical.choice, Quot.sound]

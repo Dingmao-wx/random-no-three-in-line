@@ -1,0 +1,7 @@
+'Conditioning.Bridges.grid_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_extends' depends on axioms: [propext, Classical.choice, Quot.sound]

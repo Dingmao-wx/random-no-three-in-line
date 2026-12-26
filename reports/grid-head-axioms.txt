@@ -1,0 +1,4 @@
+'Conditioning.Bridges.read_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.indexed_separate' depends on axioms: [propext, Quot.sound]
+'Conditioning.Bridges.head_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.replace_head' depends on axioms: [propext, Classical.choice, Quot.sound]

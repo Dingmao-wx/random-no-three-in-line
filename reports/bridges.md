@@ -2,7 +2,7 @@
 
 [Finite Lean statements](bridges-statements.txt) · [Reproduction](../README.md#fixed-size-conditioning) · [Bernoulli inputs](scores.md) · [Boundary draft](../manuscripts/boundary/boundary.tex)
 
-**Status.** This is a proof draft. Lean checks the finite comparison criterion and the transfer estimates listed below. The assembly of the fixed-size grid theorem and the limits in this note are mathematical arguments on paper.
+**Status.** This is a proof draft. The [follow-up](fixed-optimum.md) now includes a Lean proof of the finite conditional error bound on the grid and a paper argument for growing lists. Its first-moment estimate for ordinary insertions improves the second-moment bound used here.
 
 **Two approaches.** [Section 9 of the manuscript](../manuscripts/boundary/joint.tex) uses $R=M-I$ as the initial label, an analytic smoothing lemma and an unweighted deletion coupling. Its finite bound (9.6) also applies to block systems. The argument here starts with $M$ and uses discrete box averages. The Lean declaration [slice_poisson](slice-poisson-statements.txt) proves the finite one-coordinate comparison for this second approach. It does not formalize the analytic lemma.
 
@@ -279,4 +279,4 @@ The files below contain 90 checked theorems. Each check file prints the axiom de
 | [SliceFlux](../lean/SliceFlux.lean) | [4](../lean/CheckSliceFlux.lean) | [Log](slice-flux-axioms.txt) |
 | [SlicePoisson](../lean/SlicePoisson.lean) | [5](../lean/CheckSlicePoisson.lean) | [Log](slice-poisson-axioms.txt) |
 
-The remaining formalization includes the asymptotic simplification of the finite costs, the grid displacement estimates and construction of the grid channels, the product limit and the conditional and residual conclusions. The [Bernoulli theorem](../lean/ConditionalOptimum.lean) has its own separate formal proof.
+The [finite grid theorem](../lean/FixedOptimum.lean) now checks the displacement estimates, the grid channels, the product comparison and the conditional bound. The asymptotic simplification and the residual-label conclusion remain paper arguments. The [Bernoulli theorem](../lean/ConditionalOptimum.lean) has its own separate formal proof.

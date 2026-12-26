@@ -483,3 +483,57 @@ name = "SliceFlux"
 
 [[lean_lib]]
 name = "SlicePoisson"
+
+[[lean_lib]]
+name = "ArrivalDamage"
+
+[[lean_lib]]
+name = "LinkRows"
+
+[[lean_lib]]
+name = "VacancyFlow"
+
+[[lean_lib]]
+name = "IsolateView"
+
+[[lean_lib]]
+name = "OrdinaryMove"
+
+[[lean_lib]]
+name = "AuxiliaryLoss"
+
+[[lean_lib]]
+name = "AuxiliaryMove"
+
+[[lean_lib]]
+name = "HereditaryMoves"
+
+[[lean_lib]]
+name = "GridDetection"
+
+[[lean_lib]]
+name = "RegionView"
+
+[[lean_lib]]
+name = "MovePrices"
+
+[[lean_lib]]
+name = "RegionReplacement"
+
+[[lean_lib]]
+name = "GridReplacement"
+
+[[lean_lib]]
+name = "GridHead"
+
+[[lean_lib]]
+name = "GridList"
+
+[[lean_lib]]
+name = "SliceEvents"
+
+[[lean_lib]]
+name = "SparseRegion"
+
+[[lean_lib]]
+name = "FixedOptimum"

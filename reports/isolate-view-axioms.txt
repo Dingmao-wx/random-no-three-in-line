@@ -1,0 +1,5 @@
+'Conditioning.Bridges.display_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.display_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.decreased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.isolate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.rank_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

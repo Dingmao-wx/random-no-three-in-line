@@ -1,0 +1,156 @@
+def Conditioning.Bridges.RankOf.{u_1} : {α : Type u_1} → Finset (Finset α) → (Finset α → ℕ) → Prop :=
+fun {α} H r => ∀ (s : Finset α), ∃ T, Best H s T ∧ T.card = r s
+def Conditioning.Bridges.Detects.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → {K : ℕ} → Finset (Finset α) → Stein.Links α K → Stein.Score α → Prop :=
+fun {α} [DecidableEq α] {K} H G w =>
+  ∀ (s : Finset α), ∀ x ∉ s, 0 < w.val x (insert x s) → ∀ y ∈ removed H s x, (s ∩ G.nbr y x).Nonempty
+def Conditioning.Bridges.ExtendsFree.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Stein.Score α → Prop :=
+fun {α} [DecidableEq α] H w => ∀ (s : Finset α), ∀ x ∉ s, x ∈ iso H (insert x s) → w.val x (insert x s) = 1
+def Conditioning.Bridges.row.{u_1} : {α : Type u_1} → [inst : Fintype α] → {K : ℕ} → Stein.Links α K → α → ℝ :=
+fun {α} [Fintype α] {K} G y => ∑ z, ↑(G.nbr y z).card
+Conditioning.Bridges.detect_certifies.{u_1} {α : Type u_1} [DecidableEq α] {K : ℕ} (H : Finset (Finset α))
+  (r : Finset α → ℕ) (hr : RankOf H r) (hl : ∀ (x : α), Legal H {x}) (G : Stein.Links α K) (w : Stein.Score α)
+  (hd : Detects H G w) : Stein.Certified G w r
+Conditioning.Bridges.risk_mean.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {K : ℕ} (H : Finset (Finset α))
+  (G : Stein.Links α K) (hp : 0 ≤ p) (hu : p ≤ 1) {R : ℝ} (hr : ∀ (y : α), row G y ≤ R) :
+  Decouple.avg p Finset.univ (risk H G) ≤ p * (R * (freeWeight H Finset.univ).total p)
+Conditioning.Bridges.ordinary_damage.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m K : ℕ}
+  (H : Finset (Finset α)) (G : Stein.Links α K) (h : Central α p m) (hd : Detects H G (white α)) {R : ℝ}
+  (hr : ∀ (y : α), row G y ≤ R) :
+  Slices.slice Finset.univ m (damage H (white α)) ≤ 27648 * (p * (R * (freeWeight H Finset.univ).total p))
+Conditioning.Bridges.auxiliary_damage.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m K : ℕ}
+  (H : Finset (Finset α)) (G : Stein.Links α K) (w : Stein.Score α) {d : ℝ} (h : Central α p m) (hg : Detects H G w)
+  (hd : 0 < d) : Slices.slice Finset.univ m (damage H w) ≤ cost w K p d (2048 * (freeWeight H Finset.univ).total p)
+Conditioning.Bridges.rank_failure.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m K : ℕ} (r : Finset α → ℕ)
+  (G : Stein.Links α K) (w : Stein.Score α) {d : ℝ} (h : Central α p m) (hc : Stein.Certified G w r) (hr : Monotone r)
+  (hd : 0 < d) :
+  Slices.slice Finset.univ m (Bridges.failure r w) ≤ cost w K p d (1024 * Decouple.avg p Finset.univ (height r))
+Conditioning.Bridges.ordinary_move.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m K : ℕ}
+  (H : Finset (Finset α)) (r : Finset α → ℕ) {ι : Type u_2} {X : Type u_3} {A : Action ι X} {z : ι} {I : List ι}
+  (view : ℕ → Finset α → X) {b c R : ℝ} (hd : Display view A z I) (h : Central α p m) (h' : Central α p (m + 1))
+  (hr : Monotone r) (hu : UnitRank r) (hrd : Slices.Deletion (height r)) (G : Stein.Links α K)
+  (hg : Detects H G (white α)) (hR : ∀ (y : α), row G y ≤ R)
+  (hb : 1024 * Decouple.avg p Finset.univ (height r) ≤ (↑m + 1) * b) (hc : ordinaryCount H m p R ≤ (↑m + 1) * c) :
+  Ordinary A (law (observe H r view) (m + 1)) (law (observe H r view) m) z I b c
+Conditioning.Bridges.auxiliary_move.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m K : ℕ}
+  (H : Finset (Finset α)) (r : Finset α → ℕ) {ι : Type u_2} {X : Type u_3} {A : Action ι X} {z : ι} {I : List ι}
+  (view : ℕ → Finset α → X) (w : Stein.Score α) {b c d t : ℝ} (hd : Display view A z I) (hr : Monotone r)
+  (he : ExtendsFree H w) (h : Central α p m) (G : Stein.Links α K) (hg : Detects H G w) (hc : Stein.Certified G w r)
+  (hd' : 0 < d) (ht : 0 < t)
+  (hb : rate α m * cost w K p d (1024 * Decouple.avg p Finset.univ (height r)) ≤ gap H w p * b)
+  (hw : rate α m * cost w K p t (2048 * (freeWeight H Finset.univ).total p) ≤ gap H w p * c) :
+  FluxBound (observe H r view) w (freeWeight H Finset.univ) A z I m p b c
+def Conditioning.Bridges.endpointPrice.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → Stein.Score α → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H w m p => max 0 (linkCost w (freeWeight H Finset.univ) m p / gap H w p)
+def Conditioning.Bridges.rankPrice.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] → Finset (Finset α) → (Finset α → ℕ) → Stein.Score α → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H r w K m p d =>
+  let a := 1024 * Decouple.avg p Finset.univ (height r);
+  max 0 (max (rate α m * cost w K p d a / gap H w p) (a / (↑m + 1)))
+def Conditioning.Bridges.isolatePrice.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → Stein.Score α → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H w K m p R t =>
+  max 0
+    (max (rate α m * cost w K p t (2048 * (freeWeight H Finset.univ).total p) / gap H w p)
+      (ordinaryCount H m p R / (↑m + 1)))
+def Conditioning.Bridges.regionPrice.{u_1, u_2} : {α : Type u_1} →
+  {ι : Type u_2} →
+    [inst : DecidableEq α] →
+      [inst : DecidableEq ι] →
+        [inst : Fintype α] → Finset (Finset α) → (ι → Finset α) → List ι → ℕ → ℝ → (Stein.Score α → ℕ → ℝ → ℝ) → ℝ :=
+fun {α} {ι} [DecidableEq α] [DecidableEq ι] [Fintype α] H U l m p C =>
+  ∑ i ∈ l.toFinset, max 0 (C (freeWeight H (U i)) m p / (freeWeight H (U i)).total p)
+def Conditioning.Bridges.price.{u_1, u_2} : {α : Type u_1} →
+  {ι : Type u_2} →
+    [inst : DecidableEq α] →
+      [inst : DecidableEq ι] →
+        [inst : Fintype α] →
+          Finset (Finset α) →
+            (Finset α → ℕ) → Stein.Score α → (ι → Finset α) → List ι → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun {α} {ι} [DecidableEq α] [DecidableEq ι] [Fintype α] H r w U l m K width B k p R d t ν =>
+  let a := endpointPrice H w m p;
+  let b := rankPrice H r w K m p d;
+  let c := isolatePrice H w K m p R t;
+  let u := regionPrice H U l m p sourceCost;
+  let v := regionPrice H U l m p targetCost;
+  min (directPrice a b c u ν) (smoothPrice l.length width B k a b c u v ν)
+Conditioning.Bridges.replace_region.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] [DecidableEq ι] [Fintype α]
+  {m K J : ℕ} {p R d t : ℝ} (H : Finset (Finset α)) (r : Finset α → ℕ) (w : Stein.Score α) (U : ι → Finset α)
+  (l : List ι) (hr : RankOf H r) (hl : ∀ (x : α), Legal H {x}) (he : ExtendsFree H w) (G : Stein.Links α K)
+  (hg : Detects H G w) (G' : Stein.Links α J) (hg' : Detects H G' (white α)) (hR : ∀ (y : α), row G' y ≤ R)
+  (hs : Separate U) (hi : ∀ (i : ι), i ∈ l) (h : Central α p m) (h' : Central α p (m + 1)) (hp : 0 < gap H w p)
+  (hd : 0 < d) (ht : 0 < t) (hμ : ∀ (i : ι), 0 < (freeWeight H (U i)).total p) {width B : ℕ} (hw : 0 < width)
+  (hB : 0 < B) (k : ℕ) (hk : width ≤ B ^ k) (i : ι) {f : (Option ι → ℕ) → ℝ} (hf : Bounded f 1) :
+  let ν := (freeWeight H (U i)).total p;
+  |(sample H r U (m + 1)) f - (sample H r U (m + 1)) (replaceAt (axis (some i)) ν f)| ≤
+    price H r w U l m K width B k p R d t ν
+Conditioning.Bridges.grid_detect {K : ℕ} (n : ℕ) (hk : 0 < K) :
+  Detects (Square.triples n) (Square.shortLinks K n hk) (Square.longScore K n)
+Conditioning.Bridges.grid_row {n : ℕ} (y : RandomGrid.Point n) : row (gridLinks n) y ≤ Square.rowBound n
+Conditioning.Bridges.grid_replace.{u_1} {n K m : ℕ} {ι : Type u_1} [DecidableEq ι] {c C d a b : ℝ} (hn : 0 < n)
+  (hk : 0 < K) (hnk : K ≤ n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2)
+  (hl : 1 < Square.liftFloor K c C) (ht : 16384 ≤ ↑n ^ 2 * (d / ↑n)) (hm : m + 1 = ⌊↑n ^ 2 * (d / ↑n)⌋₊)
+  (U : ι → Finset (RandomGrid.Point n)) (hs : Separate U) (hU : ∀ (i : ι), (U i).Nonempty) (l : List ι)
+  (hi : ∀ (i : ι), i ∈ l) (ha : 0 < a) (hb : 0 < b) {width B : ℕ} (hw : 0 < width) (hB : 0 < B) (k : ℕ)
+  (hwidth : width ≤ B ^ k) (i : ι) {f : (Option ι → ℕ) → ℝ} (hf : Bounded f 1) :
+  let ν := Square.regionMean (U i) (d / ↑n);
+  let P := sample (Square.triples n) RandomGrid.M U (m + 1);
+  |P f - P (replaceAt (axis (some i)) ν f)| ≤
+    price (Square.triples n) RandomGrid.M (Square.longScore (K ^ 2) n) U l m (K ^ 2) width B k (d / ↑n)
+      (Square.rowBound n) a b ν
+def Conditioning.Bridges.headPrice : {n : ℕ} →
+  Finset (RandomGrid.Point n) → Square.Regions n → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun {n} R U m K width B k p a b =>
+  price (Square.triples n) RandomGrid.M (Square.longScore (K ^ 2) n) (R :: U).get (List.finRange (R :: U).length) m
+    (K ^ 2) width B k p (Square.rowBound n) a b (Square.regionMean R p)
+def Conditioning.Bridges.active : {n : ℕ} → Square.Regions n → List (Finset (RandomGrid.Point n)) :=
+fun {n} U => List.filter (fun R => decide (R ≠ ∅)) U
+def Conditioning.Bridges.sumPrice : {n : ℕ} →
+  ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → (Finset (RandomGrid.Point n) → ℕ) → Square.Regions n → ℝ :=
+fun {n} m K B k p a b width x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : Square.Regions n) → List.below x → ℝ) x with
+      | [] => fun x => 0
+      | R :: T => fun x => headPrice R T m K (width R) B k p a b + x.1)
+      f
+Conditioning.Bridges.grid_product {n K m : ℕ} {c C d a b : ℝ} {U : Square.Regions n} {f : ℕ → List ℕ → ℝ} (hn : 0 < n)
+  (hk : 0 < K) (hnk : K ≤ n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2)
+  (hl : 1 < Square.liftFloor K c C) (ht : 16384 ≤ ↑n ^ 2 * (d / ↑n)) (hm : m + 1 = ⌊↑n ^ 2 * (d / ↑n)⌋₊)
+  (hs : List.Pairwise Disjoint U) (ha : 0 < a) (hb : 0 < b) {B : ℕ} (hB : 0 < B) (k : ℕ)
+  (width : Finset (RandomGrid.Point n) → ℕ) (hw : ∀ (S : Finset (RandomGrid.Point n)), 0 < width S ∧ width S ≤ B ^ k)
+  (hf : ∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) :
+  |sliceGap (d / ↑n) (m + 1) U f| ≤ sumPrice m K B k (d / ↑n) a b width (active U)
+def Conditioning.Bridges.levels.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → Finset ℕ :=
+fun {α} [Fintype α] m r => Finset.image r (Finset.powersetCard m Finset.univ)
+def Conditioning.Bridges.labelMass.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → ℕ → ℝ :=
+fun {α} [Fintype α] m r k => Slices.slice Finset.univ m fun s => if r s = k then 1 else 0
+def Conditioning.Bridges.markedMass.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → (Finset α → β) → ℕ → Set β → ℝ :=
+fun {α} {β} [Fintype α] m r V k D => Slices.slice Finset.univ m fun s => if r s = k ∧ V s ∈ D then 1 else 0
+def Conditioning.Bridges.sliceTV.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → (Finset α → β) → (Set β → ℝ) → ℝ :=
+fun {α} {β} [Fintype α] m r V Q =>
+  ∑ k ∈ levels m r, labelMass m r k * sSup (Set.range fun D => markedMass m r V k D / labelMass m r k - Q D)
+def Conditioning.Bridges.fixedTV : {n : ℕ} → ℝ → Square.Regions n → ℝ :=
+fun {n} d U =>
+  sliceTV ⌊d * ↑n⌋₊ RandomGrid.M (Square.countsIn U) fun D => Square.poissonProduct (d / ↑n) U (Stein.event D)
+def Conditioning.Bridges.sparseCost : {n : ℕ} → Square.Regions n → ℝ → ℝ → ℝ → ℝ :=
+fun {n} U p c C => 4098 * Square.regionMean (Square.covered U) p + ↑(List.length U) * Square.steinRate n c C
+def Conditioning.Bridges.fixedBound : {n : ℕ} →
+  Square.Regions n → ℕ → ℕ → ℕ → (Finset (RandomGrid.Point n) → ℕ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun {n} U K B k width c C d a b =>
+  min (sparseCost U (d / ↑n) c C) (sumPrice (⌊d * ↑n⌋₊ - 1) K B k (d / ↑n) a b width (active U))
+Conditioning.Bridges.fixed_optimum {n K : ℕ} {c C d a b : ℝ} {U : Square.Regions n} (hn : 0 < n) (hk : 0 < K)
+  (hnk : K ≤ n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) (hl : 1 < Square.liftFloor K c C)
+  (ht : 16384 ≤ d * ↑n) (hs : List.Pairwise Disjoint U) (ha : 0 < a) (hb : 0 < b) {B : ℕ} (hB : 0 < B) (k : ℕ)
+  (width : Finset (RandomGrid.Point n) → ℕ) (hw : ∀ (S : Finset (RandomGrid.Point n)), 0 < width S ∧ width S ≤ B ^ k) :
+  fixedTV d U ≤ fixedBound U K B k width c C d a b
+'Conditioning.Bridges.detect_certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.risk_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.replace_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.fixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]

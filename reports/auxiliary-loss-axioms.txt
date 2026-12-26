@@ -1,0 +1,6 @@
+'Conditioning.Bridges.failure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.failure_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.damage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.average_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.rank_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.auxiliary_damage' depends on axioms: [propext, Classical.choice, Quot.sound]
