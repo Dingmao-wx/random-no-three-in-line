@@ -262,6 +262,18 @@ lake build GridMoment
 lake env lean CheckGridMoment.lean
 ```
 
+### Same-ray degree and isolation at the left edge
+
+[Proof map and remaining estimates](reports/ray-degree.md) · [Lean](lean/RayDegree.lean) · [Axiom audit](reports/ray-degree-axioms.txt)
+
+The same-ray contribution is expressed exactly by a totient sum over coordinatewise residue classes. The finite error is at most twice the board area. On the left edge the opposite-ray contribution comes entirely from the vertical line.
+
+```sh
+cd lean
+lake build RayDegree
+lake env lean CheckRayDegree.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

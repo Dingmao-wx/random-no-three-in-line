@@ -66,3 +66,6 @@ name = "IsolationBounds"
 
 [[lean_lib]]
 name = "GridMoment"
+
+[[lean_lib]]
+name = "RayDegree"
