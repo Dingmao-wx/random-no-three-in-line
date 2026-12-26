@@ -1,0 +1,5 @@
+'Conditioning.Arrival.fixed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.fixed_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.slice_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.slice_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

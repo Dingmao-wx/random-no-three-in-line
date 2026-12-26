@@ -1,0 +1,6 @@
+'Conditioning.Square.size_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.budget_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.sample_tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.sampling_pattern_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_pattern_tv' depends on axioms: [propext, Classical.choice, Quot.sound]

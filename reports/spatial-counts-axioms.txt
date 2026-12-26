@@ -1,0 +1,7 @@
+'Conditioning.Square.critical_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.strip_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.EdgeBox.mass_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.boxes_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.spatial_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.normal_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.normal_tight' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Conditioning.Pattern.layer_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.partial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.partial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.partial_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.pattern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

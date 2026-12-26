@@ -1,0 +1,4 @@
+'Conditioning.Pattern.avg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.field_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.hits_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.independent_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

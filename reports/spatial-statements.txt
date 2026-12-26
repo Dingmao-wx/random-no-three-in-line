@@ -1,0 +1,182 @@
+def Conditioning.Pattern.evaluate.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → (Finset α → ℝ) → (Finset α → Finset α) → (Finset α → ℝ) → ℝ :=
+fun {α} [Fintype α] w X g => ∑ s ∈ Finset.univ.powerset, w s * g (X s)
+def Conditioning.Pattern.inclusion.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → (Finset α → ℝ) → (Finset α → Finset α) → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w X A => ∑ s ∈ {s ∈ Finset.univ.powerset | A ⊆ X s}, w s
+def Conditioning.Pattern.atom.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → (Finset α → ℝ) → (Finset α → Finset α) → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w X A => ∑ s ∈ {s ∈ Finset.univ.powerset | X s = A}, w s
+def Conditioning.Pattern.distance.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] → (Finset α → ℝ) → (Finset α → Finset α) → (Finset α → ℝ) → (Finset α → Finset α) → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w X u Y =>
+  (∑ A ∈ Finset.univ.powerset, |Pattern.atom w X A - Pattern.atom u Y A|) / 2
+def Conditioning.Pattern.fieldWeight.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → (α → ℝ) → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] q S => Factorial.weight q S * Factorial.weight (fun x => 1 - q x) (Finset.univ \ S)
+def Conditioning.Arrival.fixedWeight.{u_2} : (α : Type u_2) → [inst : Fintype α] → ℕ → Finset α → ℝ :=
+fun α [Fintype α] m s => if s.card = m then 1 / ↑((Fintype.card α).choose m) else 0
+def Conditioning.Pattern.discrepancy.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → (Finset α → ℝ) → (Finset α → ℝ) → ℕ → ℝ :=
+fun {α} [Fintype α] J K k => Pattern.layer (fun A => |J A - K A|) k
+def Conditioning.Pattern.comparison.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → (Finset α → ℝ) → (Finset α → ℝ) → ℕ → ℝ :=
+fun {α} [Fintype α] J K m =>
+  2 ^ m * Pattern.layer J m + 2 ^ m * Pattern.layer K m + ∑ k ∈ Finset.range m, 2 ^ k * discrepancy J K k
+Conditioning.Pattern.trunc_error.{u_1} {α : Type u_1} [DecidableEq α] {g : Finset α → ℝ} {B : ℝ}
+  (hg : ∀ (S : Finset α), |g S| ≤ B) (S : Finset α) (k : ℕ) : |g S - truncTest g k S| ≤ 2 ^ k * B * ↑(S.card.choose k)
+Conditioning.Pattern.pattern_bound.{u_1} {α : Type u_1} [DecidableEq α] {g : Finset α → ℝ} [Fintype α]
+  {w u : Finset α → ℝ} (hw : ∀ (s : Finset α), 0 ≤ w s) (hu : ∀ (s : Finset α), 0 ≤ u s) (X Y : Finset α → Finset α)
+  (hg : ∀ (S : Finset α), |g S| ≤ 1) (m : ℕ) :
+  |evaluate w X g - evaluate u Y g| ≤ comparison (inclusion w X) (inclusion u Y) m
+Conditioning.Pattern.test_limit.{u_2} {β : ℕ → Type u_2} [(n : ℕ) → Fintype (β n)] [(n : ℕ) → DecidableEq (β n)] {μ : ℝ}
+  {W U : (n : ℕ) → Finset (β n) → ℝ} {F G : (n : ℕ) → Finset (β n) → Finset (β n)}
+  (hw : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (s : Finset (β n)), 0 ≤ W n s)
+  (hu : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (s : Finset (β n)), 0 ≤ U n s)
+  (hl :
+    ∀ (k : ℕ),
+      Filter.Tendsto (fun n => Pattern.layer (inclusion (W n) (F n)) k) Filter.atTop (nhds (μ ^ k / ↑k.factorial)))
+  (hd :
+    ∀ (k : ℕ),
+      Filter.Tendsto (fun n => discrepancy (inclusion (W n) (F n)) (inclusion (U n) (G n)) k) Filter.atTop (nhds 0))
+  (g : (n : ℕ) → Finset (β n) → ℝ) (hg : ∀ (n : ℕ) (A : Finset (β n)), |g n A| ≤ 1) :
+  Filter.Tendsto (fun n => evaluate (W n) (F n) (g n) - evaluate (U n) (G n) (g n)) Filter.atTop (nhds 0)
+Conditioning.Arrival.transfer_bound.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {m : ℕ} (H : Finset (Finset α))
+  {a b : ℕ} {g : Finset α → ℝ} (hg : ∀ (S : Finset α), |g S| ≤ 1) {p δ : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (hd : 0 < δ)
+  (ha : 0 < a) (ham : a ≤ m) (hmb : m ≤ b) (hb : b ≤ Fintype.card α) (hl : ↑a + δ ≤ ↑(Fintype.card α) * p)
+  (hr : ↑(Fintype.card α) * p + δ ≤ ↑b) :
+  |evaluate (fixedWeight α m) (iso H) g - evaluate (bernWeight Finset.univ p) (iso H) g| ≤
+    2 * budget H a b + 2 / δ ^ 2 * (↑(Fintype.card α) * p)
+Conditioning.Square.grid_defect {n : ℕ} {c C a : ℝ} (k : ℕ) (hn : 0 < n) (hc : 0 < c) (hd : c ≤ a) (hC : a ≤ C)
+  (hu : a / ↑n ≤ 1 / 2) :
+  ↑(k + 1).factorial * discrepancy (gridJoint n (a / ↑n)) (Factorial.weight (siteProb (a / ↑n))) (k + 1) ≤
+    momentRate k n c C * gridExpectation n a ^ k
+Conditioning.Square.critical_pattern_tv {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto
+    (fun n => distance (bernWeight Finset.univ (d n / ↑n)) (iso (triples n)) (fieldWeight (siteProb (d n / ↑n))) id)
+    Filter.atTop (nhds 0)
+Conditioning.Square.sampling_pattern_tv {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto
+    (fun n =>
+      distance (fixedWeight (Point n) (sample d n)) (iso (triples n)) (bernWeight Finset.univ (d n / ↑n))
+        (iso (triples n)))
+    Filter.atTop (nhds 0)
+Conditioning.Square.fixed_pattern_tv {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto
+    (fun n => distance (fixedWeight (Point n) (sample d n)) (iso (triples n)) (fieldWeight (siteProb (d n / ↑n))) id)
+    Filter.atTop (nhds 0)
+'Conditioning.Pattern.pattern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_pattern_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_pattern_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.siteProb : {n : ℕ} → ℝ → Point n → ℝ :=
+fun {n} p x => p * siteProduct x p
+def Conditioning.Square.windowCoord : ℕ → ℝ → ℝ :=
+fun n d =>
+  6 / Real.pi ^ 2 * d ^ 2 * Real.log ↑n - Real.log ↑n + Real.log (Real.log ↑n) + Real.log (Real.log (Real.log ↑n))
+def Conditioning.Square.regionTest.{u_1} : {n : ℕ} →
+  {ι : Type u_1} → [inst : Fintype ι] → (ι → Finset (Point n)) → (ι → ℕ) → Finset (Point n) → ℝ :=
+fun {n} {ι} [Fintype ι] R k S => ∏ i, Pattern.hits (R i) (k i) S
+def Conditioning.Square.jointRegionMass.{u_1} : {n : ℕ} →
+  {ι : Type u_1} → [inst : Fintype ι] → (Finset (Point n) → ℝ) → (ι → Finset (Point n)) → (ι → ℕ) → ℝ :=
+fun {n} {ι} [Fintype ι] w R k => evaluate w (iso (triples n)) (regionTest R k)
+Conditioning.Square.joint_region_formula.{u_1} {n : ℕ} {ι : Type u_1} [Fintype ι] (w : Finset (Point n) → ℝ)
+  (R : ι → Finset (Point n)) (k : ι → ℕ) :
+  jointRegionMass w R k = ∑ s ∈ {s ∈ Finset.univ.powerset | ∀ (i : ι), (R i ∩ iso (triples n) s).card = k i}, w s
+Conditioning.Square.joint_regions.{u_1} {d : ℕ → ℝ} {v : ℝ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n) (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (R : (n : ℕ) → ι → Finset (Point n)) (μ : ι → ℝ)
+  (hR : ∀ᶠ (n : ℕ) in Filter.atTop, Pairwise fun i j => Disjoint (R n i) (R n j))
+  (hm : ∀ (i : ι), Filter.Tendsto (fun n => regionMean (R n i) (d n / ↑n)) Filter.atTop (nhds (μ i))) (k : ι → ℕ) :
+  Filter.Tendsto (fun n => jointRegionMass (bernWeight Finset.univ (d n / ↑n)) (R n) k) Filter.atTop
+      (nhds (∏ i, poissonMass (μ i) (k i))) ∧
+    Filter.Tendsto (fun n => jointRegionMass (fixedWeight (Point n) (sample d n)) (R n) k) Filter.atTop
+      (nhds (∏ i, poissonMass (μ i) (k i)))
+def Conditioning.Square.orient : (n : ℕ) → ℕ → Point n ≃ Point n :=
+fun n x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Point n ≃ Point n) x with
+      | 0 => fun x => Equiv.refl (Point n)
+      | i.succ => fun x => Equiv.trans x.1 turn)
+      f
+def Conditioning.Square.normal : {n : ℕ} → Fin 4 → Point n → ℝ :=
+fun {n} i x => depthScale n ↑((orient n ↑i) x).1
+def Conditioning.Square.tangent : {n : ℕ} → Fin 4 → Point n → ℝ :=
+fun {n} i x => unitCoord ((orient n ↑i) x).2
+def Conditioning.Square.nearest : {n : ℕ} → Point n → Fin 4 :=
+fun {n} x => ⋯.choose
+def Conditioning.Square.markPoint : {n : ℕ} → Point n → Fin 4 × ℝ × ℝ :=
+fun {n} x => (nearest x, normal (nearest x) x, tangent (nearest x) x)
+structure Conditioning.Square.EdgeBox : Type
+number of parameters: 0
+fields:
+  Conditioning.Square.EdgeBox.side : Fin 4
+  Conditioning.Square.EdgeBox.t₀ : ℝ
+  Conditioning.Square.EdgeBox.t₁ : ℝ
+  Conditioning.Square.EdgeBox.y₀ : ℝ
+  Conditioning.Square.EdgeBox.y₁ : ℝ
+  Conditioning.Square.EdgeBox.ht : 0 ≤ self.t₀
+  Conditioning.Square.EdgeBox.ht' : self.t₀ ≤ self.t₁
+  Conditioning.Square.EdgeBox.hy : 0 ≤ self.y₀
+  Conditioning.Square.EdgeBox.hy' : self.y₀ ≤ self.y₁
+  Conditioning.Square.EdgeBox.hu : self.y₁ ≤ 1
+constructor:
+  Conditioning.Square.EdgeBox.mk (side : Fin 4) (t₀ t₁ y₀ y₁ : ℝ) (ht : 0 ≤ t₀) (ht' : t₀ ≤ t₁) (hy : 0 ≤ y₀)
+    (hy' : y₀ ≤ y₁) (hu : y₁ ≤ 1) : EdgeBox
+def Conditioning.Square.EdgeBox.carrier : EdgeBox → Set (Fin 4 × ℝ × ℝ) :=
+fun B => {z | z.1 = B.side ∧ z.2.1 ∈ Set.Ico B.t₀ B.t₁ ∧ z.2.2 ∈ Set.Ico B.y₀ B.y₁}
+def Conditioning.Square.EdgeBox.sites : EdgeBox → (n : ℕ) → Finset (Point n) :=
+fun B n => slab n B.side B.t₀ B.t₁ B.y₁ \ slab n B.side B.t₀ B.t₁ B.y₀
+def Conditioning.Square.EdgeBox.massAt : EdgeBox → ℝ → ℝ :=
+fun B v =>
+  (stripConstant criticalC B.t₁ B.y₁ - stripConstant criticalC B.t₀ B.y₁ -
+      (stripConstant criticalC B.t₁ B.y₀ - stripConstant criticalC B.t₀ B.y₀)) *
+    Real.exp (-v)
+Conditioning.Square.EdgeBox.mem {n : ℕ} (B : EdgeBox) (x : Point n) : x ∈ B.sites n ↔ markPoint x ∈ B.carrier
+Conditioning.Square.EdgeBox.mass_formula (B : EdgeBox) (v : ℝ) :
+  B.massAt v =
+    (criticalC * Real.exp (-v) * ∫ (y : ℝ) in B.y₀..B.y₁, edgeH criticalC y) * (Real.exp (-B.t₀) - Real.exp (-B.t₁))
+Conditioning.Square.EdgeBox.mean_limit {d : ℕ → ℝ} {v : ℝ} (B : EdgeBox) (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => regionMean (B.sites n) (d n / ↑n)) Filter.atTop (nhds (B.massAt v))
+Conditioning.Square.spatial_counts.{u_1} {d : ℕ → ℝ} {v : ℝ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n) (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (B : ι → EdgeBox) (hb : Pairwise fun i j => Disjoint (B i).carrier (B j).carrier) (k : ι → ℕ) :
+  Filter.Tendsto (fun n => jointRegionMass (bernWeight Finset.univ (d n / ↑n)) (fun i => (B i).sites n) k) Filter.atTop
+      (nhds (∏ i, poissonMass ((B i).massAt v) (k i))) ∧
+    Filter.Tendsto (fun n => jointRegionMass (fixedWeight (Point n) (sample d n)) (fun i => (B i).sites n) k)
+      Filter.atTop (nhds (∏ i, poissonMass ((B i).massAt v) (k i)))
+Conditioning.Square.normal_tail {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) {T : ℝ} (hT : 0 ≤ T) :
+  Filter.Tendsto (fun n => regionMean (boundaryBand n T)ᶜ (d n / ↑n)) Filter.atTop
+      (nhds (edgeK criticalC * Real.exp (-v) * Real.exp (-T))) ∧
+    Filter.Tendsto (fun n => fixedRegionMean (boundaryBand n T)ᶜ (sample d n)) Filter.atTop
+      (nhds (edgeK criticalC * Real.exp (-v) * Real.exp (-T)))
+Conditioning.Square.normal_tight {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (T : ℝ) in Filter.atTop,
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      regionMean (boundaryBand n T)ᶜ (d n / ↑n) < ε ∧ fixedRegionMean (boundaryBand n T)ᶜ (sample d n) < ε
+def Conditioning.Square.locationBern : (ℕ → ℝ) → (n : ℕ) → Finset (Point n) → ℝ :=
+fun d n R => oneIn (bernWeight Finset.univ (d n / ↑n)) R / regionMass Finset.univ (d n / ↑n) 1
+def Conditioning.Square.locationFixed : (ℕ → ℝ) → (n : ℕ) → Finset (Point n) → ℝ :=
+fun d n R => oneIn (fixedWeight (Point n) (sample d n)) R / fixedCounts n (sample d n) 1
+Conditioning.Square.one_in_formula {n : ℕ} (w : Finset (Point n) → ℝ) (R : Finset (Point n)) :
+  oneIn w R = ∑ s ∈ {s ∈ Finset.univ.powerset | (iso (triples n) s).card = 1 ∧ iso (triples n) s ⊆ R}, w s
+Conditioning.Square.one_location {d : ℕ → ℝ} {v μ : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (R : (n : ℕ) → Finset (Point n))
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (d n / ↑n)) Filter.atTop (nhds μ)) :
+  Filter.Tendsto (fun n => locationBern d n (R n)) Filter.atTop (nhds (μ / (edgeK criticalC * Real.exp (-v)))) ∧
+    Filter.Tendsto (fun n => locationFixed d n (R n)) Filter.atTop (nhds (μ / (edgeK criticalC * Real.exp (-v))))
+Conditioning.Square.single_normal {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) {T : ℝ} (ht : 0 ≤ T) :
+  Filter.Tendsto (fun n => locationBern d n (boundaryBand n T)ᶜ) Filter.atTop (nhds (Real.exp (-T))) ∧
+    Filter.Tendsto (fun n => locationFixed d n (boundaryBand n T)ᶜ) Filter.atTop (nhds (Real.exp (-T)))
+'Conditioning.Square.joint_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.spatial_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.normal_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.single_normal' depends on axioms: [propext, Classical.choice, Quot.sound]

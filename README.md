@@ -12,6 +12,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Last occurrence.** The [uniform-order proof](reports/last-isolate.md) derives the limiting distribution of the last sample size with an isolate. From any fixed position in the critical window onward, the isolate sets are nested decreasingly with probability tending to one.
 
+**Full isolate pattern.** In the critical window the [spatial comparison](reports/spatial.md) approximates the law of the entire isolate set in both sampling schemes by the same independent site indicators. Lean verifies joint Poisson limits for disjoint boundary boxes and the exponential depth law given one isolate. The report derives weak convergence of the point process on paper.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -456,6 +458,33 @@ lake env lean CheckLastTail.lean
 lake env lean CheckFutureIsolates.lean
 lake env lean CheckLastIsolate.lean
 lake env lean --trust=0 PrintLastIsolate.lean
+```
+
+### Spatial counts and pattern comparison
+
+[Proof and verification scope](reports/spatial.md) · [Finite random sets](lean/PatternComparison.lean) · [Hypergraph transfer](lean/PatternTransfer.lean) · [Grid comparison](lean/FixedPattern.lean) · [Joint box laws](lean/SpatialCounts.lean) · [Conditional location](lean/SingleLocation.lean) · [Printed statements](reports/spatial-statements.txt)
+
+The report links all 82 axiom checks. The comparison uses a bound on absolute differences of inclusion probabilities summed over each level of the power set. A second estimate controls changes of the isolate set as vertices arrive in a random ordering.
+
+```sh
+cd lean
+lake build PatternSieve PatternComparison IndependentField PatternLimit FieldIndependence PathVariation PatternTransfer
+lake build GridPattern FixedPattern JointRegions SideAssignment SpatialIntensity SpatialCounts SingleLocation
+lake env lean CheckPatternSieve.lean
+lake env lean CheckPatternComparison.lean
+lake env lean CheckIndependentField.lean
+lake env lean CheckPatternLimit.lean
+lake env lean CheckFieldIndependence.lean
+lake env lean CheckPathVariation.lean
+lake env lean CheckPatternTransfer.lean
+lake env lean CheckGridPattern.lean
+lake env lean CheckFixedPattern.lean
+lake env lean CheckJointRegions.lean
+lake env lean CheckSideAssignment.lean
+lake env lean CheckSpatialIntensity.lean
+lake env lean CheckSpatialCounts.lean
+lake env lean CheckSingleLocation.lean
+lake env lean --trust=0 PrintSpatial.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

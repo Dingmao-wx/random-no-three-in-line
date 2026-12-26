@@ -1,0 +1,5 @@
+'Conditioning.Pattern.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.coeff_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.trunc_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.trunc_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.trunc_layers' depends on axioms: [propext, Classical.choice, Quot.sound]

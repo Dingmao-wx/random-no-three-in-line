@@ -1,0 +1,4 @@
+'Conditioning.Square.test_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_region_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.field_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_regions' depends on axioms: [propext, Classical.choice, Quot.sound]

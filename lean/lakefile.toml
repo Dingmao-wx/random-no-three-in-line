@@ -234,3 +234,45 @@ name = "FutureIsolates"
 
 [[lean_lib]]
 name = "LastIsolate"
+
+[[lean_lib]]
+name = "PatternSieve"
+
+[[lean_lib]]
+name = "PatternComparison"
+
+[[lean_lib]]
+name = "IndependentField"
+
+[[lean_lib]]
+name = "PatternLimit"
+
+[[lean_lib]]
+name = "FieldIndependence"
+
+[[lean_lib]]
+name = "PathVariation"
+
+[[lean_lib]]
+name = "PatternTransfer"
+
+[[lean_lib]]
+name = "GridPattern"
+
+[[lean_lib]]
+name = "FixedPattern"
+
+[[lean_lib]]
+name = "JointRegions"
+
+[[lean_lib]]
+name = "SideAssignment"
+
+[[lean_lib]]
+name = "SpatialIntensity"
+
+[[lean_lib]]
+name = "SpatialCounts"
+
+[[lean_lib]]
+name = "SingleLocation"

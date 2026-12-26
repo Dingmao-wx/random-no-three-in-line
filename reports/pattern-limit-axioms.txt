@@ -1,0 +1,6 @@
+'Conditioning.Pattern.atom_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.distance_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.comparison_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.test_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.distance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

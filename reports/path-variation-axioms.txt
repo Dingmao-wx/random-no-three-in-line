@@ -1,0 +1,6 @@
+'Conditioning.Arrival.born_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.cost_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.test_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.trace_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.cost_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

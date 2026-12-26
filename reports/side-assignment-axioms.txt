@@ -1,0 +1,8 @@
+'Conditioning.Square.nearest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.orient_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.raw_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.tangent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.nearest_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.marked_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.omitted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
