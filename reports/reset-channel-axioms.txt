@@ -1,0 +1,2 @@
+'Conditioning.Bridges.scale_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.reset_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]

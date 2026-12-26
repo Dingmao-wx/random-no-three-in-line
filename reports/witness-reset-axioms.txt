@@ -1,0 +1,4 @@
+'Conditioning.Bridges.reset_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.vacant_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.reset_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.reset_slice' depends on axioms: [propext, Classical.choice, Quot.sound]

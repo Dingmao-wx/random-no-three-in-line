@@ -1,0 +1,5 @@
+Each row gives subsets, linked comparisons, size levels
+All 1024 labelled triple systems on 5 vertices 32768 245760 6144
+Progressions on [11] 2048 76800 12
+Two copies per integer on [5] 1024 49152 11
+All checks passed

@@ -1,0 +1,4 @@
+'Conditioning.Bridges.single_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.triple_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.triple_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.triple_reset' depends on axioms: [propext, Classical.choice, Quot.sound]

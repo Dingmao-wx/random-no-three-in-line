@@ -22,6 +22,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A separate [discrete proof](reports/uniform-optimum.md) now gives [Lean-verified convergence](lean/UniformOptimum.lean) conditional on the original optimum, uniformly over densities and regions at the exact sample size. Lean also gives an unspecified diverging list length. The [explicit logarithmic rate and residual label](reports/fixed-optimum.md) remain paper results.
 
+**Single conflicts.** The [two-score comparison](reports/triple-optimum.md) bounds a conditional product-Poisson error for general finite hypergraphs. For triples, permitting one new edge makes the smaller free score available in the witness second moment. The [supplement](manuscripts/single-conflict/single-conflict.pdf) applies the resulting criterion to dense triple systems with bounded pair degrees, including three-term arithmetic progressions in an interval and systems with identical links.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -39,6 +41,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
+| [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |
 | [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
 | [Detecting planted hyperedges at fixed sample size](manuscripts/detection/detection.pdf) | 18 | [Source](manuscripts/detection/) |
 | [Colouring and sunflower packings in random restrictions of block systems](manuscripts/colouring/colouring.pdf) | 21 | [Source](manuscripts/colouring/) |
@@ -658,6 +661,23 @@ lake env lean CheckChooseBudget.lean
 lake env lean CheckEventualGrid.lean
 lake env lean CheckUniformOptimum.lean
 lake env lean PrintUniformOptimum.lean
+```
+
+## Two scores for conditional comparison
+
+See the [verification guide](reports/triple-optimum.md) and [theorem statements](reports/triple-optimum-statements.txt) for the finite criterion. From the repository root run `python -B manuscripts/single-conflict/check_single.py` for [exact small cases](reports/single-conflict-check.txt). From `lean/` run
+
+```sh
+lake build TripleOptimum
+lake env lean CheckWitnessReset.lean
+lake env lean CheckSingleConflict.lean
+lake env lean CheckResetMoves.lean
+lake env lean CheckHypergraphOrder.lean
+lake env lean CheckResetChannel.lean
+lake env lean CheckResetProduct.lean
+lake env lean CheckResetMoments.lean
+lake env lean CheckTripleOptimum.lean
+lake env lean PrintTripleOptimum.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

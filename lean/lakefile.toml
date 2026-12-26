@@ -573,3 +573,27 @@ name = "EventualGrid"
 
 [[lean_lib]]
 name = "UniformOptimum"
+
+[[lean_lib]]
+name = "WitnessReset"
+
+[[lean_lib]]
+name = "SingleConflict"
+
+[[lean_lib]]
+name = "ResetMoves"
+
+[[lean_lib]]
+name = "HypergraphOrder"
+
+[[lean_lib]]
+name = "ResetChannel"
+
+[[lean_lib]]
+name = "ResetProduct"
+
+[[lean_lib]]
+name = "ResetMoments"
+
+[[lean_lib]]
+name = "TripleOptimum"

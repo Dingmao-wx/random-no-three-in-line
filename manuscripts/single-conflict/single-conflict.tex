@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{24,61,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Single conflicts and conditional Poisson laws in random restrictions of triple systems}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\shortname}{Single conflicts and conditional Poisson laws}
+\newcommand{\repo}{https://github.com/Dingmao-wx/random-no-three-in-line}
+\newcommand{\code}[2]{\href{\repo/blob/main/lean/#1.lean}{\texttt{#2}}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research supplement}}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research supplement \quad / \quad Draft for review}\par}
+\vspace{1.3em}
+{\noindent\LARGE\bfseries\color{ink}Single conflicts and conditional Poisson laws\\in random restrictions of triple systems\par}
+\vspace{1em}
+\noindent
+A vertex in no induced triple belongs to every maximum independent set.
+We ask how much the size of such a set reveals about these vertices.
+For a uniform sample from a dense triple system of bounded pair degree,
+a sublinear expected optimum in the independent model suffices for conditional
+Poisson approximation in the logarithmic degree regime.
+The main step is to allow one completed triple at an arriving vertex.
+Removing a witness then restores isolation. This replaces the second moment
+of the larger arrival intensity by a moment at the smaller isolation scale.
+We obtain a two-sided boundary law for three-term progressions in an interval.
+
+\section{The conditional law}
+
+Let $H$ be a simple triple system on $N$ vertices. Write $d_x$ for the number
+of edges through $x$. Let $M$ be the independence number of the induced
+sample, $I$ its number of isolated vertices and $V_i$ the number of these in a
+deterministic region $U_i$. Test isolation against the entire sample.
+Under $\Pr_p$ retain each vertex independently with probability $p$.
+Under $\Pr_m$ take a uniform $m$-set, where
+\[
+ T=Np,\qquad m=\lfloor T\rfloor,\qquad \tau=Np^2.
+\]
+Set $\mu_i=\E_p V_i$, $\mu=\E_p I$, $\rho=\E_p M/T$ and
+$Q=\bigotimes_i\Poi(\mu_i)$. For an integer label $Z$ write
+\[
+ \mathcal D(Z)=\sum_{j:\Pr_m(Z=j)>0}\Pr_m(Z=j)\,
+ \TV\bigl(\law_m(\mathbf V\mid Z=j),Q\bigr).
+\]
+This is the distance between the joint law and $\law_m(Z)\otimes Q$.
+We use the event convention for total variation. Exceptional conditioning
+values are allowed.
+
+\begin{theorem}\label{main}
+Fix $\alpha,a,b>0$ and an integer $K\ge1$. Suppose that
+\begin{equation}\label{assum}
+ d_x\ge\alpha N,\qquad \max_{x\ne y}\deg_H(x,y)\le K,\qquad
+ a\log N\le\tau\le b\log N,\qquad \rho=o(1).
+\end{equation}
+Uniformly for any fixed number of disjoint regions,
+$\mathcal D(M)+\mathcal D(M-I)=o(1)$.
+The same holds for at most $s=s_N\ge1$ regions if
+\begin{equation}\label{grow}
+ (s+1)^{k+2}\big(\rho^{1/5}+\tau^{-1/3}\big)=o(1),
+ \qquad k=\lceil 4/(\alpha a)\rceil .
+\end{equation}
+If $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu})$ is integral, then
+\[
+ \TV\bigl(\law_m(\mathbf V,M\bmod q),Q\otimes\mathrm{Unif}(\mathbb Z/q)\bigr)=o(1).
+\]
+\end{theorem}
+
+\noindent
+The two label conclusions are separate. Together the labels reveal $I$.
+Neither regularity nor a bound on the number of edges common to two
+vertex links is assumed. The rank condition has content. In the Steiner
+system on $\mathbb F_2^h\setminus\{0\}$ with triples summing to zero,
+a coset of an index-two subspace disjoint from zero is independent,
+so $\rho\ge1/2$.
+
+\section{The finite comparison}
+
+We describe the finite input in a form that applies to other hypergraphs.
+Its complete proof is supplied in Lean. We give the argument for the
+change of moment and specify the earlier discrete estimates used in the
+reduction. In this section $H$ can be any hypergraph in which every singleton
+is legal. For a score $w_x(S)\in[0,1]$ decreasing in the set $S$, write
+\[
+ A_w(S)=p\sum_x w_x(S+x),\quad
+ \lambda_w=\E_p A_w,\quad v_w=\Var_p A_w,\qquad S+x=S\cup\{x\}.
+\]
+The free score $u_x(S)$ indicates that $x$ is isolated in $S+x$.
+Its restriction to a region $F$ is $u^F$. By conditioning on the
+inclusion of each vertex, $\lambda_{u^F}=\E_p |F\cap\mathrm{Iso}(S)|$.
+Thus $\lambda_u=\mu$. Require $w_x(S+x)=1$ at every free insertion
+with $x\notin S$. Put $\lambda=\lambda_w$, $g=\lambda-\mu$.
+
+For each $y$ use a symmetric relation $G_y$ with neighborhoods of size
+at most $K$ and $G_y(y)=\varnothing$. Whenever insertion of a vacant $x$
+with positive score destroys the isolation of $y$, require
+$S\cap G_y(x)\ne\varnothing$. Require the same property for all insertions
+with a possibly different family $G^0$ whose row sums $\sum_z |G_y^0(z)|$
+are bounded by $R$. Finally take a decreasing score $v$ in $[0,1]$ such that
+\begin{equation}\label{reset}
+ w_x(S+x+y)\le v_x(S+x)\qquad
+ (y\notin S,\ z\in S,\ x\in G_y(z)).
+\end{equation}
+
+\begin{lemma}\label{witness}
+For $Y$ a uniform $(m-1)$-set, $T\ge16384$, $0<p\le1/2$, define
+\[
+ J_y^w(S)=K^{-1}\sum_{z\in S}\sum_{x\in G_y(z)}w_x(S+x).
+\]
+Then
+\[
+ \E\sum_{y\in Y}J_y^w(Y)^2\le W,\qquad
+ W=55296\,T(\lambda_v^2+v_v+\lambda_v).
+\]
+\end{lemma}
+\begin{proof}
+Under independent sampling, conditioning on $y$ being absent gives
+$J_y^w(S+y)\le J_y^v(S)$ by \eqref{reset}. The summand with $z=y$
+vanishes. Hence forcing $y$ in the left square costs at most
+$(1-p)^{-1}\E_p J_y^v(S)^2$.
+To bound this last moment, let $b_z(S)=K^{-1}\sum_{x\in G_y(z)}v_x(S+x)$.
+Symmetry and the degree bound give $p\sum_z b_z(S+z)\le A_v(S)$.
+Expand $(\sum_{z\in S}b_z(S))^2$ and force its one or two marked
+vertices. A diagonal term uses $b_z^2\le b_z$. In a cross term,
+dropping the other forced vertex from each factor increases the product.
+The expectation is at most $\E_p(A_v+A_v^2)$.
+
+Sum over $y$ with factor $p$ for its inclusion. Each term of the expanded
+left side has at most three required vertices and a nonnegative decreasing
+weight, even when marks agree. The central-level transfer
+\code{ThreeMarks}{three\_slice} bounds its expectation at size $m-1$
+by $27648$ times its independent expectation. Since $(1-p)^{-1}\le2$,
+this proves the claim. See \code{WitnessReset}{reset\_slice}.
+\end{proof}
+
+\begin{proposition}[Finite moment criterion]\label{finite}
+Assume the hypotheses of Lemma~\ref{witness}, $W>0$ and $\mu>0$.
+Choose positive integers $B,k$ with $T\le B^{2k}$.
+Let $0<A,\delta\le1$, $D\ge2$, $\lambda\ge D\mu$, $A\sqrt D\ge10^5$.
+Require
+\begin{align}
+ 1+4098pT&\le\delta\sqrt T/2,\label{small}\\
+ v_w&\le\lambda(\delta/4096)^2,\qquad
+ v_{u^F}\le\lambda_{u^F}(\delta/4096)^2\quad\text{for every }F.\label{spread}
+\end{align}
+Put $q_0=m/(N-m+1)$, $X=1024\E_p M$, $Y_0=2048\mu$. Suppose
+\begin{align}
+ X&\le m\delta^2,&Y_0+27648q_0pR\mu&\le m\delta^2/B,\label{ordinary}\\
+ 4(q_0K)^2 XW&\le(g\delta^2)^2,&
+ 4(q_0K)^2Y_0W&\le(g\delta^2/B)^2.\label{aux}
+\end{align}
+For a list of at most $s$ disjoint regions define
+$F_0=0$, $F_{j+1}=3+6sF_j$. Then
+\begin{equation}\label{loss}
+ \mathcal D(M)\le s\big[2(s+1)F_k(9+20001s)\delta+
+ 6(A+s\delta)+48\delta+6(s+1)\delta\big].
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Reduction to the discrete comparison]
+The full finite statement is \code{TripleOptimum}{moment\_conditional}.
+Here are the main estimates connecting it to the previously established
+one-step comparison \cite{bridge}. At level $m-1$ choose an optimizer
+$P\subseteq Y$. If inserting a vacant $x$ fails to increase $M$, an edge
+of $P+x$ contains $x$ and some $y\in P$. Every vertex of $P$ is isolated
+within $P$. The score at $P+x$ dominates that at $Y+x$, so detection on
+$P$ and symmetry charge the weighted failure to
+$K\sum_{y\in P}J_y^w(Y)$. The total weighted loss of isolated vertices
+is at most $K\sum_{y\in\mathrm{Iso}(Y)}J_y^w(Y)$.
+The earlier central-level bounds on the two set sizes in expectation
+are $X$ and $Y_0$ respectively. Cut each summand at $h>0$ using
+$J\le h+J^2/h$. Lemma~\ref{witness} gives the normalized errors
+\[
+ q_0 K(zh+W/h)/g,\qquad z=X\ \text{or}\ Y_0 .
+\]
+For an allowed error $e$ use $h=2q_0KW/(ge)$. The two inequalities
+in \eqref{aux} suffice with $e=\delta^2,\delta^2/B$ respectively.
+The unrestricted insertion uses \eqref{ordinary} by the row-sum estimate
+\code{LinkRows}{risk\_mean}.
+
+For clarity, let $P_m,P_-$ denote expectation on the rank and count
+vector at sizes $m,m-1$, and let $E_0$ translate the rank up by one.
+With the difference of the $w$ and $u$ insertion weights, the
+comparison \code{SlicePoisson}{moves\_link} gives
+\begin{equation}\label{move}
+ |P_m f-P_- E_0 f|\le a_0\|f\|_\infty+\delta^2 V+(\delta^2/B)Z,
+\end{equation}
+where $V,Z$ bound first differences in rank and in each count.
+For $|P_m f-P_- f|$ only the last two terms are needed.
+Here $a_0\le50000\sqrt\lambda/g$ by \eqref{small}--\eqref{spread}
+and \code{ScaleAlgebra}{link\_bound}. Consequently $a_0\sqrt\mu\le A$.
+
+Remove empty regions and order the rest by increasing means.
+At a suffix starting with mean $\nu$, each remaining mean $x\ge\nu$
+has normalized source and target errors at most $\delta/\sqrt x$ and
+$20000/\sqrt x$ by \code{SliceScale}{score\_scale}. Take common bounds
+$\delta/\sqrt\nu,20000/\sqrt\nu$. For $\delta\sqrt\nu<2$ apply the direct
+Stein estimate. Otherwise take width $\lfloor\delta\sqrt\nu\rfloor$ in
+the discrete smoothing estimate. It lies between $\delta\sqrt\nu/2$
+and $B^k$ and is at most $\delta\sqrt\nu$.
+The resulting one-coordinate loss on unit tests is at most the bracket
+in \eqref{loss} by \code{ResetChannel}{reset\_coordinate}.
+Telescope the replacements, undo the permutation and restore the zeros.
+Taking the supremum over a separate event for each attained rank gives
+\eqref{loss}. The sum and the conditional step are verified in
+\code{ResetProduct}{reset\_conditional}.
+\end{proof}
+
+\section{Allowing one completed triple}
+
+Now assume \eqref{assum}. Use $G_y(z)=\{x:\{x,y,z\}\in H\}$ for distinct
+$y,z$, with empty diagonal, and $G^0=G$. Thus $R=NK$ suffices.
+Take $w_x(S)$ to indicate that at most one triple through $x$ lies in $S+x$.
+For $y\notin S$, $z\in S$ and $x\in G_y(z)$, the triple $\{x,y,z\}$
+uses the only permission. Every other triple through $x$ is then absent
+if $w_x(S+x+y)=1$. Thus \eqref{reset} holds with $v=u$.
+This deterministic assertion is \code{SingleConflict}{triple\_reset}.
+The key distinction in \eqref{aux} is that $g$ uses the larger mean
+$\lambda$ while $W$ uses $\mu$.
+
+\begin{lemma}\label{local}
+Let $L_x$ be the ordinary link graph of $x$ and $C_x$ the number of its
+edges with both endpoints selected under $\Pr_p$. Put $\theta_x=d_xp^2$,
+$P_j(x)=\Pr_p(C_x\le j)$ for $j=0,1$ and $\eta=p+Np^3$. Uniformly in $x$,
+\[
+ P_j(x)=e^{-\theta_x}(1+j\theta_x)(1+O_K(\eta)).
+\]
+For $b_x=\mathbf 1_{\{C_x\le j\}}$ and any deterministic $F$,
+\begin{equation}\label{variance}
+ \Var_p\left(p\sum_{x\in F} b_x\right)
+ \le O_K\left(p(1+\tau)+T\eta\max_x P_j(x)\right)
+ p\sum_{x\in F} P_j(x).
+\end{equation}
+The implicit constants hold for all sufficiently large $N$ along the sequence.
+\end{lemma}
+\begin{proof}
+We first record an avoidance estimate for a graph of bounded degree
+$\Delta$ and $l=O_\Delta(N)$ edges. Expose the conditions of avoiding
+edges one at a time. Given avoidance of all earlier edges, the chance
+that both ends of the next edge are selected lies between
+$p^2(1-p)^{2\Delta}$ and $p^2$. For the upper bound, forcing its endpoints
+can only decrease the probability of avoidance. For the lower bound,
+avoid earlier edges disjoint from the two endpoints and exclude all other
+neighbors of the endpoints. Conditional on avoidance of the disjoint
+edges, the probability of these exclusions is at least their product
+probability, since forcing vertices out can only help avoidance.
+The probability of avoiding disjoint edges alone is at least that of
+avoiding all earlier edges. Multiplying the bounds gives
+\[
+ \Pr(\text{no edge selected})=\exp(-lp^2+O_\Delta(lp^3)).
+\]
+For exactly one selected edge, sum over its identity. For the upper bound
+force the two endpoints and discard all edges touching them. For the
+lower bound exclude all other neighbors and apply the same avoidance
+bound on the graph left over. Only $O_\Delta(1)$ vertices and edges
+are removed. Each term is $p^2e^{-lp^2}(1+O_\Delta(p+lp^3))$.
+Apply this with $L_x$, of maximum degree at most $K$.
+
+For $x\ne y$ put $h_{xy}=|E(L_x)\cap E(L_y)|$. Double counting gives
+$\sum_{y\ne x}h_{xy}\le Kd_x=O_K(N)$. If $h_{xy}p^2>1$,
+use the joint probability bound $P_j(x)$.
+There are only $O_K(\tau)$ such partners per $x$.
+
+For the remaining pairs take the union of the two graphs.
+For $j=0$ its avoidance probability suffices.
+For $j=1$ specify either no selected edge or one selected edge in each
+link. For each compatible specification, force the prescribed endpoints
+and require avoidance of all edges disjoint from them. At most four
+endpoints and $O_K(1)$ incident edges are discarded. The resulting
+upper bound has exponential factor
+$\exp(-\theta_x-\theta_y+h_{xy}p^2+O_K(\eta))$.
+The sum of the endpoint selection weights is at most
+\[
+ (1+\theta_x)(1+\theta_y)+h_{xy}p^2+O_K(Np^3).
+\]
+Indeed, coincident prescribed edges contribute $h_{xy}p^2$ and
+distinct intersecting edges have only $O_K(N)$ ordered choices.
+Disjoint edges contribute at most $d_xd_y p^4$.
+This proves for either $j$ on the remaining pairs
+\[
+ \E_p b_x b_y\le P_j(x)P_j(y)
+       \big(1+O_K(\eta+h_{xy}p^2)\big).
+\]
+Sum the upper covariance errors first over $y$. Use the row sum for
+$h_{xy}$, the exceptional partner count and the diagonal bound
+$\Var b_x\le P_j(x)$. Dividing by the mean gives \eqref{variance},
+with the inequality trivial for $F=\varnothing$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{local},
+\[
+ \mu/T=O(e^{-\alpha\tau}),\quad
+ \lambda/\mu\asymp \tau,\quad g\asymp\tau\mu.
+\]
+In \eqref{variance}, $T\eta=\tau+\tau^2$ and
+$\max_x P_j(x)=O_K((1+\tau)e^{-\alpha\tau})$.
+Thus the variance divided by its mean is polynomially small in $N$,
+uniformly for every nonempty region and for the one-conflict score.
+This also explains why variation in the degrees is harmless.
+
+First consider a subsequence on which $\mu$ is bounded away from zero.
+Take $B=\lceil N^{\alpha a/4}\rceil$, $k$ as in \eqref{grow},
+$D=\lambda/\mu$, and $A=\delta=\rho^{1/5}+\tau^{-1/3}$.
+Then $B^k\ge N$, $D\asymp\tau$, $A\sqrt D\to\infty$, and
+\eqref{small}--\eqref{spread} hold eventually.
+The ordinary errors divided by $m$ are $O(\rho)$ and
+$O_K((1+\tau)\mu/T)$. The second remains polynomially small
+after multiplication by $B$. Also $W=O(T\mu^2)$, with the
+constant allowed to depend on the lower bound on $\mu$.
+As $pT=\tau$, we have
+\[
+ \frac{4(q_0K)^2XW}{g^2}=O(\rho),\qquad
+ \frac{4(q_0K)^2Y_0W}{g^2}=O(\mu/T).
+\]
+The first is $o(\delta^4)$ and the second is $o(\delta^4/B^2)$.
+These estimates verify \eqref{ordinary}--\eqref{aux}. Using
+$F_k=O_k(s^{k-1})$, \eqref{loss} gives the claim for $M$.
+Using $\lambda$ in the second moment instead would introduce an extra
+factor of order $\tau^2$ in the rank estimate.
+
+For an integer shift $h$, \eqref{move} and its ordinary counterpart
+give
+\begin{equation}\label{shift}
+ \TV(\law_m(M+h),\law_m(M))\le a_0|h|+4\delta^2 .
+\end{equation}
+For $h>0$, sum $h$ consecutive translates of a unit test of the rank.
+The rank difference telescopes and has supremum norm at most two.
+Apply the two comparisons to bound the effect of a unit shift of this
+sum. Negative shifts follow by translation.
+Here $a_0=O((\tau\mu)^{-1/2})$, so averaging shifts from $0$ to $q-1$
+proves the residue assertion after applying the product approximation.
+
+For $M-I$ adjoin the complementary region and use the result for $M$.
+In the independent reference experiment, write $Z$ for the sum of
+the Poisson coordinates and $Z'$ for an independent copy.
+Replacing $M-Z$ by $M-Z'$ in the joint law with these coordinates costs
+at most $a_0\sqrt{2\mu}+4\delta^2$ by \eqref{shift} and
+$\E|Z-Z'|\le\sqrt{2\mu}$. Projecting bounds the additional cost of
+restoring the actual marginal of $M-I$. Discard the extra coordinate.
+
+If $\mu\to0$, the central-level first moment bound
+\code{SliceTools}{incoming\_slice} gives $\E_m I\le2048\mu$.
+The all-zero vector then suffices for either label at cost at most
+$2049\mu$, by disjointness. Every subsequence has a further subsequence
+of one of the two types, completing the proof.
+\end{proof}
+
+\section{Three-term progressions in an interval}
+
+Take the triples $\{i,i+d,i+2d\}\subseteq[N]$ with $d\ge1$.
+The independence number is the size of the largest progression-free
+subset of the sample. For a vertex $x$ let
+$u_x=\min(x-1,N-x)$ and give it a side according to the nearer
+endpoint, breaking a tie to the left. Use depth $p^2 u_x$.
+
+\begin{corollary}\label{AP}
+Let $\tau=\log N-\log\log N+\gamma+o(1)$ for fixed real $\gamma$.
+In the uniform sample of size $\lfloor Np\rfloor$, count isolated
+vertices in any fixed disjoint collection of side and depth intervals
+$\{\sigma_i\}\times[l_i,r_i)$, where $0\le l_i<r_i\le\infty$.
+Conditionally on the optimal size $M$, the vector converges in mean
+total variation to independent Poisson variables of means
+\[
+ e^{-\gamma/2}\big(e^{-l_i}-e^{-r_i}\big).
+\]
+The same holds given $M-I$. Jointly with these counts, $M$ modulo any
+positive integer $q=o(\sqrt{\log N})$ is asymptotically independent
+and uniform. In particular
+\[
+ \E_m\left|\Pr_m(I=0\mid M)-\exp(-2e^{-\gamma/2})\right|\longrightarrow0.
+\]
+\end{corollary}
+\begin{proof}
+Each pair has at most three completions. Counting the three possible
+positions of the anchor gives
+\[
+ d_x=\lfloor(x-1)/2\rfloor+\lfloor(N-x)/2\rfloor+u_x
+     =N/2+u_x+O(1).
+\]
+In fact Theorem~\ref{main} applies throughout
+$a\log N\le Np^2\le b\log N$ for fixed $0<a<b$.
+For the rank condition use the random Roth theorem of
+Kohayakawa, {\L}uczak and R\"odl \cite{KLR}. For any fixed positive
+density $\epsilon$ it applies to uniform samples of size at least
+$C_\epsilon\sqrt N$. In the independent sample the size $L$ lies in
+$[T/2,2T]$ with probability tending to one and $T/\sqrt N\to\infty$.
+The failure probability tends to zero uniformly on this range by
+choosing a worst size at each $N$. Conditional on $L$ the sample is
+uniform. Hence $M\le\epsilon L$ except on an event of probability $o(1)$.
+Since $\E_p L^2\le T^2+T$, Cauchy--Schwarz and $M\le L$
+give $\rho\le\epsilon+o(1)$.
+
+At the stated window Lemma~\ref{local} gives the site probability
+$(1+o(1))p e^{-\tau/2}e^{-p^2u_x}$ uniformly. Each depth index occurs
+once per side up to the midpoint, with at most one tie.
+Summing the geometric progression on each indicated interval gives
+\[
+ \mu_i=\frac{e^{-\tau/2}}p
+       \big(e^{-l_i}-e^{-r_i}+o(1)\big),\qquad
+ \frac{e^{-\tau/2}}p\to e^{-\gamma/2}.
+\]
+The omitted tail beyond the midpoint is negligible since $\tau\to\infty$.
+Taking both half-lines gives $\mu\to2e^{-\gamma/2}$.
+Apply Theorem~\ref{main} and couple Poisson means by adding independent
+increments. For the last assertion test the zero event.
+\end{proof}
+
+\subsection{Coincident links}
+
+The exceptional partners in Lemma~\ref{local} occur in natural examples
+even with a sublinear optimum. Fix an integer $l\ge2$, replace each
+integer in $[n]$ by a class of $l$ vertices, and take all triples
+projecting to a three-term progression on three distinct integers.
+Then $N=ln$. Distinct copies of the same integer have identical link
+graphs, with $\Theta(N)$ common edges. Their isolation tests on insertion
+agree exactly. In particular a uniform relative pair estimate would be
+false here.
+
+\begin{corollary}
+In this system put $\sigma=l^2np^2=\log n-\log\log n+\gamma+o(1)$.
+Use the side of the base integer $x$ and the depth
+$l^2p^2\min(x-1,n-x)$. All conclusions of Corollary~\ref{AP} hold
+with this scaling and with counts of individual sampled copies.
+For counts restricted to one specified copy index, the limiting
+intensity on each side is divided by $l$.
+\end{corollary}
+\begin{proof}
+The pair degree is at most $3l$, the vertex degrees are $l^2 d_x$
+with $d_x$ from the interval of length $n$, and $Np^2=\sigma/l$.
+Under independent sampling the occupied classes form an independent
+sample of the base with retention $p'=1-(1-p)^l\sim lp$.
+Every independent set projects to a progression-free set, so $M$ is at
+most $l$ times the optimum on the occupied classes. Since
+$p'\sqrt n\to\infty$, the same application of the random Roth theorem
+gives $\E_p M=o(lnp)$. Theorem~\ref{main} applies.
+
+Writing $u_x=\min(x-1,n-x)$, each copy has probability
+$(1+o(1))p\exp(-\sigma/2-l^2p^2 u_x)$ of being occupied and isolated.
+Summing over all $l$ copies yields the prefactor
+$e^{-\sigma/2}/(lp)\to e^{-\gamma/2}$ on each side.
+Restricting to a single index gives one $l$-th of this mass.
+The product approximation applies simultaneously to disjoint
+regions defined by the side, depth and copy index.
+\end{proof}
+
+\paragraph{Scope of verification.}
+The Lean supplement proves Proposition~\ref{finite}, including the
+conditional event supremum, as well as its specialization
+\code{TripleOptimum}{triple\_optimum}. The proof above uses $m$ for the
+terminal size, whereas the Lean theorem uses $m$ for the predecessor.
+Lemma~\ref{local}, the asymptotic deductions and Corollary~\ref{AP}
+are paper arguments. This draft was developed with AI assistance
+and awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{bridge}
+\emph{Random grids and hypergraph restrictions}.
+\href{\repo/blob/main/reports/bridges.md}{Discrete comparison},
+\href{\repo/blob/main/reports/fixed-optimum.md}{finite sample bounds}
+and \href{\repo/blob/main/reports/triple-optimum.md}{two-score supplement}.
+Research repository, including Lean proofs.
+\bibitem{KLR}
+Y. Kohayakawa, T. {\L}uczak and V. R\"odl,
+\href{https://users.ime.usp.br/~yoshi/MSs/ap3/ap3.pdf}{Arithmetic progressions
+of length three in subsets of a random set}.
+\end{thebibliography}
+\end{document}

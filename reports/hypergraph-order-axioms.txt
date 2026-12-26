@@ -1,0 +1,5 @@
+'Conditioning.Bridges.h_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.nonemptyList_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.nonemptyList_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.h_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.h_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
