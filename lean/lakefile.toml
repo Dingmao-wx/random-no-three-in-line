@@ -75,3 +75,9 @@ name = "TotientScale"
 
 [[lean_lib]]
 name = "TotientConstant"
+
+[[lean_lib]]
+name = "TotientMesh"
+
+[[lean_lib]]
+name = "EdgeResidues"

@@ -57,6 +57,6 @@ $$
 e^{-E} n^{-Ac^2}\le w_{(0,b)}\le e^E n^{-Ac^2}.
 $$
 
-For fixed positive c, **edge_exponent** proves $\log w_{(0,b_n)}/\log n\to-Ac^2$ for every sequence of valid heights. The Lean theorem indexes board sides by $n+1$ so that a point exists at the initial index. The unconditional site probability is $p w_x$. These inequalities alone do not identify the limiting multiplier in the boundary layer or the asymptotic mean across the board. The spatial residue sum and the opposite-ray contribution at positive distance from the edge still need finer estimates.
+For fixed positive c, **edge_exponent** proves $\log w_{(0,b_n)}/\log n\to-Ac^2$ for every sequence of valid heights. The Lean theorem indexes board sides by $n+1$ so that a point exists at the initial index. The unconditional site probability is $p w_x$. The [uniform spatial profile](edge-residues.md) evaluates the same-ray correction. The opposite-ray contribution at positive distance from the edge and the limiting multiplier for the isolation probability require further analysis.
 
 [Scale audit](totient-scale-axioms.txt) · [Constant audit](totient-constant-axioms.txt) · [Scale checks](../lean/CheckTotientScale.lean) · [Constant checks](../lean/CheckTotientConstant.lean)

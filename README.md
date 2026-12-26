@@ -287,6 +287,19 @@ lake env lean CheckTotientScale.lean
 lake env lean CheckTotientConstant.lean
 ```
 
+### A uniform spatial profile for same-ray pairs
+
+[Theorem and proof](reports/edge-residues.md) · [Weighted arrays](lean/TotientMesh.lean) · [Grid application](lean/EdgeResidues.lean)
+
+The normalized same-ray count, after subtracting the logarithmic main term, converges uniformly on the whole board to a continuous function of the two scaled coordinates. On the left edge this gives the integral D(y) in the boundary paper. The proof includes a general totient-weighted limit theorem for arrays with moving discontinuities.
+
+```sh
+cd lean
+lake build TotientMesh EdgeResidues
+lake env lean CheckTotientMesh.lean
+lake env lean CheckEdgeResidues.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
