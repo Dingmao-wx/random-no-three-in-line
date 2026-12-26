@@ -1,0 +1,7 @@
+'Conditioning.Square.lastCDF_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.coord_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.lastCDF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.before_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.next_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.last_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.nested_after_window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,6 +10,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Fixed sample size.** A [deletion argument for general hypergraphs](reports/fixed-critical.md) transfers count distributions to uniform samples. For the square grid this gives the critical mean, zero-count probability and Poisson convergence in total variation at the exact sample size $\lfloor d_n n\rfloor$. It also applies to moving regions with a convergent Bernoulli mean in that window.
 
+**Last occurrence.** The [uniform-order proof](reports/last-isolate.md) derives the limiting distribution of the last sample size with an isolate. From any fixed position in the critical window onward, the isolate sets are nested decreasingly with probability tending to one.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -432,6 +434,28 @@ lake env lean CheckGridBracket.lean
 lake env lean CheckFixedCritical.lean
 lake env lean CheckFixedRegions.lean
 lake env lean --trust=0 PrintFixedCritical.lean
+```
+
+### Last occurrence in a random ordering
+
+[Proof and scope](reports/last-isolate.md) · [General path bound](lean/LastVisit.lean) · [Nesting](lean/NestedIsolates.lean) · [Grid CDF](lean/LastIsolate.lean) · [Printed definitions and theorems](reports/last-isolate-statements.txt)
+
+A rank permutation determines the full path of samples. The exact probability of an isolated arrival is the expected isolate count divided by the current sample size. Summing these probabilities controls the difference between a zero count at a given time and the absence of isolates at all later times.
+
+```sh
+cd lean
+lake build UniformOrder BirthRate LastVisit LateBirth NestedIsolates
+lake build WindowTime LastTail FutureIsolates LastIsolate
+lake env lean CheckUniformOrder.lean
+lake env lean CheckBirthRate.lean
+lake env lean CheckLastVisit.lean
+lake env lean CheckLateBirth.lean
+lake env lean CheckNestedIsolates.lean
+lake env lean CheckWindowTime.lean
+lake env lean CheckLastTail.lean
+lake env lean CheckFutureIsolates.lean
+lake env lean CheckLastIsolate.lean
+lake env lean --trust=0 PrintLastIsolate.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

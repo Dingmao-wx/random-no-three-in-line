@@ -1,0 +1,8 @@
+'Conditioning.Square.time_square_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.time_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.time_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.time_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.coord_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.sample_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.scaled_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.sample_later' depends on axioms: [propext, Classical.choice, Quot.sound]

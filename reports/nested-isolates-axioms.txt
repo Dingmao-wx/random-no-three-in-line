@@ -1,0 +1,3 @@
+'Conditioning.Arrival.birth_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.nested_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -207,3 +207,30 @@ name = "FixedCritical"
 
 [[lean_lib]]
 name = "FixedRegions"
+
+[[lean_lib]]
+name = "UniformOrder"
+
+[[lean_lib]]
+name = "BirthRate"
+
+[[lean_lib]]
+name = "LastVisit"
+
+[[lean_lib]]
+name = "LateBirth"
+
+[[lean_lib]]
+name = "NestedIsolates"
+
+[[lean_lib]]
+name = "WindowTime"
+
+[[lean_lib]]
+name = "LastTail"
+
+[[lean_lib]]
+name = "FutureIsolates"
+
+[[lean_lib]]
+name = "LastIsolate"

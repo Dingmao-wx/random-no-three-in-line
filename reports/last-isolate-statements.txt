@@ -1,0 +1,96 @@
+@[reducible] def Conditioning.Arrival.Ranking.{u_2} : (α : Type u_2) → [inst : Fintype α] → Type (max 0 u_2) :=
+fun α [Fintype α] => α ≃ Fin (Fintype.card α)
+def Conditioning.Arrival.firstSet.{u_1} : {α : Type u_1} → [inst : Fintype α] → Ranking α → ℕ → Finset α :=
+fun {α} [Fintype α] σ j => {x | ↑(σ x) < j}
+def Conditioning.Arrival.expect.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst_1 : DecidableEq α] → (Ranking α → ℝ) → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] f => (∑ σ, f σ) / ↑(Fintype.card (Ranking α))
+def Conditioning.iso.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α :=
+fun {α} [DecidableEq α] H s => s \ core H s
+def Conditioning.Arrival.score.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst_1 : DecidableEq α] → Finset (Finset α) → Ranking α → ℕ → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H σ m i => ∑ x ∈ iso H (firstSet σ m), if ↑(σ x) = i then 1 else 0
+def Conditioning.Arrival.birth.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst_1 : DecidableEq α] → Finset (Finset α) → Ranking α → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H σ i => score H σ (i + 1) i
+def Conditioning.Arrival.rate.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → Finset (Finset α) → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H m => (Slices.slice Finset.univ m fun s => ↑(iso H s).card) / ↑m
+def Conditioning.Arrival.future.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → Finset (Finset α) → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H j => ∑ i ∈ Finset.Ico j (Fintype.card α), Arrival.rate H (i + 1)
+def Conditioning.Arrival.lastVisit.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst_1 : DecidableEq α] → Finset (Finset α) → Ranking α → ℕ :=
+fun {α} [Fintype α] [DecidableEq α] H σ =>
+  {k ∈ Finset.range (Fintype.card α + 1) | (iso H (firstSet σ k)).Nonempty}.sup id
+def Conditioning.Arrival.before.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → Finset (Finset α) → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H j => expect fun σ => if lastVisit H σ < j then 1 else 0
+def Conditioning.Arrival.NestedFrom.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst_1 : DecidableEq α] → Finset (Finset α) → Ranking α → ℕ → Prop :=
+fun {α} [Fintype α] [DecidableEq α] H σ j => ∀ (a b : ℕ), j ≤ a → a ≤ b → iso H (firstSet σ b) ⊆ iso H (firstSet σ a)
+def Alternative.failure.{u, v} : {f : Type u → Type v} → [self : Alternative f] → {α : Type u} → f α :=
+fun f [self : Alternative f] => self.2
+def Conditioning.Arrival.failure.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → Finset (Finset α) → ℕ → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] H j => expect fun σ => if NestedFrom H σ j then 0 else 1
+Conditioning.Arrival.prefix_average.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {j : ℕ} (hj : j ≤ Fintype.card α)
+  (f : Finset α → ℝ) : (expect fun σ => f (firstSet σ j)) = Slices.slice Finset.univ j f
+Conditioning.Arrival.score_exchange.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {i j m : ℕ} (H : Finset (Finset α))
+  (hi : i < m) (hj : j < m) (hm : m ≤ Fintype.card α) : (expect fun σ => score H σ m i) = expect fun σ => score H σ m j
+Conditioning.Arrival.birth_rate.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {i : ℕ} (H : Finset (Finset α))
+  (hi : i < Fintype.card α) : (expect fun σ => birth H σ i) = Arrival.rate H (i + 1)
+Conditioning.Arrival.rate_anti.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {i j : ℕ} (H : Finset (Finset α))
+  (hi : 0 < i) (hij : i ≤ j) (hj : j ≤ Fintype.card α) : Arrival.rate H j ≤ Arrival.rate H i
+Conditioning.Arrival.visit_gap.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {j : ℕ} (H : Finset (Finset α))
+  (hj : 0 < j) (hN : j ≤ Fintype.card α) : levelProb H Finset.univ j 0 - before H j ≤ future H j
+Conditioning.Arrival.future_bound.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {j m : ℕ} (H : Finset (Finset α))
+  {k : ℕ} (hj : 0 < j) (hm : j ≤ m) (hk : m ≤ k) (hN : k ≤ Fintype.card α) :
+  future H j ≤ ↑(m - j) * Arrival.rate H j + ↑k * Arrival.rate H m + ↑(Fintype.card α) * Arrival.rate H k
+Conditioning.Arrival.late_rate.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {m : ℕ} (H : Finset (Finset α)) {p : ℝ}
+  (hp : 0 ≤ p) (hu : p ≤ 1) (ht : 4 ≤ ↑(Fintype.card α) * p) (hm : 2 * (↑(Fintype.card α) * p) ≤ ↑m)
+  (hN : m ≤ Fintype.card α) :
+  Arrival.rate H m * (↑(Fintype.card α) * p) ≤ 2 * Decouple.avg p Finset.univ fun s => ↑(iso H s).card
+Conditioning.Arrival.failure_bound.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (H : Finset (Finset α)) (j : ℕ) :
+  0 ≤ Arrival.failure H j ∧ Arrival.failure H j ≤ future H j
+'Conditioning.Arrival.birth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.visit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Arrival.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.sample : (ℕ → ℝ) → ℕ → ℕ :=
+fun d n => ⌊d n * ↑n⌋₊
+def Conditioning.Square.criticalC : ℝ :=
+√(1 / (6 / Real.pi ^ 2))
+def Conditioning.Square.windowCoord : ℕ → ℝ → ℝ :=
+fun n d =>
+  6 / Real.pi ^ 2 * d ^ 2 * Real.log ↑n - Real.log ↑n + Real.log (Real.log ↑n) + Real.log (Real.log (Real.log ↑n))
+def Conditioning.Square.timeParam : ℝ → ℕ → ℝ :=
+fun v n => √(timeSquare v n)
+def Conditioning.Square.timeSquare : ℝ → ℕ → ℝ :=
+fun v n =>
+  (v + Real.log ↑n - Real.log (Real.log ↑n) - Real.log (Real.log (Real.log ↑n))) / (6 / Real.pi ^ 2 * Real.log ↑n)
+def Conditioning.Square.lateCut : ℕ → ℕ :=
+fun n => sample (fun x => 5 * criticalC) n
+def Conditioning.Square.lastCDF : ℕ → ℝ → ℝ :=
+fun n v => expect fun σ => if windowCoord n (↑(lastVisit (triples n) σ) / ↑n) ≤ v then 1 else 0
+Conditioning.Square.late_bound {n : ℕ} (hn : 0 < n) (ht : 4 ≤ 2 * criticalC * ↑n)
+  (hm : 4 * criticalC * ↑n ≤ ↑(lateCut n)) (hN : lateCut n ≤ Fintype.card (Point n)) (hu : 2 * criticalC / ↑n ≤ 1 / 2) :
+  ↑(Fintype.card (Point n)) * Arrival.rate (triples n) (lateCut n) ≤ 2 * scaleBound (2 * criticalC) / ↑n ^ 2
+Conditioning.Square.future_zero {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => future (triples n) (sample d n)) Filter.atTop (nhds 0)
+Conditioning.Square.last_before_limit {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => before (triples n) (sample d n)) Filter.atTop
+    (nhds (Real.exp (-(edgeK criticalC * Real.exp (-v)))))
+Conditioning.Square.lastCDF_count (n : ℕ) (v : ℝ) :
+  lastCDF n v = ↑{σ | windowCoord n (↑(lastVisit (triples n) σ) / ↑n) ≤ v}.card / ↑(Fintype.card (Ranking (Point n)))
+Conditioning.Square.lastCDF_eq (v : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, lastCDF n v = before (triples n) (sample (timeParam v) n + 1)
+Conditioning.Square.last_isolate (v : ℝ) :
+  Filter.Tendsto (fun n => lastCDF n v) Filter.atTop (nhds (Real.exp (-(edgeK criticalC * Real.exp (-v)))))
+Conditioning.Square.nested_after_window {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => Arrival.failure (triples n) (sample d n)) Filter.atTop (nhds 0)
+'Conditioning.Square.future_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.last_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.nested_after_window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Conditioning.Square.late_cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.late_cut_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.double_critical_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.late_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.late_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

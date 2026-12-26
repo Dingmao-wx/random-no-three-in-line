@@ -70,7 +70,7 @@ For positive feasible parameters each site's conditional isolation probability g
 
 ## Scope and checks
 
-The proof concerns a count observed at a single sample size. It leaves the last occurrence along a random ordering, joint spatial convergence, conditioning on the optimum and the full fixed-size asymptotics outside the critical window for separate verification. A zero count at one time allows later isolates to appear.
+The proof concerns a count observed at a single sample size. A zero count at one time allows later isolates to appear. The [uniform-order argument](last-isolate.md) controls this possibility and proves the last-occurrence theorem. Joint spatial convergence, conditioning on the optimum and full fixed-size asymptotics outside the critical window require separate verification.
 
 Lean 4.19.0 compiled the seven modules with cached dependencies. The [statement printer](../lean/PrintFixedCritical.lean) ran with `--trust=0`. The 52 theorem checks use only propext, Classical.choice and Quot.sound or subsets thereof. A fresh dependency installation was not tested. See the [verification commands](../README.md#deletion-inequalities-and-fixed-size-sampling).
 
