@@ -314,6 +314,21 @@ lake env lean CheckSlopeLimit.lean
 lake env lean CheckSlopePairs.lean
 ```
 
+### Isolation probabilities in the boundary layer
+
+[Local limit and proof](reports/edge-probability.md) · [Probability theorems](lean/EdgeProbability.lean) · [Integral constant](lean/EdgeConstant.lean)
+
+For Bernoulli sampling at $p=c_n/n$, Lean verifies the first assertion of Proposition `prop:profile` in the [boundary draft](manuscripts/boundary/boundary.tex). It also proves that the integral defining $K(c)$ is positive and continuous for $c>0$. The full-grid mean asymptotic requires an additional spatial summation argument.
+
+```sh
+cd lean
+lake build FixedRays RayCorrection EdgeProbability EdgeConstant
+lake env lean CheckFixedRays.lean
+lake env lean CheckRayCorrection.lean
+lake env lean CheckEdgeProbability.lean
+lake env lean CheckEdgeConstant.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

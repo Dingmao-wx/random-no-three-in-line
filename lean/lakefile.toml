@@ -90,3 +90,15 @@ name = "SlopeLimit"
 
 [[lean_lib]]
 name = "SlopePairs"
+
+[[lean_lib]]
+name = "FixedRays"
+
+[[lean_lib]]
+name = "RayCorrection"
+
+[[lean_lib]]
+name = "EdgeProbability"
+
+[[lean_lib]]
+name = "EdgeConstant"

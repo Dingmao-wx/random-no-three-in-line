@@ -57,6 +57,6 @@ The absolute error from replacing the middle sum by $(\varphi(u)/u)\log K$ is at
 
 [SlopeLimit](../lean/SlopeLimit.lean) proves $a/n\to0$, $a(1+L)/n\to0$, $\log a/L\to1$ and $K/(L\ell)\to y/t$. In particular $\log K/\ell\to1$. Since $A/n\to1$ and $B/n\to1-y$, both slope orientations eventually satisfy the finite bound. Dividing by $n^2$ gives limits $\alpha t(1-y)$ and $\alpha ty$, respectively. The horizontal term vanishes and the vertical term tends to $y(1-y)$.
 
-This is a deterministic degree limit. The proof does not yet evaluate the summed logarithmic remainder of the Bernoulli line factors or justify the spatial summation for the mean. It uses positive finite scaled depth and an interior tangential limit. It gives no uniform bound for integration over a growing range of depths.
+The [local probability proof](edge-probability.md) combines this deterministic degree limit with the summed logarithmic remainder of the Bernoulli line factors. The degree argument uses positive finite scaled depth and an interior tangential limit. A separate estimate is needed to integrate over a growing range of depths.
 
 [Sum checks](../lean/CheckSlopeSum.lean) · [Sum axioms](slope-sum-axioms.txt) · [Limit checks](../lean/CheckSlopeLimit.lean) · [Limit axioms](slope-limit-axioms.txt) · [Pair checks](../lean/CheckSlopePairs.lean) · [Pair axioms](slope-pairs-axioms.txt)
