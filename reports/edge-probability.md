@@ -52,7 +52,7 @@ $$
 K(c)=\frac4{Ac}\int_0^1 H_c(y)\,dy.
 $$
 
-The [boundary band calculation](boundary-band.md) integrates this limit on fixed rectangles, includes corner overlaps exactly, and gives a uniform lower bound for the second assertion of **prop:profile**. The upper bound still requires control at large scaled depths. The Poisson process limit and the transfer of this asymptotic to fixed-size sampling are separate questions.
+The [boundary band calculation](boundary-band.md) integrates this limit on fixed rectangles and includes corner overlaps exactly. The [full-grid proof](grid-mean.md) controls large scaled depths and completes the second assertion of **prop:profile**. The Poisson process limit and the transfer of this asymptotic to fixed-size sampling are separate questions.
 
 ## Reproducibility
 

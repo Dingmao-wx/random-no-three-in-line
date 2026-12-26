@@ -114,3 +114,18 @@ name = "BoundaryBand"
 
 [[lean_lib]]
 name = "BandUniform"
+
+[[lean_lib]]
+name = "SlopeLower"
+
+[[lean_lib]]
+name = "DepthDecay"
+
+[[lean_lib]]
+name = "TailRows"
+
+[[lean_lib]]
+name = "GridMean"
+
+[[lean_lib]]
+name = "IsolateWindow"

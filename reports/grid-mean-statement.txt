@@ -1,0 +1,102 @@
+@[reducible] def RandomGrid.Point : ℕ → Type :=
+fun n => Fin n × Fin n
+def RandomGrid.det : {n : ℕ} → Point n → Point n → Point n → ℤ :=
+fun {n} x y z => (↑↑y.1 - ↑↑x.1) * (↑↑z.2 - ↑↑x.2) - (↑↑y.2 - ↑↑x.2) * (↑↑z.1 - ↑↑x.1)
+def RandomGrid.Legal : {n : ℕ} → Finset (Point n) → Prop :=
+fun {n} S => ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → y ≠ z → x ≠ z → det x y z ≠ 0
+def Conditioning.Square.triples : (n : ℕ) → Finset (Finset (Point n)) :=
+fun n => {f ∈ Finset.powersetCard 3 Finset.univ | ¬RandomGrid.Legal f}
+def Conditioning.core.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α :=
+fun {α} [DecidableEq α] H s => {x ∈ s | ∃ e ∈ H, e ⊆ s ∧ x ∈ e}
+def Conditioning.iso.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α :=
+fun {α} [DecidableEq α] H s => s \ core H s
+def Conditioning.bernWeight.{u_1} : {α : Type u_1} → Finset α → ℝ → Finset α → ℝ :=
+fun {α} v p a => p ^ a.card * (1 - p) ^ (v.card - a.card)
+def Conditioning.Square.edgeK : ℝ → ℝ :=
+fun c => 4 / (6 / Real.pi ^ 2 * c) * ∫ (y : ℝ) in 0 ..1, edgeH c y
+def Conditioning.Square.edgeH : ℝ → ℝ → ℝ :=
+fun c y => Real.exp (-c ^ 2 * (edgeD y + y * (1 - y)) + raySeries c 0 y)
+@[reducible] def Conditioning.Square.Ray : Type :=
+{ v // IsCoprime v.1 v.2 ∧ (0 < v.1 ∨ v.1 = 0 ∧ 0 < v.2) }
+def Conditioning.Square.raySeries : ℝ → ℝ → ℝ → ℝ :=
+fun c s t => ∑' (v : Ray), remLog (c * chord s t v)
+def Conditioning.Square.chord : ℝ → ℝ → Ray → ℝ :=
+fun s t v => spanTo s t (-(↑v).1) (-(↑v).2) + spanTo s t (↑v).1 (↑v).2
+def Conditioning.Square.spanTo : ℝ → ℝ → ℤ → ℤ → ℝ :=
+fun s t a b => min (capacity s a) (capacity t b)
+def Conditioning.Square.capacity : ℝ → ℤ → ℝ :=
+fun s d => if 0 < d then (1 - s) / ↑d.natAbs else if d < 0 then s / ↑d.natAbs else 1
+def Conditioning.Square.remLog : ℝ → ℝ :=
+fun t => Real.log (1 + t) - t + t ^ 2 / 2
+def Conditioning.Square.edgeD : ℝ → ℝ :=
+fun y =>
+  phiConstant - 1 +
+    6 / Real.pi ^ 2 *
+      ∫ (s : ℝ) in Set.Ioc 0 1, s * ((1 + ↑⌊1 / s⌋₊) * (1 + ↑⌊y / s⌋₊ + ↑⌊(1 - y) / s⌋₊) - 1 - (1 / s) ^ 2)
+def Conditioning.Square.phiConstant : ℝ :=
+∑' (d : ℕ), muWeight d * (Real.eulerMascheroniConstant - Real.log ↑d)
+def Conditioning.Square.muWeight : ℕ → ℝ :=
+fun d => ↑(ArithmeticFunction.moebius d) / ↑d ^ 2
+def Conditioning.Square.rowCost : ℝ → ℝ → ℝ :=
+fun c C => scaleBound C * (decayCost c + 2)
+def Conditioning.Square.decayCost : ℝ → ℝ :=
+fun c => 24 * (192 / c ^ 2) ^ 4
+def Conditioning.Square.scaleBound : ℝ → ℝ :=
+fun C => Real.exp (12 * C ^ 3 + 3 * C ^ 2)
+structure Conditioning.Square.DeepGrid (n : ℕ) : Prop
+number of parameters: 1
+fields:
+  Conditioning.Square.DeepGrid.size : 3 ≤ n
+  Conditioning.Square.DeepGrid.large : 16 ≤ Real.log ↑n
+  Conditioning.Square.DeepGrid.iter : 2048 ≤ iterLog n
+  Conditioning.Square.DeepGrid.slow : iterLog n ≤ Real.log ↑n / 4
+  Conditioning.Square.DeepGrid.slower : Real.log (iterLog n) ≤ iterLog n / 16
+constructor:
+  Conditioning.Square.DeepGrid.mk {n : ℕ} (size : 3 ≤ n) (large : 16 ≤ Real.log ↑n) (iter : 2048 ≤ iterLog n)
+    (slow : iterLog n ≤ Real.log ↑n / 4) (slower : Real.log (iterLog n) ≤ iterLog n / 16) : DeepGrid n
+def Conditioning.Square.iterLog : ℕ → ℝ :=
+fun n => Real.log (Real.log ↑n)
+def Conditioning.Square.widthScale : ℕ → ℝ :=
+fun n => Real.log ↑n * Real.log (Real.log ↑n)
+def Conditioning.Square.normalStep : ℕ → ℝ :=
+fun n => widthScale n / ↑n
+def Conditioning.Square.depthScale : ℕ → ℕ → ℝ :=
+fun n a => ↑a * widthScale n / ↑n
+def Conditioning.Square.boundaryBand : (n : ℕ) → ℝ → Finset (Point n) :=
+fun n T => {x | 0 < Square.multiplicity T x}
+Conditioning.Square.mem_band {n : ℕ} (x : Point n) (T : ℝ) :
+  x ∈ boundaryBand n T ↔
+    depthScale n ↑x.1 < T ∨ depthScale n ↑x.2 < T ∨ depthScale n ↑x.1.rev < T ∨ depthScale n ↑x.2.rev < T
+def Conditioning.Square.meanScale : ℕ → ℝ → ℝ :=
+fun n d => ↑n ^ (1 - 6 / Real.pi ^ 2 * d ^ 2) / widthScale n
+def Conditioning.Square.regionMean : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} R p => ∑ S ∈ Finset.univ.powerset, ↑(R ∩ iso (triples n) S).card * bernWeight Finset.univ p S
+Conditioning.Square.tail_estimate {n : ℕ} {T c d C : ℝ} (hg : DeepGrid n) (hw : normalStep n ≤ 1) (hT : 1 ≤ T)
+  (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) :
+  regionMean (boundaryBand n T)ᶜ (d / ↑n) / meanScale n d ≤ 24 * C * rowCost c C / T
+Conditioning.Square.bernoulli_isolate_mean {c ε : ℝ} (hc : 0 < c) (C : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      |(∑ S ∈ Finset.univ.powerset, ↑(iso (triples n) S).card * bernWeight Finset.univ (d / ↑n) S) /
+              (edgeK d * (↑n ^ (1 - 6 / Real.pi ^ 2 * d ^ 2) / (Real.log ↑n * Real.log (Real.log ↑n)))) -
+            1| <
+        ε
+'Conditioning.Square.bernoulli_isolate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.criticalC : ℝ :=
+√(1 / (6 / Real.pi ^ 2))
+def Conditioning.Square.windowCoord : ℕ → ℝ → ℝ :=
+fun n d =>
+  6 / Real.pi ^ 2 * d ^ 2 * Real.log ↑n - Real.log ↑n + Real.log (Real.log ↑n) + Real.log (Real.log (Real.log ↑n))
+def Conditioning.Square.gridExpectation : ℕ → ℝ → ℝ :=
+fun n d => regionMean Finset.univ (d / ↑n)
+def Conditioning.Square.voidMass : ℕ → ℝ → ℝ :=
+fun n p => ∑ S ∈ {S ∈ Finset.univ.powerset | iso (triples n) S = ∅}, bernWeight Finset.univ p S
+Conditioning.Square.critical_mean {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => gridExpectation n (d n)) Filter.atTop (nhds (edgeK criticalC * Real.exp (-v)))
+Conditioning.Square.bernoulli_extinction {d : ℕ → ℝ} {c C : ℝ} (hc : 0 < c)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, d n ∈ Set.Icc c C)
+  (hz : Filter.Tendsto (fun n => meanScale n (d n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => Square.voidMass n (d n / ↑n)) Filter.atTop (nhds 1)
+'Conditioning.Square.critical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.bernoulli_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]

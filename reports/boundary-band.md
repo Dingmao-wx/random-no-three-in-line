@@ -1,6 +1,6 @@
 # From a local isolation law to a four-sided boundary band
 
-The [boundary manuscript](../manuscripts/boundary/boundary.tex) predicts a full-grid mean $K(c)\Lambda_n(c)$ for the number of retained sites in no retained collinear triple. The results below establish the entire contribution from each fixed scaled band, the corresponding lower bound on the full mean, and an equivalence isolating the remaining tail estimate. They concern independent retention with probability $p=c/n$.
+The [boundary manuscript](../manuscripts/boundary/boundary.tex) gives the leading term $K(c)\Lambda_n(c)$ for the expected number of retained sites in no retained collinear triple. The results below establish the contribution from each fixed scaled band, a lower bound on the full mean, and a criterion used in the [full-grid proof](grid-mean.md). They concern independent retention with probability $p=c/n$.
 
 ## Normalization and statements
 
@@ -49,7 +49,7 @@ $$
 3. **Account for corners exactly.** In [BoundaryBand](../lean/BoundaryBand.lean), let $m_T(x)$ count the sides whose strips contain $x$. A site in the union contributes $p w_x/m_T(x)$ to each such side. The determinant and all punctured line cardinalities are invariant under a quarter turn, so the four allocations sum to four times the left allocation. This finite identity is **band_allocation**. At any fixed interior pair $0<t<T$, $0<y<1$, the three other scaled distances diverge. The multiplicity is eventually one by **single_side**. The same dominating bound works for the allocated weights.
 4. **Uniformity and exhaustion.** Compactness yields a convergent subsequence of any proposed counterexample parameters. Continuity and positivity of $K$ then give the uniform band formula. Taking $T$ large after fixing a limit parameter, and using nonnegativity of the complement, gives the full-grid lower bound.
 
-## Remaining analytic estimate
+## Tail criterion
 
 For $0<a\le b$, [mean_iff_tail](../lean/BandUniform.lean) proves that the full mean asymptotic uniformly on $[a,b]$ is equivalent to
 
@@ -59,7 +59,7 @@ $$
 \frac{\mathbb E_{c/n} I(B_n(T)^c)}{K(c)\Lambda_n(c)}<\varepsilon .
 $$
 
-The cutoff must be independent of both $n$ and $c$. Fixed-depth convergence alone cannot rule out mass moving to increasing depths. The manuscript uses a lower bound for $B_x$ away from the sides to control that contribution. This estimate has yet to be combined with the spatial sum in Lean. The fixed-size model and the Poisson process limit are outside these four modules.
+The cutoff must be independent of both $n$ and $c$. Fixed-depth convergence alone cannot rule out mass moving to increasing depths. The [full-grid argument](grid-mean.md) supplies this control by bounding row sums and telescoping over the depths. The fixed-size model and the Poisson process limit are outside these four modules.
 
 ## Checks
 

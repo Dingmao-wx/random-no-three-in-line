@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Verified result.** The [uniform Bernoulli isolation mean](reports/grid-mean.md) now has a Lean proof from the finite sample space, including the leading constant and a bound on the mass outside the boundary layer. See the [printed statements](reports/grid-mean-statement.txt) for the critical mean and extinction results as well.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -318,7 +320,7 @@ lake env lean CheckSlopePairs.lean
 
 [Local limit and proof](reports/edge-probability.md) · [Probability theorems](lean/EdgeProbability.lean) · [Integral constant](lean/EdgeConstant.lean)
 
-For Bernoulli sampling at $p=c_n/n$, Lean verifies the first assertion of Proposition `prop:profile` in the [boundary draft](manuscripts/boundary/boundary.tex). It also proves that the integral defining $K(c)$ is positive and continuous for $c>0$. The full-grid mean asymptotic requires an additional spatial summation argument.
+For Bernoulli sampling at $p=c_n/n$, Lean verifies the first assertion of Proposition `prop:profile` in the [boundary draft](manuscripts/boundary/boundary.tex). It also proves that the integral defining $K(c)$ is positive and continuous for $c>0$. The next two sections cover spatial summation.
 
 ```sh
 cd lean
@@ -333,7 +335,7 @@ lake env lean CheckEdgeConstant.lean
 
 [Proof and remaining estimate](reports/boundary-band.md) · [Four-side allocation](lean/BoundaryBand.lean) · [Uniform limits](lean/BandUniform.lean)
 
-For fixed scaled depth $T$, the union of all four boundary strips contributes a fraction $1-\exp(-6c^2T/\pi^2)$ of the predicted mean in the limit. Lean verifies this uniformly over compact positive parameter ranges, together with the sharp lower bound for the whole grid. The remaining upper estimate concerns the mass outside the band.
+For fixed scaled depth $T$, the union of all four boundary strips contributes a fraction $1-\exp(-6c^2T/\pi^2)$ of the predicted mean in the limit. Lean verifies this uniformly over compact positive parameter ranges, together with the sharp lower bound for the whole grid.
 
 ```sh
 cd lean
@@ -342,6 +344,23 @@ lake env lean CheckStripMesh.lean
 lake env lean CheckStripMass.lean
 lake env lean CheckBoundaryBand.lean
 lake env lean CheckBandUniform.lean
+```
+
+### Uniform Bernoulli mean and extinction
+
+[Proof and scope](reports/grid-mean.md) · [Full-grid theorem](lean/GridMean.lean) · [Critical window](lean/IsolateWindow.lean) · [Printed definitions and theorems](reports/grid-mean-statement.txt)
+
+Under independent retention at $c/n$, the expected number of isolated sites is asymptotic to $K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ uniformly on compact positive parameter intervals. The proof controls corner contributions row by row. It also gives the critical-window expectation and extinction when the mean scale vanishes. The fixed-size analogue and the critical Poisson distribution are outside this verification.
+
+```sh
+cd lean
+lake build SlopeLower DepthDecay TailRows GridMean IsolateWindow
+lake env lean CheckSlopeLower.lean
+lake env lean CheckDepthDecay.lean
+lake env lean CheckTailRows.lean
+lake env lean CheckGridMean.lean
+lake env lean CheckIsolateWindow.lean
+lake env lean --trust=0 PrintGridMean.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem
