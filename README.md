@@ -202,6 +202,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckTruncation.lean
 ```
 
+### Uniform limit under an ordinary exponential tail
+
+[Theorem and parameter choices](reports/exponential-tail.md) · [Lean proofs](lean/ExponentialTail.lean) · [Test and queries](lean/CheckExponentialTail.lean) · [Axiom report](reports/exponential-tail-axioms.txt)
+
+`centered_limit` derives uniform relative Poisson probabilities and convergence of the conditional core law at the integer mean. Its inputs include ordinary Bernoulli deviation tails and scalar growth conditions. The note checks the manuscript's logarithmic scales on paper and distinguishes the remaining grid and sampling questions.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss Partition BinomialWindow GoodCore Truncation ExponentialTail
+lake env lean CheckExponentialTail.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

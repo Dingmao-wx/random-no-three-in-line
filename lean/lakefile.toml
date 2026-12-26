@@ -48,3 +48,6 @@ name = "GoodCore"
 
 [[lean_lib]]
 name = "Truncation"
+
+[[lean_lib]]
+name = "ExponentialTail"

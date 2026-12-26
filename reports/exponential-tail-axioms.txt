@@ -1,0 +1,8 @@
+'Conditioning.far_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.far_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.mid_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.TailWindow.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.TailWindow.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.centered_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.centered_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
