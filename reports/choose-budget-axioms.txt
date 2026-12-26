@@ -1,0 +1,2 @@
+'Conditioning.Bridges.choose_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.choose_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]

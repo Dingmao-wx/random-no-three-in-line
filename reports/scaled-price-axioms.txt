@@ -1,0 +1,5 @@
+'Conditioning.Bridges.local_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.factor_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.unit_loss_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.wide_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]

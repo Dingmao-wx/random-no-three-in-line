@@ -20,7 +20,7 @@ Research drafts for independent review. The collection studies random samples of
 
 **Given the exact optimum.** A [second argument](reports/scores.md) proves convergence in mean conditional total variation under Bernoulli sampling. It allows arbitrary disjoint regions with no comparability assumption, including growing lists under the stated rate condition. The [Lean theorem](lean/ConditionalOptimum.lean) combines a [general insertion criterion](lean/RankLoss.lean) with a fixed cutoff on line lengths. The fixed-size version in the boundary draft is outside this verification.
 
-**Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A [discrete proof](reports/fixed-optimum.md) gives a [Lean-verified finite conditional error bound](lean/FixedOptimum.lean) at the exact sample size. Its growing-list consequence is a paper proof.
+**Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A separate [discrete proof](reports/uniform-optimum.md) now gives [Lean-verified convergence](lean/UniformOptimum.lean) conditional on the original optimum, uniformly over densities and regions at the exact sample size. Lean also gives an unspecified diverging list length. The [explicit logarithmic rate and residual label](reports/fixed-optimum.md) remain paper results.
 
 ## Main drafts
 
@@ -637,6 +637,27 @@ lake env lean CheckSliceEvents.lean
 lake env lean CheckSparseRegion.lean
 lake env lean CheckFixedOptimum.lean
 lake env lean PrintFixedOptimum.lean
+```
+
+## Uniform conditional limit at fixed sample size
+
+The [proof guide](reports/uniform-optimum.md) derives the limit from the [finite comparison](reports/fixed-optimum.md). The [printed statements](reports/uniform-optimum-statements.txt) specify the conditional distance and quantifiers. The commands below assume the working directory is `lean/`.
+
+```sh
+lake build UniformOptimum
+lake env lean CheckRegionOrder.lean
+lake env lean CheckScaledPrice.lean
+lake env lean CheckSuffixPrice.lean
+lake env lean CheckOrderedOptimum.lean
+lake env lean CheckSliceScale.lean
+lake env lean CheckScaleAlgebra.lean
+lake env lean CheckGridCutoff.lean
+lake env lean CheckGlobalBudget.lean
+lake env lean CheckGridPower.lean
+lake env lean CheckChooseBudget.lean
+lake env lean CheckEventualGrid.lean
+lake env lean CheckUniformOptimum.lean
+lake env lean PrintUniformOptimum.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

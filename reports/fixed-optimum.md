@@ -208,6 +208,8 @@ Finally [mean_error](../lean/VacantMass.lean) gives $|\mathbb E_m V_i-\mu_i|\le 
 
 ## Verification record
 
+The [subsequent Lean proof](uniform-optimum.md) establishes convergence for the original optimum uniformly over fixed list sizes and for some unbounded list size. It uses Bernoulli means and leaves the explicit power of the logarithm in Section 4 open to formalization.
+
 The following 74 theorems build on the [90 earlier finite lemmas](bridges.md). The proof of **fixed_optimum** uses the exact finite sample space. Its assumptions involve density, sample size, disjointness, the release cutoff and numerical parameters. It has no unproved displacement or Stein comparison hypothesis. The growing-list bound, the residual-label transfer and the rate for replacing means in Section 4 have not been formalized as limit theorems. The [analytic comparison in the boundary manuscript](../manuscripts/boundary/joint.tex) uses a separate proof for fixed lists.
 
 | Module | Theorems and checks | Axiom output |

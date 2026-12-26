@@ -1,0 +1,6 @@
+'Conditioning.Bridges.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.choose_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.jump_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.jump_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.all_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.jump_rare' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -537,3 +537,39 @@ name = "SparseRegion"
 
 [[lean_lib]]
 name = "FixedOptimum"
+
+[[lean_lib]]
+name = "RegionOrder"
+
+[[lean_lib]]
+name = "ScaledPrice"
+
+[[lean_lib]]
+name = "SuffixPrice"
+
+[[lean_lib]]
+name = "OrderedOptimum"
+
+[[lean_lib]]
+name = "SliceScale"
+
+[[lean_lib]]
+name = "ScaleAlgebra"
+
+[[lean_lib]]
+name = "GridCutoff"
+
+[[lean_lib]]
+name = "GlobalBudget"
+
+[[lean_lib]]
+name = "GridPower"
+
+[[lean_lib]]
+name = "ChooseBudget"
+
+[[lean_lib]]
+name = "EventualGrid"
+
+[[lean_lib]]
+name = "UniformOptimum"

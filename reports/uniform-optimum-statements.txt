@@ -1,0 +1,136 @@
+def Conditioning.Bridges.levels.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → Finset ℕ :=
+fun {α} [Fintype α] m r => Finset.image r (Finset.powersetCard m Finset.univ)
+def Conditioning.Bridges.labelMass.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → ℕ → ℝ :=
+fun {α} [Fintype α] m r k => Conditioning.Slices.slice Finset.univ m fun s => if r s = k then 1 else 0
+def Conditioning.Bridges.markedMass.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → (Finset α → β) → ℕ → Set β → ℝ :=
+fun {α} {β} [Fintype α] m r V k D => Conditioning.Slices.slice Finset.univ m fun s => if r s = k ∧ V s ∈ D then 1 else 0
+def Conditioning.Bridges.sliceTV.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℕ → (Finset α → ℕ) → (Finset α → β) → (Set β → ℝ) → ℝ :=
+fun {α} {β} [Fintype α] m r V Q =>
+  ∑ k ∈ levels m r, labelMass m r k * sSup (Set.range fun D => markedMass m r V k D / labelMass m r k - Q D)
+def Conditioning.Bridges.fixedTV : {n : ℕ} → ℝ → Conditioning.Square.Regions n → ℝ :=
+fun {n} d U =>
+  sliceTV ⌊d * ↑n⌋₊ RandomGrid.M (Conditioning.Square.countsIn U) fun D =>
+    Conditioning.Square.poissonProduct (d / ↑n) U (Conditioning.Stein.event D)
+def Conditioning.Square.countsIn : {n : ℕ} → Conditioning.Square.Regions n → Finset (RandomGrid.Point n) → List ℕ :=
+fun {n} U s => List.map (fun R => Conditioning.Stein.number (Conditioning.Square.triples n) R s) U
+def Conditioning.Square.poissonProduct : {n : ℕ} → ℝ → Conditioning.Square.Regions n → (List ℕ → ℝ) → ℝ :=
+fun {n} p x x_1 =>
+  List.brecOn (motive := fun x => (List ℕ → ℝ) → ℝ) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : Conditioning.Square.Regions n) → (List ℕ → ℝ) → List.below (motive := fun x => (List ℕ → ℝ) → ℝ) x → ℝ)
+          x, x_2 with
+        | [], f => fun x => f []
+        | R :: U, f => fun x =>
+          x.1 fun t => Conditioning.Stein.mean (Conditioning.Square.regionMean R p) fun j => f (j :: t))
+        f)
+    x_1
+def Conditioning.Square.regionMean : {n : ℕ} → Finset (RandomGrid.Point n) → ℝ → ℝ :=
+fun {n} R p =>
+  ∑ S ∈ Finset.univ.powerset,
+    ↑(R ∩ Conditioning.iso (Conditioning.Square.triples n) S).card * Conditioning.bernWeight Finset.univ p S
+def Conditioning.Bridges.localWidth : ℝ → ℝ → ℕ :=
+fun δ x => max 1 ⌊δ * x⌋₊
+def Conditioning.Bridges.factor : ℕ → ℕ → ℝ :=
+fun s x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℝ) x with
+      | 0 => fun x => 0
+      | k.succ => fun x => 3 + 6 * ↑s * x.1)
+      f
+def Conditioning.Bridges.unitLoss : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun S k A δ =>
+  2 * ((↑S + 1) * (factor S k * ((1 + ↑S + 20000 * ↑S) * δ + 8 * δ))) + (6 * (A + ↑S * δ) + 48 * δ + 6 * (↑S + 1) * δ)
+def Conditioning.Bridges.stepExponent : ℝ → ℝ :=
+fun c => 6 / Real.pi ^ 2 * c ^ 2 / 3
+def Conditioning.Bridges.jumpBase : ℕ → ℝ → ℕ :=
+fun n c => ⌈↑n ^ stepExponent c⌉₊
+structure Conditioning.Bridges.Budget (K : ℕ) (c C A δ X Y : ℝ) : Prop
+number of parameters: 7
+fields:
+  Conditioning.Bridges.Budget.hk : 0 < K
+  Conditioning.Bridges.Budget.hd : 2 ≤ Conditioning.Square.liftFloor K c C
+  Conditioning.Bridges.Budget.hl : 1 ≤ δ * Conditioning.Square.liftFloor K c C
+  Conditioning.Bridges.Budget.amp : 100000 ≤ A * √(Conditioning.Square.liftFloor K c C)
+  Conditioning.Bridges.Budget.hA : 0 ≤ A
+  Conditioning.Bridges.Budget.uA : A ≤ 1
+  Conditioning.Bridges.Budget.pos : 0 < δ
+  Conditioning.Bridges.Budget.cap : δ ≤ 1
+  Conditioning.Bridges.Budget.x : 0 < X
+  Conditioning.Bridges.Budget.y : 0 < Y
+  Conditioning.Bridges.Budget.ord : X * (1 + 497664 * C ^ 2) ≤ δ ^ 2 * (c / 2)
+  Conditioning.Bridges.Budget.aux : 4 * C * ↑(K ^ 2) * (X * Y + 82944 * C / Y) ≤ δ ^ 2
+constructor:
+  Conditioning.Bridges.Budget.mk {K : ℕ} {c C A δ X Y : ℝ} (hk : 0 < K) (hd : 2 ≤ Conditioning.Square.liftFloor K c C)
+    (hl : 1 ≤ δ * Conditioning.Square.liftFloor K c C) (amp : 100000 ≤ A * √(Conditioning.Square.liftFloor K c C))
+    (hA : 0 ≤ A) (uA : A ≤ 1) (pos : 0 < δ) (cap : δ ≤ 1) (x : 0 < X) (y : 0 < Y)
+    (ord : X * (1 + 497664 * C ^ 2) ≤ δ ^ 2 * (c / 2)) (aux : 4 * C * ↑(K ^ 2) * (X * Y + 82944 * C / Y) ≤ δ ^ 2) :
+    Budget K c C A δ X Y
+structure Conditioning.Bridges.Global (n K B k : ℕ) (c C d δ X : ℝ) : Prop
+number of parameters: 9
+fields:
+  Conditioning.Bridges.Global.hn : 0 < n
+  Conditioning.Bridges.Global.hnk : K ≤ n
+  Conditioning.Bridges.Global.hu : d / ↑n ≤ 1 / 2
+  Conditioning.Bridges.Global.size : 16384 ≤ d * ↑n
+  Conditioning.Bridges.Global.round : 1 + 4098 * d ^ 2 ≤ δ / 2 * √(d * ↑n)
+  Conditioning.Bridges.Global.release : Conditioning.Square.releaseRate (K ^ 2) n c C ≤ (δ / 4096) ^ 2
+  Conditioning.Bridges.Global.potential : d / ↑n + Conditioning.Square.varRate n c C ≤ (δ / 4096) ^ 2
+  Conditioning.Bridges.Global.hB : 0 < B
+  Conditioning.Bridges.Global.width : d * ↑n ≤ (↑B ^ k) ^ 2
+  Conditioning.Bridges.Global.logs : Real.log ↑n + 1 ≤ ↑B
+  Conditioning.Bridges.Global.rare : 2048 * allMean n (d / ↑n) * ↑B ^ 2 ≤ ↑n * X
+  Conditioning.Bridges.Global.rank : 1024 * Conditioning.Decouple.avg (d / ↑n) Finset.univ (height RandomGrid.M) ≤
+      ↑n * X
+constructor:
+  Conditioning.Bridges.Global.mk {n K B k : ℕ} {c C d δ X : ℝ} (hn : 0 < n) (hnk : K ≤ n) (hu : d / ↑n ≤ 1 / 2)
+    (size : 16384 ≤ d * ↑n) (round : 1 + 4098 * d ^ 2 ≤ δ / 2 * √(d * ↑n))
+    (release : Conditioning.Square.releaseRate (K ^ 2) n c C ≤ (δ / 4096) ^ 2)
+    (potential : d / ↑n + Conditioning.Square.varRate n c C ≤ (δ / 4096) ^ 2) (hB : 0 < B)
+    (width : d * ↑n ≤ (↑B ^ k) ^ 2) (logs : Real.log ↑n + 1 ≤ ↑B) (rare : 2048 * allMean n (d / ↑n) * ↑B ^ 2 ≤ ↑n * X)
+    (rank : 1024 * Conditioning.Decouple.avg (d / ↑n) Finset.univ (height RandomGrid.M) ≤ ↑n * X) :
+    Global n K B k c C d δ X
+def Conditioning.Bridges.envelope : ℕ → ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun S k A δ e => max (4098 * δ + ↑S * |e|) (↑S * unitLoss S k A δ)
+Conditioning.Bridges.transport_order {n : ℕ} {p : ℝ} {U V : Conditioning.Square.Regions n} (h : List.Perm U V)
+  (hp : ∀ R ∈ U, 0 < Conditioning.Square.regionMean R p) :
+  ∃ g,
+    (∀ (s : Finset (RandomGrid.Point n)), g (Conditioning.Square.countsIn V s) = Conditioning.Square.countsIn U s) ∧
+      ∀ (f : List ℕ → ℝ),
+        (∀ (t : List ℕ), |f t| ≤ 1) →
+          (Conditioning.Square.poissonProduct p V fun t => f (g t)) = Conditioning.Square.poissonProduct p U f
+Conditioning.Bridges.scale_price {a b : ℝ} {s S B : ℕ} {δ A x u v z : ℝ} (hx : 0 < x) (hs : s ≤ S) (hB : 0 < B) (k : ℕ)
+  (hδ : 0 < δ) (h1 : δ ≤ 1) (hA : A ≤ 1) (ha : x * a ≤ A) (hu : x * u ≤ ↑S * δ) (hv : x * v ≤ ↑S * 20000)
+  (hb : b ≤ δ ^ 2) (hz : z * ↑B ≤ δ ^ 2) :
+  min (directPrice a b z u (x ^ 2)) (smoothPrice s (localWidth δ x) B k a b z u v (x ^ 2)) ≤ unitLoss S k A δ
+Conditioning.Bridges.ordered_gap {n K m : ℕ} {c C d a b : ℝ} {U : Conditioning.Square.Regions n} {f : ℕ → List ℕ → ℝ}
+  {S k B : ℕ} {δ A : ℝ} (hn : 0 < n) (hk : 0 < K) (hnk : K ≤ n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) (hl : 1 < Conditioning.Square.liftFloor K c C) (ht : 16384 ≤ ↑n ^ 2 * (d / ↑n))
+  (hm : m + 1 = ⌊↑n ^ 2 * (d / ↑n)⌋₊) (hs : List.Pairwise Disjoint U) (ha : 0 < a) (hb : 0 < b) (hB : 0 < B)
+  (hw : ↑n ^ 2 * (d / ↑n) ≤ (↑B ^ k) ^ 2) (hδ : 0 < δ) (h1 : δ ≤ 1) (hA : A ≤ 1) (h0 : 0 ≤ A)
+  (h : Scaled n K m B (d / ↑n) a b A δ) (hlen : List.length U ≤ S) (hf : ∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) :
+  |sliceGap (d / ↑n) (m + 1) U f| ≤ ↑S * unitLoss S k A δ
+Conditioning.Bridges.global_optimum {n K : ℕ} {c C d : ℝ} {U : Conditioning.Square.Regions n} {S k B : ℕ} {δ A Y X : ℝ}
+  (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C) (h : Budget K c C A δ X Y) (g : Global n K B k c C d δ X)
+  (hs : List.Pairwise Disjoint U) (hlen : List.length U ≤ S) :
+  fixedTV d U ≤ envelope S k A δ (Conditioning.Square.steinRate n c C)
+Conditioning.Bridges.eventual_global {c C : ℝ} {k : ℕ} {δ X : ℝ} (hc : 0 < c) (hC : 0 < C) (K : ℕ)
+  (hk : 1 ≤ stepExponent c * ↑k) (hδ : 0 < δ) (hX : 0 < X) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ d ∈ Set.Icc c C, Global n K (jumpBase n c) k c C d δ X
+Conditioning.Bridges.uniform_optimum {c : ℝ} (hc : 0 < c) (C : ℝ) (S : ℕ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Conditioning.Square.Regions n), List.Pairwise Disjoint U → List.length U ≤ S → fixedTV d U < ε
+Conditioning.Bridges.slow_growth {c : ℝ} (hc : 0 < c) (C : ℝ) :
+  ∃ s,
+    Monotone s ∧
+      Filter.Tendsto s Filter.atTop Filter.atTop ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ d ∈ Set.Icc c C,
+                ∀ (U : Conditioning.Square.Regions n), List.Pairwise Disjoint U → List.length U ≤ s n → fixedTV d U < ε
+'Conditioning.Bridges.uniform_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.slow_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

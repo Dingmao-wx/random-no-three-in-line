@@ -1,0 +1,3 @@
+'Conditioning.Bridges.center_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.scale_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.global_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]

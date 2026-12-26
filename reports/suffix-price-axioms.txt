@@ -1,0 +1,4 @@
+'Conditioning.Bridges.widths_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.suffix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.head_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.sum_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
