@@ -106,6 +106,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate
 lake env lean CheckOneIsolate.lean
 ```
 
+### Fixed-size conditioning from extension counts
+
+[Criterion and proof guide](reports/fixed-level.md) · [Lean proofs](lean/FixedLevel.lean) · [Axiom report](reports/fixed-level-axioms.txt)
+
+An exact sum identity for arbitrary core statistics converts compatible extension counts into joint masses. Aggregate error estimates on two diagonals and level one suffice for void normalization under the stated tail and window assumptions. At the target level this yields relative probability and conditional core bounds.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel
+lake env lean CheckFixedLevel.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

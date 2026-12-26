@@ -1,0 +1,8 @@
+'Conditioning.void_from_sparse_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.level_disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.budget_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.budget_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.void_from_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.conditional_from_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]

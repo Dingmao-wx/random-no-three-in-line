@@ -161,7 +161,7 @@ theorem stay_from_level {v : Finset α} {j k : ℕ} (hj : j < v.card) (hk : j+k 
 
 /-- A fixed-size normalization criterion with no persistence input.
 The upper comparison is parametrized by starting size s and level i. -/
-theorem void_from_levels {v : Finset α} {j T : ℕ} (ht : 1 ≤ T) (htj : T ≤ j)
+theorem void_from_sparse_levels {v : Finset α} {j T : ℕ} (ht : 1 ≤ T) (htj : T ≤ j)
     (hv : j+T ≤ v.card) {z e : ℝ} (hz : 0 < z) (he : 0 ≤ e) (hs : e ≤ 1/8)
     (w : ℕ → ℝ) (hw : ∀ i ≤ T, 0 ≤ w i)
     (wlo : 1-e ≤ ∑ i ∈ range (T+1), w i) (whi : (∑ i ∈ range (T+1), w i) ≤ 1)
@@ -169,14 +169,14 @@ theorem void_from_levels {v : Finset α} {j T : ℕ} (ht : 1 ≤ T) (htj : T ≤
     (small : (T : ℝ) / ((j-T : ℕ) + 1 : ℝ) * (2*w 1/z) ≤ e)
     (lower : ∀ i ≤ T, w i * ((1-e)*(voidMass H v (j+T-i)/z)-e) ≤
       levelProb H v (j+T) i)
-    (upper : ∀ s, j-T ≤ s → s ≤ j → ∀ i ≤ T,
+    (upper : ∀ s, j-T ≤ s → s ≤ j → ∀ i ≤ T, s+i = j ∨ i = 1 →
       levelProb H v (s+i) i ≤ w i * ((1+e)*(voidMass H v s/z)+e)) :
     |voidMass H v j/z - 1| ≤ 8*e := by
   have step : ∀ s, j-T ≤ s → s ≤ j → ∀ k ≤ T,
       (1-e)*(voidMass H v s/z)-e ≤ voidMass H v (s+k)/z := by
     intro s hlo hhi k hk
     refine stay_from_level H (by omega) (by omega) hz (by linarith) (hw 1 ht)
-      (upper s hlo hhi 1 ht) ?_
+      (upper s hlo hhi 1 ht (Or.inr rfl)) ?_
     apply le_trans _ small
     have hw1 := hw 1 ht
     apply mul_le_mul_of_nonneg_right _ (by positivity)
@@ -210,10 +210,24 @@ theorem void_from_levels {v : Finset α} {j T : ℕ} (ht : 1 ≤ T) (htj : T ≤
     upper := by
       intro i hi
       have hi' := mem_range.mp hi
-      have aux := upper (j-i) (by omega) (by omega) i (by omega)
+      have aux := upper (j-i) (by omega) (by omega) i (by omega) (Or.inl (by omega))
       rw [Nat.sub_add_cancel (show i ≤ j by omega)] at aux
       exact aux
   }
   exact c.bound he hs
+
+theorem void_from_levels {v : Finset α} {j T : ℕ} (ht : 1 ≤ T) (htj : T ≤ j)
+    (hv : j+T ≤ v.card) {z e : ℝ} (hz : 0 < z) (he : 0 ≤ e) (hs : e ≤ 1/8)
+    (w : ℕ → ℝ) (hw : ∀ i ≤ T, 0 ≤ w i)
+    (wlo : 1-e ≤ ∑ i ∈ range (T+1), w i) (whi : (∑ i ∈ range (T+1), w i) ≤ 1)
+    (tail : 1-e ≤ ∑ i ∈ range (T+1), levelProb H v j i)
+    (small : (T : ℝ) / ((j-T : ℕ) + 1 : ℝ) * (2*w 1/z) ≤ e)
+    (lower : ∀ i ≤ T, w i * ((1-e)*(voidMass H v (j+T-i)/z)-e) ≤
+      levelProb H v (j+T) i)
+    (upper : ∀ s, j-T ≤ s → s ≤ j → ∀ i ≤ T,
+      levelProb H v (s+i) i ≤ w i * ((1+e)*(voidMass H v s/z)+e)) :
+    |voidMass H v j/z - 1| ≤ 8*e :=
+  void_from_sparse_levels H ht htj hv hz he hs w hw wlo whi tail small lower
+    (fun s a b i hi _ => upper s a b i hi)
 
 end Conditioning

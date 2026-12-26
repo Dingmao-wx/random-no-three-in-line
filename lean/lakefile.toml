@@ -24,3 +24,6 @@ name = "Persistence"
 
 [[lean_lib]]
 name = "OneIsolate"
+
+[[lean_lib]]
+name = "FixedLevel"
