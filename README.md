@@ -242,12 +242,24 @@ lake env lean CheckGridIsolation.lean
 
 [Proof and hypotheses](reports/isolation-bounds.md) · [Lean](lean/IsolationBounds.lean) · [Axiom audit](reports/isolation-bounds-axioms.txt)
 
-The lower bound for the Bernoulli grid mean at fixed c and p = c/n loses a factor tending to one. The upper bound uses a uniform third moment hypothesis on line sizes.
+The lower bound for the Bernoulli grid mean at fixed c and p = c/n loses a factor tending to one. GridMoment proves the third moment estimate needed for the upper bound.
 
 ```sh
 cd lean
 lake build IsolationBounds
 lake env lean CheckIsolationBounds.lean
+```
+
+### Uniform grid moments and the direction cutoff
+
+[Estimates and proof map](reports/grid-moment.md) · [Lean](lean/GridMoment.lean) · [Axiom audit](reports/grid-moment-axioms.txt)
+
+The direction count from RandomGrid gives uniform second and third moment estimates for the punctured lines in GridIsolation. The high-direction logarithmic error decays inversely with the cutoff.
+
+```sh
+cd lean
+lake build GridMoment
+lake env lean CheckGridMoment.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

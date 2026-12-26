@@ -63,3 +63,6 @@ name = "GridIsolation"
 
 [[lean_lib]]
 name = "IsolationBounds"
+
+[[lean_lib]]
+name = "GridMoment"

@@ -30,4 +30,4 @@ $$
 \mathbb E I \le e^{2c^3 C/3} S.
 $$
 
-The third moment bound remains an explicit Lean hypothesis. For fixed c, only the lower multiplier tends to one in these estimates. A two-sided asymptotic equivalent would require additional analysis. Neither inequality supplies a concentration estimate or a fixed-size sampling result.
+The [grid moment proof](grid-moment.md) discharges the third moment hypothesis with C = 18. For fixed positive c, only the lower multiplier tends to one in these estimates. A two-sided asymptotic equivalent would require additional analysis. Neither inequality supplies a concentration estimate or a fixed-size sampling result.
