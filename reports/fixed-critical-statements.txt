@@ -1,0 +1,151 @@
+def Conditioning.iso.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α :=
+fun {α} [DecidableEq α] H s => s \ core H s
+def Conditioning.Slices.slice.{u_1} : {α : Type u_1} → Finset α → ℕ → (Finset α → ℝ) → ℝ :=
+fun {α} v j f => (∑ s ∈ Finset.powersetCard j v, f s) / ↑(v.card.choose j)
+structure Conditioning.Slices.Deletion.{u_1} {α : Type u_1} [DecidableEq α] (f : Finset α → ℝ) : Prop
+number of parameters: 3
+fields:
+  Conditioning.Slices.Deletion.nn : ∀ (s : Finset α), 0 ≤ f s
+  Conditioning.Slices.Deletion.bound : ∀ (s : Finset α), f s ≤ ↑s.card
+  Conditioning.Slices.Deletion.drop : ∀ (s : Finset α), (↑s.card - 1) * f s ≤ ∑ x ∈ s, f (s.erase x)
+constructor:
+  Conditioning.Slices.Deletion.mk.{u_1} {α : Type u_1} [DecidableEq α] {f : Finset α → ℝ}
+    (nn : ∀ (s : Finset α), 0 ≤ f s) (bound : ∀ (s : Finset α), f s ≤ ↑s.card)
+    (drop : ∀ (s : Finset α), (↑s.card - 1) * f s ≤ ∑ x ∈ s, f (s.erase x)) : Deletion f
+def Conditioning.Slices.count.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α → ℕ :=
+fun {α} [DecidableEq α] H R s => (R ∩ iso H s).card
+def Conditioning.Slices.capped.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → ℕ → Finset α → ℝ :=
+fun {α} [DecidableEq α] H R k s => ↑(min (count H R s) k)
+def Conditioning.Slices.penalty : ℕ → ℝ → ℝ → ℝ :=
+fun m δ t => 2 * ↑m / δ ^ 4 * (3 * t ^ 2 + t)
+structure Conditioning.Slices.Bracket.{u_2} {β : ℕ → Type u_2} (V : (i : ℕ) → Finset (β i)) (M : ℕ → ℕ)
+  (lo hi δ : ℕ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Conditioning.Slices.Bracket.valid : ∀ᶠ (i : ℕ) in Filter.atTop,
+      0 < M i ∧
+        M i ≤ (V i).card ∧
+          0 < δ i ∧
+            lo i ∈ Set.Icc 0 1 ∧
+              hi i ∈ Set.Icc 0 1 ∧ ↑(V i).card * lo i + δ i ≤ ↑(M i) ∧ ↑(M i) + δ i ≤ ↑(V i).card * hi i
+  Conditioning.Slices.Bracket.left : Filter.Tendsto (fun i => ↑(V i).card * lo i / ↑(M i)) Filter.atTop (nhds 1)
+  Conditioning.Slices.Bracket.right : Filter.Tendsto (fun i => ↑(V i).card * hi i / ↑(M i)) Filter.atTop (nhds 1)
+  Conditioning.Slices.Bracket.left_err : Filter.Tendsto (fun i => penalty (M i) (δ i) (↑(V i).card * lo i)) Filter.atTop
+      (nhds 0)
+  Conditioning.Slices.Bracket.right_err : Filter.Tendsto (fun i => penalty (M i) (δ i) (↑(V i).card * hi i))
+      Filter.atTop (nhds 0)
+constructor:
+  Conditioning.Slices.Bracket.mk.{u_2} {β : ℕ → Type u_2} {V : (i : ℕ) → Finset (β i)} {M : ℕ → ℕ} {lo hi δ : ℕ → ℝ}
+    (valid :
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        0 < M i ∧
+          M i ≤ (V i).card ∧
+            0 < δ i ∧
+              lo i ∈ Set.Icc 0 1 ∧
+                hi i ∈ Set.Icc 0 1 ∧ ↑(V i).card * lo i + δ i ≤ ↑(M i) ∧ ↑(M i) + δ i ≤ ↑(V i).card * hi i)
+    (left : Filter.Tendsto (fun i => ↑(V i).card * lo i / ↑(M i)) Filter.atTop (nhds 1))
+    (right : Filter.Tendsto (fun i => ↑(V i).card * hi i / ↑(M i)) Filter.atTop (nhds 1))
+    (left_err : Filter.Tendsto (fun i => penalty (M i) (δ i) (↑(V i).card * lo i)) Filter.atTop (nhds 0))
+    (right_err : Filter.Tendsto (fun i => penalty (M i) (δ i) (↑(V i).card * hi i)) Filter.atTop (nhds 0)) :
+    Slices.Bracket V M lo hi δ
+class Bracket.{u_1, u_2} (L : Type u_1) (M : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  Bracket.bracket : L → M → M
+constructor:
+  Bracket.mk.{u_1, u_2} {L : Type u_1} {M : Type u_2} (bracket : L → M → M) : _root_.Bracket L M
+def Conditioning.Slices.uniformMass.{u_1} : {α : Type u_1} → Finset α → ℕ → (Finset α → ℕ) → ℕ → ℝ :=
+fun {α} v m X => mass (Finset.powersetCard m v) (fun x => 1 / ↑(v.card.choose m)) X
+def Conditioning.Slices.independentMass.{u_1} : {α : Type u_1} → Finset α → ℝ → (Finset α → ℕ) → ℕ → ℝ :=
+fun {α} v p X => mass v.powerset (bernWeight v p) X
+def Conditioning.Factorial.mass.{u_1} : {α : Type u_1} → Finset α → (α → ℝ) → (α → ℕ) → ℕ → ℝ :=
+fun {α} S w X k => ∑ s ∈ {s ∈ S | X s = k}, w s
+def Conditioning.Factorial.tv : (ℕ → ℝ) → (ℕ → ℝ) → ℝ :=
+fun f g => (∑' (i : ℕ), |f i - g i|) / 2
+Conditioning.Slices.cap_deletion.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (R : Finset α) (k : ℕ) :
+  Deletion (capped H R k)
+Conditioning.Slices.Deletion.compare.{u_1} {α : Type u_1} [DecidableEq α] {v : Finset α} {f : Finset α → ℝ} {j m : ℕ}
+  (hf : Deletion f) (h : j ≤ m) (hm : m ≤ v.card) : ↑j * slice v m f ≤ ↑m * slice v j f
+Conditioning.Slices.fourth_bound.{u_1} {α : Type u_1} [DecidableEq α] {p : ℝ} (v : Finset α) (hp : 0 ≤ p) (hu : p ≤ 1) :
+  central v p 4 ≤ 3 * (↑v.card * p) ^ 2 + ↑v.card * p
+Conditioning.Slices.Deletion.upper.{u_1} {α : Type u_1} [DecidableEq α] {v : Finset α} {f : Finset α → ℝ} {m : ℕ}
+  {p δ : ℝ} (hf : Deletion f) (hm : m ≤ v.card) (hp : 0 ≤ p) (hu : p ≤ 1) (hd : 0 < δ) (hs : ↑v.card * p + δ ≤ ↑m) :
+  slice v m f / ↑m * (↑v.card * p) ≤ Decouple.avg p v f + penalty m δ (↑v.card * p)
+Conditioning.Slices.Deletion.lower.{u_1} {α : Type u_1} [DecidableEq α] {v : Finset α} {f : Finset α → ℝ} {m : ℕ}
+  {p δ : ℝ} (hf : Deletion f) (hm : 0 < m) (hp : 0 ≤ p) (hu : p ≤ 1) (hd : 0 < δ) (hs : ↑m + δ ≤ ↑v.card * p) :
+  Decouple.avg p v f ≤ slice v m f / ↑m * (↑v.card * p) + penalty m δ (↑v.card * p)
+Conditioning.Slices.Bracket.squeeze.{u_2} {β : ℕ → Type u_2} [(i : ℕ) → DecidableEq (β i)] {V : (i : ℕ) → Finset (β i)}
+  {M : ℕ → ℕ} {lo hi δ : ℕ → ℝ} (h : Slices.Bracket V M lo hi δ) {F : (i : ℕ) → Finset (β i) → ℝ}
+  (hf : ∀ (i : ℕ), Deletion (F i)) {a : ℝ}
+  (hl : Filter.Tendsto (fun i => Decouple.avg (lo i) (V i) (F i)) Filter.atTop (nhds a))
+  (hr : Filter.Tendsto (fun i => Decouple.avg (hi i) (V i) (F i)) Filter.atTop (nhds a)) :
+  Filter.Tendsto (fun i => slice (V i) (M i) (F i)) Filter.atTop (nhds a)
+Conditioning.Slices.Bracket.count_limit.{u_2} {β : ℕ → Type u_2} [(i : ℕ) → DecidableEq (β i)]
+  {V : (i : ℕ) → Finset (β i)} {M : ℕ → ℕ} {lo hi δ : ℕ → ℝ} (h : Slices.Bracket V M lo hi δ)
+  (X : (i : ℕ) → Finset (β i) → ℕ) (hf : ∀ (i k : ℕ), Deletion fun s => ↑(min (X i s) k)) {g : ℕ → ℝ}
+  (hl : ∀ (k : ℕ), Filter.Tendsto (fun i => independentMass (V i) (lo i) (X i) k) Filter.atTop (nhds (g k)))
+  (hr : ∀ (k : ℕ), Filter.Tendsto (fun i => independentMass (V i) (hi i) (X i) k) Filter.atTop (nhds (g k))) (k : ℕ) :
+  Filter.Tendsto (fun i => uniformMass (V i) (M i) (X i) k) Filter.atTop (nhds (g k))
+Conditioning.Slices.Bracket.isolate_tv.{u_2} {β : ℕ → Type u_2} [(i : ℕ) → DecidableEq (β i)]
+  {V : (i : ℕ) → Finset (β i)} {M : ℕ → ℕ} {lo hi δ : ℕ → ℝ} (h : Slices.Bracket V M lo hi δ)
+  (H : (i : ℕ) → Finset (Finset (β i))) (R : (i : ℕ) → Finset (β i)) {g : ℕ → ℝ} (hg : HasSum g 1)
+  (hl :
+    ∀ (k : ℕ), Filter.Tendsto (fun i => independentMass (V i) (lo i) (count (H i) (R i)) k) Filter.atTop (nhds (g k)))
+  (hr :
+    ∀ (k : ℕ), Filter.Tendsto (fun i => independentMass (V i) (hi i) (count (H i) (R i)) k) Filter.atTop (nhds (g k))) :
+  Filter.Tendsto (fun i => tv (uniformMass (V i) (M i) (count (H i) (R i))) g) Filter.atTop (nhds 0)
+'Conditioning.Slices.Bracket.isolate_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.sample : (ℕ → ℝ) → ℕ → ℕ :=
+fun d n => ⌊d n * ↑n⌋₊
+def Conditioning.Square.radius : ℕ → ℝ :=
+fun n => 1 / ↑n ^ (1 / 8)
+def Conditioning.Square.shift : (ℕ → ℝ) → ℝ → ℕ → ℝ :=
+fun d a n => d n + a * radius n
+def Conditioning.Square.windowCoord : ℕ → ℝ → ℝ :=
+fun n d =>
+  6 / Real.pi ^ 2 * d ^ 2 * Real.log ↑n - Real.log ↑n + Real.log (Real.log ↑n) + Real.log (Real.log (Real.log ↑n))
+def Conditioning.Square.fixedExpectation : ℕ → ℕ → ℝ :=
+fun n m => slice Finset.univ m fun s => ↑(iso (triples n) s).card
+def Conditioning.Square.fixedCounts : ℕ → ℕ → ℕ → ℝ :=
+fun n m => levelProb (triples n) Finset.univ m
+def Conditioning.levelProb.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → ℕ → ℕ → ℝ :=
+fun {α} [DecidableEq α] H v s i => ↑{d ∈ Finset.powersetCard s v | (iso H d).card = i}.card / ↑(v.card.choose s)
+def Conditioning.Square.fixedRegionMean : {n : ℕ} → Finset (Point n) → ℕ → ℝ :=
+fun {n} R m => slice Finset.univ m fun s => ↑(count (triples n) R s)
+def Conditioning.Square.fixedRegionMass : {n : ℕ} → Finset (Point n) → ℕ → ℕ → ℝ :=
+fun {n} R m => uniformMass Finset.univ m (count (triples n) R)
+def Conditioning.poissonMass : ℝ → ℕ → ℝ :=
+fun μ i => Real.exp (-μ) * (μ ^ i / ↑i.factorial)
+Conditioning.Square.grid_bracket {d : ℕ → ℝ} {c : ℝ} (hc : 0 < c) (h : Filter.Tendsto d Filter.atTop (nhds c)) :
+  Slices.Bracket (fun n => Finset.univ) (sample d) (fun n => shift d (-2) n / ↑n) (fun n => shift d 2 n / ↑n) fun n =>
+    radius n * ↑n
+Conditioning.Square.fixed_critical_mean {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => fixedExpectation n (sample d n)) Filter.atTop (nhds (edgeK criticalC * Real.exp (-v)))
+Conditioning.Square.fixed_critical_poisson {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (k : ℕ) :
+  Filter.Tendsto (fun n => fixedCounts n (sample d n) k) Filter.atTop
+    (nhds (poissonMass (edgeK criticalC * Real.exp (-v)) k))
+Conditioning.Square.fixed_critical_tv {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => tv (fixedCounts n (sample d n)) (poissonMass (edgeK criticalC * Real.exp (-v)))) Filter.atTop
+    (nhds 0)
+Conditioning.Square.fixed_critical_void {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => fixedCounts n (sample d n) 0) Filter.atTop
+    (nhds (Real.exp (-(edgeK criticalC * Real.exp (-v)))))
+Conditioning.Square.fixed_region_mean {d : ℕ → ℝ} {v μ : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (R : (n : ℕ) → Finset (Point n))
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (d n / ↑n)) Filter.atTop (nhds μ)) :
+  Filter.Tendsto (fun n => fixedRegionMean (R n) (sample d n)) Filter.atTop (nhds μ)
+Conditioning.Square.fixed_region_tv {d : ℕ → ℝ} {v μ : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (R : (n : ℕ) → Finset (Point n))
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (d n / ↑n)) Filter.atTop (nhds μ)) :
+  Filter.Tendsto (fun n => tv (fixedRegionMass (R n) (sample d n)) (poissonMass μ)) Filter.atTop (nhds 0)
+'Conditioning.Square.fixed_critical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_void' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_region_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_region_tv' depends on axioms: [propext, Classical.choice, Quot.sound]

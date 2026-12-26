@@ -1,0 +1,8 @@
+'Conditioning.Square.uniform_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.independent_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.shifted_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_critical_void' depends on axioms: [propext, Classical.choice, Quot.sound]

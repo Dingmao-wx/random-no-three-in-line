@@ -186,3 +186,24 @@ name = "CriticalPoisson"
 
 [[lean_lib]]
 name = "UniformPoisson"
+
+[[lean_lib]]
+name = "DeletionSlices"
+
+[[lean_lib]]
+name = "SizeFourth"
+
+[[lean_lib]]
+name = "SliceBracket"
+
+[[lean_lib]]
+name = "SliceLimit"
+
+[[lean_lib]]
+name = "GridBracket"
+
+[[lean_lib]]
+name = "FixedCritical"
+
+[[lean_lib]]
+name = "FixedRegions"

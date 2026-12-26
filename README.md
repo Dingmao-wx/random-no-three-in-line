@@ -8,6 +8,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Critical Poisson law.** The [Lean proof](reports/poisson.md) gives total variation convergence for the Bernoulli isolate count throughout the critical window. It also gives a uniform approximation by a Poisson law with the actual regional mean whenever that mean stays bounded.
 
+**Fixed sample size.** A [deletion argument for general hypergraphs](reports/fixed-critical.md) transfers count distributions to uniform samples. For the square grid this gives the critical mean, zero-count probability and Poisson convergence in total variation at the exact sample size $\lfloor d_n n\rfloor$. It also applies to moving regions with a convergent Bernoulli mean in that window.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -354,7 +356,7 @@ lake env lean CheckBandUniform.lean
 
 [Proof and scope](reports/grid-mean.md) · [Full-grid theorem](lean/GridMean.lean) · [Critical window](lean/IsolateWindow.lean) · [Printed definitions and theorems](reports/grid-mean-statement.txt)
 
-Under independent retention at $c/n$, the expected number of isolated sites is asymptotic to $K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ uniformly on compact positive parameter intervals. The proof controls corner contributions row by row. It also gives the critical-window expectation and extinction when the mean scale vanishes. The [Poisson argument](reports/poisson.md) uses this mean estimate. The fixed-size analogue remains outside the verification.
+Under independent retention at $c/n$, the expected number of isolated sites is asymptotic to $K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ uniformly on compact positive parameter intervals. The proof controls corner contributions row by row. It also gives the critical-window expectation and extinction when the mean scale vanishes. The [Poisson argument](reports/poisson.md) uses this mean estimate. The [fixed-size proof](reports/fixed-critical.md) covers the critical window.
 
 ```sh
 cd lean
@@ -410,6 +412,26 @@ lake env lean CheckRegionalMoments.lean
 lake env lean CheckCriticalPoisson.lean
 lake env lean CheckUniformPoisson.lean
 lake env lean --trust=0 PrintPoisson.lean
+```
+
+### Deletion inequalities and fixed-size sampling
+
+[Proof and scope](reports/fixed-critical.md) · [General transfer](lean/SliceLimit.lean) · [Critical law](lean/FixedCritical.lean) · [Moving regions](lean/FixedRegions.lean) · [Printed statements](reports/fixed-critical-statements.txt)
+
+The deletion inequality controls a statistic after averaging over one uniformly deleted vertex. Applying it at each truncation of a count transfers arbitrary discrete limiting laws from two nearby Bernoulli models. The grid application checks both perturbations of the critical parameter and the rounding of the target sample size.
+
+```sh
+cd lean
+lake build DeletionSlices SizeFourth SliceBracket SliceLimit
+lake build GridBracket FixedCritical FixedRegions
+lake env lean CheckDeletionSlices.lean
+lake env lean CheckSizeFourth.lean
+lake env lean CheckSliceBracket.lean
+lake env lean CheckSliceLimit.lean
+lake env lean CheckGridBracket.lean
+lake env lean CheckFixedCritical.lean
+lake env lean CheckFixedRegions.lean
+lake env lean --trust=0 PrintFixedCritical.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

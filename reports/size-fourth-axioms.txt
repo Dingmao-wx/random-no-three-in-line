@@ -1,0 +1,4 @@
+'Conditioning.Slices.central_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.central_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.size_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.fourth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Conditioning.Slices.avg_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.fourth_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.Deletion.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.Deletion.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

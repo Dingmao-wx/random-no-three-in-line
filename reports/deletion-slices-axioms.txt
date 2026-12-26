@@ -1,0 +1,6 @@
+'Conditioning.Slices.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.cap_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.slice_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.Deletion.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.Deletion.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Slices.Deletion.compare' depends on axioms: [propext, Classical.choice, Quot.sound]

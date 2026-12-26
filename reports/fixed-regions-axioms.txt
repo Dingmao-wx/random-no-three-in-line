@@ -1,0 +1,6 @@
+'Conditioning.Square.avg_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.scaled_region_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.region_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.shifted_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_region_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_region_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
