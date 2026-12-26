@@ -70,6 +70,18 @@ lake build Conditioning ConditioningMass
 lake env lean CheckConditioningMass.lean
 ```
 
+### Quantitative void normalization
+
+[Statement and application guide](reports/void-window.md) · [Lean proofs](lean/VoidWindow.lean) · [Axiom report](reports/void-window-axioms.txt)
+
+Six results cover finite truncation, both directions of the moving-size comparison, the limit for the rescaled void mass and a transfer to level probabilities and conditional distributions. The input estimates for a specific hypergraph remain assumptions.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass VoidWindow
+lake env lean CheckVoidWindow.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

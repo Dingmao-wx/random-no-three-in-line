@@ -1,0 +1,6 @@
+'Conditioning.window_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.VoidWindow.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.VoidWindow.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.VoidWindow.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.void_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.VoidWindow.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
