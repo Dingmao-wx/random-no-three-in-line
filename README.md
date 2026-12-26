@@ -130,6 +130,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckConflicts.lean
 ```
 
+### Exceptional cores and ordinary sample tails
+
+[Finite estimates and application guide](reports/exceptional.md) · [Lean proofs](lean/Exceptional.lean) · [Examples and queries](lean/CheckExceptional.lean) · [Axiom report](reports/exceptional-axioms.txt)
+
+The finite argument transfers ordinary sample tails to exceptional cores, sums weighted deviation bands, and supplies the fixed-size extension budget under explicit moment and density bounds.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional
+lake env lean CheckExceptional.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

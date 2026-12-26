@@ -30,3 +30,6 @@ name = "FixedLevel"
 
 [[lean_lib]]
 name = "Conflicts"
+
+[[lean_lib]]
+name = "Exceptional"
