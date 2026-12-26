@@ -94,6 +94,18 @@ lake build Conditioning ConditioningMass Persistence
 lake env lean CheckPersistence.lean
 ```
 
+### Fixed-size normalization from count comparisons
+
+[Criterion and proof](reports/one-isolate.md) · [Lean proofs](lean/OneIsolate.lean) · [Axiom report](reports/one-isolate-axioms.txt)
+
+The first nonzero count controls the loss of void probability across an entire window. The finite theorem `void_from_levels` derives both persistence inputs from the upper count comparison and a numerical window condition. It requires no separate availability estimate.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate
+lake env lean CheckOneIsolate.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

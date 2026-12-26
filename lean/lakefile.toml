@@ -21,3 +21,6 @@ name = "VoidWindow"
 
 [[lean_lib]]
 name = "Persistence"
+
+[[lean_lib]]
+name = "OneIsolate"
