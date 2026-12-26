@@ -57,3 +57,6 @@ name = "LogWindow"
 
 [[lean_lib]]
 name = "GridConditioning"
+
+[[lean_lib]]
+name = "GridIsolation"

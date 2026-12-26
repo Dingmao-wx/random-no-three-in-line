@@ -226,6 +226,18 @@ lake build LogWindow GridConditioning
 lake env lean CheckLogWindow.lean
 ```
 
+### Exact Bernoulli isolate mean on the square grid
+
+[Derivation and scope](reports/grid-isolation.md) · [Proofs](lean/GridIsolation.lean) · [Checks](lean/CheckGridIsolation.lean) · [Axiom report](reports/grid-isolation-axioms.txt)
+
+The determinant model gives a partition into punctured lines at each site. This yields an exact product formula for the isolation probability and identifies when an insertion removes another site's eligibility.
+
+```sh
+cd lean
+lake build GridIsolation
+lake env lean CheckGridIsolation.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
