@@ -166,6 +166,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckPartition.lean
 ```
 
+### Central binomial window
+
+[Bounds and proof](reports/binomial-window.md) · [Lean proofs](lean/BinomialWindow.lean) · [Examples and queries](lean/CheckBinomialWindow.lean) · [Axiom report](reports/binomial-window-axioms.txt)
+
+At a positive integer mean the recurrence gives explicit two-sided bounds, uniform ratio convergence and fixed-size density estimates with explicit constants.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss Partition BinomialWindow
+lake env lean CheckBinomialWindow.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

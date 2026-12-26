@@ -39,3 +39,6 @@ name = "SiteLoss"
 
 [[lean_lib]]
 name = "Partition"
+
+[[lean_lib]]
+name = "BinomialWindow"
