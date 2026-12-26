@@ -1,0 +1,2 @@
+'Conditioning.Stein.rank_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.certified_observation' depends on axioms: [propext, Classical.choice, Quot.sound]

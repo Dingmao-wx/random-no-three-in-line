@@ -1,0 +1,4 @@
+'Conditioning.Square.shell_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.trunc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.trunc_line' depends on axioms: [propext, Classical.choice, Quot.sound]

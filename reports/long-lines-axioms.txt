@@ -1,0 +1,4 @@
+'Conditioning.Square.long_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

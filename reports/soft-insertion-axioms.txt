@@ -1,0 +1,8 @@
+'Conditioning.Stein.Score.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.incoming_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.out_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.incoming_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.second' depends on axioms: [propext, Classical.choice, Quot.sound]

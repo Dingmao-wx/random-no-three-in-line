@@ -1,0 +1,3 @@
+'Conditioning.Square.rank_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.sparse_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.rank_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Conditioning.Stein.rms_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.rms_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.avg_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.incoming_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.step_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]

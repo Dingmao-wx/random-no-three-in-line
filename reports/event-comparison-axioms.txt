@@ -1,0 +1,2 @@
+'Conditioning.Stein.event_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.conditional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

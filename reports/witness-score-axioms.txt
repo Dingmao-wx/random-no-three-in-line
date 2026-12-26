@@ -1,0 +1,3 @@
+'Conditioning.Stein.nbr_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.witness_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.witness_out' depends on axioms: [propext, Classical.choice, Quot.sound]

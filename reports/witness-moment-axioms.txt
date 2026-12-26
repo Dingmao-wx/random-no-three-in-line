@@ -1,0 +1,4 @@
+'Conditioning.Stein.out_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.witness_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.witness_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.witness_average' depends on axioms: [propext, Classical.choice, Quot.sound]

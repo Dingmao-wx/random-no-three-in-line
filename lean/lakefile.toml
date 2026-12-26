@@ -351,3 +351,81 @@ name = "ResidualMoves"
 
 [[lean_lib]]
 name = "OptimumJoint"
+
+[[lean_lib]]
+name = "SoftInsertion"
+
+[[lean_lib]]
+name = "ScoreMoment"
+
+[[lean_lib]]
+name = "IsolateChange"
+
+[[lean_lib]]
+name = "ScoreShift"
+
+[[lean_lib]]
+name = "ScoreResidual"
+
+[[lean_lib]]
+name = "ScoreObservation"
+
+[[lean_lib]]
+name = "ScoreGrid"
+
+[[lean_lib]]
+name = "LongLines"
+
+[[lean_lib]]
+name = "LongVariance"
+
+[[lean_lib]]
+name = "ShortDegree"
+
+[[lean_lib]]
+name = "ShortSupply"
+
+[[lean_lib]]
+name = "ShortLift"
+
+[[lean_lib]]
+name = "ShortComparison"
+
+[[lean_lib]]
+name = "WitnessScore"
+
+[[lean_lib]]
+name = "WitnessMoment"
+
+[[lean_lib]]
+name = "RankCertificate"
+
+[[lean_lib]]
+name = "RankLoss"
+
+[[lean_lib]]
+name = "ShortWitness"
+
+[[lean_lib]]
+name = "GridRankMean"
+
+[[lean_lib]]
+name = "RareObservation"
+
+[[lean_lib]]
+name = "ReleaseError"
+
+[[lean_lib]]
+name = "ShortJoint"
+
+[[lean_lib]]
+name = "JointLimit"
+
+[[lean_lib]]
+name = "ConditionalEvents"
+
+[[lean_lib]]
+name = "EventComparison"
+
+[[lean_lib]]
+name = "ConditionalOptimum"

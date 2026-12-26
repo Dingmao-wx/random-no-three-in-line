@@ -1,0 +1,3 @@
+'Conditioning.Stein.isolate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.isolated_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.isolate_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

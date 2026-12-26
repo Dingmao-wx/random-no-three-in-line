@@ -99,7 +99,7 @@ $$
 
 is uniformly continuous on the $r$-fold product of the compact union of the four closed truncated rectangles. Hence a common mesh gives arbitrarily small error on that event. On the exceptional event the error is at most $2\|F\|_\infty$. Letting the two errors go to zero proves $\mathbb E F(\xi_n)\to\mathbb E F(\xi)$, as required for convergence in distribution.
 
-The continuous limit is a weak limit. The discrete total variation comparisons above take place on a common finite grid at each $n$. These results leave conditioning on the optimum and the deterministic extremal problem open in this verification.
+The continuous limit is a weak limit. The discrete total variation comparisons above take place on a common finite grid at each $n$. The [conditional comparison](scores.md) verifies the Bernoulli count law given the optimum. The deterministic extremal problem remains open in this work.
 
 ## Reproduction
 

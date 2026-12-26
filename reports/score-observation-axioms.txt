@@ -1,0 +1,3 @@
+'Conditioning.Stein.count_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.scored_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.hypergraph_observation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Conditioning.Square.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.near_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.rank_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.short_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Conditioning.Square.conditional_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_regions_given_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]

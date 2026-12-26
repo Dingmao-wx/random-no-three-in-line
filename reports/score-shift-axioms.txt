@@ -1,0 +1,5 @@
+'Conditioning.Stein.Score.step_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.step_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.step_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.Score.translation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Conditioning.Square.uniform_joint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.growing_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

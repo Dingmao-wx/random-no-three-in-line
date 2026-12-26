@@ -60,7 +60,7 @@ Taking $w$ arbitrarily large makes the upper limit of the [expected number of fu
 
 ## Scope and checks
 
-The two-window argument proves a vanishing error for the whole future. The explicit $O(n^{-2})$ bound applies only to arrivals beyond $k$. The sharper $O_v(1/\log n)$ estimate in the manuscript's proof for the initial range has not been formalized here. The [spatial argument](spatial.md) uses the same arrival estimates to control the full isolate set at a fixed sample size. Conditioning on the optimum needs a separate argument. The deterministic no-three-in-line problem remains open in this work.
+The two-window argument proves a vanishing error for the whole future. The explicit $O(n^{-2})$ bound applies only to arrivals beyond $k$. The sharper $O_v(1/\log n)$ estimate in the manuscript's proof for the initial range has not been formalized here. The [spatial argument](spatial.md) uses the same arrival estimates to control the full isolate set at a fixed sample size. The [conditional argument](scores.md) treats Bernoulli counts given the optimum. The deterministic no-three-in-line problem remains open in this work.
 
 Lean 4.19.0 compiled these nine modules with cached dependencies. The [statement printer](../lean/PrintLastIsolate.lean) ran with `--trust=0`. The 50 theorem checks report only propext, Classical.choice and Quot.sound or subsets thereof. A fresh installation of the dependencies was not tested.
 

@@ -1,0 +1,177 @@
+structure Conditioning.Stein.Score.{u_2} (α : Type u_2) : Type u_2
+number of parameters: 1
+fields:
+  Conditioning.Stein.Score.val : α → Finset α → ℝ
+  Conditioning.Stein.Score.pos : ∀ (x : α) (s : Finset α), 0 ≤ self.val x s
+  Conditioning.Stein.Score.cap : ∀ (x : α) (s : Finset α), self.val x s ≤ 1
+  Conditioning.Stein.Score.anti : ∀ (x : α), Antitone (self.val x)
+constructor:
+  Conditioning.Stein.Score.mk.{u_2} {α : Type u_2} (val : α → Finset α → ℝ)
+    (pos : ∀ (x : α) (s : Finset α), 0 ≤ val x s) (cap : ∀ (x : α) (s : Finset α), val x s ≤ 1)
+    (anti : ∀ (x : α), Antitone (val x)) : Score α
+def Conditioning.Stein.Score.mass.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Score α → ℝ → Finset α → α → ℝ :=
+fun {α} [DecidableEq α] w p s x => p * w.val x (insert x s)
+def Conditioning.Stein.Score.out.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p s => ∑ x, w.mass p s x
+def Conditioning.Stein.Score.incoming.{u_1} : {α : Type u_1} → Score α → Finset α → ℝ :=
+fun {α} w s => ∑ x ∈ s, w.val x s
+def Conditioning.Stein.Score.total.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p => Decouple.avg p Finset.univ (w.out p)
+def Conditioning.Stein.Score.spread.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p => Decouple.avg p Finset.univ fun s => (w.out p s - w.total p) ^ 2
+def Conditioning.Stein.Score.cost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p => √(w.spread p + w.total p) + √(w.spread p)
+def Conditioning.Stein.Score.defect.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → (Finset α → ℕ) → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p r => w.step p fun s x => |↑(r (insert x s)) - ↑(r s + 1)|
+Conditioning.Stein.Score.incoming_var.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} (w : Score α)
+  (hp : 0 ≤ p) (hu : p ≤ 1) :
+  (Decouple.avg p Finset.univ fun s => (w.incoming s - w.total p) ^ 2) ≤ w.spread p + w.total p
+Conditioning.Stein.Score.translation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} (w : Score α) (hp : 0 ≤ p)
+  (hu : p ≤ 1) (hl : 0 < w.total p) (r : Finset α → ℕ) {B : ℝ} (hb : w.defect p r ≤ B) :
+  Translation p r (w.cost p / w.total p) (2 * B / w.total p)
+def Conditioning.Stein.penalty : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun L K μ σ F => (2 * K * (3 * σ + 1) + 4 * F + 8 * μ) / L
+def Conditioning.Stein.Comparison.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → (Finset α → β) → ((β → ℝ) → ℝ) → ℝ → Prop :=
+fun {α} {β} [Fintype α] p r V Q e =>
+  ∀ (h : ℕ → β → ℝ),
+    (∀ (i : ℕ) (v : β), |h i v| ≤ 1) →
+      |(Decouple.avg p Finset.univ fun s => h (r s) (V s)) - Decouple.avg p Finset.univ fun s => Q (h (r s))| ≤ e
+Conditioning.Stein.hypergraph_observation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ}
+  (H : Finset (Finset α)) (w : Score α) (hp : 0 ≤ p) (hu : p ≤ 1) (hl : 0 < w.total p) {m : Finset α → ℕ}
+  (he : ∀ (s : Finset α), m (core H s) + (iso H s).card = m s) {μ : ℝ} (hm : 0 < μ)
+  (hi : Decouple.avg p Finset.univ (isolatedCount H) = μ) :
+  Comparison p m (fun s => (iso H s).card) (mean μ)
+    (5 * (6 / √μ * ((rms p fun s => μ - potential H Finset.univ p s) + 2 * p * μ)) +
+      penalty (w.total p) (w.cost p) μ (isoSD H p) (w.defect p m))
+structure Conditioning.Stein.Links.{u_2} (α : Type u_2) (K : ℕ) : Type u_2
+number of parameters: 2
+fields:
+  Conditioning.Stein.Links.nbr : α → α → Finset α
+  Conditioning.Stein.Links.pos : 0 < K
+  Conditioning.Stein.Links.size : ∀ (y z : α), (self.nbr y z).card ≤ K
+  Conditioning.Stein.Links.symm : ∀ (y z x : α), x ∈ self.nbr y z ↔ z ∈ self.nbr y x
+  Conditioning.Stein.Links.empty : ∀ (y : α), self.nbr y y = ∅
+constructor:
+  Conditioning.Stein.Links.mk.{u_2} {α : Type u_2} {K : ℕ} (nbr : α → α → Finset α) (pos : 0 < K)
+    (size : ∀ (y z : α), (nbr y z).card ≤ K) (symm : ∀ (y z x : α), x ∈ nbr y z ↔ z ∈ nbr y x)
+    (empty : ∀ (y : α), nbr y y = ∅) : Links α K
+def Conditioning.Stein.Certified.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → {K : ℕ} → Links α K → Score α → (Finset α → ℕ) → Prop :=
+fun {α} [DecidableEq α] {K} G w m =>
+  (∀ (s : Finset α) (x : α), m (insert x s) = m s ∨ m (insert x s) = m s + 1) ∧
+    ∀ (s : Finset α),
+      ∃ T ⊆ s,
+        T.card = m s ∧ ∀ x ∉ s, 0 < w.val x (insert x s) → m (insert x s) = m s → ∃ y ∈ T, (s ∩ G.nbr y x).Nonempty
+def Conditioning.Stein.witnessScore.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → {K : ℕ} → Links α K → Score α → α → Score α :=
+fun {α} [DecidableEq α] {K} G w y =>
+  { val := fun z s => (∑ x ∈ G.nbr y z, w.val x (insert x s)) / ↑K, pos := ⋯, cap := ⋯, anti := ⋯ }
+def Conditioning.Stein.rankMean.{u_1} : {α : Type u_1} → [inst : Fintype α] → (Finset α → ℕ) → ℝ → ℝ :=
+fun {α} [Fintype α] m p => Decouple.avg p Finset.univ fun s => ↑(m s)
+def Conditioning.Stein.secondBudget.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p => w.total p ^ 2 + w.spread p + w.total p
+def Conditioning.Stein.blockCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Score α → (Finset α → ℕ) → ℕ → ℝ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w m K p b =>
+  p * (w.total p + ↑K * (rankMean m p * b + ↑(Fintype.card α) * (p * secondBudget w p) / b))
+Conditioning.Stein.witness_average.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {K : ℕ} (G : Links α K)
+  (w : Score α) (hp : 0 ≤ p) (hu : p ≤ 1) :
+  Decouple.avg p Finset.univ (loadSum G w) ≤ ↑(Fintype.card α) * (p * secondBudget w p)
+Conditioning.Stein.rank_loss.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {K : ℕ} (w : Score α)
+  (m : Finset α → ℕ) (G : Links α K) (hc : Certified G w m) (hp : 0 ≤ p) (hu : p ≤ 1) {b : ℝ} (hb : 0 < b) :
+  w.defect p m ≤ blockCost w m K p b
+Conditioning.Stein.certified_observation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {K : ℕ} (w : Score α)
+  (m : Finset α → ℕ) (G : Links α K) (hc : Certified G w m) (hp : 0 ≤ p) (hu : p ≤ 1) (hl : 0 < w.total p) {b : ℝ}
+  (hb : 0 < b) (H : Finset (Finset α)) (he : ∀ (s : Finset α), m (core H s) + (iso H s).card = m s) {μ : ℝ} (hm : 0 < μ)
+  (hi : Decouple.avg p Finset.univ (isolatedCount H) = μ) :
+  Comparison p m (fun s => (iso H s).card) (mean μ)
+    (5 * (6 / √μ * ((rms p fun s => μ - potential H Finset.univ p s) + 2 * p * μ)) +
+      penalty (w.total p) (w.cost p) μ (isoSD H p) (blockCost w m K p b))
+def Conditioning.Square.longLines : {n : ℕ} → ℕ → Point n → Finset (Finset (Point n)) :=
+fun {n} K x => {L ∈ linesAt x | K < L.card}
+def Conditioning.Square.shortLines : {n : ℕ} → ℕ → Point n → Finset (Finset (Point n)) :=
+fun {n} K x => {L ∈ linesAt x | ¬K < L.card}
+def Conditioning.Square.released : {n : ℕ} → ℕ → Point n → ℕ :=
+fun {n} K x => ∑ L ∈ shortLines K x, L.card.choose 2
+def Conditioning.Square.longScore : ℕ → (n : ℕ) → Score (Point n) :=
+fun K n => { val := longTest K, pos := ⋯, cap := ⋯, anti := ⋯ }
+Conditioning.Square.released_lower {n : ℕ} (K : ℕ) (x : Point n) (hk : 0 < K) (hn : K ≤ n) :
+  ↑n ^ 2 * (6 / Real.pi ^ 2 * Real.log ↑K - 12) ≤ ↑(released (K ^ 2) x)
+def Conditioning.Square.liftFloor : ℕ → ℝ → ℝ → ℝ :=
+fun K c C => Real.exp (c ^ 2 * (6 / Real.pi ^ 2 * Real.log ↑K) - 12 * C ^ 2 - 12 * C ^ 3)
+Conditioning.Square.total_lift {n : ℕ} {c C d : ℝ} (K : ℕ) (hk : 0 < K) (hn : K ≤ n) (hc : 0 < c) (hd : c ≤ d)
+  (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) :
+  regionMean Finset.univ (d / ↑n) * liftFloor K c C ≤ (longScore (K ^ 2) n).total (d / ↑n)
+Conditioning.Square.lift_unbounded {c : ℝ} (hc : 0 < c) (C : ℝ) :
+  Filter.Tendsto (fun k => liftFloor k c C) Filter.atTop Filter.atTop
+Conditioning.Square.release_variance {n : ℕ} {c C d : ℝ} (K : ℕ) (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d) (hC : d ≤ C)
+  (hu : d / ↑n ≤ 1 / 2) : (longScore K n).spread (d / ↑n) ≤ (longScore K n).total (d / ↑n) * releaseRate K n c C
+Conditioning.Square.short_certificate (K n : ℕ) (hk : 0 < K) : Certified (shortLinks K n hk) (longScore K n) M
+Conditioning.Square.rank_uniform (C : ℝ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (p : ℝ), 0 ≤ p → p ≤ C / ↑n → p ≤ 1 → rankMean M p / ↑n < ε
+def Conditioning.Square.steinRate : ℕ → ℝ → ℝ → ℝ :=
+fun n c C => 6 * (√(C / ↑n + varRate n c C) + 2 * √(C ^ 3 / ↑n))
+def Conditioning.Square.vectorGap.{u_1} : {n : ℕ} →
+  ℝ → Regions n → {β : Type u_1} → (Finset (Point n) → β) → (β → List ℕ → ℝ) → ℝ :=
+fun {n} p U {β} L h =>
+  (Decouple.avg p Finset.univ fun s => h (L s) (countsIn U s)) -
+    Decouple.avg p Finset.univ fun s => poissonProduct p U (h (L s))
+Conditioning.Square.short_partition {n : ℕ} {c C d : ℝ} (K : ℕ) {δ t : ℝ} (hk : 0 < K) (hn : K ≤ n) (hc : 0 < c)
+  (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) (hδ : 0 < δ) (hd' : δ ≤ 1) (hp : d / ↑n ≤ δ)
+  (ha : (1 + 1 / δ) / δ ^ 2 ≤ liftFloor K c C) (hv : releaseRate (K ^ 2) n c C ≤ 1) (hV : varRate n c C ≤ 1)
+  (ht : 0 < t) (hb : 3 * ↑(K ^ 2) * C ^ 2 ≤ t * δ) (hr : d / ↑n * ↑(K ^ 2) * rankMean M (d / ↑n) * t ≤ δ)
+  {U : Regions n} (hs : List.Pairwise Disjoint U) (hf : covered U = Finset.univ) {h : ℕ → List ℕ → ℝ}
+  (hh : ∀ (i : ℕ) (l : List ℕ), |h i l| ≤ 1) :
+  |vectorGap (d / ↑n) U M h| ≤ 5 * (↑(List.length U) * steinRate n c C) + 62 * δ
+Conditioning.Square.uniform_joint_error {c : ℝ} (hc : 0 < c) (C : ℝ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Regions n),
+        List.Pairwise Disjoint U →
+          ∀ (h : ℕ → List ℕ → ℝ),
+            (∀ (i : ℕ) (l : List ℕ), |h i l| ≤ 1) →
+              |vectorGap (d / ↑n) U M h| ≤ 5 * ((↑(List.length U) + 1) * steinRate n c C) + ε
+Conditioning.Square.growing_joint {c : ℝ} (hc : 0 < c) (C : ℝ) (s : ℕ → ℕ)
+  (hs : Filter.Tendsto (fun n => ↑(s n) * steinRate n c C) Filter.atTop (nhds 0)) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Regions n),
+        List.Pairwise Disjoint U →
+          List.length U ≤ s n →
+            ∀ (h : ℕ → List ℕ → ℝ), (∀ (i : ℕ) (l : List ℕ), |h i l| ≤ 1) → |vectorGap (d / ↑n) U M h| < ε
+def Conditioning.Stein.observed.{u_1} : {α : Type u_1} → [inst : Fintype α] → (Finset α → ℕ) → Finset ℕ :=
+fun {α} [Fintype α] m => Finset.image m Finset.univ.powerset
+def Conditioning.Stein.obsMass.{u_1} : {α : Type u_1} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → ℕ → ℝ :=
+fun {α} [Fintype α] p m k => Decouple.avg p Finset.univ fun s => if m s = k then 1 else 0
+def Conditioning.Stein.jointEvent.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → (Finset α → β) → ℕ → Set β → ℝ :=
+fun {α} {β} [Fintype α] p m V k D => Decouple.avg p Finset.univ fun s => if m s = k ∧ V s ∈ D then 1 else 0
+def Conditioning.Stein.conditionalTV.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → (Finset α → β) → (Set β → ℝ) → ℕ → ℝ :=
+fun {α} {β} [Fintype α] p m V Q k => sSup (Set.range fun D => jointEvent p m V k D / obsMass p m k - Q D)
+def Conditioning.Stein.averageTV.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [inst : Fintype α] → ℝ → (Finset α → ℕ) → (Finset α → β) → (Set β → ℝ) → ℝ :=
+fun {α} {β} [Fintype α] p m V Q => ∑ k ∈ observed m, obsMass p m k * conditionalTV p m V Q k
+def Conditioning.Square.givenOptimum : {n : ℕ} → ℝ → Regions n → ℝ :=
+fun {n} p U => averageTV p M (countsIn U) fun D => poissonProduct p U (event D)
+Conditioning.Stein.conditional_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] {p : ℝ} (m : Finset α → ℕ)
+  (V : Finset α → β) (hp : 0 < p) (hu : p < 1) {Q : (β → ℝ) → ℝ} {e : ℝ} (hc : Comparison p m V Q e) :
+  (averageTV p m V fun D => Q (event D)) ≤ e
+Conditioning.Square.conditional_optimum {c : ℝ} (hc : 0 < c) (C : ℝ) (s : ℕ → ℕ)
+  (hs : Filter.Tendsto (fun n => ↑(s n) * steinRate n c C) Filter.atTop (nhds 0)) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C, ∀ (U : Regions n), List.Pairwise Disjoint U → List.length U ≤ s n → givenOptimum (d / ↑n) U < ε
+Conditioning.Square.fixed_regions_given_optimum {c : ℝ} (hc : 0 < c) (C : ℝ) (s : ℕ) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C, ∀ (U : Regions n), List.Pairwise Disjoint U → List.length U ≤ s → givenOptimum (d / ↑n) U < ε
+'Conditioning.Stein.certified_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_joint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.conditional_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.fixed_regions_given_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]

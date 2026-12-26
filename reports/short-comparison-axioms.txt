@@ -1,0 +1,4 @@
+'Conditioning.Square.total_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.lift_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.release_rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.release_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

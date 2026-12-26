@@ -1,0 +1,7 @@
+'Conditioning.Square.longProduct_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.long_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

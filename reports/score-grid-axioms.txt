@@ -1,0 +1,3 @@
+'Conditioning.Square.whole_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.whole_sd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.score_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

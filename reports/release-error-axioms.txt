@@ -1,0 +1,3 @@
+'Conditioning.Stein.scale_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.release_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Stein.release_block' depends on axioms: [propext, Classical.choice, Quot.sound]

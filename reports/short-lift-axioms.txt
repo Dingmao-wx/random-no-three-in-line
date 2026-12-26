@@ -1,0 +1,4 @@
+'Conditioning.Square.long_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.lift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.lift_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

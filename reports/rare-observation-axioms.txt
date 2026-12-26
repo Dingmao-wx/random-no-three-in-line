@@ -1,0 +1,4 @@
+'Conditioning.Square.rarely_different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.rare_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.extend_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.extend_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

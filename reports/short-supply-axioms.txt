@@ -1,0 +1,4 @@
+'Conditioning.Square.trunc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.trunc_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.released_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.released_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

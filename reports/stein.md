@@ -35,7 +35,7 @@ $$
 
 Lean proves the bound for each natural $k$ with a common right side. Negative $k$ give zero. If $\mu\to\infty$, Stirling's formula then gives $\sup_k\Pr(M=k)\le(1+o(1))/\sqrt{2\pi\mu}$. This last application of Stirling is a paper deduction.
 
-**Conditioning on the original optimum.** Observing $M$ is different because inserting an isolate raises $M$ by one. The verified flow criterion below specifies sufficient estimates to replace $B$ by $M$ in the comparison. Its application to the grid still uses manuscript estimates. The two comparisons are separate, since observing $R$ and $M$ together determines $I$.
+**Conditioning on the original optimum.** Observing $M$ is different because inserting an isolate raises $M$ by one. The verified flow criterion below specifies sufficient estimates to replace $B$ by $M$ in the comparison. The [short-line proof](scores.md) now verifies the Bernoulli grid conclusion in Lean using a different construction. The two comparisons are separate, since observing $R$ and $M$ together determines $I$.
 
 ## A finite hypergraph comparison
 
@@ -108,7 +108,7 @@ For disjoint regions that do not cover the grid, append their complement and pro
 
 ## Application conditional on the manuscript's move estimates
 
-This step has **not** been formalized. It explains precisely which inputs from [the grid construction](../manuscripts/boundary/boundary.tex) and [the joint argument](../manuscripts/boundary/joint.tex) would extend the Bernoulli part of the draft's *Isolation given the optimum* theorem to disjoint regions with $s\eta_n\to0$.
+The particular move estimates in this section remain at manuscript level. The [verified alternative](scores.md) reaches the Bernoulli conclusion without these estimates. It explains precisely which inputs from [the grid construction](../manuscripts/boundary/boundary.tex) and [the joint argument](../manuscripts/boundary/joint.tex) would extend the Bernoulli part of the draft's *Isolation given the optimum* theorem to disjoint regions with $s\eta_n\to0$.
 
 If $\mu\to0$, both vectors vanish with probability tending to one, by their total means. On subsequences with $\inf\mu>0$, use the relaxed anchor insertions with $t=(\log n)^{1/4}$. This is eventually in the permitted range $1\le t\le\sqrt{\log n}/\log\log n$. In manuscript notation write $a(S,T)$ for the insertion weights, $D_*(S)=\sum_T a(S,T)$ for the outgoing weight and $J$ for the incoming statistic. Let $H$ count outgoing weight where $\Delta M\ne1$. The required inputs are balance and
 

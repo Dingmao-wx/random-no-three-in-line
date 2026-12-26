@@ -1,0 +1,2 @@
+'Conditioning.Square.short_rank_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.short_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
