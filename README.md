@@ -178,6 +178,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckBinomialWindow.lean
 ```
 
+### Finite conditioning theorem for bounded-rank hypergraphs
+
+[Statement, assumptions and proof guide](reports/good-core.md) · [Lean proofs](lean/GoodCore.lean) · [Tests and queries](lean/CheckGoodCore.lean) · [Axiom report](reports/good-core-axioms.txt)
+
+The final declarations `OrdinaryWindow.base` and `OrdinaryWindow.conditional` combine the good-core estimates, exceptional masses, binomial window and normalization. Ordinary sample tails, count truncation and numerical smallness conditions remain explicit inputs. A grid application requires separate estimates for them.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss Partition BinomialWindow GoodCore
+lake env lean CheckGoodCore.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

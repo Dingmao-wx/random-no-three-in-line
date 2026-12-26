@@ -42,3 +42,6 @@ name = "Partition"
 
 [[lean_lib]]
 name = "BinomialWindow"
+
+[[lean_lib]]
+name = "GoodCore"
