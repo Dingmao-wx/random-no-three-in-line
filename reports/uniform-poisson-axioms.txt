@@ -1,0 +1,4 @@
+'Conditioning.Square.tv_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.poisson_tv_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.subseq_poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_regional_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

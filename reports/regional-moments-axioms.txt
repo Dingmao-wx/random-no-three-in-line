@@ -1,0 +1,5 @@
+'Conditioning.Square.moment_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moment_rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_moments_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_moments' depends on axioms: [propext, Classical.choice, Quot.sound]

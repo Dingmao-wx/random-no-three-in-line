@@ -71,7 +71,7 @@ Finally $\max_x q_x\le(C/n)e^{12C^3+3C^2}n^{-Ac^2}$, and $E_n\le n(9C+81C^3)(1+\
 
 ## Scope and checks
 
-The proof supplies the Bernoulli concentration assertion of the isolation theorem. Higher factorial moments and the critical Poisson law still require a formal summation over distinct legal tuples. The fixed-size model needs a separate transfer argument. The variance estimate alone cannot establish a Poisson limit.
+The proof supplies the Bernoulli concentration assertion of the isolation theorem. The [subsequent factorial moment argument](poisson.md) uses the joint bounds to prove the critical Poisson law. The fixed-size model needs a separate transfer argument. The variance estimate alone cannot establish a Poisson limit.
 
 The [verification commands](../README.md#joint-isolation-and-regional-variance) cover these modules and the [six general modules](hypergraph-comparison.md). Lean 4.19.0 compiled all twelve with cached dependencies. The [statement printer](../lean/PrintDependence.lean) ran with **--trust=0**. The 110 theorem checks use only propext, Classical.choice and Quot.sound or subsets thereof. A fresh install of the dependencies was not tested.
 

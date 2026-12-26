@@ -1,0 +1,80 @@
+def Conditioning.bernWeight.{u_1} : {α : Type u_1} → Finset α → ℝ → Finset α → ℝ :=
+fun {α} v p a => p ^ a.card * (1 - p) ^ (v.card - a.card)
+def Conditioning.iso.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → Finset α :=
+fun {α} [DecidableEq α] H s => s \ core H s
+def Conditioning.Square.triples : (n : ℕ) → Finset (Finset (Point n)) :=
+fun n => {f ∈ Finset.powersetCard 3 Finset.univ | ¬RandomGrid.Legal f}
+def Conditioning.Square.regionMean : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} R p => ∑ S ∈ Finset.univ.powerset, ↑(R ∩ iso (triples n) S).card * bernWeight Finset.univ p S
+def Conditioning.Square.regionMoment : {n : ℕ} → Finset (Point n) → ℝ → ℕ → ℝ :=
+fun {n} R p k =>
+  ∑ s ∈ Finset.univ.powerset, ↑((R ∩ iso (triples n) s).card.descFactorial k) * bernWeight Finset.univ p s
+def Conditioning.Square.regionMass : {n : ℕ} → Finset (Point n) → ℝ → ℕ → ℝ :=
+fun {n} R p k => ∑ s ∈ {s ∈ Finset.univ.powerset | (R ∩ iso (triples n) s).card = k}, bernWeight Finset.univ p s
+def Conditioning.poissonMass : ℝ → ℕ → ℝ :=
+fun μ i => Real.exp (-μ) * (μ ^ i / ↑i.factorial)
+def Conditioning.Factorial.tv : (ℕ → ℝ) → (ℕ → ℝ) → ℝ :=
+fun f g => (∑' (i : ℕ), |f i - g i|) / 2
+def Conditioning.Square.windowCoord : ℕ → ℝ → ℝ :=
+fun n d =>
+  6 / Real.pi ^ 2 * d ^ 2 * Real.log ↑n - Real.log ↑n + Real.log (Real.log ↑n) + Real.log (Real.log (Real.log ↑n))
+def Conditioning.Square.criticalC : ℝ :=
+√(1 / (6 / Real.pi ^ 2))
+def Conditioning.Square.edgeK : ℝ → ℝ :=
+fun c => 4 / (6 / Real.pi ^ 2 * c) * ∫ (y : ℝ) in 0 ..1, edgeH c y
+def Conditioning.voidMass.{u_1} : {α : Type u_1} → [inst : DecidableEq α] → Finset (Finset α) → Finset α → ℕ → ℝ :=
+fun {α} [DecidableEq α] H v j => ↑(voidSets H v j).card / ↑(v.card.choose j)
+def Conditioning.Square.voidMass : ℕ → ℝ → ℝ :=
+fun n p => ∑ S ∈ {S ∈ Finset.univ.powerset | iso (triples n) S = ∅}, bernWeight Finset.univ p S
+def Conditioning.Square.momentRate : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun k n c C =>
+  ((↑k + 1) * (↑k ^ 2 + momentCost k C * ↑k * (9 * C + 81 * C ^ 3)) + ↑k ^ 2) * (C * scaleBound C) *
+    ((Real.log ↑n + 1) ^ 2 / ↑n ^ (6 / Real.pi ^ 2 * c ^ 2))
+Conditioning.Factorial.transfer.{u_1} {α : Type u_1} [DecidableEq α] {q : α → ℝ} {B : ℝ} (R : Finset α)
+  (hq : ∀ (x : α), 0 ≤ q x) (hb : ∀ (x : α), q x ≤ B) (hB : 0 ≤ B) (k : ℕ) (J : Finset α → ℝ) (L : Finset α → α → ℝ)
+  {D : ℝ} (hD : 0 ≤ D)
+  (hd : ∀ I ∈ Finset.powersetCard (k + 1) R, |J I - weight q I| ≤ weight q I * ∑ x ∈ I, L (I.erase x) x)
+  (hr : ∀ U ∈ Finset.powersetCard k R, ∑ x ∈ R \ U, q x * L U x ≤ D) :
+  |↑(k + 1).factorial * ∑ I ∈ Finset.powersetCard (k + 1) R, J I - (∑ x ∈ R, q x) ^ (k + 1)| ≤
+    ((↑k + 1) * D + ↑k ^ 2 * B) * (∑ x ∈ R, q x) ^ k
+Conditioning.Factorial.weighted_sieve.{u_1} {α : Type u_1} (S : Finset α) (w : α → ℝ) (X : α → ℕ)
+  (hw : ∀ s ∈ S, 0 ≤ w s) (k m : ℕ) : |mass S w X k - partialMass (moment S w X) k m| ≤ term (moment S w X) k (m + 1)
+Conditioning.Factorial.factorial_poisson_tv.{u_1} {α : ℕ → Type u_1} (S : (n : ℕ) → Finset (α n))
+  (w : (n : ℕ) → α n → ℝ) (X : (n : ℕ) → α n → ℕ) {μ : ℝ} (hw : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ s ∈ S n, 0 ≤ w n s)
+  (ht : ∀ᶠ (n : ℕ) in Filter.atTop, ∑ s ∈ S n, w n s = 1)
+  (hm : ∀ (j : ℕ), Filter.Tendsto (fun n => moment (S n) (w n) (X n) j) Filter.atTop (nhds (μ ^ j))) :
+  Filter.Tendsto (fun n => tv (mass (S n) (w n) (X n)) (poissonMass μ)) Filter.atTop (nhds 0)
+Conditioning.Square.regional_moment_bound {n : ℕ} {C c d : ℝ} (R : Finset (Point n)) (k : ℕ) (hn : 0 < n) (hc : 0 < c)
+  (hd : c ≤ d) (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) :
+  |regionMoment R (d / ↑n) (k + 1) - regionMean R (d / ↑n) ^ (k + 1)| ≤ momentRate k n c C * regionMean R (d / ↑n) ^ k
+Conditioning.Square.regional_moments {C c : ℝ} {a : ℕ → ℝ} {μ : ℝ} (hc : 0 < c)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, a n ∈ Set.Icc c C) (R : (n : ℕ) → Finset (Point n))
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (a n / ↑n)) Filter.atTop (nhds μ)) (k : ℕ) :
+  Filter.Tendsto (fun n => regionMoment (R n) (a n / ↑n) k) Filter.atTop (nhds (μ ^ k))
+Conditioning.Square.regional_poisson_tv {d : ℕ → ℝ} {c C μ : ℝ} (hc : 0 < c)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, d n ∈ Set.Icc c C) (R : (n : ℕ) → Finset (Point n))
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (d n / ↑n)) Filter.atTop (nhds μ)) :
+  Filter.Tendsto (fun n => tv (regionMass (R n) (d n / ↑n)) (poissonMass μ)) Filter.atTop (nhds 0)
+Conditioning.Square.uniform_regional_poisson {c ε : ℝ} (hc : 0 < c) (C B : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (R : Finset (Point n)),
+        regionMean R (d / ↑n) ≤ B → tv (regionMass R (d / ↑n)) (poissonMass (regionMean R (d / ↑n))) < ε
+Conditioning.Square.critical_poisson {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (k : ℕ) :
+  Filter.Tendsto (fun n => regionMass Finset.univ (d n / ↑n) k) Filter.atTop
+    (nhds (poissonMass (edgeK criticalC * Real.exp (-v)) k))
+Conditioning.Square.critical_poisson_tv {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => tv (regionMass Finset.univ (d n / ↑n)) (poissonMass (edgeK criticalC * Real.exp (-v))))
+    Filter.atTop (nhds 0)
+Conditioning.Square.critical_void {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => Square.voidMass n (d n / ↑n)) Filter.atTop
+    (nhds (Real.exp (-(edgeK criticalC * Real.exp (-v)))))
+'Conditioning.Factorial.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.factorial_poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_regional_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_void' depends on axioms: [propext, Classical.choice, Quot.sound]

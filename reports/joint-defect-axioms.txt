@@ -1,0 +1,7 @@
+'Conditioning.Square.double_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joining_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.charge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.illegal_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.charge_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moment_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]

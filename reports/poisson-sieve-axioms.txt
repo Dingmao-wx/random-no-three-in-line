@@ -1,0 +1,8 @@
+'Conditioning.Factorial.term_falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.point_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.term_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.weighted_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.series_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.remainder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Factorial.sieve_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

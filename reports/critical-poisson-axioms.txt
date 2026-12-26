@@ -1,0 +1,7 @@
+'Conditioning.Square.weights_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.window_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.critical_void' depends on axioms: [propext, Classical.choice, Quot.sound]

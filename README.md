@@ -6,6 +6,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Dependence and concentration.** A [finite comparison for arbitrary hypergraphs](reports/hypergraph-comparison.md) leads to [joint isolation bounds and a uniform variance theorem](reports/regional-variance.md) for any deterministic region of the square grid.
 
+**Critical Poisson law.** The [Lean proof](reports/poisson.md) gives total variation convergence for the Bernoulli isolate count throughout the critical window. It also gives a uniform approximation by a Poisson law with the actual regional mean whenever that mean stays bounded.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -352,7 +354,7 @@ lake env lean CheckBandUniform.lean
 
 [Proof and scope](reports/grid-mean.md) · [Full-grid theorem](lean/GridMean.lean) · [Critical window](lean/IsolateWindow.lean) · [Printed definitions and theorems](reports/grid-mean-statement.txt)
 
-Under independent retention at $c/n$, the expected number of isolated sites is asymptotic to $K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ uniformly on compact positive parameter intervals. The proof controls corner contributions row by row. It also gives the critical-window expectation and extinction when the mean scale vanishes. The fixed-size analogue and the critical Poisson distribution are outside this verification.
+Under independent retention at $c/n$, the expected number of isolated sites is asymptotic to $K(c)n^{1-6c^2/\pi^2}/(\log n\log\log n)$ uniformly on compact positive parameter intervals. The proof controls corner contributions row by row. It also gives the critical-window expectation and extinction when the mean scale vanishes. The [Poisson argument](reports/poisson.md) uses this mean estimate. The fixed-size analogue remains outside the verification.
 
 ```sh
 cd lean
@@ -388,6 +390,26 @@ lake env lean CheckPencilCovariance.lean
 lake env lean CheckRegionalVariance.lean
 lake env lean CheckIsolateConcentration.lean
 lake env lean --trust=0 PrintDependence.lean
+```
+
+### Regional and critical Poisson laws
+
+[Proof and scope](reports/poisson.md) · [Finite moment bound](lean/RegionalMoments.lean) · [Critical law](lean/CriticalPoisson.lean) · [Uniform approximation](lean/UniformPoisson.lean) · [Printed definitions and statements](reports/poisson-statements.txt)
+
+The general modules compare distinct weighted tuples with sampling with replacement, invert factorial moments by a finite sieve, and pass from count probabilities to total variation. The grid argument accounts for collinear triples separately from the logarithmic comparison on legal sets.
+
+```sh
+cd lean
+lake build DistinctWeights PoissonSieve CountVariation
+lake build JointDefect RegionalMoments CriticalPoisson UniformPoisson
+lake env lean CheckDistinctWeights.lean
+lake env lean CheckPoissonSieve.lean
+lake env lean CheckCountVariation.lean
+lake env lean CheckJointDefect.lean
+lake env lean CheckRegionalMoments.lean
+lake env lean CheckCriticalPoisson.lean
+lake env lean CheckUniformPoisson.lean
+lake env lean --trust=0 PrintPoisson.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

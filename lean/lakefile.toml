@@ -165,3 +165,24 @@ name = "RegionalVariance"
 
 [[lean_lib]]
 name = "IsolateConcentration"
+
+[[lean_lib]]
+name = "DistinctWeights"
+
+[[lean_lib]]
+name = "PoissonSieve"
+
+[[lean_lib]]
+name = "CountVariation"
+
+[[lean_lib]]
+name = "JointDefect"
+
+[[lean_lib]]
+name = "RegionalMoments"
+
+[[lean_lib]]
+name = "CriticalPoisson"
+
+[[lean_lib]]
+name = "UniformPoisson"
