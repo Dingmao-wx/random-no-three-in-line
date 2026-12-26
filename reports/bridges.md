@@ -4,6 +4,8 @@
 
 **Status.** This is a proof draft. Lean checks the finite comparison criterion and the transfer estimates listed below. The assembly of the fixed-size grid theorem and the limits in this note are mathematical arguments on paper.
 
+**Two approaches.** [Section 9 of the manuscript](../manuscripts/boundary/joint.tex) uses $R=M-I$ as the initial label, an analytic smoothing lemma and an unweighted deletion coupling. Its finite bound (9.6) also applies to block systems. The argument here starts with $M$ and uses discrete box averages. The Lean declaration [slice_poisson](slice-poisson-statements.txt) proves the finite one-coordinate comparison for this second approach. It does not formalize the analytic lemma.
+
 ## The claim
 
 Let $N=n^2$, $0<c\le d\le C$ with $c,C$ fixed, $p=d/n$, $t=Np$ and $m=\lfloor t\rfloor$. Sample a uniform $m$-subset $S$ of the square grid. Write $M$ for the largest size of a subset of $S$ without three collinear points. A selected point is isolated if no collinear triple in the **whole sample** contains it. Write $I$ for the number of isolates and $V_i$ for their counts in pairwise disjoint deterministic regions $U_i$. Set $V=(V_1,\ldots,V_s)$. The reference means are **Bernoulli** means at $p$, namely $\mu_i=\mathbb E_p V_i$, $\mu=\mathbb E_p I$. Put $Q=\bigotimes_{i=1}^s\operatorname{Pois}(\mu_i)$.
@@ -235,9 +237,26 @@ $$
 
 Along the subsequence where $\mu$ is bounded away from zero this tends to zero in the same iterated limit. Push the joint comparison for $M$ through subtraction of the total count, use this translation estimate, then project onto the first marginal. By the triangle inequality the joint law of $(M-I,V)$ approaches $\mathcal L_m(M-I)\otimes Q$. Drop the appended region. When $\mu\to0$ the original zero-vector argument applies directly.
 
+## 5. Using the finite Lean theorem
+
+In [SlicePoisson](../lean/SlicePoisson.lean), the natural number argument is the **source** size $m-1$ in this note. The theorem evaluates tests on the next level. Both sizes must satisfy the central conditions of Section 2. Given an observation map on subsets, specify commuting directions for the label and counts. A channel reads one integer count and gives a decreasing score such that a positive vacant insertion increments precisely the label and that count. The identity [free_identity](../lean/ObservedSlice.lean) also works with a general deterministic update, including preservation of the residual label.
+
+For a score with parameters $\lambda,v$, the checked bounds for (9) and (10) are
+
+$$
+\begin{aligned}
+C_{\rm src}&=1024(q/p)\sqrt v+|q/p-1|\lambda+2048q\lambda,\\
+C_{\rm tgt}&=4096\left(\sqrt{v+\lambda}+(\lambda/t)\sqrt t\right)+C_{\rm src}.
+\end{aligned}
+$$
+
+For the auxiliary difference in (11), add the two source costs and the two target costs. The sum of all four divided by the positive mean gap bounds $a_0$ in (2). No monotonicity of the difference is needed. For every retained channel bound the two costs divided by its positive mean by $d,e$ respectively. Omit zero means separately.
+
+Two model-specific estimates remain as inputs. **Ordinary** bounds the difference of expectations between consecutive levels by $bV_0+hW$. **FluxBound** tests each vacant arrival against its intended label shift, using the difference of scores. Its permitted error is the mean gap times $bV_0+hW$. Both follow from expected displacements by telescoping along unit steps. [SliceFlux](../lean/SliceFlux.lean) proves the balance from these bounds. With these data, use **slice_direct** for a bounded mean and **slice_poisson** with the retained list for (6). The source code names the coefficient $h$ as $c$.
+
 ## Verification boundary
 
-The finite declarations use commuting forward actions, linear expectations and pointwise bounds. The slice results use finite powerset sums. The files below contain 56 checked theorems. The check files print their axiom dependencies. The [statement log](bridges-statements.txt) records the assumptions of the main comparisons.
+The files below contain 90 checked theorems. Each check file prints the axiom dependencies. See the [abstract comparison](bridges-statements.txt) and the [uniform sample comparison](slice-poisson-statements.txt) for the printed hypotheses.
 
 | Module | Theorems and checks | Axiom output |
 |---|---:|---|
@@ -253,5 +272,11 @@ The finite declarations use commuting forward actions, linear expectations and p
 | [SliceChanges](../lean/SliceChanges.lean) | [4](../lean/CheckSliceChanges.lean) | [Log](slice-changes-axioms.txt) |
 | [ThreeMarks](../lean/ThreeMarks.lean) | [5](../lean/CheckThreeMarks.lean) | [Log](three-marks-axioms.txt) |
 | [SliceWitness](../lean/SliceWitness.lean) | [2](../lean/CheckSliceWitness.lean) | [Log](slice-witness-axioms.txt) |
+| [SliceTools](../lean/SliceTools.lean) | [10](../lean/CheckSliceTools.lean) | [Log](slice-tools-axioms.txt) |
+| [VacantMass](../lean/VacantMass.lean) | [5](../lean/CheckVacantMass.lean) | [Log](vacant-mass-axioms.txt) |
+| [TerminalMass](../lean/TerminalMass.lean) | [5](../lean/CheckTerminalMass.lean) | [Log](terminal-mass-axioms.txt) |
+| [ObservedSlice](../lean/ObservedSlice.lean) | [5](../lean/CheckObservedSlice.lean) | [Log](observed-slice-axioms.txt) |
+| [SliceFlux](../lean/SliceFlux.lean) | [4](../lean/CheckSliceFlux.lean) | [Log](slice-flux-axioms.txt) |
+| [SlicePoisson](../lean/SlicePoisson.lean) | [5](../lean/CheckSlicePoisson.lean) | [Log](slice-poisson-axioms.txt) |
 
-The remaining formalization includes the centered moment estimates (9)–(11) as combined inequalities, the two grid displacement bounds, the instantiation of (2) for the grid, the product limit and the conditional and residual conclusions. The [Bernoulli theorem](../lean/ConditionalOptimum.lean) has its own separate formal proof.
+The remaining formalization includes the asymptotic simplification of the finite costs, the grid displacement estimates and construction of the grid channels, the product limit and the conditional and residual conclusions. The [Bernoulli theorem](../lean/ConditionalOptimum.lean) has its own separate formal proof.

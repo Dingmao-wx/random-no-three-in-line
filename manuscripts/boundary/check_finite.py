@@ -407,6 +407,53 @@ def verify_permissions():
           f'failures={failed} drops={drops}')
 
 
+def verify_predecessor():
+    """Check the two laws in (9.3) against every point-mass test of W."""
+    from fractions import Fraction as Q
+    pts = list(product(range(3), repeat=2))
+    grid = [sum(1 << i for i in t) for t in combinations(range(9), 3)
+            if collinear(*(pts[i] for i in t))]
+    affine = [sum(1 << i for i in t) for t in combinations(range(9), 3)
+              if all(sum(pts[i][a] for i in t) % 3 == 0 for a in range(2))]
+    require(len(grid) == 8 and len(affine) == 12, "line models")
+    checks = arrivals = 0
+    for model, edges in (("grid", grid), ("affine", affine)):
+        rank, free = {}, {}
+        for s in range(512):
+            covered = 0
+            for edge in edges:
+                if s & edge == edge:
+                    covered |= edge
+            free[s] = s ^ covered
+            rank[s] = s.bit_count() if not covered else max(rank[s ^ x] for x in bits(s))
+        for masks in ((0, 1, 6, 504), (1, 16, 256, 238), (511,)):
+            require(sum(masks) == 511 and all(not (a & b) for a, b in combinations(masks, 2)))
+            states = {s: tuple((free[s] & c).bit_count() for c in masks) +
+                      (rank[s] - free[s].bit_count(),) for s in free}
+            for i, region in enumerate(masks):
+                for m in [None, *range(1, 10)]:
+                    incoming, intended = Counter(), Counter()
+                    for s, w in states.items():
+                        j = s.bit_count()
+                        # Unnormalised Bernoulli weights at p=2/5, or uniform probabilities.
+                        mass = 2**j * 3**(9-j)
+                        if m is None or j == m:
+                            incoming[w] += (mass if m is None else Q(1, comb(9, m))) * w[i]
+                        if m is not None and j != m-1:
+                            continue
+                        weight = (Q(2*mass, 3) if m is None else
+                                  Q(m, (10-m)*comb(9, m-1)))
+                        goal = tuple(v + (k == i) for k, v in enumerate(w))
+                        for x in bits(region & ~s):
+                            if free[s | x] & x:
+                                require(states[s | x] == goal, model, s, i, x)
+                                intended[goal] += weight
+                                arrivals += 1
+                    require(incoming == intended, model, masks, m, i)
+                    checks += 1
+    print('Predecessor: %d vector identities, %d free arrivals' % (checks, arrivals))
+
+
 def verify_joint():
     """Two classes, plus the residual rank. Use all arrivals as the third test.
     Clear the common probability and exchange denominators. This checks the
@@ -1162,6 +1209,7 @@ if __name__ == '__main__':
     verify_interpolation()
     verify_columns()
     verify_sites()
+    verify_predecessor()
     verify_joint()
     verify_permissions()
     verify_hereditary()

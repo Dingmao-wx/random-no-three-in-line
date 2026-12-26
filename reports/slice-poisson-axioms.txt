@@ -1,0 +1,5 @@
+'Conditioning.Bridges.moves_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.moves_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.moves_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.slice_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.slice_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Conditioning.Bridges.flux_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flux_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.flux_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.score_link' depends on axioms: [propext, Classical.choice, Quot.sound]

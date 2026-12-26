@@ -20,14 +20,14 @@ Research drafts for independent review. The collection studies random samples of
 
 **Given the exact optimum.** A [second argument](reports/scores.md) proves convergence in mean conditional total variation under Bernoulli sampling. It allows arbitrary disjoint regions with no comparability assumption, including growing lists under the stated rate condition. The [Lean theorem](lean/ConditionalOptimum.lean) combines a [general insertion criterion](lean/RankLoss.lean) with a fixed cutoff on line lengths. The fixed-size version in the boundary draft is outside this verification.
 
-**Fixed-size conditioning.** The [proof draft](reports/bridges.md) extends the conditional law to a fixed number of arbitrary disjoint regions in a uniform sample. It treats the optimum and residual optimum separately. Lean verifies the finite comparison and several transfer estimates. The full fixed-size argument is on paper.
+**Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A [second proof draft](reports/bridges.md) uses discrete smoothing. Lean checks its [finite uniform-sample comparison](lean/SlicePoisson.lean) and transfer estimates. The full fixed-size limit remains a paper proof.
 
 ## Main drafts
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
-| [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 71 | [Source](manuscripts/boundary/) |
+| [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 72 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
 | [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 66 | [Source](manuscripts/grid/) |
 | [Extremal sets in random restrictions of block systems](manuscripts/blocks/blocks.pdf) | 119 | [Source](manuscripts/blocks/) |
@@ -586,7 +586,7 @@ The [proof guide](reports/bridges.md) identifies the formalized steps and the re
 
 ```sh
 cd lean
-lake build BridgeInputs SliceChanges SliceWitness
+lake build SlicePoisson SliceWitness
 lake env lean CheckBoxShift.lean
 lake env lean CheckBoxAverage.lean
 lake env lean CheckBridgeAdvance.lean
@@ -600,7 +600,16 @@ lake env lean CheckSliceChanges.lean
 lake env lean CheckThreeMarks.lean
 lake env lean CheckSliceWitness.lean
 lake env lean PrintBridges.lean
+lake env lean CheckSliceTools.lean
+lake env lean CheckVacantMass.lean
+lake env lean CheckTerminalMass.lean
+lake env lean CheckObservedSlice.lean
+lake env lean CheckSliceFlux.lean
+lake env lean CheckSlicePoisson.lean
+lake env lean PrintSlicePoisson.lean
 ```
+
+The [sample-level declarations](reports/slice-poisson-statements.txt) give the precise hypotheses on the observation, the two sample sizes and the allowed displacements. From the repository root run `python -B manuscripts/boundary/check_finite.py` with Python 3.10 or later for [exact finite checks](reports/boundary-finite.txt). These include the weighted predecessor identity (9.3) on a square grid and an affine plane, with empty classes, singletons and every positive sample size. They do not test the limiting estimates.
 
 ## Counting and overlap in the random no-three-in-line problem
 

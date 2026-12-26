@@ -1,0 +1,30 @@
+Layer bias: 39480 edges, 11648 centred identities
+Field arithmetic: 16 signed intervals
+Window divisors=81336 centred increments=82944 changed labels=2937 mixed coefficients=128 overlap states=512
+Rich-line identities=432 Gibbs insertions through order six=2241
+Correction layers=92 endpoints=268 restrictions=5083 signed coefficients=108
+Axis witnesses=21632 active=9760 extra exclusions=5272 tilted deletions=972 distance projections=3
+Interpolation derivatives=256 coefficients=216 prefixes=3784 uniform layers=180
+Column samples=66048 anchored states=169539 moments=98 ratios=6
+Layer correction checks=4158
+Anchor differences=22154 positive=3986 negative=1920
+Layers=224 additions=6144 unweighted errors=88
+Stopped test checks=1920 stops=64 endpoint checks=6528
+Predecessor: 180 vector identities, 10908 free arrivals
+Joint directions=24 moves=14496 unit steps=37024 shifts=88
+Permission means n=6 b=3 d=2 r=3 mark_sum=1200 load_sum=20
+Permission masks=4096 states=262144 exchanges=1677312 failures=1431552 drops=122880
+All 167 nonempty hereditary families on four points, 4716 directed exchanges verified.
+Same-ray totient identity verified for every site, n=2,...,10.
+n=2 exchanges=48 triples=0 sets=16 full_rank=4 sum_I_by_size=[0, 4, 12, 12, 4]
+Relaxed n=3 exchanges=2496 +1=440 0=1792 -1=264
+n=3 exchanges=5280 triples=8 sets=512 full_rank=6 sum_I_by_size=[0, 9, 72, 228, 360, 292, 112, 16, 0, 0]
+Relaxed n=4 exchanges=540672 +1=138012 0=333960 -1=68700
+n=4 exchanges=742400 triples=44 sets=65536 full_rank=8 sum_I_by_size=[0, 16, 240, 1548, 5644, 12876, 19228, 19092, 12516, 5236, 1284, 144, 0, 0, 0, 0, 0]
+Permission means n=9 b=3 d=4 r=3 mark_sum=90000 load_sum=1000
+Affine q=3 r=3 sets=512 exchanges=3888 sum_I=729
+Permission means n=16 b=4 d=5 r=3 mark_sum=16777216 load_sum=262144
+Affine q=4 r=3 sets=65536 exchanges=184320 sum_I=16384
+Permission means n=16 b=4 d=5 r=4 mark_sum=82458112 load_sum=234256
+Affine q=4 r=4 sets=65536 exchanges=2304960 sum_I=268912
+Exact site counts, rank, arrivals, exchange cuts and weighted moments verified.

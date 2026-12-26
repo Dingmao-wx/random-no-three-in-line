@@ -1,0 +1,133 @@
+def Conditioning.Bridges.rate.{u_2} : (α : Type u_2) → [inst : Fintype α] → ℕ → ℝ :=
+fun α [Fintype α] m => (↑m + 1) / ↑(Fintype.card α - m)
+def Conditioning.Bridges.vacant.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Stein.Score α → ℕ → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w m s => rate α m * ∑ x ∈ Finset.univ \ s, w.val x (insert x s)
+def Conditioning.Bridges.sourceCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Stein.Score α → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w m p =>
+  rate α m / p * (1024 * √(w.spread p)) + |rate α m / p - 1| * w.total p + rate α m * (2048 * w.total p)
+def Conditioning.Bridges.surplusCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Stein.Score α → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w p => 2048 * (√(w.spread p + w.total p) + w.total p / center α p * √(center α p))
+def Conditioning.Bridges.targetCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Stein.Score α → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w m p => 2 * surplusCost w p + sourceCost w m p
+Conditioning.Bridges.source_error.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ} (w : Stein.Score α)
+  (h : Central α p m) : (Slices.slice Finset.univ m fun s => |vacant w m s - w.total p|) ≤ sourceCost w m p
+Conditioning.Bridges.mean_error.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ} (w : Stein.Score α)
+  (h : Central α p m) (hm : m < Fintype.card α) :
+  |Slices.slice Finset.univ (m + 1) w.incoming - w.total p| ≤ sourceCost w m p
+Conditioning.Bridges.target_error.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ} (w : Stein.Score α)
+  (h : Central α p m) (h' : Central α p (m + 1)) :
+  (Slices.slice Finset.univ (m + 1) fun s => |w.incoming s - w.total p|) ≤ targetCost w m p
+Conditioning.Bridges.auxiliary_errors.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ}
+  (w u : Stein.Score α) (h : Central α p m) (h' : Central α p (m + 1)) :
+  (Slices.slice Finset.univ m fun s => |vacant w m s - vacant u m s - (w.total p - u.total p)|) ≤
+      sourceCost w m p + sourceCost u m p ∧
+    (Slices.slice Finset.univ (m + 1) fun s => |w.incoming s - u.incoming s - (w.total p - u.total p)|) ≤
+      targetCost w m p + targetCost u m p
+def Conditioning.Bridges.law.{u_1, u_3} : {α : Type u_1} →
+  [inst : Fintype α] → {X : Type u_3} → (Finset α → X) → ℕ → (X → ℝ) →ₗ[ℝ] ℝ :=
+fun {α} [Fintype α] {X} obs m =>
+  { toFun := fun f => Slices.slice Finset.univ m fun s => f (obs s), map_add' := ⋯, map_smul' := ⋯ }
+def Conditioning.Bridges.Counts.{u_1, u_2, u_3} : {α : Type u_1} →
+  {ι : Type u_2} →
+    {X : Type u_3} → {A : Action ι X} → {i : ι} → (Finset α → X) → Stein.Score α → Coordinate A i → Prop :=
+fun {α} {ι} {X} {A} {i} obs w u => ∀ (s : Finset α), ↑(u.N (obs s)) = w.incoming s
+def Conditioning.Bridges.ExactStep.{u_1, u_3} : {α : Type u_1} →
+  [inst : DecidableEq α] → {X : Type u_3} → (Finset α → X) → Stein.Score α → (X → X) → Prop :=
+fun {α} [DecidableEq α] {X} obs w step =>
+  ∀ (s : Finset α), ∀ x ∉ s, w.val x (insert x s) ≠ 0 → obs (insert x s) = step (obs s)
+Conditioning.Bridges.free_identity.{u_1, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {m : ℕ} {X : Type u_3}
+  (obs : Finset α → X) (w : Stein.Score α) {step : X → X} (hm : m < Fintype.card α) (hs : ExactStep obs w step)
+  (f : X → ℝ) :
+  (Slices.slice Finset.univ (m + 1) fun s => w.incoming s * f (obs s)) =
+    Slices.slice Finset.univ m fun s => vacant w m s * f (step (obs s))
+def Conditioning.Bridges.flux.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → ℕ → (α → Finset α → ℝ) → (Finset α → ℝ) → (Finset α → ℝ) → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] m val f g =>
+  rate α m * Slices.slice Finset.univ m fun s => ∑ x ∈ Finset.univ \ s, val x (insert x s) * (f (insert x s) - g s)
+def Conditioning.Bridges.FluxBound.{u_1, u_2, u_3} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] →
+      {ι : Type u_2} →
+        {X : Type u_3} →
+          (Finset α → X) → Stein.Score α → Stein.Score α → Action ι X → ι → List ι → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun {α} [DecidableEq α] [Fintype α] {ι} {X} obs w u A z I m p b c =>
+  ∀ (f : X → ℝ) (V W : ℝ),
+    0 ≤ V →
+      0 ≤ W →
+        Slope A z f V →
+          (∀ j ∈ I, Slope A j f W) →
+            |flux m (w.val - u.val) (f ∘ obs) (move A z 1 f ∘ obs)| ≤ (w.total p - u.total p) * (b * V + c * W)
+def Conditioning.Bridges.linkCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Stein.Score α → Stein.Score α → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] w u m p =>
+  targetCost w m p + targetCost u m p + (sourceCost w m p + sourceCost u m p)
+structure Conditioning.Bridges.Channel.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2}
+  {X : Type u_3} (obs : Finset α → X) (A : Action ι X) (z i : ι) (m : ℕ) (p d e : ℝ) : Type (max u_1 u_3)
+number of parameters: 13
+fields:
+  Conditioning.Bridges.Channel.count : Coordinate A i
+  Conditioning.Bridges.Channel.score : Stein.Score α
+  Conditioning.Bridges.Channel.positive : 0 < self.score.total p
+  Conditioning.Bridges.Channel.readout : Counts obs self.score self.count
+  Conditioning.Bridges.Channel.free : ExactStep obs self.score fun x => A.go i 1 (A.go z 1 x)
+  Conditioning.Bridges.Channel.source : sourceCost self.score m p ≤ self.score.total p * d
+  Conditioning.Bridges.Channel.target : targetCost self.score m p ≤ self.score.total p * e
+constructor:
+  Conditioning.Bridges.Channel.mk.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2}
+    {X : Type u_3} {obs : Finset α → X} {A : Action ι X} {z i : ι} {m : ℕ} {p d e : ℝ} (count : Coordinate A i)
+    (score : Stein.Score α) (positive : 0 < score.total p) (readout : Counts obs score count)
+    (free : ExactStep obs score fun x => A.go i 1 (A.go z 1 x)) (source : sourceCost score m p ≤ score.total p * d)
+    (target : targetCost score m p ≤ score.total p * e) : Channel obs A z i m p d e
+structure Conditioning.Bridges.Moves.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2}
+  {X : Type u_3} (obs : Finset α → X) (A : Action ι X) (z : ι) (I : List ι) (m : ℕ) (p a b c : ℝ) : Type u_1
+number of parameters: 14
+fields:
+  Conditioning.Bridges.Moves.start : Central α p m
+  Conditioning.Bridges.Moves.finish : Central α p (m + 1)
+  Conditioning.Bridges.Moves.upper : Stein.Score α
+  Conditioning.Bridges.Moves.lower : Stein.Score α
+  Conditioning.Bridges.Moves.gap : self.lower.total p < self.upper.total p
+  Conditioning.Bridges.Moves.budget : linkCost self.upper self.lower m p ≤ (self.upper.total p - self.lower.total p) * a
+  Conditioning.Bridges.Moves.shift : FluxBound obs self.upper self.lower A z I m p b c
+  Conditioning.Bridges.Moves.ordinary : Ordinary A (law obs (m + 1)) (law obs m) z I b c
+constructor:
+  Conditioning.Bridges.Moves.mk.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {ι : Type u_2} {X : Type u_3}
+    {obs : Finset α → X} {A : Action ι X} {z : ι} {I : List ι} {m : ℕ} {p a b c : ℝ} (start : Central α p m)
+    (finish : Central α p (m + 1)) (upper lower : Stein.Score α) (gap : lower.total p < upper.total p)
+    (budget : linkCost upper lower m p ≤ (upper.total p - lower.total p) * a)
+    (shift : FluxBound obs upper lower A z I m p b c) (ordinary : Ordinary A (law obs (m + 1)) (law obs m) z I b c) :
+    Moves obs A z I m p a b c
+def Conditioning.Bridges.Ordinary.{u_1, u_2} : {ι : Type u_1} →
+  {X : Type u_2} → Action ι X → ((X → ℝ) →ₗ[ℝ] ℝ) → ((X → ℝ) →ₗ[ℝ] ℝ) → ι → List ι → ℝ → ℝ → Prop :=
+fun {ι} {X} A P R z I b c =>
+  ∀ (f : X → ℝ) (V W : ℝ), 0 ≤ V → 0 ≤ W → Slope A z f V → (∀ j ∈ I, Slope A j f W) → |P f - R f| ≤ b * V + c * W
+Conditioning.Bridges.moves_equation.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ}
+  {ι : Type u_2} {X : Type u_3} {A : Action ι X} {i z : ι} {obs : Finset α → X} {I : List ι} {a b c d e : ℝ}
+  (r : Moves obs A z I m p a b c) (u : Channel obs A z i m p d e) :
+  Equation u.count (law obs (m + 1)) (z :: I) (u.score.total p) (u.score.total p * (a + d)) (u.score.total p * (b + c))
+Conditioning.Bridges.slice_direct.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ}
+  {ι : Type u_2} {X : Type u_3} {A : Action ι X} {i z : ι} {obs : Finset α → X} {I : List ι} {a b c d e : ℝ}
+  (r : Moves obs A z I m p a b c) (u : Channel obs A z i m p d e) {f : X → ℝ} (hf : Bounded f 1) :
+  let ν := u.score.total p;
+  |(law obs (m + 1)) f - (law obs (m + 1)) (replaceAt u.count ν f)| ≤
+    ν * (a + d) * (6 / √ν) + ν * (b + c) * (2 * (6 / √ν))
+Conditioning.Bridges.slice_poisson.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] [Fintype α] {p : ℝ} {m : ℕ}
+  {ι : Type u_2} {X : Type u_3} {A : Action ι X} {i z : ι} {obs : Finset α → X} {I : List ι} {a b c d e : ℝ}
+  (r : Moves obs A z I m p a b c) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
+  (channels : (j : ι) → j ∈ I → Channel obs A z j m p d e) (hi : i ∈ I) {t B : ℕ} (ht : 0 < t) (hB : 0 < B) (k : ℕ)
+  (hk : t ≤ B ^ k) {f : X → ℝ} (hf : Bounded f 1) :
+  let u := channels i hi;
+  let ν := u.score.total p;
+  |(law obs (m + 1)) f - (law obs (m + 1)) (replaceAt u.count ν f)| ≤
+    2 * ((↑I.length + 1) * (factor I.length k * ((a + d + e) * ↑t + 2 * (2 * b) + 2 * (2 * c) * ↑B))) +
+      (ν * (a + d) * (6 / √ν) + ν * (b + c) * (2 * (6 / √ν) / ↑t) + (↑I.length + 1) * (↑t * (6 / √ν)))
+'Conditioning.Bridges.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.target_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.auxiliary_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.free_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.slice_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.slice_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

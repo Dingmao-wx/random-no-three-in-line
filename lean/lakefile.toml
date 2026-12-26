@@ -465,3 +465,21 @@ name = "ThreeMarks"
 
 [[lean_lib]]
 name = "SliceWitness"
+
+[[lean_lib]]
+name = "SliceTools"
+
+[[lean_lib]]
+name = "VacantMass"
+
+[[lean_lib]]
+name = "TerminalMass"
+
+[[lean_lib]]
+name = "ObservedSlice"
+
+[[lean_lib]]
+name = "SliceFlux"
+
+[[lean_lib]]
+name = "SlicePoisson"

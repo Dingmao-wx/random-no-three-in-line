@@ -23,7 +23,7 @@ $$
 
 uniformly over $d$ and the regions. There is no requirement that the regions cover the grid, have comparable means or have limits. For example, one may simultaneously count isolates on the left edge, in a moving strip disjoint from that edge, and in the remainder. The conclusion allows some means to diverge and others to vanish.
 
-The [boundary draft](../manuscripts/boundary/boundary.tex) states a result for fixed partitions with comparable means in two sampling models. The argument here strengthens its Bernoulli part and uses a different construction. The fixed-size model is outside the theorem. The averaging in the display matters. It does not imply a bound uniform in rare values of $M$. Conditioning on both $M$ and the residual optimum would reveal the total number of isolates.
+The [boundary draft](../manuscripts/boundary/boundary.tex) treats fixed partitions with arbitrary means in two sampling models. The argument here allows growing lists under Bernoulli sampling and uses a different construction. The fixed-size model is outside this theorem. The averaging in the display matters. It does not imply a bound uniform in rare values of $M$. Conditioning on both $M$ and the residual optimum would reveal the total number of isolates.
 
 ## A criterion for other finite hypergraphs
 
