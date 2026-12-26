@@ -1,0 +1,6 @@
+'Conditioning.Bridges.box_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.box_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blur_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blur_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.box_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blur_comm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Conditioning.Bridges.solve_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.smooth_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.box_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

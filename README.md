@@ -20,6 +20,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Given the exact optimum.** A [second argument](reports/scores.md) proves convergence in mean conditional total variation under Bernoulli sampling. It allows arbitrary disjoint regions with no comparability assumption, including growing lists under the stated rate condition. The [Lean theorem](lean/ConditionalOptimum.lean) combines a [general insertion criterion](lean/RankLoss.lean) with a fixed cutoff on line lengths. The fixed-size version in the boundary draft is outside this verification.
 
+**Fixed-size conditioning.** The [proof draft](reports/bridges.md) extends the conditional law to a fixed number of arbitrary disjoint regions in a uniform sample. It treats the optimum and residual optimum separately. Lean verifies the finite comparison and several transfer estimates. The full fixed-size argument is on paper.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -576,6 +578,28 @@ lake env lean CheckConditionalEvents.lean
 lake env lean CheckEventComparison.lean
 lake env lean CheckConditionalOptimum.lean
 lake env lean --trust=0 PrintScores.lean
+```
+
+### Fixed-size conditioning
+
+The [proof guide](reports/bridges.md) identifies the formalized steps and the remaining mathematical arguments. The [declaration log](reports/bridges-statements.txt) includes the three arrival hypotheses, the Poisson bound and the estimate for the sum of squared witness loads.
+
+```sh
+cd lean
+lake build BridgeInputs SliceChanges SliceWitness
+lake env lean CheckBoxShift.lean
+lake env lean CheckBoxAverage.lean
+lake env lean CheckBridgeAdvance.lean
+lake env lean CheckBridgeLadder.lean
+lake env lean CheckBoxCommutator.lean
+lake env lean CheckBridgeEquation.lean
+lake env lean CheckBridgeInputs.lean
+lake env lean CheckSliceBand.lean
+lake env lean CheckCentralSlices.lean
+lake env lean CheckSliceChanges.lean
+lake env lean CheckThreeMarks.lean
+lake env lean CheckSliceWitness.lean
+lake env lean PrintBridges.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

@@ -1,0 +1,2 @@
+'Conditioning.Bridges.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]

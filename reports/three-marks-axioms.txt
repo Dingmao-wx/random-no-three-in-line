@@ -1,0 +1,5 @@
+'Conditioning.Bridges.three_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.three_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.three_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.three_slice' depends on axioms: [propext, Classical.choice, Quot.sound]

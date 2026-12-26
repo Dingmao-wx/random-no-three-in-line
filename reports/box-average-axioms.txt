@@ -1,0 +1,7 @@
+'Conditioning.Bridges.blur_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blur_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.move_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.move_blur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.box_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.blur_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.triangle_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

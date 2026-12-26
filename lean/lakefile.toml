@@ -429,3 +429,39 @@ name = "EventComparison"
 
 [[lean_lib]]
 name = "ConditionalOptimum"
+
+[[lean_lib]]
+name = "BoxShift"
+
+[[lean_lib]]
+name = "BoxAverage"
+
+[[lean_lib]]
+name = "BridgeAdvance"
+
+[[lean_lib]]
+name = "BridgeLadder"
+
+[[lean_lib]]
+name = "BoxCommutator"
+
+[[lean_lib]]
+name = "BridgeEquation"
+
+[[lean_lib]]
+name = "BridgeInputs"
+
+[[lean_lib]]
+name = "SliceBand"
+
+[[lean_lib]]
+name = "CentralSlices"
+
+[[lean_lib]]
+name = "SliceChanges"
+
+[[lean_lib]]
+name = "ThreeMarks"
+
+[[lean_lib]]
+name = "SliceWitness"

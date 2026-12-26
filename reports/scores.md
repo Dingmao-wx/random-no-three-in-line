@@ -1,5 +1,7 @@
 # Isolation given the exact optimum by releasing short lines
 
+For the uniform fixed-size model see the separate [proof draft and finite Lean estimates](bridges.md).
+
 [Main Lean theorem](../lean/ConditionalOptimum.lean) · [General criterion](../lean/RankLoss.lean) · [Statements](scores-statements.txt) · [Reproduction](../README.md#conditional-isolation-given-the-optimum)
 
 ## The result
