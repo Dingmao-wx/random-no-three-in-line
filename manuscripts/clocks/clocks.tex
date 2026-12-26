@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,64,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Predicting isolation in a random grid}
+\fancyhead[R]{\small\textsc{Research supplement}}
+\fancyfoot[C]{\thepage}
+\hypersetup{pdftitle={Predicting the disappearance of isolated points in a random grid}}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsc{\color{ink}Boundary isolation \enspace / \enspace Research supplement}\par}
+\vspace{1em}
+{\LARGE\bfseries\color{ink}Predicting the disappearance of isolated points\\in a random grid\par}
+\begin{abstract}
+Reveal an $n$ by $n$ square grid in uniform random order. Given the entire prefix, how well do independent clocks predict the remaining path of the points that lie in no sampled collinear triple? For the path of sets at every integer time, a common death probability works precisely when the starting mean $\mu$ is $o(\log n)$. New arrivals give a Poisson transition. Tracking only points already isolated moves the threshold to $o((\log n)^2)$, with a Gaussian transition determined by the lattice directions at the boundary. A clock using just one additional integer per point works for this second problem up to $\mu=o((\log n)^3)$. The proof compares the one-step relative entropies and uses reverse sampling to estimate the next-step risk. A finite criterion for triple systems also gives a polynomial range of starting means for Steiner triple systems.
+\end{abstract}
+
+\section{Two prediction problems}
+Let $S_i$ consist of the first $i$ sites in a uniform ordering of
+$\{0,\ldots,n-1\}^2$, and let $\F_i$ record their full order. A site in $S_i$ is isolated if it lies in no collinear triple of $S_i$. Denote this set by $\I_i$. Write
+\[
+ N=n^2,\quad L=\log n,\quad \ell=\log L,\quad
+ A=6/\pi^2,\quad c_*=1/\sqrt A .
+\]
+Take a deterministic starting rank $m$ with $c=m/n$ in a fixed compact subinterval $[c_0,C]$ of $(0,\infty)$. Put $p_i=i/N$. Write $w_x(p)$ for the probability of isolation at $x$ conditional on its inclusion in a Bernoulli sample of density $p$ and set
+\[
+ \pi_{ix}=p_iw_x(p_i),\quad \mu_i=\sum_x\pi_{ix},\quad \mu=\mu_m .
+\]
+The corresponding fixed-size mean is asymptotic to $\mu$. Its boundary estimate is recalled below. Consider two paths, each retaining the exact sites and every rank $m\le i\le N$,
+\[
+ X=(\I_i)_i,\qquad Y=(\I_i\cap\I_m)_i .
+\]
+An old point can never regain isolation. A new arrival can itself be isolated.
+
+Start the prediction at the observed set $\I_m$. Each surviving site disappears independently at step $i\to i+1$ with probability
+\begin{equation}\label{h}
+ h_i=2A i L/N,\qquad m\le i<b=\lceil (C+2c_*)n\rceil .
+\end{equation}
+Clear all remaining sites at $b+1$ and keep the path empty thereafter. Write $Q_m$ for this conditional law. All definitions are for sufficiently large $n$. Define the random prediction error
+\[
+ d(Z,Q)=\TV(\law(Z\mid\F_m),Q),
+ \qquad \TV(P,Q)=\sup_D|P(D)-Q(D)|.
+\]
+Convergence of errors below is in $L^1$ over prefixes. In particular it holds in probability over prefixes. It does not require accurate predictions for every possible prefix.
+
+\begin{theorem}[Full path]\label{all}
+If $\mu/L\to a\in[0,\infty]$, then
+\[
+ d(X,Q_m)\ \longrightarrow\ 1-e^{-a/2}.
+\]
+For finite $a$, conditionally on the prefix, the number of later isolated arrivals converges in mean total variation to $\Pois(a/2)$.
+\end{theorem}
+
+\begin{theorem}[Original sites]\label{old}
+If $\mu/L^2\to z\in[0,\infty]$, then
+\[
+ d(Y,Q_m)\ \longrightarrow\
+      2\Phi\big(\sqrt{z\,\mathcal J}/2\big)-1 ,
+\]
+where $\Phi$ is the standard normal distribution function and
+$0<\mathcal J<\infty$ is given by \eqref{info}. The value at infinity is one.
+\end{theorem}
+
+Thus the two little-oh criteria in the abstract are necessary and sufficient, by subsequences. The second threshold depends on the choice of clock. To see how to improve the prediction, let $K_x(i)$ be the number of sites whose addition would destroy isolation at $x\in\I_i$. For each $x\in\I_m$ set
+\begin{equation}\label{adaptive}
+ r_x=\left[\frac{K_x(m)}{2A m L}\right]_{1/2}^{2},\qquad
+ [t]_a^b=\min(b,\max(a,t)).
+\end{equation}
+Let $\widehat Q_m$ use $h_i r_x$ in place of $h_i$.
+
+\begin{theorem}[Observed line occupancy]\label{adapt}
+If $\mu=o(L^3)$, then $\E d(Y,\widehat Q_m)=o(1)$.
+\end{theorem}
+
+No necessity assertion is made at the third scale. The observations distinguish the questions. For example, $\mu\sim L^{3/2}$ permits prediction of every original lifetime with common clocks, while the full path has distance tending to one.
+
+\paragraph{Relation to earlier results.}
+Puhalskii \cite{P} studies the isolate count in a growing graph with independent new edges. Here all triples are fixed and randomness comes from vertex order. The companion paper \cite{B} supplies the spatial asymptotics. The marked process in \cite{C} approximates even the completing edges at bounded starting mean, without revealing the full prefix. Revealing that prefix specifies which sites have already arrived and changes the prediction problem. We consider only the paths of isolation, allow diverging means, and condition on all previously revealed sites and ranks. This supplement shares its geometric inputs with \cite{B}.
+
+\section{A finite comparison for simultaneous changes}
+
+A step in a random hypergraph process can remove several isolated vertices at once. The following inequality charges this dependence to the second factorial moment. It applies to any random subset $D$ of a finite set $V$.
+
+\begin{lemma}\label{KL}
+Let $p_x=\Pr(x\in D)$, with each positive $p_x$ at least $e^{-B}$, $B\ge0$. Let $Q$ include the elements independently with probabilities $0<q_x\le1/2$. Then
+\begin{equation}\label{entropy}
+ \KL(\law(D)\|Q)
+ \le 6s^2+3e+(1+B)\E[|D|(|D|-1)],\quad
+ s=\sum_x q_x,\quad e=\sum_x\frac{(p_x-q_x)^2}{q_x}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P_T=\Pr(D=T)$, $t=1-P_\varnothing$, $r=\sum_xp_x$, and $f=\E[|D|(|D|-1)]$. For $P_T>0$, $k=|T|$,
+\[
+ \log P_T\le\sum_{x\in T}\log p_x+Bk(k-1)+t(k-1).
+\]
+For $k=0$ use $\log(1-t)\le-t$, for $k=1$ use $P_{\{x\}}\le p_x$, and for $k\ge2$ the right side is nonnegative. Average and subtract the expected log product mass. For each coordinate,
+\[
+ p\log(p/q)-(1-p)\log(1-q)
+ \le p+(p-q)^2/q+2q^2
+\]
+by $\log u\le u-1$ and $-\log(1-q)\le q+2q^2$, with zero mass terms interpreted by continuity. The result is at most
+$r-t+tr+e+2s^2+Bf$. Now $r-t\le f$ and $r\le2s+e$. Hence
+$tr\le 2st+e\le t^2/2+2s^2+e\le tr/2+2s^2+e$.
+\end{proof}
+
+\paragraph{From one step to a path.}
+In any hypergraph with a uniform vertex order, track the old isolates. Given $\F_i$, let $D$ be the set removed at the next step. Use $V=\I_i\cap\I_m$ and $B=\log N$, since each positive marginal is at least $1/(N-i)$. A proposed independent death law can depend on the initial prefix, the time and the observed path so far. Up to step $b$, its mean conditional relative entropy with the true law in the first argument is at most the sum of the expectations of \eqref{entropy}. Indeed, the chain rule follows by factoring path probabilities. Given only the recorded past and $\F_m$, the next kernel is a mixture of the full-history kernels, so convexity in the first argument gives the bound. By Pinsker's inequality and Jensen's inequality, half this sum bounds the square of the mean total variation error. The same argument permits an extra coordinate for a birth whenever only its occurrence is recorded.
+
+\section{Spatial inputs and conditional estimates}\label{inputs}
+All constants may depend on $c_0,C$. In this section $m\le i\le b$,
+$d=i/n$, $p=p_i$, and $F=L\ell$. Use primitive lattice directions $v$ up to sign with height $|v|_\infty$. Write $m_v$ for the number of other sites on the line through $x$ in direction $v$, and $m_x(y)$ for the value on the line through $y\ne x$, with $m_x(x)=0$. Put $D_x=\sum_v\binom{m_v}{2}$ and let $B_x$ count pairs on opposite rays from $x$.
+
+\paragraph{Inputs from the boundary calculation.}
+We use only Sections 2 and 3 of \cite{B}. In particular
+\begin{align}
+ D_x&=An^2L+B_x+O(n^2),&
+ \log w_x(p)&=-p^2D_x+O(1),\label{geo}\\
+ \mu_i&\sim K(d)n^{1-Ad^2}/F,&
+ \max_x\pi_{ix}/\mu_i&=O(F/N),\label{mass}
+\end{align}
+uniformly on compact positive density intervals, with $K$ continuous and positive. The same equivalent holds for the fixed-size mean. Also $\sum_v m_v^3=O(n^3)$ and $\sum_y m_x(y)=O(n^2L)$, using $m_v\le n/|v|_\infty$ and at most $4h$ directions at height $h$. We will repeatedly use
+\begin{equation}\label{tail}
+ \mu_i\le C_1\mu e^{-\gamma(i-m)L/n},\qquad
+ \sum_x \pi_{ix}(1+B_x/n^2)^k=O_k(\mu_i)
+\end{equation}
+for each fixed integer $k\ge0$. The first bound follows from \eqref{mass}. For the second, absorb the power into half the exponential in $B_x/n^2$ from \eqref{geo}, then apply \eqref{mass} at $d/\sqrt2$ after factoring out the common power of $n$.
+
+For clarity, the spatial limit used later has coordinates $(t,y)$ on a nearest side, where $t$ is normal distance times $F/n$ and $y$ is tangential position divided by $n$. Rotate the side to the left of the square. For $d\to d_0>0$ the law $\pi_{ix}/\mu_i$ in this frame converges to
+\begin{equation}\label{rho}
+ \rho_{d_0}(dt\,dy)=
+ A d_0^2 e^{-A d_0^2t}\,dt\
+ \frac{H_{d_0}(y)\,dy}{\int_0^1 H_{d_0}(u)\,du}.
+\end{equation}
+Here $H$ is the positive bounded edge profile in \cite{B}. Along any sites with coordinates tending to $0<t<\infty$, $0<y<1$,
+\begin{equation}\label{deg}
+ D_x/n^2-AL\to D(y)+y(1-y)+At,\qquad
+ m_v/n\to\lambda_v(y)
+\end{equation}
+for each fixed direction in that frame. In \cite{B}, $D(y)$ is the limiting same-ray correction and $\lambda_v(y)$ is the length of the interval of $s$ with $(0,y)+sv\in[0,1]^2$. These statements follow from the proof of the edge profile, including its integrable tail estimate. We use no estimates about the optimum.
+
+\subsection{One and two prescribed isolates}
+Let $P_i(x)$ and $P_i(x,y)$ denote the probabilities of isolation in the uniform prefix, including selection. The following estimates suffice:
+\begin{align}
+ P_i(x)&=\pi_{ix}(1+O(L^2/\sqrt n)),&
+ P_i(x,y)&\le C_2\pi_{ix}\pi_{iy}\quad(x\ne y),\label{anchors}\\
+ \sum_{x\ne y}|P_i(x,y)-\pi_{ix}\pi_{iy}|&=O(\mu_i^2 L^5/\sqrt n).\label{av}
+\end{align}
+Indeed, fix one or two anchors and condition on inclusion. Bracket the remaining uniform sample between Bernoulli samples at $p\pm L/n^{3/2}$ by a common ordering, with failure probability $e^{-\Omega(L^2)}$. The constraints are decreasing. The one-site product
+\begin{equation}\label{w}
+ w_x(p)=\prod_{v:m_v>0}(1-p)^{m_v-1}(1+(m_v-1)p)
+\end{equation}
+has logarithmic derivative $O(nL)$ and is bounded below by $n^{-O(1)}$. For two anchors the pencil comparison of \cite{B} bounds the absolute log ratio to $w_xw_y$ by a constant times
+\begin{equation}\label{pencil}
+ p\,m_x(y)+p^3\sum_z m_x(z)m_y(z).
+\end{equation}
+This is bounded by Cauchy--Schwarz, since $\sum_z m_x(z)^2=O(n^3)$. Its average under two independent weights $\pi_{ix}/\mu_i$ is $O(F^2L^2/n)$ by the row sum bound. The same estimates apply at the perturbed rates. Including anchor probabilities proves \eqref{anchors}--\eqref{av}.
+
+For a bounded number of further specified sites off the anchors, their conditional inclusion probability given isolation of the anchors is $O_k(p^k)$ for $k$ distinct sites. Indeed, first include them and ignore their bits in the remaining decreasing constraints. At the lower bracketing rate this increases the Bernoulli probability by at most $(1-p+L/n^{3/2})^{-k}$, by forcing the bits absent. The two-anchor probability before this change is comparable to $w_x w_y$ by the same comparison, uniformly in the anchors.
+
+\subsection{The number of possible killing sites}
+Given $x\in\I_i$, let $Z_v$ indicate that the punctured line through $x$ in direction $v$ contains a sampled site. Then
+\[
+ K_x(i)=\sum_{v:m_v>0}(m_v-1)Z_v,\qquad
+ W_x(i)=\frac{K_x(i)-2A i L}{n}.
+\]
+An occupied line has exactly one other sampled point. Each of its remaining sites kills isolation.
+\begin{lemma}\label{risk}
+Uniformly for $m\le i\le b$,
+\[
+ \E\sum_{x\in\I_i}|W_x(i)|^4=O(\mu_i).
+\]
+Conditional on $x\in\I_i$, replacing all terms of height greater than $H$ in $K_x(i)$ by their Bernoulli conditional means incurs mean square error $O(n^2/H)$ for $H\ge1$.
+\end{lemma}
+\begin{proof}
+In the Bernoulli sample given isolation at $x$, the nonempty lines of the grid through $x$, punctured at $x$, have independent occupancy indicators with parameters
+\[
+ u_v=\frac{m_vp}{1+(m_v-1)p}.
+\]
+Conditioning further on $\sum Z_v=i-1$ gives the uniform law in question. The probability of this condition is bounded below by a constant times $n^{-1/2}$, by Bayes' formula, \eqref{anchors} and the binomial mass at its mean $i$.
+
+Split the directions into two groups each containing at least $N/4$ sites off $x$ in total, possible since $m_v\le n$. In either group the variance of the sum of indicators is $\gtrsim n$, as $u_v(1-u_v)\gtrsim m_vp$. Its largest atom is $O(n^{-1/2})$. Indeed Fourier inversion bounds the atom by the average over $[-\pi,\pi]$ of $\exp(-2\sum u_v(1-u_v)\sin^2(t/2))$ for that group. Thus any nonnegative function of one group has conditional expectation at most a constant times its independent expectation, by summing out the other group.
+
+For each group the independent centered sum with weights $(m_v-1)/n$ has variance at most $Cp\sum_v m_v^3/n^2=O(1)$, or $O(1/H)$ above height $H$ by summing $4h(n/h)^3$ over $h>H$. Its fourth moment is bounded by three times the squared variance plus the variance, by independence and bounded summands. Apply the conditional bound to each group and add using the power triangle inequality. Finally
+\begin{equation}\label{center}
+ \frac{\sum_v(m_v-1)u_v-2A i L}{n}
+ =2d(D_x/n^2-AL)
+ -\frac{p^2}n\sum_{v:m_v>0}\frac{m_v(m_v-1)^2}{1+(m_v-1)p}.
+\end{equation}
+The last sum with its prefactor is $O(1)$, so \eqref{geo}, \eqref{tail} and \eqref{anchors} give the result.
+\end{proof}
+
+\subsection{Simultaneous deaths}
+For the next arrival let $D_i$ be the subset of $\I_i$ that it kills. Then
+\begin{equation}\label{col}
+ \E[|D_i|(|D_i|-1)]\le C_3\mu_i^2 F^2L^2/N .
+\end{equation}
+Indeed, given two isolated sites $x,y$, their joining line supplies at most $m_x(y)$ common killers. Off that line, a common killer $z$ needs sampled witnesses on the lines $xz,yz$. The witnesses are distinct since the lines meet only at $z$ and $z$ is absent. The conditional inclusion bound gives at most $Cp^2\sum_zm_x(z)m_y(z)$ such killers in expectation. Divide by $N-i$, multiply by $P_i(x,y)$ and sum using the row sum bound as in \eqref{pencil}. This argument counts ordered pairs even for larger simultaneous losses.
+
+\section{Predicting the original lifetimes}
+Assume first $\mu=O(L^3)$. With either choice of clocks, $s$ in Lemma~\ref{KL} is at most $C_4|\I_i|L/n$. By \eqref{anchors}, $\E|\I_i|^2=O(\mu_i+\mu_i^2)$. Thus the sum of the $s^2$ terms and of the simultaneous terms \eqref{col} times $1+\log N$ is $o(1)$, even bounding the number of steps by $O(n)$. For a surviving original site the true marginal is
+\[
+ p_{ix}^{\,\rm kill}=K_x(i)/(N-i).
+\]
+Since $h_i\asymp L/n$, Lemma~\ref{risk} gives
+\[
+ \E\sum_{x\in\I_i}\frac{(p_{ix}^{\,\rm kill}-h_i)^2}{h_i}
+ \lesssim \frac{\mu_i}{n L}+\frac{\mu_i L}{n^3}.
+\]
+Here the second term accounts for replacing $N-i$ by $N$ in the deterministic part of $K_x(i)$. Summing by \eqref{tail} gives $O(\mu/L^2)$. Also $\Pr(\I_b\ne\varnothing)=o(1)$ by \eqref{mass}. This proves Theorem~\ref{old} at $z=0$.
+
+\paragraph{Reverse sampling.}
+Given $S_i$ with $x\in\I_i$ and given $x\in S_m$, the other $m-1$ points in $S_m$ are a uniform subsample of $S_i\setminus\{x\}$. Each $y$ there has weight $m_x(y)-1$. The total is $K_x(i)$ and its subsample sum is exactly $K_x(m)$. The subsample indicators have nonpositive pair covariances. Their common variance is at most $(i-m)/(i-1)$. Consequently,
+\[
+ \E\left[\left(K_x(i)-\frac{i-1}{m-1}K_x(m)\right)^2
+           \ \middle|\ S_i,\,x\in S_m\right]
+ \lesssim \frac{i-m}{n}\sum_{y\in S_i\setminus\{x\}}(m_x(y)-1)^2 .
+\]
+The sum on the right has conditional expectation $O(p\sum_v m_v^3)=O(n^2)$ given $x\in\I_i$ by the inclusion estimate. The probability of $x\in S_m$ given $S_i$ is $m/i$ for such an $x$. Writing $V_i=\I_i\cap\I_m$ we obtain
+\begin{equation}\label{rev}
+ \E\sum_{x\in V_i}\left(K_x(i)-\frac im K_x(m)\right)^2
+ \lesssim \mu_i\big(n(i-m)+L^2\big).
+\end{equation}
+Indeed, changing the factor costs $O(1/n)$ times $K_x(m)\le K_x(i)$, whose summed second moment over $\I_i$ is $O(\mu_i n^2L^2)$.
+
+The proposed numerator $Nh_i r_x$ is the projection of $(i/m)K_x(m)$ onto $[A iL,4A iL]$. Projection cannot increase the error relative to the projection of $K_x(i)$. The squared distance of the latter target from this interval is at most $Cn^2|W_x(i)|^4/L^2$, since leaving the interval requires $|W_x(i)|\gtrsim L$. Combine \eqref{rev} and Lemma~\ref{risk}, allowing also the change of denominator from $N-i$ to $N$. This gives
+\[
+ \E\sum_{x\in V_i}\frac{(p_{ix}^{\,\rm kill}-h_i r_x)^2}{h_i r_x}
+ \lesssim \frac{\mu_i}{nL}
+ \left(\frac{i-m}{n}+\frac{L^2}{n^2}+\frac1{L^2}\right).
+\]
+By the geometric sum in \eqref{tail}, the total is $O(\mu/L^3)$. Lemma~\ref{KL} now proves Theorem~\ref{adapt}.
+
+\section{New arrivals and the full path}
+Let $U_i$ count vacant sites that would be isolated upon arrival. Thus $a_i=U_i/(N-i)$ is the birth probability given the entire current history. Put $\beta_i=\mu_i/i$. We claim that
+\begin{equation}\label{birth}
+ \E|a_i-\beta_i|\lesssim
+ \frac1i\left(\sqrt{p_i\mu_i}+\frac{\mu_i F L}{\sqrt n}\right).
+\end{equation}
+Indeed in a Bernoulli sample the variable $p_iU_i/(1-p_i)$ (with $U_i$ evaluated on that sample) has mean $\mu_i$. Its variance is $O(p_i\mu_i+\mu_i^2 F^2L^2/n)$. The diagonal contributes $p_i\mu_i/(1-p_i)$. For the off-diagonal term, after weighting, the pair probability of two isolated anchors is multiplied by
+$1+(m_x(y)-1)p_i/(1-p_i)$, since their joining line may now have one other point. All other lines impose the same constraints off this joining line. Apply \eqref{pencil} and its averaged bound. Since $U_i$ decreases under inclusion, the fixed-size squared error about the same mean is at most three times the Bernoulli one. To see this, use a common ordering with an independent binomial sample size of mean $i$. According to the sign of the fixed-size deviation take the lower or upper size tail, including equality. Each has probability at least $1/3$ for large $n$ by the binomial central limit theorem. Cauchy--Schwarz proves \eqref{birth}.
+
+For $\mu=O(L)$, \eqref{birth} sums to $o(1)$ up to $b$. Use independent uniform random variables, one at each step, to decide the birth using $a_i$, then sample the next site uniformly within the corresponding class. The same variables with thresholds $\beta_i$ generate independent birth indicators, independent of $\F_m$. Their mismatch probability averaged over prefixes is $o(1)$. Beyond $b$ the probability of a birth is $o(1)$, since the mean birth probability at rank $j$ is $\E|\I_j|/j$ by exchangeability, decreases with $j$ by fixing the arriving site, and at $b$ is $O(n^{-4}/F)$ or smaller.
+
+When $\mu/L\to a\in(0,\infty)$, \eqref{mass} forces $c\to c_*$. For bounded $u=(i-m)L/n$, $\mu_i/\mu=\exp(-2Ac_*u)+o(1)$ uniformly. Hence
+\[
+ \sum_{i=m}^{b-1}\beta_i\longrightarrow
+ \frac a{c_*}\int_0^\infty e^{-2Ac_*u}\,du=\frac a2
+\]
+by \eqref{tail}. At $a=0$ use \eqref{tail} directly. Since $\sum\beta_i^2=o(1)$ the independent count is within $o(1)$ in total variation of a Poisson variable of the same mean, by coupling each bit to a Poisson variable at cost $O(\beta_i^2)$. This proves the birth assertion.
+
+Let $P_+$ be the conditional probability of at least one later birth. Then
+\[
+ P_+\le d(X,Q_m)\le P_+ + d(Y,Q_m).
+\]
+A new site in the recorded path detects every birth, while $X=Y$ in their absence. Theorem~\ref{old} at zero gives the finite-$a$ conclusion. If $\mu/L\to\infty$, for every fixed $R>0$ one can start later with mean asymptotic to $RL$. Indeed \eqref{w} gives successive mean ratios $1+O(L/n)$ up to $b$, where the mean vanishes. The unconditional probability of no birth after $m$ has limsup at most $e^{-R/2}$. Let $R\to\infty$. Since $0\le P_+\le1$, this proves Theorem~\ref{all} also at infinity.
+
+\section{The transition for the original sites}
+We now compute the information lost by assigning all original sites the same clock. Put $d=c_*$ and draw $(t,y)$ from $\rho_d$ in \eqref{rho}. Write $\lambda_v=\lambda_v(y)$ and $\theta_v=d\lambda_v/(1+d\lambda_v)$. Define
+\begin{align}
+ g(t,y)&=2d\{D(y)+y(1-y)+At\}
+     -d^2\sum_v\frac{\lambda_v^3}{1+d\lambda_v},\label{drift}\\
+ \mathcal J&=\frac{1}{(2Ad)^2}
+  \int\left(g(t,y)^2+\sum_v\lambda_v^2\theta_v(1-\theta_v)\right)
+       \rho_d(dt\,dy).\label{info}
+\end{align}
+These sums converge uniformly by $\lambda_v\le1/|v|_\infty$. The edge correction $D(y)$ is bounded by the same-ray estimate of \cite{B}. The vertical direction has $\lambda_v=1$, so the variance term alone is strictly positive.
+
+\begin{lemma}[Empirical second moment]\label{LLN}
+If $\mu/L^2\to z\in(0,\infty)$, then $c\to c_*$ and
+\[
+ \frac1{\mu}\sum_{x\in\I_m}W_x(m)^2
+ \ \longrightarrow\ (2Ac_*)^2\mathcal J
+ \qquad\text{in probability}.
+\]
+\end{lemma}
+\begin{proof}
+The density limit follows from \eqref{mass}. At each site write $W_x(m)$ as the deterministic term \eqref{center} plus the sum of $(m_v-1)(Z_v-u_v)/n$ over $m_v>0$. Temporarily retain only directions of height at most a fixed $H$ in the centered sum. In the deterministic term there is no truncation. Its limit is \eqref{drift} by \eqref{deg}, since the tail of the correction in \eqref{center} is $O(1/H)$.
+
+We justify the limiting occupancy law for these finitely many directions at one or two anchors. In the two-anchor case discard pairs for which the joining direction has height at most $H$, of product weight $O_H(nF/N)=o(1)$ by \eqref{mass}. Also discard pairs for which \eqref{pencil} exceeds a quantity tending to zero sufficiently slowly. Their product weight is $o(1)$, hence their actual joint mass is $o(\mu^2)$ by \eqref{anchors}. For the remaining pairs we claim that, conditional on isolation of both, the indicated bits have the joint law of independent Bernoulli variables of parameters $u_v$ at the respective sites, with $o(1)$ error uniform in the retained pairs. The corresponding assertion holds uniformly for a single anchor.
+
+It suffices by inclusion-exclusion to force any selection of those bits to zero. Work first under Bernoulli sampling conditional on anchor presence. Clear the joining line off the anchors, then require the selected punctured lines to be empty. Off the joining line this costs $(1-p)^{\sum m_v-O_H(1)}$, since distinct selected lines have at most one intersection. In the product of the single-line constraint probabilities remove each selected factor
+$f(m_v)=(1-p)^{m_v-1}(1+(m_v-1)p)$ for $m_v>0$. This yields exactly the factors $(1-p)^{m_v}/f(m_v)=1-u_v$ up to $1+o(1)$. Directions with $m_v=0$ have a deterministic zero bit.
+
+Here are details controlling the other factors. Shortening a block of size $k$ by one changes $\log f$ by at most $Ckp^2$ (use $f(0)=1$). On a forced line not through the other anchor $y$, the sum of $m_y(z)$ over its sites is $O(n^{3/2})$. Each direction through $y$ occurs at most once, so heights up to $\sqrt n$ contribute at most $\sum_{h\le\sqrt n}4h(n/h)$, and each remaining site costs at most $\sqrt n$. Thus shortening all opposite blocks costs $O_H(n^{-1/2})$ in the logarithm. The interactions among remaining blocks obey the same upper error as \eqref{pencil}: in the sequential proof from \cite{B} the block sizes and the overlap sum only decrease. Explicitly, when a block of size $k$ is exposed, previously constrained blocks force an expected number at most $p\sum_{z\text{ in block}}m_y(z)$ of its sites empty by negative correlation of inclusion with decreasing events. Each forced site increases success by at most $kp^2$. The lower bound by the product follows from positive association of decreasing events. The joining line contributes $O(pm_x(y))$ in the logarithm. All these errors vanish on the retained pairs. Bracketing at $p\pm L/n^{3/2}$ as in \eqref{anchors} transfers the result to fixed size since isolation with the prescribed empty lines is still decreasing off the anchors and the extra factors are bounded below for fixed $H$.
+
+Now truncate the square of the retained expression at a fixed level $T$. Its sum over $\I_m$, divided by $\mu$, has variance $o(1)$. Indeed, the diagonal is $O(T^2/\mu)$, the discarded pairs cost $o(1)$, and the remaining pair expectations factor to uniform additive $o(1)$ conditional on isolation, with the anchor probabilities handled by \eqref{av}. Its mean converges by \eqref{rho}--\eqref{deg} to the corresponding truncated second moment of
+\[
+ g(t,y)+\sum_{|v|_\infty\le H}\lambda_v(\zeta_v-\theta_v),
+\]
+with independent Bernoulli bits $\zeta_v$ of parameters $\theta_v$ given $(t,y)$. For this use of the spatial limit one may restrict to compact interior rectangles, where the profile limits are uniform by the sequential form of \eqref{deg}, and then discard the tails. The fourth-moment proof in Lemma~\ref{risk} applies uniformly to every retained sum, so removing the cap costs $O(1/T)$ in normalized expectation. The discarded centered tail changes the normalized second moment by $O(H^{-1/2})$ in $L^1$ by Cauchy--Schwarz and Lemma~\ref{risk}. Let $T$, then $H$, tend to infinity. Conditional centering gives \eqref{info}.
+\end{proof}
+
+\subsection{Independent lifetime likelihoods}
+Suppose $\mu/L^2\to z\in(0,\infty)$. Put $\varepsilon_x=r_x-1$ for the original isolates. By Lemma~\ref{risk}, the maximum of $|W_x(m)|/L$ over these sites tends to zero in probability, since the fourth-power sum divided by $L^4$ tends to zero in mean. In particular clipping is inactive with high probability. Lemma~\ref{LLN} gives
+\[
+ \max_x|\varepsilon_x|\ \longrightarrow 0,\qquad
+ \sum_x\varepsilon_x^2\ \longrightarrow z\mathcal J
+\]
+in probability, with maximum zero for an empty set. Fix any deterministic sequence of prefixes satisfying these two limits. Under $Q_m$ write $D_x'$ for the indicator that a clock rings by rank $b$ and sum over all its trials before ringing, excluding the ringing trial, or over all trials through $b$ for a censored clock. The log likelihood of $\widehat Q_m$ relative to $Q_m$ is
+\[
+ \sum_x\left[D_x'\log(1+\varepsilon_x)
+  +\sum_{i\text{ failed at }x}
+         \log\left(1-\frac{h_i\varepsilon_x}{1-h_i}\right)\right].
+\]
+At each site the linear coefficient $U_x=D_x'-\sum_{\rm failed} h_i/(1-h_i)$ has mean zero, by conditioning on reaching each trial. Its variance tends to one and its third absolute moment is bounded. Indeed the cumulative hazard of failed trials has tail at most $e^{-t}$ at level $t$ by multiplying survival probabilities. It converges to a standard exponential since $\max h_i=o(1)$ and $\sum_{i=m}^{b-1} h_i\to\infty$, by taking the first partial sum exceeding each fixed $t$. Also $D_x'\to1$ in probability. Replacing $h_i$ by $h_i/(1-h_i)$ changes the cumulative sum by $o(1)$ in every fixed moment.
+
+Taylor expansion now gives the log likelihood as
+\[
+ \sum_x\varepsilon_x U_x-\tfrac12\sum_x\varepsilon_x^2+o_{Q_m}(1).
+\]
+The failed-trial quadratic terms have expectation $O(\max h_i\sum_x\varepsilon_x^2)$, censoring costs $o(\sum_x\varepsilon_x^2)$ in the quadratic term, and the remaining cubic error is $O(\sum_x|\varepsilon_x|^3)$ in mean. Independence and the third-moment bound give the normal limit with mean $-z\mathcal J/2$ and variance $z\mathcal J$ by Lyapunov's theorem. For the log likelihood $T$, total variation is $\E_{Q_m}(1-e^T)_+$. The integrand is bounded continuous, and integration against this normal law gives $2\Phi(\sqrt{z\mathcal J}/2)-1$. This holds in probability for the random prefixes by the subsequence principle, hence in $L^1$ by boundedness. Theorem~\ref{adapt} transfers it to the real path.
+
+\subsection{Separation above the second scale}
+Suppose $\mu/L^2\to\infty$. Inspect the old sites at $j=m+\lfloor n/L\rfloor$ on the left side with $t\in[T,T+1]$ and $1/3\le y\le2/3$, for a sufficiently large fixed $T$. Denote this region by $G$. Its starting Bernoulli mean $\mu_m(G)$ is comparable to $\mu$ by \eqref{rho} and compactness. Uniformly on $G$ for $p_m\le p\le p_j$,
+\begin{equation}\label{tilt}
+ -(\log w_x)'(p)=
+ \frac{p}{1-p}\sum_{v:m_v>0}\frac{m_v(m_v-1)}{1+(m_v-1)p}
+ \ \ge\ 2A p N L+\eta n
+\end{equation}
+for some $\eta>0$. Indeed the denominator correction costs at most $O(p^2\sum m_v^3)=O(n)$, independently of $T$. By \eqref{deg} the term $2p(D_x-ANL)$ grows at least linearly in $T$ in units of $n$.
+
+Given $S_j$, the number of survivors from $G$ in $Y_j$ has the hypergeometric law for drawing $m$ sites from $S_j$ with $\I_j\cap G$ marked. Hence its mean is $(m/j)\sum_{x\in G}P_j(x)$. In the prediction the mean, averaged over starting prefixes, is $\prod_{i=m}^{j-1}(1-h_i)\sum_{x\in G}P_m(x)$. By \eqref{anchors}, the true mean is $\sum_{x\in G}p_m w_x(p_j)$ up to relative $o(1/L)$. Integrating \eqref{tilt} and using
+\[
+ \log\prod_{i=m}^{j-1}(1-h_i)
+ =-ANL(p_j^2-p_m^2)+O(L/n)
+\]
+shows that the predicted mean exceeds the true one by at least a constant times $\mu/L$. Both variances, including randomness of the prefix, are $O(\mu+\mu^2 L^5/\sqrt n)$ by \eqref{anchors}--\eqref{av} and conditional hypergeometric or binomial variance. This is $o((\mu/L)^2)$. A cut between the means separates the unconditional counts with probability tending to one. Averaging conditional distances can only increase the distance, so $d(Y,Q_m)\to1$ in $L^1$. This finishes Theorem~\ref{old}.
+
+\section{Transfer to other triple systems}
+The reverse sampling argument can be used when the lines in the grid are replaced by arbitrary links. We give a finite criterion in terms of a single uniform sample at each size. Its inputs require no information about the joint law at two sizes.
+
+\subsection{A criterion using the links}
+Let $H$ be a simple triple system on $N$ vertices, in uniform vertex order, and $2\le m<b<N$. Keep the notation $\I_i$ and $Y$ for the isolates and the original survivors. For $x\in\I_i$ and $z\notin S_i$ put
+\[
+ T_x(z)=\{y\in S_i\setminus\{x\}:\{x,y,z\}\in H\},\quad
+ B_x(i)=\{z:T_x(z)\ne\varnothing\},\quad K_x(i)=|B_x(i)|.
+\]
+The following quantities are computed at size $i$ alone:
+\[
+ R_x=\#\{z:|T_x(z)|\ge2\},\quad
+ G_x=\sum_{y\in S_i\setminus\{x\}} \#\{z:y\in T_x(z)\}^2,\quad
+ C_i=\sum_{x\ne y\in\I_i}\frac{|B_x(i)\cap B_y(i)|}{N-i}.
+\]
+Here $B_x(i)$ is a set of possible arrivals, distinct from the opposite-ray count used on the grid. All pair sums in this section are ordered.
+
+\begin{theorem}[Prediction from one initial count per site]\label{general}
+Choose deterministic $0<l_i\le u_i\le1/2$, put $\alpha_i=(m-1)/(i-1)$, and let $P_i$ denote projection to $[l_i,u_i]$. For an original survivor $x$ use independent clocks with probabilities
+\[
+ q_{ix}=P_i\left(\frac{K_x(m)}{\alpha_i(N-i)}\right),\qquad m\le i<b.
+\]
+Write $a_{ix}=K_x(i)/(N-i)$ and
+\[
+ E_i=\sum_{x\in\I_i}\frac{2}{l_i}
+ \left\{(a_{ix}-P_i(a_{ix}))^2+
+ \frac{(1-\alpha_i)G_x+(1-\alpha_i)^2R_x^2}{\alpha_i^2(N-i)^2}\right\}.
+\]
+The square of the mean conditional total variation distance for the path through $b$ is at most
+\[
+ \frac12\sum_{i=m}^{b-1}\E
+ \left[6u_i^2|\I_i|^2+3E_i+(1+\log N)C_i\right].
+\]
+\end{theorem}
+\begin{proof}
+Given $S_i$ and $x\in\I_i\cap S_m$, the same reverse sample as before selects a fraction $\alpha=\alpha_i$ of $S_i\setminus\{x\}$. No site of $S_i$ can block $x$ at size $m$, by its isolation at $i$. Thus $K_x(m)$ counts the nonempty $T_x(z)$ hit by this subsample. Each hit has probability at least $\alpha$, with equality for a singleton. The conditional bias relative to $\alpha K_x(i)$ is between zero and $(1-\alpha)R_x$.
+
+Two disjoint witness sets have nonpositive hit covariance. Indeed conditioning on missing one increases the sampling fraction on the remainder and decreases the probability of missing the other. For intersecting sets the covariance is at most $1-\alpha$ by considering the two miss indicators. Including diagonal terms, the number of ordered intersecting pairs is bounded by $G_x$ by charging a shared witness. Thus the conditional variance is at most $(1-\alpha)G_x$. Projecting the estimate and splitting off the target's distance to the interval gives the bound by $E_i$ in expectation, dropping the factor $m/i\le1$ for an isolate to be old. The ordered simultaneous term is bounded conditionally by $C_i$. Apply Lemma~\ref{KL} and the path comparison.
+\end{proof}
+
+For collinear triples, $R_x=0$ for every isolated $x$ and $G_x$ is the sum of squared line weights in the reverse sampling proof. The grid argument used $m/i$ in place of $\alpha_i$ and $N$ in place of $N-i$ to keep the clocks in a common multiplicative form.
+
+\subsection{A polynomial range for Steiner triple systems}
+A Steiner triple system contains exactly one triple on each pair of vertices. No algebraic structure is assumed.
+\begin{corollary}\label{STS}
+Take any sequence of Steiner triple systems of orders $N\to\infty$. Let $m=\lfloor c\sqrt{N\log N}\rfloor$ with fixed $c>1/\sqrt2$. Given the full prefix at $m$, predict $Y$ by independent clocks with probabilities
+\[
+ h_i'=(i-1)/(N-i),\qquad
+ m\le i<b=\lceil(c+2)\sqrt{N\log N}\rceil ,
+\]
+clearing survivors at $b+1$. The mean conditional total variation error tends to zero. For $1/\sqrt2<c<1$ the starting mean grows as $(c+o(1))N^{(1-c^2)/2}\sqrt{\log N}$.
+\end{corollary}
+\begin{proof}
+The link of each site is a perfect matching off that site. At an isolated site $K_x(i)=i-1$ exactly, since the partners of the other $i-1$ sites are distinct and vacant. The proposed marginal is therefore exact. We can use Lemma~\ref{KL} with zero squared error.
+
+For $m\le i\le b$ put $p=i/N$ and $v_i=i\exp(-i^2/(2N))$. Then
+\[
+ \E|\I_i|\sim v_i,\qquad
+ \Pr(x,y\in\I_i)=O(v_i^2/N^2)\quad (x\ne y).
+\]
+To verify these estimates, condition on inclusion of the one or two sites, and bracket the remaining sample at $p\pm \sqrt{i}\log N/N$. The binomial tail error is smaller than every inverse power of $N$, and the change in $Np^2$ is $o(1)$. At either rate $t$, a single link succeeds with probability $(1-t^2)^{(N-1)/2}\sim e^{-i^2/(2N)}$. With two anchors the third site of their triple must be absent. On the remaining $N-3$ sites there are two edge-disjoint perfect matchings. Expose the pair constraints successively. Given earlier success, each new pair has success probability between $1-t^2$ and $1-t^2+2t^3$. Indeed earlier constraints can force either endpoint absent only if its other partner is present, of probability at most $t$ under the decreasing constraints. Conditional on the other sites the unforced bits are independent. Thus joint success is asymptotic to $\exp(-i^2/N)$ since $Nt^3=o(1)$. As in Section~\ref{inputs}, forcing two further specified sites to be present has conditional probability $O(p^2)$ given both isolations.
+
+The third site on the two anchors is one common killer. Any other common killer needs two distinct sampled partners, by uniqueness of the triple on a pair. Hence
+\[
+ \E C_i\lesssim (v_i^2/N)(1+Np^2),\qquad
+ \E|\I_i|^2\lesssim v_i+v_i^2 .
+\]
+Now $v_i\le v_m$ for large $N$, $h_i'=O(\sqrt{\log N/N})$, and $b=O(\sqrt{N\log N})$. The entropy sum is at most
+$O((v_m+v_m^2)(\log N)^{5/2}/\sqrt N)=o(1)$ since $c^2>1/2$. Finally $v_b=o(1)$ handles the tail of the original path.
+\end{proof}
+
+This corollary concerns the sites present at the initial rank. The polynomial range would not by itself justify ignoring new isolated arrivals in the full path. We do not claim optimality of the lower endpoint.
+
+\paragraph{Verification and scope.}
+The finite entropy inequality, its log product formula and the uniform-arrival specialization are formalized in \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/lean/ClockEntropy.lean}{\texttt{ClockEntropy.lean}}. The path arguments and asymptotic results here are paper proofs. The finite tests in \texttt{check\_clocks.py} examine exact small examples. This supplement was developed and typeset with OpenAI Codex assistance and awaits independent review.
+\begin{thebibliography}{9}
+\bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/d53ca40184c980395a7495f49013343ac82c852c/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Companion draft, Sections 2 and 3.
+\bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/d53ca40184c980395a7495f49013343ac82c852c/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft, marked completion theorem.
+\bibitem{P} A.~A. Puhalskii, On the number of isolated vertices in a growing random graph, \emph{Rocky Mountain J. Math.} \textbf{43} (2013), no.~6, \href{https://doi.org/10.1216/RMJ-2013-43-6-1941}{doi:10.1216/RMJ-2013-43-6-1941}.
+\end{thebibliography}
+\end{document}

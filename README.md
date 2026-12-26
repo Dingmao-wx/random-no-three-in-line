@@ -30,6 +30,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Optimum on the nonisolated core.** The [grid proof](lean/GridResidual.lean) gives the conditional Poisson law after removing all isolated points from the optimization problem. The [general comparison](reports/grid-residual.md) also allows nonlinear corrections depending on the counts. Observing both the original and the core optimum can reveal the total count.
 
+**Predicting future isolation.** The [clock comparison](reports/clocks.md) conditions on the complete prefix of a uniform ordering and compares the remaining paths at every rank. The grid draft derives different transitions for the full path and the original survivors. A [finite entropy bound](lean/ClockEntropy.lean) is checked in Lean.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -47,6 +49,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
+| [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 11 | [Source](manuscripts/clocks/) |
 | [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |
 | [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
@@ -741,6 +744,18 @@ lake env lean CheckGridLabel.lean
 lake env lean CheckGridResidual.lean
 lake env lean CheckResidueRelabel.lean
 lake env lean --trust=0 PrintGridResidual.lean
+```
+
+## Predicting the future isolate sets
+
+The [guide](reports/clocks.md) separates the formalized one-step comparison from the paper proofs for the paths. From the repository root run
+
+```sh
+python -B manuscripts/clocks/check_clocks.py
+cd lean
+lake build ClockEntropy
+lake env lean --trust=0 CheckClockEntropy.lean
+lake env lean --trust=0 PrintClockEntropy.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

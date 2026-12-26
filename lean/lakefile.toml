@@ -663,3 +663,6 @@ name = "GridResidual"
 
 [[lean_lib]]
 name = "ResidueRelabel"
+
+[[lean_lib]]
+name = "ClockEntropy"

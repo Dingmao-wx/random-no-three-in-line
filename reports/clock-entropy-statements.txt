@@ -1,0 +1,28 @@
+def Conditioning.Clocks.hit.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → (Finset α → ℝ) → α → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] P x => ∑ A, if x ∈ A then P A else 0
+def Conditioning.Clocks.pairs.{u_1} : {α : Type u_1} → Finset α → ℝ :=
+fun {α} A => ↑A.card * (↑A.card - 1)
+def Conditioning.Clocks.loss : ℝ → ℝ → ℝ :=
+fun p q => (p - q) ^ 2 / q
+def Conditioning.Clocks.independent.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → (α → ℝ) → Finset α → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] q A => ∏ x, if x ∈ A then q x else 1 - q x
+def Conditioning.Clocks.step.{u_1, u_2} : {α : Type u_1} →
+  [inst : DecidableEq α] → {β : Type u_2} → [inst : Fintype β] → (β → Finset α) → Finset α → ℝ :=
+fun {α} [DecidableEq α] {β} [Fintype β] D A => ∑ z, if D z = A then (↑(Fintype.card β))⁻¹ else 0
+Conditioning.Clocks.independent_sum.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (q : α → ℝ) :
+  ∑ A, independent q A = 1
+Conditioning.Clocks.relative_entropy.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {P : Finset α → ℝ} {B : ℝ}
+  (hp : ∀ (A : Finset α), 0 ≤ P A) (ht : ∑ A, P A = 1) (hB : 0 ≤ B)
+  (hb : ∀ (x : α), 0 < hit P x → Real.exp (-B) ≤ hit P x) {q : α → ℝ} (hq : ∀ (x : α), 0 < q x)
+  (hu : ∀ (x : α), q x ≤ 1 / 2) :
+  ∑ A, P A * Real.log (P A / independent q A) ≤
+    6 * (∑ x, q x) ^ 2 + 3 * ∑ x, loss (hit P x) (q x) + (1 + B) * ∑ A, P A * pairs A
+Conditioning.Clocks.uniform_step.{u_1, u_2} {α : Type u_1} [Fintype α] [DecidableEq α] {β : Type u_2} [Fintype β]
+  [Nonempty β] (D : β → Finset α) {q : α → ℝ} (hq : ∀ (x : α), 0 < q x) (hu : ∀ (x : α), q x ≤ 1 / 2) :
+  ∑ A, step D A * Real.log (step D A / independent q A) ≤
+    6 * (∑ x, q x) ^ 2 + 3 * ∑ x, loss (↑{z | x ∈ D z}.card / ↑(Fintype.card β)) (q x) +
+      (1 + Real.log ↑(Fintype.card β)) * ((∑ z, pairs (D z)) / ↑(Fintype.card β))
+'Conditioning.Clocks.relative_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]

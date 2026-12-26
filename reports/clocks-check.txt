@@ -1,0 +1,5 @@
+1024 labelled triple systems on five sites {'collisions': 14315, 'kernels': 16960, 'redundant': 8000, 'reverse': 58880}
+Fano plane {'collisions': 56, 'kernels': 84, 'redundant': 0, 'reverse': 378}
+3x3 grid {'collisions': 276, 'kernels': 416, 'redundant': 0, 'reverse': 3432}
+3x3 full suffix laws: 336 prefixes, 216 nontrivial birth probabilities
+Finite checks passed. The path limits require the paper proofs.
