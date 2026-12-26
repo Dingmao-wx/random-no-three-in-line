@@ -1,0 +1,8 @@
+'Conditioning.Decouple.support_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.support_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.prod_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.sum_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.budget_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.budget_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.pair_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.compare_many' depends on axioms: [propext, Classical.choice, Quot.sound]

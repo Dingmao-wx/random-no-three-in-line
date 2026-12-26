@@ -1,0 +1,115 @@
+def Conditioning.bernWeight.{u_1} : {α : Type u_1} → Finset α → ℝ → Finset α → ℝ :=
+fun {α} v p a => p ^ a.card * (1 - p) ^ (v.card - a.card)
+def Conditioning.Decouple.avg.{u_1} : {α : Type u_1} → ℝ → Finset α → (Finset α → ℝ) → ℝ :=
+fun {α} p v f => ∑ s ∈ v.powerset, bernWeight v p s * f s
+def Conditioning.Decouple.mix.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset α → Finset α → Finset α → Finset α :=
+fun {α} [DecidableEq α] D s t => s \ D ∪ t ∩ D
+def Conditioning.Decouple.joint.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → ℝ → Finset α → Finset α → (Finset α → ℝ) → (Finset α → ℝ) → ℝ :=
+fun {α} [DecidableEq α] p v D f g => avg p v fun s => f s * avg p v fun t => g (mix D s t)
+def Conditioning.Decouple.mark.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset α → (Finset α → ℝ) → Finset α → ℝ :=
+fun {α} [DecidableEq α] S f s => if S ⊆ s then f s else 0
+def Conditioning.Decouple.Supports.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → (Finset α → ℝ) → (α → Finset (Finset α)) → Prop :=
+fun {α} [DecidableEq α] f F => ∀ (x : α) (s : Finset α), f s - put x f s ≤ ∑ U ∈ F x, mark U f s
+def Conditioning.Decouple.loadAt.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → ℝ → Finset (Finset α) → Finset (Finset α) → ℝ :=
+fun {α} [DecidableEq α] p F G => ∑ U ∈ F, ∑ V ∈ G, p ^ (U ∪ V).card
+def Conditioning.Decouple.budget.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → ℝ → Finset α → (α → Finset (Finset α)) → (α → Finset (Finset α)) → ℝ :=
+fun {α} [DecidableEq α] p v F G => ∑ x ∈ v, p / (1 - p) * loadAt p (F x) (G x)
+def Conditioning.Decouple.pairSum.{u_2} : {ι : Type u_2} → [inst : DecidableEq ι] → Finset ι → (ι → ι → ℝ) → ℝ :=
+fun {ι} [DecidableEq ι] I b => (∑ i ∈ I, ∑ j ∈ I.erase i, b i j) / 2
+def Conditioning.Decouple.totalCost.{u_1, u_2} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    {ι : Type u_2} → [inst : DecidableEq ι] → ℝ → Finset α → Finset ι → (ι → α → Finset (Finset α)) → ℝ :=
+fun {α} [DecidableEq α] {ι} [DecidableEq ι] p v I W => pairSum I fun i j => budget p v (W i) (W j)
+def Conditioning.Decouple.edgeCost.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → ℝ → Finset α → Finset (Finset α) → Finset (Finset α) → ℝ :=
+fun {α} [DecidableEq α] p v H K => ∑ e ∈ H, ∑ b ∈ K, ↑(v ∩ (e ∩ b)).card * p ^ (e ∪ b).card / (1 - p)
+def Conditioning.Legal.{u_1} : {α : Type u_1} → Finset (Finset α) → Finset α → Prop :=
+fun {α} H s => ∀ e ∈ H, ¬e ⊆ s
+def Conditioning.Decouple.prob.{u_1} : {α : Type u_1} → ℝ → Finset α → (Finset α → Prop) → ℝ :=
+fun {α} p v P => avg p v (test P)
+Conditioning.Decouple.joint_gap.{u_1} {α : Type u_1} [DecidableEq α] {v D : Finset α} {x : α} (hx : x ∉ v) (hd : x ∉ D)
+  (p : ℝ) (f g : Finset α → ℝ) :
+  joint p (insert x v) D f g - joint p (insert x v) (insert x D) f g =
+    p * (1 - p) * joint p v D (fun s => f s - put x f s) fun s => g s - put x g s
+Conditioning.Decouple.witness_mass.{u_1} {α : Type u_1} [DecidableEq α] {v D : Finset α} {p : ℝ} {f g : Finset α → ℝ}
+  (hp : 0 ≤ p) (hu : p ≤ 1) (hf : ∀ (s : Finset α), 0 ≤ f s) (hg : ∀ (s : Finset α), 0 ≤ g s) (hf' : Antitone f)
+  (hg' : Antitone g) (S T : Finset α) : joint p v D (mark S f) (mark T g) ≤ p ^ (S ∪ T).card * joint p v D f g
+Conditioning.Decouple.compare_many.{u_1, u_2} {α : Type u_1} [DecidableEq α] {p : ℝ} {ι : Type u_2} [DecidableEq ι]
+  (v : Finset α) (I : Finset ι) (hp : 0 ≤ p) (hu : p < 1) {a : ι → Finset α → ℝ} {W : ι → α → Finset (Finset α)}
+  (ha : ∀ i ∈ I, ∀ (s : Finset α), 0 ≤ a i s) (hm : ∀ i ∈ I, Antitone (a i)) (hW : ∀ i ∈ I, Supports (a i) (W i)) :
+  (∏ i ∈ I, avg p v (a i) ≤ avg p v fun s => ∏ i ∈ I, a i s) ∧
+    (avg p v fun s => ∏ i ∈ I, a i s) ≤ Real.exp (totalCost p v I W) * ∏ i ∈ I, avg p v (a i)
+Conditioning.Decouple.hypergraph_compare.{u_1, u_2} {α : Type u_1} [DecidableEq α] {p : ℝ} {ι : Type u_2}
+  [DecidableEq ι] (v : Finset α) (I : Finset ι) (H : ι → Finset (Finset α)) (hp : 0 ≤ p) (hu : p < 1) :
+  (∏ i ∈ I, prob p v (Conditioning.Legal (H i)) ≤ prob p v fun s => ∀ i ∈ I, Conditioning.Legal (H i) s) ∧
+    (prob p v fun s => ∀ i ∈ I, Conditioning.Legal (H i) s) ≤
+      Real.exp (pairSum I fun i j => edgeCost p v (H i) (H j)) * ∏ i ∈ I, prob p v (Conditioning.Legal (H i))
+Conditioning.Decouple.forced_many.{u_1, u_2} {α : Type u_1} [DecidableEq α] {v S T : Finset α} {p : ℝ} {ι : Type u_2}
+  [DecidableEq ι] (I : Finset ι) (hs : S ⊆ v) (ht : T ⊆ v) (hp : 0 ≤ p) (hu : p < 1) {a : ι → Finset α → ℝ}
+  {W : ι → α → Finset (Finset α)} (ha : ∀ i ∈ I, ∀ (s : Finset α), 0 ≤ a i s) (hm : ∀ i ∈ I, Antitone (a i))
+  (hW : ∀ i ∈ I, Supports (a i) (W i)) (h : ∀ (s : Finset α), Disjoint T s → ∏ i ∈ I, a i s ≤ ∏ i ∈ I, a i (S ∪ s)) :
+  p ^ S.card * ((1 - p) ^ T.card * ∏ i ∈ I, avg p v (a i)) ≤ avg p v (mark S fun s => ∏ i ∈ I, a i s) ∧
+    avg p v (mark S fun s => ∏ i ∈ I, a i s) ≤ p ^ S.card * (Real.exp (totalCost p v I W) * ∏ i ∈ I, avg p v (a i))
+'Conditioning.Decouple.compare_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.hypergraph_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.forced_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.jointMass : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} I p => prob p Finset.univ fun s => I ⊆ iso (triples n) s
+def Conditioning.Square.separateMass : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} I p => p ^ I.card * ∏ x ∈ I, siteProduct x p
+def Conditioning.Square.lineLoad : {n : ℕ} → Point n → Point n → ℝ :=
+fun {n} x z => if x = z then 0 else ↑(punctured x z).card
+def Conditioning.Square.overlapLoad : {n : ℕ} → Point n → Point n → ℝ :=
+fun {n} x y => ∑ z, lineLoad x z * lineLoad y z
+def Conditioning.Square.pairError : {n : ℕ} → ℝ → Point n → Point n → ℝ :=
+fun {n} p x y => p * lineLoad x y + p ^ 3 * overlapLoad x y
+Conditioning.Square.joint_impossible {n : ℕ} {I : Finset (Point n)} (hI : ¬RandomGrid.Legal I) (p : ℝ) :
+  jointMass I p = 0
+Conditioning.Square.pencil_log_compare {n : ℕ} {I : Finset (Point n)} {p C : ℝ} (hI : RandomGrid.Legal I) (hp : 0 < p)
+  (hu : p ≤ 1 / 2) (hc : p * ↑n ≤ C) :
+  0 < jointMass I p ∧ |Real.log (jointMass I p / separateMass I p)| ≤ 4 * (1 + C) * pairSum I (pairError p)
+Conditioning.Square.weighted_error {n : ℕ} {p : ℝ} (hp : 0 ≤ p) {q : Point n → ℝ} {B : ℝ}
+  (hq : ∀ (x : Point n), 0 ≤ q x) (hb : ∀ (x : Point n), q x ≤ B) (ht : ∑ x, q x = 1) :
+  ∑ x, ∑ y, q x * q y * pairError p x y ≤ B * errorRow n p
+'Conditioning.Square.pencil_log_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Conditioning.Square.regionMean : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} R p => ∑ S ∈ Finset.univ.powerset, ↑(R ∩ iso (triples n) S).card * bernWeight Finset.univ p S
+def Conditioning.Square.regionVariance : {n : ℕ} → Finset (Point n) → ℝ → ℝ :=
+fun {n} R p =>
+  ∑ s ∈ Finset.univ.powerset, (↑(R ∩ iso (triples n) s).card - regionMean R p) ^ 2 * bernWeight Finset.univ p s
+def Conditioning.Square.varCost : ℝ → ℝ :=
+fun C => C * scaleBound C * (1 + covCost C * (9 * C + 81 * C ^ 3))
+def Conditioning.Square.covCost : ℝ → ℝ :=
+fun C => 4 * (1 + C) * Real.exp (4 * (1 + C) * (C + 18 * C ^ 3))
+def Conditioning.Square.varRate : ℕ → ℝ → ℝ → ℝ :=
+fun n c C => varCost C * ((Real.log ↑n + 1) ^ 2 / ↑n ^ (6 / Real.pi ^ 2 * c ^ 2))
+Conditioning.Square.regional_bound {n : ℕ} {C c d : ℝ} (R : Finset (Point n)) (hn : 0 < n) (hc : 0 < c) (hd : c ≤ d)
+  (hC : d ≤ C) (hu : d / ↑n ≤ 1 / 2) :
+  |regionVariance R (d / ↑n) - regionMean R (d / ↑n)| ≤ regionMean R (d / ↑n) * varRate n c C
+Conditioning.Square.uniform_regional_variance {c ε : ℝ} (hc : 0 < c) (C : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (R : Finset (Point n)), |regionVariance R (d / ↑n) - regionMean R (d / ↑n)| ≤ ε * regionMean R (d / ↑n)
+def Conditioning.Square.meanScale : ℕ → ℝ → ℝ :=
+fun n d => ↑n ^ (1 - 6 / Real.pi ^ 2 * d ^ 2) / widthScale n
+def Conditioning.Square.deviationMass : {n : ℕ} → Finset (Point n) → ℝ → ℝ → ℝ :=
+fun {n} R p ε =>
+  ∑ s ∈ {s ∈ Finset.univ.powerset | ε * regionMean R p ≤ |↑(R ∩ iso (triples n) s).card - regionMean R p|},
+    bernWeight Finset.univ p s
+Conditioning.Square.moving_concentration {C c ε : ℝ} {d : ℕ → ℝ} (hc : 0 < c)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, d n ∈ Set.Icc c C) (R : (n : ℕ) → Finset (Point n)) (hε : 0 < ε)
+  (hm : Filter.Tendsto (fun n => regionMean (R n) (d n / ↑n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => deviationMass (R n) (d n / ↑n) ε) Filter.atTop (nhds 0)
+Conditioning.Square.bernoulli_concentration {C c ε : ℝ} {d : ℕ → ℝ} (hc : 0 < c)
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, d n ∈ Set.Icc c C)
+  (hz : Filter.Tendsto (fun n => meanScale n (d n)) Filter.atTop Filter.atTop) (hε : 0 < ε) :
+  Filter.Tendsto (fun n => deviationMass Finset.univ (d n / ↑n) ε) Filter.atTop (nhds 0)
+'Conditioning.Square.uniform_regional_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moving_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.bernoulli_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]

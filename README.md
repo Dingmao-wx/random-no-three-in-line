@@ -4,6 +4,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Verified result.** The [uniform Bernoulli isolation mean](reports/grid-mean.md) now has a Lean proof from the finite sample space, including the leading constant and a bound on the mass outside the boundary layer. See the [printed statements](reports/grid-mean-statement.txt) for the critical mean and extinction results as well.
 
+**Dependence and concentration.** A [finite comparison for arbitrary hypergraphs](reports/hypergraph-comparison.md) leads to [joint isolation bounds and a uniform variance theorem](reports/regional-variance.md) for any deterministic region of the square grid.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -361,6 +363,31 @@ lake env lean CheckTailRows.lean
 lake env lean CheckGridMean.lean
 lake env lean CheckIsolateWindow.lean
 lake env lean --trust=0 PrintGridMean.lean
+```
+
+### Joint isolation and regional variance
+
+[Hypergraph theorem](lean/HypergraphComparison.lean) · [Pencil comparison](lean/PencilOverlap.lean) · [Variance](lean/RegionalVariance.lean) · [Concentration](lean/IsolateConcentration.lean) · [Printed statements](reports/dependence-statements.txt)
+
+The general comparison bounds the probability of simultaneously avoiding several hypergraphs using only overlaps between distinct families in the exponent. In the grid application, the variance of the number of isolates in any deterministic region differs from its mean by a uniformly vanishing fraction of the mean. A diverging regional mean implies concentration. See the [proof and scope](reports/regional-variance.md).
+
+```sh
+cd lean
+lake build BernCoupling WitnessMass ProductComparison WitnessProducts HypergraphComparison ForcedComparison
+lake build PencilJoint PencilOverlap PencilRows PencilCovariance RegionalVariance IsolateConcentration
+lake env lean CheckBernCoupling.lean
+lake env lean CheckWitnessMass.lean
+lake env lean CheckProductComparison.lean
+lake env lean CheckWitnessProducts.lean
+lake env lean CheckHypergraphComparison.lean
+lake env lean CheckForcedComparison.lean
+lake env lean CheckPencilJoint.lean
+lake env lean CheckPencilOverlap.lean
+lake env lean CheckPencilRows.lean
+lake env lean CheckPencilCovariance.lean
+lake env lean CheckRegionalVariance.lean
+lake env lean CheckIsolateConcentration.lean
+lake env lean --trust=0 PrintDependence.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

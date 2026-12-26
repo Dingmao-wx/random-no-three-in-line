@@ -1,0 +1,4 @@
+'Conditioning.Square.chebyshev_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moving_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.growing_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.bernoulli_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]

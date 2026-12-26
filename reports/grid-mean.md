@@ -82,7 +82,7 @@ The right side stays nonnegative when $t<T$. Telescoping over all $a$ gives at m
 * **critical_mean.** If $d_n$ is eventually nonnegative and $Ad_n^2L-L+\log L+\log\ell\to v\in\mathbb R$, then $d_n\to c_*=A^{-1/2}$ and $\mathbb E I\to K(c_*)e^{-v}$. The scale equals the exponential of the negative window coordinate.
 * **bernoulli_extinction.** If $d_n$ eventually lies in a fixed compact positive interval and $\Lambda_n(d_n)\to0$, then $\Pr(I=0)\to1$. The finite probability weights sum to one, and $1-\mathbb E I\le\Pr(I=0)\le1$.
 
-A critical mean by itself does not determine a distribution. The Poisson limit, concentration in the diverging regime, passage to a fixed sample size, and the last occurrence in a random ordering require additional arguments.
+The [regional variance proof](regional-variance.md) establishes concentration in the diverging regime under independent retention. The critical Poisson limit, passage to a fixed sample size, and the last occurrence in a random ordering require additional arguments.
 
 ## Verification
 

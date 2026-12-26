@@ -1,0 +1,5 @@
+'Conditioning.Decouple.share_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.harris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.split_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.compare' depends on axioms: [propext, Classical.choice, Quot.sound]

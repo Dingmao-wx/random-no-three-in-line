@@ -1,0 +1,6 @@
+'Conditioning.Square.site_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.error_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.regional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.var_rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_regional_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

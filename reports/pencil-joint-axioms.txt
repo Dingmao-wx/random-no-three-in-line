@@ -1,0 +1,8 @@
+'Conditioning.Square.adjacent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.pencil_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.pencil_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.marked_pencils' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.pencil_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.pencil_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.joint_compare' depends on axioms: [propext, Classical.choice, Quot.sound]

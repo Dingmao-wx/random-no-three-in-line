@@ -129,3 +129,39 @@ name = "GridMean"
 
 [[lean_lib]]
 name = "IsolateWindow"
+
+[[lean_lib]]
+name = "BernCoupling"
+
+[[lean_lib]]
+name = "WitnessMass"
+
+[[lean_lib]]
+name = "ProductComparison"
+
+[[lean_lib]]
+name = "WitnessProducts"
+
+[[lean_lib]]
+name = "HypergraphComparison"
+
+[[lean_lib]]
+name = "ForcedComparison"
+
+[[lean_lib]]
+name = "PencilJoint"
+
+[[lean_lib]]
+name = "PencilOverlap"
+
+[[lean_lib]]
+name = "PencilRows"
+
+[[lean_lib]]
+name = "PencilCovariance"
+
+[[lean_lib]]
+name = "RegionalVariance"
+
+[[lean_lib]]
+name = "IsolateConcentration"

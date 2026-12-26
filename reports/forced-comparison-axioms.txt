@@ -1,0 +1,6 @@
+'Conditioning.Decouple.force_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.clear_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.clear_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.forced_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Decouple.forced_many' depends on axioms: [propext, Classical.choice, Quot.sound]
