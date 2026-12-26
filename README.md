@@ -154,6 +154,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckSiteLoss.lean
 ```
 
+### Partition function and fixed-size density bounds
+
+[Estimates and proof guide](reports/partition.md) · [Lean proofs](lean/Partition.lean) · [Examples and queries](lean/CheckPartition.lean) · [Axiom report](reports/partition-axioms.txt)
+
+Sequential insertion gives a sum of local errors for the log partition function. The density comparison retains explicit binomial masses and the Poisson level factor.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss Partition
+lake env lean CheckPartition.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

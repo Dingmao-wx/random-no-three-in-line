@@ -36,3 +36,6 @@ name = "Exceptional"
 
 [[lean_lib]]
 name = "SiteLoss"
+
+[[lean_lib]]
+name = "Partition"
