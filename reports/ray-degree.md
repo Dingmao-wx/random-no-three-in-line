@@ -37,6 +37,6 @@ $$
 
 ## Scope
 
-The explicit inequalities are finite and uniform. The analytic evaluation of $F_n$ with leading term $(6/\pi^2)\log n$ remains separate. The exact edge identity does not control the opposite-ray term at positive distance from the edge. Recovering a leading multiplicative constant for the mean requires finer estimates than a bounded error in the logarithm.
+The explicit inequalities are finite and uniform. The [totient estimates](totient.md) give the leading term $(6/\pi^2)\log n$ and the additive constant of $F_n$. The exact edge identity does not control the opposite-ray term at positive distance from the edge. Recovering a leading multiplicative constant for the mean requires finer estimates than a bounded error in the logarithm.
 
 [Audit script](../lean/CheckRayDegree.lean) · [Axiom dependencies](ray-degree-axioms.txt)

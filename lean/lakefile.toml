@@ -69,3 +69,9 @@ name = "GridMoment"
 
 [[lean_lib]]
 name = "RayDegree"
+
+[[lean_lib]]
+name = "TotientScale"
+
+[[lean_lib]]
+name = "TotientConstant"

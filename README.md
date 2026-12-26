@@ -274,6 +274,19 @@ lake build RayDegree
 lake env lean CheckRayDegree.lean
 ```
 
+### Totient estimates and the isolation exponent on the left edge
+
+[Proof map and scope](reports/totient.md) · [Leading coefficient](lean/TotientScale.lean) · [Additive constant and summatory estimate](lean/TotientConstant.lean)
+
+The two analytic totient estimates in the boundary paper are formalized. The conditional isolation probability has logarithmic exponent −6c²/π² along every sequence of left-edge sites for fixed positive c.
+
+```sh
+cd lean
+lake build TotientScale TotientConstant
+lake env lean CheckTotientScale.lean
+lake env lean CheckTotientConstant.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
