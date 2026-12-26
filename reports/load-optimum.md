@@ -21,7 +21,7 @@ Two inputs involve a uniform $(m-1)$-set. One is an upper bound $W$ on $\mathbb 
 
 Theorem 1.1 uses dense top degrees, bounded completions within every layer, the logarithmic range and a sublinear expected rank. Sections 4 and 5 estimate the variance, damage and square load. Section 6 checks the hypotheses of [Schacht, Theorem 3.3](https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p01-p.pdf#page=10) when the top layer has dense supersaturation. Corollary 7.1 treats collisions of sums of multisets after cancellation. This includes three-term progressions for Sidon sets. The conditional law is stated separately for $M$ and $M-I$. Revealing both would give the total $I$ exactly.
 
-The [growing-list proof](critical-lists.md) now formalizes the limit from moment assumptions. The host estimates, the residual label argument and the arithmetic application remain on paper. The application and the general theorem are drafts for independent review. No priority claim is made.
+The [growing-list proof](critical-lists.md) now formalizes the limit from moment assumptions. The [residual label and more general corrections](grid-residual.md) have since been checked in Lean. The host estimates and the arithmetic application remain on paper. The application and the general theorem are drafts for independent review. No priority claim is made.
 
 ## Checks
 

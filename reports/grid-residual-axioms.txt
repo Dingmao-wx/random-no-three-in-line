@@ -1,0 +1,7 @@
+'Conditioning.Bridges.grid_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_label_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.small_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.uniform_grid_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.uniform_grid_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_residual_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

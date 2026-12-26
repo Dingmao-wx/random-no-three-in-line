@@ -54,7 +54,7 @@ The conversion from the host assumptions to the moment estimates, the argument f
 
 ## Verification
 
-Lean 4.19.0 recompiled all 24 proof modules affected by the change in **ScaledPrice** in a second build directory using cached dependencies, including **UniformOptimum** and **TripleOptimum**. The eleven modules below contain 63 checked theorem declarations, with 43 additions. Only standard Lean axioms appeared. The statement log used trust level zero.
+Lean 4.19.0 recompiled all 24 proof modules affected by the change in **ScaledPrice** in a second build directory using cached dependencies, including **UniformOptimum** and **TripleOptimum**. The eleven modules below contain 64 checked theorem declarations including the later [sparse joint bound](grid-residual.md). Only standard Lean axioms appeared. The statement log used trust level zero.
 
 | Module | Theorems and checks | Axiom output |
 |---|---:|---|
@@ -64,7 +64,7 @@ Lean 4.19.0 recompiled all 24 proof modules affected by the change in **ScaledPr
 | [RegionalPrice](../lean/RegionalPrice.lean) | [6](../lean/CheckRegionalPrice.lean) | [Log](regional-price-axioms.txt) |
 | [NormalizedLoad](../lean/NormalizedLoad.lean) | [3](../lean/CheckNormalizedLoad.lean) | [Log](normalized-load-axioms.txt) |
 | [PooledRate](../lean/PooledRate.lean) | [8](../lean/CheckPooledRate.lean) | [Log](pooled-rate-axioms.txt) |
-| [SparseLabel](../lean/SparseLabel.lean) | [4](../lean/CheckSparseLabel.lean) | [Log](sparse-label-axioms.txt) |
+| [SparseLabel](../lean/SparseLabel.lean) | [5](../lean/CheckSparseLabel.lean) | [Log](sparse-label-axioms.txt) |
 | [UniformIsolation](../lean/UniformIsolation.lean) | [3](../lean/CheckUniformIsolation.lean) | [Log](uniform-isolation-axioms.txt) |
 | [ConstantStein](../lean/ConstantStein.lean) | [3](../lean/CheckConstantStein.lean) | [Log](constant-stein-axioms.txt) |
 | [DirectTotal](../lean/DirectTotal.lean) | [5](../lean/CheckDirectTotal.lean) | [Log](direct-total-axioms.txt) |

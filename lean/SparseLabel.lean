@@ -67,11 +67,10 @@ theorem sample_empty (s : Finset α) {g : List ℕ → ℝ} (hg : ∀ t, |g t| �
   have h1 : (1:ℝ) ≤ number H (footprint U) s := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hz
   exact (abs_sub ..).trans ((add_le_add (hg _) (hg _)).trans (by linarith))
 
-theorem sparse_label (H : Finset (Finset α)) (r : Finset α → ℕ)
+theorem sparse_joint (H : Finset (Finset α)) (r : Finset α → ℕ)
     (h : Central α p m) (hs : U.Pairwise Disjoint) :
-    hDistance H r p m U ≤ 4098 * hMean H (footprint U) p := by
-  unfold hDistance
-  apply slice_conditional (Q := hProduct H p U)
+    ∀ f : ℕ → List ℕ → ℝ, (∀ i t, |f i t| ≤ 1) →
+      |hGap H r p m U f| ≤ 4098 * hMean H (footprint U) p := by
   intro f hf
   let v := freeWeight H (footprint U)
   have hh := incoming_slice v h
@@ -80,11 +79,18 @@ theorem sparse_label (H : Finset (Finset α)) (r : Finset α → ℕ)
       2*v.incoming s + 2*hMean H (footprint U) p :=
     (abs_sub_le _ (f (r s) (emptyCounts U)) _).trans (add_le_add
       (sample_empty s (hf _)) (product_empty h.hp (by linarith [h.hu]) hs (hf _)))
-  rw [← level_sub]
+  rw [hGap,← level_sub]
   refine (level_abs ..).trans ((level_mono (fun s _ => hb s)).trans ?_)
   rw [level_add,level_scale,slice_const _ (by simpa using h.valid)]
   change 2 * slice univ m v.incoming + 2 * v.total p ≤ 4098 * v.total p
   linarith only [hh]
+
+theorem sparse_label (H : Finset (Finset α)) (r : Finset α → ℕ)
+    (h : Central α p m) (hs : U.Pairwise Disjoint) :
+    hDistance H r p m U ≤ 4098 * hMean H (footprint U) p := by
+  unfold hDistance
+  apply slice_conditional (Q := hProduct H p U)
+  exact sparse_joint H r h hs
 
 end
 end Conditioning.Bridges

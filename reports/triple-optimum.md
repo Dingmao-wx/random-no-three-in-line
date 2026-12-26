@@ -33,7 +33,7 @@ Lean 4.19.0 compiled the eight modules in a second build directory using cached 
 
 The [exact test](../manuscripts/single-conflict/check_single.py) uses integer arithmetic. It checks every labelled triple system on five vertices, the three-term progressions on eleven integers and the doubled progression system on five integers. It checks the local score implication, insertion effects, deterministic charges and independent square-load estimate at $p=1/3$. A separate check compares the two total variation formulas using the count marginal as a rational reference. The [results](single-conflict-check.txt) do not test the large-sample assumptions.
 
-The pair estimates, asymptotic theorem, residual and modular labels, and interval and replicated interval applications are **paper arguments**. The interval rank input uses the [random Roth theorem of Kohayakawa, Łuczak and Rödl](https://users.ime.usp.br/~yoshi/MSs/ap3/ap3.pdf). Neither a priority claim nor an independent review is implied.
+For this criterion the pair estimates, asymptotic theorem, residual and modular labels, and interval and replicated interval applications are **paper arguments**. Separate proofs use the [mixed-edge comparison](load-optimum.md) and [corrected labels](grid-residual.md). The interval rank input uses the [random Roth theorem of Kohayakawa, Łuczak and Rödl](https://users.ime.usp.br/~yoshi/MSs/ap3/ap3.pdf). Neither a priority claim nor an independent review is implied.
 
 | Module | Theorems and checks | Axiom output |
 |---|---:|---|

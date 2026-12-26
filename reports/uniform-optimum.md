@@ -16,7 +16,7 @@ $$
 
 The inner supremum is over disjoint lists. Region shapes and means may change with $n$ and $d$. Empty regions are allowed. The event in the total variation supremum can depend on $j$. Averaging over the attained values of $M$ is essential. The assertion gives no uniform estimate at an individual rare conditioning value. The formal statement uses the one-sided event supremum, equivalent to total variation for probability laws.
 
-**slow_growth** proves the same assertion for some nondecreasing $S=s(n)\to\infty$ depending only on the density interval. It selects a length by diagonalization. Section 4 of the [finite comparison note](fixed-optimum.md) gives a separate paper argument with an explicit power of $\log n$, the residual label $M-I$, and the change to fixed-size means. These refinements are outside the two Lean conclusions here.
+**slow_growth** proves the same assertion for some nondecreasing $S=s(n)\to\infty$ depending only on the density interval. It selects a length by diagonalization. Section 4 of the [finite comparison note](fixed-optimum.md) gives a separate paper argument with an explicit power of $\log n$, the residual label $M-I$, and the change to fixed-size means. The [subsequent formalization](grid-residual.md) covers the residual label and more general corrections. The explicit rate and the mean conversion remain on paper.
 
 ## How the regional errors disappear
 

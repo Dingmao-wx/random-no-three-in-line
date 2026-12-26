@@ -636,3 +636,30 @@ name = "DirectTotal"
 
 [[lean_lib]]
 name = "CriticalLists"
+
+[[lean_lib]]
+name = "PoissonEnvelope"
+
+[[lean_lib]]
+name = "ProductShift"
+
+[[lean_lib]]
+name = "SliceExchange"
+
+[[lean_lib]]
+name = "LabelShift"
+
+[[lean_lib]]
+name = "CorrectedRank"
+
+[[lean_lib]]
+name = "UniformOffsets"
+
+[[lean_lib]]
+name = "GridLabel"
+
+[[lean_lib]]
+name = "GridResidual"
+
+[[lean_lib]]
+name = "ResidueRelabel"

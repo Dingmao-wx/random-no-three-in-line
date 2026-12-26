@@ -1,0 +1,3 @@
+'Conditioning.Bridges.grid_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Conditioning.Bridges.count_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.product_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.mean_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.product_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.product_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

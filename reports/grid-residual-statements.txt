@@ -1,0 +1,166 @@
+def Conditioning.Bridges.LipLine : ℝ → (ℕ → ℝ) → Prop :=
+fun K φ => ∀ (i j : ℕ), |φ i - φ j| ≤ K * |↑i - ↑j|
+def Conditioning.Bridges.CountLip : ℝ → (List ℕ → ℝ) → Prop :=
+fun K φ => ∀ (u t : List ℕ), LipLine K fun i => φ (u ++ i :: t)
+def Conditioning.Bridges.OffsetLip : ℝ → (List ℕ → ℤ) → Prop :=
+fun K ψ => CountLip K fun t => ↑(ψ t)
+def Conditioning.Bridges.adjusted.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    Finset (Finset α) → (Finset α → ℕ) → List (Finset α) → (List ℕ → ℤ) → (ℤ → ℕ) → Finset α → ℕ :=
+fun {α} [DecidableEq α] H r U ψ readout s => readout (↑(r s) + ψ (hCounts H U s))
+def Conditioning.Bridges.JointBound.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] → Finset (Finset α) → (Finset α → ℕ) → ℝ → ℕ → List (Finset α) → ℝ → Prop :=
+fun {α} [DecidableEq α] [Fintype α] H r p m U E =>
+  ∀ (f : ℕ → List ℕ → ℝ), (∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) → |hGap H r p m U f| ≤ E
+def Conditioning.Bridges.OffsetLimit.{u_1} : {V : ℕ → Type u_1} →
+  [inst : (n : ℕ) → DecidableEq (V n)] →
+    [inst : (n : ℕ) → Fintype (V n)] →
+      ((n : ℕ) → Finset (Finset (V n))) → ((n : ℕ) → Finset (V n) → ℕ) → (ℕ → ℝ) → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℝ) → Prop :=
+fun {V} [(n : ℕ) → DecidableEq (V n)] [(n : ℕ) → Fintype (V n)] H r p m S K =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (U : List (Finset (V n))),
+          List.Pairwise Disjoint U →
+            U.length ≤ S n →
+              ∀ (ψ : List ℕ → ℤ),
+                OffsetLip (K n) ψ →
+                  ∀ (readout : ℤ → ℕ), ∃ E < ε, JointBound (H n) (adjusted (H n) (r n) U ψ readout) (p n) (m n + 1) U E
+def Conditioning.Bridges.remaining.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → (Finset α → ℕ) → Finset α → ℕ :=
+fun {α} [DecidableEq α] H r s => r s - (Conditioning.iso H s).card
+def Conditioning.Bridges.labelTV : {n : ℕ} →
+  ℝ → Conditioning.Square.Regions n → (Finset (RandomGrid.Point n) → ℕ) → ℝ :=
+fun {n} d U r =>
+  sliceTV ⌊d * ↑n⌋₊ r (Conditioning.Square.countsIn U) fun D =>
+    Conditioning.Square.poissonProduct (d / ↑n) U (Conditioning.Stein.event D)
+def Conditioning.Square.residual : {n : ℕ} → Finset (RandomGrid.Point n) → ℕ :=
+fun {n} s => RandomGrid.M (Conditioning.core (Conditioning.Square.triples n) s)
+def Conditioning.Bridges.UniformMod.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] → Finset (Finset α) → (Finset α → ℕ) → ℝ → ℕ → ℕ → List (Finset α) → ℝ → Prop :=
+fun {α} [DecidableEq α] [Fintype α] H r p m q U E =>
+  ∀ (f : ℕ → List ℕ → ℝ), (∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) → residueError H r p m q U f ≤ E
+def Conditioning.Bridges.ResiduePerm : ℕ → (List ℕ → ℕ → ℕ) → Prop :=
+fun q perm => ∀ (t : List ℕ), Set.BijOn (perm t) ↑(Finset.range q) ↑(Finset.range q)
+Conditioning.Bridges.residue_relabel.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m : ℕ} {p : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {f : ℕ → List ℕ → ℝ} {q : ℕ} {E : ℝ}
+  {perm : List ℕ → ℕ → ℕ} (hp : 0 ≤ p) (hu : p ≤ 1) (h : UniformMod H r p m q U E) (hperm : ResiduePerm q perm)
+  (hf : ∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) :
+  |(Conditioning.Slices.slice Finset.univ m fun s => f (perm (hCounts H U s) (r s % q)) (hCounts H U s)) -
+        (∑ j ∈ Finset.range q, hProduct H p U (f j)) / ↑q| ≤
+    E
+Conditioning.Bridges.residue_add.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m : ℕ} {p : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {q : ℕ} {E : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1)
+  (h : UniformMod H r p m q U E) (d : List ℕ → ℕ) : UniformMod H (fun s => d (hCounts H U s) + r s) p m q U E
+Conditioning.Bridges.product_pair.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {p a b : ℝ} {H : Finset (Finset α)}
+  {U : List (Finset α)} {K : ℝ} {φ g : List ℕ → ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (hs : List.Pairwise Disjoint U)
+  (hm : 0 < hMean H Finset.univ p) (hK : 0 < K) (hl : CountLip K φ) (ha : 0 ≤ a) {G : List ℕ → List ℕ → ℝ}
+  (hg : ∀ (t : List ℕ), |g t| ≤ 1) (hG : ∀ (u t : List ℕ), |G u t| ≤ 1)
+  (hd : ∀ (u t : List ℕ), |g t - G u t| ≤ a * |φ t - φ u| + b) :
+  |hProduct H p U g - hProduct H p U fun u => hProduct H p U (G u)| ≤ a * (K * √(2 * hMean H Finset.univ p)) + b
+Conditioning.Bridges.adjusted_joint.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m : ℕ} {p a b c : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {K E : ℝ} {ψ : List ℕ → ℤ}
+  (D : ListMoves H r m p a b c) (hp : 0 ≤ p) (ha : 0 ≤ a) (hm : 0 < hMean H Finset.univ p)
+  (hs : List.Pairwise Disjoint U) (hK : 0 < K) (hψ : OffsetLip K ψ) (h : JointBound H r p (m + 1) U E)
+  (readout : ℤ → ℕ) :
+  JointBound H (adjusted H r U ψ readout) p (m + 1) U (2 * E + a * (K * √(2 * hMean H Finset.univ p)) + 4 * b)
+Conditioning.Bridges.corrected_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m B k : ℕ} {p a b c δ A : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {K E : ℝ} {ψ : List ℕ → ℤ}
+  (D : ListMoves H r m p a b c) (T : ChannelBounds H m B k p a b c A δ) (hm : 0 < hMean H Finset.univ p)
+  (hs : List.Pairwise Disjoint U) (hK : 0 < K) (hψ : OffsetLip K ψ) (h : JointBound H r p (m + 1) U E)
+  (readout : ℤ → ℕ) : JointBound H (adjusted H r U ψ readout) p (m + 1) U (2 * E + 2 * K * A + 4 * δ ^ 2)
+Conditioning.Bridges.uniform_offsets.{u_1} {S k m B : ℕ → ℕ} {K C e D p : ℕ → ℝ} {V : ℕ → Type u_1}
+  [(n : ℕ) → DecidableEq (V n)] [(n : ℕ) → Fintype (V n)] {H : (n : ℕ) → Finset (Finset (V n))}
+  {r : (n : ℕ) → Finset (V n) → ℕ} {w : (n : ℕ) → Conditioning.Stein.Score (V n)} (g : ListGrowth S k C e D)
+  (hK : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < K n) (hsmall : Filter.Tendsto (fun n => K n / √(D n)) Filter.atTop (nhds 0))
+  (hc : ∀ᶠ (n : ℕ) in Filter.atTop, Central (V n) (p n) (m n + 1))
+  (h :
+    ∀ (η : ℝ),
+      0 < η →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          η ≤ hMean (H n) Finset.univ (p n) →
+            RankOf (H n) (r n) ∧
+              (∀ (x : V n), Conditioning.Legal (H n) {x}) ∧
+                ExtendsFree (H n) (w n) ∧
+                  ∃ W, NormalizedLoad (H n) (r n) (w n) (m n) (B n) (k n) (p n) W (D n) (C n) (e n)) :
+  OffsetLimit H r p m S K
+Conditioning.Bridges.critical_offsets.{u_1} {S k m B : ℕ → ℕ} {K C e D p v : ℕ → ℝ} {L : ℝ} {V : ℕ → Type u_1}
+  [(n : ℕ) → DecidableEq (V n)] [(n : ℕ) → Fintype (V n)] {H : (n : ℕ) → Finset (Finset (V n))}
+  {r : (n : ℕ) → Finset (V n) → ℕ} {w : (n : ℕ) → Conditioning.Stein.Score (V n)} (g : CriticalGrowth S C e D v)
+  (hK : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < K n) (hsmall : Filter.Tendsto (fun n => K n / √(D n)) Filter.atTop (nhds 0))
+  (hc : ∀ᶠ (n : ℕ) in Filter.atTop, Central (V n) (p n) (m n + 1))
+  (h :
+    ∀ (η : ℝ),
+      0 < η →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          η ≤ hMean (H n) Finset.univ (p n) →
+            ∃ W, CriticalLoad (H n) (r n) (w n) (m n) (B n) (k n) (p n) W (D n) (C n) (e n) (v n) L) :
+  OffsetLimit H r p m S K
+Conditioning.Bridges.uniform_remaining.{u_1} {S k m B : ℕ → ℕ} {C e D p : ℕ → ℝ} {V : ℕ → Type u_1}
+  [(n : ℕ) → DecidableEq (V n)] [(n : ℕ) → Fintype (V n)] {H : (n : ℕ) → Finset (Finset (V n))}
+  {r : (n : ℕ) → Finset (V n) → ℕ} {w : (n : ℕ) → Conditioning.Stein.Score (V n)}
+  (g : ListGrowth (fun n => S n + 1) k C e D) (hc : ∀ᶠ (n : ℕ) in Filter.atTop, Central (V n) (p n) (m n + 1))
+  (h :
+    ∀ (η : ℝ),
+      0 < η →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          η ≤ hMean (H n) Finset.univ (p n) →
+            RankOf (H n) (r n) ∧
+              (∀ (x : V n), Conditioning.Legal (H n) {x}) ∧
+                ExtendsFree (H n) (w n) ∧
+                  ∃ W, NormalizedLoad (H n) (r n) (w n) (m n) (B n) (k n) (p n) W (D n) (C n) (e n))
+  {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (U : List (Finset (V n))),
+      List.Pairwise Disjoint U → U.length ≤ S n → hDistance (H n) (remaining (H n) (r n)) (p n) (m n + 1) U < ε
+Conditioning.Bridges.critical_remaining.{u_1} {S k m B : ℕ → ℕ} {C e D p v : ℕ → ℝ} {L : ℝ} {V : ℕ → Type u_1}
+  [(n : ℕ) → DecidableEq (V n)] [(n : ℕ) → Fintype (V n)] {H : (n : ℕ) → Finset (Finset (V n))}
+  {r : (n : ℕ) → Finset (V n) → ℕ} {w : (n : ℕ) → Conditioning.Stein.Score (V n)}
+  (g : CriticalGrowth (fun n => S n + 1) C e D v) (hc : ∀ᶠ (n : ℕ) in Filter.atTop, Central (V n) (p n) (m n + 1))
+  (h :
+    ∀ (η : ℝ),
+      0 < η →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          η ≤ hMean (H n) Finset.univ (p n) →
+            ∃ W, CriticalLoad (H n) (r n) (w n) (m n) (B n) (k n) (p n) W (D n) (C n) (e n) (v n) L)
+  {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (U : List (Finset (V n))),
+      List.Pairwise Disjoint U → U.length ≤ S n → hDistance (H n) (remaining (H n) (r n)) (p n) (m n + 1) U < ε
+Conditioning.Bridges.grid_remaining (n : ℕ) :
+  remaining (Conditioning.Square.triples n) RandomGrid.M = Conditioning.Square.residual
+Conditioning.Bridges.uniform_grid_labels {c R : ℝ} (hc : 0 < c) (C : ℝ) (S : ℕ) (hR : 0 < R) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Conditioning.Square.Regions n),
+        List.Pairwise Disjoint U →
+          List.length U ≤ S →
+            ∀ (ψ : List ℕ → ℤ),
+              OffsetLip R ψ →
+                ∀ (readout : ℤ → ℕ), labelTV d U (adjusted (Conditioning.Square.triples n) RandomGrid.M U ψ readout) < ε
+Conditioning.Bridges.uniform_grid_residual {c : ℝ} (hc : 0 < c) (C : ℝ) (S : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ Set.Icc c C,
+      ∀ (U : Conditioning.Square.Regions n),
+        List.Pairwise Disjoint U → List.length U ≤ S → labelTV d U Conditioning.Square.residual < ε
+Conditioning.Bridges.grid_residual_growth {c : ℝ} (hc : 0 < c) (C : ℝ) :
+  ∃ s,
+    Monotone s ∧
+      Filter.Tendsto s Filter.atTop Filter.atTop ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ d ∈ Set.Icc c C,
+                ∀ (U : Conditioning.Square.Regions n),
+                  List.Pairwise Disjoint U → List.length U ≤ s n → labelTV d U Conditioning.Square.residual < ε
+'Conditioning.Bridges.uniform_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.uniform_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.uniform_grid_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.uniform_grid_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.grid_residual_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.residue_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.residue_add' depends on axioms: [propext, Classical.choice, Quot.sound]

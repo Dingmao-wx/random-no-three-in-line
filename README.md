@@ -20,13 +20,15 @@ Research drafts for independent review. The collection studies random samples of
 
 **Given the exact optimum.** A [second argument](reports/scores.md) proves convergence in mean conditional total variation under Bernoulli sampling. It allows arbitrary disjoint regions with no comparability assumption, including growing lists under the stated rate condition. The [Lean theorem](lean/ConditionalOptimum.lean) combines a [general insertion criterion](lean/RankLoss.lean) with a fixed cutoff on line lengths. The fixed-size version in the boundary draft is outside this verification.
 
-**Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A separate [discrete proof](reports/uniform-optimum.md) now gives [Lean-verified convergence](lean/UniformOptimum.lean) conditional on the original optimum, uniformly over densities and regions at the exact sample size. Lean also gives an unspecified diverging list length. The [explicit logarithmic rate and residual label](reports/fixed-optimum.md) remain paper results.
+**Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A separate [discrete proof](reports/uniform-optimum.md) now gives [Lean-verified convergence](lean/UniformOptimum.lean) conditional on the original optimum, uniformly over densities and regions at the exact sample size. Lean also gives an unspecified diverging list length. The [residual label and Lipschitz corrections](reports/grid-residual.md) now have Lean proofs. The [explicit logarithmic rate](reports/fixed-optimum.md) remains on paper.
 
 **Single conflicts.** The [two-score comparison](reports/triple-optimum.md) bounds a conditional product-Poisson error for general finite hypergraphs. For triples, permitting one new edge makes the smaller free score available in the witness second moment. The [supplement](manuscripts/single-conflict/single-conflict.pdf) applies the resulting criterion to dense triple systems with bounded pair degrees, including three-term arithmetic progressions in an interval and systems with identical links.
 
 **Mixed edges and residues.** A [finite Lean comparison](reports/load-optimum.md) charges each single conflict to the old vertices in its edge. It also bounds the joint error for counts and the optimum modulo an integer. The [supplement](manuscripts/mixed-edges/mixed-edges.pdf) derives a conditional boundary law for random $B_h$ sets, including Sidon sets, under fixed-size sampling.
 
 **Growing lists of regions.** The [new comparison](reports/critical-lists.md) bounds the rank error independently of the number of regions when the expected total count is bounded. Lean proves [uniform convergence from moment assumptions](lean/CriticalLists.lean). Under the host assumptions of Theorem 1.1 the [revised paper](manuscripts/mixed-edges/mixed-edges.pdf) allows $s=o(T/\log^2 N)$ disjoint regions in that regime, with $T$ the expected sample size. The conversion from host structure to moment bounds is on paper.
+
+**Optimum on the nonisolated core.** The [grid proof](lean/GridResidual.lean) gives the conditional Poisson law after removing all isolated points from the optimization problem. The [general comparison](reports/grid-residual.md) also allows nonlinear corrections depending on the counts. Observing both the original and the core optimum can reveal the total count.
 
 ## Main drafts
 
@@ -45,7 +47,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
-| [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 9 | [Source](manuscripts/mixed-edges/) |
+| [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |
 | [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
 | [Detecting planted hyperedges at fixed sample size](manuscripts/detection/detection.pdf) | 18 | [Source](manuscripts/detection/) |
@@ -720,6 +722,25 @@ lake env lean CheckConstantStein.lean
 lake env lean CheckDirectTotal.lean
 lake env lean CheckCriticalLists.lean
 lake env lean --trust=0 PrintCriticalLists.lean
+```
+
+## Corrected grid labels
+
+See the [proof guide](reports/grid-residual.md) and [printed statements](reports/grid-residual-statements.txt). From `lean/` run
+
+```sh
+lake build GridResidual UniformOffsets ResidueRelabel
+lake env lean CheckSparseLabel.lean
+lake env lean CheckPoissonEnvelope.lean
+lake env lean CheckProductShift.lean
+lake env lean CheckSliceExchange.lean
+lake env lean CheckLabelShift.lean
+lake env lean CheckCorrectedRank.lean
+lake env lean CheckUniformOffsets.lean
+lake env lean CheckGridLabel.lean
+lake env lean CheckGridResidual.lean
+lake env lean CheckResidueRelabel.lean
+lake env lean --trust=0 PrintGridResidual.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

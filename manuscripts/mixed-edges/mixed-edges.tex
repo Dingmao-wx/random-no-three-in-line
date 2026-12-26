@@ -94,7 +94,8 @@ $s=o(T/\tau^2)$. In either regime, if $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu
 \end{theorem}
 
 \noindent
-The labels $M$ and $M-I$ are observed separately. We give a deterministic
+The labels $M$ and $M-I$ are observed separately. Section~\ref{offsets}
+allows nonlinear corrections to $M$ and also treats the square grid. We give a deterministic
 sufficient condition for the rank hypothesis in Section~\ref{rank}.
 For triples this extends the growing-list range of \cite{single}.
 For larger edges it is important to retain the entire set of vertices
@@ -696,12 +697,150 @@ For $h=2$, $C(t)=1/4+t(1-t)/2$. The window is
 $N^2p^3=\frac43\log N-\frac83\log\log N+\gamma+o(1)$.
 Each side has limiting mean $2(3/4)^{2/3}e^{-\gamma/4}$.
 
+\section{Conditioning on a corrected optimum}\label{offsets}
+
+The argument for $M-I$ extends to nonlinear changes of the observed
+label. Here the sensitivity of the change matters. There is no factor
+for the number of regions in the additional error.
+
+\begin{theorem}[Stability under changes of the label]\label{stable}
+Let $M\in\mathbb Z$ and $\mathbf V\in\mathbb N^s$ be random.
+Let $Q$ be a product of $s$ Poisson laws with means $\nu_i$ of sum at
+most $\mu$. Suppose that, for all tests of modulus at most one,
+\begin{align}
+ \left|\E f(M,\mathbf V)-\E f(M,\mathbf Z)\right|&\le E,\label{jointinput}\\
+ \left|\E g(M+j)-\E g(M)\right|&\le a|j|+b \qquad (j\in\mathbb Z),\label{shiftinput}
+\end{align}
+where $\mathbf Z\sim Q$ is independent of $(M,\mathbf V)$ and $a,b\ge0$.
+Let $\psi\colon\mathbb N^s\to\mathbb Z$ change by at most $J$ when
+one count increases by one. For any deterministic map $u$ to a
+countable space set $R=u(M+\psi(\mathbf V))$. Then
+\[
+ \left|\E f(R,\mathbf V)-\E f(R,\mathbf Z)\right|
+ \le 2E+aJ\sqrt{2\mu}+b .
+\]
+Consequently the same bound holds for the mean conditional total
+variation distance of $\mathbf V$ from $Q$ given $R$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathbf Z'$ be an independent copy of $\mathbf Z$. First,
+$\Var\psi(\mathbf Z)\le J^2\sum_i\nu_i$. To see this, condition on
+all but the first coordinate. Its conditional variance is half the mean
+square difference obtained by redrawing that coordinate. The difference
+is bounded in modulus by $J|Z_1-Z_1'|$, so the contribution is at most
+$J^2\nu_1$. Averaging over the first coordinate preserves the Lipschitz
+bound for the remaining coordinates. Induct by the law of total variance.
+Integrability follows from $|\psi(\mathbf z)|\le|\psi(0)|+J\sum_i z_i$.
+Thus $\E|\psi(\mathbf Z)-\psi(\mathbf Z')|\le J\sqrt{2\mu}$.
+
+Write $F(x,\mathbf t)=f(u(x),\mathbf t)$. Compare the expectations of
+\[
+ \begin{array}{ll}
+ F(M+\psi(\mathbf V),\mathbf V),&
+ F(M+\psi(\mathbf Z),\mathbf Z),\\
+ F(M+\psi(\mathbf Z'),\mathbf Z),&
+ F(M+\psi(\mathbf V),\mathbf Z)
+ \end{array}
+\]
+in row order. The first step costs $E$ by \eqref{jointinput}. For
+the middle step, freeze both vectors and use \eqref{shiftinput} with
+the difference of the two offsets. Its cost after averaging is at most
+$aJ\sqrt{2\mu}+b$. The last step costs $E$ by \eqref{jointinput}
+applied to the test $(x,\mathbf v)\mapsto\E_{\mathbf Z}
+F(x+\psi(\mathbf v),\mathbf Z)$. This last replacement restores the
+actual marginal law of $R$. Finally choose the event separately for
+each attained label to obtain the conditional assertion.
+\end{proof}
+
+\paragraph{How large can the correction be?}
+The order of the shift term cannot in general be discarded, even for
+one count. Let $V$ be Poisson of mean one and take $M=V+U$, where $U$
+is independent uniform on $\{0,\ldots,l-1\}$. Then $M\ge V$ and
+\eqref{shiftinput} holds with $a=2/l$ and $b=0$. Replacing the copy
+of $V$ inside $M$ by an independent copy gives \eqref{jointinput}
+with $E\le2\sqrt2/l$. Yet $M+(l-1)V=lV+U$ determines $V$ exactly.
+Testing $V=0$ gives mean conditional error at least
+$2e^{-1}(1-e^{-1})$. This example concerns the abstract assumptions
+only. It gives no lower bound for a particular hypergraph family.
+
+\begin{corollary}\label{genericshift}
+In both list regimes of Theorem~\ref{main}, the conditional approximation
+also holds given $u(M+\psi(\mathbf V))$ uniformly for any deterministic
+$u$ and corrections of sensitivity at most $J_N=o(\sqrt\tau)$.
+The same extension applies to the moving intervals of
+Corollary~\ref{bh}.
+\end{corollary}
+\begin{proof}
+When $\mu$ stays bounded below, take $a=a_0$, $b=4\delta^2$ in
+Theorem~\ref{stable}. The additional shift cost is
+$O(J_N/\sqrt\tau+\delta^2)$ since $\lambda/\mu\asymp\tau$.
+When $\mu\to0$, replacing all counts by zero works for any label.
+Use the subsequence argument of Theorem~\ref{main}. For the arithmetic
+application, first use the actual Bernoulli means and then approximate
+the product law as in Section~7.
+\end{proof}
+
+\paragraph{A different conclusion for residues.}
+In the residue assertion of Theorem~\ref{main} one can apply \emph{any}
+permutation of the residue classes selected by $\mathbf V$, without
+increasing the joint approximation error. Indeed, for each count vector
+$\mathbf t$, fix a permutation $\sigma_{\mathbf t}$ of $\mathbb Z/q$.
+The map
+\[
+   (j,\mathbf t)\longmapsto(\sigma_{\mathbf t}(j),\mathbf t)
+\]
+is a bijection preserving the independent reference law. In particular,
+$(M+\psi(\mathbf V))\bmod q$ works for arbitrary integer $\psi$, with
+no bound on its sensitivity. The Lean proof
+\code{ResidueRelabel}{residue\_relabel} reindexes the sum over residues
+inside the product expectation. The conclusion concerns the reduced
+label alone. Learning the full corrected optimum can disclose more,
+as the preceding example shows.
+
+\paragraph{Square-grid application.}
+Choose exactly $\lfloor dn\rfloor$ sites uniformly from $[n]^2$, with
+$d\in[c_0,C_0]$ and $0<c_0\le C_0<\infty$. Use the collinear triples
+as edges. Let $M$ be the largest size of a subset in general position.
+For fixed $s$ and $J$, uniformly over such densities, disjoint regions
+and corrections of sensitivity at most $J$, the conditional error given
+$u(M+\psi(\mathbf V))$ tends to zero. The reference means are from
+independent retention $d/n$. In particular the assertion holds given
+the optimum on the nonisolated core. To see this, include the complement
+as a further region and take $\psi(\mathbf v)=-\sum_i v_i$.
+
+Here collinear pairs may have unboundedly many completions. The
+square-grid estimates of \cite{grid} supply the inputs independently
+of \eqref{structure}. For tolerance $\delta>0$ the grid comparison
+chooses a depth $k$ depending only on $c_0$ and then a fixed cutoff on
+line lengths. For $\mu\ge\delta$, it gives \eqref{jointinput} with
+$E=O_{s,k}(\delta)$ and \eqref{shiftinput} with
+$a\sqrt\mu\le\delta$, $b=4\delta^2$, eventually uniformly in $d$.
+The finite reduction is \code{GridLabel}{grid\_family}.
+For $\mu<\delta$, \code{SparseLabel}{sparse\_joint} costs at most
+$4098\delta$. Let $\delta$ decrease to zero. The Lean results
+\code{GridResidual}{uniform\_grid\_labels} and
+\code{GridResidual}{uniform\_grid\_residual} start from this grid model.
+Diagonalization gives an unspecified diverging list length for the core
+optimum. The two optima are observed separately throughout.
+
+For example one may subtract the number of regions containing an
+isolate or the largest regional count. Each has sensitivity one.
+Observing $M$ together with $M-I$ is different. Their difference
+determines $I$. If the regions partition the host and $\mu$ converges
+to a positive finite limit $\mu_*$, the event $I=0$ alone gives a
+limiting lower bound $2e^{-\mu_*}(1-e^{-\mu_*})$ on the mean conditional
+error given both labels, by the unconditional Poisson approximation.
+
 \paragraph{Verification scope.}
 The finite comparisons and the limits from moment assumptions are
 checked in Lean. See \code{UniformIsolation}{uniform\_isolation} and
 \code{CriticalLists}{critical\_lists}, with sample index $m-1$.
-The host estimates, the residual label, transference and arithmetic
-applications are paper arguments. This research supplement was prepared with AI assistance
+The signed correction and residual label are covered by
+\code{LabelShift}{adjusted\_joint} and
+\code{UniformOffsets}{critical\_remaining}. These proofs use
+natural-number readouts. The mixed-host estimates, transference and
+arithmetic applications remain paper arguments. This research supplement was prepared with AI assistance
 and awaits independent review.
 
 \begin{thebibliography}{9}
@@ -710,6 +849,10 @@ and awaits independent review.
 \href{\repo/blob/main/reports/bridges.md}{Discrete comparison} and
 \href{\repo/blob/main/reports/load-optimum.md}{mixed-edge verification guide}, with a
 \href{\repo/blob/main/reports/critical-lists.md}{growing-list supplement}.
+\bibitem{grid}
+\emph{Random grids and hypergraph restrictions}.
+\href{\repo/blob/main/reports/uniform-optimum.md}{Uniform fixed-size comparison} and
+\href{\repo/blob/main/reports/grid-residual.md}{corrected grid labels}.
 \bibitem{single}
 \href{\repo/blob/main/manuscripts/single-conflict/single-conflict.pdf}{\emph{Single
 conflicts and conditional Poisson laws in random restrictions of triple

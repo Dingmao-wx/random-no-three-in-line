@@ -1,0 +1,6 @@
+'Conditioning.Bridges.line_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.line_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.poisson_centered_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.unit_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.line_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
