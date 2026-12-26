@@ -142,6 +142,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckExceptional.lean
 ```
 
+### Site loss under conditioning
+
+[Deletion argument and moment bounds](reports/site-loss.md) · [Lean proofs](lean/SiteLoss.lean) · [Examples and queries](lean/CheckSiteLoss.lean) · [Axiom report](reports/site-loss-axioms.txt)
+
+Deletion within a core fibre bounds conditional inclusion probabilities. For distinct residual conflicts this yields the two first-moment bounds used in the exceptional-core estimate, subject to a local smallness condition.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts Exceptional SiteLoss
+lake env lean CheckSiteLoss.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

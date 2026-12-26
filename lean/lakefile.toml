@@ -33,3 +33,6 @@ name = "Conflicts"
 
 [[lean_lib]]
 name = "Exceptional"
+
+[[lean_lib]]
+name = "SiteLoss"
