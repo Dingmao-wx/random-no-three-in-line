@@ -19,15 +19,15 @@ Two inputs involve a uniform $(m-1)$-set. One is an upper bound $W$ on $\mathbb 
 
 ## What remains on paper
 
-Theorem 1.1 uses dense top degrees, bounded completions within every layer, the logarithmic range and a sublinear expected rank. Sections 3 and 4 estimate the variance, damage and square load. Section 5 checks the hypotheses of [Schacht, Theorem 3.3](https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p01-p.pdf#page=10) when the top layer has dense supersaturation. Corollary 6.1 treats collisions of sums of multisets after cancellation. This includes three-term progressions for Sidon sets. The conditional law is stated separately for $M$ and $M-I$. Revealing both would give the total $I$ exactly.
+Theorem 1.1 uses dense top degrees, bounded completions within every layer, the logarithmic range and a sublinear expected rank. Sections 4 and 5 estimate the variance, damage and square load. Section 6 checks the hypotheses of [Schacht, Theorem 3.3](https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p01-p.pdf#page=10) when the top layer has dense supersaturation. Corollary 7.1 treats collisions of sums of multisets after cancellation. This includes three-term progressions for Sidon sets. The conditional law is stated separately for $M$ and $M-I$. Revealing both would give the total $I$ exactly.
 
-These asymptotic steps, the residual label argument and the arithmetic application have not been formalized here. The application and the general theorem are drafts for independent review. No priority claim is made.
+The [growing-list proof](critical-lists.md) now formalizes the limit from moment assumptions. The host estimates, the residual label argument and the arithmetic application remain on paper. The application and the general theorem are drafts for independent review. No priority claim is made.
 
 ## Checks
 
 The [exact test](../manuscripts/mixed-edges/check_mixed.py) enumerates all samples for $B_2$ on ten integers and $B_3$ on nine, together with all 2,048 subfamilies of edges of sizes three through five containing vertex 1 on five vertices. It compares legality with multiset sums, checks the anchored counting formula before removing coincidences, and tests loads, restoration, deletion counts and the square expansion. The [output](mixed-edges-check.txt) records finite examples only.
 
-Lean 4.19.0 checked the seven modules below in a separate build directory with cached dependencies. The 34 theorem declarations include 19 in five new modules and six additional generalizations in the two shared modules. The previous **TripleOptimum** entry point was rechecked. Axiom reports contain only standard Lean axioms. The statement log was produced with trust level zero.
+Lean 4.19.0 checked the seven modules below in a separate build directory with cached dependencies. The 37 theorem declarations include 19 in the five load and residue modules and 18 in the two shared modules. Three of the shared declarations were added for [growing lists](critical-lists.md). The previous **TripleOptimum** entry point was rechecked. Axiom reports contain only standard Lean axioms. The statement log was produced with trust level zero.
 
 | Module | Theorems and checks | Axiom output |
 |---|---:|---|
@@ -36,5 +36,5 @@ Lean 4.19.0 checked the seven modules below in a separate build directory with c
 | [LoadOptimum](../lean/LoadOptimum.lean) | [3](../lean/CheckLoadOptimum.lean) | [Log](load-optimum-axioms.txt) |
 | [RankTranslation](../lean/RankTranslation.lean) | [3](../lean/CheckRankTranslation.lean) | [Log](rank-translation-axioms.txt) |
 | [RankResidues](../lean/RankResidues.lean) | [4](../lean/CheckRankResidues.lean) | [Log](rank-residues-axioms.txt) |
-| [ResetChannel](../lean/ResetChannel.lean) | [3](../lean/CheckResetChannel.lean) | [Log](reset-channel-axioms.txt) |
-| [ResetProduct](../lean/ResetProduct.lean) | [12](../lean/CheckResetProduct.lean) | [Log](reset-product-axioms.txt) |
+| [ResetChannel](../lean/ResetChannel.lean) | [4](../lean/CheckResetChannel.lean) | [Log](reset-channel-axioms.txt) |
+| [ResetProduct](../lean/ResetProduct.lean) | [14](../lean/CheckResetProduct.lean) | [Log](reset-product-axioms.txt) |

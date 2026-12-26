@@ -43,6 +43,8 @@ Even so, learning the optimum can reveal asymptotically negligible
 information about the counts of such vertices. We give a sufficient
 condition in terms of the squared loads of the old vertices under an
 insertion. It accommodates constraints of several sizes.
+With bounded expected isolation count, the number of regions can grow
+almost linearly in the sample size, up to logarithmic factors.
 For every fixed $h\ge2$ we obtain a two-sided boundary law in a
 random integer interval sample, conditional on the largest size of a
 $B_h$ subset. The case $h=2$ includes collisions with a repeated summand.
@@ -81,10 +83,11 @@ Assume \eqref{structure} and $\rho=o(1)$. Uniformly for a fixed number
 of regions, $\mathcal D(M)+\mathcal D(M-I)=o(1)$. The conclusion also holds
 for at most $s=s_N\ge1$ regions whenever
 \begin{equation}\label{growth}
- (s+1)^{k+2}(\rho^{1/5}+\tau^{-1/3})=o(1),
- \qquad k=\lceil 4/(\alpha a)\rceil.
+ (s+1)^{k+1}\rho^{1/4}=o(1),\quad s=o(\tau),\quad
+ k=1+\left\lfloor\frac1{\alpha a(r-1)}\right\rfloor.
 \end{equation}
-If $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu})$ is integral, then
+When $\mu=O(1)$ the sole list-length condition needed is
+$s=o(T/\tau^2)$. In either regime, if $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu})$ is integral, then
 \[
  \TV\big(\law_m(\mathbf V,M\bmod q),Q\otimes{\rm Unif}(\mathbb Z/q)\big)=o(1).
 \]
@@ -93,7 +96,7 @@ If $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu})$ is integral, then
 \noindent
 The labels $M$ and $M-I$ are observed separately. We give a deterministic
 sufficient condition for the rank hypothesis in Section~\ref{rank}.
-For triples the theorem recovers the conclusion of \cite{single}.
+For triples this extends the growing-list range of \cite{single}.
 For larger edges it is important to retain the entire set of vertices
 that complete a constraint. Projecting to pairs can overcount heavily.
 
@@ -201,6 +204,113 @@ proofs are \code{LoadOptimum}{single\_conditional},
 \code{RankResidues}{single\_residue}.
 \end{proof}
 
+\section{Two bounds for many regions}\label{many}
+
+A direct comparison is useful when the total mean is bounded. Its price
+for learning the rank depends on the total mean only, even when some
+regions contain just one vertex. For larger means we also refine the
+smoothed comparison.
+
+\begin{proposition}\label{manyprop}
+Under the assumptions of Proposition~\ref{finite}, replace $L$ in its
+conclusions by the smaller of
+\begin{align}
+ L_1&=s\big[40020(s+1)F_k\delta+54\delta+6(s+1)\delta\big]
+       +6\sqrt{s}\,A,\label{price1}\\
+ L_2&=9A\sqrt\mu+36\delta^2\mu+9v\sqrt{s\mu}.\label{price2}
+\end{align}
+For the second bound take any $0<v\le1$ satisfying
+\[
+ 1+4098pT\le v\sqrt T/2,\qquad
+ \sigma_{u^F}^2\le\lambda_{u^F}(v/4096)^2\quad\text{for all }F .
+\]
+In particular $v=\delta$ is allowed. Each bound applies to all joint
+tests of modulus at most one.
+\end{proposition}
+
+\begin{proof}
+Let $a_*$ be the actual endpoint error in \eqref{move}, namely
+\code{MovePrices}{endpointPrice}. Thus $a_*\le a_0$ and
+$a_*\sqrt\mu\le A$ by $\lambda\ge D\mu$ and $D\ge2$.
+For a positive regional mean $\nu$ use $x=\sqrt\nu$. In the proof
+of Proposition~\ref{finite}, take the endpoint allowance to be $xa_*$
+at this step. On the suffix, the two errors after division by their
+respective means and multiplication by $x$ are bounded by $\delta$
+and $20000$ for each coordinate. The comparison takes their maximum.
+The number of directions still enters the smoothing recursion.
+Consequently the price per replacement is
+\[
+  2(s+1)F_k\big[(1+1+20000)\delta+8\delta\big]
+  +6(xa_*+\delta)+48\delta+6(s+1)\delta .
+\]
+See \code{ScaledPrice}{scale\_channels} and
+\code{ResetChannel}{moves\_coordinate\_local}. Sum this bound using
+$\sum_i\sqrt{\nu_i}\le\sqrt{s\sum_i\nu_i}\le\sqrt{s\mu}$ to get
+\eqref{price1}. Disjointness is essential for the last inequality.
+
+For \eqref{price2} the Stein solution can be bounded by $9$ uniformly
+in $\nu$. Indeed for a test $f$ of modulus at most one, a Poisson
+variable $Z$ of mean $\nu$ and $\pi_j=\Pr(Z=j)$ the solution is
+\[
+ g(0)=0,\qquad
+ g(j+1)=\frac{\sum_{i=0}^j\pi_i(f(i)-\E f(Z))}{\nu\pi_j}.
+\]
+For $\nu\ge1/2$ use $6/\sqrt\nu\le9$ from the previous comparison.
+For $\nu<1/2$ rewrite the numerator using the complementary tail.
+Its modulus is at most $2\Pr(Z>j)$ and
+$\nu\pi_j=\sum_{i>j}(i-\nu)\pi_i\ge\Pr(Z>j)/2$.
+This proves the bound, including the small-mean case.
+
+Freeze the other coordinates when solving the equation and let $E_i$
+shift count $i$ up by one. A free insertion in region $i$ changes
+the rank and this count by one, leaving every other count fixed.
+Reversing the insertion as in \code{ObservedSlice}{free\_input} gives
+\[
+ |P_m(V_i g)-\nu P_- E_0 E_i g|
+ \le \left(1024\frac{q_0}p\sigma_{u^{U_i}}+
+       \left|\frac{q_0}p-1\right|\nu+2048q_0\nu\right)\|g\|_\infty .
+\]
+The bracket is at most $v\sqrt\nu$ by
+\code{SliceScale}{score\_scale}. Apply \eqref{move} to $E_i g$.
+In the resulting bound for $|P_m(V_i g)-\nu P_m E_i g|$ the coefficient
+of $\|g\|_\infty$ is $\nu a_*+v\sqrt\nu$, and the coefficient of the
+largest directional difference is $\nu(\delta^2+\delta^2/B)$. The latter difference is at most $18$ even
+when changing a frozen coordinate. Thus the cost is at most
+\[
+ (9a_*+36\delta^2)\nu+9v\sqrt\nu .
+\]
+See \code{ConstantStein}{constant\_head}. Summing this inequality proves
+\eqref{price2}. Zero means are restored as before. Averaging translates
+of the rank test gives the same residue error as in
+Proposition~\ref{finite} with the improved replacement cost.
+\end{proof}
+
+\paragraph{A normalized version.}
+Write $W$ for the square-load bound as before. For $C\ge1$ and $e>0$
+suppose
+\begin{align}
+ q_0^2 T W &\le Cg^2,& \rho &\le e^4,& B^2\mu &\le Te^4,\label{norm1}\\
+ B(Z+q_0\E D_0(Y))&\le Te^2,&
+ 1+4098pT&\le e\sqrt T.&&\label{norm2}
+\end{align}
+In \eqref{norm2}, $Z=2048\mu$ as in Section~2. Require both variance
+bounds in \eqref{variance} with $e^2$ in place of $(\delta/4096)^2$.
+Keep the assumptions on $T,p,\mu,B,k$, the width and the gain.
+Then $\delta=4096Ce$ and $A=100000/\sqrt D$ work whenever both are
+at most one and $D\ge10^{10}$. Indeed $m\ge T/2$ gives \eqref{normal}.
+The two ratios in \eqref{aux} after dividing by $g^2$ are at most
+$4096Ce^4$ and $8192Ce^4/B^2$, respectively. This is the reduction
+\code{NormalizedLoad}{normalized\_test}.
+
+For any $k\ge1$, even varying with $N$, put $R=[9(s+1)]^k$.
+The recursion gives $(s+1)F_k\le R$ by induction. Hence
+\[
+ L_1\le 204800000\,R(s+1)Ce + 600000\sqrt{s/D}.
+\]
+For bounded $\mu$, \eqref{price2} needs only $Ce=o(1)$, $D\to\infty$
+and $v\sqrt{s}=o(1)$. In particular the latter condition involves the
+regional variance and rounding errors alone. A rate of decay of $\rho$
+is unnecessary in this regime.
 \section{Avoidance and a single conflict}
 
 Assume \eqref{structure} and the logarithmic range for $\tau$. Implicit
@@ -300,7 +410,12 @@ Since $h_{xy}p^{r-1}\le1$, the exponential correction also has excess
 $O(h_{xy}p^{r-1})$. For $i=0$ only the empty specification occurs.
 Finally bound exceptional products by $b_i(x)$, and sum the remaining
 covariance estimates over the second vertex using \eqref{row}.
-This gives \eqref{var}.
+This gives \eqref{var}. More precisely, the bound there also holds
+with $T\eta\max_x b_i(x)$ replaced by
+$\eta p\sum_{y\in F} b_i(y)$. Indeed the uniform $O(\eta)$ term in
+\eqref{two} contributes at most $O(\eta)(p\sum_{x\in F} b_i(x))^2$
+to the variance. The link-intersection term costs only $O(p\tau)$
+times the mean by \eqref{row} and $b_i(y)\le1$.
 \end{proof}
 
 \section{Controlling the load at fixed sample size}
@@ -382,23 +497,30 @@ $T\eta=\tau^2$ and $\max_x b_i(x)=O((1+\tau)e^{-\alpha\tau})$.
 This proves uniform relative variance bounds for all free regions
 and the full one-conflict score.
 
-First suppose $\inf\mu>0$. Take $D=\lambda/\mu$,
-$B=\lceil N^{\alpha a/4}\rceil$, $k$ as in \eqref{growth}, and
-$A=\delta=\rho^{1/5}+\tau^{-1/3}$.
-Then $B^k\ge N$, $A\sqrt D\to\infty$, and $pT\le\tau$ for $T\ge1$.
-Consequently \eqref{scales}--\eqref{variance} hold eventually.
-Lemma~\ref{energy} gives \eqref{normal}, since $\rho=o(\delta^2)$
-and $B(1+\tau)\mu/T$ is polynomially small.
-Taking $W=C T H_*^2$ for a sufficiently large constant gives
+First suppose $\inf\mu>0$. Choose $D=\lambda/\mu$, the depth $k$ in
+\eqref{growth} and a fixed $\beta$ with
 \[
- q_0^2 TW/g^2=O(1),\qquad
- 4q_0^2XW/g^2=O(\rho),\qquad
- 4q_0^2ZW/g^2=O(\mu/T).
+ \frac{1}{2k(r-1)}<\beta<\frac{\alpha a}{2}.
 \]
-These imply \eqref{aux} as $\rho=o(\delta^4)$ and
-$B^2\mu/T=O(N^{-\alpha a/2})$. Now $F_k=O_k(s^{k-1})$, so
-$L=O_k((s+1)^{k+2}\delta)=o(1)$ and $a_0=O(1/\sqrt{\tau\mu})$.
-This proves the assertions for $M$ and its residues.
+This is possible by the choice of $k$. Put $B=\lceil N^\beta\rceil$
+and $e=\rho^{1/4}+\tau^{-(k+2)}$. Then $T\le B^{2k}$ eventually.
+Choose $W=C_1 T H_*^2$ according to Lemma~\ref{energy}. It gives
+$q_0^2TW/g^2=O(1)$, so take a sufficiently large fixed $C$.
+Both $B^2\mu/T$ and $B(1+\tau)\mu/T$ are polynomially small.
+Since $pT\le\tau$, the rounding error divided by $\sqrt T$ is also
+polynomially small. The variance estimates and Lemma~\ref{energy}
+therefore verify \eqref{norm1}--\eqref{norm2} and the accompanying
+conditions. In particular $\delta=4096Ce=o(1)$, $A=O(\tau^{-1/2})$.
+By \eqref{growth} we have $(s+1)^{k+1}e=o(1)$ and $s/D=o(1)$, giving
+$L_1=o(1)$.
+
+Now suppose $\mu=O(1)$. For the free score, the sharper form of
+\eqref{var} gives a variance-to-mean factor $O(p(1+\tau)+\eta\mu)
+=O(\tau^2/T)$. Take $v=C_2\tau/\sqrt T$ for a sufficiently large
+constant $C_2$. The rounding condition for $v$ follows from $pT\le\tau$.
+Hence $L_2=o(1)$ for $s=o(T/\tau^2)$, regardless of the rate in
+$\rho=o(1)$. In either case $a_0=O(1/\sqrt{\tau\mu})$. This proves
+the assertions for $M$ and its residues.
 
 For $M-I$, append the complementary region. The growth condition
 persists. In the reference law with independent rank $M$ and Poisson
@@ -414,6 +536,17 @@ If $\mu\to0$, the estimate $\E_m I\le2048\mu$ from
 by zero in both experiments costs at most $2049\mu$ for either label.
 Every subsequence has a further subsequence of one of the preceding
 types.
+
+In particular when $\mu$ is bounded above and away from zero,
+substituting the chosen parameters into \eqref{price2} yields
+\[
+ \mathcal D(M)+\mathcal D(M-I)
+   = O\!\left(\tau^{-1/2}+\sqrt\rho+\tau\sqrt{s/T}\right)
+\]
+for $s\ge1$. The reference means here are the actual Bernoulli means.
+The extra shift in the residual-label argument costs
+$O(\tau^{-1/2}+\sqrt\rho)$ and adding one region changes the last
+term by at most a constant factor.
 \end{proof}
 
 \section{A deterministic rank condition}\label{rank}
@@ -477,10 +610,11 @@ In a uniform sample of size $\lfloor Np\rfloor$ let
  \qquad \gamma\in\mathbb R.
 \end{equation}
 Label $x$ by its nearer endpoint, breaking ties to the left, and use
-depth $c'\tau\min(x-1,N-x)/N$. For any fixed disjoint collection
+depth $c'\tau\min(x-1,N-x)/N$. For any deterministic disjoint collection
 of side and depth intervals $\{\sigma_i\}\times[l_i,r_i)$ with
-$0\le l_i<r_i\le\infty$, the counts of isolated elements, conditional
-on $M$, converge in mean total variation to independent Poisson variables
+$0\le l_i<r_i\le\infty$, allowing $s=o(T/\tau^2)$ intervals with
+moving endpoints, the counts of isolated elements, conditional
+on $M$, are within $o(1)$ in mean total variation of independent Poisson variables
 of means
 \[
  L_h e^{-c\gamma}\big(e^{-l_i}-e^{-r_i}\big).
@@ -545,9 +679,16 @@ On each side the depth spacing is $c'\tau/N$ and
 Riemann sums give the asserted means. For unbounded intervals use
 $C(t)-c\ge c_1\min(t,1-t)$ for some $c_1>0$ to dominate the tails
 by geometric sums. In particular $\mu\to2L_he^{-c\gamma}$.
-Apply Theorem~\ref{main} and couple converging Poisson means by
-independent increments. Testing both half-lines for zero gives the
-last display.
+For a growing list the sum of the absolute errors in its means still
+tends to zero. Truncate both sides at any fixed depth $R$. On the
+truncated part the uniform relative approximation incurs $o_R(1)$
+in total by disjointness. Replacing the discrete exponential weights
+by the integral costs $O_R((s+1)\tau/N)=o_R(1)$ since each interval
+cuts at most two cells. Beyond $R$ the total error is bounded by the
+two tail masses, uniformly small as $R\to\infty$.
+Apply Theorem~\ref{main} and couple the product means by independent
+Poisson increments. Testing both half-lines for zero gives the last
+display.
 \end{proof}
 
 \paragraph{Sidon specialization.}
@@ -556,17 +697,19 @@ $N^2p^3=\frac43\log N-\frac83\log\log N+\gamma+o(1)$.
 Each side has limiting mean $2(3/4)^{2/3}e^{-\gamma/4}$.
 
 \paragraph{Verification scope.}
-Proposition~\ref{finite} uses the Lean comparison in the linked
-repository. Its sample index in Lean is the predecessor $m-1$.
-The asymptotic estimates, transference and arithmetic applications are
-paper arguments. This research supplement was prepared with AI assistance
+The finite comparisons and the limits from moment assumptions are
+checked in Lean. See \code{UniformIsolation}{uniform\_isolation} and
+\code{CriticalLists}{critical\_lists}, with sample index $m-1$.
+The host estimates, the residual label, transference and arithmetic
+applications are paper arguments. This research supplement was prepared with AI assistance
 and awaits independent review.
 
 \begin{thebibliography}{9}
 \bibitem{bridge}
 \emph{Random grids and hypergraph restrictions}.
 \href{\repo/blob/main/reports/bridges.md}{Discrete comparison} and
-\href{\repo/blob/main/reports/load-optimum.md}{mixed-edge verification guide}.
+\href{\repo/blob/main/reports/load-optimum.md}{mixed-edge verification guide}, with a
+\href{\repo/blob/main/reports/critical-lists.md}{growing-list supplement}.
 \bibitem{single}
 \href{\repo/blob/main/manuscripts/single-conflict/single-conflict.pdf}{\emph{Single
 conflicts and conditional Poisson laws in random restrictions of triple

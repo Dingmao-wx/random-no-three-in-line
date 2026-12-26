@@ -41,12 +41,12 @@ The [global bound](../lean/GlobalBudget.lean) is the maximum of $SL$ and $4098\d
 
 ## Verification
 
-Lean 4.19.0 compiled the 12 modules below in a second build directory using cached dependencies. The 39 theorem checks report only standard Lean axioms. The [statement log](uniform-optimum-statements.txt) was printed with the trust level set to zero. Earlier dependencies and the manuscript's separate analytic argument have their own verification scopes.
+Lean 4.19.0 compiled the 12 modules below in a second build directory using cached dependencies. The 41 theorem checks report only standard Lean axioms. The [statement log](uniform-optimum-statements.txt) was printed with the trust level set to zero. Earlier dependencies and the manuscript's separate analytic argument have their own verification scopes.
 
 | Module | Theorems and checks | Axiom output |
 |---|---:|---|
 | [RegionOrder](../lean/RegionOrder.lean) | [3](../lean/CheckRegionOrder.lean) | [Log](region-order-axioms.txt) |
-| [ScaledPrice](../lean/ScaledPrice.lean) | [5](../lean/CheckScaledPrice.lean) | [Log](scaled-price-axioms.txt) |
+| [ScaledPrice](../lean/ScaledPrice.lean) | [7](../lean/CheckScaledPrice.lean) | [Log](scaled-price-axioms.txt) |
 | [SuffixPrice](../lean/SuffixPrice.lean) | [4](../lean/CheckSuffixPrice.lean) | [Log](suffix-price-axioms.txt) |
 | [OrderedOptimum](../lean/OrderedOptimum.lean) | [2](../lean/CheckOrderedOptimum.lean) | [Log](ordered-optimum-axioms.txt) |
 | [SliceScale](../lean/SliceScale.lean) | [4](../lean/CheckSliceScale.lean) | [Log](slice-scale-axioms.txt) |

@@ -1,0 +1,4 @@
+'Conditioning.Bridges.mean_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.product_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.sample_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.sparse_label' depends on axioms: [propext, Classical.choice, Quot.sound]

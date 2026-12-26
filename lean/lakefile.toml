@@ -612,3 +612,27 @@ name = "RankTranslation"
 
 [[lean_lib]]
 name = "RankResidues"
+
+[[lean_lib]]
+name = "RegionalPrice"
+
+[[lean_lib]]
+name = "NormalizedLoad"
+
+[[lean_lib]]
+name = "PooledRate"
+
+[[lean_lib]]
+name = "SparseLabel"
+
+[[lean_lib]]
+name = "UniformIsolation"
+
+[[lean_lib]]
+name = "ConstantStein"
+
+[[lean_lib]]
+name = "DirectTotal"
+
+[[lean_lib]]
+name = "CriticalLists"

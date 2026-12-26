@@ -26,6 +26,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Mixed edges and residues.** A [finite Lean comparison](reports/load-optimum.md) charges each single conflict to the old vertices in its edge. It also bounds the joint error for counts and the optimum modulo an integer. The [supplement](manuscripts/mixed-edges/mixed-edges.pdf) derives a conditional boundary law for random $B_h$ sets, including Sidon sets, under fixed-size sampling.
 
+**Growing lists of regions.** The [new comparison](reports/critical-lists.md) bounds the rank error independently of the number of regions when the expected total count is bounded. Lean proves [uniform convergence from moment assumptions](lean/CriticalLists.lean). Under the host assumptions of Theorem 1.1 the [revised paper](manuscripts/mixed-edges/mixed-edges.pdf) allows $s=o(T/\log^2 N)$ disjoint regions in that regime, with $T$ the expected sample size. The conversion from host structure to moment bounds is on paper.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -43,7 +45,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
-| [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 7 | [Source](manuscripts/mixed-edges/) |
+| [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 9 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |
 | [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
 | [Detecting planted hyperedges at fixed sample size](manuscripts/detection/detection.pdf) | 18 | [Source](manuscripts/detection/) |
@@ -698,6 +700,26 @@ lake env lean CheckResetChannel.lean
 lake env lean CheckResetProduct.lean
 lake env lean CheckTripleOptimum.lean
 lake env lean --trust=0 PrintLoadOptimum.lean
+```
+
+## Growing lists of regions
+
+See the [proof guide](reports/critical-lists.md) and [theorem statements](reports/critical-lists-statements.txt). From `lean/` run
+
+```sh
+lake build CriticalLists UniformOptimum TripleOptimum
+lake env lean CheckScaledPrice.lean
+lake env lean CheckResetChannel.lean
+lake env lean CheckResetProduct.lean
+lake env lean CheckRegionalPrice.lean
+lake env lean CheckNormalizedLoad.lean
+lake env lean CheckPooledRate.lean
+lake env lean CheckSparseLabel.lean
+lake env lean CheckUniformIsolation.lean
+lake env lean CheckConstantStein.lean
+lake env lean CheckDirectTotal.lean
+lake env lean CheckCriticalLists.lean
+lake env lean --trust=0 PrintCriticalLists.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

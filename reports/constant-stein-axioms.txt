@@ -1,0 +1,3 @@
+'Conditioning.Bridges.constant_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.constant_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.constant_head' depends on axioms: [propext, Classical.choice, Quot.sound]

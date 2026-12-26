@@ -1,0 +1,5 @@
+'Conditioning.Bridges.direct_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.direct_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.direct_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.direct_load_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.direct_load' depends on axioms: [propext, Classical.choice, Quot.sound]

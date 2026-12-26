@@ -1,0 +1,6 @@
+'Conditioning.Bridges.hMean_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.root_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.localCost_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.pooled_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.pooled_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.pooled_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

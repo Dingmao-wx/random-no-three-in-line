@@ -1,0 +1,6 @@
+'Conditioning.Bridges.critical_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.critical_residues' depends on axioms: [propext, Classical.choice, Quot.sound]

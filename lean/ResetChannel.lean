@@ -54,29 +54,26 @@ def commonChannels (E : ChannelBounds H m B k p a b c A δ)
       ((E.target _ (hn i)).trans (scale_channel hp (hm i) (by norm_num)))
 
 set_option maxHeartbeats 800000 in
-theorem moves_coordinate (hRank : RankOf H r) (hLegal : ∀ x, Legal H {x})
+theorem moves_coordinate_local (hRank : RankOf H r) (hLegal : ∀ x, Legal H {x})
     (P : Moves (observe H r (tally V)) (axes (Option ι)) none (directions l) m p a b c)
     (E : ChannelBounds H m B k p a b c A δ)
     (hs : Separate V) (hl : ∀ i, i ∈ l) (hn : ∀ i, (V i).Nonempty)
     (hlen : l.length ≤ S) (i : ι) (hm : ∀ j, hMean H (V i) p ≤ hMean H (V j) p)
     {g : (Option ι → ℕ) → ℝ} (hg : Bounded g 1) :
     |sample H r V (m+1) g - sample H r V (m+1)
-      (replaceAt (axis (some i)) (hMean H (V i) p) g)| ≤ unitLoss S k A δ := by
+      (replaceAt (axis (some i)) (hMean H (V i) p) g)| ≤ channelLoss S k 1 (√(hMean H (V i) p)*a) δ := by
   let x := √(hMean H (V i) p)
   have hp := h_positive H hLegal E.hp P.start.hu (hn i)
   have hx : 0 < x := Real.sqrt_pos.mpr hp
   have he : x^2 = hMean H (V i) p := Real.sq_sqrt hp.le
-  have hS : (1:ℝ) ≤ S := by
-    have hh : 0 < l.length := List.length_pos_of_mem (hl i)
-    exact_mod_cast hh.trans_le hlen
   have hδ := E.positive
-  have hu : x*(δ/x) ≤ S*δ := by rw [mul_div_cancel₀ _ hx.ne']; exact le_mul_of_one_le_left hδ.le hS
-  have hv : x*(20000/x) ≤ S*20000 := by
-    rw [mul_div_cancel₀ _ hx.ne']; exact le_mul_of_one_le_left (by norm_num) hS
+  have hu : x*(δ/x) ≤ ((1:ℕ):ℝ)*δ := by rw [mul_div_cancel₀ _ hx.ne',Nat.cast_one,one_mul]
+  have hv : x*(20000/x) ≤ ((1:ℕ):ℝ)*20000 := by
+    rw [mul_div_cancel₀ _ hx.ne',Nat.cast_one,one_mul]
   have hw := local_width hx.le E.limit ((Real.sqrt_le_iff).mpr
     ⟨by positivity,E.width _ (hn i)⟩) E.hb
-  have hh := scale_price hx hlen E.hb k hδ E.limit E.cap
-    (E.endpoint _ (hn i)) hu hv E.small E.loss
+  have hh := scale_channels hx hlen E.hb k hδ E.limit ((E.endpoint _ (hn i)).trans E.cap)
+    le_rfl hu hv E.small E.loss
   rw [he] at hh
   let ch := commonChannels V l E hRank hs hp hm hn
   have hi : some i ∈ directions l := List.mem_map.mpr ⟨i,hl i,rfl⟩
@@ -87,6 +84,18 @@ theorem moves_coordinate (hRank : RankOf H r) (hLegal : ∀ x, Legal H {x})
   simp only [directions,List.length_map] at hstep
   exact hstep
 
+
+theorem moves_coordinate (hRank : RankOf H r) (hLegal : ∀ x, Legal H {x})
+    (P : Moves (observe H r (tally V)) (axes (Option ι)) none (directions l) m p a b c)
+    (E : ChannelBounds H m B k p a b c A δ)
+    (hs : Separate V) (hl : ∀ i, i ∈ l) (hn : ∀ i, (V i).Nonempty)
+    (hlen : l.length ≤ S) (i : ι) (hm : ∀ j, hMean H (V i) p ≤ hMean H (V j) p)
+    {g : (Option ι → ℕ) → ℝ} (hg : Bounded g 1) :
+    |sample H r V (m+1) g - sample H r V (m+1)
+      (replaceAt (axis (some i)) (hMean H (V i) p) g)| ≤ unitLoss S k A δ := by
+  have hS : 1 ≤ S := (List.length_pos_of_mem (hl i)).trans_le hlen
+  exact (moves_coordinate_local V l hRank hLegal P E hs hl hn hlen i hm hg).trans
+    (channel_mono hS (E.endpoint _ (hn i)) E.positive.le)
 
 theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
     (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R)

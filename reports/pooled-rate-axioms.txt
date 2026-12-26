@@ -1,0 +1,8 @@
+'Conditioning.Bridges.ladder_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.factor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.local_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.pooled_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.scale_le_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.normalized_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.normalized_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

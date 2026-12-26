@@ -57,19 +57,19 @@ variable (E : ChannelBounds H m B k p a b c A δ)
 include D E
 
 set_option maxHeartbeats 600000 in
-theorem moves_head (hs : (F::U).Pairwise Disjoint)
+theorem moves_head_local (hs : (F::U).Pairwise Disjoint)
     (hn : ∀ T ∈ F::U, T.Nonempty) (hl : (F::U).length ≤ S)
     (ho : hOrdered H p (F::U)) (hf : ∀ i t, |f i t| ≤ 1) :
     |slice univ (m+1) (fun s => f (r s) (hCounts H (F::U) s)) -
       slice univ (m+1) (fun s => Stein.mean (hMean H F p)
-        (fun j => f (r s) (j :: hCounts H U s)))| ≤ unitLoss S k A δ := by
+        (fun j => f (r s) (j :: hCounts H U s)))| ≤ channelLoss S k 1 (√(hMean H F p)*a) δ := by
   have hm : ∀ T ∈ F::U, hMean H F p ≤ hMean H T p := by
     intro T ht
     rcases List.mem_cons.mp ht with rfl|ht
     · exact le_rfl
     exact (List.pairwise_cons.mp ho).1 _ ht
   obtain ⟨P⟩ := D.family (F::U) hs
-  have hh := moves_coordinate (F::U).get (List.finRange (F::U).length) D.rank D.legal P E
+  have hh := moves_coordinate_local (F::U).get (List.finRange (F::U).length) D.rank D.legal P E
     (h_separate hs) List.mem_finRange (fun i => hn _ (List.get_mem _ i))
     (List.length_finRange.le.trans hl) (0 : Fin (U.length+1))
     (fun i => hm _ (List.get_mem _ i))
@@ -78,6 +78,16 @@ theorem moves_head (hs : (F::U).Pairwise Disjoint)
       f (r s) (hCounts H (F::U) s) := by rw [listTest,h_read]; rfl
   simpa only [sample,law,LinearMap.coe_mk,AddHom.coe_mk,h₁,replaceAt,h_update,
     List.get_cons_zero] using hh
+
+theorem moves_head (hs : (F::U).Pairwise Disjoint)
+    (hn : ∀ T ∈ F::U, T.Nonempty) (hl : (F::U).length ≤ S)
+    (ho : hOrdered H p (F::U)) (hf : ∀ i t, |f i t| ≤ 1) :
+    |slice univ (m+1) (fun s => f (r s) (hCounts H (F::U) s)) -
+      slice univ (m+1) (fun s => Stein.mean (hMean H F p)
+        (fun j => f (r s) (j :: hCounts H U s)))| ≤ unitLoss S k A δ := by
+  have hS : 1 ≤ S := le_trans (by simp : 1 ≤ (F::U).length) hl
+  exact (moves_head_local D E hs hn hl ho hf).trans
+    (channel_mono hS (E.endpoint _ (hn F (by simp))) E.positive.le)
 
 theorem moves_sorted (hs : U.Pairwise Disjoint) (hn : ∀ T ∈ U, T.Nonempty)
     (hl : U.length ≤ S) (ho : hOrdered H p U) (hf : ∀ i t, |f i t| ≤ 1) :
@@ -95,9 +105,12 @@ theorem moves_sorted (hs : U.Pairwise Disjoint) (hn : ∀ T ∈ U, T.Nonempty)
     exact (abs_sub_le _ (slice univ (m+1) (fun s => g (r s) (hCounts H U s))) _).trans
       (add_le_add hh ht)
 
-theorem moves_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
-    (hf : ∀ i t, |f i t| ≤ 1) :
-    |hGap H r p (m+1) U f| ≤ S * unitLoss S k A δ := by
+theorem sorted_bound {R : ℝ} (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
+    (hf : ∀ i t, |f i t| ≤ 1)
+    (h : ∀ (V : List (Finset α)) (g : ℕ → List ℕ → ℝ), V.Pairwise Disjoint →
+      (∀ T ∈ V, T.Nonempty) → V.length ≤ S → hOrdered H p V → (∀ i t, |g i t| ≤ 1) →
+      |hGap H r p (m+1) V g| ≤ R) :
+    |hGap H r p (m+1) U f| ≤ R := by
   obtain ⟨V,hV,ho⟩ := h_sort H p (nonemptyList U)
   have hne : ∀ T ∈ nonemptyList U, T.Nonempty := fun _ hT =>
     nonempty_iff_ne_empty.mpr (of_decide_eq_true (List.mem_filter.mp hT).2)
@@ -115,6 +128,13 @@ theorem moves_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
       simp only [u,hg,nonemptyList_counts]
     simp only [hGap,hpo,htst]
   rw [hgap]
+  exact h V u hsv hnv hv ho hu
+
+theorem moves_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
+    (hf : ∀ i t, |f i t| ≤ 1) :
+    |hGap H r p (m+1) U f| ≤ S * unitLoss S k A δ := by
+  apply sorted_bound D E hs hl hf
+  intro V g hsv hnv hv ho hu
   exact (moves_sorted D E hsv hnv hv ho hu).trans
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hv) (unit_loss_nn S k E.amp E.positive.le))
 
