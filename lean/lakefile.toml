@@ -27,3 +27,6 @@ name = "OneIsolate"
 
 [[lean_lib]]
 name = "FixedLevel"
+
+[[lean_lib]]
+name = "Conflicts"

@@ -118,6 +118,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckFixedLevel.lean
 ```
 
+### Replacing extension counts by local conflicts
+
+[Finite criterion and asymptotic interpretation](reports/conflicts.md) · [Lean proofs](lean/Conflicts.lean) · [Four examples and audit queries](lean/CheckConflicts.lean) · [Axiom report](reports/conflicts-axioms.txt)
+
+The criterion uses availability and counts of distinct residuals by size. It is exact through level two and gives an interval above that level. The application to a particular grid still requires aggregate estimates.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate FixedLevel Conflicts
+lake env lean CheckConflicts.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
