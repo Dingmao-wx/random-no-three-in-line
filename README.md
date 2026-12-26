@@ -238,6 +238,18 @@ lake build GridIsolation
 lake env lean CheckGridIsolation.lean
 ```
 
+### Explicit errors for independent block tests
+
+[Proof and hypotheses](reports/isolation-bounds.md) · [Lean](lean/IsolationBounds.lean) · [Axiom audit](reports/isolation-bounds-axioms.txt)
+
+The lower bound for the Bernoulli grid mean at fixed c and p = c/n loses a factor tending to one. The upper bound uses a uniform third moment hypothesis on line sizes.
+
+```sh
+cd lean
+lake build IsolationBounds
+lake env lean CheckIsolationBounds.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

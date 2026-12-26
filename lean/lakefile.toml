@@ -60,3 +60,6 @@ name = "GridConditioning"
 
 [[lean_lib]]
 name = "GridIsolation"
+
+[[lean_lib]]
+name = "IsolationBounds"
