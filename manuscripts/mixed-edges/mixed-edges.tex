@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{24,61,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Conditional isolation in mixed hypergraphs and random Bh sets}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\shortname}{Conditional isolation in mixed hypergraphs}
+\newcommand{\repo}{https://github.com/Dingmao-wx/random-no-three-in-line}
+\newcommand{\code}[2]{\href{\repo/blob/main/lean/#1.lean}{\texttt{#2}}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research supplement}}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research supplement \quad / \quad Draft for review}\par}
+\vspace{1.3em}
+{\noindent\LARGE\bfseries\color{ink}Conditional isolation in mixed hypergraphs\\and random $B_h$ sets\par}
+\vspace{1em}
+\noindent
+An isolated vertex belongs to every maximum independent set of a sample.
+Even so, learning the optimum can reveal asymptotically negligible
+information about the counts of such vertices. We give a sufficient
+condition in terms of the squared loads of the old vertices under an
+insertion. It accommodates constraints of several sizes.
+For every fixed $h\ge2$ we obtain a two-sided boundary law in a
+random integer interval sample, conditional on the largest size of a
+$B_h$ subset. The case $h=2$ includes collisions with a repeated summand.
+
+\section{A conditional limit theorem}
+
+Let $H$ be a simple hypergraph on $N$ vertices. Fix $r\ge3$.
+Write $H_j$ for the edges of size $j$, and allow only $3\le j\le r$.
+For $x$ let $d_x=\deg_{H_r}(x)$. For fixed $\alpha>0$ and $K\ge1$
+assume
+\begin{equation}\label{structure}
+ d_x\ge\alpha N^{r-2}\quad\text{for all }x,\qquad
+ \Delta_{j-1}(H_j)\le K\quad(3\le j\le r),
+\end{equation}
+where $\Delta_i$ is the maximum number of edges containing a prescribed
+$i$-set. Edges of different sizes may contain one another.
+Set
+\[
+ T=Np,\qquad m=\lfloor T\rfloor,\qquad
+ \tau=N^{r-2}p^{r-1}=T^{r-1}/N,\qquad a\log N\le\tau\le b\log N
+\]
+with fixed $0<a<b$. Write $\Pr_p$ for independent retention and $\Pr_m$
+for uniform sampling at size $m$. In the induced hypergraph let $M$ denote
+the independence number and $I$ the number of isolated vertices. Let
+$V_i$ count these vertices inside a deterministic region $U_i$. The
+regions are disjoint. Isolation is tested in the entire sample.
+Set $\rho=\E_p M/T$, $\mu=\E_p I$, $Q=\bigotimes_i\Poi(\E_p V_i)$ and
+\[
+ \mathcal D(Z)=\TV\big(\law_m(\mathbf V,Z),Q\otimes\law_m(Z)\big).
+\]
+This is the mean of the conditional total variation distances given
+$Z$, so rare conditioning values can be exceptional.
+
+\begin{theorem}\label{main}
+Assume \eqref{structure} and $\rho=o(1)$. Uniformly for a fixed number
+of regions, $\mathcal D(M)+\mathcal D(M-I)=o(1)$. The conclusion also holds
+for at most $s=s_N\ge1$ regions whenever
+\begin{equation}\label{growth}
+ (s+1)^{k+2}(\rho^{1/5}+\tau^{-1/3})=o(1),
+ \qquad k=\lceil 4/(\alpha a)\rceil.
+\end{equation}
+If $\liminf\mu>0$ and $1\le q=o(\sqrt{\tau\mu})$ is integral, then
+\[
+ \TV\big(\law_m(\mathbf V,M\bmod q),Q\otimes{\rm Unif}(\mathbb Z/q)\big)=o(1).
+\]
+\end{theorem}
+
+\noindent
+The labels $M$ and $M-I$ are observed separately. We give a deterministic
+sufficient condition for the rank hypothesis in Section~\ref{rank}.
+For triples the theorem recovers the conclusion of \cite{single}.
+For larger edges it is important to retain the entire set of vertices
+that complete a constraint. Projecting to pairs can overcount heavily.
+
+\section{A finite criterion using insertion loads}
+
+Any finite hypergraph with legal singletons is allowed here.
+For a vertex $x$ let $u_x(S)$ and $w_x(S)$ indicate, respectively, that
+zero or at most one edge through $x$ is present in $S+x=S\cup\{x\}$.
+Use $u^F$ for the free score restricted to $F$. Write
+\[
+ A_v(S)=p\sum_x v_x(S+x),\quad \lambda_v=\E_p A_v,\quad
+ \sigma_v^2=\Var_p A_v,\quad \lambda=\lambda_w,\quad g=\lambda-\mu .
+\]
+Then $\lambda_{u^F}$ is the expected number of sampled isolates in $F$
+under $\Pr_p$, by forcing one vertex. In particular $\lambda_u=\mu$.
+
+For $y\in S$ let $J_y(S)$ count vacant $x$ such that exactly one edge
+through $x$ is present in $S+x$ and this edge contains $y$.
+Let $D_0(S)$ sum over all vacant $x$ the number of old isolates lost
+on inserting $x$. Let $Y$ be a uniform $(m-1)$-set. Put
+\[
+ q_0=\frac m{N-m+1},\quad X=1024\,\E_p M,\quad Z=2048\mu,\quad
+ W\ge\E\sum_{y\in Y}J_y(Y)^2,\qquad W>0 .
+\]
+The dimensionless quantity $q_0^2TW/g^2$ measures concentration
+of the insertion load. A bounded value suffices in our application.
+
+\begin{proposition}[Finite estimate]\label{finite}
+Suppose $0<p\le1/2$, $T\ge16384$, $\mu>0$. Choose $0<A,\delta\le1$,
+$D\ge2$ and integers $B,k\ge1$. Require
+\begin{align}
+ T&\le B^{2k},& \lambda&\ge D\mu,& A\sqrt D&\ge10^5,\label{scales}\\
+ 1+4098pT&\le\delta\sqrt T/2,&
+ \sigma_w^2&\le\lambda(\delta/4096)^2,&
+ \sigma_{u^F}^2&\le\lambda_{u^F}(\delta/4096)^2\label{variance}
+\end{align}
+for every $F$. The displacement conditions are
+\begin{align}
+ X&\le m\delta^2,& Z+q_0\E D_0(Y)&\le m\delta^2/B,\label{normal}\\
+ 4q_0^2 XW&\le (g\delta^2)^2,&
+ 4q_0^2 ZW&\le (g\delta^2/B)^2.\label{aux}
+\end{align}
+For a list of at most $s\ge1$ disjoint regions set $F_0=0$,
+$F_{j+1}=3+6sF_j$ and
+\[
+ L=s\left[2(s+1)F_k(9+20001s)\delta+6(A+s\delta)+48\delta+6(s+1)\delta\right].
+\]
+Then $\mathcal D(M)\le L$. For $a_0=50000\sqrt\lambda/g$ and all integers
+$j$, the distance between the laws of $M$ and $M+j$ is at most
+$a_0|j|+4\delta^2$ under $\Pr_m$. The distance in the residue assertion
+of Theorem~\ref{main} is at most $L+a_0q+4\delta^2$.
+\end{proposition}
+
+\begin{proof}[Proof using the discrete comparison]
+We detail what changes in the comparison from \cite{single,bridge}.
+For a fixed $Y$ choose an independent set $P\subseteq Y$ of maximum
+size. A positive-score arrival that fails to increase the optimum must
+complete an edge inside $P+x$. It is the unique completed edge through
+$x$ and contains an old vertex of $P$. Thus weighted failures are at
+most $\sum_{y\in P}J_y$. Likewise weighted losses of old isolates
+are at most $\sum_{y\in{\rm Iso}(Y)}J_y$. In either charge, deleting
+the charged vertex restores the isolation of $x$.
+
+The central-level estimates \code{CentralSlices}{up\_slice} and
+\code{SliceTools}{incoming\_slice} bound the expected sizes of the two
+charging sets by $X$ and $Z$. Applying $J\le z+J^2/z$ for $z>0$
+bounds either expected charge by $uz+W/z$, with $u=X$ or $Z$.
+For error $e=\delta^2$ or $\delta^2/B$ take $z=2q_0W/(ge)$.
+Then \eqref{aux} gives $q_0(uz+W/z)\le ge$.
+
+Write $P_m,P_-$ for expectations on the rank and count
+vector at sizes $m,m-1$, and $E_0$ for translation up by one in rank.
+For a function $f$ let $V$ bound its rank differences and $U$ its
+differences along individual count axes. The two comparisons are
+\begin{align}
+ |P_m f-P_-f|&\le\delta^2 V+(\delta^2/B)U,\label{ordinary}\\
+ |P_m f-P_-E_0 f|&\le a_0\|f\|_\infty+\delta^2 V+(\delta^2/B)U.\label{move}
+\end{align}
+For \eqref{ordinary}, reverse a uniformly marked insertion. Rank drops
+only on deletion from an optimizer, the expected number of free arrivals
+in the reversed sum is at most $Z$, and the remaining damage is precisely
+the term with $D_0$ in \eqref{normal}. For \eqref{move}, use weights $w-u$
+at the vacant sites. The two charges bound the directional errors after
+normalization by $g$. The endpoint estimate
+\code{ScaleAlgebra}{link\_bound} under \eqref{variance} gives $a_0$.
+These reductions are \code{ConflictMoves}{load\_ordinary} and
+\code{ConflictMoves}{load\_auxiliary}.
+
+The discrete replacement estimate of \cite{bridge} now applies.
+Order the positive means increasingly. For a suffix with first mean
+$\nu$, the source and target errors divided by the individual means
+are bounded by $\delta/\sqrt\nu$ and $20000/\sqrt\nu$.
+Use direct replacement for $\delta\sqrt\nu<2$ and width
+$\lfloor\delta\sqrt\nu\rfloor$ otherwise. The per-coordinate loss is
+at most $L/s$ by \code{ResetChannel}{moves\_coordinate}. Telescope,
+undo the permutation and restore any zero coordinates. The resulting
+bound holds for every test of modulus at most one on the joint vector.
+
+For $j>0$ use \eqref{move} and \eqref{ordinary} on a sum of $j$ translates
+of a unit rank test. Its first difference telescopes and has norm at most
+two. The case $j<0$ follows by translation. Average over $0,\ldots,q-1$
+after replacing the counts to obtain the residue assertion. The finite
+proofs are \code{LoadOptimum}{single\_conditional},
+\code{RankTranslation}{rank\_translation} and
+\code{RankResidues}{single\_residue}.
+\end{proof}
+
+\section{Avoidance and a single conflict}
+
+Assume \eqref{structure} and the logarithmic range for $\tau$. Implicit
+constants may depend on the fixed parameters. We have
+$T=(N\tau)^{1/(r-1)}$. For each $x$ the link in layer $j$ consists of
+the sets $e\setminus\{x\}$ for $x\in e\in H_j$.
+Write $L_x$ for its top layer. By extending a prescribed $i$-set to a
+$(j-1)$-set,
+\begin{equation}\label{co}
+ \Delta_i(H_j)=O(N^{j-1-i})\quad(1\le i\le j-1).
+\end{equation}
+Set
+$\theta_x=d_x p^{r-1}$, $P_x=\exp(-\theta_x)$,
+$\eta=\tau^2/T$, and $h_{xy}=|L_x\cap L_y|$.
+For each $x$,
+\begin{equation}\label{row}
+ \sum_{y\ne x} h_{xy}\le Kd_x.
+\end{equation}
+Indeed a top link edge has at most $K$ completions.
+We call a pair exceptional if $x=y$ or $h_{xy}p^{r-1}>1$.
+There are $O(1+\tau)$ exceptional partners per vertex.
+
+\begin{lemma}\label{avoid}
+In independent sampling the probability of avoiding $L_x$ is
+$P_x(1+O(\eta))$. For a union $L_x\cup L_y$ the corresponding formula is
+$P_xP_y\exp(h_{xy}p^{r-1})(1+O(\eta))$. Both estimates persist upon
+discarding all link edges meeting any bounded set of vertices.
+\end{lemma}
+\begin{proof}
+In either family the sum of probabilities of edges meeting a bounded
+set is $O(N^{r-3}p^{r-1})=O(\tau/N)$. Order the remaining distinct edges
+arbitrarily. Conditional on avoiding all previous edges, the chance of
+selecting an edge $e$ is at most $p^{r-1}$, since forcing its vertices
+can only reduce avoidance. For a lower bound first condition on avoiding
+only the preceding edges disjoint from $e$. Forcing $e$ is independent
+of this condition. After forcing $e$, the probability of selecting some
+preceding intersecting edge is at most
+\[
+ \sum_{i=1}^{r-2}O(N^{r-2-i}p^{r-1-i})=O(\tau/T).
+\]
+Here $i$ is the intersection size. Avoidance of the disjoint edges can
+only reduce each increasing event, as is seen by forcing its required
+vertices. The denominator for conditioning on all previous avoidances
+is at most that for the disjoint subfamily. Thus the conditional chance
+is at least $p^{r-1}(1-O(\tau/T))$. Multiplication over the edges and
+expansion of the logarithm cost $O(\tau^2/T+\tau p^{r-1})=O(\eta)$
+in the exponent, proving the estimates.
+\end{proof}
+
+\begin{lemma}\label{pair}
+For $i=0,1$ let $B_i(x)$ be the indicator that at most $i$ link edges
+through $x$ are selected across all layers. Write $b_i(x)=\E_p B_i(x)$.
+Then
+\begin{align}
+ b_i(x)&=P_x(1+i\theta_x)(1+O(\eta)),\label{one}\\
+ \E_p B_i(x)B_i(y)&\le b_i(x)b_i(y)
+ (1+O(\eta+h_{xy}p^{r-1}))\label{two}
+\end{align}
+where the second estimate is for nonexceptional pairs.
+For every deterministic $F$,
+\begin{equation}\label{var}
+ \Var_p\left(p\sum_{x\in F}B_i(x)\right)
+ \le O\left(p(1+\tau)+T\eta\max_x b_i(x)\right)
+ p\sum_{x\in F} b_i(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The smaller link layers have total expected count
+$O(\sum_{j<r}\tau/T^{r-j})=O(\tau/T)$, with sums over existing layers.
+Conditioning on top avoidance can only decrease each selection
+probability. This proves \eqref{one} for $i=0$.
+
+For the upper bound when $i=1$, ignore smaller layers. Specify no top
+edge or one top edge, force the specified vertices and avoid all
+disjoint top edges. Apply Lemma~\ref{avoid}. For the lower bound
+discard candidate top edges containing a smaller link edge. Their
+number is at most
+\[
+ \sum_{3\le j<r}O(N^{j-2}N^{r-1-j})=O(N^{r-3})
+\]
+by \eqref{co}. For each remaining candidate force it and avoid all
+disjoint top edges. The conditional chance of another top edge is
+$O(\tau/T)$ as before. For a smaller layer $j$, intersections of size
+$i'=0,\ldots,j-2$ contribute
+$O(N^{j-2-i'}p^{j-1-i'})$ each. Their sum over the layers is $O(\tau/T)$.
+Full containment was excluded. Thus requiring no other hit costs only
+this relative error. These exact single-hit events are disjoint, so
+summing and including zero hits proves \eqref{one}.
+
+For \eqref{two} use the same upper bound with the union of the two top
+links. For $i=1$, disjoint specifications, allowing either to be empty,
+have total forcing weight at most $(1+\theta_x)(1+\theta_y)$.
+Coincident edges contribute $h_{xy}p^{r-1}$. Distinct intersecting edges
+contribute $O(\tau^2/T)$ by fixing the first edge and summing the
+conditional weights for the second as in Lemma~\ref{avoid}.
+Since $h_{xy}p^{r-1}\le1$, the exponential correction also has excess
+$O(h_{xy}p^{r-1})$. For $i=0$ only the empty specification occurs.
+Finally bound exceptional products by $b_i(x)$, and sum the remaining
+covariance estimates over the second vertex using \eqref{row}.
+This gives \eqref{var}.
+\end{proof}
+
+\section{Controlling the load at fixed sample size}
+
+The following is the step where a single completed edge is essential.
+All estimates in this section hold along subsequences with
+$\inf\mu>0$, with constants allowed to depend on this infimum.
+
+\begin{lemma}\label{energy}
+With the notation of Proposition~\ref{finite},
+\[
+ q_0\E D_0(Y)=O(\tau\mu),\qquad
+ \E\sum_{y\in Y}J_y(Y)^2=O(T H_*^2),
+ \qquad H_*=T^{r-3}\mu=\frac{\tau\mu}{pT}.
+\]
+\end{lemma}
+\begin{proof}
+A bounded number $l$ of distinct prescribed vertices is present in $Y$
+with probability $O(p^l)$. Conditional on their presence, avoidance
+of any family on the remaining vertices has probability at most a
+constant times its independent probability. Indeed the remaining uniform
+size is $m-1-l$. A binomial sample on the remaining population has size
+at most this with probability tending to $1/2$, by the binomial central
+limit theorem since $l$ is bounded and $T\to\infty$. Avoidance decreases
+with size. This argument also permits ignoring other required vacancies
+for an upper bound.
+
+For an old isolated $y$ lost on inserting $x$, specify an edge of size
+$j$ through $x,y$ with the other $j-2$ vertices in $Y$.
+There are $O(N^{j-2})$ choices per $y$ including the choice of $x$.
+After marking $y$ and those $j-2$ vertices one must still avoid the
+top link of $y$ away from the marks and $x$. The probability is at most
+$O(p^{j-1}P_y)$ by Lemma~\ref{avoid} and the preceding transfer.
+Sum over $j,y$ using $p\sum_y P_y\sim\mu$ and $q_0=O(p)$.
+
+For the second moment fix $y$. A specification is $(x,D)$ with
+$\{x,y\}\cup D$ an edge, $x\ne y$, $D$ disjoint from $\{x,y\}$.
+It requires $y$ and $D$ selected, $x$ vacant, and no other edge through
+$x$ upon insertion. For fixed $x$ there are $O(N^{j-3})$ choices of
+$D$ of size $j-2$. Hence
+\begin{equation}\label{first}
+ \sum_{(x,D)}p^{|D|}P_x
+ \le O\left(\sum_{j=3}^r N^{j-3}p^{j-2}\sum_x P_x\right)
+ = O(H_*).
+\end{equation}
+
+For a pair $(x,D),(x',D')$ we may discard incompatible specifications.
+After marking $\{y\}\cup D\cup D'$ one must avoid all edges of
+$L_x\cup L_{x'}$ disjoint from these marks and the two arriving vertices.
+Both permitted completions contain the mark $y$. Thus the joint
+probability is at most
+\[
+ C p^{1+|D|+|D'\setminus D|}P_x
+ \begin{cases}
+ P_{x'}&\text{for a nonexceptional pair},\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+The second line uses just $L_x$. This includes the diagonal.
+
+Fix the first specification. In layer $j$ for the second, let
+$i=|D'\cap D|$. If $i\le j-3$, fixing $x'$ and the intersection
+leaves $O(N^{j-3-i})$ choices by \eqref{co}. The factors for the
+new marks contribute $p^{j-2-i}$. Summing the remaining weight over
+$x'$ costs at most $\sum_{x'} P_{x'}+O(1+\tau)=O(\mu/p)$ since
+$\inf\mu>0$. The resulting bound is $O(T^{j-3-i}\mu)=O(H_*)$.
+If $i=j-2$, all of $D'$ lies inside $D$. For each of the boundedly many
+choices of $D'$, the $(j-1)$-set $\{y\}\cup D'$ has at most $K$
+completions. Their contribution is $O(1)=O(H_*)$.
+Summing the first specification by \eqref{first} gives $O(pH_*^2)$
+per $y$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{one}, $\mu/T=O(e^{-\alpha\tau})$,
+$\lambda/\mu\asymp\tau$ and $g\asymp\tau\mu$. The factor on the right
+of \eqref{var} multiplying the mean is polynomially small in $N$, since
+$T\eta=\tau^2$ and $\max_x b_i(x)=O((1+\tau)e^{-\alpha\tau})$.
+This proves uniform relative variance bounds for all free regions
+and the full one-conflict score.
+
+First suppose $\inf\mu>0$. Take $D=\lambda/\mu$,
+$B=\lceil N^{\alpha a/4}\rceil$, $k$ as in \eqref{growth}, and
+$A=\delta=\rho^{1/5}+\tau^{-1/3}$.
+Then $B^k\ge N$, $A\sqrt D\to\infty$, and $pT\le\tau$ for $T\ge1$.
+Consequently \eqref{scales}--\eqref{variance} hold eventually.
+Lemma~\ref{energy} gives \eqref{normal}, since $\rho=o(\delta^2)$
+and $B(1+\tau)\mu/T$ is polynomially small.
+Taking $W=C T H_*^2$ for a sufficiently large constant gives
+\[
+ q_0^2 TW/g^2=O(1),\qquad
+ 4q_0^2XW/g^2=O(\rho),\qquad
+ 4q_0^2ZW/g^2=O(\mu/T).
+\]
+These imply \eqref{aux} as $\rho=o(\delta^4)$ and
+$B^2\mu/T=O(N^{-\alpha a/2})$. Now $F_k=O_k(s^{k-1})$, so
+$L=O_k((s+1)^{k+2}\delta)=o(1)$ and $a_0=O(1/\sqrt{\tau\mu})$.
+This proves the assertions for $M$ and its residues.
+
+For $M-I$, append the complementary region. The growth condition
+persists. In the reference law with independent rank $M$ and Poisson
+counts, let $Z'$ denote their total and $Z''$ an independent copy.
+Replacing $M-Z'$ by $M-Z''$ jointly with the counts costs at most
+$a_0\sqrt{2\mu}+4\delta^2$ by the shift bound and
+$\E|Z'-Z''|\le\sqrt{2\mu}$. This tends to zero. Project onto the
+label and use the triangle inequality to restore the actual marginal
+of $M-I$. Discard the complementary count.
+
+If $\mu\to0$, the estimate $\E_m I\le2048\mu$ from
+\code{SliceTools}{incoming\_slice} suffices. Replacing the count vector
+by zero in both experiments costs at most $2049\mu$ for either label.
+Every subsequence has a further subsequence of one of the preceding
+types.
+\end{proof}
+
+\section{A deterministic rank condition}\label{rank}
+
+Suppose that for every $\epsilon>0$, every set of at least $\epsilon N$
+vertices contains at least $c_\epsilon N^{r-1}$ edges of $H_r$ eventually,
+where $c_\epsilon>0$. Then $\rho=o(1)$ under \eqref{structure} and our
+range of $\tau$. Here are the checks for Schacht's transference theorem
+\cite[Theorem 3.3]{Schacht}.
+
+Use only $H_r$ and put $p_0=N^{-(r-2)/(r-1)}$. The edge count is
+$\Theta(N^{r-1})$, so the sequence is $0$-dense and
+$p_0^r|H_r|\asymp N^{1/(r-1)}\to\infty$.
+For $z\ge p_0$ and $1\le i\le r-1$ consider the number of edges through
+$x$ having at least $i$ other vertices in an independent $z$-sample.
+In its second moment choose $i$ marked vertices on each edge.
+The number of ordered pairs of edges through $x$ sharing exactly $l$
+additional vertices is $O(N^{2r-4-l})$ for $0\le l\le r-2$, by
+\eqref{co}. The forcing cost per choice of marks is at most
+$z^{2i-\min(l,i)}$. The sum is $O(N^{2r-4}z^{2i})$ since $Nz\ge1$.
+The diagonal contributes $O(N^{r-2}z^i)$, absorbed because
+$N^{r-2}z^i\ge1$. Summing over $x$ verifies Definition 3.2 of
+\cite{Schacht}.
+
+Finally $p/p_0=\tau^{1/(r-1)}\to\infty$ and we may take
+$\omega_N=p^{-1/2}$ in that theorem. With high probability the rank is
+at most $\epsilon$ times the sample size for every fixed $\epsilon>0$.
+The sample size has second moment at most $T^2+T$.
+Cauchy--Schwarz on the exceptional event proves the claim, and adding
+the lower layers only decreases the rank.
+
+\section{The boundary law for random \texorpdfstring{$B_h$}{Bh} sets}
+
+A $B_h$ set has distinct sums of distinct multisets of size $h$, including
+multisets with repeated entries. Fix $h\ge2$.
+Cancel common terms from an equality of two such sums in $[N]$.
+Put an edge on every support of a nontrivial resulting relation.
+Equivalently, take all disjoint multiset pairs of equal sum and equal
+size between $2$ and $h$, identifying duplicate supports. A shorter
+equality can be padded on both sides. Thus $M$ is precisely the largest
+size of a $B_h$ subset. Here an isolated element participates in no
+relation after cancellation. The distinction matters when an equality
+is padded by a neutral summand. For Sidon sets ($h=2$) the edges comprise
+both distinct-entry pair-sum collisions and three-term progressions.
+
+The threshold for the entire sample to be a $B_h$ set is studied in
+\cite{GJLR}. Here we ask how the elements outside all surviving
+constraints are distributed when the optimum is revealed.
+Write $r=2h$, $d=2h-1$, and let $f_d$ be the density of the sum of $d$
+independent uniform variables on $[0,1]$. Define
+\begin{equation}\label{profile}
+ C(t)=\frac{f_d(h-1+t)}{(h-1)!\,h!},\qquad
+ c=C(0),\quad c'=C'(0),\quad
+ L_h=\frac{(cd)^{(d-1)/d}}{c'}.
+\end{equation}
+
+\begin{corollary}\label{bh}
+In a uniform sample of size $\lfloor Np\rfloor$ let
+\begin{equation}\label{critical}
+ N^{d-1}p^d=\frac{\log N-(d-1)\log\log N}{cd}+\gamma+o(1),
+ \qquad \gamma\in\mathbb R.
+\end{equation}
+Label $x$ by its nearer endpoint, breaking ties to the left, and use
+depth $c'\tau\min(x-1,N-x)/N$. For any fixed disjoint collection
+of side and depth intervals $\{\sigma_i\}\times[l_i,r_i)$ with
+$0\le l_i<r_i\le\infty$, the counts of isolated elements, conditional
+on $M$, converge in mean total variation to independent Poisson variables
+of means
+\[
+ L_h e^{-c\gamma}\big(e^{-l_i}-e^{-r_i}\big).
+\]
+The same holds given $M-I$. Jointly with these counts, $M\bmod q$
+is asymptotically independent and uniform for $1\le q=o(\sqrt{\log N})$.
+In particular
+\[
+ \E_m\big|\Pr_m(I=0\mid M)-\exp(-2L_he^{-c\gamma})\big|\to0 .
+\]
+\end{corollary}
+
+\begin{proof}
+The coefficients of a reduced relation belong to the finite set
+$\{\pm1,\ldots,\pm h\}$. They are nonzero, so specifying all but one
+of the support vertices permits only $O_h(1)$ completions.
+Two distinct integers cannot support such a relation. On the top layer
+there are $h$ distinct terms on each side.
+
+For an anchor $x$, put it on the left. Count ordered choices for the
+other $d$ terms, temporarily allowing coincidences. Replacing each other
+left entry $z$ by $N+1-z$ gives $d$ positive entries bounded by $N$
+of total $x+(h-1)(N+1)$. The count divided by $N^{d-1}$ is
+$f_d(h-1+x/N)+O_h(1/N)$ uniformly. Indeed for total $s$ it equals,
+before division,
+\[
+ \sum_{j=0}^d(-1)^j\binom dj\binom{s-1-jN}{d-1},
+\]
+taking impossible binomials as zero. Its leading terms give the
+truncated powers $\sum_j(-1)^j\binom dj(t-j)_+^{d-1}/(d-1)!$
+at $t=s/N$, the density obtained by inclusion-exclusion on the unit
+cube. This density is Lipschitz for $d\ge3$.
+
+Coincidences, including equality with the anchor, cost $O_h(N^{d-2})$
+choices since each requires a second independent linear constraint.
+Two distinct equal-sum partitions of the same distinct entries, oriented
+with $x$ on the left, likewise impose independent equations on the
+remaining terms. The sign vectors cannot be negatives since their
+coordinate sums agree and are nonzero. Dividing by $(h-1)!\,h!$ therefore
+gives $d_x=N^{d-1}(C(x/N)+O_h(1/N))$.
+By symmetry and $f_j'(t)=f_{j-1}(t)-f_{j-1}(t-1)$, induction from the
+triangular density shows $f_j'(t)>0$ on $(0,j/2)$ for $j\ge3$.
+Thus $c,c'>0$ and the two endpoints are the only minima.
+
+For $A\subseteq[N]$ of size at least $\epsilon N$, Cauchy--Schwarz
+gives at least $|A|^{2h}/(hN)$ ordered equal-sum pairs.
+Repeated coordinates cost $O_h(N^{2h-2})$, again by two independent
+constraints. Each top edge occurs a bounded number of times.
+Section~\ref{rank} now supplies the rank condition.
+
+By \eqref{one} the site probability is uniformly
+$(1+o(1))p\exp(-\tau C(x/N))$ in the independent model.
+On bounded depth intervals use the endpoint expansion
+$C(t)=c+c't+O_h(t^2)$ and symmetry. The difference of one lattice step
+between $x/N$ and $(x-1)/N$ is negligible.
+On each side the depth spacing is $c'\tau/N$ and
+\[
+ \frac{T e^{-c\tau}}{c'\tau}
+ =\frac{N^{1/d}\tau^{-(d-1)/d}e^{-c\tau}}{c'}
+ \longrightarrow L_he^{-c\gamma}.
+\]
+Riemann sums give the asserted means. For unbounded intervals use
+$C(t)-c\ge c_1\min(t,1-t)$ for some $c_1>0$ to dominate the tails
+by geometric sums. In particular $\mu\to2L_he^{-c\gamma}$.
+Apply Theorem~\ref{main} and couple converging Poisson means by
+independent increments. Testing both half-lines for zero gives the
+last display.
+\end{proof}
+
+\paragraph{Sidon specialization.}
+For $h=2$, $C(t)=1/4+t(1-t)/2$. The window is
+$N^2p^3=\frac43\log N-\frac83\log\log N+\gamma+o(1)$.
+Each side has limiting mean $2(3/4)^{2/3}e^{-\gamma/4}$.
+
+\paragraph{Verification scope.}
+Proposition~\ref{finite} uses the Lean comparison in the linked
+repository. Its sample index in Lean is the predecessor $m-1$.
+The asymptotic estimates, transference and arithmetic applications are
+paper arguments. This research supplement was prepared with AI assistance
+and awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{bridge}
+\emph{Random grids and hypergraph restrictions}.
+\href{\repo/blob/main/reports/bridges.md}{Discrete comparison} and
+\href{\repo/blob/main/reports/load-optimum.md}{mixed-edge verification guide}.
+\bibitem{single}
+\href{\repo/blob/main/manuscripts/single-conflict/single-conflict.pdf}{\emph{Single
+conflicts and conditional Poisson laws in random restrictions of triple
+systems}}. Companion research supplement.
+\bibitem{GJLR}
+A. P. Godbole, S. Janson, N. W. Locantore Jr. and R. Rapoport,
+\href{https://www2.math.uu.se/~svantejs/papers/sj117.pdf}{Random Sidon sequences}.
+\bibitem{Schacht}
+M. Schacht, \href{https://doi.org/10.4007/annals.2016.184.2.1}{Extremal results
+for random discrete structures}, \emph{Ann. of Math.} \textbf{184}
+(2016), 333--365.
+\end{thebibliography}
+\end{document}

@@ -54,8 +54,8 @@ def commonChannels (E : ChannelBounds H m B k p a b c A δ)
       ((E.target _ (hn i)).trans (scale_channel hp (hm i) (by norm_num)))
 
 set_option maxHeartbeats 800000 in
-theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
-    (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R)
+theorem moves_coordinate (hRank : RankOf H r) (hLegal : ∀ x, Legal H {x})
+    (P : Moves (observe H r (tally V)) (axes (Option ι)) none (directions l) m p a b c)
     (E : ChannelBounds H m B k p a b c A δ)
     (hs : Separate V) (hl : ∀ i, i ∈ l) (hn : ∀ i, (V i).Nonempty)
     (hlen : l.length ≤ S) (i : ι) (hm : ∀ j, hMean H (V i) p ≤ hMean H (V j) p)
@@ -63,7 +63,7 @@ theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
     |sample H r V (m+1) g - sample H r V (m+1)
       (replaceAt (axis (some i)) (hMean H (V i) p) g)| ≤ unitLoss S k A δ := by
   let x := √(hMean H (V i) p)
-  have hp := h_positive H D.legal E.hp D.start.hu (hn i)
+  have hp := h_positive H hLegal E.hp P.start.hu (hn i)
   have hx : 0 < x := Real.sqrt_pos.mpr hp
   have he : x^2 = hMean H (V i) p := Real.sq_sqrt hp.le
   have hS : (1:ℝ) ≤ S := by
@@ -78,8 +78,7 @@ theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
   have hh := scale_price hx hlen E.hb k hδ E.limit E.cap
     (E.endpoint _ (hn i)) hu hv E.small E.loss
   rw [he] at hh
-  let P := resetMoves (tally V) D L hd hr (tally_display V hs l hl)
-  let ch := commonChannels V l E D.rank hs hp hm hn
+  let ch := commonChannels V l E hRank hs hp hm hn
   have hi : some i ∈ directions l := List.mem_map.mpr ⟨i,hl i,rfl⟩
   refine le_trans (le_min ?_ ?_) hh
   · exact slice_direct P (ch _ hi) hg
@@ -87,6 +86,18 @@ theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
     (by positivity : 0 ≤ 20000/√(hMean H (V i) p)) ch hi hw.1 E.hb k hw.2 hg
   simp only [directions,List.length_map] at hstep
   exact hstep
+
+
+theorem reset_coordinate (D : ResetData H r G w v m p R d t a b c)
+    (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R)
+    (E : ChannelBounds H m B k p a b c A δ)
+    (hs : Separate V) (hl : ∀ i, i ∈ l) (hn : ∀ i, (V i).Nonempty)
+    (hlen : l.length ≤ S) (i : ι) (hm : ∀ j, hMean H (V i) p ≤ hMean H (V j) p)
+    {g : (Option ι → ℕ) → ℝ} (hg : Bounded g 1) :
+    |sample H r V (m+1) g - sample H r V (m+1)
+      (replaceAt (axis (some i)) (hMean H (V i) p) g)| ≤ unitLoss S k A δ :=
+  moves_coordinate V l D.rank D.legal
+    (resetMoves (tally V) D L hd hr (tally_display V hs l hl)) E hs hl hn hlen i hm hg
 
 end
 end Conditioning.Bridges

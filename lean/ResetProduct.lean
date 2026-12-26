@@ -42,14 +42,22 @@ def hGap (p : ℝ) (m : ℕ) (U : List (Finset α)) (f : ℕ → List ℕ → �
   slice univ m (fun s => f (r s) (hCounts H U s)) -
     slice univ m (fun s => hProduct H p U (f (r s)))
 
+structure ListMoves (m : ℕ) (p a b c : ℝ) : Prop where
+  upper : p ≤ 1/2
+  rank : RankOf H r
+  legal : ∀ x, Legal H {x}
+  family : ∀ V : List (Finset α), V.Pairwise Disjoint →
+    Nonempty (Moves (observe H r (tally V.get)) (axes (Option (Fin V.length))) none
+      (directions (List.finRange V.length)) m p a b c)
+
 variable {H r}
-variable (D : ResetData H r G w v m p R d t a b c)
-variable (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R)
+section
+variable (D : ListMoves H r m p a b c)
 variable (E : ChannelBounds H m B k p a b c A δ)
-include D L hd hr E
+include D E
 
 set_option maxHeartbeats 600000 in
-theorem reset_head (hs : (F::U).Pairwise Disjoint)
+theorem moves_head (hs : (F::U).Pairwise Disjoint)
     (hn : ∀ T ∈ F::U, T.Nonempty) (hl : (F::U).length ≤ S)
     (ho : hOrdered H p (F::U)) (hf : ∀ i t, |f i t| ≤ 1) :
     |slice univ (m+1) (fun s => f (r s) (hCounts H (F::U) s)) -
@@ -60,7 +68,8 @@ theorem reset_head (hs : (F::U).Pairwise Disjoint)
     rcases List.mem_cons.mp ht with rfl|ht
     · exact le_rfl
     exact (List.pairwise_cons.mp ho).1 _ ht
-  have hh := reset_coordinate (F::U).get (List.finRange (F::U).length) D L hd hr E
+  obtain ⟨P⟩ := D.family (F::U) hs
+  have hh := moves_coordinate (F::U).get (List.finRange (F::U).length) D.rank D.legal P E
     (h_separate hs) List.mem_finRange (fun i => hn _ (List.get_mem _ i))
     (List.length_finRange.le.trans hl) (0 : Fin (U.length+1))
     (fun i => hm _ (List.get_mem _ i))
@@ -70,23 +79,23 @@ theorem reset_head (hs : (F::U).Pairwise Disjoint)
   simpa only [sample,law,LinearMap.coe_mk,AddHom.coe_mk,h₁,replaceAt,h_update,
     List.get_cons_zero] using hh
 
-theorem reset_sorted (hs : U.Pairwise Disjoint) (hn : ∀ T ∈ U, T.Nonempty)
+theorem moves_sorted (hs : U.Pairwise Disjoint) (hn : ∀ T ∈ U, T.Nonempty)
     (hl : U.length ≤ S) (ho : hOrdered H p U) (hf : ∀ i t, |f i t| ≤ 1) :
     |hGap H r p (m+1) U f| ≤ U.length * unitLoss S k A δ := by
   induction U generalizing f with
   | nil => simp [hGap,hCounts,hProduct]
   | cons F U ih =>
     let g := fun i t => Stein.mean (hMean H F p) (fun j => f i (j::t))
-    have hp := h_positive H D.legal E.hp D.start.hu (hn F (by simp))
+    have hp := h_positive H D.legal E.hp D.upper (hn F (by simp))
     have hg : ∀ i t, |g i t| ≤ 1 := fun _ _ => mean_le hp (fun _ => hf _ _)
-    have hh := reset_head D L hd hr E hs hn hl ho hf
+    have hh := moves_head D E hs hn hl ho hf
     have ht := ih (List.pairwise_cons.mp hs).2 (fun T hT => hn T (List.mem_cons_of_mem F hT))
       ((show U.length ≤ (F::U).length by simp).trans hl) (List.pairwise_cons.mp ho).2 hg
     rw [hGap,List.length_cons,Nat.cast_add,Nat.cast_one,add_mul,one_mul,add_comm ((U.length:ℝ) * _)]
     exact (abs_sub_le _ (slice univ (m+1) (fun s => g (r s) (hCounts H U s))) _).trans
       (add_le_add hh ht)
 
-theorem reset_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
+theorem moves_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
     (hf : ∀ i t, |f i t| ≤ 1) :
     |hGap H r p (m+1) U f| ≤ S * unitLoss S k A δ := by
   obtain ⟨V,hV,ho⟩ := h_sort H p (nonemptyList U)
@@ -96,7 +105,7 @@ theorem reset_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
   have hsv : V.Pairwise Disjoint :=
     (hV.pairwise_iff (fun h => Disjoint.symm h)).mp (hs.filter _)
   have hv : V.length ≤ S := hV.length_eq.symm.le.trans ((List.length_filter_le _ U).trans hl)
-  obtain ⟨g,hg,he⟩ := h_transport H hV (fun T hT => h_positive H D.legal E.hp D.start.hu (hne T hT))
+  obtain ⟨g,hg,he⟩ := h_transport H hV (fun T hT => h_positive H D.legal E.hp D.upper (hne T hT))
   let u := fun i t => f i (restoreZeros U (g t))
   have hu : ∀ i t, |u i t| ≤ 1 := fun _ _ => hf _ _
   have hpo (i : ℕ) : hProduct H p V (u i) = hProduct H p U (f i) :=
@@ -106,14 +115,49 @@ theorem reset_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
       simp only [u,hg,nonemptyList_counts]
     simp only [hGap,hpo,htst]
   rw [hgap]
-  exact (reset_sorted D L hd hr E hsv hnv hv ho hu).trans
+  exact (moves_sorted D E hsv hnv hv ho hu).trans
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hv) (unit_loss_nn S k E.amp E.positive.le))
 
-theorem reset_conditional (hs : U.Pairwise Disjoint) (hl : U.length ≤ S) :
+theorem moves_conditional (hs : U.Pairwise Disjoint) (hl : U.length ≤ S) :
     hDistance H r p (m+1) U ≤ S * unitLoss S k A δ := by
   unfold hDistance
   apply slice_conditional (Q := hProduct H p U)
-  exact fun _ hf => reset_joint D L hd hr E hs hl hf
+  exact fun _ hf => moves_joint D E hs hl hf
+
+end
+
+variable (D : ResetData H r G w v m p R d t a b c)
+variable (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R)
+variable (E : ChannelBounds H m B k p a b c A δ)
+theorem resetFamily (D : ResetData H r G w v m p R d t a b c)
+    (L : Links α J) (hd : Detects H L (white α)) (hr : ∀ y, row L y ≤ R) :
+    ListMoves H r m p a b c :=
+  ⟨D.start.hu,D.rank,D.legal,fun V h => ⟨resetMoves (tally V.get) D L hd hr
+    (tally_display V.get (h_separate h) _ List.mem_finRange)⟩⟩
+
+include D L hd hr E
+
+theorem reset_head (hs : (F::U).Pairwise Disjoint)
+    (hn : ∀ T ∈ F::U, T.Nonempty) (hl : (F::U).length ≤ S)
+    (ho : hOrdered H p (F::U)) (hf : ∀ i t, |f i t| ≤ 1) :
+    |slice univ (m+1) (fun s => f (r s) (hCounts H (F::U) s)) -
+      slice univ (m+1) (fun s => Stein.mean (hMean H F p)
+        (fun j => f (r s) (j :: hCounts H U s)))| ≤ unitLoss S k A δ :=
+  moves_head (resetFamily D L hd hr) E hs hn hl ho hf
+
+theorem reset_sorted (hs : U.Pairwise Disjoint) (hn : ∀ T ∈ U, T.Nonempty)
+    (hl : U.length ≤ S) (ho : hOrdered H p U) (hf : ∀ i t, |f i t| ≤ 1) :
+    |hGap H r p (m+1) U f| ≤ U.length * unitLoss S k A δ :=
+  moves_sorted (resetFamily D L hd hr) E hs hn hl ho hf
+
+theorem reset_joint (hs : U.Pairwise Disjoint) (hl : U.length ≤ S)
+    (hf : ∀ i t, |f i t| ≤ 1) :
+    |hGap H r p (m+1) U f| ≤ S * unitLoss S k A δ :=
+  moves_joint (resetFamily D L hd hr) E hs hl hf
+
+theorem reset_conditional (hs : U.Pairwise Disjoint) (hl : U.length ≤ S) :
+    hDistance H r p (m+1) U ≤ S * unitLoss S k A δ :=
+  moves_conditional (resetFamily D L hd hr) E hs hl
 
 end
 end Conditioning.Bridges

@@ -597,3 +597,18 @@ name = "ResetMoments"
 
 [[lean_lib]]
 name = "TripleOptimum"
+
+[[lean_lib]]
+name = "ConflictLoad"
+
+[[lean_lib]]
+name = "ConflictMoves"
+
+[[lean_lib]]
+name = "LoadOptimum"
+
+[[lean_lib]]
+name = "RankTranslation"
+
+[[lean_lib]]
+name = "RankResidues"

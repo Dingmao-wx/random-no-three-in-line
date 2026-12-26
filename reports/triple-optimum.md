@@ -29,7 +29,7 @@ For dense triple systems in the paper with $\mu$ bounded below, $\lambda/\mu$ is
 
 ## Verification scope
 
-Lean 4.19.0 compiled the eight modules in a second build directory using cached dependencies. Each of the 31 new theorem declarations was checked for axiom use. Only standard Lean axioms appeared. The printed statement log uses trust level zero.
+Lean 4.19.0 compiled the eight modules in a second build directory using cached dependencies. The original 31 declarations and six later generalizations for the [mixed-edge comparison](load-optimum.md) have axiom reports. Only standard Lean axioms appeared. The printed statement log uses trust level zero.
 
 The [exact test](../manuscripts/single-conflict/check_single.py) uses integer arithmetic. It checks every labelled triple system on five vertices, the three-term progressions on eleven integers and the doubled progression system on five integers. It checks the local score implication, insertion effects, deterministic charges and independent square-load estimate at $p=1/3$. A separate check compares the two total variation formulas using the count marginal as a rational reference. The [results](single-conflict-check.txt) do not test the large-sample assumptions.
 
@@ -41,7 +41,7 @@ The pair estimates, asymptotic theorem, residual and modular labels, and interva
 | [SingleConflict](../lean/SingleConflict.lean) | [4](../lean/CheckSingleConflict.lean) | [Log](single-conflict-axioms.txt) |
 | [ResetMoves](../lean/ResetMoves.lean) | [2](../lean/CheckResetMoves.lean) | [Log](reset-moves-axioms.txt) |
 | [HypergraphOrder](../lean/HypergraphOrder.lean) | [5](../lean/CheckHypergraphOrder.lean) | [Log](hypergraph-order-axioms.txt) |
-| [ResetChannel](../lean/ResetChannel.lean) | [2](../lean/CheckResetChannel.lean) | [Log](reset-channel-axioms.txt) |
-| [ResetProduct](../lean/ResetProduct.lean) | [7](../lean/CheckResetProduct.lean) | [Log](reset-product-axioms.txt) |
+| [ResetChannel](../lean/ResetChannel.lean) | [3](../lean/CheckResetChannel.lean) | [Log](reset-channel-axioms.txt) |
+| [ResetProduct](../lean/ResetProduct.lean) | [12](../lean/CheckResetProduct.lean) | [Log](reset-product-axioms.txt) |
 | [ResetMoments](../lean/ResetMoments.lean) | [4](../lean/CheckResetMoments.lean) | [Log](reset-moments-axioms.txt) |
 | [TripleOptimum](../lean/TripleOptimum.lean) | [3](../lean/CheckTripleOptimum.lean) | [Log](triple-optimum-axioms.txt) |

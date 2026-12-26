@@ -1,0 +1,111 @@
+def Conditioning.Bridges.singleScore.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Conditioning.Stein.Score α :=
+fun {α} [DecidableEq α] H =>
+  { val := fun x s => if (collisions H x s).card ≤ 1 then 1 else 0, pos := ⋯, cap := ⋯, anti := ⋯ }
+def Conditioning.Bridges.touches.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Finset α → α → α → Prop :=
+fun {α} [DecidableEq α] H s x y => ∃ e ∈ H, e ⊆ insert x s ∧ x ∈ e ∧ y ∈ e
+def Conditioning.Bridges.charge.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → Finset (Finset α) → Conditioning.Stein.Score α → Finset α → α → α → ℝ :=
+fun {α} [DecidableEq α] H w s x y => if touches H s x y then w.val x (insert x s) else 0
+def Conditioning.Bridges.conflictLoad.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → Conditioning.Stein.Score α → Finset α → α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H w s y => ∑ x ∈ Finset.univ \ s, charge H w s x y
+def Conditioning.Bridges.loadEnergy.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → Conditioning.Stein.Score α → Finset α → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H w s => ∑ y ∈ s, conflictLoad H w s y ^ 2
+def Conditioning.Bridges.actualLoss.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H m p =>
+  2048 * (freeWeight H Finset.univ).total p + rate α m * Conditioning.Slices.slice Finset.univ m (damage H (white α))
+structure Conditioning.Bridges.LoadTest.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (H : Finset (Finset α))
+  (r : Finset α → ℕ) (w : Conditioning.Stein.Score α) (m B k : ℕ) (p W D A δ : ℝ) : Prop
+number of parameters: 14
+fields:
+  Conditioning.Bridges.LoadTest.hp : 0 < p
+  Conditioning.Bridges.LoadTest.hu : p ≤ 1 / 2
+  Conditioning.Bridges.LoadTest.size : 16384 ≤ center α p
+  Conditioning.Bridges.LoadTest.level : m + 1 = ⌊center α p⌋₊
+  Conditioning.Bridges.LoadTest.base : 0 < B
+  Conditioning.Bridges.LoadTest.width : center α p ≤ (↑B ^ k) ^ 2
+  Conditioning.Bridges.LoadTest.pos : 0 < δ
+  Conditioning.Bridges.LoadTest.cap : δ ≤ 1
+  Conditioning.Bridges.LoadTest.amp : 0 ≤ A
+  Conditioning.Bridges.LoadTest.limit : A ≤ 1
+  Conditioning.Bridges.LoadTest.round : 1 + 4098 * p * center α p ≤ δ / 2 * √(center α p)
+  Conditioning.Bridges.LoadTest.lower : 2 ≤ D
+  Conditioning.Bridges.LoadTest.scale : 100000 ≤ A * √D
+  Conditioning.Bridges.LoadTest.mass : 0 < hMean H Finset.univ p
+  Conditioning.Bridges.LoadTest.gain : hMean H Finset.univ p * D ≤ w.total p
+  Conditioning.Bridges.LoadTest.weight : w.spread p ≤ w.total p * (δ / 4096) ^ 2
+  Conditioning.Bridges.LoadTest.potential : ∀ (F : Finset α), (freeWeight H F).spread p ≤ hMean H F p * (δ / 4096) ^ 2
+  Conditioning.Bridges.LoadTest.witness : 0 < W
+  Conditioning.Bridges.LoadTest.energy : Conditioning.Slices.slice Finset.univ m (loadEnergy H w) ≤ W
+  Conditioning.Bridges.LoadTest.ordinaryRank : 1024 * Conditioning.Decouple.avg p Finset.univ (height r) ≤
+      (↑m + 1) * δ ^ 2
+  Conditioning.Bridges.LoadTest.ordinaryLoss : actualLoss H m p ≤ (↑m + 1) * (δ ^ 2 / ↑B)
+  Conditioning.Bridges.LoadTest.rank : 4 * rate α m ^ 2 * (1024 * Conditioning.Decouple.avg p Finset.univ (height r)) *
+        W ≤
+      (gap H w p * δ ^ 2) ^ 2
+  Conditioning.Bridges.LoadTest.loss : 4 * rate α m ^ 2 * (2048 * hMean H Finset.univ p) * W ≤
+      (gap H w p * (δ ^ 2 / ↑B)) ^ 2
+constructor:
+  Conditioning.Bridges.LoadTest.mk.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {H : Finset (Finset α)}
+    {r : Finset α → ℕ} {w : Conditioning.Stein.Score α} {m B k : ℕ} {p W D A δ : ℝ} (hp : 0 < p) (hu : p ≤ 1 / 2)
+    (size : 16384 ≤ center α p) (level : m + 1 = ⌊center α p⌋₊) (base : 0 < B) (width : center α p ≤ (↑B ^ k) ^ 2)
+    (pos : 0 < δ) (cap : δ ≤ 1) (amp : 0 ≤ A) (limit : A ≤ 1)
+    (round : 1 + 4098 * p * center α p ≤ δ / 2 * √(center α p)) (lower : 2 ≤ D) (scale : 100000 ≤ A * √D)
+    (mass : 0 < hMean H Finset.univ p) (gain : hMean H Finset.univ p * D ≤ w.total p)
+    (weight : w.spread p ≤ w.total p * (δ / 4096) ^ 2)
+    (potential : ∀ (F : Finset α), (freeWeight H F).spread p ≤ hMean H F p * (δ / 4096) ^ 2) (witness : 0 < W)
+    (energy : Conditioning.Slices.slice Finset.univ m (loadEnergy H w) ≤ W)
+    (ordinaryRank : 1024 * Conditioning.Decouple.avg p Finset.univ (height r) ≤ (↑m + 1) * δ ^ 2)
+    (ordinaryLoss : actualLoss H m p ≤ (↑m + 1) * (δ ^ 2 / ↑B))
+    (rank :
+      4 * rate α m ^ 2 * (1024 * Conditioning.Decouple.avg p Finset.univ (height r)) * W ≤ (gap H w p * δ ^ 2) ^ 2)
+    (loss : 4 * rate α m ^ 2 * (2048 * hMean H Finset.univ p) * W ≤ (gap H w p * (δ ^ 2 / ↑B)) ^ 2) :
+    LoadTest H r w m B k p W D A δ
+def Conditioning.Bridges.hDistance.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → (Finset α → ℕ) → ℝ → ℕ → List (Finset α) → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H r p m U =>
+  sliceTV m r (hCounts H U) fun D => hProduct H p U (Conditioning.Stein.event D)
+def Conditioning.Bridges.endpointPrice.{u_1} : {α : Type u_1} →
+  [inst : DecidableEq α] → [inst : Fintype α] → Finset (Finset α) → Conditioning.Stein.Score α → ℕ → ℝ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] H w m p => max 0 (linkCost w (freeWeight H Finset.univ) m p / gap H w p)
+def Conditioning.Bridges.unitLoss : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun S k A δ =>
+  2 * ((↑S + 1) * (factor S k * ((1 + ↑S + 20000 * ↑S) * δ + 8 * δ))) + (6 * (A + ↑S * δ) + 48 * δ + 6 * (↑S + 1) * δ)
+Conditioning.Bridges.restore_after_delete.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) {s : Finset α}
+  {x y : α} (hx : x ∉ s) (hy : y ∈ s) (ht : touches H s x y) (hw : 0 < (singleScore H).val x (insert x s)) :
+  x ∈ Conditioning.iso H (insert x (s.erase y))
+Conditioning.Bridges.load_conditional.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m B k S : ℕ} {p δ A : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {w : Conditioning.Stein.Score α} {U : List (Finset α)} {W D : ℝ}
+  (ht : LoadTest H r w m B k p W D A δ) (hRank : RankOf H r) (hl : ∀ (x : α), Conditioning.Legal H {x})
+  (he : ExtendsFree H w) (hs : List.Pairwise Disjoint U) (hlen : U.length ≤ S) :
+  hDistance H r p (m + 1) U ≤ ↑S * unitLoss S k A δ
+Conditioning.Bridges.single_conditional.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m B k S : ℕ} {p δ A : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {W D : ℝ}
+  (ht : LoadTest H r (singleScore H) m B k p W D A δ) (hRank : RankOf H r) (hl : ∀ (x : α), Conditioning.Legal H {x})
+  (hs : List.Pairwise Disjoint U) (hlen : U.length ≤ S) : hDistance H r p (m + 1) U ≤ ↑S * unitLoss S k A δ
+Conditioning.Bridges.rank_translation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m : ℕ} {p a b c : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} (D : ListMoves H r m p a b c) (j : ℕ) {g : ℕ → ℝ}
+  (hg : ∀ (i : ℕ), |g i| ≤ 1) :
+  |(Conditioning.Slices.slice Finset.univ (m + 1) fun s => g (r s)) -
+        Conditioning.Slices.slice Finset.univ (m + 1) fun s => g (r s + j)| ≤
+    a * ↑j + 4 * b
+Conditioning.Bridges.joint_residue.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m B k S : ℕ} {p a b c δ A : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {f : ℕ → List ℕ → ℝ} {q : ℕ}
+  (D : ListMoves H r m p a b c) (E : ChannelBounds H m B k p a b c A δ) (hq : 0 < q) (hs : List.Pairwise Disjoint U)
+  (hlen : U.length ≤ S) (hf : ∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) :
+  |(Conditioning.Slices.slice Finset.univ (m + 1) fun s => f (r s % q) (hCounts H U s)) -
+        (∑ j ∈ Finset.range q, hProduct H p U (f j)) / ↑q| ≤
+    ↑S * unitLoss S k A δ + (a * ↑q + 4 * b)
+Conditioning.Bridges.single_residue.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {m B k S : ℕ} {p δ A : ℝ}
+  {H : Finset (Finset α)} {r : Finset α → ℕ} {U : List (Finset α)} {f : ℕ → List ℕ → ℝ} {q : ℕ} {W D : ℝ}
+  (ht : LoadTest H r (singleScore H) m B k p W D A δ) (hRank : RankOf H r) (hl : ∀ (x : α), Conditioning.Legal H {x})
+  (hq : 0 < q) (hs : List.Pairwise Disjoint U) (hlen : U.length ≤ S) (hf : ∀ (i : ℕ) (t : List ℕ), |f i t| ≤ 1) :
+  |(Conditioning.Slices.slice Finset.univ (m + 1) fun s => f (r s % q) (hCounts H U s)) -
+        (∑ j ∈ Finset.range q, hProduct H p U (f j)) / ↑q| ≤
+    ↑S * unitLoss S k A δ + (endpointPrice H (singleScore H) m p * ↑q + 4 * δ ^ 2)
+'Conditioning.Bridges.single_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.single_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

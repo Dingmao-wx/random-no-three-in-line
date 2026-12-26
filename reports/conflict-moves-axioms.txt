@@ -1,0 +1,4 @@
+'Conditioning.Bridges.load_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.load_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.load_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Bridges.load_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
