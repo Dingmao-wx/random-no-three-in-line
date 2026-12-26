@@ -1,0 +1,188 @@
+def Conditioning.Pattern.sectionTest.{u_1, u_2} : {α : Type u_1} →
+  {M : Type u_2} → [inst : AddCommMonoid M] → (α → M) → (M → ℝ) → ℕ → Finset α → ℝ :=
+fun {α} {M} [AddCommMonoid M] m f k S => if S.card = k then f (∑ x ∈ S, m x) else 0
+def Conditioning.Pattern.janossy.{u_1, u_2} : {α : Type u_1} →
+  [inst : DecidableEq α] →
+    [inst : Fintype α] → {M : Type u_2} → [inst : AddCommMonoid M] → (α → ℝ) → (α → M) → (M → ℝ) → ℕ → ℝ :=
+fun {α} [DecidableEq α] [Fintype α] {M} [AddCommMonoid M] q m f k => evaluate (fieldWeight q) id (sectionTest m f k)
+Conditioning.Pattern.field_size.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (q : α → ℝ) (g : Finset α → ℝ) :
+  ∑ S ∈ Finset.univ.powerset, fieldWeight q S * (↑S.card * g S) =
+    ∑ x, q x * ∑ S ∈ Finset.univ.powerset, fieldWeight q S * g (insert x S)
+Conditioning.Pattern.janossy_step.{u_1, u_2} {α : Type u_1} [DecidableEq α] [Fintype α] {q : α → ℝ} {M : Type u_2}
+  [AddCommMonoid M] (hq : ∀ (x : α), q x ∈ Set.Icc 0 1) (m : α → M) {f : M → ℝ} (hf : ∀ (a : M), |f a| ≤ 1) (k : ℕ) :
+  |(↑k + 1) * janossy q m f (k + 1) - ∑ x, q x * janossy q m (fun a => f (m x + a)) k| ≤ 2 * ∑ x, q x ^ 2
+Conditioning.Pattern.janossy_majorant.{u_1, u_2} {α : Type u_1} {M : Type u_2} [DecidableEq α] [Fintype α]
+  [AddCommMonoid M] {q : α → ℝ} {f : M → ℝ} (hq : ∀ (x : α), q x ∈ Set.Icc 0 1) (m : α → M) (hf : ∀ (a : M), |f a| ≤ 1)
+  (k : ℕ) : |janossy q m f k| ≤ (∑ x, q x) ^ k / ↑k.factorial
+def Conditioning.Pattern.TestsConverge.{u_1, u_4} : {Z : Type u_1} →
+  [inst : TopologicalSpace Z] →
+    {β : ℕ → Type u_4} →
+      [inst : (n : ℕ) → Fintype (β n)] → ((n : ℕ) → β n → ℝ) → ((n : ℕ) → β n → Z) → ((Z → ℝ) → ℝ) → Prop :=
+fun {Z} [TopologicalSpace Z] {β} [(n : ℕ) → Fintype (β n)] p m I =>
+  ∀ (u : ℕ → Z → ℝ) (g : Z → ℝ),
+    (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (z : Z), |u n z| ≤ 1) →
+      (∀ (z : ℕ → Z) (x : Z),
+          Filter.Tendsto z Filter.atTop (nhds x) → Filter.Tendsto (fun n => u n (z n)) Filter.atTop (nhds (g x))) →
+        Filter.Tendsto (fun n => ∑ x, p n x * u n (m n x)) Filter.atTop (nhds (I g))
+def Conditioning.Pattern.poissonLayer.{u_1, u_2} : {Z : Type u_1} →
+  {M : Type u_2} → [inst : AddCommMonoid M] → ℝ → ((Z → ℝ) → ℝ) → (Z → M) → (M → ℝ) → ℕ → M → ℝ :=
+fun {Z} {M} [AddCommMonoid M] μ I ψ f x x_1 =>
+  Nat.brecOn (motive := fun x => M → ℝ) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : ℕ) → M → Nat.below (motive := fun x => M → ℝ) x → ℝ) x, x_2 with
+        | 0, a => fun x => Real.exp (-μ) * f a
+        | k.succ, a => fun x => (I fun z => x.1 (a + ψ z)) / (↑k + 1))
+        f_1)
+    x_1
+def Conditioning.Pattern.poissonTest.{u_1, u_2} : {Z : Type u_1} →
+  {M : Type u_2} → [inst : AddCommMonoid M] → ℝ → ((Z → ℝ) → ℝ) → (Z → M) → (M → ℝ) → ℝ :=
+fun {Z} {M} [AddCommMonoid M] μ I ψ f => ∑' (k : ℕ), poissonLayer μ I ψ f k 0
+Conditioning.Pattern.marked_sum_limit.{u_1, u_2, u_3} {Z : Type u_1} {M : Type u_2} [AddCommMonoid M] {μ : ℝ}
+  {I : (Z → ℝ) → ℝ} {ψ : Z → M} {f : M → ℝ} [TopologicalSpace Z] [TopologicalSpace M] [ContinuousAdd M]
+  {β : ℕ → Type u_3} [(n : ℕ) → DecidableEq (β n)] [(n : ℕ) → Fintype (β n)] {p : (n : ℕ) → β n → ℝ}
+  {m : (n : ℕ) → β n → Z} (hp : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (x : β n), p n x ∈ Set.Icc 0 1)
+  (hm : Filter.Tendsto (fun n => ∑ x, p n x) Filter.atTop (nhds μ))
+  (hs : Filter.Tendsto (fun n => ∑ x, p n x ^ 2) Filter.atTop (nhds 0))
+  (he : Filter.Tendsto (fun n => fieldWeight (p n) ∅) Filter.atTop (nhds (Real.exp (-μ)))) (hi : TestsConverge p m I)
+  (hψ : Continuous ψ) (hf : ∀ (a : M), |f a| ≤ 1) (hc : Continuous f) :
+  (Summable fun k => poissonLayer μ I ψ f k 0) ∧
+    Filter.Tendsto (fun n => evaluate (fieldWeight (p n)) id fun S => f (∑ x ∈ S, ψ (m n x))) Filter.atTop
+      (nhds (poissonTest μ I ψ f))
+def Conditioning.Square.Moving : (ℕ → Mark → ℝ) → (Mark → ℝ) → Prop :=
+fun f g =>
+  ∀ (z : ℕ → Mark) (x : Mark),
+    Filter.Tendsto z Filter.atTop (nhds x) → Filter.Tendsto (fun n => f n (z n)) Filter.atTop (nhds (g x))
+def Conditioning.Square.sideIntegral : ℝ → ℝ → (Mark → ℝ) → Fin 4 → ℝ :=
+fun v T g i =>
+  (criticalC * ∫ (t : ℝ) in Set.Ioc 0 T, ∫ (y : ℝ) in Set.Ioc 0 1, edgeH criticalC y * Real.exp (-t) * g (i, t, y)) *
+    Real.exp (-v)
+def Conditioning.Square.intensity : ℝ → (Mark → ℝ) → ℝ :=
+fun v g => limUnder Filter.atTop fun T => ∑ i, sideIntegral v T g i
+Conditioning.Square.moving_intensity {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) {f : ℕ → Mark → ℝ} {g : Mark → ℝ}
+  (hf : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (z : Mark), |f n z| ≤ 1) (h : Moving f g) :
+  Filter.Tendsto (fun T => ∑ i, sideIntegral v T g i) Filter.atTop (nhds (intensity v g)) ∧
+    Filter.Tendsto (fun n => markedTest n (d n / ↑n) (f n)) Filter.atTop (nhds (intensity v g))
+def Conditioning.Square.criticalMass : ℝ → ℝ :=
+fun v => edgeK criticalC * Real.exp (-v)
+Conditioning.Square.grid_collision {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) :
+  Filter.Tendsto (fun n => ∑ x, gridMarginal d n x ^ 2) Filter.atTop (nhds 0)
+Conditioning.Square.intensity_mass {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) : (intensity v fun x => 1) = criticalMass v
+Conditioning.Square.marked_limit.{u_1} {d : ℕ → ℝ} {v : ℝ} {M : Type u_1} [AddCommMonoid M] [TopologicalSpace M]
+  [ContinuousAdd M] {ψ : Mark → M} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v)) (hψ : Continuous ψ)
+  (F : BoundedContinuousFunction M ℝ) :
+  (Summable fun k => poissonLayer (criticalMass v) (intensity v) ψ (⇑F) k 0) ∧
+    (∀ (k : ℕ) (a : M),
+        Filter.Tendsto (fun T => ∑ i, sideIntegral v T (nextIntegrand v ψ (⇑F) k a) i) Filter.atTop
+          (nhds (intensity v (nextIntegrand v ψ (⇑F) k a)))) ∧
+      Filter.Tendsto (fun n => markedAvg (bernWeight Finset.univ (d n / ↑n)) ψ ⇑F) Filter.atTop
+          (nhds (poissonTest (criticalMass v) (intensity v) ψ ⇑F)) ∧
+        Filter.Tendsto (fun n => markedAvg (Arrival.fixedWeight (RandomGrid.Point n) (sample d n)) ψ ⇑F) Filter.atTop
+          (nhds (poissonTest (criticalMass v) (intensity v) ψ ⇑F))
+@[reducible] def Conditioning.Square.EdgeSpace : Type :=
+Fin 4 × ↑(Set.Ici 0) × ↑(Set.Icc 0 1)
+def Conditioning.Pattern.unitAtom.{u_1} : {Z : Type u_1} →
+  [inst : MeasurableSpace Z] → Z → MeasureTheory.FiniteMeasure Z :=
+fun {Z} [MeasurableSpace Z] z => ⟨MeasureTheory.Measure.dirac z, ⋯⟩
+def Conditioning.Square.edgeMark : Mark → EdgeSpace :=
+fun z => (z.1, ⟨max z.2.1 0, ⋯⟩, ⟨min (max z.2.2 0) 1, ⋯⟩)
+def Conditioning.Square.edgeAtom : Mark → MeasureTheory.FiniteMeasure EdgeSpace :=
+fun z => unitAtom (edgeMark z)
+Conditioning.Square.edgeMark_exact (i : Fin 4) {t y : ℝ} (ht : 0 ≤ t) (hy : y ∈ Set.Icc 0 1) :
+  edgeMark (i, t, y) = (i, ⟨t, ht⟩, ⟨y, hy⟩)
+Conditioning.Square.mark_valid :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (x : RandomGrid.Point n), 0 ≤ (markPoint x).2.1 ∧ (markPoint x).2.2 ∈ Set.Icc 0 1
+def Conditioning.Square.isolateMeasure : {n : ℕ} →
+  Finset (RandomGrid.Point n) → MeasureTheory.FiniteMeasure EdgeSpace :=
+fun {n} S => ∑ x ∈ iso (triples n) S, edgeAtom (markPoint x)
+def Conditioning.Square.processMean : {n : ℕ} →
+  (Finset (RandomGrid.Point n) → ℝ) → BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ → ℝ :=
+fun {n} w F => ∑ S ∈ Finset.univ.powerset, w S * F (isolateMeasure S)
+def Conditioning.Square.poissonProcessMean : ℝ →
+  BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ → ℝ :=
+fun v F => poissonTest (criticalMass v) (intensity v) edgeAtom ⇑F
+Conditioning.Square.process_integrals {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (F : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ) :
+  (Summable fun k => poissonLayer (criticalMass v) (intensity v) edgeAtom (⇑F) k 0) ∧
+    ∀ (k : ℕ) (a : MeasureTheory.FiniteMeasure EdgeSpace),
+      Filter.Tendsto (fun T => ∑ i, sideIntegral v T (nextIntegrand v edgeAtom (⇑F) k a) i) Filter.atTop
+        (nhds (intensity v (nextIntegrand v edgeAtom (⇑F) k a)))
+Conditioning.Square.process_weak {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (F : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ) :
+  Filter.Tendsto (fun n => processMean (bernWeight Finset.univ (d n / ↑n)) F) Filter.atTop
+      (nhds (poissonProcessMean v F)) ∧
+    Filter.Tendsto (fun n => processMean (Arrival.fixedWeight (RandomGrid.Point n) (sample d n)) F) Filter.atTop
+      (nhds (poissonProcessMean v F))
+def Conditioning.Square.iidLayer : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ →
+  ℕ → MeasureTheory.FiniteMeasure EdgeSpace → ℝ :=
+fun F x x_1 =>
+  Nat.brecOn (motive := fun x => MeasureTheory.FiniteMeasure EdgeSpace → ℝ) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : ℕ) →
+            MeasureTheory.FiniteMeasure EdgeSpace →
+              Nat.below (motive := fun x => MeasureTheory.FiniteMeasure EdgeSpace → ℝ) x → ℝ)
+          x, x_2 with
+        | 0, a => fun x => F a
+        | k.succ, a => fun x => (intensity 0 fun z => x.1 (a + edgeAtom z)) / criticalMass 0)
+        f)
+    x_1
+Conditioning.Square.iid_identification {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (F : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ) (k : ℕ)
+  (a : MeasureTheory.FiniteMeasure EdgeSpace) :
+  poissonLayer (criticalMass v) (intensity v) edgeAtom (⇑F) k a = poissonMass (criticalMass v) k * iidLayer F k a ∧
+    Filter.Tendsto (fun T => ∑ i, sideIntegral 0 T (fun z => iidLayer F k (a + edgeAtom z)) i) Filter.atTop
+      (nhds (intensity 0 fun z => iidLayer F k (a + edgeAtom z)))
+Conditioning.Square.process_mixture {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (F : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ) :
+  HasSum (fun k => poissonMass (criticalMass v) k * iidLayer F k 0) (poissonProcessMean v F)
+def Conditioning.Square.countWeight : {n : ℕ} → (Finset (RandomGrid.Point n) → ℝ) → ℕ → ℝ :=
+fun {n} w k => ∑ S ∈ {S ∈ Finset.univ.powerset | (iso (triples n) S).card = k}, w S
+def Conditioning.Square.layerMean : {n : ℕ} →
+  (Finset (RandomGrid.Point n) → ℝ) → (MeasureTheory.FiniteMeasure EdgeSpace → ℝ) → ℕ → ℝ :=
+fun {n} w F k => ∑ S ∈ {S ∈ Finset.univ.powerset | (iso (triples n) S).card = k}, w S * F (isolateMeasure S)
+def Conditioning.Square.conditionalMean : {n : ℕ} →
+  (Finset (RandomGrid.Point n) → ℝ) → BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ → ℕ → ℝ :=
+fun {n} w F k => layerMean w (⇑F) k / countWeight w k
+Conditioning.Square.conditional_process {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (F : BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ) (k : ℕ) :
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      0 < countWeight (bernWeight Finset.univ (d n / ↑n)) k ∧
+        0 < countWeight (Arrival.fixedWeight (RandomGrid.Point n) (sample d n)) k) ∧
+    Filter.Tendsto (fun n => conditionalMean (bernWeight Finset.univ (d n / ↑n)) F k) Filter.atTop
+        (nhds (iidLayer F k 0)) ∧
+      Filter.Tendsto (fun n => conditionalMean (Arrival.fixedWeight (RandomGrid.Point n) (sample d n)) F k) Filter.atTop
+        (nhds (iidLayer F k 0))
+Conditioning.Square.intensity_one (v : ℝ) : (intensity v fun x => 1) = criticalMass v
+def Conditioning.Square.laplaceTest : {u : BoundedContinuousFunction EdgeSpace ℝ} →
+  (∀ (z : EdgeSpace), 0 ≤ u z) → BoundedContinuousFunction (MeasureTheory.FiniteMeasure EdgeSpace) ℝ :=
+fun {u} hu =>
+  BoundedContinuousFunction.mkOfBound
+    { toFun := fun a => Real.exp (-∫ (z : EdgeSpace), u z ∂↑a), continuous_toFun := ⋯ } 1 ⋯
+def Conditioning.Square.oneFactor : BoundedContinuousFunction EdgeSpace ℝ → Mark → ℝ :=
+fun u z => Real.exp (-u (edgeMark z))
+Conditioning.Square.poisson_laplace {u : BoundedContinuousFunction EdgeSpace ℝ} (v : ℝ)
+  (hu : ∀ (z : EdgeSpace), 0 ≤ u z) :
+  poissonProcessMean v (laplaceTest hu) = Real.exp (intensity v (oneFactor u) - criticalMass v)
+Conditioning.Square.process_laplace {d : ℕ → ℝ} {v : ℝ} {u : BoundedContinuousFunction EdgeSpace ℝ}
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n) (hv : Filter.Tendsto (fun n => windowCoord n (d n)) Filter.atTop (nhds v))
+  (hu : ∀ (z : EdgeSpace), 0 ≤ u z) :
+  Filter.Tendsto (fun n => processMean (bernWeight Finset.univ (d n / ↑n)) (laplaceTest hu)) Filter.atTop
+      (nhds (Real.exp (intensity v (oneFactor u) - criticalMass v))) ∧
+    Filter.Tendsto (fun n => processMean (Arrival.fixedWeight (RandomGrid.Point n) (sample d n)) (laplaceTest hu))
+      Filter.atTop (nhds (Real.exp (intensity v (oneFactor u) - criticalMass v)))
+'Conditioning.Pattern.janossy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.marked_sum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moving_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.conditional_process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]

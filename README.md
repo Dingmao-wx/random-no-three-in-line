@@ -12,7 +12,9 @@ Research drafts for independent review. The collection studies random samples of
 
 **Last occurrence.** The [uniform-order proof](reports/last-isolate.md) derives the limiting distribution of the last sample size with an isolate. From any fixed position in the critical window onward, the isolate sets are nested decreasingly with probability tending to one.
 
-**Full isolate pattern.** In the critical window the [spatial comparison](reports/spatial.md) approximates the law of the entire isolate set in both sampling schemes by the same independent site indicators. Lean verifies joint Poisson limits for disjoint boundary boxes and the exponential depth law given one isolate. The report derives weak convergence of the point process on paper.
+**Full isolate pattern.** In the critical window the [spatial comparison](reports/spatial.md) approximates the law of the entire isolate set in both sampling schemes by the same independent site indicators. Lean verifies joint Poisson limits for disjoint boundary boxes and the exponential depth law given one isolate.
+
+**Point process.** The [Janossy recursion](reports/process.md) proves convergence against every bounded continuous functional of the random counting measure in both models. Given any fixed number of isolates, their limiting locations have the same independent sampling law throughout the critical window. The Laplace functional is also verified.
 
 ## Main drafts
 
@@ -485,6 +487,31 @@ lake env lean CheckSpatialIntensity.lean
 lake env lean CheckSpatialCounts.lean
 lake env lean CheckSingleLocation.lean
 lake env lean --trust=0 PrintSpatial.lean
+```
+
+### Point process and conditional locations
+
+[Proof and scope](reports/process.md) · [Finite insertion estimate](lean/FieldInsertion.lean) · [General marked sums](lean/JanossyLimit.lean) · [Weak convergence](lean/PointProcess.lean) · [Conditioning](lean/ConditionalProcess.lean) · [Laplace functional](lean/ProcessLaplace.lean) · [Printed statements](reports/process-statements.txt)
+
+The following commands check the 12 modules and their 54 theorem declarations.
+
+```sh
+cd lean
+lake build FieldInsertion JanossySeries JanossyLimit MarkedStrip MovingIntensity GridJanossy
+lake build CountingTopology MarkedLimit PointProcess PoissonMixture ConditionalProcess ProcessLaplace
+lake env lean CheckFieldInsertion.lean
+lake env lean CheckJanossySeries.lean
+lake env lean CheckJanossyLimit.lean
+lake env lean CheckMarkedStrip.lean
+lake env lean CheckMovingIntensity.lean
+lake env lean CheckGridJanossy.lean
+lake env lean CheckCountingTopology.lean
+lake env lean CheckMarkedLimit.lean
+lake env lean CheckPointProcess.lean
+lake env lean CheckPoissonMixture.lean
+lake env lean CheckConditionalProcess.lean
+lake env lean CheckProcessLaplace.lean
+lake env lean --trust=0 PrintProcess.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

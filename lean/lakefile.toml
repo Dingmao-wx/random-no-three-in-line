@@ -276,3 +276,39 @@ name = "SpatialCounts"
 
 [[lean_lib]]
 name = "SingleLocation"
+
+[[lean_lib]]
+name = "FieldInsertion"
+
+[[lean_lib]]
+name = "JanossySeries"
+
+[[lean_lib]]
+name = "JanossyLimit"
+
+[[lean_lib]]
+name = "MarkedStrip"
+
+[[lean_lib]]
+name = "MovingIntensity"
+
+[[lean_lib]]
+name = "GridJanossy"
+
+[[lean_lib]]
+name = "CountingTopology"
+
+[[lean_lib]]
+name = "MarkedLimit"
+
+[[lean_lib]]
+name = "PointProcess"
+
+[[lean_lib]]
+name = "PoissonMixture"
+
+[[lean_lib]]
+name = "ConditionalProcess"
+
+[[lean_lib]]
+name = "ProcessLaplace"

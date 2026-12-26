@@ -1,0 +1,6 @@
+'Conditioning.Square.edgeMark_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.edgeMark_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.mark_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.edgeAtom_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_weak' depends on axioms: [propext, Classical.choice, Quot.sound]

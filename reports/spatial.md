@@ -2,7 +2,7 @@
 
 An isolated site belongs to the sample and lies in no collinear triple of sampled points. In the critical window we can approximate **the entire random set of isolated sites** in total variation by independent site indicators. This gives the joint laws of counts in disjoint moving regions, even when the regions do not have regular shapes.
 
-This note accompanies the subsection “The limiting point process” of the [boundary draft](../manuscripts/boundary/boundary.tex). The [Lean statements](spatial-statements.txt) cover the discrete comparison, all finite collections of disjoint boxes, the tail estimate and the conditional law of the unique isolate. The last passage to weak convergence of random measures is a separate mathematical argument below.
+This note accompanies the subsection “The limiting point process” of the [boundary draft](../manuscripts/boundary/boundary.tex). The [Lean statements](spatial-statements.txt) cover the discrete comparison, all finite collections of disjoint boxes, the tail estimate and the conditional law of the unique isolate. A [second proof in Lean](process.md) gives weak convergence by a direct recursion for bounded continuous functionals and covers every fixed conditional count.
 
 ## Two sampling schemes, one comparison law
 
@@ -85,9 +85,9 @@ The identity $Ac_*^2=1$ gives $\nu(E)=\lambda$ on the four copies together. **sp
 
 For an arbitrary moving region with limiting mean $\mu$, apply the two-region formula to counts $(1,0)$ in the region and its complement. Divide by the probability of one isolate, which tends to $\lambda e^{-\lambda}>0$. The resulting conditional probability tends to $\mu/\lambda$ by **one_location**. In particular **single_normal** gives $\Pr(t\ge T\mid |U|=1)\to e^{-T}$.
 
-## Weak convergence of the point process — paper proof
+## Alternative proof of weak convergence by rounding
 
-This step is outside the Lean verification. Let $E$ be the disjoint union of four copies of $[0,\infty)\times[0,1]$ and $\xi_n$ the counting measure of the marked isolates. Draw a Poisson variable of mean $\lambda$ and place that many independent points with distribution $\nu/\lambda$ to form $\xi$. Conditional multinomial probabilities, summed over the count outside the chosen boxes, give the independent Poisson box probabilities above.
+This rounding argument is a paper proof. Let $E$ be the disjoint union of four copies of $[0,\infty)\times[0,1]$ and $\xi_n$ the counting measure of the marked isolates. Draw a Poisson variable of mean $\lambda$ and place that many independent points with distribution $\nu/\lambda$ to form $\xi$. Conditional multinomial probabilities, summed over the count outside the chosen boxes, give the independent Poisson box probabilities above.
 
 Fix a bounded continuous functional $F$ on finite measures with the weak topology. Choose an integer $M$ and a depth $T$ large enough that the probability of more than $M$ points or any point at depth at least $T$ is arbitrarily small for $\xi$ and eventually for $\xi_n$. This follows from Markov's inequality, convergence of the two total means and **normal_tail**. The edge $y=1$ has zero limiting intensity and contains no finite-grid marks.
 

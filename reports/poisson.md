@@ -42,7 +42,7 @@ The finite inequality assumes $n>0$ and $d/n\le 1/2$. The definition of `momentR
 
 ## Scope and verification
 
-The [fixed-size argument](fixed-critical.md) transfers the critical count laws to uniform samples. The [last-occurrence proof](last-isolate.md) then relates the count law to an entire random ordering. The [spatial comparison](spatial.md) proves joint convergence on disjoint regions in Lean and derives weak convergence of the point process on paper. Conditioning on the optimum requires additional work. The deterministic no-three-in-line problem remains open in this work.
+The [fixed-size argument](fixed-critical.md) transfers the critical count laws to uniform samples. The [last-occurrence proof](last-isolate.md) relates the count law to an entire random ordering. The [spatial comparison](spatial.md) proves joint convergence on disjoint regions. The [point process proof](process.md) verifies the bounded continuous functional limit in Lean. Conditioning on the optimum requires additional work. The deterministic no-three-in-line problem remains open in this work.
 
 Lean 4.19.0 compiled the seven modules with cached dependencies. The [statement printer](../lean/PrintPoisson.lean) ran with `--trust=0`. The 45 theorem checks report only propext, Classical.choice and Quot.sound or subsets thereof. A fresh installation of dependencies was not tested.
 

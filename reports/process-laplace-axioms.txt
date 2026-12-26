@@ -1,0 +1,6 @@
+'Conditioning.Square.intensity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.intensity_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.laplace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.laplace_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.poisson_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]

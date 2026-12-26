@@ -1,0 +1,5 @@
+'Conditioning.Square.criticalMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.count_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.side_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.iid_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.process_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]

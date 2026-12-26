@@ -1,0 +1,4 @@
+'Conditioning.Square.layer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.both_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.unit_layer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.conditional_process' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Conditioning.Square.truncate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moving_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]

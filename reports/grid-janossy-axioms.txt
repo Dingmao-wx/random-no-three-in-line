@@ -1,0 +1,8 @@
+'Conditioning.Square.grid_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_empty_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.grid_field_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

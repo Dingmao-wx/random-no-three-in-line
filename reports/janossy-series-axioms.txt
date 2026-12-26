@@ -1,0 +1,4 @@
+'Conditioning.Pattern.janossy_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.janossy_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.janossy_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.janossy_sum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

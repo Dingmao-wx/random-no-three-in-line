@@ -1,0 +1,3 @@
+'Conditioning.Square.raw_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.moving_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.raw_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

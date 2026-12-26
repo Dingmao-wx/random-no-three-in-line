@@ -1,0 +1,6 @@
+'Conditioning.Pattern.field_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.field_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.field_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.section_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.janossy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Pattern.janossy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
