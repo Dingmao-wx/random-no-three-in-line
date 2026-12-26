@@ -51,3 +51,9 @@ name = "Truncation"
 
 [[lean_lib]]
 name = "ExponentialTail"
+
+[[lean_lib]]
+name = "LogWindow"
+
+[[lean_lib]]
+name = "GridConditioning"

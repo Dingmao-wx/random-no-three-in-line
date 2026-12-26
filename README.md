@@ -214,6 +214,18 @@ lake build Conditioning ConditioningMass Persistence VoidWindow OneIsolate Fixed
 lake env lean CheckExponentialTail.lean
 ```
 
+### Logarithmic thresholds and the square grid
+
+[Results and remaining hypotheses](reports/log-window.md) · [Scalar and multiplicity proofs](lean/LogWindow.lean) · [Grid specialization](lean/GridConditioning.lean) · [Checks](lean/CheckLogWindow.lean) · [Axiom report](reports/log-window-axioms.txt)
+
+The original logarithmic substitution is formalized. The fixed-size count and core limit allows weaker growth assumptions on the same tail interval. The grid specialization connects collinear triples to the existing determinant model and retains the grid deviation estimate as a hypothesis.
+
+```sh
+cd lean
+lake build LogWindow GridConditioning
+lake env lean CheckLogWindow.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

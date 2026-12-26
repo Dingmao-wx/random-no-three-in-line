@@ -51,9 +51,9 @@ $$
 
 Thus the far contribution is bounded by $M_k=32\sqrt m\exp(-a/2)\pi_k$. On band $h=a+n$, the condition $18(A+4)\delta\le1/4$ bounds the middle contribution before the fibre factor of two by $M_k(2/3)^n$. The sum including the far part is at most $7M_k$. It suffices that $224\sqrt m\exp(-a/2)\le e$. The [truncation proof](truncation.md) reuses this bound at level one. No extra conditional tail assumption is required.
 
-## Checking the manuscript's scales on paper
+## Checking the manuscript's scales
 
-This substitution is outside the Lean proof. Suppose $N\to\infty$, $p=o(1)$, $L=\log N$, $a=\lceil L^2\rceil$, $b=\lceil(\mu+1)L^3\rceil$, $b^2=o(m)$ and $\delta L^4=o(1)$ as in the manuscript. Then:
+This substitution is proved in the [logarithmic window supplement](log-window.md). Suppose $N\to\infty$, $p=o(1)$, $L=\log N$, $a=\lceil L^2\rceil$, $b=\lceil(\mu+1)L^3\rceil$, $b^2=o(m)$ and $\delta L^4=o(1)$ as in the manuscript. Then:
 
 * Eventually $p\le1/2$ and $\mu^2/m\le b^2/m\to0$.
 * The ceiling bounds give $\delta a\le\delta(L^2+1)\to0$ and $\delta b/\mu\le\delta((1+1/u)L^3+1/u)\to0$.
