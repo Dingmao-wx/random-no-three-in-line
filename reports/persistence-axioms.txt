@@ -1,0 +1,8 @@
+'Conditioning.core_mono' depends on axioms: [propext, Quot.sound]
+'Conditioning.available_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.stable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.avoid_bound' depends on axioms: [propext, Quot.sound]
+'Conditioning.endpoint_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.scaled_stay' depends on axioms: [propext, Classical.choice, Quot.sound]

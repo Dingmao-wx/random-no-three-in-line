@@ -82,6 +82,18 @@ lake build Conditioning ConditioningMass VoidWindow
 lake env lean CheckVoidWindow.lean
 ```
 
+### Persistence from mean availability
+
+[Finite statement and proof guide](reports/persistence.md) · [Lean proofs](lean/Persistence.lean) · [Axiom report](reports/persistence-axioms.txt)
+
+For any finite hypergraph, a count of extensions safe in every order yields a lower bound on the next void probability from an average over starting sets. The scaled version supplies the two persistence inequalities used in the void window once the mean and exceptional mass bounds are known.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass Persistence
+lake env lean CheckPersistence.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)
