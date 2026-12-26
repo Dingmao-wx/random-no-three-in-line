@@ -329,6 +329,21 @@ lake env lean CheckEdgeProbability.lean
 lake env lean CheckEdgeConstant.lean
 ```
 
+### Expected isolation counts in boundary rectangles and bands
+
+[Proof and remaining estimate](reports/boundary-band.md) · [Four-side allocation](lean/BoundaryBand.lean) · [Uniform limits](lean/BandUniform.lean)
+
+For fixed scaled depth $T$, the union of all four boundary strips contributes a fraction $1-\exp(-6c^2T/\pi^2)$ of the predicted mean in the limit. Lean verifies this uniformly over compact positive parameter ranges, together with the sharp lower bound for the whole grid. The remaining upper estimate concerns the mass outside the band.
+
+```sh
+cd lean
+lake build StripMesh StripMass BoundaryBand BandUniform
+lake env lean CheckStripMesh.lean
+lake env lean CheckStripMass.lean
+lake env lean CheckBoundaryBand.lean
+lake env lean CheckBandUniform.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

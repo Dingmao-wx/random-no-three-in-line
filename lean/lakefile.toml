@@ -102,3 +102,15 @@ name = "EdgeProbability"
 
 [[lean_lib]]
 name = "EdgeConstant"
+
+[[lean_lib]]
+name = "StripMesh"
+
+[[lean_lib]]
+name = "StripMass"
+
+[[lean_lib]]
+name = "BoundaryBand"
+
+[[lean_lib]]
+name = "BandUniform"

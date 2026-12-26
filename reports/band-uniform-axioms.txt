@@ -1,0 +1,7 @@
+'Conditioning.Square.compact_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.edgeK_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.uniform_whole_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.whole_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.expTail_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Square.mean_iff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

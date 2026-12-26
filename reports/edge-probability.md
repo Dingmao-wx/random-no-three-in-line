@@ -52,7 +52,7 @@ $$
 K(c)=\frac4{Ac}\int_0^1 H_c(y)\,dy.
 $$
 
-The local argument alone does not control the total mass at large scaled depths or near the corners. The full-grid mean in the second assertion of **prop:profile** still needs a spatial summation proof in Lean. These checks also leave the Poisson process limit and the transfer of this asymptotic to fixed-size sampling separate.
+The [boundary band calculation](boundary-band.md) integrates this limit on fixed rectangles, includes corner overlaps exactly, and gives a uniform lower bound for the second assertion of **prop:profile**. The upper bound still requires control at large scaled depths. The Poisson process limit and the transfer of this asymptotic to fixed-size sampling are separate questions.
 
 ## Reproducibility
 
