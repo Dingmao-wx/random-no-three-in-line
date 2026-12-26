@@ -56,6 +56,20 @@ lake build Conditioning
 lake env lean CheckConditioning.lean
 ```
 
+### Finite probability comparison for Theorem 2
+
+[Five further proofs](lean/ConditioningMass.lean) · [Axiom queries](lean/CheckConditioningMass.lean) · [Audit](reports/conditioning-mass-axioms.txt)
+
+`bernoulli_level` factors the joint mass at a covered set D and isolate count k into the Bernoulli weight of D, the number of compatible k-sets and the kth power of the odds. It also handles impossible levels.
+
+For the comparison step take P to be the joint mass at count i and R the zero-count mass multiplied by the proposed ratio. Write r for the positive total of R. If the pointwise error on good atoms is at most δR and the exceptional atoms carry at most εr in combined mass, `rare_comparison` proves that P has positive total and the normalized laws have L1 distance at most 2(δ + ε), provided δ + ε < 1. This estimate is uniform in r. Applying it still requires the manuscript's concentration, exceptional mass and void probability estimates.
+
+```sh
+# From lean/
+lake build Conditioning ConditioningMass
+lake env lean CheckConditioningMass.lean
+```
+
 ## Counting and overlap in the random no-three-in-line problem
 
 [Read the paper (PDF)](paper/RandomGridOverlap.pdf) | [LaTeX source](paper/RandomGridOverlap.tex) | [Lean verification guide](lean/REVIEW.md)

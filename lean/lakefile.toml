@@ -12,3 +12,6 @@ name = "RandomGrid"
 
 [[lean_lib]]
 name = "Conditioning"
+
+[[lean_lib]]
+name = "ConditioningMass"

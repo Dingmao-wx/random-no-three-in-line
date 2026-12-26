@@ -1,0 +1,5 @@
+'Conditioning.bernoulli_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.split_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.total_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.normalized_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.rare_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
