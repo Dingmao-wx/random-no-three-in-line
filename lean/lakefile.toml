@@ -699,3 +699,6 @@ name = "TransversalRows"
 
 [[lean_lib]]
 name = "IntersectionEntropy"
+
+[[lean_lib]]
+name = "CriticalGrid"

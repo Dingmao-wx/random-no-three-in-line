@@ -37,3 +37,14 @@ python -B manuscripts/grid/check_critical.py --parameters -3/4 1 --order 1/2 --l
 The first command checks the optimizations, finite sample identities and a tilted inclusion inequality with exact rational arithmetic. The last table uses C = 1 as a normalization. The second command returns log-scale predictions and minimizing parameters. These are not certified finite-size estimates. To build the full paper run pdfLaTeX three times on grid.tex inside manuscripts/grid.
 
 The general planted recovery question has substantial prior work, including [Lee, Pernice, Rajaraman and Zadik](https://arxiv.org/abs/2503.15723). The assertions for review here concern the spatially corrected transition and critical exponents for a uniform grid prior under both sampling laws. There is no priority or peer-review claim.
+
+### Finite Lean supplement
+
+[CriticalGrid.lean](../lean/CriticalGrid.lean) · [12 statements](critical-grid-statements.txt) · [Axiom lists](critical-grid-axioms.txt)
+
+* `cap_bound` proves the capped second moment comparison for any finite space, nonnegative weights and 0 ≤ U ≤ Z. The weights need not sum to one. `cap_exponential` retains the factor 1/2 when using exponential moment bounds.
+* `clipped` and `minimal` give the minimizer of the quadratic on a closed interval. `moment_contact` and `cap_contact` verify the matching algebra for the two lower bounds.
+* `critical_cap` combines both steps. With e the absolute log error in each input in (14.8), it gives twice the capped expectation at least exp(minimum − 3e). Here l is nonnegative.
+* `pair_shift`, `single_shift` and `test_midpoint` verify the changes of variables in (14.13), (14.12) and the midpoint evaluation for testing.
+
+The file does not prove the grid count estimates, score concentration, pruning, fractional Hölder bound, asymptotic optimization or posterior limit laws. Build with the pinned dependencies under `lean/` using `lake build CriticalGrid`, then `lake env lean --trust=0 CheckCriticalGrid.lean` and `lake env lean --trust=0 PrintCriticalGrid.lean`. The recorded statements and axiom lists were compared in two separate output directories with cached dependencies and Lean 4.19.0 at trust level zero.

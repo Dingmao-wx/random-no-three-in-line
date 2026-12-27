@@ -1,0 +1,31 @@
+CriticalGrid.cap_point (a u z t : ℝ) (hu : 0 ≤ u) (huz : u ≤ z) (ht : 0 < t) :
+  2 * a * u ≤ a ^ 2 * min z t + (u + u ^ 2 / t)
+CriticalGrid.cap_sum.{u_1} {Ω : Type u_1} [Fintype Ω] (p u z : Ω → ℝ) (a t : ℝ) (hp : ∀ (i : Ω), 0 ≤ p i)
+  (hu : ∀ (i : Ω), 0 ≤ u i) (huz : ∀ (i : Ω), u i ≤ z i) (ht : 0 < t) :
+  2 * a * ∑ i, p i * u i ≤ a ^ 2 * ∑ i, p i * min (z i) t + (∑ i, p i * u i + (∑ i, p i * u i ^ 2) / t)
+CriticalGrid.cap_bound.{u_1} {Ω : Type u_1} [Fintype Ω] (p u z : Ω → ℝ) (t : ℝ) (hp : ∀ (i : Ω), 0 ≤ p i)
+  (hu : ∀ (i : Ω), 0 ≤ u i) (huz : ∀ (i : Ω), u i ≤ z i) (ht : 0 < t) :
+  (∑ i, p i * u i) ^ 2 ≤ (∑ i, p i * min (z i) t) * (∑ i, p i * u i + (∑ i, p i * u i ^ 2) / t)
+CriticalGrid.clipped (A C l r : ℝ) (hc : 0 < C) (hr : r ≤ 1) :
+  CriticalGrid.optimal A C l r (max r (min 1 ((l - A) / C)))
+CriticalGrid.minimal (A C l r x y : ℝ) (hc : 0 ≤ C) (h : CriticalGrid.optimal A C l r x) (hy : r ≤ y) (hy' : y ≤ 1) :
+  CriticalGrid.cost A C l x ≤ CriticalGrid.cost A C l y
+CriticalGrid.moment_contact (A C r x : ℝ) (h : CriticalGrid.optimal A C 0 r x) :
+  A + x * C - x ^ 2 * C / 2 - (1 - r) * max (A + x * C) 0 = CriticalGrid.cost A C 0 x
+CriticalGrid.cap_contact (A C l x : ℝ) (h : CriticalGrid.optimal A C l 0 x) :
+  A + x * C - x ^ 2 * C / 2 - max (A + x * C - l) 0 = CriticalGrid.cost A C l x
+CriticalGrid.cap_exponential.{u_1} {Ω : Type u_1} [Fintype Ω] (p u z : Ω → ℝ) (L H l : ℝ) (hp : ∀ (i : Ω), 0 ≤ p i)
+  (hu : ∀ (i : Ω), 0 ≤ u i) (huz : ∀ (i : Ω), u i ≤ z i) (hL : Real.exp L ≤ ∑ i, p i * u i)
+  (hH : ∑ i, p i * u i ^ 2 ≤ Real.exp H) : Real.exp (L - max (H - L - l) 0) ≤ 2 * ∑ i, p i * min (z i) (Real.exp l)
+CriticalGrid.critical_cap.{u_1} {Ω : Type u_1} [Fintype Ω] (p u z : Ω → ℝ) (A C l x e : ℝ)
+  (h : CriticalGrid.optimal A C l 0 x) (hl : 0 ≤ l) (he : 0 ≤ e) (hp : ∀ (i : Ω), 0 ≤ p i) (hu : ∀ (i : Ω), 0 ≤ u i)
+  (huz : ∀ (i : Ω), u i ≤ z i) (hL : Real.exp (A + x * C - x ^ 2 * C / 2 - e) ≤ ∑ i, p i * u i)
+  (hH : ∑ i, p i * u i ^ 2 ≤ Real.exp (A + x * C + max (A + x * C) 0 - x ^ 2 * C / 2 + e)) :
+  Real.exp (CriticalGrid.cost A C l x - 3 * e) ≤ 2 * ∑ i, p i * min (z i) (Real.exp l)
+CriticalGrid.pair_shift (F B b χ x : ℝ) :
+  2 * F - 2 * b * B + χ * B - (2 - x) ^ 2 * ((χ - b) * B) / 2 =
+    2 * (F - χ * B / 2 + x * ((χ - b) * B)) - x ^ 2 * ((χ - b) * B) / 2
+CriticalGrid.single_shift (F B b χ x : ℝ) :
+  F - b * B / 2 - (1 - x) ^ 2 * ((χ - b) * B) / 2 = F - χ * B / 2 + x * ((χ - b) * B) - x ^ 2 * ((χ - b) * B) / 2
+CriticalGrid.test_midpoint (A C : ℝ) :
+  CriticalGrid.optimal A C (A + C / 2) 0 (1 / 2) ∧ CriticalGrid.cost A C (A + C / 2) (1 / 2) - (A + C / 2) = -C / 8
