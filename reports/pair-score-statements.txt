@@ -1,0 +1,27 @@
+Conditioning.PairScore.score (x : ℝ) : ℝ
+Conditioning.PairScore.energy (x : ℝ) : ℝ
+Conditioning.PairScore.second (x a : ℝ) : ℝ
+Conditioning.PairScore.third (x a : ℝ) : ℝ
+Conditioning.PairScore.capped (v u : ℝ) : ℝ
+Conditioning.PairScore.witness_degree.{u_1} {V : Type u_1} [DecidableEq V] (B : Finset V) (u v : V → V)
+  (hu : Set.InjOn u ↑B) (hv : Set.InjOn v ↑B) (w : V) : {z ∈ B | u z = w ∨ v z = w}.card ≤ 2
+Conditioning.PairScore.common_count.{u_1} {V : Type u_1} [DecidableEq V] (B S : Finset V) (u v : V → V) (x y : V)
+  (hx : x ∈ S) (hy : y ∈ S) (isolated : ∀ z ∈ B, z ∈ S → u z ∉ S) :
+  {z ∈ B | z ∉ S ∧ u z ∈ S ∧ v z ∈ S}.card =
+    {z ∈ B | u z = y ∧ v z = x}.card + {z ∈ {z ∈ B | ¬(u z = y ∧ v z = x)} | u z ∈ S ∧ v z ∈ S}.card
+Conditioning.PairScore.score_bound {x : ℝ} (hx : 0 ≤ x) : |Conditioning.PairScore.score x| ≤ 1
+Conditioning.PairScore.contrast (x : ℝ) : Conditioning.PairScore.score x * (x - 1) = Conditioning.PairScore.energy x
+Conditioning.PairScore.variance_charge {x : ℝ} (hx : 0 ≤ x) :
+  Conditioning.PairScore.score x ^ 2 * (1 + x) = Conditioning.PairScore.energy x
+Conditioning.PairScore.root_charge {x : ℝ} (hx : 0 ≤ x) : (√x - 1) ^ 2 ≤ Conditioning.PairScore.energy x
+Conditioning.PairScore.host_upper {x a : ℝ} (hx : 0 ≤ x) (ha : 0 ≤ a) :
+  Conditioning.PairScore.energy x ≤ 4 * (Conditioning.PairScore.energy a + (x - a) ^ 2 / (1 + a))
+Conditioning.PairScore.quadratic {x a : ℝ} (hx : 0 ≤ x) (ha : 0 ≤ a) (t : ℝ) :
+  2 * t * Conditioning.PairScore.second x a ≤ Conditioning.PairScore.energy x + t ^ 2 * Conditioning.PairScore.third x a
+Conditioning.PairScore.recovered_energy.{u_1} {ι : Type u_1} (s : Finset ι) (x a : ι → ℝ) (hx : ∀ i ∈ s, 0 ≤ x i)
+  (ha : ∀ i ∈ s, 0 ≤ a i) :
+  (∑ i ∈ s, Conditioning.PairScore.second (x i) (a i)) ^ 2 ≤
+    (∑ i ∈ s, Conditioning.PairScore.energy (x i)) * ∑ i ∈ s, Conditioning.PairScore.third (x i) (a i)
+Conditioning.PairScore.cap_error {v u : ℝ} (hu : 0 ≤ u) : |Conditioning.PairScore.capped v u - u| ≤ |v - u|
+Conditioning.PairScore.masked_product {v w u : ℝ} (hv : 0 ≤ v) (hu : 0 ≤ u) :
+  |Conditioning.PairScore.capped v u * Conditioning.PairScore.capped w u - u ^ 2| ≤ 2 * u * (|v - u| + |w - u|)

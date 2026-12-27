@@ -1,0 +1,7 @@
+Fano       N= 7 beta=1/2556     prefixes= 126 next=  441 live_pairs=  147 doubled=42
+Affine     N= 9 beta=1/8128     prefixes= 510 next= 2295 live_pairs=  648 doubled=0
+Latin      N= 9 beta=29/560     prefixes= 510 next= 2295 live_pairs=  999 doubled=0
+Matching   N= 9 beta=181/208    prefixes= 510 next= 2295 live_pairs= 2520 doubled=0
+TD4        N=12 beta=5/357      prefixes=4094 next=24564 live_pairs=32442 doubled=-
+Totals (prefixes, next arrivals, live pairs) 5750 31890 36756
+All finite checks passed. Invalid hosts rejected: 5

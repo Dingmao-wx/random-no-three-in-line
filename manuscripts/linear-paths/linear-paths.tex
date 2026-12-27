@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,64,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Predicting isolation in linear hypergraphs}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\dist}{d_{\rm TV}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cur}{\mathcal C}
+\newcommand{\poly}{N^{-\Omega(1)}}
+\hypersetup{pdftitle={When can independent lifetimes predict isolation in a linear hypergraph?}}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsc{\color{ink}Random restrictions \enspace / \enspace Research draft}\par}
+\vspace{1em}
+{\LARGE\bfseries\color{ink}When can independent lifetimes predict\\isolation in a linear hypergraph?\par}
+
+\begin{abstract}
+Expose a regular uniform linear hypergraph in uniform vertex order. After seeing a prefix, predict the labelled set of isolated vertices at every later rank by independent binary paths, one per vertex. We give a necessary and sufficient condition for vanishing mean conditional total variation error in a logarithmic degree range. The criterion uses the mean number of isolates, the loss rate, and the distribution of common-neighbour counts in the adjacency graph. The same condition applies when only the lifetimes of the initial isolates are requested. For Steiner triple systems the criterion reduces to $\mu^2/m\to0$, where $m$ is the prefix length and $\mu$ the independent-sampling mean. For every fixed uniformity at least four it reduces to $\mu^2\log N/m\to0$. The converse allows arbitrary marginal laws chosen from the prefix. It uses the observed number of arrivals capable of simultaneously ending each pair of lifetimes.
+\end{abstract}
+
+\section{A criterion for prediction by products}
+
+Let $\mathcal H$ be a simple $D$-regular $r$-uniform hypergraph on $N$ vertices, where $r\ge3$ is fixed. Assume linearity, so distinct edges meet in at most one vertex. Expose a uniform permutation, with prefix set $S_i$ and full prefix information $\F_i$. A vertex of $S_i$ is isolated if no edge containing it lies in $S_i$. Write $\I_i$ for this set.
+
+The observer sees $\F_m$. The two targets are $X=(\I_i)_{i=m}^N$ and $Y=(\I_i\cap\I_m)_{i=m}^N$. A product prediction can choose a law on a whole binary string for each vertex as a function of the observed prefix. Conditional on the prefix, the strings are independent across vertices. All identities and ranks are retained. For either target let $d_*$ be the infimum, given the prefix, of the total variation distance between the true conditional law and such a product. Our convention for total variation is the supremum over events. The sample spaces are finite, so a minimizing product exists for every prefix.
+
+Write $q=r-1$, $L=\log N$, $p=m/N$. Throughout, for fixed $0<a<A<\infty$ assume
+\begin{equation}\label{range}
+ aL\le Dp^q\le AL,\qquad pL=o(1).
+\end{equation}
+Put
+\[
+ w=(1-p^q)^D,\qquad \mu=mw,\qquad
+ h=\frac{qDp^{q-1}}{N},\qquad \kappa=Nh^2 .
+\]
+Here $\mu$ is the isolation mean under independent sampling, $h\asymp L/m$ is the typical loss probability per step and $\kappa$ is the expected overlap scale for two lists of possible arrivals of size $Nh$.
+
+In the ordinary adjacency graph, two vertices are neighbours when they are in a common edge. Write $B_x$ for the neighbourhood of $x$. Its size is $d=qD$. Define
+\begin{equation}\label{invariant}
+ A_{xy}=\frac{N|B_x\cap B_y|}{d^2},\quad
+ \phi(u)=\frac{(u-1)^2}{1+u},\quad
+ \beta=\av_{x\ne y}\phi(A_{xy}),\quad
+ \zeta=\beta+\frac1{1+\kappa},\quad s=\mu^2 h\zeta .
+\end{equation}
+Use uniform ordered averages. Since $\av A_{xy}=N(d-1)/(d(N-1))\le1$, we have $\beta\le2$. The denominator in $\phi$ limits the charge from a small exceptional family of pairs with very large overlap.
+
+\begin{theorem}\label{main}
+Under \eqref{range}, for either $X$ or $Y$, $\E d_*\to0$ if and only if $s\to0$. More precisely:
+\begin{enumerate}
+\item If $s\to0$, the product of the true conditional one-vertex laws has mean error tending to zero.
+\item If $\liminf s>0$, there exists $c>0$ such that $\Pr(d_*\ge c)\to1$.
+\item If $s\to\infty$, then $d_*\to1$ in probability.
+\end{enumerate}
+The lower bounds require only the old isolates through rank $m+\lfloor1/h\rfloor$.
+\end{theorem}
+
+\paragraph{Examples.}
+Since $qD\le N-1$, $m$ grows at least as a fixed power of $N$ and $\kappa\asymp NL^2/m^2=O(L)$. For $q\ge3$ this gives $\kappa=o(1)$, so the criterion is $\mu^2 L/m\to0$ for every host in the specified class.
+
+In a Steiner triple system $D=(N-1)/2$, $A_{xy}=1-1/(N-1)^2$ and $\kappa\sim m^2/N\asymp L$. Thus $s\sim\mu^2/m\sim m\exp(-m^2/N)$. If $m=\lfloor c\sqrt{N\log N}\rfloor$ for fixed $c>0$, the error vanishes above $1/\sqrt2$ and tends to one at or below it. If $m^2/N=(L+\log L)/2+v+o(1)$ for fixed real $v$, then $s\to e^{-v}/\sqrt2$. The theorem gives separation from zero in this window. It does not identify the limiting distance.
+
+There is also a continuous range between the two criteria. Take a Steiner triple system on $k$ classes and replace each class by $t$ vertices indexed by $\mathbb Z/t\mathbb Z$. Fix an order on each base triple and use the edges $(x,y,x+y)$ in the corresponding classes. The host is regular linear on $N=kt$ vertices with complete multipartite adjacency. Such base systems exist, for instance on the $2^j-1$ nonzero binary vectors with triples $\{u,v,u+v\}$ for distinct $u,v$. For two vertices in the same class $A_{xy}=k/(k-1)$, and for different classes $A_{xy}=1-1/(k-1)^2$. When $k,t\to\infty$, $\beta\sim1/(2k^3)$, and $\kappa\asymp L$. Hence $s\asymp(\mu^2/m)(1+L/k^3)$ and the two contributions exchange dominance at $k\asymp L^{1/3}$.
+
+\paragraph{Scope and prior version.}
+The earlier project draft \cite{clocks} develops comparisons for paths on grid and hypergraph samples. Its Theorem 12.2 gives the sufficient condition $\mu^2 h\to0$ for these hosts, and Theorem 15.1 gives the converse under a nonvanishing cut discrepancy. That case follows here since for a set $P$ of density $\theta$ bounded below,
+\[
+ \frac1N\sum_z\left(\frac{|B_z\cap P|}{\theta d}\right)^2
+ =\frac1{|P|^2}\sum_{x,y\in P} A_{xy}
+\]
+with the formula extended to the diagonal. The diagonal costs $O(1/d)$ and $\av|A_{xy}-1|\le\sqrt{2\beta}$. The use of common-neighbour counts to measure deviations from uniformity has classical precedents in graph quasirandomness \cite{CGW}. Tian \cite{Tian} studies disappearance of isolated vertices in a process adding admissible edges. Here we randomize only the order of the vertices of a fixed host. This paper gives a pair criterion even when the discrepancy tends to zero. It includes proofs of the comparisons used below. No assumptions are made on a random choice of the host.
+
+\section{Preliminaries on a uniform order}
+
+Take $b=\lceil C m\rceil$ with $C>2$ fixed so large that $aC^q>10$. Subscripts $i$ on $p,w,\mu,h,\kappa$ mean replacement of $m$ by $i$. Uniformly from $m$ to $b$,
+\begin{equation}\label{scale}
+ h_i\asymp h,\quad \kappa_i\asymp\kappa,\quad
+ w_i\le w\exp(-h(i-m)),\quad
+ \mu h\le N^{-\Omega(1)} .
+\end{equation}
+The decay follows by subtracting the two logarithms and using convexity of the power. The symbol $\poly$ in error bounds denotes a bound by a fixed negative power, allowing the power to decrease between uses.
+
+\subsection{Conditioning on anchors}
+A vertex is available at $i$ when no edge through it has all its other vertices present. A present available vertex is isolated. For any bounded list of distinct anchors, conditional on the presence or absence of a bounded number of specified vertices, the probability of joint availability of $j$ anchors is
+\begin{equation}\label{anchors}
+ (1+o(1))w_i^j
+\end{equation}
+unless a link (an edge with its anchor removed) is already fully prescribed present, when the probability is zero. The prescription may include the anchors. If $\kappa$ is bounded below by a positive constant the error in the factor is $\poly$.
+
+Here are details. The remaining uniform sample is bracketed using a common ordering by independent samples at rates $u=p_i\pm\sqrt i L/N$ except with probability $e^{-\Omega(L^2)}$ by binomial tails. The relative change in the individual weights is $O(L^2/\sqrt i)$. Discard links meeting specified vertices or other anchors for the upper bound, losing only boundedly many at each anchor. Each remaining family is a matching. Different families have links meeting in at most one vertex, since any common original edge was discarded. Impose them successively. Conditional on earlier success and the bits outside a new link, its bits are free or forced absent. Each of at most $jq$ earlier links meeting it can force a bit only if its $q-1$ other sites are present. Given earlier success this has probability at most $u^{q-1}$ by the product correlation inequality for opposite monotonicities. Thus success costs a factor at most $1-u^q+O_j(u^{2q-1})$. For the lower bound the decreasing constraints are positively correlated, including the boundedly many shortened links, each of which costs at most a relative $O(u)$ loss. The product correlation inequalities follow by induction on independent bits, conditioning on the last bit and using the one-bit covariance identity. Now $Du^{2q-1}=O(Lp^{q-1})=o(1)$, and the additive bracketing error is negligible compared to $w_i^j$. When $\kappa$ is bounded below, $m=O(\sqrt N L)$, $q=2$ and all errors are polynomially small. This proves \eqref{anchors}.
+
+Consequently $\E|\I_i|\sim\mu_i$ and bounded factorial moments of order $j$ are $O_j(\mu_i^j)$. When $\mu\to\infty$, $|\I_m|/\mu\to1$ in probability by the second moment. The chance of isolation at any rank beyond $b$ is at most $(1+N/b)\E|\I_b|=o(1)$, since the chance of birth at rank $i$ equals $\E|\I_i|/i$ and decreases with $i$ by fixing the arriving vertex. The same union bound applies to products of true marginals. We work through $b$ below.
+
+\subsection{Rates of individual and simultaneous losses}
+For an available site $x$ let $K_x(i)$ consist of the remaining vertices other than $x$ whose arrival makes it unavailable. These are exactly the missing vertices of links with one missing vertex. For all $x,i$ simultaneously, with failure probability $O(N^{-12})$,
+\begin{equation}\label{rates}
+ |K_x(i)|=(1+O(\eps_N))Nh_i\quad\text{on availability},\qquad
+ \eps_N=C_1(\sqrt p+L/\sqrt m)=o(1).
+\end{equation}
+Indeed the number of links with at least $q-1$ present vertices is increasing and agrees with $|K_x(i)|$ on availability. In either Bernoulli bracket it is binomial of mean $qDp_i^{q-1}(1+O(p+L/\sqrt m))\gtrsim L/p$. Chernoff bounds with $C_1$ sufficiently large and a union bound prove the assertion. On a current history satisfying \eqref{rates} the loss probability of a survivor is $(1+O(\eps_N))h_i$.
+
+Let $D_i$ be the set of isolates lost at step $i+1$. For $1\le j\le4$,
+\begin{equation}\label{mom}
+ \E(|D_i|)_j=O_j((\mu_i h_i)^j)
+\end{equation}
+where the subscript denotes a falling factorial. Fix the next vertex $z$. For $j$ distinct lost isolates, the edges witnessing the losses use $k\le j$ edges at $z$. Their other $kq$ vertices are distinct and required present, and the $j$ isolates must be available. By \eqref{anchors} the bound is $O_j(w_i^j\sum_{k=1}^j(Dp_i^q)^k)$, proving \eqref{mom}.
+
+For two survivors put $C_{xy}(i)=|K_x(i)\cap K_y(i)|$. This is the number of vertices that would kill both at the next step. For distinct edges through a common arrival $z$, their required sets off $z$ are disjoint. The two edges can also coincide. The latter case contributes at most $q-1$ possible arrivals for a given pair. On a window of $H=\lfloor1/h\rfloor$ steps, the number of common killers for a surviving pair can only increase, since a previous killer cannot have arrived. The following estimate will control the increase:
+\begin{equation}\label{drift}
+ \E\sum_{\substack{x\ne y\in\I_m\\x,y\in\I_{m+H}}}
+   (C_{xy}(m+H)-C_{xy}(m))=O(\mu^2\kappa/L).
+\end{equation}
+The same bound holds through each earlier step, retaining pairs alive at that step. Indeed sum over $z$ and choices of the two edges and anchors. Distinct edges give $O(ND^2)$ choices, and a new common killer requires all $2q$ sites by the indicated step with at least one in the new window. This costs $O(p^{2q}H/m)$ by sampling ranks, with an additional $O(w^2)$ for availability at $m$ by \eqref{anchors} conditional on prescribed statuses there. A common edge costs $O(NDp^q w^2)$ even without requiring a new site. These bounds prove \eqref{drift}. Without the new-site requirement the same calculation gives
+\begin{equation}\label{allcommon}
+ \E\sum_{x\ne y\in\I_m}C_{xy}(m)=O(\mu^2\kappa).
+\end{equation}
+
+\section{Observable overlap in triple systems}\label{overlap}
+Here assume $\kappa\ge c_0>0$, so $q=2$, $D\gtrsim N/L$ and $A_{xy}=O(L)$. The next lemma is the reason a small deterministic discrepancy alone does not ensure independence.
+
+\begin{lemma}\label{energy}
+For every $m\le i\le b$,
+\begin{equation}\label{upperenergy}
+ \E\sum_{x\ne y\in\I_i}
+   \phi\left(C_{xy}(i)/\kappa_i\right)=O(\mu_i^2\zeta).
+\end{equation}
+If $\mu$ is bounded below by a positive power of $N$, with probability tending to one,
+\begin{equation}\label{lowerenergy}
+ \sum_{x\ne y\in\I_m}\phi\left(C_{xy}(m)/\kappa\right)
+             \asymp\mu^2\zeta.
+\end{equation}
+Also, with failure probability $O(N^{-12})$, every $C_{xy}(i)$ on simultaneous survival is $O(L)$.
+\end{lemma}
+
+\subsection{A graph of required witnesses}
+For clarity we prove the estimates at $m$, using the same argument at $i$ for the upper bound. For a vertex pair $x,y$ write $e_{xy}$ for the adjacency indicator. At every common neighbour $z$ giving distinct triples $\{x,z,u\}$ and $\{y,z,v\}$ insert the unordered pair $\{u,v\}$ into a multigraph $G_{xy}$. Its endpoints are distinct and off $x,y$. Each vertex occurs at most once as $u$ and once as $v$, so degrees and multiplicities are at most two. There are $|B_x\cap B_y|-e_{xy}$ edges counted with multiplicity. For surviving anchors,
+\begin{equation}\label{C}
+ C_{xy}(m)=e_{xy}+\sum_{\{u,v\}} n_{uv}\ind_{\{u,v\}\subset S_m}
+\end{equation}
+where $n_{uv}$ is the multiplicity. Indeed any such $z$ is necessarily absent. The common triple in the adjacent case supplies one more killer. Ignoring survival, the sum is bounded by a constant number of matching counts by greedy edge colouring. Each count in the upper Bernoulli bracket is binomial of mean $O(dp^2)=O(L)$ since each matching uses at most $d$ edges. Binomial tails and a union bound give the last assertion of the lemma with an arbitrarily large fixed power in place of 12.
+
+For each pair form an auxiliary variable $Z_{xy}$ by replacing the indicators in \eqref{C} for distinct unordered edges by independent Bernoulli variables of parameter $p^2$, retaining multiplicities. Put $U_{xy}=Z_{xy}/\kappa$. We use these variables only for moment calculations.
+
+\begin{lemma}[Moment transfer]\label{momenttransfer}
+Let $P_{xy}$ be polynomials of degree at most three with coefficients bounded by a fixed power of $L$. Put
+\[
+ T=\mu^{-2}\sum_{x\ne y\in\I_m} P_{xy}(C_{xy}(m)/\kappa),\qquad
+ t=\av_{x\ne y}\E P_{xy}(U_{xy}).
+\]
+Then $\E T=t+O(\poly)$. If $\mu\ge N^\delta$ for fixed $\delta>0$, $\E(T-t)^2=O(\poly)$.
+\end{lemma}
+\begin{proof}
+For two or four distinct anchors, expand one polynomial or the product for two disjoint pairs. There are at most six witness edges. Within each polynomial first merge repeated unordered edges, retaining their multiplicity factors, so one indicator remains per distinct edge. All coefficients and multiplicities cost at most powers of $L$. The required anchors contribute $(p w)^j$ for $j=2,4$ up to relative polynomially small errors by \eqref{anchors}, unless the prescribed sites force an edge covering an anchor. For $k$ further distinct sites required present the additional factor is $p^k$, with the same precision, or zero in the forced case. These facts follow by first sampling the required sites, using $(m)_u/(N)_u=p^u(1+O(1/m))$ for bounded $u$. We detail the errors after dividing by $(p w)^j$.
+
+In the union of the one or two witness graphs the maximum degree is at most four. A connected collection of a bounded number of edges with $v$ vertices avoiding the anchors has $O(N)$ placements, by choosing its first vertex and extending along adjacent edges. Thus its total weight is $O(Np^v)$, polynomially small for $v\ge3$ and at most $O(L^2)$ for $v=2$. A component meeting anchors has $O(1)$ placements and is negligible if it uses at least one new vertex. A component wholly on the anchors requires the other pair's two anchors to form a witness edge. This occurs for an $O(1/N)$ fraction of quadruples, since each graph has $O(N)$ edges. All remaining components have at most polylogarithmic cost. The same upper estimates cover the independent expansion, where the weight is $p^2$ per chosen distinct edge within each polynomial.
+
+An identical unordered edge in the two graphs uses two vertices and needs separate treatment. For a fixed $\{u,v\}$, there are $O(N)$ ordered pairs $x,y$ for which it occurs, since choosing $z$ and the orientation determines both anchors. Hence the mean number of common unordered edges over quadruples is $O(1)$, by summing squares of these counts over $\{u,v\}$ and dividing by $(N)_4$. Such a two-vertex component therefore costs $O(p^2)$ on average.
+
+It remains to treat distinct disjoint witness edges off the anchors. On these terms the two weights agree up to a polynomially small relative error unless some anchor lies in a forced triple. Three anchors already forming a triple occur for only $O(1/N)$ of the tuples. Two anchors determine at most one further site per pair, and prescribing it as an endpoint leaves only $O(1)$ choices for that edge. A triple through one anchor with endpoints from different witness edges costs the same factor of $O(1/N)$ in the upper count of placements, since after choosing the first edge there are boundedly many choices for the second. Finally the two endpoints of a single edge of $G_{xy}$ cannot form a triple with $x$ or $y$ by linearity. For a different anchor the fraction of choices of that anchor completing this triple is at most $O(1/N)$, averaging first over this anchor and bounding the other edge counts by $O(N)$ each. In each case the resulting cost is polynomially small. Thus the averaged error for disjoint anchor tuples is $O(\poly)$, including the harmless normalization $(N)_j/N^j$.
+
+For the second moment, terms with a repeated anchor between the two pairs have at most three distinct anchors. Use the $O(L)$ bound on $C$ with arbitrarily small polynomial failure probability and \eqref{anchors}. Their normalized contribution is at most a power of $L$ times $1/\mu+1/\mu^2$, plus a negligible term. In the product of the auxiliary averages the omitted repeat fraction is $O(1/N)$ with polylogarithmically bounded moments. This proves both assertions.
+\end{proof}
+
+\subsection{Recovering a bounded score from moments}
+Write $A'=A_{xy}$ and $U=U_{xy}$ within this paragraph. The auxiliary mean is $A'+e_{xy}(1-p^2)/\kappa$. Its variance lies between
+\[
+ (1-p^2)(A'-e_{xy}p^2/\kappa)/\kappa
+ \quad\text{and}\quad 2A'/\kappa .
+\]
+The absolute value of its third centered moment is at most $4A'/\kappa^2$ by independence and multiplicity at most two. Consequently
+\begin{align}
+ \av\E\frac{(U-1)^2}{1+A'}&\asymp\zeta,\label{m2}\\
+ \av\E\frac{(U-1)^2(1+U)}{(1+A')^2}
+   +\av\E\frac{(U-A')^2}{1+A'}&=O(\zeta).\label{m3}
+\end{align}
+For the upper bounds put $v=\E U$, so $1+v=O(1+A')$. In the cubic numerator the expectation is
+$(v-1)^2(1+v)+(3v-1)\V U+\E(U-v)^3$. Use $|v-A'|\le1/\kappa$ and $\kappa\ge c_0$. For the lower bound the mean-square shift averaged over pairs is $O(1/(L\kappa))$ because the fraction of adjacent pairs is $d/(N-1)=O(\kappa/L)$ by $\kappa=2(d/N)Dp^2$. Thus the squared bias in \eqref{m2} gives at least $\beta/2-O(1/(L\kappa))$. If at least half the pairs have $1/2\le A'\le2$, the variance adds $\gtrsim1/\kappa$. Otherwise $\beta$ is bounded below and suffices on its own.
+
+For $X\ge0$,
+\[
+ \phi(X)\le C\left(\phi(A')+\frac{(X-A')^2}{1+A'}\right)
+\]
+by splitting at $1+X=(1+A')/2$. This proves \eqref{upperenergy} via Lemma~\ref{momenttransfer}, also at any $i$ since $\kappa_i\asymp\kappa$. For \eqref{lowerenergy} the empirical averages with normalization $\mu^2$ in \eqref{m2}--\eqref{m3} have the same bounds with high probability by the second moment and $\zeta\gtrsim1/L$. The square of the empirical average in \eqref{m2} is bounded by the product of the empirical averages of $\phi(X)$ and of the cubic term in \eqref{m3} by Cauchy--Schwarz, with $X=C_{xy}(m)/\kappa$. This proves Lemma~\ref{energy}.
+
+\section{Upper bounds for whole paths}
+
+\subsection{A comparison by revealing the permutation}
+For finite records $Z_j$ known by rank $b$, write $P_{ij}=\law(Z_j\mid\F_i)$ and $\delta_{ij}=\dist(P_{i+1,j},P_{ij})$. One can group several coordinates into one record, with the grouping fixed by $\F_m$. Then
+\begin{equation}\label{reveal}
+ \E\dist\left(\law((Z_j)_j\mid\F_m),\bigotimes_j P_{mj}\right)
+ \le \sum_{i=m}^{b-1}\sum_{j\ne k}\E\delta_{ij}\delta_{ik}.
+\end{equation}
+This is the comparison of \cite{clocks}, Theorem 11.1. To see it, integrate a test bounded in absolute value by one against the product at each rank. At the last rank the product gives the actual record. Telescope the factors at one step, then telescope all earlier changed factors in each summand. Linear terms have conditional mean zero. Each unordered pair occurs once with two increments of absolute masses $2\delta_{ij}$ and $2\delta_{ik}$ and probability measures elsewhere. Sum over ranks and take the sign of the conditional mass difference as test, allowed to depend on $\F_m$. Division by two gives \eqref{reveal}.
+
+We record first the bound $O(\mu^2 h)$ through $b$ for singleton site records, which suffices whenever $\kappa$ is bounded above. Given $\F_i$, couple a uniform continuation to one starting with $z$ by swapping $z$ with the first site $u$. For $p'=i/N$, write $a_v=\ind_{v\in S_i}+p'$ and
+\[
+ G_x(z)=\ind_{x=z}+\sum_{e\ni x,z,\ z\ne x}\prod_{v\in e\setminus\{z\}}a_v .
+\]
+The change in the site law is bounded by
+\[
+ C'\ind_{\{x\text{ available}\}}\left(G_x(z)+N^{-1}\sum_u G_x(u)\right).
+\]
+Indeed an unavailable site has a fixed record. An edge containing both swapped vertices has unchanged completion time. For an edge containing just one, all other vertices have to appear by $b$, costing $O_r((p')^k)$ for $k$ as yet unexposed sites by sampling without replacement. The arrival of $x$ itself is covered separately.
+
+After multiplying bounds at distinct $x,y$ and averaging over $z$, terms have coefficient $O(1/N)$ for a common arrival and $O(1/N^2)$ for arbitrary arrivals. Required sets $B,B'$ in the products cost $O(w_i^2(p')^{|B\cup B'|})$ including availability, by expanding and using \eqref{anchors}. For a common arrival the sum after division by $N$, omitting $w_i^2$, is $O(D(p')^q+D^2(p')^{2q})$ by separating choices with one edge, including an arrival at an anchor, from two distinct edges. For arbitrary arrivals, two singleton entries, a singleton and an edge, or disjoint edges together cost $O((1+D(p')^q)^2)$. Equal edges add $O(D(p')^q/N)$, distinct intersecting edges $O(D^2(p')^{2q-1}/N)$ by linearity. Thus the per-step charge is $O(w_i^2 L^2)$. Sum using \eqref{scale}.
+
+\subsection{Separating later births at smaller cost}
+Now let $\kappa\ge c_0>0$, so $q=2$. Use \eqref{reveal} with the entire old path as one record, and each initially vacant vertex as its own record. We claim a bound $O(\mu^2 h/L)+o(1)$ for this comparison. In bounds below put $p'=i/N$, and work on current histories satisfying \eqref{rates}. Failure contributes $o(1)$ even charging $N^2$ per step.
+
+For each current live site $x$ put $R_x(z)=\ind_{\{z\in K_x(i)\}}+h_i$. The change of the old record is bounded by a constant times the sum of $R_x(z)$ over old survivors, by the same swap coupling. A later live site has the individual bound $O(R_x(z))$. Indeed the other swapped site $u$ kills with probability $O(h_i)$. If neither swapped site is a killer, a change requires an unexposed partner in a triple with $x$ and a swapped site to precede all current killers. There are at most two such partners, each with probability $O(1/(Nh_i))=O(h_i)$, since $Nh_i^2\gtrsim1$. A triple containing both swapped sites cannot change its completion rank.
+
+For a currently vacant available $y$ use instead
+\begin{equation}\label{vacant}
+ R'_y(z)=\ind_{\{z=y\}}+\frac{\ind_{\{z\in K_y(i)\}}}{Nh_i}+\frac1N .
+\end{equation}
+If $z$ kills availability, the original chance ever to be isolated is at most $1/(|K_y(i)|+1)$. The event $u=y$ costs $O(1/N)$. When $u$ kills and $z$ is safe and distinct from $y$, the reordered sample must have $y$ before the remaining killers, again costing $O(1/(Nh_i))$ conditional on $u$. Otherwise a change involving a partner requires both $y$ and that partner before all current killers, costing $O((Nh_i)^{-2})=O(1/N)$. This proves the bound by a constant times \eqref{vacant}.
+
+For clarity, the expected sums over ordered distinct sites of the products $RR,RR',R'R'$ are respectively
+\[
+ O(w_i^2 L^2),\qquad O(w_i^2 L),\qquad O(w_i^2)
+\]
+including the indicated live and vacant statuses. To verify this, one live anchor costs a factor $p'$, and two availabilities cost $O(w_i^2)$ by \eqref{anchors}. For a single killer indicator average at cost $O(h_i)$ using \eqref{rates}. For two killer indicators, distinct edges at the common arrival cost $O(h_i^2)$ on average after extracting anchor factors, by summing $O(ND^2)$ choices with two additional witnesses at cost $(p')^2$ and dividing by $N^3$. A shared edge costs $O(D/N^2)=O(h_i^2)$ and requires both anchors present. For $z=y$ and $z\in K_x(i)$ the extra cost is $O(Dp'/N^2)=O(h_i/N)$, using the third vertex. Two distinct singleton arrivals are impossible. Substitution gives the three bounds since $Np'h_i\asymp L$.
+
+Every $RR$ term now involves at least one site arriving after $m$. Given $S_i$ and $z$, the order on $S_i$ is uniform, so this restricts the first sum by a factor at most $2(i-m)/i$. Using \eqref{scale} and $mh\asymp L$ gives the claimed bound. In particular this error vanishes for $s\to0$, since $\zeta\gtrsim1/L$.
+
+\subsection{The old path by a square-root comparison}
+Use independent deaths with loss probability $h_i$ for each old survivor at rank $i+1$. We compare first with the true joint path and then with the product of its exact marginals. For laws on a finite set put
+$\mathcal D(P,Q)=\sum_z(\sqrt{P_z}-\sqrt{Q_z})^2$.
+If the sum of the expected one-step $\mathcal D$ under the true law tends to zero, then the path distance tends to zero. A stronger bound with an absolute constant is Lemma F.2 of Foster, Han, Qian and Rakhlin \cite{FHQR}. To verify the implication needed here, stop both paths on first reaching a prefix with predicted mass greater than four times true mass. The squared distance for the stopped laws is the sum over internal nodes of the one-step squared distances times the geometric mean of their prefix masses, by telescoping the affinity $\sum_z\sqrt{P_zQ_z}$. It is at most twice the true expected sum. The two stopped probabilities of crossing tend to zero since their difference tends to zero and one is at least four times the other. Removing the stop proves the assertion, using $\dist\le\sqrt{\mathcal D}$. The initial prefix may be included with its true distribution. Conditioning a step on the full underlying order gives an upper bound on the expected cost by convexity in the true law, provided the predicted kernel uses only visible data.
+
+Fix a good current history with $k$ old survivors. Write $u=h_i$, $t=ku$, and let $D'$ be the next set of old losses. Assume also the $O(L)$ bound on common killers in Lemma~\ref{energy}. The one-step cost against independent deaths is at most a constant times
+\begin{equation}\label{root}
+ t\eps_N^2+L^2 t^3+\E[(|D'|)_3\mid\F_i]
+   +u^2\sum_{x\ne y\text{ surviving}}\phi(C_{xy}(i)/\kappa_i).
+\end{equation}
+For $t\ge1/4$ use $\mathcal D\le2$. Otherwise each true marginal is $u(1+O(\eps_N))$ and each pair probability is $C_{xy}(i)/(N-i)=O(Lu^2)$. The mass on three or more is covered by the factorial term and $O(t^3)$ for the product. For a pair replace exact two-loss probabilities by inclusion probabilities on both sides. This costs a constant times the triple terms since $(\sqrt a-\sqrt b)^2\le|a-b|$ and a set of size $j\ge3$ has at most $(j)_3$ pairs. Compare the two inclusion probabilities using $(\sqrt v-1)^2\le\phi(v)$ and $N/(N-i)=1+O(p)$. The extra rescaling costs $O(p^2 u^2 k^2)$ by rescaling the comparison value first. For a singleton the mass difference is $O(u(\eps_N+Lt))$ by subtracting possible pair losses. Its product mass is at least $u(1-t)$, giving the corresponding square bound. At the empty outcome the mass difference is $O(t\eps_N+Lt^2)$ by the first two inclusion-exclusion terms. This proves \eqref{root}.
+
+The exceptional histories cost $o(1)$ in total. Summing \eqref{root} using \eqref{scale}, \eqref{mom}, Lemma~\ref{energy} and the factorial moments of $|\I_i|$ gives
+\[
+ O\big(\mu\eps_N^2 +L^2 h^2(\mu^3+\mu^2+\mu)+s\big)+o(1)=o(1)
+\]
+when $s\to0$. Indeed $\mu^2 h=o(L)$ and $\eps_N^2=O(p+L^2/m)$. For the product of exact old marginals compared with the same independent deaths, the sum of the individual expected one-step costs is $O(\mu\eps_N^2)+o(1)$ by \eqref{rates} and convexity conditional on each site's own visible history. Squared distances for product kernels are subadditive by multiplication of affinities. This proves the old-path comparison. Combining with the preceding grouping argument proves the upper bound for both targets, including the negligible late tail. The cellwise calculations at zero, one and two losses are also a way to see why charging all double losses at their full probability would miss the factor $\zeta$.
+
+\section{Why changing the marginals cannot remove the error}
+
+Assume $s$ is bounded below by a positive constant. Then $\mu$ is at least a fixed positive power of $N$ and $k=|\I_m|\sim\mu$ with high probability. Only use the original isolates in the next $H=\lfloor1/h\rfloor$ ranks. Record the first rank at which each bit is zero, or a null value if none. This is a coordinatewise observation even for products allowing multiple intervals. Index a death at rank $i+1$ by $i$, $m\le i<m+H$. Write
+\[
+ R_i=\prod_{j=m}^{i-1}(1-h_j),\qquad r_i=R_i h_i .
+\]
+Thus $r_i\asymp h$, $\sum_i r_i^2\asymp h$. Use $r$ also for the distribution with these masses and the remaining null mass in this section. Let $q_{xi}$ be the analogous probabilities under an arbitrary product $Q$.
+
+\subsection{Linear tests and removal of large entries}\label{screen}
+When $\kappa\ge1/16$ set $\tau=L^{-8}$. When $\kappa<1/16$ take $\tau=\max(\sqrt{\eps_N},1/L)$. If
+\begin{equation}\label{screening}
+ \sum_{x\in\I_m}\dist(q_x,r)>k\tau,
+\end{equation}
+the conditional distance is $1-o(1)$ uniformly on good prefixes of probability tending to one.
+
+To prove this, take for each site the indicator of the set of marks where $q_x$ exceeds $r$, including the null value if appropriate. The sum has product variance at most $k$ and product expectation exceeding its reference expectation by more than $k\tau$. In the true law, at each step value each unmarked site by its expected final indicator under the reference clock, conditional on survival so far. At a death use its realized value. The change of the total valuation at step $i$ is a sum over survivors of
+\[
+ b_{xi}(\ind_{\{x\text{ dies now}\}}-h_i),\qquad |b_{xi}|\le1 ,
+\]
+by the one-step recursion. On histories satisfying \eqref{rates} the predictable drift summed in absolute value is $O(k\eps_N)$. The centered martingale sum has conditional second moment at most $\E[\sum_i |D_i|^2\mid\F_m]$, uniformly over the tests. Its unconditional bound is $O(\mu+\mu^2 h)$ by \eqref{mom}. Thus outside a set of prefixes of probability $o(1)$ it is $o(k^2\tau^2)$, and the conditional probability of ever violating \eqref{rates} is $o(1)$. Cutting halfway between the two expectations proves the claim.
+
+Otherwise keep a site-rank entry only when $q_{xi}\le2r_i$, and write $M_{xi}$ for its indicator. The total removed reference mass is at most $k\tau$ by \eqref{screening} with the reverse inequality. For any prefix weights $|g_{xy}|\le1$ on unordered old pairs, use the statistic
+\begin{equation}\label{stat}
+ T=\sum_i\sum_{x<y} g_{xy}M_{xi}M_{yi}
+          \ind_{\{x,y\text{ both have mark }i\}} .
+\end{equation}
+At fixed prefix put
+$B=\sum_i r_i^2\sum_{x<y}g_{xy}$ and $J=k^2h$. Then
+\begin{equation}\label{product}
+ |\E_Q T-B|\lesssim J\tau,\qquad
+ \V_Q T\lesssim h\sum_{x<y}g_{xy}^2+k^3 h^2 .
+\end{equation}
+For the mean use $\sum_{x,i}|M_{xi}q_{xi}-r_i|\le3k\tau$ and the entry cap. For variance group terms by pairs. Disjoint pairs are independent. A given pair can match at only one rank, of total probability $O(h)$, and a match on each of two intersecting pairs requires a common rank for three sites, of probability $O(h^2)$. This proves \eqref{product}. The deletions are used in the test under both laws.
+
+\subsection{Few initial common killers}
+Suppose $\kappa<1/16$. Then $s\asymp J$ on typical prefixes. Set $g_{xy}=\ind_{\{C_{xy}(m)=0\}}$. With high probability at least half the pairs have weight one. To see this, along subsequences with $\kappa\to0$ use \eqref{allcommon}. Along any subsequence with $\kappa$ bounded below use Lemma~\ref{momenttransfer} for the identity polynomial. The empirical average of $C_{xy}(m)$ is at most $\kappa(1+o(1))+o(1)$ with high probability, since the average adjacency shift is $O(\kappa/L)$. These alternatives cover all subsequences. Thus $B\asymp J$. Under the true law the conditional mean of $T$ is $o(J)$ with high probability, uniformly over the masks. Indeed omit the masks and use \eqref{drift} at each step, dividing the number of available common killers by $N-i$. This bounds the unconditional expectation by $O(\mu^2 h/L)$, as $H\kappa/N\le h$. Markov's inequality gives the conditional conclusion. Under the product the mean is asymptotic to $B$, with variance $O(J)$ by \eqref{product}. For $s\to\infty$ use the cut $B/2$ to separate the laws. For $s$ bounded above and below, the product probability of $T>0$ is bounded below by $(\E_Q T)^2/\E_Q T^2$, while the true probability tends to zero.
+
+\subsection{Using the actual overlap at the prefix}
+Suppose $\kappa\ge1/16$. For old pairs put
+\[
+ X_{xy}=C_{xy}(m)/\kappa,\qquad g_{xy}=\frac{X_{xy}-1}{X_{xy}+1}.
+\]
+Work on typical prefixes with $X_{xy}\lesssim L$ and \eqref{lowerenergy}. Then
+\begin{equation}\label{sign}
+ \sum_{x<y}g_{xy}(X_{xy}-1)=\sum_{x<y}\phi(X_{xy})\asymp k^2\zeta,
+ \qquad \sum_{x<y}g_{xy}^2(1+X_{xy})=\sum_{x<y}\phi(X_{xy}).
+\end{equation}
+In particular \eqref{product} gives mean $B+o(s)$ and variance $O(s)$ since $kh$ is polynomially small. We show that under the true conditional law
+\begin{equation}\label{decomp}
+ T-B=\Delta+Z+E,\qquad
+ \Delta=\sum_i r_i^2\sum_{x<y}\phi(X_{xy})\asymp s,\qquad
+ \E_m Z=0,\quad \E_m Z^2=O(s),\quad \E_m|E|=o(s)
+\end{equation}
+where $\E_m$ denotes expectation given the prefix. All estimates hold on sets of prefixes of probability tending to one, with bounds independent of the product under consideration after the linear test.
+
+\paragraph{Changes to the lists.}
+For a fixed pair that survives to the current rank, new common killers arise from witness edges of \eqref{C} with at least one fresh vertex. With high probability at the start, the number of witness edges meeting $S_m$ is
+$O(p|B_x\cap B_y|+L)$ simultaneously over all pairs, by the bounded degree and a binomial upper bracket on the vertices of the graph. Given this prefix, the expected increment, counted only on survival, is bounded for each $i$ in the window by
+\begin{equation}\label{more}
+ C\left[(p|B_x\cap B_y|+L)H/N+
+          |B_x\cap B_y|(H/N)^2\right]
+ \lesssim \kappa A_{xy}/L+\poly .
+\end{equation}
+Here $H/m=O(1/L)$, $LH/N=\poly$ and $p^2|B_x\cap B_y|=\kappa A_{xy}$. The common triple itself is unchanged. The empirical mean of $A_{xy}^2$ need not be bounded. We only need
+\[
+ k^{-2}\sum_{x<y}|g_{xy}|(1+A_{xy})=o(1)
+ \quad\text{when }\zeta\to0 .
+\]
+Indeed use \eqref{sign} for $2|g_{xy}|$ and bound the rest by the empirical mean of $|A_{xy}-1|$, which is $O(\sqrt\beta)+o(1)$ by the constant-polynomial case of Lemma~\ref{momenttransfer} and Cauchy--Schwarz. The same expression is $O(1)$ always. It follows that division of this weighted mean by $L$ gives $o(\zeta)$, since $\zeta\gtrsim1/L$.
+
+\paragraph{Predictable means.}
+Write $V_{xi}$ for the indicator of survival to rank $i$. The stepwise conditional means in \eqref{stat} sum to
+\[
+ \sum_{i,x<y} V_{xi}V_{yi}g_{xy}M_{xi}M_{yi}
+                         C_{xy}(i)/(N-i),
+\]
+where dead pairs give zero. Replace the last factor by $h_i^2 X_{xy}$. By \eqref{more} and the preceding weighted estimate the cost in conditional mean absolute value is $o(J\zeta)$. In this replacement $h_i/h=1+O(1/L)$, and the extra error uses
+$k^{-2}\sum |g_{xy}|X_{xy}=O(\sqrt\zeta)$ by \eqref{sign} and the bounded empirical mean of $1+X_{xy}$, which follows from $u\le\phi(u)+3$. Dropping the masks now costs at most $O(JL\tau)=o(s)$ by $X_{xy}=O(L)$ and the bound on removed mass.
+
+For the resulting sum we may replace $V_{xi}V_{yi}$ by $R_i^2$ in conditional mean absolute error $o(s)$. Here are details. For any at most four old sites, on a typical history the probability of a loss among the still surviving members at the next step differs from their number times $h_i$ by $O(h_i\eps_N+L/N)$ by \eqref{rates} and the bound on pair overlaps. Couple their joint survival up to the first loss with the reference first loss. The probability of discrepancy by any fixed step is $O(\eps_N+HL/N+Hh^2)=\poly$, plus the conditional probability of a bad history. This last probability is polynomially small on a common set of prefixes by Markov's inequality applied to the global failure event. Thus conditional expectations of all products of at most four distinct survival indicators differ from the corresponding powers of $R_i$ by $\poly$, uniformly in the sites and rank. Squaring the weighted sum of $V_{xi}V_{yi}-R_i^2$ at a fixed rank and dividing by $k^4$ gives $O(L^2(\poly+1/k))$ in conditional expectation, treating intersecting pairs trivially. This suffices by summing the mean absolute errors with weights $h_i^2$. The remaining expression equals $B+\Delta$.
+
+\paragraph{Fluctuation at a step.}
+Take $Z$ to be the sum of the centered stepwise differences in \eqref{stat}. The diagonal terms of its conditional second moment are bounded by the expected compensator with weights $g_{xy}^2$ and no masks, hence $O(J\zeta)$ by \eqref{sign} and \eqref{more}. Distinct pairs at the same step are bounded in absolute value by a constant times $(|D_i|)_3+(|D_i|)_4$ in the uncentered second moment. The unconditional expected sum of the latter counts is $O(\mu^3h^2+\mu^4 h^3)=o(s)$ by \eqref{mom}. Thus their conditional expected sum is $o(s)$ on typical prefixes by Markov's inequality. This proves \eqref{decomp}.
+
+If $s\to\infty$, cutting $T-B$ at $\Delta/2$ separates the laws by Chebyshev's and Markov's inequalities. If $s$ is bounded above and bounded away from zero, clip $T-B$ to $[-K,K]$ for a fixed large $K$. The clipped expectations differ by at least $\Delta-o(1)-O(1/K)$ by \eqref{product} and \eqref{decomp}, since clipping is Lipschitz and the omitted tails for variables of bounded second moment cost $O(1/K)$. Dividing by $2K$ proves a positive lower bound uniform over products.
+
+For clarity, all constants in the two lower-bound arguments can be fixed separately on $\kappa<1/16$ and $\kappa\ge1/16$. If $\liminf s>0$, use the large-signal cuts for $s$ above a sufficiently large fixed threshold. Their error bounds are $O(1/s)+o(1)$, so the distances there exceed $1/2$ eventually on good prefixes. Use the bounded-signal arguments below that threshold. This proves the uniform positive assertion. The upper bound uses the first comparison when $\kappa<1/16$ and the refined argument otherwise. Applying the lower bound to any subsequence with $s$ bounded away from zero proves necessity and finishes Theorem~\ref{main}.
+
+\paragraph{Questions.}
+For Steiner triple systems the theorem leaves open the optimal error at a finite positive limit of $\mu^2/m$. The auxiliary variance in Section~\ref{overlap} depends on whether two different arrivals need the same unordered witness pair. It would be useful to decide whether this changes the limiting error. A second question is how the criterion changes if the observer knows the initial isolate set but the other sampled vertices are hidden.
+
+\paragraph{Verification.}
+Finite comparisons and computational checks are described in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/linear-paths.md}{verification guide}. The main asymptotic theorem is a paper proof awaiting independent review. OpenAI Codex assisted with proof development, typesetting and verification code.
+
+\begin{thebibliography}{9}
+\bibitem{CGW} F. R. K. Chung, R. L. Graham and R. M. Wilson,
+\href{https://mathweb.ucsd.edu/~ronspubs/89_05_quasi_graphs.pdf}{Quasi-random graphs}, \emph{Combinatorica} \textbf{9} (1989), 345--362.
+\bibitem{FHQR} D. J. Foster, Y. Han, J. Qian and A. Rakhlin,
+\href{https://papers.neurips.cc/paper_files/paper/2024/file/4b6908c6695009dd84846e273d6c2607-Paper-Conference.pdf}{Online estimation via offline estimation: An information-theoretic framework}, \emph{NeurIPS} (2024), Lemma F.2.
+\bibitem{Tian} F. Tian, On partial Steiner $(n,r,\ell)$-system process, \href{https://arxiv.org/abs/2007.12490}{arXiv:2007.12490}.
+\bibitem{clocks} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/clocks/clocks.pdf}{Predicting the disappearance of isolated points in a random grid}. Earlier project draft, Sections 7 and 11--15.
+\end{thebibliography}
+\end{document}

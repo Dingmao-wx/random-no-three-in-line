@@ -681,3 +681,6 @@ name = "SimultaneousLoss"
 
 [[lean_lib]]
 name = "EdgeJump"
+
+[[lean_lib]]
+name = "PairScore"
