@@ -25,3 +25,10 @@ Conditioning.PairScore.recovered_energy.{u_1} {ι : Type u_1} (s : Finset ι) (x
 Conditioning.PairScore.cap_error {v u : ℝ} (hu : 0 ≤ u) : |Conditioning.PairScore.capped v u - u| ≤ |v - u|
 Conditioning.PairScore.masked_product {v w u : ℝ} (hv : 0 ≤ v) (hu : 0 ≤ u) :
   |Conditioning.PairScore.capped v u * Conditioning.PairScore.capped w u - u ^ 2| ≤ 2 * u * (|v - u| + |w - u|)
+Conditioning.PairScore.discarded_mass.{u_1} {ι : Type u_1} (s : Finset ι) (p q : ι → ℝ) (hp : ∀ i ∈ s, 0 ≤ p i)
+  (hq : ∀ i ∈ s, 0 ≤ q i) : ∑ i ∈ {i ∈ s | 2 * p i < q i}, p i ≤ 6 * ∑ i ∈ s, (√(q i) - √(p i)) ^ 2
+Conditioning.PairScore.retained_difference.{u_1} {ι : Type u_1} (s : Finset ι) (p q : ι → ℝ) (hp : ∀ i ∈ s, 0 ≤ p i)
+  (hq : ∀ i ∈ s, 0 ≤ q i) (hc : ∀ i ∈ s, q i ≤ 2 * p i) :
+  (∑ i ∈ s, |q i - p i|) ^ 2 ≤ (∑ i ∈ s, (√(q i) - √(p i)) ^ 2) * (6 * ∑ i ∈ s, p i)
+Conditioning.PairScore.multiplicity_square.{u_1} {ι : Type u_1} (s : Finset ι) (m : ι → ℕ) (hm : ∀ i ∈ s, m i ≤ 2) :
+  ∑ i ∈ s, m i ^ 2 = ∑ i ∈ s, m i + 2 * {i ∈ s | m i = 2}.card

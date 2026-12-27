@@ -1,0 +1,16 @@
+STS( 7) Pasches=  7 rho=1     squared weights=168
+STS( 9) Pasches=  0 rho=0     squared weights=216
+STS(13) Pasches= 13 rho=1/5   squared weights=936
+STS(15) Pasches=105 rho=1     squared weights=2520
+Schedule likelihood cells: 1024 total mass: 1
+Projected avoidance cells: 1024 (exact rational arithmetic)
+lambda=0.25 rho=0.0 old=0.0994764 all=0.1637717
+lambda=0.25 rho=0.5 old=0.1216751 all=0.1826031
+lambda=0.25 rho=1.0 old=0.1403162 all=0.1988957
+lambda=1.00 rho=0.0 old=0.1974127 all=0.4252760
+lambda=1.00 rho=0.5 old=0.2405371 all=0.4476247
+lambda=1.00 rho=1.0 old=0.2763264 all=0.4685123
+lambda=4.00 rho=0.0 old=0.3829249 all=0.8674964
+lambda=4.00 rho=0.5 old=0.4597086 all=0.8730957
+lambda=4.00 rho=1.0 old=0.5204999 all=0.8801639
+Finite identities and numerical profile checks passed.

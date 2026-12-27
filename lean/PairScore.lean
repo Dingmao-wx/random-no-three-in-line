@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -196,6 +197,60 @@ theorem masked_product {v w u : ℝ} (hv : 0 ≤ v) (hu : 0 ≤ u) :
   rw [abs_mul, abs_mul, abs_of_nonneg hu, add_comm |v-u|, mul_add]
   exact add_le_add (mul_le_mul hc (cap_error hu) (abs_nonneg _) (by positivity))
     (mul_le_mul (by linarith) (cap_error hu) (abs_nonneg _) (by positivity))
+
+/-! Section 9. A cell may be a label and a non-null rank together.
+The sums need not be probability measures on the retained cells. -/
+section Screening
+variable {ι : Type*} (s : Finset ι) (p q : ι → ℝ)
+
+theorem discarded_mass (hp : ∀ i ∈ s, 0 ≤ p i) (hq : ∀ i ∈ s, 0 ≤ q i) :
+    (∑ i ∈ s.filter (fun i => 2*p i < q i), p i) ≤
+      6 * ∑ i ∈ s, (Real.sqrt (q i) - Real.sqrt (p i))^2 := by
+  rw [sum_filter, mul_sum]
+  apply sum_le_sum
+  intro i hi
+  split
+  · rename_i h
+    nlinarith only [h, Real.sq_sqrt (hp i hi), Real.sq_sqrt (hq i hi),
+      sq_nonneg (2 * Real.sqrt (q i) - 3 * Real.sqrt (p i))]
+  · positivity
+
+theorem retained_difference (hp : ∀ i ∈ s, 0 ≤ p i) (hq : ∀ i ∈ s, 0 ≤ q i)
+    (hc : ∀ i ∈ s, q i ≤ 2 * p i) :
+    (∑ i ∈ s, |q i - p i|)^2 ≤
+      (∑ i ∈ s, (Real.sqrt (q i) - Real.sqrt (p i))^2) * (6 * ∑ i ∈ s, p i) := by
+  let f := fun i => |Real.sqrt (q i) - Real.sqrt (p i)|
+  let g := fun i => Real.sqrt (q i) + Real.sqrt (p i)
+  have hfg : (∑ i ∈ s, |q i - p i|) = ∑ i ∈ s, f i * g i := by
+    apply sum_congr rfl
+    intro i hi
+    unfold f g
+    conv_rhs =>
+      rhs
+      rw [← abs_of_nonneg (add_nonneg (Real.sqrt_nonneg (q i)) (Real.sqrt_nonneg (p i)))]
+    rw [← abs_mul, (show ∀ a b : ℝ, (a - b) * (a + b) = a^2 - b^2 from by intros; ring), Real.sq_sqrt (hq i hi), Real.sq_sqrt (hp i hi)]
+  rw [hfg]
+  apply (sum_mul_sq_le_sq_mul_sq s f g).trans
+  simp only [f, sq_abs]
+  apply mul_le_mul_of_nonneg_left _ (sum_nonneg (fun _ _ => sq_nonneg _))
+  rw [mul_sum]
+  apply sum_le_sum
+  intro i hi
+  unfold g
+  nlinarith only [hc i hi, Real.sq_sqrt (hp i hi), Real.sq_sqrt (hq i hi),
+    sq_nonneg (Real.sqrt (q i) - Real.sqrt (p i))]
+
+theorem multiplicity_square (m : ι → ℕ) (hm : ∀ i ∈ s, m i ≤ 2) :
+    (∑ i ∈ s, m i ^ 2) = (∑ i ∈ s, m i) + 2 * (s.filter fun i => m i = 2).card := by
+  rw [Nat.mul_comm 2, ← Nat.nsmul_eq_mul, ← sum_const]
+  rw [sum_filter, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro i hi
+  have h := hm i hi
+  have cases : m i = 0 ∨ m i = 1 ∨ m i = 2 := by omega
+  rcases cases with e|e|e <;> simp [e]
+
+end Screening
 
 end
 end Conditioning.PairScore

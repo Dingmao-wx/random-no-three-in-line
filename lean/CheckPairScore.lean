@@ -11,3 +11,6 @@ import PairScore
 #print axioms Conditioning.PairScore.recovered_energy
 #print axioms Conditioning.PairScore.cap_error
 #print axioms Conditioning.PairScore.masked_product
+#print axioms Conditioning.PairScore.discarded_mass
+#print axioms Conditioning.PairScore.retained_difference
+#print axioms Conditioning.PairScore.multiplicity_square

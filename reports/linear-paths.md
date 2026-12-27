@@ -25,7 +25,48 @@ If $s\to0$, the product of the conditional single-site laws works. See the [inte
 | A Steiner system on $k$ classes expanded by Latin squares of order $t$, both diverging | $(\mu^2/m)(1+\log N/k^3)$ |
 | Fixed $r\ge4$ | $\mu^2\log N/m$ |
 
-In a Steiner triple system, $m^2/N=(\log N+\log\log N)/2+v+o(1)$ gives $s\to e^{-v}/\sqrt2$. The optimal distance at fixed $v$ remains open.
+## Critical errors for Steiner triple systems
+
+In a Steiner triple system, $m^2/N=(\log N+\log\log N)/2+v+o(1)$ gives $\mu^2/m\to\lambda=e^{-v}/\sqrt2$. Theorem 6.1 computes the limiting optimal errors at fixed $v$, extending the [earlier threshold draft](https://github.com/Dingmao-wx/random-no-three-in-line/blob/cddd09354983c71bb9702fdaa13b96930fab90cb/manuscripts/linear-paths/linear-paths.pdf). This resolves the critical question left open in that project version, subject to review of the paper proof.
+
+Write $P$ for the number of four-triple Pasch configurations on six points. Use the [classical normalization](https://grannell.net/Papers/maxpasch.pdf) $\rho_N=24P/(N(N-1)(N-3))$, and suppose $\rho_N\to\rho$. Write $\sigma^2=\lambda(1+\rho)/4$. With $\Phi$ the standard normal distribution function, the limiting distance is
+
+$$
+F(\sigma,\alpha)=\Phi(\sigma/2+\alpha/\sigma)-e^{-\alpha}\Phi(-\sigma/2+\alpha/\sigma).
+$$
+
+Use $\alpha=0$ for old isolates alone and $\alpha=\lambda/2$ for all paths. A horizon of $s_N$ steps with $hs_N\to t$ replaces $\lambda$ in both parameters by $\lambda(1-e^{-2t})$ (Corollary 9.1). The zero-horizon limit is zero. Products of the true one-site conditional laws attain the limits.
+
+| Sequence at $\lambda=1$ | $\rho$ | Old isolates | All paths |
+|---|---:|---:|---:|
+| Ternary affine spaces | 0 | 0.1974 | 0.4253 |
+| Binary projective spaces | 1 | 0.2763 | 0.4685 |
+
+These are limiting total variation distances. Both sequences have complete adjacency graphs. In the witness count, swapping the witnesses of two different arrivals produces a Pasch. Each Pasch contributes six doubled witnesses over unordered anchor pairs. This changes the variance in the Gaussian likelihood. Independently, a successful birth cannot coincide with an old death. The comparison product predicts such coincidences with an asymptotic Poisson count of mean $\lambda/2$.
+
+### Checks for Sections 6–9
+
+Run `python -B manuscripts/linear-paths/check_profile.py` from the repository root. The [test program](../manuscripts/linear-paths/check_profile.py) and [recorded output](steiner-profile-check.txt) cover four designs. The program counts all four-block subsets on six points and compares with the witness calculation. For 13 points the two methods give 13 Pasches and $\rho_N=1/5$. An independent three-step example enumerates the comparison kernels and verifies the exact schedule likelihood and conditional avoidance identity using rational arithmetic. It includes schedule collisions. A separate numerical integration checks the limiting formula at nine parameter pairs. These checks do not test asymptotic convergence or the accuracy of the schedule approximation on large designs.
+
+To use the [profile calculator](../manuscripts/linear-paths/steiner_profile.py), run from `manuscripts/linear-paths`.
+
+```python
+from pair_score import Host
+from steiner_profile import pasch_counts, critical_errors
+
+G = Host(13, [[(x+a) % 13 for a in e] for x in range(13)
+              for e in [(0, 1, 4), (0, 2, 7)]])
+print(pasch_counts(G))                   # exact finite count and density
+print(critical_errors(1, 0))             # limiting affine example
+print(critical_errors(1, 1, t=0.5))      # half a hazard time, projective example
+```
+
+### What to inspect in the proof
+
+* Section 6 detaches late births. The same label can contribute to both sides of this comparison, so the proof treats that diagonal separately.
+* Section 7 reveals potential births, including candidates that fail. Conditional on their schedule, ordinary steps are sampled outside the initially available vacant set. Equations (26) and (27) bound the error caused by this exclusion.
+* Section 8 distinguishes forcing no deaths at scheduled ranks from forcing no deaths at visible births. Integrating out failed schedules changes the exponential factor from $e^\lambda$ to $e^{\lambda/2}$.
+* Section 9 considers arbitrary product laws, even when their single-site paths are not intervals. The lower bound uses one mark per site and discards cells where the proposed probability exceeds twice the reference mass.
 
 ## Why observed pairs matter
 
@@ -73,8 +114,9 @@ The recorded checks used direct `lean --trust=0` builds with precompiled depende
 * `score_bound`, `contrast`, `variance_charge` and `root_charge` give the pointwise comparisons.
 * `host_upper` gives an explicit constant 4. `quadratic` and `recovered_energy` recover the lower bound from finite sums of quadratic and cubic expressions, including the zero-denominator case for the sum of cubic terms.
 * `cap_error` and `masked_product` bound the change in product masses when large entries are set to zero.
+* `multiplicity_square` gives the square-sum correction for counts up to two. `discarded_mass` controls the total suppressed reference mass by six times the squared Hellinger sum. `retained_difference` bounds the squared sum of absolute cell differences on the retained marks.
 
-The moment transfer, path approximation, testing argument and asymptotic theorem remain paper proofs awaiting independent review. The checks establish neither a publication claim nor priority.
+The moment transfer, path approximation, testing argument, limiting likelihood and asymptotic theorems remain paper proofs awaiting independent review. The checks establish neither a publication claim nor priority.
 
 ## Related methods
 

@@ -9,3 +9,6 @@
 'Conditioning.PairScore.recovered_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conditioning.PairScore.cap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conditioning.PairScore.masked_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.PairScore.discarded_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.PairScore.retained_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.PairScore.multiplicity_square' depends on axioms: [propext, Classical.choice, Quot.sound]

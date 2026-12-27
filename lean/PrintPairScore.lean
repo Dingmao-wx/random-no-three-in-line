@@ -16,3 +16,6 @@ import PairScore
 #check Conditioning.PairScore.recovered_energy
 #check Conditioning.PairScore.cap_error
 #check Conditioning.PairScore.masked_product
+#check Conditioning.PairScore.discarded_mass
+#check Conditioning.PairScore.retained_difference
+#check Conditioning.PairScore.multiplicity_square

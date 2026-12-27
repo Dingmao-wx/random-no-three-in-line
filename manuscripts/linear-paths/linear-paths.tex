@@ -38,7 +38,7 @@
 {\LARGE\bfseries\color{ink}When can independent lifetimes predict\\isolation in a linear hypergraph?\par}
 
 \begin{abstract}
-Expose a regular uniform linear hypergraph in uniform vertex order. After seeing a prefix, predict the labelled set of isolated vertices at every later rank by independent binary paths, one per vertex. We give a necessary and sufficient condition for vanishing mean conditional total variation error in a logarithmic degree range. The criterion uses the mean number of isolates, the loss rate, and the distribution of common-neighbour counts in the adjacency graph. The same condition applies when only the lifetimes of the initial isolates are requested. For Steiner triple systems the criterion reduces to $\mu^2/m\to0$, where $m$ is the prefix length and $\mu$ the independent-sampling mean. For every fixed uniformity at least four it reduces to $\mu^2\log N/m\to0$. The converse allows arbitrary marginal laws chosen from the prefix. It uses the observed number of arrivals capable of simultaneously ending each pair of lifetimes.
+Expose the vertices of a regular uniform linear hypergraph in random order. After a prefix of length $m$, predict all future labelled isolate sets by independent paths, one per vertex. In a logarithmic degree range we characterize vanishing mean conditional total variation error using common-neighbour counts. The criterion is $\mu^2\log N/m\to0$ for fixed uniformity at least four and $\mu^2/m\to0$ for Steiner triple systems, with $\mu$ the independent-sampling mean. For Steiner systems we compute the optimal critical errors. Simultaneous deaths yield a Gaussian log likelihood whose variance depends on the Pasch count. Predicting births adds a Poisson obstruction. The converse allows arbitrary prefix-dependent marginal laws.
 \end{abstract}
 
 \section{A criterion for prediction by products}
@@ -80,7 +80,7 @@ The lower bounds require only the old isolates through rank $m+\lfloor1/h\rfloor
 \paragraph{Examples.}
 Since $qD\le N-1$, $m$ grows at least as a fixed power of $N$ and $\kappa\asymp NL^2/m^2=O(L)$. For $q\ge3$ this gives $\kappa=o(1)$, so the criterion is $\mu^2 L/m\to0$ for every host in the specified class.
 
-In a Steiner triple system $D=(N-1)/2$, $A_{xy}=1-1/(N-1)^2$ and $\kappa\sim m^2/N\asymp L$. Thus $s\sim\mu^2/m\sim m\exp(-m^2/N)$. If $m=\lfloor c\sqrt{N\log N}\rfloor$ for fixed $c>0$, the error vanishes above $1/\sqrt2$ and tends to one at or below it. If $m^2/N=(L+\log L)/2+v+o(1)$ for fixed real $v$, then $s\to e^{-v}/\sqrt2$. The theorem gives separation from zero in this window. It does not identify the limiting distance.
+In a Steiner triple system $D=(N-1)/2$, $A_{xy}=1-1/(N-1)^2$ and $\kappa\sim m^2/N\asymp L$. Thus $s\sim\mu^2/m\sim m\exp(-m^2/N)$. If $m=\lfloor c\sqrt{N\log N}\rfloor$ for fixed $c>0$, the error vanishes above $1/\sqrt2$ and tends to one at or below it. If $m^2/N=(L+\log L)/2+v+o(1)$ for fixed real $v$, then $s\to e^{-v}/\sqrt2$. The theorem gives separation from zero in this window. Theorem~\ref{profile} below identifies both limiting distances in this window.
 
 There is also a continuous range between the two criteria. Take a Steiner triple system on $k$ classes and replace each class by $t$ vertices indexed by $\mathbb Z/t\mathbb Z$. Fix an order on each base triple and use the edges $(x,y,x+y)$ in the corresponding classes. The host is regular linear on $N=kt$ vertices with complete multipartite adjacency. Such base systems exist, for instance on the $2^j-1$ nonzero binary vectors with triples $\{u,v,u+v\}$ for distinct $u,v$. For two vertices in the same class $A_{xy}=k/(k-1)$, and for different classes $A_{xy}=1-1/(k-1)^2$. When $k,t\to\infty$, $\beta\sim1/(2k^3)$, and $\kappa\asymp L$. Hence $s\asymp(\mu^2/m)(1+L/k^3)$ and the two contributions exchange dominance at $k\asymp L^{1/3}$.
 
@@ -351,17 +351,249 @@ If $s\to\infty$, cutting $T-B$ at $\Delta/2$ separates the laws by Chebyshev's a
 
 For clarity, all constants in the two lower-bound arguments can be fixed separately on $\kappa<1/16$ and $\kappa\ge1/16$. If $\liminf s>0$, use the large-signal cuts for $s$ above a sufficiently large fixed threshold. Their error bounds are $O(1/s)+o(1)$, so the distances there exceed $1/2$ eventually on good prefixes. Use the bounded-signal arguments below that threshold. This proves the uniform positive assertion. The upper bound uses the first comparison when $\kappa<1/16$ and the refined argument otherwise. Applying the lower bound to any subsequence with $s$ bounded away from zero proves necessity and finishes Theorem~\ref{main}.
 
+\section{A critical profile for Steiner triple systems}\label{critical}
+
+We now give exact limiting errors in the window left undecided by the scale criterion. Assume every pair lies in exactly one triple. A Pasch configuration consists of four triples on six points of the form
+\[
+ xzu,\quad yzv,\quad xz'v,\quad yz'u.
+\]
+Write $P$ for their number as unordered sets of triples, counting each configuration once. Use the classical normalization (see Grannell and Lovegrove \cite{GL})
+\[
+ \rho_N=\frac{24P}{N(N-1)(N-3)} .
+\]
+Let $\Phi$ denote the standard normal distribution function. Define for $\sigma>0$ and $\alpha\ge0$
+\[
+ F(\sigma,\alpha)=
+ \Phi(\sigma/2+\alpha/\sigma)-e^{-\alpha}\Phi(-\sigma/2+\alpha/\sigma).
+\]
+
+\begin{theorem}\label{profile}
+In the Steiner setting of Theorem~\ref{main} suppose
+$\mu^2/m\to\lambda\in(0,\infty)$ and $\rho_N\to\rho$. Put $\sigma^2=\lambda(1+\rho)/4$. Then, in probability over the observed prefix and in mean,
+\[
+ d_*(Y)\longrightarrow F(\sigma,0)=2\Phi(\sigma/2)-1,\qquad
+ d_*(X)\longrightarrow F(\sigma,\lambda/2).
+\]
+The products of the true one-site conditional laws attain these limits. Without convergence of $\rho_N$ the same formulas with $\rho_N$ substituted for $\rho$ have errors tending to zero.
+\end{theorem}
+
+For instance, take the nonzero vectors over $\mathbb F_2$ with triples of sum zero, or all vectors over $\mathbb F_3$ with distinct triples of sum zero. In the first case $\rho_N=1$, in the second $\rho_N=0$. Indeed swapping the two witnesses for $z$ requires $z'=z+y-x=z+x-y$ in the additive notation, which always works in the binary example and is impossible in the ternary one. At the same $\lambda$ the adjacency graphs in both families are complete but the limiting errors differ. In fact $\partial_\sigma F$ is the standard normal density at $\sigma/2+\alpha/\sigma$, and $\partial_\alpha F=e^{-\alpha}\Phi(-\sigma/2+\alpha/\sigma)>0$.
+
+There are two effects. Simultaneous deaths give a Gaussian log likelihood whose variance remembers the number of Pasches. Births give a separate obstruction: the arrival of an isolated vertex cannot kill any isolate. We prove that these two effects account for the entire error, even after optimization over marginal distributions.
+
+\subsection{Notation and typical prefixes}
+In this proof only, use the exact loss hazard
+\[
+ u_i=\frac{i-1}{N-i},\qquad R_i=\prod_{j=m}^{i-1}(1-u_j),\qquad r_i=R_i u_i .
+\]
+An available present point has exactly $i-1$ killers, an available absent one exactly $i$, by the perfect matching at the point. Write $O=\I_m$, and let $V$ consist of all absent available vertices at $m$. Put $k=|O|$, $n=|V|$, $U=N-m$. As before $h=(N-1)m/N^2$, $\kappa=Nh^2$, $L=\log N$. Fix
+\[
+ T=30\log L,\qquad H=\lfloor T/h\rfloor,\qquad c=m+H.
+\]
+Steps are indexed by the rank just before the arrival. Sums over steps below are from $m$ to $c-1$ unless specified. We have
+\[
+ m^2/N\sim L/2,\quad \kappa\sim L/2,\quad \mu\asymp\sqrt m,\quad
+ w=\mu/m,\quad k\sim\mu,\quad n\sim Nw
+\]
+with high probability, by \eqref{anchors} and second moments. Uniformly on these steps $u_i/h=1+O(T/L)$, $R_i\sim e^{-h(i-m)}$, and
+\begin{equation}\label{ri}
+ \sum_i r_i=1-o(1),\quad \sum_i r_i^2\sim h/2,\quad
+ \sum_i r_i R_i\sim 1/2.
+\end{equation}
+
+For unordered old pairs set $D_{xy}=C_{xy}(m)/\kappa-1$ and
+$\delta_{xy}=D_{xy}\ind_{\{|D_{xy}|\le L^{-1/8}\}}$. On typical prefixes
+\begin{equation}\label{empirical}
+ h\sum_{x<y\in O}\delta_{xy}^2\longrightarrow 2\sigma^2,\qquad
+ Hh^2\sum_{x<y\in O}(D_{xy}-\delta_{xy})^2=o(1).
+\end{equation}
+To see this, each doubled unordered witness in Section~\ref{overlap} gives a Pasch. Conversely the six vertices of a Pasch fall into three pairs of points that never occur together within its four triples. Any one of the three pairs can be the anchors and either of the other two can be the witness pair. Thus there are $6P$ doubled witnesses in total over unordered anchor pairs. Each witness graph has $N-3$ edges with multiplicity. The fraction of edge copies in doubled edges is exactly $\rho_N$, in particular $0\le\rho_N\le1$. The average of $\sum n_{uv}^2$ is $(N-3)(1+\rho_N)$. In the auxiliary model the average of $\E(U_{xy}-1)^2$ is therefore
+\[
+ (N-3)(1+\rho_N)p^2(1-p^2)/\kappa^2+O(\kappa^{-2})
+ \sim (1+\rho)/\kappa .
+\]
+Apply Lemma~\ref{momenttransfer} to the square. Its first-moment proof also works at degree four: the expansion then contains at most four witness edges for one pair, and all component and forced-triple estimates apply unchanged. The auxiliary fourth moment about one is $O(L^{-2})$, by expanding the centered fourth power of a sum of independent bounded terms (only singleton fourth powers and paired squares survive), then including the $O(1/L)$ bias. Consequently the expected discarded square sum is $O(\mu^2 L^{-7/4})$. This proves \eqref{empirical} by Markov's inequality. All typical-prefix assertions below can be read along deterministic sequences satisfying the indicated estimates, after omitting events of probability tending to zero.
+
+\subsection{Reference product and a reduction to early births}\label{late}
+Work through $b$ as in Section 2. Use the following reference product $Q$. Old points have independent clocks with hazards $u_i$ through $b$. Each label in $V$ independently schedules an arrival at step $i$ with mass $1/U$ per step up to $b$ (at most one arrival per label). Give it an independent clock with the same hazards from $m$. If still alive just before its scheduled step it is born, ignoring a possible clock death in that step, and thereafter follows the clock. All other bits are fixed.
+
+This product is within $o(1)$ in total variation of the product of true marginals on typical prefixes. Conditional on its arrival rank a vacant label survives before its arrival with hazards $j/(N-j-1)$ at steps $j$ before that arrival, by the perfect matching and exclusion of the label. These differ from $u_j$ by $O(1/N)$, and subsequent hazards are exact. The total coupling cost is $O(n(b/U)(b/N))=O(wL)=o(1)$. The tail beyond $b$ is negligible as before.
+
+Call an interval late if it starts after rank $c$. We can detach all late intervals as independent single-site records with their true marginal laws, at mean conditional cost $o(1)$, retaining the joint law of all other intervals. Here are details to handle information from hidden sites. Use \eqref{reveal} with all non-late intervals grouped together, bounding the group's change by the sum of the individual swap probabilities. For distinct labels, from step $m+\lfloor H/2\rfloor$ on the estimate in Section 4.1 costs $O(\mu^2h e^{-T+o(1)})=o(1)$ in total. At earlier steps the factor for a late interval in that proof gains $O(e^{-T/3})$. Indeed a change requires a late birth in at least one of the two coupled orders. In that order all current killers of that label must be avoided through $c$. In each swap term first fix the positions of the two swapped sites and any bounded list required by the term to appear by $b$. Among the remaining uniformly ordered sites at least $m-O(1)$ killers must avoid at least $H/2-O(1)$ positions, giving the stated factor in either order. This argument also covers a swap of the label itself. The earlier cost is thus $O(\mu^2 h e^{-T/3})$.
+
+For a repeated label only steps before $c$ can contribute, since at $c$ one of the two records is already fixed empty given the history. Before $c$ the change of the late law is uniformly $O(p)$ since under either conditioning a late birth needs the label to arrive by $b$ after $c$. Summing the other swap bounds in Section 4.1 over sites costs $O(w_i(1+Dp_i^2))$ per step, by the same expansion with one anchor. Thus the repeated-label cost is $O(pm w L)=o(1)$. Overlaps of early and late records after detachment can be discarded with probability $O(np^2)=o(1)$ under the detached law and under independently split reference records. For the latter, splitting a single categorical choice between early and late into independent choices costs at most twice the product of their probabilities. Recombine records by taking their union.
+
+Finally, for the non-late group after $c$, only survivors at $c$ matter. They can continue with independent hazards $u_i$ at mean conditional cost $o(1)$. Use the reveal comparison starting at $c$ given the full history, with the singleton swap estimates of Section 4.1. The cost is $O(\mu^2 h e^{-2T+o(1)})$, and the individual hazards are exact. The replacement kernel depends only on visible survivors. It therefore suffices to determine the likelihood through $c$ and then to append common kernels. For lower bounds we will use only marks visible through $c$.
+
+\section{A comparison with scheduled arrivals}\label{sched}
+
+Expose at the start the schedule of the labels of $V$ through $c$, including which labels do not arrive by then. Write $A$ for the labels with scheduled arrivals and $J$ for the set of scheduled steps. Conditional on this schedule the other steps are sampled without replacement from the complement of $S_m\cup V$. Track availability from $m$ for all points in $O\cup A$, including those still absent. Availability is lost at most once. Projecting a scheduled label to its alive interval beginning at its arrival (empty on earlier loss) gives the desired records.
+
+Define a comparison process with the true schedule. On a scheduled step do nothing to availability. On all other steps, give all still available labels independent losses of probability $u_i$, with one modification. Multiply the probability of an outcome in which exactly two \emph{old} points $x,y$ die by $1+\delta_{xy}$, and normalize the old kernel. This rule ignores candidate losses when counting old losses. Call the normalizing factor $Z_i$. For $\ell$ old survivors,
+\begin{equation}\label{tilt}
+ Z_i=1+u_i^2(1-u_i)^{\ell-2}
+       \sum_{x<y\ {\rm old,\ alive}}\delta_{xy}.
+\end{equation}
+We use this rule on prefixes satisfying \eqref{empirical} and the size estimates, with arbitrary definitions on exceptional prefixes.
+
+\begin{lemma}\label{schedulelemma}
+The true and comparison laws of the schedule and tracked availability paths through $c$ have mean conditional total variation distance $o(1)$. In the comparison we can let candidates use independent clocks on all steps and replace the schedule by the independent one of $Q$.
+\end{lemma}
+
+\begin{proof}
+We include the estimates since tracking every vacant point would give too large an error. In counting bounded lists of sites below one may require presence by $c$ at cost $O(p)$ per distinct site, or arrival in $(m,c]$ at cost $O(H/N)$, and availability at $m$ at an additional cost $O(w)$ per distinct anchor. Indeed split ranks according to membership in $S_m$, then use \eqref{anchors} conditional on the bounded prescription. All bounds below are unconditional, or restricted to typical starting sizes. We may assume $k\le 2\mu$, $n\le2Nw$, $|A|\le 10\mu T/L$. The last bound follows from the hypergeometric variance conditional on the prefix.
+
+At a scheduled arrival $z$, an actual loss of a tracked $x$ needs a triple $xzu$ with $u$ already present. If $x$ is old, $u$ cannot be in $S_m$ by availability of $z$ at $m$. If $x$ is scheduled, both $x,z$ have ranks in the window. In either case the expected total number of such losses is
+\[
+ O(N^2 p (H/N)^2 w^2)=O(T^2/L)=o(1).
+\]
+Thus freezing costs $o(1)$ in the sum of expected one-step squared distances of Section 4.3.
+
+At a nonscheduled step let $K_x$ be the current killer list for a tracked available label, and put $M_x=|K_x\cap V|$. The conditional loss probability $a_x$ under the actual schedule satisfies
+\[
+ |a_x-u_i|\lesssim h(w+1/m+M_x/m).
+\]
+In fact $|K_x|=i$ or $i-1$ and the eligible population is $N-i-O(n)$. Uniformly over steps,
+\begin{equation}\label{removed}
+ \E\sum_x M_x^2\lesssim\mu\big(mw+(mw)^2\big).
+\end{equation}
+For a single counted $z\in V$ use $O(N^2)$ choices of $x,z$ with $x$ and its partner by $c$ and both $x,z$ available at $m$. For two distinct $z,z'$ on different triples at $x$ use $O(N^3)$ choices, three required sites by $c$ and three availabilities. On the same triple use $O(N^2)$ choices and at least two required sites by $c$, with at least two availabilities. This proves \eqref{removed}. Consequently the sum over steps and labels of $\E (a_x-u_i)^2/h$ on the indicated size event is $O(T\mu(w^2+w/m+1/m^2))=o(1)$.
+
+We next check pair probabilities $a_{xy}$ of simultaneous actual loss. Write $d_{xy}=\delta_{xy}$ for two old points and zero otherwise. We claim
+\begin{equation}\label{paircost}
+ \sum_i\E\sum_{x<y\ {\rm tracked,\ available}}
+ \frac{(a_{xy}-u_i^2(1+d_{xy}))^2}{h^2}=o(1)
+\end{equation}
+on nonscheduled steps with the indicated sizes. The number of eligible common killers is the intersection size outside $V$. For pairs with at least one old point, all common killers at $m$ lie outside $V$: a killer for the old point already has a completed link. They persist on joint survival. To check increments and the pairs with a vacant endpoint, use the following bounds, uniform over steps.
+
+For a fixed pair condition only on ranks lying in the old or new portion of the sample for its two anchors, without conditioning on availability or on other schedules. Count the witness graph successes by $m$ and by $c$. Include the requirement that both anchors are available at $m$ as an indicator in the expectations below. The initial count, allowing an extra term of size at most one for the shared triple, has expected squared deviation from $\kappa$ of order $O(w^2 L)$. Indeed the graph is off the two anchors. For disjoint witness edges and for single edges the usual Bernoulli moments have relative error $\poly$ after extracting $w^2$, except on forced triples. For a fixed pair the excluded choices for a single edge are $O(1)$ (the third site of the anchor triple), and for two disjoint edges $O(N)$, by bounded degree and linearity as in Lemma~\ref{momenttransfer}. Intersecting distinct edges contribute $O(Np^3)$ after extraction. The independent variance is $O(L)$ and the mean differs from $\kappa$ by $O(1)$. Future ranks of absent anchors are exchangeable given $S_m$.
+
+The increase in witness successes has second moment $O(w^2(T+T^2))$ with the same indicator. Each new edge needs two sites by $c$, one fresh. For disjoint edges multiply the two rank costs, giving $O((NpH/N)^2)$ after extraction, and repeated or intersecting edges give $O(pH+Np^3)$. The shared triple adds at most one. On joint availability every common killer from distinct triples is counted by a successful witness, and conversely, since its arrival would have destroyed availability. These arguments also apply to absent anchors, with the shared triple contributing only if both are already present.
+
+After summing over anchor choices the factors including $w^2$ are $O(\mu^2)$ for old pairs, $O(\mu^2 T/L)$ for mixed pairs and $O(\mu^2 T^2/L^2)$ for two candidates. For two candidates use the crude second moment $O(w^2 L^2)$ for the entire count, allowing arbitrary deletions. For old pairs first use the untruncated $D_{xy}$, then apply the expected truncation bound from \eqref{empirical}. Dividing the counts by the eligible population and using $u_i/h=1+O(T/L)$, the resulting cost in \eqref{paircost} is at most a constant times
+\[
+ H h^2\mu^2\left(\frac{1+T^2}{L^2}
+       +\frac{T}{L^2}+\frac{T^2}{L^2}+L^{-7/4}+w^2\right)=o(1).
+\]
+Here the terms include the squared change of the population and hazard scale, since the normalized initial counts have bounded second moments after extraction.
+
+To finish the comparison, let $j$ be the number of currently tracked available points and $t=jh$. With failure probability $O(N^{-12})$ all pair counts are $O(L)$, by the matching argument of Lemma~\ref{energy} applied to the witness counts by $c$, regardless of anchor presence. Hence $a_{xy}=O(h^2)$. The unconditional expected sum of third falling factorials of actual step losses is $O(H(w L)^3)=o(1)$. Indeed fix the next vertex, choose one to three incident triples with their other sites by $c$ and require the three lost labels available at $m$. The rank prescription for the next vertex does not change the bounds of the first paragraph, and the count is as in \eqref{mom}.
+
+For completeness, the masses under the tilted kernel of singleton outcomes are $u_i(1+O(t))$, and those of exact two-point outcomes are $u_i^2(1+d_{xy})(1+O(t))$, by \eqref{tilt}. Its tail of three or more is $O(t^3)$. In the actual law replace exact pair masses by inclusion masses at squared Hellinger cost bounded by the third factorial moment, as in Section 4.3. Pair comparisons then cost \eqref{paircost} plus $O(t^4)$ per step. Singleton masses differ by at most $|a_x-u_i|+O(ht)$, and the empty mass by at most $\sum_x|a_x-u_i|+O(t^2)$. Squaring and using the comparison masses as denominators costs $O(\sum_x(a_x-u_i)^2/h+t^3)$ per step. Since $H(\mu h)^3=o(1)$, the sequential comparison proves the first assertion. One can condition initially on the good size event, which is known from the prefix and schedule. The full underlying history gives an upper bound on the visible squared Hellinger cost by convexity.
+
+Allowing candidate clocks to run on scheduled steps costs $O(|A|^2 h)=O(T^2/L)$ on good sizes. Finally, replace the true schedule by independent categorical draws at each step, each label having mass $1/U$. The expected cost is $O(nH^2/U^2)$: after $j$ draws the expected depleted label count is $jn/U$ and the population has shrunk by $j$. Replace the categorical draw by independent bits at cost $O(H(n/U)^2)$ in total, then each label's bits by a single scheduled rank at total cost $O(n(H/U)^2)$, by bounding double hits and adjusting singleton and empty masses. These errors vanish since $Hw^2=O(T/L)$ and $n(H/U)^2=O(wT^2/L)$. On schedule collisions the old process simply skips the occupied steps. This proves the lemma.
+\end{proof}
+
+\section{The limiting likelihood}\label{likelihood}
+
+Fix a typical prefix. Work under the reference product $Q$ through $c$, retaining the independent schedule and candidate clocks for now. For old labels let $I_{xy}$ indicate equal death steps in the window (two censored marks never match). For $x\in O$, $y\in V$, let $I_{xy}$ indicate that the old death coincides with an actual birth of $y$ in this window. Write
+\[
+ B=\sum_{x\in O,y\in V} I_{xy},\quad
+ W=\sum_{x<y\in O}\delta_{xy}(I_{xy}-a),\qquad
+ a=\sum_i r_i^2,\quad \alpha=\lambda/2 .
+\]
+Both statistics are visible. We first show
+\begin{equation}\label{jointlimit}
+ (W,B)\ \Longrightarrow\ (\sigma G,\Pi)
+ \quad\text{under }Q,
+\end{equation}
+where $G$ is standard normal and $\Pi$ is independent Poisson of mean $\alpha$.
+
+Here is a direct characteristic function argument. For match events indexed by edges $e$ of a graph on the independent labels, put $p_e=\Pr(I_e=1)$. In the expectation of $\prod_e e^{it_e I_e}$ one may replace all indicators by independent copies at error at most
+\[
+ 4\sum_{\{e,f\}:\ e\sim f}\big(\E I_e I_f+p_ep_f\big),
+\]
+where distinct edges are neighbours if they share a label. Indeed telescope one factor at a time against its expectation. In the covariance with the remaining product delete the neighbouring factors, after which the covariance vanishes. Each deleted factor differs from one by at most twice its indicator, and the centered factor has modulus at most $2(I_e+p_e)$.
+
+Here old mark masses are $r_i=O(h)$ and birth masses are $b_i=R_i/U\le 1/U$. A joint match on neighbouring edges requires three equal marks. For two old edges the bound is $O(k^3h^2)$. For one old edge and one mixed edge, or two mixed edges sharing a vacant label, it is $O(k^2 n h/U)$. For two mixed edges sharing an old label it is $O(kn^2/U^2)$. These bounds also cover products of probabilities, and all tend to zero. For independent indicators the centered old sum has variance $a(1-a)\sum\delta_{xy}^2\to\sigma^2$ by \eqref{ri} and \eqref{empirical}, with maximum summand tending to zero. The mixed sum has mean $kn\sum_i r_i b_i\to\lambda/2$ and maximum success probability tending to zero. Expanding their characteristic functions to second and first order respectively proves \eqref{jointlimit}. The same neighbour estimates for variances give
+\begin{equation}\label{secondmatch}
+ \sum_{x<y\in O}\delta_{xy}^2 I_{xy}\ \longrightarrow\ \sigma^2
+ \quad\text{in probability},
+\end{equation}
+since the independent variance is bounded by $\max\delta_{xy}^2$ times the bounded mean.
+
+\subsection{Old deaths without skips}
+Let $L_0$ be the likelihood relative to $Q$ of using the tilted old kernel \eqref{tilt} on \emph{every} step. Then under $Q$
+\begin{equation}\label{loglike}
+ \log L_0=W-\sigma^2/2+o_{\Pr}(1).
+\end{equation}
+Indeed the probability of any step with three old deaths is $O(H(kh)^3)=o(1)$. Thus the log numerator is the sum of $\log(1+\delta_{xy})I_{xy}$ with high probability. Its quadratic term is given by \eqref{secondmatch} and the cubic remainder is negligible. For the log denominators, $|Z_i-1|\lesssim(kh)^2$. Replacing $\log Z_i$ by $u_i^2$ times the sum over surviving pairs costs $O(H(kh)^3)=o(1)$ in total. At each step this latter pair sum has expectation $R_i^2\sum\delta_{xy}$ and variance $O(k^3)$ since disjoint pairs are independent. The total mean absolute error after weighting is $O(Hh^2 k^{3/2})=o(1)$. This supplies exactly the centering in $W$. In particular $L_0$ is uniformly integrable since it is nonnegative of mean one and its distributional limit has mean one. Events of vanishing $Q$-probability have vanishing probability under this tilt.
+
+\subsection{Scheduled steps and hidden failures}
+Let $D$ denote the set of steps with at least one old death. In the comparison of Lemma~\ref{schedulelemma} with independent schedules and all candidate clocks running, the joint likelihood on the enlarged space is
+\begin{equation}\label{enlarge}
+ L_0\,\ind_{\{D\cap J=\varnothing\}}
+    \prod_{i\in J} Z_i(1-u_i)^{-\ell_i},
+\end{equation}
+where $\ell_i$ counts old survivors before step $i$. This formula follows by forcing the empty old transition at each scheduled step. The log of the last product tends in $Q$-probability to $\lambda$. Indeed, up to an error $O(|A|(kh)^2)=o_{\Pr}(1)$ and an event of negligible collision probability it is the sum of $\ell_i u_i$ over scheduled labels. Conditional on old clocks, its variance is at most $n(H/U)O((kh)^2)=o(1)$ and its mean is $(n/U)\sum_i\ell_i u_i$. The latter has expectation $(nk/U)\sum_i r_i\to\lambda$ and variance $O((n/U)^2 k T^2)=o(1)$ by independence across old labels.
+
+We may replace the product in \eqref{enlarge} by $e^\lambda$ in $L^1(Q)$ after including the other factors. To check mass, $|D|/k\to1$ under $Q$ by \eqref{ri} and the expected $O(k^2h)$ old matches, hence also under the $L_0$ tilt. Conditional on the old path the schedule avoids $D$ with probability $(1-|D|/U)^n\to e^{-\lambda}$ in probability. Thus the replacement has asymptotic mass one. The minimum of the two densities also has mass tending to one, by the convergence in probability and uniform integrability of the replacement. This proves the claim without an exponential moment estimate.
+
+Now project onto visible paths. A successful birth reveals its scheduled rank. For a label with no birth its conditional probability under $Q$ of a failed schedule hitting $D$ is
+\[
+ q_D=\frac{\sum_{i\in D}(1-R_i)/U}{1-\sum_i R_i/U}.
+\]
+These hidden choices are conditionally independent given the visible paths. If $n_0$ is the number of vacant labels without a birth, the projected likelihood differs in $L^1(Q)$ by $o(1)$ from
+\[
+ L_0\, e^\lambda \ind_{\{B=0\}}(1-q_D)^{n_0}.
+\]
+We have $n_0/n\to1$ and $k^{-1}\sum_{i\in D}(1-R_i)\to1/2$ in probability by the independent old marks, \eqref{ri} and the same negligible repeated-rank correction. Hence $(1-q_D)^{n_0}\to e^{-\lambda/2}$. By boundedness and uniform integrability, the full visible density can therefore be replaced in $L^1$ by
+\begin{equation}\label{visible}
+ L_0\, e^\alpha \ind_{\{B=0\}}.
+\end{equation}
+For old paths alone projection gives $L_0$ up to $o(1)$ in $L^1$, directly by the avoidance probability for $D$ above. In these statements likelihoods describe the comparison law. Any singular part of the true law relative to the reference on the chosen space is absorbed by the total variation approximation. The mean conditional errors in the reductions tend to zero, hence so do the conditional errors in probability.
+
+\section{Optimality against all products}\label{optimal}
+
+The limits of the likelihoods under $Q$ are
+\[
+ Z=\exp(\sigma G-\sigma^2/2+\alpha)\ind_{\{\Pi=0\}}
+\]
+for the full record, and the same expression with $\alpha=0$ and $\Pi=0$ for old paths. Both have mean one. Integration of $(1-Z)_+$ against the standard normal law gives $F(\sigma,\alpha)$, separating the no-match event and cutting at $G=\sigma/2-\alpha/\sigma$. By \eqref{jointlimit}--\eqref{visible}, this proves the claimed upper bounds for the reference and true marginal products, with Section~\ref{late} allowing extension to the whole path.
+
+For the converse use only one mark per label through $c$: take the first zero after $m$ on an old path, and the first one after $m$ on a vacant path, with a null mark when absent. Products, including arbitrary binary paths, project to products. The reference probabilities for non-null marks are $r_i,b_i$ respectively. All the likelihoods needed in \eqref{visible} are functions of these marks. Write $Q'$ for any competing mark product, $p_x,q_x$ for the one-label laws under $Q,Q'$, and put
+\[
+ D_*=\sum_x\sum_j(\sqrt{p_x(j)}-\sqrt{q_x(j)})^2
+\]
+including the null marks. In the old-only problem omit all vacant labels and mixed terms.
+
+If $D_*\to\infty$, the affinity of the products is at most $\exp(-D_*/2)$ by multiplication. Thus some events have $Q'$ probability tending to one and $Q$ probability tending to zero. The true law gives them vanishing probability by uniform integrability and the established approximation. This yields distance tending to one.
+
+Suppose instead $D_*=O(1)$. Suppress every non-null cell with $q_x(i)>2p_x(i)$, under both laws, treating a suppressed mark as null. The sum of suppressed reference masses is $O(1)$ since each costs at least $(\sqrt2-1)^2p_x(i)$ in $D_*$. Under $Q$ the probability of changing any match is $O(kh+n/U)=o(1)$ by a union bound and independence. Thus the statistics $W,B$ computed with the retained matches and the unchanged deterministic centering have the same limits, also under the true law by the likelihood comparison.
+
+Couple the masked products independently by label with maximal agreement. The expected number of differing old labels is $O(\sqrt k)$ by Cauchy--Schwarz applied to the square-root differences. For vacant labels the corresponding bound is $O(\sqrt{nH/U})$: sum the absolute differences on retained non-null cells, which already bound the variation including the new null mass. Their total mass under both laws is $O(nH/U)$ by the cap. Each changed mark can enter a match with another label in either coupled sample with conditional probability $O(kh+n/U)$, conditioning only on that label's coupled values. Hence the probability that the two masked samples differ on any match is at most
+\[
+ O\big((\sqrt k+\sqrt{nH/U})(kh+n/U)\big)=o(1).
+\]
+The test on the masked marks
+\[
+ B=0,\qquad W>\sigma^2/2-\alpha
+\]
+therefore has the same asymptotic probability under $Q'$ as the unmasked test under $Q$. Under the true law its probability is asymptotically the expectation of $Z$ on $\{Z>1\}$, by uniform integrability and continuity at the Gaussian cut. The difference is $\E(Z-1)_+=F(\sigma,\alpha)$. This lower bound applies to any sequence of products by taking subsequences on which $D_*$ is bounded or diverges, including prefixwise minimizers. All arguments hold on sequences of typical prefixes with vanishing conditional reduction errors, proving convergence in probability. Boundedness gives convergence in mean. Compactness of $[0,1]$ gives the assertion for oscillating $\rho_N$. This finishes Theorem~\ref{profile}.
+
+\begin{corollary}[Observation horizon]\label{horizon}
+Let the prediction stop $s_N$ steps beyond $m$, with $hs_N\to t\in[0,\infty]$. In both formulas of Theorem~\ref{profile} replace $\lambda$ throughout by $\lambda(1-e^{-2t})$, interpreting the answer at $t=0$ as zero.
+\end{corollary}
+\begin{proof}
+First take $s_N=\lfloor t/h\rfloor$ for fixed $0<t<\infty$. Use the schedule argument with $H=s_N$, omitting the detachment of late births. All upper estimates used in Lemma~\ref{schedulelemma} remain valid by retaining the growing $T$ as an upper bound in the errors. In \eqref{ri} the three step sums now have respective equivalents
+\[
+ a_t=1-e^{-t},\qquad h b_t,\qquad b_t=(1-e^{-2t})/2 .
+\]
+Thus the Gaussian variance is $2b_t\sigma^2$ and the mixed match mean is $\lambda b_t$. In Section 8.2 the log skip factor tends to $\lambda a_t$ and $|D|/k\to a_t$. The failed schedule contribution has $n_0q_D\to\lambda(a_t-b_t)$ by the same old mark calculation. Subtraction leaves $\lambda b_t$ in the visible log likelihood. The masking proof is unchanged. Finally, optimal error is nondecreasing in the horizon by projection of products, as is the error for the true marginal product. Squeeze between fixed positive horizons and use continuity, with zero and the whole path supplying the two endpoint bounds.
+\end{proof}
+
 \paragraph{Questions.}
-For Steiner triple systems the theorem leaves open the optimal error at a finite positive limit of $\mu^2/m$. The auxiliary variance in Section~\ref{overlap} depends on whether two different arrivals need the same unordered witness pair. It would be useful to decide whether this changes the limiting error. A second question is how the criterion changes if the observer knows the initial isolate set but the other sampled vertices are hidden.
+For general linear triple systems with comparable structural and sampling errors, can one give an equally explicit critical profile? Another question is how the criterion changes if only the initial isolate set is observed and the other sampled vertices are hidden.
 
 \paragraph{Verification.}
-Finite comparisons and computational checks are described in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/linear-paths.md}{verification guide}. The main asymptotic theorem is a paper proof awaiting independent review. OpenAI Codex assisted with proof development, typesetting and verification code.
+Finite comparisons and computational checks are described in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/linear-paths.md}{verification guide}. The asymptotic theorems have paper proofs awaiting independent review. OpenAI Codex assisted with proof development, typesetting and verification code.
 
 \begin{thebibliography}{9}
 \bibitem{CGW} F. R. K. Chung, R. L. Graham and R. M. Wilson,
 \href{https://mathweb.ucsd.edu/~ronspubs/89_05_quasi_graphs.pdf}{Quasi-random graphs}, \emph{Combinatorica} \textbf{9} (1989), 345--362.
 \bibitem{FHQR} D. J. Foster, Y. Han, J. Qian and A. Rakhlin,
 \href{https://papers.neurips.cc/paper_files/paper/2024/file/4b6908c6695009dd84846e273d6c2607-Paper-Conference.pdf}{Online estimation via offline estimation: An information-theoretic framework}, \emph{NeurIPS} (2024), Lemma F.2.
+\bibitem{GL} M. J. Grannell and G. J. Lovegrove, \href{https://grannell.net/Papers/maxpasch.pdf}{Maximizing the number of Pasch configurations in a Steiner triple system}, preprint of the article accepted by the \emph{Bulletin of the Institute of Combinatorics and its Applications} (2013).
 \bibitem{Tian} F. Tian, On partial Steiner $(n,r,\ell)$-system process, \href{https://arxiv.org/abs/2007.12490}{arXiv:2007.12490}.
 \bibitem{clocks} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/clocks/clocks.pdf}{Predicting the disappearance of isolated points in a random grid}. Earlier project draft, Sections 7 and 11--15.
 \end{thebibliography}
