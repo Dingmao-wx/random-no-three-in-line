@@ -717,3 +717,6 @@ name = "PlantCentre"
 
 [[lean_lib]]
 name = "RecoveryProfiles"
+
+[[lean_lib]]
+name = "SpatialCollision"

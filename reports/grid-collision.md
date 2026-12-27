@@ -18,3 +18,24 @@ The [Gaussian scales](grid-window.md) are o(√n (log log n)^(3/4)). The [plant-
 ## Numerical tests
 
 Run `python -B manuscripts/grid/check_collision.py` from the repository root. The recorded output used SciPy 1.15.3. The first test uses an analytic Gaussian projection and an independently evaluated spatial convolution. Its density has unbounded support and serves only to check the inversion and weight. The second integrates the projected trapezoids of a square and its compressed image, with a degree-three exact rule between knots and adaptive integration in slope. The entropy remainder is −log(1−ε)−ε. The square is uniform here, so no stationarity at positive D is used or tested. Numerical tolerances refer to these examples. The variational and asymptotic proofs await independent review.
+
+## Lean scope
+
+[Module](../lean/SpatialCollision.lean) · [11 statements](spatial-collision-statements.txt) · [Axiom lists](spatial-collision-axioms.txt)
+
+The theorem `collision_bound` holds on an arbitrary measure space. Let f be a measurable nonnegative probability density bounded pointwise by 2^j. For each t > 0 choose a nonnegative approximation g at the scale h = 1/(t√D). Assume integrability of the two costs and bounds ∫(√f−√g)² ≤ ADh and ∫g²f ≤ B/h. Then
+
+    ∫ f² ≤ 1 + j (4A + 16B) √D.
+
+The variable `g t` in Lean is the approximation to f at threshold t. In the planar application f is the density relative to ordinary area, g is its Gaussian smoothing, and χ_D = |K| ∫ f². Use a bounded representative of f and choose the least nonnegative integer j with 2^j at least its essential supremum. The resulting logarithmic factor agrees up to constants with (19.2).
+
+* `cubic_gap`, `tangent`, `entropy_cost` and `midpoint_cost` give the scalar identities and entropy inequalities, including zero inputs. `denominator` verifies the exact remainder used in (19.3).
+* `split_cost`, `mass_bound` and `balance` prove the mass estimate on {f > t} and the choice of scale. `dyadic_step` integrates the tail bound by doubling a cutoff from 1. `second_moment` removes the cutoff under the stated bound. This proof replaces the paper's continuous layer integral by dyadic summation.
+
+The translation argument for the minimizer, Fourier inversion, weighted projection estimates, limiting passage and flat-side trace remain paper arguments. The module takes the two integrated smoothing estimates as hypotheses. From `lean/` with the pinned dependencies run
+
+```sh
+lake build SpatialCollision
+lake env lean --trust=0 CheckSpatialCollision.lean
+lake env lean --trust=0 PrintSpatialCollision.lean
+```
