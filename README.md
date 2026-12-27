@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Critical random grid.** [Section 14 of the main draft](manuscripts/grid/grid.pdf#page=66) gives a single quadratic minimization for fractional moments and the best testing risk at every cost ratio. Under uniform planting it separates the recovery transition from the ordinary maximum and locates the small overlap at the spatial second moment times k²/P. The [proof guide and calculator](reports/grid-critical.md) describe the assumptions and the open mixture problem.
+
 **Random transversals.** At mean count one, the [transversal draft](manuscripts/transversals/transversals.pdf) gives a regime with an exponentially small probability of any solution and a Sibuya limit conditional on success. A single sparse row gives a Poisson estimate after conditioning. See the [projection test, window calculator and checks](reports/transversals.md).
 
 **Weighted hypergraph counts.** One [fractional packing](manuscripts/witness-moments/witness-moments.pdf) estimates all fixed positive moments and the log likelihood of a planted edge. The [calculator and proof guide](reports/witness-moments.md) include certificates for approximate solutions. With separate optimization at each order, posterior intersection entropy controls the error. Theorem 6.3 gives sublinear logarithmic error on both sides of the random grid transition, away from the critical point.
@@ -49,7 +51,7 @@ Research drafts for independent review. The collection studies random samples of
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 72 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
-| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 66 | [Source](manuscripts/grid/) |
+| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 72 | [Source](manuscripts/grid/) |
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 13 | [Source](manuscripts/witness-moments/) |
 | [Random transversals and the Sibuya law at the first moment threshold](manuscripts/transversals/transversals.pdf) | 10 | [Source](manuscripts/transversals/) |
 | [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |

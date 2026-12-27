@@ -37,6 +37,13 @@
 We determine the leading constant for the largest subset in general position in a random sample of an $n$ by $n$ grid. With independent retention $1/n$, or with exactly $n$ sampled points, the maximum is asymptotic to $s_*n\sqrt{\log\log n/(2\log n)}$ almost surely. The constant is given by a cubic energy of one-dimensional projections. We characterize the entire limiting family of spatial distributions by energy inequalities on all submeasures. This determines the limit for every continuous weight and gives a common shape for all near-maximizers. Near the first moment root, any two large solutions are almost disjoint or almost identical. Replacing a vanishing fraction of the sample at random makes every old optimum almost disjoint from every new one. We count the resulting classes using congruences on the grid.
 
 For the full grid, when $k^2\log n/n^2$ tends to infinity and is $O(\log\log n)$, our logarithmic count has error at most $k(\log n)^{-1+o(1)}$. At retention $1/n$ we locate the maximum to additive error $o(n/\log n)$ around a spatially corrected first moment root. The correction depends on the squared density of the regularized variational minimizer. We obtain the typical logarithmic count down to this scale by moving a distribution on solutions and charging additional entropy for disjoint collinear triples in the union of two solutions.
+
+In the same critical range we compute the logarithms of the hit
+probability, fractional moments and optimal testing risks. With a
+uniform planted solution, we locate the transition from almost
+complete recovery to vanishing fractional overlap. On the latter
+side the intersection concentrates at the spatial second moment
+times the square of the layer size divided by the sample size.
 \end{abstract}
 
 \section{Introduction}
@@ -161,6 +168,14 @@ the spatial prediction controls the expected shortfall of the
 maximum in both directions. The underlying interpolation identity
 holds for any hereditary family.
 
+Section~\ref{sec:critical} removes the restriction to additive
+tests in the range $|k-k_0|\le k_0 e^{-d+o(d)}$ under the same
+density assumptions as Theorem~\ref{thm:sharp}. It also determines
+the overlap of a uniform plant with a posterior sample on either
+side of a second centre. The recovery question is related to
+\cite{LPRZ}. Our results use the uniform prior on legal grid sets,
+keep the spatial correction and cover fixed sample size as well.
+
 \input{variation}
 \input{entropy}
 \input{scan}
@@ -174,7 +189,11 @@ holds for any hereditary family.
 \input{limits}
 \input{gap}
 \input{sharp}
+\input{critical}
 \section{Questions}
+At the recovery centre in Theorem~\ref{thm:critpost}, what are
+the weights of the two overlap ranges? What is the corresponding
+law when an ordinary sample is conditioned only on a hit?
 Is the unregularized minimizer absolutely continuous with a square-integrable density? Can one obtain convergence of $\chi_D$ and evaluate the limiting correction? Section~\ref{sec:sharp} bypasses the precision requirement in \eqref{cell:target} by using a distribution on solutions. It remains to understand the optimal second moment error and the fluctuations on scales smaller than $B_0/d$.
 
 \section*{Use of AI tools}

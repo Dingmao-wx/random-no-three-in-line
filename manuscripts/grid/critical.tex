@@ -1,0 +1,438 @@
+\section{Critical moments, testing and recovery}\label{sec:critical}
+
+We ask what happens to the full likelihood in the range where
+the spatial correction moves the maximum. Unlike a test using
+only a linear statistic, a test using all the data can check
+whether a solution exists. We also ask how much two solutions
+agree in a sample containing a planted solution. The two questions
+have different answers even on the exponential scale.
+
+Throughout this section assume
+\[
+ d\to\infty,\qquad d\le(1-\delta)\log L,\qquad
+ |k-k_0|\le k_0 e^{-d+o(d)}
+\]
+for fixed $0<\delta<1$. Write $Z=Z_k$, $F=F_p(k)$,
+$B=k^2/P$, $\chi=\chi_{D_k}$ and recall $b=0$ for independent
+sampling and $b=1$ for fixed size. Put
+\begin{equation}\label{crit:par}
+ C=(\chi-b)B,\quad A=F-\chi B/2,\quad
+ G=A+C/2,\quad R_*=A+C .
+\end{equation}
+In particular $G=F-bB/2$ and $\log\mathbb E Z=G+o(B)$.
+Here $C$ is positive and at least a fixed multiple of $B$.
+All four quantities in \eqref{crit:par} are $O(k e^{-d+o(d)})$
+by \eqref{cl:linear}. All errors below are additive on scale $B$,
+even when $C/B$ grows.
+
+\begin{theorem}\label{thm:critical}
+In both sampling models, uniformly for $0\le r\le1$,
+\begin{equation}\label{crit:mom}
+ \log\mathbb E Z^r=\min_{r\le x\le1}\{xA+x^2 C/2\}+o(B).
+\end{equation}
+At zero the moment is the probability of a hit. Uniformly for
+real $l\ge0$,
+\begin{equation}\label{crit:cap}
+ \log\mathbb E\min(Z,e^l)=
+             \min_{0\le x\le1}\{xA+x^2 C/2+(1-x)l\}+o(B).
+\end{equation}
+For $l<0$ the left side equals $l+\log\Pr(Z>0)$ exactly.
+\end{theorem}
+
+In particular,
+\begin{equation}\label{crit:hit}
+ \log\Pr(Z>0)=
+ \begin{cases}
+  0 & A\ge0,\\
+  -A^2/(2C)&-C<A<0,\\
+  G & A\le-C
+ \end{cases}
+ \quad +o(B).
+\end{equation}
+The middle interval has a quadratic cost even on its part where
+the expected number grows. At either integer adjacent to $k_0$,
+in independent sampling the log probability is $-\chi B/8+o(B)$.
+At fixed size it is $-\chi^2B/(8(\chi-1))+o(B)$ if $\chi\ge2$,
+and $-B/2+o(B)$ otherwise. These formulas need no limit of $\chi$.
+
+Let $\mathbb P_1$ again plant a uniform member of $\mathcal F_k$
+by conditioning the original sample law $\mathbb P_0$ to include
+it. Conditional on the observed sample its posterior is uniform on
+the solutions. Let $X_1,X_2$ be independent draws from this posterior.
+One of them can equivalently be the plant.
+
+\begin{theorem}\label{thm:critpost}
+Under $\mathbb P_1$ in both models,
+\[
+                \log Z=(R_*)_++o_{\mathbb P_1}(B).
+\]
+For every fixed $\epsilon>0$, the following hold in probability:
+\begin{align}
+ R_*\ge\epsilon B&\quad\Longrightarrow\quad
+                \frac{|X_1\cap X_2|}{\chi B}\longrightarrow1,
+                                                        \label{crit:diff}\\
+ R_*\le-\epsilon B&\quad\Longrightarrow\quad
+                \frac{d\,|X_1\setminus X_2|}{B}\longrightarrow0 .
+                                                        \label{crit:same}
+\end{align}
+Throughout the stated range, for every fixed $\zeta>0$, with
+probability tending to one either
+$|\,|X_1\cap X_2|/(\chi B)-1\,|\le\zeta$ or
+$|X_1\setminus X_2|\le\zeta B/d$.
+\end{theorem}
+
+The normalized minimum squared error for the indicator vector of
+the plant, with denominator $k$, is $1-\mathbb E_1|X_1\cap X_2|/k$
+by conditional expectation. Thus it tends to one in
+\eqref{crit:diff} and zero in \eqref{crit:same}. The centre $R_*=0$
+is separated from $A=0$ by $C$ in the log count parameter, or
+$(\chi_0-b)B_0/u+o(B_0/d)$ in layer size by \eqref{cl:linear}
+and the continuity estimates preceding it. Here the recovery centre
+is at the larger layer. We do not determine the relative weights
+of the two alternatives at $R_*=o(B)$.
+
+\begin{corollary}\label{cor:unrestricted}
+With no restriction on the test, let $E_{\rm test}$ be the minimum
+sum of the two error probabilities, and $E_{\rm rec}$ the maximum
+probability of identifying the plant exactly. Then
+\begin{equation}\label{crit:risks}
+ \log E_{\rm test}=
+ \begin{cases}
+  -C/8 & G\ge0,\\
+  \log\Pr(Z>0)&G<0
+ \end{cases}
+ +o(B),\qquad
+ E_{\rm rec}=\Pr(Z>0)/\mathbb E Z .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Writing $m_Z=\mathbb E Z$, the likelihood ratio is $Z/m_Z$.
+The optimal sum of errors with false positive cost $c>0$ is
+$\mathbb E\min(Z,cm_Z)/m_Z$ by pointwise minimization.
+At $c=1$ one can replace $\log m_Z$ by $G$ at cost $o(B)$
+since the log capped expectation is 1-Lipschitz in the log cap.
+If $G\ge0$ the minimizer in \eqref{crit:cap} is $1/2$.
+If $G<0$ use integrality. The posterior success probability is
+$1/Z$ under planting, proving the identity.
+\end{proof}
+Thus the spatial test of Theorem~\ref{thm:testing} attains the
+unrestricted exponent on the side $G\ge0$. At $G<0$ the existence
+test attains the unrestricted exponent. In the region
+$G\le-\epsilon B$, it improves the log risk by at least
+$\epsilon B/2+o(B)$ over all additive thresholds, by evaluating
+\eqref{crit:mom} at order zero with trial point $1/2$.
+
+\subsection{An implication of two localized moments}
+
+The calculation giving \eqref{crit:mom} and \eqref{crit:cap} can be
+used with other nonnegative integer counts. For each $x\in[0,1]$
+put $I_x=x^2 C/2$ and $a_x=A+xC$. Suppose a count $Z$ satisfies
+$\log\mathbb E Z^x\le xA+I_x+o(B)$, and for every fixed
+$\eta>0$ and every such $x$ there is $0\le U\le Z$ with
+\begin{equation}\label{crit:two}
+ \log\mathbb E U\ge a_x-I_x-\eta B,\qquad
+ \log\mathbb E U^2\le a_x+(a_x)_+-I_x+\eta B
+\end{equation}
+eventually, uniformly in $x$. Then both formulas follow.
+For the upper bounds use $Z^r\le Z^x$ for $x\ge r$ and
+$\min(Z,e^l)\le Z^x e^{(1-x)l}$. For the lower bounds,
+H\"older and Cauchy--Schwarz give
+\[
+ \mathbb E Z^r\ge\frac{(\mathbb E U)^{2-r}}{(\mathbb E U^2)^{1-r}},
+ \qquad
+ \mathbb E\min(Z,e^l)\ge
+       \frac{(\mathbb E U)^2}{\mathbb E U+e^{-l}\mathbb E U^2}.
+\]
+In the second inequality divide $U^2$ by $\min(U,e^l)$ on
+$\{U>0\}$. The right side increases with its first moment argument.
+The resulting logarithmic lower bounds up to $3\eta B+\log2$ are
+\[
+ a_x-I_x-(1-r)(a_x)_+,\qquad
+ a_x-I_x-(a_x-l)_+ .
+\]
+Choose $x$ at the respective minimum in the theorem. In the first
+formula either $x=r$ and $a_x\ge0$, $x=1$ and $a_x\le0$, or
+$a_x=0$, with $r=1$ immediate. In the second, the corresponding
+alternatives are $x=0$ and $a_x\ge l$, $x=1$ and $a_x\le l$,
+or $a_x=l$. Substitution and then $\eta\downarrow0$ prove the claim.
+
+\subsection{The score of a forced set}
+
+Use $h=w/\bar w$ of Section~\ref{sec:profile}, $q=k/P$ and
+\[
+             Y=q\sum_i(h_i-b)({\bf1}_{i\in R}-p).
+\]
+In this section $R$ is the sample, and $R_*$ denotes the deterministic
+number in \eqref{crit:par}. We use the following estimates with errors
+$O(B e^{-c d})$ for some fixed $c>0$, which may decrease from line to
+line. In particular these errors are $o(B^2/C)$. We have
+$\|h\|_2^2=\chi+O(L^{-1/2+o(1)})$ by the proof following
+\eqref{pr:scan}, using the $O(L^3/n)$ oscillation in \eqref{scan:grid}
+also for the squared norm with a factor $e^{o(d)}$. Call a solution
+regular if
+\begin{equation}\label{crit:regular}
+              \left|k^{-1}\sum_{i\in X}h_i-\chi\right|\le e^{-d/6}.
+\end{equation}
+The exception under the uniform full-grid law has probability
+at most $2\exp(-c k q^{1/2})$ by Lemma~\ref{lem:mesh} with
+$h/\|h\|_\infty$. Here $q=e^{-d+o(d)}$ and $\|h\|_\infty=e^{o(d)}$.
+
+For any forced set $D'$ of $j\le2k$ sites and bounded $t$,
+uniformly for $|t|\le 4$,
+\begin{align}
+ \log\Pr(D'\subseteq R)&=j\log p-bj^2/(2P)+O(B e^{-cd}),\notag\\
+ \log\mathbb E[e^{tY}\mid D'\subseteq R]
+     &=tq\sum_{i\in D'}(h_i-b)+t^2 C/2+O(B e^{-cd}).
+                                                    \label{crit:force}
+\end{align}
+The first line is the falling factorial expansion. For independent
+sampling the second follows by Taylor expansion of each Bernoulli
+factor, with total cubic error $O(Pq^3 e^{o(d)})$. The change in
+the variance term by forcing $j$ points and dropping the $p$ in
+the forced mean costs $O((kpq+kpq^2)e^{o(d)})$.
+
+Here are details for fixed size. The residual sample has size
+$P-j$ on $N-j$ points. Its exponential moment for the sum of
+$tq(h_i-1)$ differs in logarithm from that of sampling with
+replacement by $O(P^2/N)$. Indeed the ratio equals the probability
+of distinct draws with weights proportional to $\exp(tq(h_i-1))$
+divided by that with uniform weights. Both probabilities lie
+between $\prod_{i=0}^{P-j-1}(1-2i/(N-j))$ and one.
+The residual population mean of $h_i-1$ is $O(k e^{o(d)}/N)$
+and its variance is $\chi-1+O(L^{-1/2+o(1)}+k e^{o(d)}/N)$.
+Taylor expansion as above proves \eqref{crit:force}; in particular
+$P^2/N=n^{o(1)}$.
+
+It follows that
+\begin{align}
+ \log\mathbb E e^{tY}&=t^2 C/2+O(B e^{-cd}),\notag\\
+ \log\mathbb E[Z e^{tY}]&=G+(t+t^2/2) C+O(B e^{-cd}).
+                                                    \label{crit:one}
+\end{align}
+Indeed the irregular sets cost at most a factor
+$\exp(B e^{o(d)})$ each relative to a regular set before accounting
+for their exceptional fraction. The count error $kL^{-1+o(1)}$
+is $O(B e^{-cd})$ because of the fixed margin $\delta$.
+Under the probability law proportional to $Z e^{(x-1)Y}$,
+for each fixed $\rho>0$ the band
+\[
+                D_x'=\{|Y-xC|\le\rho B\}
+\]
+has probability tending to one uniformly in $0\le x\le1$.
+Indeed apply exponential Markov in both directions with parameter
+$\min(1,\rho B/C)$ in \eqref{crit:one}. The gain is at least a
+positive constant depending on $\rho$ times $B^2/C$.
+
+\subsection{Pruning before the score restriction}
+
+Choose small fixed $\omega$ as in Section~\ref{sec:sharp}, with
+$12\omega<1$. Keep regular sets satisfying the tests
+\eqref{sharp:tests} used in the pair estimates, and the requirements
+of \eqref{gap:exception} at $r=4\omega$. For the latter take the
+parameter $p_+=p(1+e^{-d/2})$, so $F_{p_+}(k)>0$. In
+Proposition~\ref{prop:gap} one may take $C_0=2$ from the outset
+and decrease $\omega$. Write $d_+=d+O(e^{-d/2})$.
+The exceptional fractions in both deterministic tests tend to zero.
+We will restrict the first solution \emph{before} tilting. A small
+exceptional fraction under uniform sampling need not by itself
+stay small after exponential tilting.
+
+In the realized sample apply \eqref{cl:discard} with
+$h_*=\epsilon_0 B/(40d)$ and $\kappa=1/5$, for an arbitrarily
+small fixed $\epsilon_0>0$. Let $\widetilde Z$ count the solutions
+passing all tests. For all but $o(1)$ of the full-grid solutions
+$X$, conditional on including $X$, this last deletion has probability
+$o(1)$ even after tilting the conditional sample law by $e^{tY}$,
+uniformly for $|t|\le 4$. We give the details.
+
+For a prescribed additional set of $j\le k$ sites, the probability
+of including it under the conditional tilt is at most $p_+^j$.
+For independent sampling this follows by changing each odds ratio
+by a factor at most $\exp(O(q\|h\|_\infty+q))$. At fixed size,
+given any successive required inclusions, the remaining subset
+has weight proportional to a product of site weights. Its largest
+one-site marginal is at most the ratio of largest to smallest
+weight times the average marginal, by swapping any two sites.
+The average is at most $p$ and the ratio is $1+e^{-d+o(d)}$
+or smaller. Multiply the successive bounds.
+
+Consequently one can count witnesses to deletion under independent
+sampling at $p_+$, averaging first over a uniform plant. Indeed
+each witness needs a specified set of extra sites. The average
+union bound is at most the expectation of \eqref{cl:loss}
+at $p_+$ divided by $|\mathcal F_k|p_+^k$, with a size cutoff
+$T=\lceil 2Np_+\rceil$. To be precise, count ordered witnesses
+before imposing the size cutoff. Up to $T$ the proof of
+\eqref{cl:loss} applies to those witnesses with multiplicity.
+For larger samples the count is at most
+$(1+|R|)^{O(1)}(e|R|/k)^{3k}$ times an absolute exponential
+factor $e^{O(k)}$, by choosing two sets of sizes at most $2k$
+and $k$. For $|R|\ge T$ its logarithm is $o(|R|)$ uniformly
+since $P/k=e^{d+o(d)}$. The binomial tail therefore gives total
+cost $e^{-\Omega(P)}$.
+
+By Theorem~\ref{thm:count}, for $k\le i\le 2k$,
+\[
+ \log\mathbb E_{p_+} Z_i
+ \le \log\mathbb E_{p_+} Z_k-(2-o(1))d(i-k)+o(B).
+\]
+Indeed use $F_{p_+}'=F_p'+\log(p_+/p)$ and the derivative
+bound in Lemma~\ref{lem:adjacent}. The common first moment cancels.
+For $j$ extra and $l\le j/5$ omitted sites,
+$\log(k/j)/d\le1+o(1)$ when $j\ge h_*$. Thus the two binomial
+factors in \eqref{cl:loss} give, just as in
+Proposition~\ref{prop:clean}, a log ratio at most
+$-(1/5-o(1))dj+o(B)$. Summation gives $e^{-\Omega_{\epsilon_0}(B)}$.
+The union bound for each $X$ was independent of $t$. Markov's
+inequality proves the claimed simultaneous assertion.
+
+In particular $\mathbb E\widetilde Z/\mathbb E Z\to1$.
+For any regular $X$, conditional on including it and tilting by
+$e^{(x-1)Y}$, the band $D_x'$ has probability $1-o(1)$ by
+\eqref{crit:force} and \eqref{crit:regular}, using the same
+exponential Markov argument as for \eqref{crit:one}.
+Sum only over regular sets satisfying the deterministic tests and
+the simultaneous deletion bound. Removing the tilt inside the
+band yields
+\begin{equation}\label{crit:firstband}
+ \log\mathbb E[\widetilde Z{\bf1}_{D_x'}]
+     \ge G-(1-x)^2 C/2-\rho B-o(B)=a_x-I_x-\rho B-o(B).
+\end{equation}
+
+\subsection{Three intersection ranges}
+
+We bound the expected number of ordered pairs counted by
+$\widetilde Z^2$ in $D_x'$. Set $z=|X_1\cap X_2|$ and $s=k-z$.
+We detail the scope of the deterministic pair bounds from
+Section~\ref{sec:sharp}. The original proof uses one fixed cell
+layer. Here one may partition both solutions by their cell counts,
+at a log cost at most $2J\log(k+1)=o(B)$, and use the same
+deterministic arguments on any two layers. In fact the proof
+from \eqref{sharp:low} through \eqref{sharp:large} only uses
+that each surviving colour extends inside a solution passing
+\eqref{sharp:tests}, and in the large-intersection range that the
+original pair has the required matching. The deletion maximum is
+over partial configurations with their original extensions.
+The bounds on the atoms, the line tests and the entropy chain are
+for any such family. No equality of cell counts between the two
+solutions enters these estimates. Positivity of $A$ was used in
+the sampling argument, not in the two tangents or the matching
+cost. The identities $\log(P/k)-C_D+2=-(2+o(1))d$ and
+$R_{s/k}=o(ds)$ for $s>2h_*$ still hold. Thus we may also apply
+the estimates directly to the combined family. In the middle range
+we take \eqref{gap:pair} at $p_+$ as specified above.
+
+\paragraph{Small intersections.}
+For $z\le k e^{-\omega d}$ the union of a regular pair has forced
+score $q\sum_{i\in X_1\cup X_2}(h_i-b)=2C+O(B e^{-cd})$.
+Apply \eqref{crit:force} with $t=x-2$ on $D_x'$.
+Combining \eqref{sharp:small} with the fixed-size penalty
+$-2bB+o(B)$ gives log contribution at most
+\begin{align}
+ &2F-2bB+z\log(e\chi B/z)-(2-x)^2 C/2
+           +2\rho B+O(z e^{-\nu'd})+o(B) \notag\\
+ &\qquad=2a_x-I_x-\mathcal I(z,\chi B)+2\rho B
+                    +O(z e^{-\nu'd})+o(B), \label{crit:pairsmall}\\
+ &\mathcal I(z,\lambda)=\lambda-z+z\log(z/\lambda).\notag
+\end{align}
+Use continuity at zero. In the first line the falling factorial
+correction acts on $2k-z$ sites. This accounts for the entire
+difference between $\chi B$ and $C$ after completing the square.
+The supremum of $-\mathcal I(z,\chi B)+O(ze^{-\nu'd})$ is
+$o(B)$ since $\chi=e^{o(d)}$. If $|z/(\chi B)-1|>\zeta$ for
+fixed $\zeta>0$, the supremum is at most $-c_\zeta B$.
+This follows by scaling by $\chi B$ and using strict convexity
+and superlinear growth.
+
+\paragraph{Intermediate intersections.}
+If $\min(z,s)\ge k e^{-\omega d}$, use only the inclusion upper
+bound $p^{2k-z}$ in \eqref{gap:pair} at $p_+$. The negative term
+of order $kd e^{-\omega d}$ dominates both $k e^{-2\omega d_+}$
+and $|F_{p_+}(k)|=O(k e^{-d/2})$. Thus this range contributes
+at most $\exp(-c kd e^{-\omega d})$ even without the band.
+
+\paragraph{Large intersections.}
+For $2h_*<s\le k e^{-\omega d}$ the deletion rule and
+Lemma~\ref{lem:pruning} give a matching of at least $s/11$ disjoint
+triples. Use \eqref{sharp:large} and \eqref{crit:force} with
+$t=x-1$. The union has forced score $C+O(B e^{-cd})$ and
+fixed-size penalty $-bB/2+o(B)$. The log contribution is at most
+\begin{equation}\label{crit:pairlarge}
+                 a_x-I_x-c_1ds+\rho B+o(B).
+\end{equation}
+For $s\le2h_*$ restrict first to samples of size at most $2P$.
+Each first solution has at most $\binom ks\binom{\lceil2P\rceil}s$
+partners. Summing costs at most $(3+o(1))d(2h_*)+O(\log k)$ in
+the logarithm. The remaining tail is $e^{-\Omega(P)}$ by the
+same estimate as in the deletion argument. For the first solution
+use \eqref{crit:one} with $t=x-1$ in the band. Thus this last log
+contribution is at most
+\begin{equation}\label{crit:end}
+                a_x-I_x+(\epsilon_0+\rho)B+o(B).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Take $U=\widetilde Z{\bf1}_{D_x'}$.
+Equations \eqref{crit:firstband} and
+\eqref{crit:pairsmall}--\eqref{crit:end} give
+\eqref{crit:two} by taking $\rho,\epsilon_0$ sufficiently small
+for the chosen $\eta$. Summing over the intersection size costs
+only $\log(k+1)=o(B)$. The upper moment hypothesis follows from
+\eqref{eq:quad}. Apply the localized moment argument.
+\end{proof}
+
+\subsection{Posterior pairs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critpost}]
+Under planting the band $D_1'$ has probability $1-o(1)$.
+For any fixed $\beta>0$, use the null moment in \eqref{crit:one}
+at $t=1$ to obtain
+\[
+ \mathbb P_1(D_1',\ \log Z\le R_*-\beta B)
+ \le e^{R_*-\beta B-G+o(B)}\mathbb P_0(Y\ge C-\rho B)
+ \le e^{-(\beta-\rho)B+o(B)} .
+\]
+Also $Z\ge1$ under planting. This gives the required lower bound.
+
+The posterior mass of discarded solutions tends to zero in
+$\mathbb P_1$-mean, since it has mean
+$1-\mathbb E\widetilde Z/\mathbb E Z$. Consequently
+$\widetilde Z\ge Z/2$ with probability tending to one under planting.
+On this event, for $Z\ge\exp((R_*)_++\beta B)$, we have
+$Z\le4\widetilde Z^2\exp(-(R_*)_+-\beta B)$.
+The pair estimates at $x=1$, where $a_1=R_*$ and
+$a_1-I_1=G$, show that
+\[
+ \log\mathbb E[\widetilde Z^2{\bf1}_{D_1'}]
+       \le G+(R_*)_++(2\rho+\epsilon_0)B+o(B).
+\]
+Taking $2\rho+\epsilon_0<\beta$ gives the upper bound for the count.
+
+For any specified class of retained pairs let $N'$ count them.
+On $D_1'$ and $\log Z\ge(R_*)_+-\beta B$, the planted probability
+of drawing such a pair is bounded above, with the event imposed, by
+\[
+       \exp(-G-(R_*)_++\beta B+o(B))\,
+                        \mathbb E[N'{\bf1}_{D_1'}].
+\]
+Indeed the posterior factor $1/Z^2$ cancels one power of $Z$
+from the likelihood. The probability of drawing any discarded
+solution is $o(1)$. By \eqref{crit:pairsmall} all small intersections
+outside the stated $\zeta$-interval have a fixed loss $c_\zeta B$,
+and all small intersections have a loss at least $\epsilon B$
+before band errors if $R_*\le-\epsilon B$.
+The intermediate range is negligible. In the large range with
+$s\ge\zeta B/d$, take $2h_*<\zeta B/d$ and apply
+\eqref{crit:pairlarge}, giving a loss $c_1\zeta B$.
+If $R_*\ge\epsilon B$, the entire large range has loss
+at least $\epsilon B$ before the errors in
+\eqref{crit:pairlarge} and \eqref{crit:end}. Choose
+$\beta,\rho,\epsilon_0$ small compared with the required losses,
+with $\rho<\beta$. This proves all the claims.
+\end{proof}
+
+The two draws here come from the posterior in the planted
+experiment. Conditioning an ordinary sample only on a hit gives
+a different sample law. The probability exponent in
+\eqref{crit:hit} alone does not transfer the posterior conclusions
+to that conditional law.

@@ -1,0 +1,12 @@
+5904 rational saddle, cap, penalty and risk comparisons passed.
+60 exact 3x3 sampling laws passed, including posterior and capped-count identities.
+1792 fixed-size tilted inclusion comparisons passed.
+Illustrative log exponents in units of C. These are not observed rates.
+ A/C       hit     testing   recovery  planted-count
+-1.25  -0.75000  -0.75000   0.00000   0.00000
+-1.00  -0.50000  -0.50000   0.00000   0.00000
+-0.75  -0.28125  -0.28125  -0.03125   0.25000
+-0.50  -0.12500  -0.12500  -0.12500   0.50000
+-0.25  -0.03125  -0.12500  -0.28125   0.75000
+ 0.00   0.00000  -0.12500  -0.50000   1.00000
+ 0.25   0.00000  -0.12500  -0.75000   1.25000
