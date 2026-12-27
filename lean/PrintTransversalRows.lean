@@ -1,0 +1,20 @@
+import TransversalRows
+
+#check TransversalRows.agreement_transfer
+#check TransversalRows.endpoint_product
+#check TransversalRows.agreement_iff
+#check TransversalRows.projection_variance
+#check TransversalRows.mean_count
+#check TransversalRows.square_count
+#check TransversalRows.factorial_split
+#check TransversalRows.average_split
+#check TransversalRows.variance_collisions
+#check TransversalRows.error_eleven
+#check TransversalRows.fibre_mass
+#check TransversalRows.distinct_pairs
+#check TransversalRows.fibre_test
+#check TransversalRows.agreement_indicator
+#check TransversalRows.projection_criterion
+#check TransversalRows.normalized
+#check TransversalRows.row_endpoints
+#check TransversalRows.fixed_rows_iff

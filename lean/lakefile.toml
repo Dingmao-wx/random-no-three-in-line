@@ -693,3 +693,6 @@ name = "SpatialRates"
 
 [[lean_lib]]
 name = "WitnessPacking"
+
+[[lean_lib]]
+name = "TransversalRows"

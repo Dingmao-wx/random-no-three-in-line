@@ -33,3 +33,21 @@ python -B manuscripts/transversals/windows.py
 The first script checks both directions of the projection criterion against direct counting in every nonempty family on three binary rows. It includes rational tests of the one-row estimate and compares the tilt calculator to direct summation. The second reports numerical evaluations of asymptotic expressions. Its final columns are the **expected row sizes** at the two centres and at mean one. They are not observed frequencies or certified error intervals. The calculations do not require generating the full array.
 
 [Potukuchi, FSTTCS 2019](https://doi.org/10.4230/LIPIcs.FSTTCS.2019.25) proves a sharp multiplicative threshold for the full-length polynomial case. [Letac](https://arxiv.org/abs/1808.08704) treats the Sibuya distribution. Neither the existence of a multiplicative threshold for that example nor the distribution itself is claimed as new. Independent assessment of priority and of the proofs is still needed. This model is distinct from the full square-grid no-three-in-line problem.
+
+### Lean 4.19.0 supplement
+
+[Module](../lean/TransversalRows.lean) · [18 statements](transversals-statements.txt) · [Axiom dependencies](transversals-axioms.txt)
+
+* `fixed_rows_iff` proves the two directions of the projection test with integer sizes between one and q, in the normalized ordered-pair formulation. The sum on the right counts pairs of distinct indices, including all their agreement factors. To get the probabilistic statement, multiply by the square of the retention probability of one edge. The evaluation of the two inclusion probabilities for a uniform subset and factorization across independent rows are mathematical inputs, not probability-library results here.
+* `projection_criterion` covers arbitrary nonnegative affine factors. It combines counting within every projection fibre, diagonal removal and expansion over all subsets. Thus testing singleton and full rows already controls all intermediate row sizes. The finite results allow repeated labels for the same transversal.
+* `factorial_split` starts from marginal and joint inclusion moments of the row. `average_split` then averages the identity over outside outcomes. `variance_collisions` and `error_eleven` give (2.2) and the final algebraic inequality used for (2.1). The coupling, Taylor estimate, tilted normal approximation and limit laws remain paper proofs.
+
+From `lean/` with the pinned dependencies available, run
+
+```sh
+lake build TransversalRows
+lake env lean --trust=0 CheckTransversalRows.lean
+lake env lean --trust=0 PrintTransversalRows.lean
+```
+
+For this release the compiler used cached dependencies and two separate output directories with `--trust=0` on the module and both inspection files. The printed statements and dependency lists agreed byte for byte.

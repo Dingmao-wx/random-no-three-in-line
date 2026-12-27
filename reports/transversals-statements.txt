@@ -1,0 +1,83 @@
+TransversalRows.agreement_transfer.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] [DecidableEq ι]
+  (rows : Finset ι) (w : Ω → ℝ) (x : Ω → ι → ℝ) (a u b : ι → ℝ) (D : ℝ) (hu : ∀ (i : ι), 0 ≤ u i)
+  (hb : ∀ (i : ι), 0 ≤ b i) (h : ∀ s ⊆ rows, ∑ ω, w ω * ∏ i ∈ s, x ω i ≤ D * ∏ i ∈ s, a i) :
+  ∑ ω, w ω * ∏ i ∈ rows, (u i * x ω i + b i) ≤ D * ∏ i ∈ rows, (u i * a i + b i)
+TransversalRows.endpoint_product.{u_1} {ι : Type u_1} [DecidableEq ι] (rows s : Finset ι) (hs : s ⊆ rows) (x : ι → ℝ) :
+  ∏ i ∈ rows, ((if i ∈ s then 1 else 0) * x i + if i ∈ s then 0 else 1) = ∏ i ∈ s, x i
+TransversalRows.agreement_iff.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] [DecidableEq ι] (rows : Finset ι)
+  (w : Ω → ℝ) (x : Ω → ι → ℝ) (a : ι → ℝ) (D : ℝ) :
+  (∀ s ⊆ rows, ∑ ω, w ω * ∏ i ∈ s, x ω i ≤ D * ∏ i ∈ s, a i) ↔
+    ∀ (u b : ι → ℝ),
+      (∀ (i : ι), 0 ≤ u i) →
+        (∀ (i : ι), 0 ≤ b i) → ∑ ω, w ω * ∏ i ∈ rows, (u i * x ω i + b i) ≤ D * ∏ i ∈ rows, (u i * a i + b i)
+TransversalRows.projection_variance.{u_2} {Ω : Type u_2} [Fintype Ω] (n m δ : ℝ) (h : Ω → ℝ) (hm : m ≠ 0)
+  (hcard : ↑(Fintype.card Ω) = m) (hs : ∑ v, h v = n) :
+  ∑ v, (h v - n / m) ^ 2 ≤ n + δ * n ^ 2 / m ↔ ∑ v, h v * (h v - 1) ≤ (1 + δ) * n ^ 2 / m
+TransversalRows.mean_count.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] [Fintype ι] (p : Ω → ℝ) (n : ι → ℝ)
+  (x : Ω → ι → ℝ) (r : ℝ) (hm : ∀ (i : ι), ∑ ω, p ω * x ω i = r) : ∑ ω, p ω * TransversalRows.count n x ω = r * ∑ i, n i
+TransversalRows.square_count.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] [Fintype ι] [DecidableEq ι]
+  (p : Ω → ℝ) (n : ι → ℝ) (x : Ω → ι → ℝ) (r b : ℝ)
+  (hp : ∀ (i j : ι), ∑ ω, p ω * (x ω i * x ω j) = b + if i = j then r - b else 0) :
+  ∑ ω, p ω * TransversalRows.count n x ω ^ 2 = b * (∑ i, n i) ^ 2 + (r - b) * ∑ i, n i ^ 2
+TransversalRows.factorial_split.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] [Fintype ι] [DecidableEq ι]
+  (p : Ω → ℝ) (n : ι → ℝ) (x : Ω → ι → ℝ) (r b : ℝ) (hm : ∀ (i : ι), ∑ ω, p ω * x ω i = r)
+  (hp : ∀ (i j : ι), ∑ ω, p ω * (x ω i * x ω j) = b + if i = j then r - b else 0) :
+  ∑ ω, p ω * (TransversalRows.count n x ω * (TransversalRows.count n x ω - 1)) =
+    b * ((∑ i, n i) * (∑ i, n i - 1)) + (r - b) * ∑ i, n i * (n i - 1)
+TransversalRows.average_split.{u_2} {Ω : Type u_2} [Fintype Ω] (p N C F : Ω → ℝ) (r γ M V : ℝ)
+  (hm : ∑ ω, p ω * (r * N ω) = M) (hs : ∑ ω, p ω * (r * N ω) ^ 2 = M ^ 2 + V)
+  (hf : ∀ (ω : Ω), F ω = r ^ 2 * (1 - γ) * (N ω * (N ω - 1)) + (r - r ^ 2 * (1 - γ)) * C ω) :
+  ∑ ω, p ω * F ω = (1 - γ) * (M ^ 2 + V - r * M) + (r - r ^ 2 * (1 - γ)) * ∑ ω, p ω * C ω
+TransversalRows.variance_collisions (M V C r γ e δ : ℝ) (hm : 0 ≤ M) (hv : 0 ≤ V) (hc : 0 ≤ C) (hr : 0 ≤ r)
+  (hr' : r ≤ 1 / 2) (hg : 0 ≤ γ) (hge : γ ≤ e) (he : e ≤ 1 / 2)
+  (h : (1 - γ) * (M ^ 2 + V - r * M) + (r - r ^ 2 * (1 - γ)) * C ≤ (1 + δ) * M ^ 2) :
+  V + r * C ≤ 2 * (r * M + (δ + e) * M ^ 2)
+TransversalRows.error_eleven (M V C r γ e δ : ℝ) (hm : 0 ≤ M) (hv : 0 ≤ V) (hc : 0 ≤ C) (hr : 0 ≤ r) (hr' : r ≤ 1 / 2)
+  (hg : 0 ≤ γ) (hge : γ ≤ e) (he : e ≤ 1 / 2) (hd : 0 ≤ δ)
+  (h : (1 - γ) * (M ^ 2 + V - r * M) + (r - r ^ 2 * (1 - γ)) * C ≤ (1 + δ) * M ^ 2) :
+  r * C + V + r * M + 4 * e * (M ^ 2 + V) ≤ 11 * (r * M + (δ + e) * M ^ 2)
+TransversalRows.fibre_mass.{u_2, u_3} {Ω : Type u_2} [Fintype Ω] {κ : Type u_3} [Fintype κ] [DecidableEq κ]
+  (f : Ω → κ) : ∑ v, TransversalRows.multiplicity f v = ↑(Fintype.card Ω)
+TransversalRows.distinct_pairs.{u_2, u_3} {Ω : Type u_2} [Fintype Ω] {κ : Type u_3} [Fintype κ] [DecidableEq κ]
+  [DecidableEq Ω] (f : Ω → κ) :
+  (∑ i, ∑ j, (if i = j then 0 else 1) * if f i = f j then 1 else 0) =
+    ∑ v, TransversalRows.multiplicity f v * (TransversalRows.multiplicity f v - 1)
+TransversalRows.fibre_test.{u_2, u_3} {Ω : Type u_2} [Fintype Ω] {κ : Type u_3} [Fintype κ] [DecidableEq κ]
+  [DecidableEq Ω] (f : Ω → κ) (m n δ : ℝ) (hm : m ≠ 0) (hk : ↑(Fintype.card κ) = m) (hn : ↑(Fintype.card Ω) = n) :
+  ∑ v, (TransversalRows.multiplicity f v - n / m) ^ 2 ≤ n + δ * n ^ 2 / m ↔
+    (∑ i, ∑ j, (if i = j then 0 else 1) * if f i = f j then 1 else 0) ≤ (1 + δ) * n ^ 2 / m
+TransversalRows.agreement_indicator.{u_1, u_2, u_3} {ι : Type u_1} {Ω : Type u_2} {κ : Type u_3} [DecidableEq κ]
+  (x : Ω → ι → κ) (s : Finset ι) (i j : Ω) :
+  (∏ a ∈ s, if x i a = x j a then 1 else 0) =
+    if TransversalRows.project x s i = TransversalRows.project x s j then 1 else 0
+TransversalRows.projection_criterion.{u_1, u_2, u_3} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {κ : Type u_3}
+  [Fintype κ] [DecidableEq κ] [DecidableEq ι] [DecidableEq Ω] (rows : Finset ι) (x : Ω → ι → κ) (q n δ : ℝ) (hq : q ≠ 0)
+  (hk : ↑(Fintype.card κ) = q) (hn : ↑(Fintype.card Ω) = n) :
+  (∀ s ⊆ rows,
+      ∑ v, (TransversalRows.multiplicity (TransversalRows.project x s) v - n / q ^ s.card) ^ 2 ≤
+        n + δ * n ^ 2 / q ^ s.card) ↔
+    ∀ (u b : ι → ℝ),
+      (∀ (a : ι), 0 ≤ u a) →
+        (∀ (a : ι), 0 ≤ b a) →
+          ∑ ij, (if ij.1 = ij.2 then 0 else 1) * ∏ a ∈ rows, ((u a * if x ij.1 a = x ij.2 a then 1 else 0) + b a) ≤
+            (1 + δ) * n ^ 2 * ∏ a ∈ rows, (u a * q⁻¹ + b a)
+TransversalRows.normalized (q l : ℝ) (hq : 1 < q) (hl : 1 ≤ l) :
+  TransversalRows.sameBonus q l * q⁻¹ + TransversalRows.base q l = 1
+TransversalRows.row_endpoints (Q : ℕ) (hq : 1 < ↑Q) (P : Prop) [Decidable P] (y : ℝ) :
+  TransversalRows.sameBonus ↑Q ↑(if P then 1 else Q) * y + TransversalRows.base ↑Q ↑(if P then 1 else Q) =
+    if P then ↑Q * y else 1
+TransversalRows.fixed_rows_iff.{u_1, u_2, u_3} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {κ : Type u_3} [Fintype κ]
+  [DecidableEq κ] [DecidableEq ι] [DecidableEq Ω] (rows : Finset ι) (x : Ω → ι → κ) (Q : ℕ) (n δ : ℝ) (hq : 1 < ↑Q)
+  (hk : Fintype.card κ = Q) (hn : ↑(Fintype.card Ω) = n) :
+  (∀ s ⊆ rows,
+      ∑ v, (TransversalRows.multiplicity (TransversalRows.project x s) v - n / ↑Q ^ s.card) ^ 2 ≤
+        n + δ * n ^ 2 / ↑Q ^ s.card) ↔
+    ∀ (l : ι → ℕ),
+      (∀ (a : ι), 1 ≤ l a) →
+        (∀ (a : ι), l a ≤ Q) →
+          ∑ ij,
+              (if ij.1 = ij.2 then 0 else 1) *
+                ∏ a ∈ rows,
+                  ((TransversalRows.sameBonus ↑Q ↑(l a) * if x ij.1 a = x ij.2 a then 1 else 0) +
+                    TransversalRows.base ↑Q ↑(l a)) ≤
+            (1 + δ) * n ^ 2
