@@ -52,6 +52,9 @@ quantile lower bounds on the widths in both sampling models.
 Both mean recovery curves admit uniform Gaussian mixture
 approximations with the same mixing law. Equality for one pair
 of levels in either model forces Gaussian profiles in both.
+The shift can be chosen as a function of the plant alone. This
+gives a criterion for equality using two independent noise samples
+with the same plant.
 \end{abstract}
 
 \section{Introduction}
@@ -201,7 +204,9 @@ keep the spatial correction and cover fixed sample size as well.
 \input{decision}
 \input{window}
 \input{mixture}
+\input{plantcentre}
 \section{Questions}
+Does the two-observation probability in \eqref{pc:replica} tend to $1/4$?
 Does the mixing law in Theorem~\ref{thm:gridmix} concentrate on
 scale $o(W_1)$? What are the sharp widths
 the limiting profiles about a specified finer centring?

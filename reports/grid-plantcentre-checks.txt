@@ -1,0 +1,4 @@
+15 priors with fixed-size and independent noise.
+731 1818 1345 1764 1764 (observations, deletion costs, forced rows, plant trials, variance bounds).
+Score conversion and two-observation identities passed in exact rational arithmetic.
+Log costs, reverse drift, second moments and conditional variance bounds passed using 65 digits and tolerance 1e-49.

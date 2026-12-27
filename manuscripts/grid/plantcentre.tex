@@ -1,0 +1,425 @@
+\section{Recovery conditional on the hidden set}\label{sec:plantcentre}
+
+We can choose the shift in Section~\ref{sec:mix} as a function of
+the plant alone. The proof compares log solution counts at two
+noise levels using the same random numbers. At one end of a
+transition the count barely changes upon deletion. At the other
+end its logarithmic changes are close in mean square to the
+coefficients of a spatial test.
+
+Keep the grid sequence of Theorem~\ref{thm:gridmix}. In total
+sample units write $y=k+(N-k)p$ in independent noise and $y=T$
+at fixed size. Set $W_b=\sqrt{n(\chi-b)}$ as before. It is
+convenient to use the following versions of the scores:
+\begin{align}
+ U_0&=\frac{\sum_{i\notin X}h_i({\bf1}_{i\in S}-p)}{W_0},
+ &U_1&=\frac{\sum_{i\in S\setminus X}(h_i-1)}{W_1}.   \label{pc:scores}
+\end{align}
+For $y\sim n$ their normal approximations are uniform conditional on
+the plant, by the proof in Section~\ref{sec:window}. Let
+$I_n=[P_1^*-k/3,P_1^*+k/3]$.
+
+\begin{theorem}\label{thm:plantcentre}
+There is a deterministic real function $C_n(X)$ of the hidden set,
+the same in both models, such that uniformly for $y\in I_n$,
+\begin{align}
+ \Pr\{H(S)\ne{\bf1}_{\{y+W_b U_b\le C_n(X)\}}\}&=o(1),\label{pc:decision}\\
+ \mathbb E\left|\Pr(H(S)=1\mid X)
+            -\Phi((C_n(X)-y)/W_b)\right|&=o(1).       \label{pc:curve}
+\end{align}
+One may take $D_n=C_n(X)$ in Theorem~\ref{thm:gridmix}.
+
+At the half-height crossing in either model, take two observations
+$S,S'$ with the same uniform plant and conditionally independent
+noise. The equivalent conclusions of Theorem~\ref{thm:gridmix}
+hold if and only if
+\begin{equation}\label{pc:replica}
+                  \Pr\{H(S)=H(S')=1\}\longrightarrow1/4 .
+\end{equation}
+It suffices to verify this in one model.
+\end{theorem}
+
+The uniformity is a supremum of error probabilities at deterministic
+levels. The theorem makes no assertion about the worst plant or a
+simultaneous decision at every level. The scores and the centre
+involve $X$. The criterion \eqref{pc:replica} compares two
+independent noise samples with one plant. Two posterior draws
+inside a single observation do not implement this test.
+
+\subsection{A criterion using logarithmic deletion costs}
+
+We first give a result for an arbitrary prior $\pi$ on $k$-sets
+of $N=n^2$ sites, with $k=o(n)$. Use independent noise and let
+\[
+ F(S)=\log\sum_{X'\subseteq S}\pi(X'),\qquad
+ L_i(S)=F(S)-F(S\setminus\{i\})=-\log(1-\mu_i(S))
+ \quad(i\in S\setminus X).
+\]
+The true plant ensures that the displayed costs are finite.
+Let $w_i$ be deterministic weights, $\Lambda\to\infty$ and
+$W=n\Lambda/k=o(n)$, with
+\begin{equation}\label{pc:norm}
+ \frac{\sum_i w_i^2}{n\Lambda^2}\to1,\qquad
+ \max_i |w_i|=o(\Lambda),\qquad
+ \sup_{|X|=k}\frac{\sum_{i\in X} w_i^2}{n\Lambda^2}=o(1).
+\end{equation}
+On an interval $I$ with $y\sim n$ uniformly, assume for every
+fixed $R>0$ and all $y$ at distance at most $RW$ from $I$,
+uniformly,
+\begin{align}
+ \mathbb E[Q(1-Q)]&=o(1),\notag\\
+ \mathbb E\sum_{i\in S\setminus X}
+       (L_i-(1-H)w_i)^2&=o(\Lambda^2).                 \label{pc:alignment}
+\end{align}
+The first condition makes the decision approximately decreasing
+along nested samples. The second controls fluctuation on each
+side of the transition.
+
+\begin{proposition}\label{prop:plantcentre}
+Under these conditions put
+$U=\Lambda^{-1}\sum_{i\notin X}w_i({\bf1}_{i\in S}-p)$.
+If the endpoint probabilities of $H=1$ tend respectively to
+one and zero, there is a function $C(X)$ satisfying
+\eqref{pc:decision} and \eqref{pc:curve} on $I$ with $U,W$ in
+place of $U_b,W_b$.
+\end{proposition}
+
+\begin{proof}
+Fix any $y\in I$ and take $y_x=y+xW$ for bounded real $x$.
+Use independent uniforms on $[0,1]$ on the complement of $X$,
+including a site when its uniform is at most
+$p_x=(y_x-k)/(N-k)$. Write $S_x,H_x,U_x$ for the resulting
+objects, with subscripts now denoting displacements.
+Uniformly conditional on $X$, $U_0$ has a standard normal limit
+by \eqref{pc:norm} and the bounded-summand central limit theorem.
+Also $U_x-U_0=o_{L^2}(1)$ since $W=o(n)$.
+
+\par\smallskip\noindent\textit{A sandwich along nested samples.}
+For fixed $a<b$ put $D_{ab}=(F(S_b)-F(S_a))/\Lambda$. Then
+\begin{equation}\label{pc:sandwich}
+ (b-a)(1-H_a)-o_{L^1}(1)\ \le D_{ab}
+             \le (b-a)(1-H_b)+o_{L^1}(1).
+\end{equation}
+Here and below such inequalities bound the expected positive
+parts of violations. Sweep $p$ backwards from $p_b$
+to $p_a$. At any current rate $v$, the larger samples already
+observed give no extra information about $X$ given the current
+sample. Indeed future additions in the forward process are
+independent of $X$ given the current sample. In a backwards
+step of length $dv$, each noise site is removed with probability
+$dv/v$. The rate of removing site $i$ is thus $(1-\mu_i)/v$.
+The conditional log loss rate is $k(1-A)/v$, and its conditional
+second moment rate is at most $k/v$ since
+$(1-\mu_i)\log^2(1-\mu_i)\le\mu_i^2$.
+Consequently
+\begin{equation}\label{pc:drift}
+ \mathbb E\left(D_{ab}-
+  \frac{k}{\Lambda}\int_{p_a}^{p_b}(1-A(S(v)))\frac{dv}{v}\right)^2
+ \le \frac{k}{\Lambda^2}\log(p_b/p_a)=o(1).
+\end{equation}
+For clarity, at fixed $n$ one may partition the rate interval
+and subtract each step's conditional mean. These differences
+are orthogonal. Multiple removals have probability $O_n(dv^2)$
+and the log masses on possible observations are bounded at fixed
+$n$. Let the mesh tend to zero first. The drift sums converge
+in mean square by boundedness and the finite number of jumps.
+This proves \eqref{pc:drift}.
+
+The integral has total weight $b-a+o(1)$.
+By Lemma~\ref{lem:logloss}, $A$ can be replaced by $H$ there
+in $L^1$, uniformly under \eqref{pc:alignment}. For each
+$a\le x\le b$ the probability of either $H_a<H_x$ or
+$H_x<H_b$ is $o(1)$ uniformly, by the argument of
+\eqref{mix:reverse} in the independent coupling. Integration
+proves \eqref{pc:sandwich}.
+
+\par\smallskip\noindent\textit{Variance over the noise alone.}
+Fix $R>0$, put $D=D_{-R,R}$ and write $U=U_0$.
+For any plant event $E$, uniformly in $E$,
+\begin{align}
+ \mathbb E\,\mathrm{Var}(D\mid X)&\le C+o(1),\notag\\
+ \mathbb E[{\bf1}_E\,\mathrm{Var}(D-U\mid X)]
+ &\le C\{\Pr(E,H_{-R}=0)+\Pr(E,H_R=1)\}+o(1).       \label{pc:variance}
+\end{align}
+Here $C$ is absolute and errors are for fixed $R$.
+Indeed, at an endpoint $x$ compare $F(S_x)/\Lambda$ to $c U_x$,
+where $c=0$ or $1$. Conditional on $X$, tensorization of variance
+over the independent site indicators bounds the variance of
+their difference by
+\[
+ \Lambda^{-2}\mathbb E\left[\sum_{i\in S_x\setminus X}
+             (L_i(S_x)-c w_i)^2\,\middle|\,X\right].
+\]
+A one-site conditional variance is $p_x(1-p_x)$ times the
+squared change. Including the site in the sum supplies $p_x$.
+Tensorization follows by exposing independent variables in order
+and applying conditional Jensen to each martingale difference.
+Also $\Lambda^{-2}\sum_{i\in S_x\setminus X}w_i^2\to1$ in $L^2$
+by \eqref{pc:norm}, since its conditional variance is bounded by
+$(1+o(1))\max_i w_i^2/\Lambda^2$.
+After restriction to $E$ and averaging, the variance bound
+is at most $2\Pr(E,1-H_x\ne c)+o(1)$ by \eqref{pc:alignment}.
+Use $c=0$ at both ends for the first assertion, and $c=0,1$
+respectively at $-R,R$ for the second, replacing $U_R$ by $U$.
+
+\par\smallskip\noindent\textit{Local thresholds for individual plants.}
+Fix $K>0$, $0<\eta<1/2$ and $R>2K+1$. Write
+$r_x(X)=\Pr(H_x=1\mid X)$ and let
+$E=\{r_{-K}(X)\ge\eta,\ 1-r_K(X)\ge\eta\}$.
+We claim
+\begin{equation}\label{pc:ends}
+ \Pr(E,H_{-R}=0)+\Pr(E,H_R=1)
+       \le O(1/(\eta R^2))+o(1).
+\end{equation}
+For $H_{-R}=0$, \eqref{pc:sandwich} gives $D\ge 2R$
+up to an $L^1$ error. For $H_{-K}=1$, split $D$ at $-K$.
+The first increment is negligible and the second is at most
+$R+K$ up to the same type of error. Take two independent noise
+trajectories conditional on $X$. On $E$ the second has probability
+at least $\eta$ of the latter event. The expected squared difference
+of the two copies of $D$ is $2\mathbb E\,\mathrm{Var}(D\mid X)$.
+Use Markov's inequality with gap $(R-K)/2$ and discard violations
+larger than half the gap, of probability $o(1)$.
+Compare $H_R=1$ with $H_K=0$ in the same way, with bounds
+$D\le0$ and $D\ge R-K$ up to errors. This proves \eqref{pc:ends}.
+
+On $E$ use $d(X)=R-\mathbb E[D\mid X]$.
+For $|x|\le K$, splitting at $x$ gives
+\[
+ H_x=1\ \Longrightarrow\ D\le R-x+o_{L^1}(1),\qquad
+ H_x=0\ \Longrightarrow\ D\ge R-x-o_{L^1}(1).
+\]
+By \eqref{pc:variance}--\eqref{pc:ends},
+$\mathbb E[{\bf1}_E(D-\mathbb E[D\mid X]-U)^2]
+ \le O(1/(\eta R^2))+o(1)$.
+Conditional normality gives
+$\Pr(|U+x-d(X)|\le v)\le 2v/\sqrt{2\pi}+o(1)$ for fixed $v>0$.
+Off $E$ take $d=-\infty$ if $r_{-K}<\eta$ and $+\infty$
+otherwise. The nested comparison bounds this part of the error
+by $2\eta+o(1)$. Thus for any fixed finite list of displacements
+in $[-K,K]$, even varying with $n$, the decision at each agrees
+with $\mathbf1_{\{U+x\le d(X)\}}$ except with probability at most
+\[
+ O\left(\eta+v+\frac1{\eta R^2v^2}\right)+o(1).
+\]
+The sandwich estimates are uniform on bounded intervals by
+\eqref{pc:drift}. Let $R$ tend to infinity first and then
+$v,\eta$ to zero. By a diagonal choice the errors tend to zero.
+Writing $F_t(a)=\Phi(\Phi^{-1}(a)-t)$ with continuous endpoint
+values gives
+\begin{equation}\label{pc:link}
+ \mathbb E|r_x-F_x(r_0)|=o(1),\qquad
+ \Pr\{H_0\ne\mathbf1_{\{\Phi(U)\le r_0(X)\}}\}=o(1).
+\end{equation}
+Indeed $r_x$ differs from $\Phi(d(X)-x)$ by $o(1)$ in mean,
+and $F_x$ is uniformly continuous jointly for bounded $x$.
+For the second assertion compare the nested threshold events
+given $X$ using the uniform conditional normal approximation.
+
+\par\smallskip\noindent\textit{Choosing one centre across the interval.}
+Write $r(y,X)$ for the conditional recovery probability.
+For any fixed number of levels $y_1<\cdots<y_j$ in $I$,
+possibly depending on $n$,
+\begin{equation}\label{pc:fit}
+ \mathbb E\inf_{c\in\mathbb R}\max_i
+ |r(y_i,X)-\Phi((c-y_i)/W)|=o(1).
+\end{equation}
+Pass to a subsequence with all normalized gaps convergent in
+$[0,\infty]$. For a finite limiting gap $t$ the later probability
+differs from $F_t$ of the earlier by $o(1)$ in mean.
+For a divergent gap the expected product of the later probability
+and one minus the earlier tends to zero. Indeed insert a level
+$A W$ above the earlier one, use the nested comparison and
+\eqref{pc:link}, and let $A\to\infty$.
+Here $\sup_{0\le a\le1}(1-a)F_A(a)\to0$ by splitting near one.
+
+Group consecutive levels whose normalized gaps stay bounded.
+If \eqref{pc:fit} failed, one could select plants with the
+infimum bounded away from zero and the finitely many preceding
+relation errors tending to zero, by Markov's inequality and
+boundedness. Take a further subsequence on which all their
+probabilities converge. At most one group can have an interior
+limit, with all earlier groups at one and all later groups at
+zero. In that group choose $c$ by inverting at one interior level.
+All its limits then match by the finite-gap relations. If no
+group is interior, place $c$ midway across the diverging gap
+between ones and zeros, or beyond either end by a diverging
+multiple of $W$ if all limits agree. This proves \eqref{pc:fit}.
+
+Finally take a finite mesh of levels including the endpoints,
+with successive drops of the continuous nonincreasing mean $u$
+at most $\epsilon$. This requires $O(1/\epsilon)$ points.
+Choose a near minimizer in \eqref{pc:fit} for each plant.
+Between adjacent levels the conditional probability is bracketed
+by its endpoint values up to $o(1)$ in expected positive parts,
+uniformly by the nested comparison. Their mean difference is
+at most $\epsilon+o(1)$ since $\mathbb E|H-Q|=o(1)$.
+The fitted curve is decreasing. Thus the worst mean absolute
+error is $O(\epsilon)+o(1)$. Let $\epsilon$ decrease slowly to zero.
+This gives \eqref{pc:curve}, and \eqref{pc:link} together with
+conditional normality gives \eqref{pc:decision}.
+\end{proof}
+
+\subsection{Verifying the squared deletion estimate on the grid}
+
+Work first under independent noise with
+$|y-P_1^*|\le k/2$. By Section~\ref{sec:decision},
+$P=Np=y-k+o(k)$ and $P_1^*-P_0^*\sim k$. Hence the critical
+estimates apply. Set
+\[
+ \Lambda=k\sqrt{\chi/n},\qquad w_i=(k/n)h_i,\qquad W=W_0 .
+\]
+We have $\Lambda^2\sim\chi B$, $W=o(k)$ and \eqref{pc:norm}
+by $\|h\|_\infty=e^{o(d)}$, $\|h\|_2^2=\chi+o(1)$.
+Only the second part of \eqref{pc:alignment} remains.
+
+\begin{lemma}\label{lem:pcclose}
+Let $z$ be the size of a posterior intersection. For every fixed
+$\epsilon>0$, except with probability $\exp(-n^{c})$ or less
+for some $c>0$, either $z\le(1+\epsilon)\chi B$ or
+$k-z\le B/d^4$.
+\end{lemma}
+\begin{proof}
+For $z\le k e^{-\omega d}$ the exponential exception follows
+from the fixed-margin estimates of Theorem~\ref{thm:critpost}
+as detailed in the proof of Corollary~\ref{cor:decwidth}.
+The same theorem disposes of the intermediate range.
+For the remaining range we only need to strengthen the estimate
+on close pairs. We can omit the band and use $Z\ge1$ under
+planting. For any class of retained ordered pairs its posterior
+probability averaged under planting is bounded by its null
+expected count divided by $\mathbb E_0 Z$.
+
+Here are the details allowing a smaller cutoff in the pruning
+and matching argument. Use $h_*=B/(40d^5)$ in the deletion
+test of Section~\ref{sec:critical}. For added sets of size
+$j\ge h_*$ we still have $\log(k/j)\le d+o(d)$.
+The error in the comparison of expected counts at $p_+$
+is $O(kL^{-1+o(1)})=o(dh_*)$ by Theorem~\ref{thm:count},
+since $d=(\log L)/2+o(1)$. Thus the same union bound, now
+without a tilt, costs $\exp(-\Omega(dh_*))$ in probability.
+Discarded deterministic tests have the exponential bounds
+listed in Corollary~\ref{cor:decwidth}. These costs apply to
+each draw by the posterior marginal identity.
+
+For $s=k-z\ge B/d^4$ in the close range, we have $s>2h_*$
+and hence the disjoint matching used in \eqref{sharp:large}.
+The bound remains uniform here. In \eqref{sharp:prelarge}
+the error $R_{s/k}=s e^{-\nu'd}+kL^{-1+3\tau}$ is $o(ds)$,
+taking $\tau<1/12$ as well as the earlier restrictions.
+Also $\log(k/s)\le d+o(d)$. In the contradiction argument
+for \eqref{sharp:large} these estimates again force
+$\log(k/s)\sim d$, so the early-step and pair-load estimates
+there, which use $s/k=e^{-d+o(d)}$ in this case, are unchanged.
+As in Section~\ref{sec:critical} one uses the combined family
+of deterministic pairs having the matching, dropping the
+sample-dependent tests once the matching is known.
+Thus the null expected count for this $s$ is at most
+$\exp(F-c_1ds)$. Since $\log\mathbb E_0 Z=F+O(kL^{-1+o(1)})$
+for independent noise, division and summation give
+$\exp(-\Omega(B/d^3))$. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:pcalign}
+The grid satisfies \eqref{pc:alignment} with the weights above.
+\end{lemma}
+\begin{proof}
+The conditional variance of $z/k$ is at most
+$D(S)+2\sqrt{Q(1-Q)D(S)}$ by the covariance expansion in
+Lemma~\ref{lem:decision}, where $D(S)$ is the deletion quantity
+of that lemma. Its expectation is $n^{-1/4+o(1)}$ or smaller
+by \eqref{dec:bern}. Consequently the probability that the
+two alternatives of Lemma~\ref{lem:pcclose} disagree with
+$H$ is at most $n^{-1/4+o(1)}$, since a mismatch requires
+$|z/k-Q|>1/3$ eventually. Using $\mathbb E[z\mid S]=kQ$
+and then letting $\epsilon$ decrease gives
+\begin{align}
+ \mathbb E[H k(1-Q)]&\le B/d^4+O(k n^{-1/4+o(1)}), \notag\\
+ \mathbb E[(1-H) kQ]&\le\Lambda^2\Pr(H=0)+o(\Lambda^2).
+                                                        \label{pc:two}
+\end{align}
+
+On the high side, averaging over the planted set given $S$
+turns the sum of squared costs into
+$\sum_{i\in S} q_i\log^2 q_i$ with $q_i=1-\mu_i$.
+For $q_i<e^{-5d}$ each term is at most $25d^2 e^{-5d}$.
+Elsewhere it is bounded by $O(d^2)\mu_i q_i$, by splitting at
+$q_i=1/2$. Now $\mathbb E|S|\sim n$ and
+$\sum_i\mu_i q_i=k(1-Q)$, so the first bound in
+\eqref{pc:two} gives $o(\Lambda^2)$.
+
+On the low side we have
+\begin{equation}\label{pc:project}
+ \mathbb E\left[(1-H)\sum_{i\in S}(\mu_i-w_i)^2\right]=o(\Lambda^2).
+\end{equation}
+Indeed the three terms in the expansion are controlled as
+follows. The first uses the second bound in \eqref{pc:two}.
+The cross product $\sum_i\mu_i w_i$ is the conditional mean
+of $\sum_{i\in X}w_i$, which is $\Lambda^2+o_{L^1}(\Lambda^2)$
+by \eqref{crit:regular}. The last term $\sum_{i\in S}w_i^2$
+is $\Lambda^2+o_{L^1}(\Lambda^2)$ by \eqref{pc:norm} and the
+noise variance estimate in the preceding proof. This gives
+\eqref{pc:project}. For $0\le a\le1$,
+\[
+ (1-a)(-\log(1-a)-a)^2\le C a^4
+\]
+by Taylor expansion at zero and continuity at one.
+On the low side the expected sum of $\mu_i^4$ is $o(\Lambda^2)$
+by \eqref{pc:project}, $|\mu_i-w_i|\le2$ eventually and
+$\max_i |w_i|=e^{-d+o(d)}$. Averaging over $X$ given $S$ now
+allows replacement of $\mu_i$ by $L_i$ on the noise coordinates
+in \eqref{pc:project}. This proves the lemma.
+\end{proof}
+
+\subsection{Transferring the same centre to fixed size}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plantcentre}]
+Apply Proposition~\ref{prop:plantcentre} on
+$|y-P_1^*|\le 2k/5$ using Lemma~\ref{lem:pcalign}.
+The endpoint limits follow from the bracketing in
+Section~\ref{sec:decision}. This proves the independent assertion.
+
+For an integer $T\in I_n$ set $p=(T-k)/(N-k)$ and
+$T'=k+\mathrm{Bin}(N-k,p)$. In the binomial mixture generate
+$T'$ independently of the plant and the uniform ordering of its
+complement. Exactly,
+\[
+ T+W_0 U_0
+   = T'+W_1 U_1(S_{T'})
+          -p\sum_{i\notin X}(h_i-1).
+\]
+The last term is uniformly $O(pk\|h-1\|_\infty)=o(W_1)$
+since $\sum_i(h_i-1)=0$.
+For any fixed $\epsilon>0$, the count interval
+$|T'-T|\le\epsilon\sqrt n$ has probability bounded away from
+zero. On this interval the correction can be dropped at cost
+$o(1)$ in error probability by the uniform conditional normal
+approximation at fixed size. Averaging selects a deterministic
+$t$ in this interval with decision error $o(1)$ at $t$ for
+the stated fixed-size rule.
+
+In the uniform ordering the decisions at $t,T$ differ with
+probability $O(\epsilon)+o(1)$ by \eqref{mix:reverse} and
+\eqref{mix:local}, since $W_1$ is bounded below by a positive
+multiple of $\sqrt n$. The two scores differ by $o_{L^2}(1)$
+by the increment estimate in Section~\ref{sec:window}.
+Conditional normal approximation at the plant-dependent
+threshold bounds disagreement of the two proposed rules by
+$O(\epsilon)+o(1)$. Let $\epsilon$ decrease to zero.
+This proves \eqref{pc:decision}, and conditioning on $X$
+gives \eqref{pc:curve}. The two mean curves outside $I_n$
+are handled by monotonicity and their endpoint limits.
+Applying the same argument at $P_1^*\pm\eta k$ for arbitrarily
+small fixed $\eta>0$ gives $C_n(X)=P_1^*+o_{\mathbb P}(k)$.
+
+Finally write $r(X)=\Pr(H(S)=1\mid X)$ at the half-height
+crossing. There $\mathbb E r\to1/2$ and the probability in
+\eqref{pc:replica} is $\mathbb E r^2$ by conditional independence.
+Hence \eqref{pc:replica} is equivalent to $r\to1/2$ in probability.
+By \eqref{pc:curve} this means $(C_n(X)-y)/W_b\to0$ in probability.
+As $W_0/W_1$ is bounded, the fixed-size half-height property and
+\eqref{pc:curve} then give $(y-t_{1/2})/W_1\to0$.
+Conversely concentration about $t_{1/2}$ implies this location
+of either half-height crossing and $r\to1/2$ in probability.
+Apply Theorem~\ref{thm:gridmix}.
+\end{proof}

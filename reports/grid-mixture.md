@@ -13,7 +13,7 @@ Use the planted grid with the common k of Section 15. Write u for the expected f
 
 The independent coordinate is the expected **total** number of observed sites under planting. The shift by the plant size matters. The independent experiment adds n to the asymptotic variance of the Gaussian component. No variance of D is specified.
 
-For any one pair of distinct fixed interior levels, equality in the Section 16 width lower bound along a subsequence is equivalent to concentration of D within o in probability of the fixed-size Gaussian scale about the fixed-size median crossing. If this holds, both full mean curves have single Gaussian profiles and every interior pair attains its bound. The proof does not establish that this occurs in the grid. A broad distribution of D is still possible. The statement concerns a planted sample and makes no claim of a simultaneous cutoff along every trajectory.
+For any one pair of distinct fixed interior levels, equality in the Section 16 width lower bound along a subsequence is equivalent to concentration of D within o in probability of the fixed-size Gaussian scale about the fixed-size median crossing. If this holds, both full mean curves have single Gaussian profiles and every interior pair attains its bound. The proof does not establish that this occurs in the grid. A broad distribution of D is still possible. The statement concerns a planted sample and makes no claim of a simultaneous cutoff along every trajectory. [Section 18](grid-plantcentre.md) gives a realization of the shift as a function of the plant.
 
 ### How to use the argument in another hypergraph
 
