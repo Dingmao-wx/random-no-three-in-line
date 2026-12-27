@@ -714,3 +714,6 @@ name = "LogRefinement"
 
 [[lean_lib]]
 name = "PlantCentre"
+
+[[lean_lib]]
+name = "RecoveryProfiles"

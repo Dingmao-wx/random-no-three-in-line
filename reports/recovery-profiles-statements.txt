@@ -1,0 +1,32 @@
+RecoveryProfiles.incidence.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [DecidableEq ι] [Fintype Ω] (U : Finset ι)
+  (X : Ω → Finset ι) (w : Ω → ℝ) (k j : ℕ) (hU : ∀ (i : Ω), X i ⊆ U) (hk : ∀ (i : Ω), (X i).card = k) :
+  (∑ s ∈ Finset.powersetCard j U, ∑ i, if s ⊆ X i then w i else 0) = ↑(k.choose j) * ∑ i, w i
+RecoveryProfiles.symmetric_inclusion.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [DecidableEq ι] [Fintype Ω] (U : Finset ι)
+  (X : Ω → Finset ι) (w : Ω → ℝ) (k j : ℕ) (hU : ∀ (i : Ω), X i ⊆ U) (hk : ∀ (i : Ω), (X i).card = k)
+  (hw : ∑ i, w i = 1) (c : ℝ) (hc : ∀ s ∈ Finset.powersetCard j U, (∑ i, if s ⊆ X i then w i else 0) = c) :
+  ↑(U.card.choose j) * c = ↑(k.choose j)
+RecoveryProfiles.layer_count.{u_1} {ι : Type u_1} (U V : Finset ι) (a b : ℕ) :
+  (Finset.powersetCard a U ×ˢ Finset.powersetCard b V).card = U.card.choose a * V.card.choose b
+RecoveryProfiles.layer_ratio (r a : ℕ) : ↑((r + 1).choose a) * (↑r + 1 - ↑a) = (↑r + 1) * ↑(r.choose a)
+RecoveryProfiles.layer_growth (r a : ℕ) (ha : a ≤ r) (h : ℝ) (hh : h * (↑r + 1) ≤ ↑a) :
+  Real.exp h * ↑(r.choose a) ≤ ↑((r + 1).choose a)
+RecoveryProfiles.mixture_step.{u_2} {Ω : Type u_2} [Fintype Ω] (w u v : Ω → ℝ) (h : ℝ) (hw : ∀ (i : Ω), 0 ≤ w i)
+  (hu : 0 < ∑ i, w i * u i) (hg : ∀ (i : Ω), Real.exp h * u i ≤ v i) :
+  h + Real.log (∑ i, w i * u i) ≤ Real.log (∑ i, w i * v i)
+RecoveryProfiles.step_sum (f : ℕ → ℝ) (a length : ℕ) (h : ℝ) (hg : ∀ i < length, h + f (a + i) ≤ f (a + i + 1)) :
+  ↑length * h + f a ≤ f (a + length)
+RecoveryProfiles.band_length (f : ℕ → ℝ) (a length : ℕ) (h g : ℝ) (hh : 0 < h)
+  (hg : ∀ i < length, h + f (a + i) ≤ f (a + i + 1)) (lo : -g ≤ f a) (hi : f (a + length) ≤ g) :
+  ↑length + 1 ≤ 1 + 2 * g / h
+RecoveryProfiles.band_mass (f p : ℕ → ℝ) (a length : ℕ) (h g atom : ℝ) (hh : 0 < h) (ha : 0 ≤ atom)
+  (hg : ∀ i < length, h + f (a + i) ≤ f (a + i + 1)) (lo : -g ≤ f a) (hi : f (a + length) ≤ g)
+  (hp : ∀ i ≤ length, p (a + i) ≤ atom) : ∑ i ∈ Finset.range (length + 1), p (a + i) ≤ (1 + 2 * g / h) * atom
+RecoveryProfiles.layer_marginal.{u_2} {Ω : Type u_2} [Fintype Ω] (u a : Ω → ℝ) (l r : ℝ) (hn : ∀ (i : Ω), 0 ≤ u i)
+  (hp : 0 < ∑ i, u i) (hl : ∀ (i : Ω), l ≤ a i) (hr : ∀ (i : Ω), a i ≤ r) :
+  l ≤ (∑ i, u i * a i) / ∑ i, u i ∧ (∑ i, u i * a i) / ∑ i, u i ≤ r
+RecoveryProfiles.overlap_bound.{u_2} {Ω : Type u_2} [Fintype Ω] (u : Ω → ℝ) (k r : ℝ) (hk : 0 < k)
+  (hn : ∀ (i : Ω), 0 ≤ u i) (hr : ∀ (i : Ω), u i ≤ r) (hs : ∑ i, u i = k) : (∑ i, u i ^ 2) / k ≤ r
+RecoveryProfiles.own_layer (k n t s d v l : ℝ) (hn : 0 < n) (ht : 0 < t) (hs : s ^ 2 = n) (hl : l * s = k) :
+  k * d * (k * d + t * s * v) / (t * n) - l ^ 2 * d ^ 2 / (2 * t) = l ^ 2 * d ^ 2 / (2 * t) + l * d * v
+RecoveryProfiles.two_centres (u : ℝ) : (u ^ 2 + (1 - u) ^ 2) / 2 = 1 / 4 + (u - 1 / 2) ^ 2
+RecoveryProfiles.strict_excess (u : ℝ) (hu : u ≠ 1 / 2) : 1 / 4 < (u ^ 2 + (1 - u) ^ 2) / 2

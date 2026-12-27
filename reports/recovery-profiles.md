@@ -28,3 +28,21 @@ Figure 1 compares a single centre with two equally likely centres at ±2. In ind
 Run `python -B manuscripts/recovery-profiles/check_profiles.py` with Python 3.10+ and mpmath 1.3.0. Add `--plot` to regenerate the coordinates in `curves.tex`. Compile `profiles.tex` with pdflatex three times from its directory. Figure 1 plots analytic limits. The script exhausts small layer identities, checks a cyclic mixture and compares log falling factorials at 240 decimal digits. The large n values are evaluations of scalar expressions. No hypergraph of those sizes is generated.
 
 Related work includes [Mossel et al.](https://proceedings.mlr.press/v195/mossel23a.html), [Lee et al.](https://arxiv.org/abs/2503.15723) and the [Bayesian proof of the spread lemma](https://doi.org/10.1002/rsa.70008). The existence proof awaits independent review. No priority claim is made.
+
+## Lean verification
+
+[Module](../lean/RecoveryProfiles.lean) · [14 statements](recovery-profiles-statements.txt) · [Axiom lists](recovery-profiles-axioms.txt)
+
+* `incidence` and `symmetric_inclusion` double-count weighted incidences. The common inclusion probability formula assumes equality for **every** j-set. Vertex transitivity alone gives that equality for singletons only.
+* `layer_count`, `layer_ratio`, `layer_growth` and `mixture_step` give the two-part count and its growth under explicit size and positivity conditions. `step_sum`, `band_length` and `band_mass` bound the mass of a consecutive interval by (1 + 2g/h) times an atom bound, given a log increment of at least h and endpoint values in [−g,g].
+* `layer_marginal` and `overlap_bound` transfer uniform marginal bounds through the mixture and bound the normalized sum of squares. `own_layer` is the algebraic simplification of the leading terms. `two_centres` and `strict_excess` give the strict joint-success excess given complementary probabilities different from 1/2.
+
+The module does not establish the probabilistic existence theorem, the concentration and normal approximations, the factorial expansion error bounds or the extraction of a deterministic sequence. The limit assertions and the deletion estimate as a whole remain manuscript proofs.
+
+With the pinned Lean and mathlib dependencies, run these commands in `lean/`.
+
+```sh
+lake build RecoveryProfiles
+lake env lean --trust=0 CheckRecoveryProfiles.lean
+lake env lean --trust=0 PrintRecoveryProfiles.lean
+```
