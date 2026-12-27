@@ -82,9 +82,9 @@ Write $Q^{\rm int}_m$ for the product of the interval laws through $b$ just desc
 With the notation of Section~1, uniformly on the prescribed compact density interval,
 \[
  \E d(X,Q^{\rm int}_m)
- \ \lesssim\ \mu^2 L\ell/n+(1+N/b)\mu_b .
+ \ \lesssim\ \mu^2 L/n+(1+N/b)\mu_b .
 \]
-In particular the mean error tends to zero if $\mu^2L\ell/n\to0$, including fixed $c\ge\pi/\sqrt{12}$. The same conclusion holds with exact individual intervals run to the end of the ordering.
+In particular the mean error tends to zero if $\mu^2L/n\to0$, including fixed $c\ge\pi/\sqrt{12}$. The same conclusion holds with exact individual intervals run to the end of the ordering.
 \end{theorem}
 \begin{proof}
 Use $w_{ix}=w_x(p_i)$. To prove \eqref{twoavail}, require the prescribed vertices at cost $O(p_i^{|U|})$, then ignore their bits and both anchors in the link constraints. Bracket the remaining sample from below at $p_i-L/n^{3/2}$ as in \eqref{mix}. Omitting the joining line costs a bounded factor in the individual probabilities. The other boundedly many ignored bits cost at most $(1-p_i)^{-|U|}$. The same two-pencil upper estimate applies, regardless of which anchors are present, and the bracketing error is negligible relative to the product.
@@ -99,7 +99,7 @@ by the cube bound and Cauchy--Schwarz.
 
 For the common-arrival coefficient $1/N$, an entry describing arrival at an anchor paired with a triple costs $O(p^2m_x(y))$. Two triple entries with disjoint required sets cost at most $p^4\sum_zm_x(z)m_y(z)$. For intersecting required sets the two triples share the arrival and at least one more site. They are on the joining line of the anchors. Equal required sets cost $O(p^2m_x(y))$ and one shared required site costs $O(p^3m_x(y)^2)$, by choosing the arrival and one additional site on that line. Thus the two terms together for this pair, before the weights, are $O((L^2+U_{xy})/N^2)$.
 
-Now $\sum_x w_{ix}=\mu_i/p_i$ and the normalized weights are $\nu_i$. By \eqref{stripe2}, $W_i=O(\mu_i^2 L^2\ell/N)$. The geometric sum \eqref{tail} gives the first term of the theorem. A discrepancy after $b$ requires an isolate at $b$ or a later isolated arrival. As in Section~5, the mean number of such witnesses is at most $(1+N/b)\E|\I_b|$, which is $O((1+N/b)\mu_b)=o(1)$. This also bounds the cost of extending the product to exact individual intervals at every rank, by summing the same one-site probabilities.
+Now $\sum_x w_{ix}=\mu_i/p_i$ and the normalized weights are $\nu_i$. By \eqref{stripe2}, $W_i=O(\mu_i^2 L^2/N)$. The geometric sum \eqref{tail} gives the first term of the theorem. A discrepancy after $b$ requires an isolate at $b$ or a later isolated arrival. As in Section~5, the mean number of such witnesses is at most $(1+N/b)\E|\I_b|$, which is $O((1+N/b)\mu_b)=o(1)$. This also bounds the cost of extending the product to exact individual intervals at every rank, by summing the same one-site probabilities.
 \end{proof}
 
 \paragraph{Combining the two predictors.}
@@ -151,7 +151,7 @@ For the product of the true one-site marginals the conditional probability of tw
 For $m=\lfloor cn\rfloor$ and fixed $c>0$, an asymptotically accurate conditional product prediction of the complete path exists exactly for $c\ge c_\dagger$. Below $c_\dagger$ the mean conditional distance of every product prediction tends to one.
 \end{corollary}
 \begin{proof}
-Substitute \eqref{mass} into Theorems~\ref{allgrid} and~\ref{universal}. At equality $\mu^2 L\ell/n=O(1/(L\ell))$.
+Substitute \eqref{mass} into Theorems~\ref{allgrid} and~\ref{universal}. At equality $\mu^2 L/n=O(1/(L\ell^2))$.
 \end{proof}
 
 \subsection{The collision probability with correct marginals}
@@ -196,4 +196,4 @@ If fewer than $\eta n/L$ ranks are deficient, their contribution to the sum of $
 \]
 Combine the two events using the mean conditional error bound on the first. Use the truncated integral in \eqref{betasquare}, then let $\eta$ and $\epsilon$ decrease to zero and $T$ increase to infinity. At $w=\infty$ any fixed positive window and sufficiently small $\eta$ suffice. This proves Theorem~\ref{universal}.
 
-For moving densities, the sufficient condition $\mu^2 L\ell/n\to0$ and the necessary condition $\mu^2/(nL)\to0$ leave a logarithmic gap. Neither the exact transition of the optimal error inside this gap nor the optimal choice of dependent predictors follows from the fixed-density result.
+For moving densities the birth test alone leaves a logarithmic gap. We next close it by using simultaneous losses of old isolates.

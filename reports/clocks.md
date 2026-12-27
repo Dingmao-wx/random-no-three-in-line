@@ -11,13 +11,48 @@ In a uniformly ordered $n$ by $n$ square, suppose the observer knows the complet
 - For $c\ge\pi/\sqrt{12}$ the product of the true one-site interval laws has error tending to zero.
 - For $0<c<\pi/\sqrt{12}$ every such product has error tending to one. Theorem 13.1 allows arbitrary marginals. The key test uses the impossibility of two new isolates arriving at the same rank. Concentrating the forecasts on a few sites to avoid collisions makes the missing births elsewhere detectable.
 
-For varying $m/n$ in a compact positive interval let $\mu$ be the Bernoulli isolation mean at $p=m/n^2$ and $L=\log n$. The sufficient condition $\mu^2 L\log L/n\to0$ and the necessary condition $\mu^2/(nL)\to0$ leave a gap. Equation (41) bounds the error from below. Its constant also describes the collision probability with correct marginals. The full optimal error in that window remains open.
+### Moving densities and the boundary argument
+
+[Theorem 14.1](../manuscripts/clocks/losses.tex) closes the gap in the [24-page version](https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a8d6f79f93d4f717801b7b60c1d5fc5c5287a1f/manuscripts/clocks/clocks.pdf). For $m/n$ varying in a compact positive interval, let $\mu$ be the Bernoulli isolation mean at $p=m/n^2$ and $s=\mu^2\log n/n$.
+
+| Regime | Consequence for complete paths and for the original sites alone |
+| --- | --- |
+| $s\to0$ | Exact conditional one-site marginals sampled independently give vanishing mean error. |
+| $\liminf s>0$ | With high probability every product has conditional error above a fixed positive constant. |
+| $s\to\infty$ | Even the best product has error tending to one in probability. |
+
+For $\mu\ge n^{1/4}$ the mean optimal error has order $\min(1,s)$. The precise limiting error when $s$ tends to a finite positive value remains open. Equation (41) concerns the weaker simultaneous-birth test.
+
+The [upper bound](../manuscripts/clocks/forecast.tex) uses the distance of a potential completing point from a boundary strip to sum squares in (25). For the lower bound, focus on a small segment of one side. Each of several disjoint boxes at different distances supplies many sites capable of killing two old isolates at once. A product predicting few losses per rank misses these simultaneous losses. A product predicting high intensities on many ranks can be detected by counting losses on those ranks. The proof needs only the initial sites and the next $\lfloor n/\log n\rfloor$ ranks.
+
+### A test for regular linear hypergraphs
+
+Use [Theorem 15.1](../manuscripts/clocks/profiles.tex) for $D$-regular linear $r$-uniform hosts with fixed $r\ge3$, $p=m/N$, $Dp^{r-1}\asymp\log N$ and $p\log N\to0$. Write $\mu_m=m(1-p^{r-1})^D$. For each host choose a vertex set $P$ of density bounded below. Count neighbours in $P$ in the ordinary adjacency graph, divide by the mean count, and average the squares to get $\Gamma$. If $\liminf\Gamma>1$, vanishing product error is possible exactly for $\mu_m^2\log N/m\to0$. Divergence gives distance tending to one.
+
+In the [clocks directory](../manuscripts/clocks/) run the [cut computation](../manuscripts/clocks/cut_profile.py) as follows.
+
+```python
+from cut_profile import cut_profile
+d = 3
+edges = [(x, d+y, 2*d+(x+y)%d) for x in range(d) for y in range(d)]
+print(cut_profile(range(3*d), edges, range(d)))
+```
+
+The function checks finite structural hypotheses and maximizes absolute normalized discrepancy over the second set with $P$ fixed. It returns the positive maximizing side. A single calculation cannot certify a limiting condition. For the cyclic triples above the three classes give neighbour counts $0,d,d$ for every $d$, hence $\Gamma=3/2$ and discrepancy $1/9$. At $m=\lfloor c\sqrt{N\log N}\rfloor$ the error vanishes for $c>\sqrt{3}/2$ and tends to one for every product at or below equality. For Steiner triple systems the complete adjacency graph makes the discrepancy tend to zero. The upper bound still applies, and this converse gives no conclusion.
+
+### Scope of the new verification
+
+[SimultaneousLoss.lean](../lean/SimultaneousLoss.lean) proves the two moment tests and their combination in (43) conditional on the event and moment hypotheses. The [six declarations](../lean/CheckSimultaneousLoss.lean) were compiled with Lean 4.19.0 in two build directories using the same Mathlib cache. The trust-zero checks produced identical [statements](simultaneous-loss-statements.txt) and [axiom lists](simultaneous-loss-axioms.txt). The applications to orderings, the geometric counts, the asymptotic comparisons and the cut criterion are paper proofs.
+
+The [finite tests](../manuscripts/clocks/check_losses.py) enumerate 21,696 continuations across 304 prefixes admitting a designated pair, compute exact distances, check both branches of (43) and verify the cut optimizer against exhaustive search for 129 host and patch combinations. On tiny windows (43) can be vacuous. For disjoint triples with 100 old pairs, one million remaining sites and 65,536 future ranks, the bound is $13711/21384$. The [output](losses-check.txt) includes exact overlap calculations displayed as rounded distances.
+
+For independent review, check the two spatial inputs in Sections 2–3 of the [boundary paper](../manuscripts/boundary/boundary.pdf) first. Section 9 here uses the strip tail, and Section 14 uses the edge profile and line populations. The boundary calculation does not assume a path theorem. Next check the four-anchor estimate (45), repeated endpoints and losses before the designated arrival. Section 15 uses the linear hypergraph argument of Section 12 independently of the square estimates. Its key checks are repeated required sites and uniformity over prefix-dependent selections of ranks.
 
 ### Reusing the comparison
 
 1. Choose finite records observable by the final step, one per vertex. Measure the total variation change in each conditional record law after each observation. Theorem 11.1 bounds the expected conditional product error by the sum of expected products of changes for distinct ordered pairs at each step. This argument works for any finite filtration.
 2. For a uniform ordering of a hypergraph of bounded edge size, verify the joint availability estimate (36), including the forced sites. Sum the weighted pairs of possible completing arrivals in (37). Theorem 11.2 converts this sum into a path bound. Check the terminal tail separately if truncating the order.
-3. For $D$-regular linear $r$-uniform hosts with fixed $r\ge3$, $N$ vertices and $p=m/N$, Theorem 12.2 assumes $Dp^{r-1}\asymp\log N$ and $p\log N\to0$. It gives vanishing error for $\mu_m=m(1-p^{r-1})^D=o(\sqrt{m/\log N})$. This includes Steiner triple systems. The converse in Section 13 is specific to the square.
+3. For $D$-regular linear $r$-uniform hosts with fixed $r\ge3$, $N$ vertices and $p=m/N$, Theorem 12.2 assumes $Dp^{r-1}\asymp\log N$ and $p\log N\to0$. It gives vanishing error for $\mu_m=m(1-p^{r-1})^D=o(\sqrt{m/\log N})$. This includes Steiner triple systems. Section 15 supplies a converse for the hosts satisfying the additional cut condition above.
 
 ### Sampling the intervals
 
@@ -51,9 +86,9 @@ Write $L=\log n$, $A=6/\pi^2$ and let $\mu$ be the Bernoulli isolation mean at $
 | Sets of survivors from rank $m$ | Common | $2\Phi(\sqrt{z\mathcal J}/2)-1$ when $\mu/L^2\to z$ |
 | Sets of survivors from rank $m$ | Adjusted multiplier | Sharp scale $L^4$ (Theorem 1.3) |
 | Sets of survivors from rank $m$ | Fixed order $j\ge2$ in (27) | Sharp scale $L^{2j+2}$ (Theorem 10.1) |
-| Sets of survivors from rank $m$ | All initially empty lines in (22) | Vanishes if $\mu^2 L\log L/n\to0$ (Theorem 9.1) |
+| Sets of survivors from rank $m$ | All initially empty lines in (22) | Vanishes exactly for $\mu^2 L/n\to0$ (Theorems 9.1 and 14.1) |
 
-The first two formulas include zero and infinity. The positive constant $\mathcal J$ in equation (18) includes both the variation across locations and the random occupancy of a finite number of long lines followed by a summable tail. The scale for a common clock is specific to the predictor in equation (1). The sharp scales apply to the specified predictors. The lower bound for all products in Section 13 concerns complete paths including births. The optimal range for the rational survivor formula remains open.
+The first two formulas include zero and infinity. The positive constant $\mathcal J$ in equation (18) includes both the variation across locations and the random occupancy of a finite number of long lines followed by a summable tail. The scale for a common clock is specific to the predictor in equation (1). The sharp scales apply to the specified predictors. The lower bound for all products in Section 13 concerns complete paths including births. The loss test in Section 14 also covers products predicting only the original sites.
 
 ## How to apply the finite bounds in another host
 

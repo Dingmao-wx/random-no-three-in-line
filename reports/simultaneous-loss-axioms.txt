@@ -1,0 +1,6 @@
+'Conditioning.Loss.cut_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Loss.cut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Loss.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Loss.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Loss.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Loss.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

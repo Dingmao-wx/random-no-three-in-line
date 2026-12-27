@@ -675,3 +675,6 @@ name = "ClockKernel"
 
 [[lean_lib]]
 name = "ProductReveal"
+
+[[lean_lib]]
+name = "SimultaneousLoss"

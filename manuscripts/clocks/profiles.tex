@@ -1,0 +1,73 @@
+\section{A converse for regular linear hypergraphs}\label{profile}
+
+The obstruction can arise without a geometric boundary, even in a connected regular host. Keep the assumptions and notation of Theorem~\ref{linearall}. Write $p=m/N$, $w=(1-p^q)^D$, $l=\log N$, $\mu_m=mw$, and $d_0=Dp^q$. Given a deterministic vertex set $P$ of density $\theta=|P|/N$ bounded away from zero, put
+\[
+ b_z=\#\{x\in P\setminus\{z\}:x,z\text{ lie in a common edge}\},
+ \qquad
+ \Gamma=\frac{1}{N}\sum_z\left(\frac{b_z}{\theta q D}\right)^2 .
+\]
+The normalized counts have mean one by regularity and linearity. Thus $\Gamma-1$ measures their variance. It is a statistic of the ordinary graph of adjacent vertex pairs.
+
+\begin{theorem}\label{profilethm}
+Suppose some such sequence of sets satisfies $\liminf\Gamma>1$. For the complete isolation path, or just the survivors from $m$, a product across sites has vanishing mean conditional error for some choice of marginals exactly when $\mu_m^2 l/m\to0$. If $\liminf\mu_m^2 l/m>0$, the infimum conditional distance over all products is bounded away from zero in probability, in the sense of a fixed positive lower bound with probability tending to one. If $\mu_m^2 l/m\to\infty$, it tends to one in probability.
+\end{theorem}
+
+\paragraph{An equivalent test by cuts.}
+Let $e(P,R)=\sum_{z\in R}b_z$ count ordered adjacent pairs from $P$ to $R$, allowing overlap. Existence of the sets in Theorem~\ref{profilethm} is equivalent to
+\[
+ \liminf_{N\to\infty}\max_{P,R}
+ \frac{\big|e(P,R)-qD\,|P|\,|R|/N\big|}{NqD}>0.
+\]
+Indeed put $f_z=b_z/(qD)-\theta$. It has mean zero, $|f_z|\le1$, and mean square $\theta^2(\Gamma-1)$ for nonempty $P$. For fixed $P$ the maximum over $R$ equals half the mean absolute value of $f_z$, by taking the positive part. This lies between half the mean square and half its square root. Moreover the maximum is at most $\theta$ by nonnegativity of the counts. Thus a discrepancy bounded below automatically gives a set of density bounded below, and either test implies the other.
+
+\paragraph{Example.}
+Take three classes of size $d$ indexed by the cyclic group of order $d$ and all triples $(x,y,x+y)$ in the three respective classes. This connected linear triple system has $N=3d$, $D=d$. For $P$ one class, $b_z$ is zero on that class and $d$ elsewhere, so $\Gamma=3/2$. At $m=\lfloor c\sqrt{N\log N}\rfloor$ with $c>0$ fixed, the controlling quantity is asymptotic to
+\[
+ cN^{1/2-2c^2/3}(\log N)^{3/2}.
+\]
+Thus there is vanishing error for $c>\sqrt3/2$ and distance tending to one for every product at or below equality. For Steiner triple systems the adjacency graph is complete and $\Gamma=1+o(1)$ for every set of density bounded below. Theorem~\ref{linearall} still applies there, but this converse does not.
+
+\subsection{The number of common killers}
+
+The upper bound is Theorem~\ref{linearall} and projection. For the converse pass to any subsequence with $\mu_m^2 l/m$ bounded away from zero. Set
+\[
+ h=\theta qd_0 w,\qquad V=N h^2\Gamma.
+\]
+Then $\mu_m\to\infty$, $h=o(1)$ and $V\gtrsim l/p$. We prove that with probability tending to one there are at least $(1-o(1))V/2$ distinct vacant vertices that each kill two tracked isolates in $P$.
+
+We first record a uniform estimate. Given the inclusion of a bounded number of specified sites including $j$ specified anchors, the probability that all these anchors are isolated is $(1+o(1))w^j$ unless a specified anchor is already covered by a fully specified edge, when the probability is zero. To check the upper bound discard links meeting another prescribed site, losing only a bounded number per anchor by linearity. Use the lower Bernoulli bracket in Theorem~\ref{linearall}. Each new link meets at most $jq$ previous links, each in at most one site. The forcing argument there now costs $O_j(Dp^{2q-1})=o(1)$ in the logarithm. For the lower bound use the upper bracket and positive association for all decreasing constraints. Each of the boundedly many shortened links costs at most a factor $1-O(p)$ in the product since at least one site remains. Both brackets have negligible additive error compared with $w^j$. In particular $|\I_m\cap P|=(1+o_{\Pr}(1))\theta\mu_m$ by the second moment.
+
+At $z$ count choices of an incident edge and a tracked anchor $x\in P$ in that edge other than $z$. A choice succeeds if every vertex other than $z$ in that edge is sampled and $x$ is isolated. Let $T$ count ordered successful pairs at the same $z$ on distinct edges. For a pair, the $2q$ required sites force no edge covering either anchor. Indeed a different edge meets the two edges in at most two sites in total. Thus
+\[
+ \E T=(1+o(1))p^{2q}w^2\left(\sum_z b_z^2-O_r(ND)\right)
+       \sim V .
+\]
+For $\E T^2$, disjoint sets of required sites contribute at most $(1+o(1))V^2$ by the uniform estimate. Fix the first pair to bound repetitions, charging $O(p^{2q}w^2)$ for its sites. For each choice in the second pair charge $p$ per new required site and $w$ per new anchor, dropping the latter factor whenever there is a repetition in that choice. For a choice with no repetitions the sum at fixed $z$ is $O(Dp^q w)=O(h)$. With exactly one repeated site its maximum is $O_r(p^{q-1})$ and its sum over $z$ is $O_r(Dp^{q-1})$ by linearity. With two or more repeated sites only boundedly many edges and $z$ are possible, of bounded total cost. The two choices at a given $z$ have disjoint required sites. Thus the total extra weight per first pair for repetitions is at most
+\[
+ O_r(1+hDp^{q-1}+Dp^{2q-2})=o(V),
+\]
+since $Dp^{q-1}=O(l/p)$ and $Dp^{2q-2}=O(l)$. This proves $T/V\to1$ in probability. The expected count of ordered triples of distinct successful choices at a common vertex is
+$O_r(Nw^3\sum_{k=1}^3(Dp^q)^k)=o(V)$ by grouping according to the number $k$ of distinct edges. The three anchors are distinct even for repeated edges. This proves the claimed list size, since success implies vacancy of $z$.
+
+\subsection{Detecting a fixed excess over independence}
+
+We refine the two tests of Lemma~\ref{testloss} to detect any fixed excess $\Gamma-1$. Choose $\gamma>0$ so that $\Gamma>1+4\gamma$ eventually. Use a list of
+$K=\lfloor(1+3\gamma)Nh^2/2\rfloor$ distinct vertices from the preceding estimate, with one designated pair each. Take $H=\lfloor\delta m/l\rfloor$ for a sufficiently small fixed $\delta>0$. Then $Hh\to\infty$ and $Hh^2\asymp\delta\mu_m^2l/m$.
+
+Here are the needed controls on losses. With probability tending to one, for every vertex and each $1\le k\le q$ the number of its links containing at least $q-k$ sampled sites at time $m+H$ is at most
+\[
+ (1+o(1))\binom qk Dp^{q-k}.
+\]
+For $k=q$ this is deterministic. For the rest bracket above by Bernoulli sampling at $p(1+2/l)$, taking $\delta<1$. The links at one vertex are disjoint and the dominating means are at least of order $l/p\gg l$. A binomial upper tail bound and a union bound give the assertion with a deterministic relative error tending to zero. The bound holds also at all earlier times. Consequently, with high probability the conditional expected number of tracked losses at every step, given the history through the preceding rank, is at most $(1+o(1))h$. Indeed each survivor has at most $(1+o(1))qDp^{q-1}$ killers by $k=1$, and there are at most $(1+o(1))\theta\mu_m$ original tracked sites. For prefixes satisfying the link bounds at $m$, given any designated arrival at any specified rank of the window its pair fails to survive until just before that rank with probability at most
+\[
+ C\sum_{k=1}^q Dp^{q-k}(2H/N)^k\le C'\delta .
+\]
+This follows by counting the links missing $k$ sites and sampling earlier ranks without replacement, excluding the designated vertex.
+
+For any subset of ranks selected at the start, the true count of losses there differs from the sum of its predictable means by $o_{\Pr}(Hh)$. Indeed the martingale difference sum has second moment $O(H(h+h^2))$. The first moment per rank is $O(h)$ by summing the one-anchor probabilities for a completing edge. For the second factorial moment, conditional on a fixed next vertex, pairs using the same edge cost $O(Dp^qw^2)$ and those using distinct edges cost $O(D^2p^{2q}w^2)$. Here we use the uniform estimate above at the current size, whose single-anchor weight is at most $w$, with the next vertex excluded. Excluding one site drops at most one link per anchor in the upper bound. These error probabilities are uniform over rules selecting ranks from the prefix. Equivalently, the conditional second moment is bounded by the conditional expectation of the sum of squared loss counts over the entire window, independently of the rule. Markov's inequality thus makes the conditional error $o(1)$ on a common set of prefixes of probability tending to one. The same conditioning applies to the high probability bound on the predictable means.
+
+Fix $\eta>0$ such that $(1+\eta)^2<1+\gamma$. Call a rank heavy if the product predicts expected first losses exceeding $(1+\eta)h$. With at least half the ranks heavy, the count there separates the laws with error $o(1)$ by the preceding concentration and the product variance bound of Lemma~\ref{testloss}, using the cut $(1+\eta/2)jh$ for $j$ heavy ranks.
+
+Otherwise let $j\ge H/2$ be the number of light ranks and put $u=jh^2/2$. The product probability of any simultaneous loss there is at most $(1+\gamma)u$. The true expected number of designated arrivals there is $v=jK/(N-m)\sim(1+3\gamma)u$. The expected number invalidated by an earlier death is at most $C'\delta v$. If $\mu_m^2 l/m$ stays bounded above, choose $\delta$ sufficiently small depending on this bound. The probability of a simultaneous loss is at least $v-v^2/2-C'\delta v$ by the second factorial moment of sampling without replacement. This exceeds the product bound by at least $\gamma u$ for all large $N$, with $u$ bounded below by a positive constant.
+
+If $\mu_m^2 l/m\to\infty$, then $u\to\infty$ for each fixed $\delta$. Count light ranks with at least two first losses. Under the product the variance is at most the mean, which is bounded by $(1+\gamma)u$. Indeed pairs of collision indicators at distinct ranks have nonpositive covariance by the same conditioning on first marks as in Section~\ref{lower}. Under the true law the number of designated arrivals has variance at most $v$. Markov's inequality for invalidations now shows that the count exceeds $(1+2\gamma)u$ with conditional probability at least $1-O_\gamma(\delta)-o(1)$. Under the product this probability is $o(1)$. Letting $\delta$ decrease to zero proves separation. These two regimes give the theorem by subsequences. To obtain a uniform positive lower bound when only a positive lower limit is given, one may also take a fixed $\delta$ small enough for the large-$u$ variance test, use that test above a sufficiently large constant value of $\mu_m^2l/m$, and shorten the window for all smaller values.

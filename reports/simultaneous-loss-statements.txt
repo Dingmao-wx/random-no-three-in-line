@@ -1,0 +1,35 @@
+def Conditioning.Loss.avg.{u_1} : {α : Type u_1} → [inst : Fintype α] → Conditioning.Reveal.Law α → (α → ℝ) → ℝ :=
+fun {α} [Fintype α] P f => ∑ x, P.mass x * f x
+def Conditioning.Loss.prob.{u_1} : {α : Type u_1} → [inst : Fintype α] → Conditioning.Reveal.Law α → (α → Prop) → ℝ :=
+fun {α} [Fintype α] P E => avg P fun x => if E x then 1 else 0
+Conditioning.Loss.heavy.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (P : Conditioning.Reveal.Law α)
+  (Q : Conditioning.Reveal.Law β) (X : α → ℝ) (Y : β → ℝ) {u j h a H d : ℝ} (ha : 0 < a) (hH : 0 < H) (hj : H ≤ 2 * j)
+  (hh : 0 ≤ h) (hu : j * a ≤ u) (hX : ∀ (x : α), 0 ≤ X x) (hm : avg P X ≤ j * h)
+  (hv : (avg Q fun y => (Y y - u) ^ 2) ≤ u) (hd : ((prob Q fun y => u / 2 ≤ Y y) - prob P fun x => u / 2 ≤ X x) ≤ d) :
+  1 - 2 * h / a - 8 / (H * a) ≤ d
+Conditioning.Loss.hit.{u_1} {α : Type u_1} [Fintype α] (P : Conditioning.Reveal.Law α) (Z : α → ℝ) (E : α → Prop)
+  {w v : ℝ} (hw : 0 ≤ w) (hv : 0 ≤ v) (hs : ∀ (x : α), ¬E x → Z x = 0) (hm : w * v ≤ avg P Z)
+  (h2 : (avg P fun x => Z x ^ 2) ≤ v + v ^ 2) : w ^ 2 * v / (1 + v) ≤ prob P E
+Conditioning.Loss.light.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (P : Conditioning.Reveal.Law α)
+  (Q : Conditioning.Reveal.Law β) (Z : α → ℝ) (E : α → Prop) (G : β → Prop) {v e l a H d : ℝ} (he : e ≤ 1) (hl : 0 ≤ l)
+  (hv : l ≤ 2 * v) (hs : ∀ (x : α), ¬E x → Z x = 0) (hm : (1 - e) * v ≤ avg P Z)
+  (h2 : (avg P fun x => Z x ^ 2) ≤ v + v ^ 2) (hg : prob Q G ≤ H * a ^ 2 / 2) (hd : prob P E - prob Q G ≤ d) :
+  (1 - e) ^ 2 * l / (2 + l) - H * a ^ 2 / 2 ≤ d
+Conditioning.Loss.separation.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (P : Conditioning.Reveal.Law α) (Q : Conditioning.Reveal.Law β) {h a H e l d : ℝ} (ha : 0 < a) (hH : 0 < H)
+  (hh : 0 ≤ h) (he : e ≤ 1) (hl : 0 ≤ l)
+  (cases' :
+    (∃ X Y j u,
+        H ≤ 2 * j ∧
+          j * a ≤ u ∧
+            (∀ (x : α), 0 ≤ X x) ∧
+              avg P X ≤ j * h ∧
+                (avg Q fun y => (Y y - u) ^ 2) ≤ u ∧
+                  ((prob Q fun y => u / 2 ≤ Y y) - prob P fun x => u / 2 ≤ X x) ≤ d) ∨
+      ∃ Z E G v,
+        l ≤ 2 * v ∧
+          (∀ (x : α), ¬E x → Z x = 0) ∧
+            (1 - e) * v ≤ avg P Z ∧
+              (avg P fun x => Z x ^ 2) ≤ v + v ^ 2 ∧ prob Q G ≤ H * a ^ 2 / 2 ∧ prob P E - prob Q G ≤ d) :
+  min (1 - 2 * h / a - 8 / (H * a)) ((1 - e) ^ 2 * l / (2 + l) - H * a ^ 2 / 2) ≤ d
+'Conditioning.Loss.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

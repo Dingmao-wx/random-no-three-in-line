@@ -1,0 +1,120 @@
+\section{The threshold for moving densities}\label{moving}
+
+Two old isolates can disappear at the same rank. This yields a stronger converse than the birth test. On a short boundary segment, many pairs of isolates have a common possible killer. This local concentration can be made arbitrarily strong compared with independent predictions, even though its spatial average stays bounded.
+
+\begin{theorem}[Optimal scale for products]\label{optimal}
+Put $s_n=\mu^2 L/n$ and keep $m/n$ in a compact positive interval. For either $X$ or $Y$ a product across sites has vanishing mean conditional error for some choice of marginals if and only if $s_n\to0$. More precisely, the following bounds hold.
+\begin{itemize}
+\item If $s_n\to0$, the product of the exact conditional marginals works. The rational clock works for $Y$.
+\item If $\liminf s_n>0$, with probability tending to one over the prefix, every product has conditional distance bounded below by a positive constant. If $s_n\to\infty$, the infimum distance tends to one in probability.
+\end{itemize}
+The lower bounds use only the original sites through rank $m+\lfloor n/L\rfloor$. In the range $\mu\ge n^{1/4}$, the mean optimal error is of order $\min(1,s_n)$.
+\end{theorem}
+
+Here and below the product is conditional on the full prefix. Theorem~\ref{allgrid} and projection to the old sites prove the first upper assertion, and Theorem~\ref{polygrid} gives the second. In the range $\mu\ge n^{1/4}$, $(1+N/b)\mu_b=o(1/n)$ by \eqref{mass} and the definition of $b$, so the asserted upper order also follows. We prove the lower bounds next.
+
+\subsection{A finite test for dependent losses}
+
+Fix any prefix in a uniform vertex ordering and track a specified set of surviving sites. Record for each its first loss over the next $H$ ranks or a null symbol. Under arbitrary predictions use the first zero in this window, even for records with later returns. Let $U$ be the number of vertices still to come. Suppose:
+\begin{itemize}
+\item the true expected number of losses at each rank is at most $h$;
+\item $K$ distinct remaining vertices each have a designated pair of tracked sites. Conditional on such a vertex arriving at any specified rank of the window, both sites suffer their first loss at that rank with probability at least $1-e$, where $0\le e\le1$.
+\end{itemize}
+The vertices and pairs may be chosen from the prefix alone. Put $\lambda=KH/U$.
+
+\begin{lemma}\label{testloss}
+For $1\le H\le U$, $K\ge1$ and any $a>0$, every product prediction has total variation distance at least
+\begin{equation}\label{lossbound}
+ \min\left\{1-\frac{2h}{a}-\frac{8}{Ha},\
+        (1-e)^2\frac{\lambda}{2+\lambda}-\frac{Ha^2}{2}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call a rank heavy if its predicted expected count exceeds $a$. If there are $j\ge H/2$ heavy ranks, count first losses in their union. The true mean is at most $jh$. Under the product the count is a sum of independent indicators with mean $u\ge ja$ and variance at most $u$. At the cut $u/2$, Markov's and Chebyshev's inequalities give the first bound.
+
+Otherwise restrict to the $j\ge H/2$ light ranks. The probability under the product of any simultaneous first losses there is at most $Ha^2/2$ by summing unordered pairs. In the true order let $R$ count arrivals from the designated list in these ranks, and $Z$ those that also kill their pair. For $v=jK/U$ we have $\E Z\ge(1-e)v$ and $\E Z^2\le\E R^2\le v+v^2$ by sampling without replacement. Cauchy--Schwarz gives $\Pr(Z>0)\ge(1-e)^2v/(1+v)$. This event implies an observable simultaneous loss, so $v\ge\lambda/2$ proves the claim.
+\end{proof}
+
+\subsection{Many distinct common killers near one side}
+
+For a small fixed $r>0$ choose the patch $P$ of sites $x$ with
+\[
+ n/F\le x_1\le 2n/F,\qquad |x_2-n/2|\le rn .
+\]
+Set $M=\sum_{x\in P}\pi_{mx}$ and $p=m/N$. Then $M\asymp r\mu$ and $\pi_{mx}\asymp MF/(rN)$ throughout the patch, with constants uniform for small fixed $r$. Indeed \eqref{geo}, \eqref{mass} and the compact interior estimate \eqref{deg} give this directly. All estimates below take $n$ to infinity for fixed $r$.
+
+\begin{lemma}\label{manykill}
+If $\mu\ge n^{1/4}$, with probability tending to one at least
+\[
+             c_1 \log(1/r)\,M^2L^2
+\]
+distinct vacant sites each kill at least two members of $\I_m\cap P$ upon immediate addition. Here $c_1>0$ is independent of sufficiently small fixed $r$.
+\end{lemma}
+\begin{proof}
+Use disjoint boxes indexed by dyadic $s$ with $16r\le s\le1/32$:
+\[
+ sn\le z_1< 2sn,\qquad |z_2-n/2|\le sn/4 .
+\]
+For each such $z$ let a choice $(x,t)$ consist of $x\in P$ and a witness $t$ on the continuation of the ray from $x$ through $z$, with $n/3\le t_1\le 2n/5$. Require $z-x=kv$ for a primitive integer vector $v$ and $n^{1/20}\le k\le n^{1/10}$. All these lines have $O_r(n^{1/10})$ sites. The three regions for $x,z,t$ are disjoint.
+
+Give this choice weight $\pi_{mx}p$ and let $B_z$ be the sum of its weights. We claim
+\begin{equation}\label{boxes}
+ B_z\asymp ML/(sn),\qquad
+ V=\sum_z B_z^2\asymp \log(1/r)M^2L^2 .
+\end{equation}
+For each $k$ the possible $v$ form the primitive points of a rectangle of side lengths $n/(Fk)$ and $2rn/k$. Their number is asymptotic to $A$ times the area uniformly in $k,z$. Indeed summing the M\"obius divisibility formula up to $2n/k$ gives an error $O((n/k)\log n)$ including the tail of the reciprocal-square sum. For each such vector there are $\asymp k/s$ witnesses, since the slope has magnitude at most $1/2$ for large $n$ and the horizontal step is $\asymp sn/k$. Summation of $1/k$ gives the first estimate, and each box has $\asymp s^2N$ sites. This proves \eqref{boxes}.
+
+We give the joint probability details used to count successful choices. For up to four distinct specified anchors $x$ required isolated and up to four other distinct specified sampled sites, say $j$ of the latter, an upper bound is
+\begin{equation}\label{multianchor}
+ (1+o(1))p^j\prod_x\pi_{mx}
+ \exp\left\{C\sum_{x<y}\left(pm_x(y)+p^3\sum_u m_x(u)m_y(u)\right)\right\}
+\end{equation}
+with any ordering of the anchors. The exponential is bounded. To see this, condition on all required inclusions, bracket below as in Section~\ref{inputs}, and drop lines joining anchors. Each dropped line costs at most $\exp(Cpm_x(y))$ in the single-site comparison. Ignore the other prescribed bits at a cost $1+O(p)$ by forcing them absent in the remaining Bernoulli constraints. Impose the pencils successively. Given earlier success and the bits outside a new punctured line, each bit on it is free or forced absent, since every previous line meets it at most once. At rate $p'$ the expected number forced is at most $p'\sum_u\sum_y m_y(u)$ over this line and earlier anchors, by negative correlation of inclusion with the decreasing success event. Removing one bit from a block of size $l$ increases the probability of at most one success by at most $l(p')^2$, and that probability is bounded below uniformly for $l\le n$. Multiplication gives the cross term in \eqref{multianchor}. Perturbing the rate changes the single-site products by $1+o(1)$ as in \eqref{w}. The cube bound gives the asserted boundedness.
+
+For a fixed $z$, draw two choices independently with probabilities proportional to their weights. Each endpoint has maximum atom $O_r(F n^{1/10}/N)$ since fixing either endpoint leaves at most $O_r(n^{1/10})$ possibilities for the other. These bounds hold also in any mixture over $z$. The probability of coincident lines is $o(1)$. For endpoints on separate draws the expected $pm_x(y)$ is $o(1)$ by the row bound, and the expected $p^3\sum_u m_x(u)m_y(u)$ is $o(1)$ by applying that bound twice. This applies conditionally on the box sites even when these coincide. Within one choice the line length itself is $O_r(n^{1/10})$.
+
+Call a choice successful if $x\in\I_m$ and $t\in S_m$. Let $T$ count ordered pairs of successful choices on different lines at a common $z$, summed over $z$. Such a $z$ is automatically vacant. We have $\E T\sim V$. The upper bound follows from \eqref{multianchor} and the preceding averages. For the lower bound, given the four inclusions, at either anchor the other three prescribed sites lie on three distinct lines, since the two chosen lines meet at $z$. At the upper bracketing rate force the remaining sites on these lines absent. This costs a factor at least $\exp(-Cp\sum l)$ over their lengths $l$, tending to one in weighted mean by the endpoint bounds. All unforced line constraints are decreasing, so their joint probability is at least the product of the individual probabilities by positive association. This gives the lower bound, since the discarded single-line factors are at most one. The bracketing errors are negligible relative to the polynomial probabilities.
+
+For $\E T^2$ the contribution with disjoint prescribed sites is at most $(1+o(1))V^2$ by \eqref{multianchor} and the same averages for four choices. To bound the contribution of repeated sites we use the restriction on the lengths of the chosen lines. Fix the first pair. For the second pair prescribe which endpoints repeat its sites, with at least one repeat. By \eqref{multianchor} charge the first pair its weight up to a constant, and each fresh anchor or witness its factor $\pi_{mx}$ or $p$, respectively. For a choice at $z$ let its residual weight be the sum of these fresh factors multiplied within each choice. The following bounds are uniform, with constants allowed to depend on $r$:
+\[
+\begin{array}{c|cc}
+ \text{fixed endpoints}&\text{maximum over }z&\text{sum over }z\\ \hline
+ \text{none}& O_r(ML/n)&\\
+ x& O_r(p n^{1/10})& O_r(nL)\\
+ t& O_r(MF n^{1/10}/N)& O_r(MFL)\\
+ x,t& 1& O_r(n^{1/10})
+\end{array}
+\]
+The single-endpoint sums use $\sum_z m_x(z)=O(NL)$ or its counterpart at $t$. A fixed pair confines $z$ to its short line. If just one choice has fixed endpoints, multiply its sum by $O_r(ML/n)$, giving $o(V)$ since $M\to\infty$. If both have a fixed endpoint and one is completely fixed, use its sum and the other's bounded maximum. Otherwise either sum is $O_r(nL)$ and either maximum is $O_r(n^{-9/10})$ since $MF=O(n)$. Thus the cost is $O_r(n^{1/10}L)=o(V)$ for $M\gtrsim_r n^{1/4}$. This proves $T/V\to1$ in probability.
+
+Finally at a fixed $z$ and on a given line at most one choice can succeed, since a third sampled site contradicts isolation. Three successful choices on distinct lines use six distinct prescribed sites. By \eqref{multianchor} the expected total number of ordered triples of such choices is $O(\sum_z B_z^3)=o(V)$, since $ML/n=o(1)$ by \eqref{mass}. Whenever at least three choices succeed the triple count dominates the pair count. The remaining pairs therefore supply at least $V/3$ distinct sites with probability tending to one. This proves the lemma.
+\end{proof}
+
+\subsection{Choosing the window and the test}
+
+With high probability there are at most $2M$ tracked isolates in $P$ by \eqref{anchors}--\eqref{av} for fixed $r$. Also every initial isolate has $K_x(m)\le C nL$ with high probability. Indeed, in the independent conditional line model of Lemma~\ref{risk}, $K_x(m)/n$ is a sum of independent variables in $[0,1]$ with mean $O(L)$ by the row bound. Its exponential moment at one is at most $\exp(O(L))$. Conditioning on the size costs $O(\sqrt n)$, so a sufficiently large constant and a union bound suffice.
+
+Work on these events and that of Lemma~\ref{manykill}. Write $\rho=ML/n$. For $H\le n/L$ the hypotheses of Lemma~\ref{testloss} hold with
+\[
+ U=N-m,\qquad h=C_2\rho,\qquad e=\min(1,C_2 HL/n)
+\]
+and any list of $K$ sites supplied by Lemma~\ref{manykill}. Indeed for one old isolate the expected number of killers after $j$ further arrivals, counted only on survival, is at most $K_x(m)+O(jL)$ by charging each new arrival its punctured line length and using the row bound. Division by $U-j$ and summation gives $h$. Conditional on a designated arrival at a fixed rank, the earlier sites form a uniform sample excluding that vertex. The probability that a specified member of its pair has already died is at most
+\[
+ \frac{H K_x(m)}{U-1}+D_x\frac{H^2}{(U-1)(U-2)}=O(HL/n)
+\]
+by counting triples with one or two new sites. Both bounds have constants independent of $r$.
+
+First fix a large $D$ and put $a=D\rho$. Given any large constant $B$, choose $r$ sufficiently small that we can take $K=\lfloor B M^2 L^2\rfloor$. For fixed small $\delta,t>0$ use
+\[
+ H=\left\lfloor\min\{\delta n/L,t/\rho^2\}\right\rfloor .
+\]
+Since $\rho=o(1)$ and $M\to\infty$, both $H$ and $H\rho$ diverge. Uniformly $\lambda\sim B H\rho^2$. For the order bound choose $D>8C_2$, then $B>32D^2$, $\delta$ with $C_2\delta<1/4$, and $t=1/B$. The first term of \eqref{lossbound} exceeds $1/2$ eventually. The second is bounded below by a positive constant times $B H\rho^2$, since $\lambda\le 2$ eventually. This proves a lower bound of order $\min(1,s_n)$ on the good prefixes, using $M\asymp r\mu$.
+
+If $s_n\to\infty$, fix any desired accuracy. First take $D$ large, then $t$ small so $D^2t$ is small, then $B$ large so $Bt$ is large, and finally choose $r$. For fixed $\delta>0$ the second term in the minimum now determines the window, $HL/n\to0$ and $\lambda\to Bt$. Thus both terms in \eqref{lossbound} can be made arbitrarily close to one. Since any subsequence with $s_n$ bounded away from zero eventually has $\mu\ge n^{1/4}$, this completes Theorem~\ref{optimal} by subsequences.
+
+\paragraph{Location of the transition.}
+For bounded real $u$ and $c=m/n$ satisfying
+\[
+  (1-2Ac^2)L=\ell+2\log\ell+u ,
+\]
+we have $s_n\sim K(c_\dagger)^2 e^u$ by \eqref{mass}. The optimal mean error has a positive lower bound here. Determining its limiting value at a fixed $u$ remains open.

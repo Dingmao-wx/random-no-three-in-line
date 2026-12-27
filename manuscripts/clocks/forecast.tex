@@ -73,9 +73,9 @@ Return to the grid notation of Section~1. Use \eqref{rational} and the same term
 Uniformly in the starting density and $\tau$, with $v=\tau\mu$,
 \begin{equation}\label{polyrate}
  \E d_J(Y,Q^*_m)
- \ \lesssim\ \frac{vL+v^2L\ell}{n}+\tau\mu_b .
+ \ \lesssim\ \frac{vL+v^2L}{n}+\tau\mu_b .
 \end{equation}
-In particular the whole original path has vanishing error if $\mu^2L\ell/n\to0$. This includes every fixed $c\ge\pi/\sqrt{12}$, with the usual integer rounding of $m$.
+In particular the whole original path has vanishing error if $\mu^2L/n\to0$. This includes every fixed $c\ge\pi/\sqrt{12}$, with the usual integer rounding of $m$.
 \end{theorem}
 
 \subsection{Mixed times and weighted line populations}
@@ -88,7 +88,7 @@ Two bounds will be useful, uniformly in $m\le i\le b$:
 \begin{align}
  \Pr(E_{xy},\,A'\subseteq S_i)&\lesssim
        \pi_{ix}\pi_{my}\,n^{-|A'|}, \label{mix}\\
- \sum_{x\ne y}\nu_i(x)\nu_j(y) U_{xy}&\lesssim L^2\ell
+ \sum_{x\ne y}\nu_i(x)\nu_j(y) U_{xy}&\lesssim L^2
                    \qquad(m\le j\le b).\label{stripe2}
 \end{align}
 In \eqref{mix}, $A'$ is any set of at most two further sites disjoint from the anchors. The same inclusion estimate holds for two isolates at $i$ with $\pi_{iy}$ replacing $\pi_{my}$, and for one isolate with its single weight.
@@ -97,14 +97,18 @@ For \eqref{mix} require both anchors at $m$ and the extra sites at $i$, at cost 
 
 To bound the joint Bernoulli probability, first impose the larger-threshold pencil at $x$, then the smaller-threshold blocks at $y$. When one such block is exposed given the outside labels and earlier success, every site in the block is either unrestricted or forced above the larger threshold. This uses the single intersection of lines from different pencils and disjointness within the second pencil. The expected number forced, given earlier success, is at most $p_i\sum_{z\text{ in block}}m_x(z)$ by positive association of increasing functions of the labels, applied to earlier success and absence. As in \eqref{pencil}, the resulting log cost is $O(p_i^3\sum_zm_x(z)m_y(z))=O(1)$. The perturbation of the two individual products is $1+o(1)$ by \eqref{w}. This proves \eqref{mix}.
 
-For completeness we give the strip estimate behind \eqref{stripe2}, also used in the fixed-time comparison in \cite{B}. For $G_i(z)=\sum_x\nu_i(x)m_x(z)$ we have
+For completeness we refine the strip estimate by retaining the distance from the strip. For $G_i(z)=\sum_x\nu_i(x)m_x(z)$ we claim
 \[
- \max_z G_i(z)=O(L\ell^2),\qquad \sum_z G_i(z)^2=O(NL^2\ell).
+ \max_z G_i(z)=O(L\ell^2),\qquad \sum_z G_i(z)^2=O(NL^2).
 \]
 In a strip of $w$ consecutive columns or rows the sum of $m_x(z)$ over $x$ is $O(N+nwL\log(en/w))$. For columns, the vertical line costs $O(N)$. A direction of height $h$ and horizontal component of absolute value $u>0$ costs $O((n/h)(1+\min(n/h,w/u)))$. For $u<h$ sum over $u$ splitting at $wh/n$. For $u=h$ there are $O(h)$ directions, with the minima summing to $O(w)$. Summing over $h$ proves the claim.
 
+Now suppose $w\ge n/(2F)$ and $z$ is at distance $d>w$ from the strip in the normal coordinate. Express $x-z=kv$ with $v$ primitive, $k>0$. For $k\le w$ there are $O(w/k)$ choices of the normal component of $v$, each of magnitude at least $d/k$. Summing $n/|v|_\infty$ over tangential components of magnitude at most $n/k$ costs $O(n\log(en/d))$ for each choice. For $k>w$ only heights $h\le n/w$ occur. Sum the normal components directly as in the first paragraph, now omitting the vertical line. The additive ones cost $O(N/w)$ and the minima cost $O(nw\log(en/w)^2)$ over these heights. Both are $O(nwL)$. Thus the full bound for $d>w$ is $O(nwL\log(en/d))$.
+
 Let $a\le a'$ be the two distances to the nearer sides in the two coordinates. The side estimate in Section~2 of \cite{B} gives
-$\nu_i(x)\lesssim F N^{-1}\exp(-\gamma aL/n)$ everywhere and the stronger bound with $aF$ in place of $aL$ except where $a\ge n/L^{4/5}$ or $a<n/L^{4/5}$ and $a'\le n/L^{2/5}$. Indeed for $a\ge n/L^2$ the opposite-ray count is at least a constant times $naL\log(ea'/a)$, and smaller $a$ only needs the uniform bound. The exceptional part has total weight $O(F e^{-\gamma L^{1/5}}+F/L^{6/5})=O(1/\ell)$. Sum the strip bound with geometric weights at widths $\lceil n/L\rceil$ and $\lceil n/F\rceil$ respectively. This gives maxima $O(L\ell^2)$ for the exceptional part and $O(L\ell)$ for the rest. Their sums over $z$ are $O(NL/\ell)$ and $O(NL)$ by the row bound. Multiplying each sum by its maximum gives the square estimate. Cauchy--Schwarz now proves \eqref{stripe2}.
+$\nu_i(x)\lesssim F N^{-1}\exp(-\gamma aL/n)$ everywhere and the stronger bound with $aF$ in place of $aL$ except where $a\ge n/L^{4/5}$ or $a<n/L^{4/5}$ and $a'\le n/L^{2/5}$. Indeed for $a\ge n/L^2$ the opposite-ray count is at least a constant times $naL\log(ea'/a)$, and smaller $a$ only needs the uniform bound. The exceptional part has weight $O(F e^{-\gamma L^{1/5}}+F/L^{6/5})=O(1/\ell^2)$. Using strips of width $\lceil n/L\rceil$ parallel to each side with geometrically decaying weights gives maximum $O(L\ell^2)$ for this part by the first bound. Its sum over $z$ is $O(NL/\ell^2)$ by the row bound, giving squared sum $O(NL^2)$.
+
+For the rest use strips of width $w=\lceil n/F\rceil$, extending a short final strip if necessary. With weight $F/N$ the contribution of one strip is $O(L\ell)$ at distance at most $w$ and $O(L\log(en/d))$ farther away. Its squared sum is $O(NL^2)$ since $\ell^2/F=O(1)$ and $\sum_{d=1}^n\log^2(en/d)=O(n)$. The triangle inequality in Euclidean norm sums the geometrically weighted strips. Cauchy--Schwarz now proves \eqref{stripe2}, using the maximum for the joining line.
 
 \subsection{What a replacement can reveal}
 For a site $y$ put $P_y=\sum_{z\in S_i}m_y(z)$. A useful consequence of \eqref{mix} is
@@ -124,14 +128,14 @@ In the first case sum over at most $M$ choices of $z'$ and use $Mf_{a_r}\le m_x(
  \ \lesssim\ \pi_{ix}\pi_{my} U_{xy}.
 \]
 Indeed for $w=x$ there are at most $n$ sites on the joining line, with weight $m_x(y)$ and inclusion cost $O(1/n)$. Other witnesses cost $O(1/n^2)$ per pair $z,w$ by \eqref{mix}. In the second case there are at most $P_y$ choices of $z'$ per position, since the third point is still in $S_i$. The sum of the weights over positions is at most $P_x/M$. Use \eqref{pencil2}, then \eqref{stripe2} for the first case. This bounds the total expected charge for record changes by
-$O(\tau^2\mu_i\mu L^2\ell)$.
+$O(\tau^2\mu_i\mu L^2)$.
 
 The residual in Theorem~\ref{group} costs $O(\tau\mu_iL^2)$ by $K_x(i)\le P_x$ on survival and the one-anchor version of \eqref{pencil2}. For the squared sum of forecasts, $T_x(k)\le2D_x/M=O(L)$ and $K_x(m)\le K_x(i)$ on survival. The one- and two-anchor bounds at $i$ thus give
 \[
  \E\left(\sum_{x\in V_i}q^*_{ix}\right)^2
  \lesssim (\tau\mu_i+\tau^2\mu_i^2)L^2/N .
 \]
-Finally the proof of \eqref{col}, with \eqref{stripe2} in place of the maximum weight bound, gives $O(\tau^2\mu_i^2 L^2\ell/N)$ for the expected ordered simultaneous losses. All estimates concern true histories. Divide the record and residual terms by $N-i$, sum \eqref{stepbound} using \eqref{tail}, and charge at most $\tau\E|\I_b|$ for the terminal rule. This proves Theorem~\ref{polygrid}.
+Finally the proof of \eqref{col}, with \eqref{stripe2} in place of the maximum weight bound, gives $O(\tau^2\mu_i^2 L^2/N)$ for the expected ordered simultaneous losses. All estimates concern true histories. Divide the record and residual terms by $N-i$, sum \eqref{stepbound} using \eqref{tail}, and charge at most $\tau\E|\I_b|$ for the terminal rule. This proves Theorem~\ref{polygrid}.
 
 \section{Sharp thresholds for a fixed number of corrections}\label{series}
 The rational clock uses the complete list of lengths of the empty groups. We ask how accurately one can predict using a fixed initial segment of its expansion. The comparison will also locate the transition for the single multiplier in \eqref{adaptive}.

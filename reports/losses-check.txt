@@ -1,0 +1,7 @@
+Square {'prefixes': 272, 'continuations': 20316, 'nontrivial_survival': 137, 'heavy': 384, 'light': 2064}
+Cyclic triples {'prefixes': 32, 'continuations': 1380, 'nontrivial_survival': 18, 'heavy': 36, 'light': 252}
+Profiles: 5 cyclic systems and 127 nonempty Fano patches, 129 exhaustive cuts, 7 rejections
+Small paired systems: 1950 exact overlap comparisons
+Large paired system q 0 lower 13711/21384 TV rounded 0.998862093
+Large paired system q 1/1000000 lower 13711/21384 TV rounded 0.999998704
+Large paired system q 1/65536 lower 13711/21384 TV rounded 1.0
