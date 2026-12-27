@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Fractional packings and weighted hypergraph counts}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\up}{\uparrow}
+\newcommand{\pack}{\mathcal P}
+\hypersetup{pdftitle={One fractional packing for weighted hypergraph counts}}
+\begin{document}
+\paperheading{One fractional packing for weighted\\hypergraph counts}
+\begin{abstract}
+We study the total weight of the edges contained in a random vertex
+set. One deterministic logarithmic optimization gives estimates for
+the hit probability, all increasing concave observables and every
+fixed positive real moment. The errors in logarithms are at most
+linear in the rank, independently of the number of vertices and
+the range of the weights. Under planting, the same optimizer assigns
+each edge a score that tracks the sample log likelihood with exponential
+tails. Its multipliers give nested tests at every cost ratio. The
+estimates hold for log-submodular inclusion probabilities, including
+unequal independent sampling and uniform fixed-size sampling. The
+optimization tensorizes, and products of one-point examples require
+linear logarithmic errors.
+\end{abstract}
+
+\section{The problem and one optimization}
+A single small set can account for many occurrences of a configuration,
+and different parts of a family can have different such sets. How much
+can one infer about the distribution of a weighted count by imposing just
+one deterministic inequality for each possible subset of an edge?
+We give a common approximation for several distributional questions.
+It uses a weighted logarithmic objective on the usual fractional packing
+polytope. We first state what the approximation guarantees, then compare
+it with optimizing separately at each moment order.
+
+Let $R$ have law $\PP$ on subsets of a finite set $V$. Write
+$\pi(S)=\PP(S\subseteq R)$ and assume
+\begin{equation}\label{lsm}
+ \pi(U\cup W)\pi(U\cap W)\le\pi(U)\pi(W)\qquad(U,W\subseteq V).
+\end{equation}
+This concerns inclusion probabilities, not point probabilities.
+Let $\HH$ be any nonempty family of subsets of $V$ of rank
+$k=\max_{X\in\HH}|X|$, with $\pi(X)>0$ for each $X\in\HH$.
+Write $\mathcal S=\bigcup_{X\in\HH}2^X$, including the empty set.
+For arbitrary positive edge weights $w_X$ put
+\[
+ I_X=\ind_{\{X\subseteq R\}},\qquad Z=\sum_X w_X I_X,\qquad
+ a_X=w_X\pi(X),\qquad m=\E Z=\sum_X a_X.
+\]
+Unqualified sums over $X$ run over $\HH$, and those over $S$ over
+$\mathcal S$. We use $Z^0=\ind_{\{Z>0\}}$. No regularity or uniformity
+of the edges is required.
+
+Define
+\begin{equation}\label{poly}
+ \pack=\left\{z\ge0:\ z^\up(S):=\sum_{X\supseteq S} z_X\le\pi(S)
+                         \ \text{for all }S\in\mathcal S\right\}.
+\end{equation}
+In particular $\sum_X z_X\le1$. Choose the unique maximizer
+\begin{equation}\label{prog}
+ z^*=\arg\max_{z\in\pack}\sum_X a_X\log z_X,\qquad
+ D_X=\frac{a_X}{z_X^*}.
+\end{equation}
+The feasible set is compact and contains a strictly positive point
+with strict inequalities, so $z^*$ is positive by the log barrier
+at zero and unique by strict concavity. There are at most
+$2^k|\HH|$ incidences in \eqref{poly}. The description presumes
+access to the edges and the required inclusion probabilities. A
+succinctly defined family may be exponentially large.
+
+For a nonnegative $f$ vanishing at zero write
+\[
+ M(f)=\sum_X z_X^* f(D_X),\quad
+ M_q=\sum_X a_X D_X^{q-1},\qquad C(t)=\sum_X z_X^*\min(D_X,t).
+\]
+Thus $M_0=\sum_X z_X^*$, $M_1=m$. The measure assigning mass $z_X^*$
+to $D_X$ can be completed to a probability by adding the missing
+mass at zero.
+
+For $j\ge1$ let $B_j$ be the maximum number of distinct intersections
+$U\cap X$, $X\in\HH$, where $U$ is a union of at most $j$ edges with
+$\pi(U)>0$. Include the empty union. Put $B=B_1$, $A=2^k$. Then
+$B\le A$ and $B_j\le\sum_{\ell=0}^k\binom{jk}{\ell}\le(ej)^k$
+for $k\ge1$ by the binomial theorem with argument $1/j$.
+
+\begin{theorem}[One packing for all orders]\label{main}
+For every increasing concave $f:[0,\infty)\to[0,\infty)$
+with $f(0)=0$,
+\begin{equation}\label{conc}
+ \frac{M(f)}{1+B}\le\E f(Z)\le A M(f).
+\end{equation}
+This includes $\min(Z,t)$ for all $t>0$ and the discontinuous
+function $\ind_{\{Z>0\}}$. For $0\le q<1$,
+\begin{equation}\label{small}
+ B^{q-1}M_q\le \E Z^q\le A^{1-q}M_q .
+\end{equation}
+For $q>1$ write $u=\lfloor q-1\rfloor$ and $\eta=q-1-u$. Then
+\begin{equation}\label{large}
+ A^{1-q}M_q\le\E Z^q\le K_q M_q,\qquad
+ K_q=\left(\prod_{j=1}^{u} B_j\right)B_{u+1}^{\eta}.
+\end{equation}
+\end{theorem}
+
+In particular at every fixed order the logarithmic error is $O_q(k)$.
+Section~\ref{examples} gives product examples forcing this order.
+For sequences with speed $v$ and $k=o(v)$, the normalized logarithms
+therefore have exactly the same upper and lower limits as the deterministic
+formula. This remains true at phase transitions.
+
+\paragraph{Planting and testing.}
+Let $\QQ$ be the joint experiment choosing $X$ with probability $a_X/m$
+and then sampling $R$ conditional on $X\subseteq R$ under $\PP$.
+The likelihood ratio of $\QQ_R$ against $\PP$ is $Z/m$. An arbitrary
+positive prior can be used by taking $w_X$ equal to its mass divided
+by $\pi(X)$. The multipliers $y_S\ge0$ for \eqref{prog} satisfy
+\begin{equation}\label{prices}
+ D_X=\sum_{S\subseteq X} y_S,\qquad
+ y_S>0\ \Longrightarrow\ (z^*)^\up(S)=\pi(S).
+\end{equation}
+Indeed the gradient of the objective at the maximizer lies in the
+cone of the tight constraint normals. Otherwise separation would
+give a feasible direction of strict increase, since the other finitely
+many constraints have slack. Conversely \eqref{prices} certifies
+optimality by the supporting hyperplane inequality for the logarithm.
+All conclusions hold for every choice of such multipliers.
+
+\begin{theorem}[Information and tests]\label{info}
+Under the actual joint planting experiment,
+\begin{equation}\label{ratios}
+ \E_\QQ[Z/D_X]\le B,\qquad \E_\QQ[D_X/Z]\le 1 .
+\end{equation}
+In particular the probabilities of $Z>e^s D_X$ and $Z<e^{-s}D_X$
+are at most $Be^{-s}$ and $e^{-s}$, respectively. Moreover
+\begin{equation}\label{kl}
+ 0\le D_{\rm KL}(\QQ_R\Vert\PP)-\sum_X\frac{a_X}{m}\log\frac{D_X}{m}
+       \le \log B .
+\end{equation}
+For every $c>0$, reject the null if $S\subseteq R$ for some $S$
+with $y_S>cm$. Its risk
+$c\PP(\mathrm{reject})+\QQ_R(\mathrm{accept})$ is at most
+$A(1+B)$ times the minimum over all tests. The rejection regions
+are nested as $c$ varies.
+\end{theorem}
+
+For a sequence with $k=o(v)$, $\log(Z/m)/v$ under planting and
+$\log(D_X/m)/v$ under the edge prior differ by $o_{\QQ}(1)$ and
+have the same weak limits. The error bounds at a fixed positive
+tolerance are exponential in $v$. They do not imply exponential
+equivalence at every rate.
+
+\paragraph{Scope of the sampling assumption.}
+Under independent, unequal retention \eqref{lsm} is an equality.
+For a uniform $l$-subset of an $n$-set the inclusion probability
+at size $s\le l$ is $(l)_s/(n)_s$ in falling factorials. Its
+successive ratios $(l-s)/(n-s)$ decrease, giving \eqref{lsm}
+including the zero cases. Another example is a finite determinantal
+process with $\pi(S)=\det K_{S,S}$, $0\preceq K\preceq I$, by
+the Hadamard--Fischer determinant inequality. Independent samples
+on disjoint ground sets preserve \eqref{lsm}.
+
+\paragraph{Relation to previous methods.}
+For homogeneous independent sampling, maximizing $\sum_X z_X$
+in \eqref{poly} gives the dual of a fractional expectation cover.
+Friedgut, Kahn and Shikhelman \cite[Theorem 2.4 and Section 5]{FKS}
+already compare this quantity to hit probability by a weighted second
+moment for bounded minterms. Our intersection calculation builds on
+this argument. Spread measures and threshold comparisons are studied
+in \cite{FKNP,Open}. We work at fixed sampling probabilities with
+losses exponential in rank. These bounds give no constant-factor
+comparison between threshold locations.
+
+The weighted logarithmic objective and its multipliers are familiar
+from proportional fairness in network allocation \cite{Kelly}.
+Schudy and Sviridenko \cite{SS} study moments and concentration for
+multilinear polynomials of independent random variables. Related
+planting models occur in subgraph recovery \cite{LPRZ}.
+Here we ask how one positive packing and its multipliers describe
+weighted raw moments on both sides of order one, the likelihood under
+planting and the risk of testing. Our results concern distinguishing
+the sample laws, without estimating the planted edge.
+
+\section{The two comparisons}
+The two sides of the moment estimates use different facts. A feasible
+packing gives conditional bounds on one auxiliary random variable.
+Tight constraints allow the original count to be decomposed into
+terms of known conditional means.
+
+\subsection{Conditioning on a union}
+For positive $z\in\pack$ put
+\[
+ U_X=\frac{z_X I_X}{\pi(X)},\qquad W=\sum_X U_X,\qquad
+ d_X=a_X/z_X,\qquad Z=\sum_X d_X U_X .
+\]
+Use $\E_H$ for expectation conditional on $H\subseteq R$ when
+$\pi(H)>0$.
+\begin{lemma}\label{conditional}
+If $H$ is a union of at most $j$ edges, $j\ge1$, and $\pi(H)>0$,
+then for every integer $l\ge0$,
+\[
+ \E_H W^l\le\prod_{i=j}^{j+l-1} B_i .
+\]
+In particular $\E_X W\le B$ and $\E_X W^{q-1}\le K_q$ for
+$X\in\HH$ and $q>1$.
+\end{lemma}
+\begin{proof}
+For the first moment, by \eqref{lsm} and \eqref{poly},
+\[
+ \E_H W=\sum_Y z_Y\frac{\pi(H\cup Y)}{\pi(H)\pi(Y)}
+ \le\sum_{S}\frac{1}{\pi(S)}\sum_{Y:\,H\cap Y=S}z_Y
+ \le B_j ,
+\]
+summing only over distinct intersections. For higher moments expand
+one factor and condition on the union:
+\[
+ \E_H W^l=\sum_Y z_Y\frac{\pi(H\cup Y)}{\pi(H)\pi(Y)}
+                         \E_{H\cup Y}W^{l-1}
+\]
+with zero terms omitted. This gives the integer assertion by induction,
+including the empty product. Interpolate the two adjacent integer
+moments by H\"older to get $K_q$.
+\end{proof}
+
+For an arbitrary positive $z$ write $M_z(f)=\sum_X z_X f(d_X)$ and
+$M_{z,q}=\sum_X z_X d_X^q$. At the optimizer these are $M(f)$ and $M_q$.
+For $q>1$, convexity with probabilities $U_X/W$ gives
+\[
+ \E Z^q\le \E\sum_X U_X d_X^q W^{q-1}
+          =\sum_X z_X d_X^q\E_X W^{q-1}\le K_q M_{z,q}.
+\]
+Expressions involving division by $W$ are used only on $\{W>0\}$,
+which equals $\{Z>0\}$. For $0\le q<1$ the first inequality reverses,
+with equality at zero. Jensen for the negative exponent on each
+conditional space gives
+\begin{equation}\label{primal}
+ \E Z^q\ge\sum_X z_X d_X^q\E_X W^{q-1}
+          \ge B^{q-1} M_{z,q}.
+\end{equation}
+For increasing concave $f$ vanishing at zero we have
+$f(Wd)\ge\min(W,1) f(d)$. Hence
+\[
+ \E f(Z)\ge\E\sum_X\frac{U_X}{1+W} f(d_X)
+   =\sum_X z_X f(d_X)\E_X\frac1{1+W}\ge\frac{M_z(f)}{1+B}.
+\]
+These inequalities do not require optimizing $z$.
+
+\subsection{Decomposition over tight constraints}
+Now take $z=z^*$, so $d_X=D_X$. With $y_S$ from \eqref{prices}, let
+\[
+ W_S=\sum_{X\supseteq S} U_X,\qquad
+ Z=\sum_S y_S W_S,\qquad \sum_S y_S\pi(S)=m .
+\]
+The last identity follows by summing \eqref{prices} against $z_X^*$.
+For $y_S>0$, $W_S$ vanishes unless $S\subseteq R$ and has conditional
+mean one there by tightness. Thus for increasing concave $f$ as above,
+\begin{equation}\label{dual}
+ \E f(Z)\le\sum_S\pi(S)f(y_S)
+ =\sum_X z_X^*\sum_{S\subseteq X} f(y_S)
+ \le A M(f).
+\end{equation}
+The first inequality is subadditivity followed by conditional Jensen;
+subadditivity follows by comparing $f(x),f(y)$ with their respective
+fractions of $f(x+y)$. The same proof applies to the indicator of
+strict positivity. For $f(t)=t^q$, $0\le q<1$, the final factor
+improves to $A^{1-q}$ by Jensen on the at most $A$ summands padded
+by zeros, with the zero-order convention. For $q>1$ superadditivity
+and Jensen reverse the inequalities, giving the factor $A^{1-q}$ on
+the lower side. Together with Lemma~\ref{conditional} this proves
+Theorem~\ref{main}.
+
+\begin{remark}\label{active}
+One can replace $A$ throughout these conclusions by
+$\max_X\#\{S\subseteq X:y_S>0\}$. If multipliers are known only
+approximately, the conditional estimates for any feasible positive
+$z$ still apply. For any $y\ge0$ with $\sum_{S\subseteq X} y_S\ge d_X$,
+the first inequality of \eqref{dual} remains valid: conditional
+means are at most one and the decomposition dominates $Z$.
+This gives checkable upper and lower bounds without solving the
+optimization exactly.
+\end{remark}
+
+\subsection{Information and testing}
+\begin{proof}[Proof of Theorem~\ref{info}]
+The joint mass of $(X,R)$ is $\PP(R)U_XD_X/m$. Consequently
+\[
+ \E_\QQ[Z/D_X]=\E[WZ]/m
+       =m^{-1}\sum_X a_X\E_X W\le B.
+\]
+Whenever $X\subseteq R$, $D_X\le V_R:=\sum_{S\subseteq R}y_S$,
+where throughout the sum uses $S\in\mathcal S$. Since $\E V_R=m$,
+\[
+ \E_\QQ[D_X/Z]\le \E_\QQ[V_R/Z]
+              =m^{-1}\E[V_R\ind_{\{Z>0\}}]\le1 .
+\]
+Apply Markov in each direction and take logarithms using Jensen
+to obtain the tail bounds and \eqref{kl}.
+
+For testing, put $t=cm$. The minimum risk is $\E\min(Z,t)/m$
+by pointwise choice. The union bound gives null cost at most
+$m^{-1}\sum_{y_S>t}t\pi(S)$. On acceptance all these terms in
+$Z=\sum_S y_S W_S$ vanish. The alternative error is at most
+$m^{-1}\sum_{y_S\le t}y_S\pi(S)$. Thus the risk is bounded by
+$m^{-1}\sum_S\pi(S)\min(y_S,t)\le A C(t)/m$ by the last two
+steps of \eqref{dual}. Theorem~\ref{main} finishes the proof.
+\end{proof}
+
+\section{What changes if each order gets its own packing?}
+Here we give a separate variational formula and a product rule. These
+also clarify which losses in the common approximation are avoidable.
+
+\begin{theorem}\label{opt}
+For $0\le q<1$ put $P_q=\sup_{z>0,\,z\in\pack}M_{z,q}$, and for
+$q>1$ use the infimum instead. Define
+$P_f=\sup_{z>0,\,z\in\pack}M_z(f)$ for increasing concave $f$
+vanishing at zero. Then
+\begin{align}
+ B^{q-1}P_q&\le \E Z^q\le P_q &&(0\le q<1),\label{qopt1}\\
+ P_q&\le \E Z^q\le K_q P_q &&(q>1),\label{qopt2}\\
+ P_f/(1+B)&\le \E f(Z)\le P_f .\label{fopt}
+\end{align}
+Under independent products with Cartesian products of the edge
+families and multiplicative weights, $P_q$ and $M_q$ multiply.
+The packing \eqref{prog} is the tensor product of the factor packings.
+\end{theorem}
+
+\begin{proof}
+One side in each display follows by optimizing the estimates in
+Section 2. For the other, assign a realized sample with $Z>0$ to an
+edge with probabilities $w_X I_X/Z$. The unconditional assignment
+masses
+\[
+ \widehat z_X=\E[\ind_{\{Z>0\}}w_X I_X/Z]
+\]
+are positive, interpreting the integrand as zero when $Z=0$.
+They are feasible because assignment to an edge containing $S$
+requires $S\subseteq R$. The conditional mean of $Z$ given
+assignment to $X$ is $a_X/\widehat z_X$. Jensen proves the remaining
+inequalities. Thus $P_0$ is the classical fractional cover value by
+linear programming duality, with the supremum unchanged on allowing
+zero entries.
+
+For the product rule identify the product edges with unions on
+disjoint vertex sets. Every packing constraint is indexed by
+$S_1\cup S_2$, with capacity $\pi_1(S_1)\pi_2(S_2)$. Product
+packings are feasible. For \eqref{prog} the product of two certificates
+\eqref{prices}, with multipliers $y^1_{S_1}y^2_{S_2}$, is a certificate
+for the product packing, since positive multipliers require tightness
+in both factors. This proves the assertion about $M_q$.
+For $q>0$, $q\ne1$, the order-specific optimum is positive:
+for $q>1$ a zero entry gives infinite cost, and for $0<q<1$ moving
+toward a strictly positive feasible point gains order $t^{1-q}$ at
+a zero entry against losses $O(t)$ elsewhere. The same gradient
+argument now gives \eqref{prices} with $D_X$ replaced by
+$(a_X/z_X)^q$, after cancelling a common factor $|1-q|$.
+Again multiply certificates. At zero use products of primal packings
+and dual covers, the latter satisfying $\sum_{S\subseteq X} y_S\ge1$.
+\end{proof}
+
+\paragraph{Divergence interpretation.}
+With $p_X=a_X/m$ the prior and $q>0$, $q\ne1$, the deterministic
+quantity
+\[
+ \inf_{z>0,\,z\in\pack}\frac{1}{q-1}\log\sum_X p_X^q z_X^{1-q}
+      =\frac{1}{q-1}\log(P_q/m^q)
+\]
+is the least R\'enyi divergence from the prior to a feasible
+subprobability (complete both distributions by a cemetery state).
+The corresponding sample divergence is
+$(q-1)^{-1}\log(\E Z^q/m^q)$. It lies above the infimum by
+at most $\log B$ for $0<q<1$ and $(q-1)^{-1}\log K_q$ for
+$q>1$. Equation~\eqref{kl} is the order-one statement with the
+ordinary relative entropy projection. The assignment law above is
+a single channel explaining all the lower bounds on divergence:
+it maps $\QQ_R$ to the prior and $\PP$ to a feasible subprobability
+completed at the cemetery state.
+
+\subsection{A list bound for recovering the planted edge}
+The score in \eqref{prog} is computed before sampling. It estimates
+the logarithm of the effective number of candidates through
+\[
+ h_X=\log\frac{\pi(X)}{z_X^*}\ge0.
+\]
+Let $L_l$ be the best probability that a list of at most $l$ edges
+computed from the sample contains the plant, for any integer $l\ge1$.
+
+\begin{corollary}\label{list}
+For $s>0$ the following bounds hold under $\QQ$:
+\[
+ \QQ(h_X\le\log l-s)-B e^{-s}
+ \le L_l\le
+ \QQ(h_X\le\log l+2s)+2 e^{-s}.
+\]
+Moreover $0\le H_\QQ(X\mid R)-\E_\QQ h_X\le\log B$.
+\end{corollary}
+\begin{proof}
+The negative log posterior mass at the true edge is
+$J=\log(Z/w_X)=h_X+\log(Z/D_X)$. Listing every edge of posterior
+mass at least $1/l$ proves the lower bound by Theorem~\ref{info}.
+For any list the total posterior mass on its entries with
+$J>\log l+s$ is at most $e^{-s}$. On the remaining entries,
+$h_X>\log l+2s$ requires $D_X/Z>e^s$. This proves the upper
+bound. The entropy assertion follows by taking expectations.
+\end{proof}
+
+\subsection{Certificates before convergence}
+For implementation one may start with any prices $y_S\ge0$ satisfying
+$\sum_S\pi(S)y_S=m$ and giving every edge a positive score
+$d_X=\sum_{S\subseteq X}y_S$. Set
+\[
+ u_X=a_X/d_X,\qquad r=\max_S u^\up(S)/\pi(S),\qquad z_X=u_X/r .
+\]
+Then $r\ge1$ by averaging with weights $y_S\pi(S)/m$, and $z$ is
+feasible. Concavity of the logarithm yields
+\[
+ \frac1m\sum_X a_X\log\frac{z_X^*}{u_X}
+ \le\log\left(\frac1m\sum_X z_X^*d_X\right)\le0 .
+\]
+Consequently the normalized objective gap at $z$ is at most $\log r$.
+The ratio estimates \eqref{ratios} hold with $d_X$ replacing $D_X$
+and $rB$ replacing $B$: use the feasible $z$ in the first calculation
+and the given prices in the second.
+
+The price terms no longer need be tight. Put $b_S=y_S u^\up(S)$.
+The count is still a sum of nonnegative terms supported on
+$S\subseteq R$, now of means $b_S$. Conditional Jensen gives
+\[
+ \E\min(Z,t)\le\sum_S\min(b_S,t\pi(S)),\qquad
+ \E Z^2\ge\sum_S b_S^2/\pi(S).
+\]
+The opposite bounds use the feasible $z$ in Section 2.
+The accompanying \texttt{packing.py} searches by multiplying each
+price by $u^\up(S)/\pi(S)$ at every step. It rounds and normalizes
+expenditures and evaluates the certificates in rational arithmetic.
+The bounds need no convergence guarantee for this search.
+
+\section{Examples and obstructions}\label{examples}
+\paragraph{An explicit solution with independent components.}
+Suppose the edges are disjoint, and let $p_X=\pi(X)$. The constraints
+reduce to $z_X\le p_X$ and $\sum_X z_X\le1$. Indeed every nonempty
+subset constraint involves at most one edge. Here assume all edges
+nonempty. If $\sum_X p_X\le1$ take $z_X^*=p_X$. Otherwise choose
+$\lambda>0$ with $\sum_X\min(p_X,a_X/\lambda)=1$ and set
+$z_X^*=\min(p_X,a_X/\lambda)$. A certificate consists of price
+$\lambda$ on the empty set and $(w_X-\lambda)_+$ on each edge,
+using $\lambda=0$ in the first case. Thus the score is
+$\max(w_X,\lambda)$. By Theorem~\ref{opt} this calculation applies
+separately in each of arbitrarily many independent factors.
+
+\paragraph{Why the logarithmic loss cannot be sublinear in general.}
+Use $k$ disjoint pairs of vertices. An edge takes exactly one member
+of each pair, with weight one. Retain independently with probability
+$1/2$. In one pair $z^*=(1/2,1/2)$ and both scores are one.
+Products give $M_q=1$ for every order, and also $P_q=1$ for
+$q\ne1$ by symmetry or the product rule. But
+\[
+ Z\ \stackrel{\rm law}{=}\ \prod_{i=1}^k Y_i,\quad
+ Y_i\ \text{independent }\operatorname{Bin}(2,1/2),\qquad
+ \E Z^q=(1/2+2^q/4)^k \quad(q\ge0).
+\]
+At order zero the hit probability is $(3/4)^k$. Under planting the
+log likelihood has mean $k(\log2)/2$, while the deterministic
+relative entropy is zero. These are obstructions for the specified
+approximations, without any claim that the numerical constants in
+the theorems are optimal.
+
+\paragraph{Why choosing the densest remaining subset can fail.}
+Consider $n$ singleton edges retained independently with probability
+$1/2$ and weights $3^{-i}$ for $1\le i\le n$. A tempting algorithm
+chooses the subset $S$ maximizing the remaining expected weight of
+edges containing $S$ divided by $\pi(S)$, charges $\pi(S)$ and
+deletes those edges. Each time the heaviest remaining singleton
+beats the empty set, since the total remaining expectation is at
+most $3/4$ of its weight. The resulting cost is $n/2$ against a
+hit probability below one, already at rank one. Equation~\eqref{poly}
+enforces all constraints simultaneously.
+
+\paragraph{Why inclusion structure matters.}
+Retain all $n$ vertices together with probability $1/n$, and otherwise
+retain none. For singleton edges of weight one the program gives
+$z_X^*=1/n$, $D_X=1$, hence $M_0=1$. The hit probability is $1/n$.
+Here \eqref{lsm} fails even on two singletons.
+
+\section{An application to completions in the square grid}\label{grid}
+We first give a comparison that does not require solving the
+optimization. For $X\in\HH$ put
+\[
+ D_X^{\rm loc}=\max_{S\subseteq X}\frac{\sum_{Y\supseteq S}a_Y}{\pi(S)} .
+\]
+This uses all edges, with no deletions.
+\begin{lemma}\label{local}
+Under the joint planting law,
+\[
+ \E_\QQ[Z/D_X^{\rm loc}]\le B,\qquad
+ \E_\QQ[D_X^{\rm loc}/Z]\le 2^k.
+\]
+The second inequality requires no assumption on $\pi$ beyond positive
+inclusion of the edges.
+\end{lemma}
+\begin{proof}
+For fixed $X$, group the terms of $\E_X Z$ by $S=X\cap Y$ as
+in Lemma~\ref{conditional}. The result is at most $B D_X^{\rm loc}$.
+For the other direction, on $X\subseteq R$ the maximum is at most
+$\sum_{S\subseteq R,\,S\in\mathcal S}\sum_{Y\supseteq S} a_Y/\pi(S)$.
+The expectation of this sum under $\PP$ is $\sum_Y2^{|Y|}a_Y$.
+Use the sample likelihood $Z/m$ as in Theorem~\ref{info}.
+\end{proof}
+
+As a consequence, concentration of the sample log count under planting
+can control \emph{all} extension counts through a typical edge, even
+when the edge family itself is deterministic. The following statement
+uses as input the moment estimates of the companion grid manuscript
+\cite{grid}; it is not an independent proof of those estimates.
+
+\begin{theorem}[Completions through a typical legal set]\label{completion}
+Let $\mathcal F_k$ be the $k$-subsets of an $n$ by $n$ grid with
+no three collinear, $L=\log n$, $k=o(n)$ and $k^2L/n^2\to\infty$.
+Write $H=\log|\mathcal F_k|$ and $v_0=k^3L/n^2$. For every fixed
+$\epsilon>0$ there exists $c>0$ such that, apart from a proportion
+at most $\exp(-c v_0)$ of $X\in\mathcal F_k$, simultaneously for
+every $S\subseteq X$,
+\begin{equation}\label{completioneq}
+ \#\{Y\in\mathcal F_k:Y\supseteq S\}
+ \le \exp\{(1-|S|/k)H+\epsilon v_0\}.
+\end{equation}
+All completions in the full grid are counted, including exceptional
+ones. The two endpoints $S=\varnothing,X$ attain the exponent without
+the error.
+\end{theorem}
+
+\begin{proof}
+Use the positive constant $\gamma$ of \cite{grid}, namely $2/\pi^2$
+times the minimum cubic projection energy of a probability on the
+square in its normalization. Take an auxiliary Bernoulli sample with
+\[
+ d=\gamma k^2L/n^2,\qquad p=\frac{e^d}{n\sqrt L},\qquad
+ m_0=n\sqrt{d/L},\quad v=m_0 d,\quad s=k/m_0=\gamma^{-1/2}.
+\]
+Thus $d\to\infty$, $d=o(L)$ and $v=\gamma^{3/2}v_0$. In this
+application all edge weights are one and $m=\E Z=|\mathcal F_k|p^k$.
+We use precisely two inputs:
+\begin{equation}\label{inputs}
+ \log m=o(v),\qquad
+ \limsup_n v^{-1}\log\E Z^{1+\delta}\le C\delta^2
+                       \quad(0<\delta\le\delta_0).
+\end{equation}
+The first is the order-one result of \cite[Theorem 2]{grid}.
+For clarity, the second uses its intersection estimate with the
+whole overlap interval, not the off-critical part of that theorem.
+The upper bound there is the maximum over $0\le z\le s$ of
+\[
+ (1+\delta)s-\delta z-
+ (1+\delta)\gamma[s-(1-(1+\delta)^{-1/3})z]^3 .
+\]
+At $\delta=0$ both value and first derivative vanish because
+$\gamma s^2=1$, and the second derivative is uniformly bounded
+on a compact parameter rectangle. This proves \eqref{inputs}.
+
+Under planting $X$ is a uniform full-grid legal set. For fixed
+$\rho>0$, Markov and \eqref{inputs} give
+\[
+ \QQ(Z>e^{\rho v})\le e^{-\rho\delta v}\E Z^{1+\delta}/m
+                  \le e^{-c_\rho v}
+\]
+by fixing $\delta>0$ sufficiently small. By Lemma~\ref{local},
+$\QQ(D_X^{\rm loc}>e^{2\rho v})\le e^{-c_\rho v}+2^k e^{-\rho v}$.
+Since $k=o(v)$ this is exponentially small. Outside the exception,
+for every $S\subseteq X$ the count in \eqref{completioneq} times
+$p^{k-|S|}$ is at most $e^{2\rho v}$. Use
+$-k\log p=H-o(v)$ and choose $\rho$ sufficiently small.
+\end{proof}
+
+\paragraph{A robust restriction consequence.}
+For a deterministic $\mathcal A\subseteq\mathcal F_k$ with
+$\log(|\mathcal F_k|/|\mathcal A|)=o(v_0)$, there are
+$\mathcal A'\subseteq\mathcal A$ of relative size $1-o(1)$ in
+$\mathcal A$ such that
+\[
+ \max_{S\subseteq V}
+ \frac{\#\{X\in\mathcal A':S\subseteq X\}}{|\mathcal A'|}
+                       e^{|S|H/k}\le e^{o(v_0)} .
+\]
+Indeed remove the exceptional sets for a sufficiently slowly
+decreasing sequence of tolerances in Theorem~\ref{completion}.
+For each $S$ with positive numerator use one remaining $X$ containing
+it. The resulting bound has a global additive $o(v_0)$ in the
+logarithm. It gives no sharp relative estimate for a single site.
+
+\paragraph{Open problems.}
+Determine the best dependence on rank in \eqref{small} and
+\eqref{kl}. Does a stronger comparison hold when the family cannot
+be decomposed into products, under a quantitative mixing hypothesis?
+For the grid, determine the largest extension count through a typical
+edge when $|S|/k$ converges to a fixed interior value. The chord in
+\eqref{completioneq} is only an upper bound there.
+
+\section*{Provenance}
+Research draft developed with OpenAI Codex (GPT-6) for mathematical
+exploration, proof checks and writing. The grid application uses
+an earlier project manuscript. The present arguments await independent
+review. No priority or peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{FKS} E. Friedgut, J. Kahn and C. Shikhelman,
+\href{https://arxiv.org/abs/1312.2432}{Thresholds and expectation-thresholds
+of monotone properties with small minterms}, arXiv:1312.2432.
+\bibitem{FKNP} K. Frankston, J. Kahn, B. Narayanan and J. Park,
+\href{https://arxiv.org/abs/1910.13433}{Thresholds versus fractional
+expectation-thresholds}, arXiv:1910.13433.
+\bibitem{Open} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026}{Integral and fractional expectation thresholds are equivalent},
+research preprint (2026).
+\bibitem{Kelly} F. P. Kelly, A. K. Maulloo and D. K. H. Tan,
+\href{https://doi.org/10.1057/palgrave.jors.2600523}{Rate control for
+communication networks: shadow prices, proportional fairness and
+stability}, J. Oper. Res. Soc. 49 (1998), 237--252.
+\bibitem{SS} W. Schudy and M. Sviridenko,
+\href{https://arxiv.org/abs/1109.5193}{Bernstein-like concentration and
+moment inequalities for polynomials of independent random variables:
+multilinear case}, arXiv:1109.5193.
+\bibitem{LPRZ} D. Lee, F. Pernice, A. Rajaraman and I. Zadik,
+\href{https://arxiv.org/abs/2503.15723}{The fundamental limits of
+recovering planted subgraphs}, arXiv:2503.15723.
+\bibitem{grid} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/53a386264bfa8c80232010f3276ca5f8c79d0318/paper/RandomGridOverlap.tex}{Counting and overlap in the random no-three-in-line problem},
+Section 4 and Theorem 2, repository revision 53a3862.
+\end{thebibliography}
+\end{document}
