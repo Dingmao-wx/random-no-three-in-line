@@ -47,6 +47,8 @@ times the square of the layer size divided by the sample size.
 At the recovery centre the observation selects one of the two
 overlap ranges with high probability. Every limiting mixing weight
 is attainable by adjusting the noise level inside this centre.
+A symmetric deletion formula for arbitrary priors gives Gaussian
+quantile lower bounds on the widths in both sampling models.
 \end{abstract}
 
 \section{Introduction}
@@ -194,8 +196,9 @@ keep the spatial correction and cover fixed sample size as well.
 \input{sharp}
 \input{critical}
 \input{decision}
+\input{window}
 \section{Questions}
-What are the sharp widths in Corollary~\ref{cor:decwidth} and
+What are the sharp widths in Theorem~\ref{thm:window} and
 the limiting profiles about a specified finer centring?
 What is the corresponding
 law when an ordinary sample is conditioned only on a hit?
@@ -215,6 +218,7 @@ human verification.
 \bibitem{GS} D. Gamarnik and M. Sudan, Limits of local algorithms over sparse random graphs, \href{https://arxiv.org/abs/1304.1831}{arXiv:1304.1831} (2013).
 \bibitem{GK} R. K. Guy and P. A. Kelly, The no-three-in-line problem, \emph{Canad. Math. Bull.} \textbf{11} (1968). \href{https://doi.org/10.4153/CMB-1968-062-3}{doi:10.4153/CMB-1968-062-3}.
 \bibitem{LPRZ} D. Z. Lee, F. Pernice, A. Rajaraman and I. Zadik, The fundamental limits of recovering planted subgraphs (extended abstract), \emph{Proceedings of Machine Learning Research} \textbf{291} (2025), 3578--3579. \href{https://proceedings.mlr.press/v291/lee25a.html}{PMLR}.
+\bibitem{GEXIT} C. M\'easson, A. Montanari, T. Richardson and R. Urbanke, The generalized area theorem and some of its consequences, \href{https://arxiv.org/abs/cs/0511039}{arXiv:cs/0511039} (2005).
 \bibitem{PW} M. S. Payne and D. R. Wood, On the general position subset selection problem, \href{https://arxiv.org/abs/1208.5289}{arXiv:1208.5289} (2012).
 \bibitem{Pre} T. Prellberg, A discrete wavefront construction for the no-three-in-line problem, \href{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629} (2026).
 \bibitem{varGK} kiro\_c1\_collinear and lattice\_lift\_research, A variational Guy--Kelly heuristic: optimal density profiles raise the no-three-in-line constant to about 1.867, \href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation research note 3, v3} (2026).

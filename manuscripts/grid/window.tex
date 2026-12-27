@@ -1,0 +1,270 @@
+\section{Spatial lower bounds for the recovery window}\label{sec:window}
+
+The fixed-size model has no fluctuations of the sample size.
+Nevertheless its recovery window has at least a square-root scale.
+The relevant variance comes from the locations of the noise sites.
+Let $\varphi=\Phi'$ and $I(v)=\varphi(\Phi^{-1}(v))$ for $0<v<1$,
+with $I(0)=I(1)=0$.
+
+\begin{theorem}\label{thm:window}
+Use the common sequence of plant sizes and the crossings of
+Corollary~\ref{cor:decwidth}. Put $P_{1,\lambda}=t_\lambda$,
+$P_{0,\lambda}=Np_\lambda$ and $W_b=\sqrt{n(\chi-b)}$.
+For $b=0,1$ and $0<\lambda_2<\lambda_1<1$,
+\begin{equation}\label{win:main}
+ \liminf_{n\to\infty}
+ \frac{P_{b,\lambda_2}-P_{b,\lambda_1}}{W_b}
+ \ \ge\ \Phi^{-1}(\lambda_1)-\Phi^{-1}(\lambda_2).
+\end{equation}
+If the ratio tends to this lower bound along a subsequence,
+then along that subsequence every fixed interior level
+$\lambda\in(\lambda_2,\lambda_1)$ satisfies
+\[
+ \Pr\{H(S)\ne{\bf1}_{\{Z_b\le\Phi^{-1}(\lambda)\}}\}\to0
+ \quad\text{at }P=P_{b,\lambda},
+\]
+where $Z_b$ is the normalized noise score in \eqref{win:score} below.
+This score uses the hidden plant.
+\end{theorem}
+
+In particular the fixed-size lower bound grows at least as $\sqrt n$
+since $\liminf\chi>1$. We need no upper bound on $\chi$ by a
+constant. Equality in \eqref{win:main} is a hypothesis, and the
+two lower bounds do not compare the actual widths.
+
+\subsection{A symmetric deletion formula for any prior}
+
+Use the finite model of Section~\ref{sec:decision}. For $i\in S$
+let $q_i=1-\mu_i$ and let $q_{ij}$ be the posterior probability
+that both $i,j$ are outside $X$, with $q_{ii}=q_i$.
+For $g(a)=a+(1-a)\log(1-a)$, with $0\log0=0$, define
+\[
+ A_f(S)=k^{-1}\sum_{i\in S}f_i g(\mu_i),\quad A=A_{\bf1},
+ \qquad
+ V(S,X)=1+k^{-1}\sum_{i\in S\setminus X}\log q_i .
+\]
+Only positive $q_i$ occur in the last sum almost surely.
+We have $\mathbb E[V\mid S]=A$. Write $a_f(T)$ and $a_f(p)$ for
+the two expectations of $A_f$, distinguishing the model by the
+argument. For a set $D$ write $f(D)=\sum_{i\in D}f_i$.
+
+\begin{theorem}\label{thm:exchange}
+For any prior on $k$-sets and any deterministic real weights $f$,
+in the fixed-size coupling with last added site $J$, $m=T-k>0$,
+\begin{align}
+ &\mathbb E[A_f(S_{T-1})-A_f(S_T)\mid S_T]\notag\\
+ &\qquad=\mathbb E[f_J(V(S_{T-1},X)-V(S_T,X))\mid S_T]\notag\\
+ &\qquad=\frac1{mk}\sum_{i,j\in S_T} f_i
+        \left(q_{ij}\log\frac{q_{ij}}{q_i q_j}-q_{ij}+q_i q_j\right).
+                                                        \label{win:exchange}
+\end{align}
+The logarithmic term is zero for $q_{ij}=0$. Consequently
+\begin{align}
+ a_f(T-1)-a_f(T)
+ &=-\frac{\mathbb E[A(S_{T-1})f(S_{T-1})]}{N-T+1}
+   -\frac{\mathbb E[V(S_T,X)f(S_T\setminus X)]}{m}
+       \quad\text{if } f([N])=0,                       \label{win:fixed}\\
+ -p(1-p)a_f'(p)
+ &=-\mathbb E\left[V(S,X)\{f(S\setminus X)-p f([N]\setminus X)\}\right]
+        \quad(0<p<1).                                 \label{win:ind}
+\end{align}
+In particular $a_f$ is nonincreasing for nonnegative weights.
+\end{theorem}
+\begin{proof}
+Given $S=S_T,J=i$ with $q_i>0$, the new absence probabilities
+are $q_{ij}/q_i$, including value one for the deleted coordinate.
+Let $D_{ij}$ denote the expression in parentheses in
+\eqref{win:exchange}. Expanding $g$ in the first expectation
+gives $(mk)^{-1}\sum_{i,j} f_j D_{ij}$, since terms proportional to $q_{ij}-q_i q_j$
+with coefficients depending only on $j$ cancel by $\sum_i q_{ij}=m q_j$ and $\sum_i q_i=m$.
+Here and below a row or column with zero marginal is zero.
+For the second expectation the conditional difference of the two
+logarithmic sums, multiplied by $q_i$, equals
+$\sum_j q_{ij}\log(q_{ij}/(q_i q_j))$. The deleted coordinate
+contributes zero to the new logarithmic sum. Subtracting
+$\sum_j(q_{ij}-q_i q_j)=0$ gives $\sum_j D_{ij}$.
+Now use symmetry. Each $D_{ij}\ge0$ by convexity.
+
+Given $S_{T-1},X$, the added site is uniform outside $S_{T-1}$.
+Given $S_T,X$, it is uniform on $S_T\setminus X$.
+Taking expectations gives \eqref{win:fixed}, with the first numerator
+replaced by $\mathbb E[A(S_{T-1})(f(S_{T-1})-f([N]))]$
+for general $f$. In the independent model the posterior given $S$
+is unchanged, and $m$ is binomial with parameters $N-k,p$.
+Differentiating the binomial mixture gives
+$-p a_f'(p)=\mathbb E[m(a_f(T-1)-a_f(T))]$, with zero term at $m=0$.
+The smaller-sample term after shifting the binomial index is
+$\frac{p}{1-p}\mathbb E[V(S,X) f([N]\setminus S)]$.
+The other term is $-\mathbb E[V(S,X) f(S\setminus X)]$.
+This gives \eqref{win:ind}.
+\end{proof}
+
+The use of entropy derivatives to study decoding has precedents
+in the generalized area theorem of M\'easson et al.~\cite{GEXIT}.
+Here \eqref{win:exchange} exchanges the weight on a posterior
+coordinate with a weight on one deleted site at an exact sample size.
+The logarithm in $V$ lets us use this exchange even for signed $f$.
+
+\subsection{From binary overlap to a width bound}
+
+\begin{lemma}\label{lem:logloss}
+For every posterior,
+\[
+ 0\le A\le Q,\qquad
+ \mathbb E[V^2\mid S]\le 2A,\qquad
+ \mathbb E[(1-V)^2\mid S]\le C_0\sqrt{1-Q}
+\]
+for an absolute constant $C_0$. Thus $\mathbb E[Q(1-Q)]=o(1)$
+implies $\mathbb E[(V-H)^2]=o(1)$.
+\end{lemma}
+\begin{proof}
+The pointwise bounds $0\le g(a)\le a^2$ follow by convexity
+and $\log(1-a)\le-a$. Cauchy--Schwarz with weights $\mu_i$ gives
+\[
+ \mathbb E[(1-V)^2\mid S]\le
+  \frac1k\sum_{0<\mu_i<1}\frac{q_i\log^2 q_i}{\mu_i}\le 1.
+\]
+Indeed $\sqrt q\,|\log q|\le1-q$ by $\sinh x\ge x$ for $x\ge0$,
+and $\sum_i\mu_i=k$. Expanding gives the second claim.
+Also $q\log^2 q\le C_0(1-q)^2\sqrt q$ by continuity of the
+quotient at the endpoints. The same sum is then bounded by
+$C_0\sum_i\mu_i\sqrt{q_i}/k\le C_0\sqrt{1-Q}$.
+Use the two estimates on $H=0$ and $H=1$, respectively.
+\end{proof}
+
+We state a general consequence so that the input required from a
+particular hypergraph is explicit. Let $P=T$ or $P=Np$ as appropriate.
+Consider intervals $[P_1,P_2]$ with $P\sim s\to\infty$ uniformly,
+$k=o(s)$ and $s=o(N)$. Write $u(P)=\mathbb E Q$ in either model.
+Take a common deterministic $f$ across the interval, with
+$N^{-1}\sum f_i^2=1$, centred in the fixed-size case. Define
+\begin{equation}\label{win:score}
+ Z_1=\frac{f(S_T\setminus X)}{\sqrt s},\qquad
+ Z_0=\frac{f(S\setminus X)-p f([N]\setminus X)}{\sqrt s}.
+\end{equation}
+
+\begin{proposition}\label{prop:generalwidth}
+Suppose throughout the interval, uniformly,
+\begin{enumerate}
+ \item $\mathbb E[Q(1-Q)]=o(1)$ and $a_f/\alpha=u+o(1)$
+ for some common $\alpha>0$ with $W=\alpha\sqrt s\to\infty$,
+ \item $Z_b$ converges to a standard normal in distribution with
+ bounded second moments, and at fixed size
+ $\sqrt s\,\mathbb E|f(S_{T-1})|/(N-T+1)=o(1)$ for the steps used.
+\end{enumerate}
+If $u(P_i)\to\lambda_i$ for $0<\lambda_2<\lambda_1<1$,
+then $\liminf(P_2-P_1)/W\ge\Phi^{-1}(\lambda_1)-\Phi^{-1}(\lambda_2)$.
+In case of convergence to equality, at any intermediate sequence
+$P$ with $u(P)\to\lambda\in(\lambda_2,\lambda_1)$,
+\[
+ \Pr\{H\ne{\bf1}_{\{Z_b\le\Phi^{-1}(\lambda)\}}\}=o(1)
+\]
+provided $\mathbb E|Z_b(P')-Z_b(P'')|^2=o(1)$ for any two levels
+of the interval in the nested noise coupling.
+\end{proposition}
+\begin{proof}
+Set $v=a_f/\alpha$ and write $\mathcal D v(P)$ for
+$v(P-1)-v(P)$ at fixed size and $-dv/dP$ for independent sampling.
+By Theorem~\ref{thm:exchange} and Lemma~\ref{lem:logloss},
+\begin{equation}\label{win:slope}
+ W\mathcal D v(P)=-\mathbb E[H Z_b]+o(1)
+                 \le I(v(P))+o(1).
+\end{equation}
+Indeed the factors $s/m$ and $s/(P(1-p))$ tend to one.
+The mean of $H$ is $u+o(1)$ and $v$ stays in a compact subinterval
+of $(0,1)$ by monotonicity of $u$. With $z=\Phi^{-1}(v(P))$
+and $G={\bf1}_{\{Z_b\le z\}}$, the slack in the inequality is
+\begin{equation}\label{win:slack}
+ I(v(P))+\mathbb E[H Z_b]
+       =\mathbb E[|Z_b-z|\,|H-G|]+o(1).
+\end{equation}
+This follows from $(H-G)(Z_b-z)=|H-G|\,|Z_b-z|$ and the normal
+truncated first moment, using uniform integrability.
+The absolute value of $W\mathcal Dv$ is bounded as well.
+Thus $W\mathcal D(\Phi^{-1}\circ v)\le 1+o(1)$, by the chain
+rule or the mean value theorem for a step of size $O(1/W)$.
+Summation or integration proves the bound without requiring $v$
+to be monotone.
+
+In case of equality, every intermediate $P$ satisfies
+\[
+ (P-P_1)/W=\Phi^{-1}(\lambda_1)-\Phi^{-1}(v(P))+o(1)
+\]
+uniformly, by applying the same bound on either side.
+Also the sum or integral of the nonnegative expectation in
+\eqref{win:slack}, divided by $W$, tends to zero since $I(v)$
+is bounded above and away from zero. For a sequence at the stated
+interior level one can therefore choose $P'$ within $o(W)$
+with this expectation tending to zero. Indeed first take a fixed
+small fraction of $W$ and then let the fraction decrease diagonally.
+Normal continuity gives $\Pr(H(P')\ne G(P'))=o(1)$ by excluding
+an arbitrarily small interval about $z$. The scores differ by
+$o_{\mathbb P}(1)$ and the thresholds differ by $o(1)$.
+Finally the nested coupling gives
+$\mathbb E[Q(P_{\rm lo})\mid S(P_{\rm hi})]\ge Q(P_{\rm hi})$
+at the smaller and larger of $P,P'$. For independent noise,
+grow the smaller sample by tossing fresh coins of parameter
+$(p_{\rm hi}-p_{\rm lo})/(1-p_{\rm lo})$ outside it. This transition,
+like uniform addition, is independent of $X$ given the smaller
+sample. The argument at the end of Section~\ref{sec:decision}
+excludes a change from zero to one with probability $1-o(1)$.
+The means agree up to $o(1)$, excluding the opposite change as well.
+\end{proof}
+
+\subsection{The spatial test in the grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Use $s=n$ and set
+\[
+ \sigma_b^2=N^{-1}\sum_i(h_i-b)^2=\chi-b+o(1),\qquad
+ f_i=(h_i-b)/\sigma_b,\qquad \alpha=\sigma_b .
+\]
+Here $h$ is the normalized profile of Section~\ref{sec:profile}.
+Both $\sigma_b$ are bounded away from zero and
+$M=\max_i|f_i|=L^{o(1)}$. In particular
+$\alpha\sqrt s/W_b\to1$. By \eqref{crit:regular} and its
+exception bound, $\mathbb E|f(X)/k-\alpha|=o(1)$.
+All levels between the crossings are in the corresponding
+bracket of Section~\ref{sec:decision}, where $P\sim n$.
+
+To check the first hypothesis of Proposition~\ref{prop:generalwidth},
+we have $\mathbb E[Q(1-Q)]\le L^{-1/2+o(1)}$.
+At fixed size this is exactly the combination of
+\eqref{dec:variance}, \eqref{dec:weighted} and the estimates
+for $\mathbb E\Delta,e$ in the proof of Corollary~\ref{cor:decwidth}.
+For independent sampling the same $\mathbb E\Delta$ bound follows
+from the two-range estimate with the same fixed margins and
+exponential exceptions, now with $b=0$, and
+$\mathbb E D=O(\sqrt n/k)$ by \eqref{dec:bern}.
+Since $0\le g(\mu_i)\le\mu_i^2\le\mu_i$,
+\[
+ |A_f-H\,\mathbb E[f(X)/k\mid S]|
+ \le M\{(1-H)Q+H(1-A)\}.
+\]
+The right side tends to zero in mean. Indeed
+$1-A\le C_0^{1/2}(1-Q)^{1/4}$ by Lemma~\ref{lem:logloss}.
+This proves the required approximation of $a_f$.
+
+At fixed size the outside-population correction is
+$O(n^{3/2}M/N)=o(1)$. Conditional on any plant, a draw from its
+complement has mean $O(kM/N)$ and second moment $1+O(kM^2/N)$.
+Couple $m$ independent draws from this
+population to sampling without replacement by redrawing repeats.
+The expected number of positions changed is $O(m^2/(N-k))=O(1)$,
+so the normalized sum changes by $o(1)$ in mean. The normalized
+mean is $o(1)$ and the independent sum obeys the central limit
+theorem since $M=o(\sqrt n)$. The second moments are bounded by
+the variance formula for sampling without replacement.
+For independent sampling the centred sum has conditional variance
+$(1+o(1))n$ before normalization, since removing the plant changes
+$\sum f_i^2$ by at most $kM^2$. The same bounded-summand central
+limit theorem applies.
+
+Finally the interval has length $o(k)=o(n)$.
+In the uniform ordering, the increment of the noise sum is a
+sample without replacement of this length or less. Its normalized
+variance is $o(1)$ and normalized mean $o(1)$ by the preceding
+bounds. In the independent coupling the increment is a centred
+sum with variance at most $|p'-p|N=o(n)$ before normalization.
+Proposition~\ref{prop:generalwidth} now gives both conclusions.
+\end{proof}

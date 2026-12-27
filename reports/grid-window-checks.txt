@@ -1,0 +1,3 @@
+48 prior and test combinations, 240 independent mixtures.
+1508 942 9698 (observations, forced rows skipped, zero joint entries in remaining rows).
+All three conditional expressions, both global identities and E[V|S] agree exactly.
