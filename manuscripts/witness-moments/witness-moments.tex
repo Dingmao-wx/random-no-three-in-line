@@ -52,7 +52,12 @@ tails. Its multipliers give nested tests at every cost ratio. The
 estimates hold for log-submodular inclusion probabilities, including
 unequal independent sampling and uniform fixed-size sampling. The
 optimization tensorizes, and products of one-point examples require
-linear logarithmic errors.
+linear logarithmic errors. For order-specific packings we bound
+the error by conditional entropies of successive intersections of
+posterior draws. The coefficient is sharp at every integer order
+above one. In the random no-three-in-line problem this reduces
+the logarithmic error to sublinear in the set size, uniformly
+over a range of orders on either side of the grid transition.
 \end{abstract}
 
 \section{The problem and one optimization}
@@ -209,7 +214,13 @@ planting models occur in subgraph recovery \cite{LPRZ}.
 Here we ask how one positive packing and its multipliers describe
 weighted raw moments on both sides of order one, the likelihood under
 planting and the risk of testing. Our results concern distinguishing
-the sample laws, without estimating the planted edge.
+the sample laws, with a consequence for list recovery.
+Bayesian resampling and overlap control already play a central
+role in the proof of the spread lemma by Mossel, Niles-Weed, Sun
+and Zadik \cite{MNSZ} and in \cite{LPRZ}. Section~\ref{entropy}
+uses this viewpoint to quantify the discrepancy between sample
+moments and a fractional optimization. The relevant experiment
+depends on the order, even for one fixed hypergraph.
 
 \section{The two comparisons}
 The two sides of the moment estimates use different facts. A feasible
@@ -464,6 +475,161 @@ price by $u^\up(S)/\pi(S)$ at every step. It rounds and normalizes
 expenditures and evaluates the certificates in rational arithmetic.
 The bounds need no convergence guarantee for this search.
 
+\section{Errors from posterior intersections}\label{entropy}
+Even if every subset can occur as an intersection, most may tell us
+little about typical samples. We now charge the entropy of the
+intersection actually seen. This gives an error estimate for the
+order-specific optimization, including a refinement of \eqref{kl}.
+All entropies are in nats.
+
+Let $T$ be any joint law of $(X,R)$ supported on $X\subseteq R$
+with $T_R\ll\PP$. Write $t=T_X$ and $\PP_X=\PP(\cdot\mid X\subseteq R)$.
+Given $R$, draw $X_1,X_2,\ldots$ independently from $T_{X\mid R}$.
+Define, for $j\ge1$,
+\begin{equation}\label{trace}
+ S_j=X_{j+1}\cap (X_1\cup\cdots\cup X_j),\qquad
+ H_j(T)=H_T(S_j\mid X_1,\ldots,X_j).
+\end{equation}
+In particular $H_j(T)\le\log B_j$. The conditioning here does
+\emph{not} reveal $R$. A planting with prior $t$ means $T=t\PP_X$.
+
+For $q\ne1$ put
+\[
+ G_q=\frac{\log\E Z^q-\log P_q}{q-1},\qquad
+ G_1=D_{\rm KL}(\QQ_R\Vert\PP)-\sum_X(a_X/m)\log(D_X/m).
+\]
+All these gaps are nonnegative by Theorems~\ref{opt} and~\ref{info}.
+At zero $G_0$ is the log ratio of fractional cover cost to hit
+probability.
+
+\begin{theorem}[Posterior intersection bound]\label{post}
+The following estimates hold.
+\begin{enumerate}
+\item For $0\le q<1$ let $z$ maximize $\sum_X a_X^q z_X^{1-q}$ in
+$\pack$, allowing zeros, and let $T$ be planting with prior
+$t_X=a_X^q z_X^{1-q}/P_q$. Then $G_q\le H_1(T)$.
+At $q=1$ the same bound holds with $T=\QQ$.
+\item For $q>1$ give $R$ density $Z^q/\E Z^q$ against $\PP$
+and then draw $X$ with probabilities $w_X I_X/Z$. Use this $T$
+in \eqref{trace}. Write $u=\lfloor q-1\rfloor$, $\eta=q-1-u$. Then
+\begin{equation}\label{postbound}
+ (q-1)G_q\le\sum_{j=1}^{u}H_j(T)+\eta H_{u+1}(T).
+\end{equation}
+In particular $G_q\le H_1(T)$ for $1<q\le2$.
+\end{enumerate}
+\end{theorem}
+
+The two experiments can differ substantially. At zero one plants
+from a normalized maximum packing. At order two one draws a pair
+with mass proportional to $w_X w_Y\pi(X\cup Y)$. Replacing either
+experiment by sampling under the null has no justification in general.
+
+\begin{lemma}\label{chain}
+For a feasible $z$ positive on the support of $t$, put
+\[
+ J_z=\sum_{X:t_X>0} t_X\log(t_X/z_X),\quad
+ C=\sum_{X:t_X>0}t_X D_{\rm KL}(T_{R\mid X}\Vert\PP_X),\quad
+ D=D_{\rm KL}(T_R\Vert\PP).
+\]
+For every integer $l\ge0$ we have
+\begin{equation}\label{chainineq}
+ l(D-J_z)\le(l+1)C+\sum_{j=1}^l H_j(T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a history $x_1,\ldots,x_j$ use the conditional mass function
+$h_j$ of $S_j$ given this history, choosing any distribution on null
+histories. Consider the measure on samples and $l+1$ edges with mass
+\begin{equation}\label{reference}
+ t_{x_1}\PP_{x_1}(r)
+ \prod_{j=1}^l
+ \left[
+  h_j(s_j\mid x_1,\ldots,x_j)
+  \frac{z_{x_{j+1}}\ind_{\{x_{j+1}\subseteq r\}}}{\pi(x_{j+1})}
+ \right],
+\end{equation}
+where $s_j$ is the intersection in \eqref{trace}. Its total mass
+is at most one. Indeed, before a new edge is added, the conditional
+sample law given a positive-mass history is $\PP$ conditioned on
+containing the union $U$ of the history. The total multiplier for
+edges with $U\cap Y=S$, before the factor $h_j$, is at most
+\[
+ \sum_{Y:U\cap Y=S} z_Y\frac{\pi(U\cup Y)}{\pi(U)\pi(Y)}
+ \le z^\up(S)/\pi(S)\le1
+\]
+for each possible intersection. Average with $h_j$ and iterate.
+
+The actual joint law has mass $T_R(r)\prod_{i=1}^{l+1}T(x_i\mid r)$.
+Its expected log ratio to \eqref{reference} is nonnegative by Jensen.
+The first pair contributes $C$. Each further edge contributes
+$J_z+C-D$ before coding its intersection, since
+\[
+ \log\frac{T(X\mid R)\pi(X)}{z_X}
+ =\log\frac{t_X}{z_X}+\log\frac{T(R\mid X)}{\PP_X(R)}
+                         -\log\frac{T_R(R)}{\PP(R)} .
+\]
+The mean cost of the extra factor is $H_j(T)$. This proves
+\eqref{chainineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{post}]
+For an arbitrary $T$ as above, the log-sum inequality first on
+samples and then on edges gives
+\begin{align}
+ \log\E Z^q
+ &\ge q\big(\E_T\log w_X+H_T(X\mid R)\big)-D \notag\\
+ &=\sum_{X:t_X>0}t_X\log\frac{a_X^q z_X^{1-q}}{t_X}
+                    +(q-1)(D-J_z)-qC. \label{gibbs}
+\end{align}
+The identity follows from the last display of the lemma. Equality
+holds for the experiment of part 2. For $q<1$ use the stated planting.
+The sum is $\log P_q$, $C=0$, and \eqref{chainineq} with $l=1$
+finishes the proof. At one take $z=z^*$ and note that $G_1=D-J_z$.
+For $q>1$ take an order-specific minimizer $z$. The sum in
+\eqref{gibbs} is at most $\log P_q$. Interpolate \eqref{chainineq}
+at $l=u,u+1$ with weights $1-\eta,\eta$ to cancel $qC$.
+\end{proof}
+
+\paragraph{Tails at order one.}
+In the experiment $T=\QQ$ with $l=1$, the ratio of \eqref{reference}
+to the actual law on its support is
+$h_1(S_1\mid X_1)Z/D_{X_2}$ for $z=z^*$. Hence for any $b>0$,
+\begin{equation}\label{codetail}
+ \QQ\{\log(Z/D_{X_2})>b-\log h_1(S_1\mid X_1)\}\le e^{-b}.
+\end{equation}
+Both posterior draws have the joint planting law with the sample.
+One may also use any chosen conditional mass function in this bound.
+For example, if each first edge admits a list of at most $L$ likely
+intersections, uniform coding on that list gives upper tail
+$e^{-b}$ at $\log L+b$ plus the probability of missing the list.
+For a second consequence, the negative part of $\log(Z/D_X)$ has
+mean at most one by \eqref{ratios}. Thus
+\begin{equation}\label{abserr}
+ \E_\QQ|\log(Z/D_X)|\le H_1(\QQ)+2.
+\end{equation}
+
+\paragraph{Sharpness at every integer order above one.}
+Take $k$ independent rows each with $n$ sites retained independently
+with probability $1/n$. Use all transversals with unit weight.
+The uniform packing $z_X=n^{-k}$ is feasible and $P_q=1$ for $q>1$
+by Jensen. For an integer $q\ge2$ the joint law of the $q$ posterior
+draws in part 2 assigns mass $\pi(\bigcup_i X_i)/\E Z^q$ to a tuple.
+In each row their equality partition has mass proportional to
+$(n)_b n^{-b}$ for each partition with $b$ blocks, independently
+between rows. For fixed $q$ this tends to the uniform law on the
+$\mathfrak B_q$ set partitions. The second through $q$-th sites
+either repeat a previous site or start a new block. These choices
+are exactly the successive intersections in that row. By symmetry
+their conditional laws given previous sites depend only on the
+previous partition. The entropy chain rule therefore gives
+\[
+ k^{-1}\sum_{j=1}^{q-1}H_j(T)\longrightarrow\log\mathfrak B_q,
+ \qquad k^{-1}\log(\E Z^q/P_q)\longrightarrow\log\mathfrak B_q
+\]
+as $n\to\infty$, the second limit by summing the same partition
+weights. Thus the coefficient one in \eqref{postbound} cannot
+be decreased uniformly, even for independent sampling.
+
 \section{Examples and obstructions}\label{examples}
 \paragraph{An explicit solution with independent components.}
 Suppose the edges are disjoint, and let $p_X=\pi(X)$. The constraints
@@ -616,6 +782,126 @@ For each $S$ with positive numerator use one remaining $X$ containing
 it. The resulting bound has a global additive $o(v_0)$ in the
 logarithm. It gives no sharp relative estimate for a single site.
 
+\subsection{Sublinear error on both sides of the grid transition}
+
+The next application works on a smaller scale than the known
+logarithmic rates for this model. Here $m$ still denotes $\E Z$.
+Use independent site retention with probability $p$ or a uniform
+sample of size $n^2p$ when integral. Put
+\[
+ d=\log(n\sqrt L\,p)\to\infty,\quad d=o(L),\quad
+ m_0=n\sqrt{d/L},\quad v=m_0d,\quad k/m_0\to s>0 .
+\]
+Take $\HH=\mathcal F_k$ with unit weights, write
+$B(s)=s-\gamma s^3$ and $s_*=\gamma^{-1/2}$.
+In this subsection $B(s)$ is a rate function, distinct from the
+intersection count $B$. The prior in $\QQ$ is uniform, denoted by $\nu$.
+
+\begin{theorem}\label{gridgap}
+If $s\ne s_*$, there exists $\epsilon=\epsilon(s)>0$ such that
+in either sampling model
+\begin{equation}\label{uniformgap}
+ \sup_{0\le q\le1+\epsilon} G_q=o(k),\qquad
+ \E_\QQ|\log Z-\log D_X|=o(k).
+\end{equation}
+In particular $\log\E Z^q=\log P_q+o(k)|q-1|$ uniformly over
+this interval for $q\ne1$.
+\end{theorem}
+
+The error $O(k)$ already gives the leading rate at speed $v$,
+since $v/k\to\infty$. That rate alone would allow a discrepancy
+exponential in $k$ between the moment and the packing value.
+The theorem uses the order-specific values $P_q$. It does not
+replace all of them by $M_q$ at this precision.
+
+\begin{proof}
+We record the inputs from \cite[Theorems 1--2 and Section 4]{grid}.
+First, $\log m=(B(s)+o(1))v$. Below $s_*$,
+$\log Z/v\to B(s)$ in probability. Above $s_*$,
+$\log\PP(Z>0)=(B(s)+o(1))v$. For $r=1+\theta\in(1,2)$
+sufficiently close to one,
+\[
+ \log\E Z^r=(F(r)+o(1))v,\qquad
+ F(q)=\max(qB(s),B(s))\quad(q\ge1).
+\]
+For the experiment $T^{(q)}$ giving the sample density $Z^q/\E Z^q$
+and then drawing two uniform solutions, define a bad pair by
+\[
+ |X_1\cap X_2|\ge\alpha k\quad(s<s_*),\qquad
+ |X_1\setminus X_2|\ge\alpha k\quad(s>s_*),
+ \qquad 0<\alpha<1/2 .
+\]
+We first show that $\Pr_{T^{(1)}}(\mathrm{bad})\le e^{-c_\alpha v}$.
+
+Indeed, let $N_X$ count bad partners for $X$ in the sample,
+and put $U=\sum_{X\subseteq R,\,X\in\HH}N_X^\theta$.
+The intersection estimate of \cite[Section 4]{grid} gives
+\[
+ \limsup v^{-1}\log\E U\le
+ \max_{z\in A}\{rs-\theta z-r\gamma[s-(1-r^{-1/3})z]^3\},
+\]
+where $A=[\alpha s,s]$ below $s_*$ and $A=[0,(1-\alpha)s]$
+above it. The derivative in $z$ divided by $\theta$ tends uniformly
+on $[0,s]$ to $\gamma s^2-1$. Fix $r$ close enough to one that
+the derivative has strict sign throughout, independently of $\alpha$.
+The displayed maximum is then strictly below $F(r)$ by evaluating
+the unrestricted maximum at $0$ or $s$ respectively.
+
+Write $g(R)$ for the conditional bad-pair probability, zero on
+empty layers. Then $Z^r g\le U$ since $N_X/Z\le(N_X/Z)^\theta$
+on positive layers. Above $s_*$ use $Zg\le Z^r g$.
+Below $s_*$ split at $Z=e^{(B(s)-\beta)v}$ to obtain
+\[
+ \E[Zg]\le e^{(B(s)-\beta)v}
+                 +e^{-\theta(B(s)-\beta)v}\E U .
+\]
+Choose $\beta>0$ small enough and divide by $m$ to prove the claim.
+In fact $\E[Z^r g]/\E Z^r$ is also exponentially small. For
+$1\le q\le r$ interpolate $\E[Z^q g]$ between these endpoints.
+The denominator has the uniform lower bound
+$\E Z^q\ge\max(m^q,m)$ by Jensen and integrality. Since $F$ is
+affine here, the bad probability is exponentially small uniformly
+on $[1,r]$.
+
+For $q<1$ we need the different experiment in Theorem~\ref{post}.
+Write $t$ for its prior and $J_z$ as in Lemma~\ref{chain}. We have
+\begin{equation}\label{priorchange}
+ \log P_q=q\log m-qD_{\rm KL}(t\Vert\nu)-(1-q)J_z .
+\end{equation}
+Above $s_*$, $z_X\le\pi(X)=m\nu_X$ implies
+$J_z\ge D_{\rm KL}(t\Vert\nu)-\log m$. Hence
+\[
+ D_{\rm KL}(t\Vert\nu)\le\log m-\log P_q
+    \le\log m-\log\PP(Z>0)=o(v).
+\]
+Below $s_*$, $J_z\ge0$. For any fixed $0<\beta<B(s)$,
+\[
+ \log P_q\ge\log\E Z^q\ge q(B(s)-\beta)v+\log(1-o(1))
+\]
+uniformly for $0\le q<1$. For $qv\ge1$, \eqref{priorchange}
+thus gives $D_{\rm KL}(t\Vert\nu)=o(v)$ uniformly by letting
+$\beta$ decrease to zero. For $qv<1$, the same estimate and
+$\log P_q\le q\log m$ give $G_q=O(1)$ directly, including zero.
+
+Whenever $D_{\rm KL}(t\Vert\nu)=o(v)$ the law of the sample and
+two posterior draws in the new experiment has relative entropy
+at most $2D_{\rm KL}(t\Vert\nu)$ against the corresponding
+order-one law. Indeed the divergence of a single pair $(R,X)$
+equals the prior divergence. Passing to two draws doubles only
+the conditional term in the chain rule. Applying the log-sum
+inequality to the bad event gives probability at most
+$(2D_{\rm KL}(t\Vert\nu)+\log2)/(c_\alpha v)=o(1)$.
+
+Finally, for fixed $X_1$ the good intersections are determined
+by at most $\alpha k$ elements of $X_1$ or their complement.
+Coding the bad-event bit first gives
+\[
+ H_1(T)\le\log2+k h(\alpha)+\Pr_T(\mathrm{bad})k\log2,
+\]
+where $h$ is binary entropy. Let $\alpha\downarrow0$ and use
+Theorem~\ref{post} and \eqref{abserr}, with $\epsilon=r-1$.
+\end{proof}
+
 \paragraph{Open problems.}
 Determine the best dependence on rank in \eqref{small} and
 \eqref{kl}. Does a stronger comparison hold when the family cannot
@@ -648,6 +934,9 @@ stability}, J. Oper. Res. Soc. 49 (1998), 237--252.
 \href{https://arxiv.org/abs/1109.5193}{Bernstein-like concentration and
 moment inequalities for polynomials of independent random variables:
 multilinear case}, arXiv:1109.5193.
+\bibitem{MNSZ} E. Mossel, J. Niles-Weed, N. Sun and I. Zadik,
+\href{https://doi.org/10.1002/rsa.70008}{A Bayesian proof of the
+spread lemma}, Random Structures Algorithms (2025).
 \bibitem{LPRZ} D. Lee, F. Pernice, A. Rajaraman and I. Zadik,
 \href{https://arxiv.org/abs/2503.15723}{The fundamental limits of
 recovering planted subgraphs}, arXiv:2503.15723.
