@@ -49,6 +49,9 @@ overlap ranges with high probability. Every limiting mixing weight
 is attainable by adjusting the noise level inside this centre.
 A symmetric deletion formula for arbitrary priors gives Gaussian
 quantile lower bounds on the widths in both sampling models.
+Both mean recovery curves admit uniform Gaussian mixture
+approximations with the same mixing law. Equality for one pair
+of levels in either model forces Gaussian profiles in both.
 \end{abstract}
 
 \section{Introduction}
@@ -197,8 +200,10 @@ keep the spatial correction and cover fixed sample size as well.
 \input{critical}
 \input{decision}
 \input{window}
+\input{mixture}
 \section{Questions}
-What are the sharp widths in Theorem~\ref{thm:window} and
+Does the mixing law in Theorem~\ref{thm:gridmix} concentrate on
+scale $o(W_1)$? What are the sharp widths
 the limiting profiles about a specified finer centring?
 What is the corresponding
 law when an ordinary sample is conditioned only on a hit?

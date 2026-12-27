@@ -11,7 +11,7 @@ Take the fixed plant size of Corollary 15.4, a nearest integer to the first-mome
 | Fixed | Total sample size | (log n)^(1−o(1)) | (Δz − o(1)) √[n(χ−1)] |
 | Independent | Np | (Δz − o(1)) √n | (Δz − o(1)) √(nχ) |
 
-The fixed-size model has no random sample-count fluctuations. Its bound uses the variance of a spatial test over the noise sites. The hypothesis liminf χ > 1 is essential for this particular fixed-size test. Both upper bounds remain o(k). The result leaves the exact widths and finer centring open.
+The fixed-size model has no random sample-count fluctuations. Its bound uses the variance of a spatial test over the noise sites. The hypothesis liminf χ > 1 is essential for this particular fixed-size test. Both upper bounds remain o(k). The result leaves the exact widths and finer centring open. [Section 17](grid-mixture.md) gives a common Gaussian mixture representation and an equivalent criterion for attaining either bound.
 
 ### Applying the argument to other hypergraphs
 

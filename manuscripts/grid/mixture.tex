@@ -1,0 +1,324 @@
+\section{A common mixing law for the two recovery curves}\label{sec:mix}
+
+We now identify a Gaussian component of the whole transition,
+including at fixed sample size. The remaining random shift is common
+to the two models. In particular, attaining one width bound from
+Section~\ref{sec:window} forces a Gaussian profile in both models.
+
+\begin{theorem}\label{thm:gridmix}
+Use the grid sequence of Theorem~\ref{thm:window}. Let $u_T$ and
+$u(p)$ denote the two mean overlap curves. There exist real random
+variables $D_n$, with $D_n=P_1^*+o_{\mathbb P}(k)$, such that
+\begin{align}
+ u_T &=\mathbb E\Phi\left(\frac{D_n-T}{\sqrt{n(\chi-1)}}\right)+o(1),
+                                                   \label{mix:fixed}\\
+ u(p)&=\mathbb E\Phi\left(\frac{D_n-k-(N-k)p}{\sqrt{n\chi}}\right)+o(1).
+                                                   \label{mix:iid}
+\end{align}
+The errors are uniform over $k\le T\le N$ and $0\le p\le1$,
+respectively. Put $c_n=t_{1/2}$. Along any subsequence the following
+are equivalent.
+\begin{enumerate}
+\item For one pair of distinct fixed interior levels in either
+model, the ratio in \eqref{win:main} converges to the lower bound.
+\item $(D_n-c_n)/\sqrt{n(\chi-1)}\to0$ in probability.
+\item Both displays hold with $c_n$ in place of $D_n$.
+\end{enumerate}
+In this case every fixed pair in both models attains the bound.
+\end{theorem}
+
+Here $P_1^*$ is the fixed-size centre from Section~\ref{sec:decision}.
+The theorem does not assert concentration of $D_n$ on the smaller
+scale in item 2. A single Gaussian and a nontrivial mixture give
+different predictions even if the transition widths have the same
+order. The variable $D_n$ describes a distribution, without a claim
+of simultaneous pathwise approximation.
+
+\subsection{How much can a plant label change the posterior?}
+
+The proof needs the noise score $f(S_T\setminus X)$ inside a
+conditional expectation given $S_T$. To make this possible we
+first give the observer a label of the plant. The following exact
+cost formula holds for every prior on $k$-sets. Entropy is in nats.
+
+\begin{lemma}\label{lem:label}
+Let $B$ be a finite-valued function of $X$. A superscript $B$
+means that the label is observed in addition to the usual sample.
+Write $a(T)=\mathbb E A(S_T)$ and similarly for $a^B$.
+For $m=T-k>0$,
+\begin{align}
+ \frac{k}{m}(a^B(T)-a(T))
+ &= I(B;J\mid S_T)
+  =\mathcal H(B\mid S_T)-\mathcal H(B\mid S_{T-1}),\label{mix:label}\\
+ 0\le u_T^B-u_T&\le2(a^B(T)-a(T)).                    \label{mix:gain}
+\end{align}
+Thus the sum of the first expression over $k<T\le N$ equals
+$\mathcal H(B)$.
+\end{lemma}
+\begin{proof}
+Given $S_T$ the law of $J$ is $q_i/m$, and after revealing
+$B$ it is $q_i^B/m$. In the expected relative entropy the linear
+terms of $g$ cancel and $\mathbb E[q_i^B\mid S_T]=q_i$.
+A zero marginal forces a zero refined mass almost surely.
+This gives the first equality. Observing $(S_T,J)$ is equivalent
+to observing $(S_{T-1},J)$, and given the smaller sample the added
+point is independent of $X$. This proves the second equality.
+At size $k$ the label is known and at size $N$ the observation
+is constant. Finally $g(a)-a^2/2$ is convex on $[0,1]$ by its
+second derivative and continuity. Apply conditional Jensen to
+this function and to $a^2$.
+\end{proof}
+
+\subsection{A general Gaussian mixture theorem}
+
+We give explicit sufficient conditions for other priors. In an
+asymptotic sequence let $s\to\infty$, $N\ge c s^2$,
+$s^{1/2+\gamma}\le k=o(s)$ for some fixed $c,\gamma>0$.
+Take a deterministic test with $\sum_i f_i=0$,
+$\sum_i f_i^2=N$, $M=\max_i|f_i|=s^{o(1)}$. Suppose for some
+$\alpha\ge c$ that
+\[
+ e=\mathbb E|f(X)/k-\alpha|,\qquad Me=o(1).
+\]
+Put $W=\alpha\sqrt s$, so $W=s^{1/2+o(1)}$.
+Take integer endpoints $l\le r$ with $l,r\sim s$,
+$u_l\to1$, $u_r\to0$. Assume for every fixed $C>0$ that
+\begin{equation}\label{mix:binary}
+ M^2\delta^{1/4}=o(1),\qquad
+ \delta=\sup_{l-CW\le T\le r+CW}\mathbb E[Q(S_T)(1-Q(S_T))].
+\end{equation}
+All estimates on these intervals allow increasing $C$ by any fixed
+constant. Write $Z_T=f(S_T\setminus X)/\sqrt s$, and $H_T=H(S_T)$.
+
+\begin{theorem}\label{thm:generalmix}
+Under these hypotheses there is a law supported on $[l,r]$, written
+as the law of $D$, such that uniformly in all sample sizes and rates,
+\begin{align}
+ u_T&=\mathbb E\Phi((D-T)/W)+o(1),\label{mix:general}\\
+ u(p)&=\mathbb E\Phi\left((D-k-(N-k)p)/\sqrt{W^2+s}\right)+o(1).
+                                                        \label{mix:bin}
+\end{align}
+For any fixed bounded continuous $b$ and $l\le T\le r$,
+uniformly in $T$,
+\begin{equation}\label{mix:joint}
+ \mathbb E[H_T b(Z_T)]
+   =\int_{\mathbb R} b(z)\varphi(z)\Pr(D\ge T+Wz)\,dz+o(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textit{Preliminary estimates.}
+Conditional on any plant the complement population has mean
+$O(kM/N)$ and second moment $1+O(kM^2/N)$. By the replacement
+coupling in Section~\ref{sec:window}, $Z_T$ converges to a
+standard normal, uniformly on the enlarged intervals. Indeed the
+expected number of replacements is $O(s^2/N)$ and the normalized
+mean is $O(\sqrt s\, kM/N)=o(1)$. The second moments are bounded.
+In the nested coupling, $Z_T-Z_{T'}=o_{L^2}(1)$ for any two levels
+in such an interval by the same mean and variance bounds applied to
+a block of $o(s)$ draws.
+
+Lemma~\ref{lem:logloss} gives
+$\mathbb E|A-H_T|=O(\delta^{1/4})$, and
+$\mathbb E|Q-H_T|\le2\delta$. As in Section~\ref{sec:window},
+\[
+ \mathbb E|A_f-\alpha H_T|=O(M\delta^{1/4}+e)=o(1/M).
+\]
+By \eqref{win:fixed} the absolute step of $a_f$ is $O(1/\sqrt s)$,
+using $\mathbb E V^2\le2$, the score second moment and
+$sM/(N-O(s))=o(1/\sqrt s)$. Consequently
+\begin{equation}\label{mix:local}
+ |u_T-u_{T'}|\le O(|T-T'|/W)+o(1/M).
+\end{equation}
+
+\par\smallskip\noindent\textit{Revealing the rounded plant score.}
+Take $B=\lfloor f(X)\rfloor$, so $\mathcal H(B)=O(\log s)$.
+The curve $a^B$ is nonincreasing by Theorem~\ref{thm:exchange}
+applied within each label. Put $j=\lfloor s^{1/2-\gamma/2}\rfloor$.
+By Lemma~\ref{lem:label} and monotonicity,
+\[
+ 0\le a^B(T)-a(T)
+ \le \frac{O(s\log s)}{kj}+a(T-j)-a(T)=o(1/M).
+\]
+Indeed average over the $j$ preceding levels, then use
+\eqref{mix:local} and $a(T)=u_T+O(\delta^{1/4})$.
+Conditional Jensen gives $\mathbb E[A^B\mid S_T]\ge A$.
+Thus on $H_T=0$ the expectation of $A^B$ with this indicator
+is $o(1/M)$ and on $H_T=1$ the corresponding expectation of
+$1-A^B$ is $O(\delta^{1/4})$. We conclude
+\begin{equation}\label{mix:refined}
+ \mathbb E|A_f^B-\alpha H_T|=o(1),\qquad
+ \mathbb E[(V^B-H_T)^2]=o(1).
+\end{equation}
+For the first claim use $|A_f^B|\le M A^B$ on the low side and
+$|A_f^B-\mathbb E[f(X)/k\mid S_T,B]|\le M(1-A^B)$ on the high
+side, then use the prior error $e$. For the second use
+Lemma~\ref{lem:logloss} under the refined posterior and $A^B\le Q^B$.
+
+\par\smallskip\noindent\textit{Transport of the decision against smooth tests.}
+Fix an origin $T_0$ in the interval and work with
+$x=(T-T_0)/W$ bounded. The variable
+$Y_T=(f(S_T)-B)/\sqrt s$ is observed after refinement and differs
+from $Z_T$ by at most $1/\sqrt s$. For a smooth test $\psi(x,z)$
+with bounded derivatives up to order two and compact support in
+$z$ on this strip, put
+$F_T=\mathbb E[\psi(x,Y_T)A_f^B(S_T)]/\alpha$.
+We claim
+\begin{equation}\label{mix:transport}
+ W(F_{T-1}-F_T)
+   =\mathbb E\!\left[H_T(\psi_z-Z_T\psi-\psi_x)(x,Z_T)\right]+o(1).
+\end{equation}
+Here $Z_T\psi$ means multiplication by the second argument.
+The error is uniform for bounded $x$ and all origins under
+consideration.
+
+To prove this, abbreviate $\psi_T=\psi(x,Y_T)$, and use subscripts
+for the sample size. Applying \eqref{win:exchange} conditional on
+$S_T,B$ gives exactly
+\[
+ \alpha(F_{T-1}-F_T)
+ =\mathbb E[\psi_T f_J(V^B_{T-1}-V^B_T)]
+  +\mathbb E[(\psi_{T-1}-\psi_T)A^B_{f,T-1}].
+\]
+Multiply by $\sqrt s$. Given $S_T,X$, the contribution with
+$-V^B_T$ is $-(s/m)\mathbb E[\psi_T V_T^B Z_T]$ after averaging.
+Given $S_{T-1},X$, the site $J$ is uniform outside the smaller
+sample, with conditional first moment of $f_J$ bounded in absolute
+value by $O(sM/N)$ and second moment $1+O(sM^2/N)$.
+Since $Y_T=Y_{T-1}+f_J/\sqrt s$, Taylor expansion gives
+\begin{align*}
+ \sqrt s\,\mathbb E[f_J\psi_T\mid S_{T-1},X]
+     &=\psi_z(x,Y_{T-1})+o(1),\\
+ \sqrt s\,\mathbb E[\psi_{T-1}-\psi_T\mid S_{T-1},X]
+     &=-\psi_x(x,Y_{T-1})/\alpha+O(s^{-1/2+o(1)}).
+\end{align*}
+The remainders before the factor $\sqrt s$ are bounded by
+$O((1+M)^3/s)$ for the first expansion and
+$O((1+M)^2/s)$ for the second, apart from the displayed
+population moment corrections. Since $|A_f^B|\le M$, the errors
+vanish after averaging. Apply \eqref{mix:refined} and Cauchy--Schwarz.
+We can replace $H_{T-1}$ by $H_T$ in these bounded tests.
+Indeed for any $a<b$ in the enlarged interval, the nested
+coupling of Section~\ref{sec:decision} gives
+\begin{equation}\label{mix:reverse}
+ \Pr(H_a=0,H_b=1)\le2\mathbb E[(1-Q(S_b))H_b]\le4\delta .
+\end{equation}
+For adjacent sizes the means differ by $o(1)$ by \eqref{mix:local}.
+This proves \eqref{mix:transport}.
+
+Take a smooth compactly supported $\rho$ and set
+$\psi(x,z)=\rho(x+z)/\varphi(z)$. Since
+$\psi_z-z\psi-\psi_x=0$, summing over $O(W)$ steps yields
+\begin{equation}\label{mix:shift}
+ \mathbb E\frac{H_T\rho(Z_T)}{\varphi(Z_T)}
+ =\mathbb E\frac{H_{T'}\rho(Z_{T'}+(T'-T)/W)}{\varphi(Z_{T'})}+o(1)
+\end{equation}
+for $|T'-T|=O(W)$. We used \eqref{mix:refined} at both endpoints
+and the uniform approximation of $Z$ by $Y$. This also holds
+uniformly for translates of $\rho$ by bounded amounts, since the
+derivative bounds are uniform.
+
+\par\smallskip\noindent\textit{One mixing law over the entire transition.}
+Fix $\epsilon>0$. Choose a nonnegative smooth probability density
+$\rho_\epsilon$ supported on $[-\epsilon,\epsilon]$. Define
+\[
+ R_\epsilon(T)=\mathbb E\left[
+ H_T\,\frac{\rho_\epsilon(Z_T)}{\varphi(Z_T)}\right].
+\]
+Uniformly on each enlarged interval these values lie in
+$[0,1+o(1)]$ by the normal limit. For $T<T'$ there,
+$R_\epsilon(T')\le R_\epsilon(T)+o(1)$ by \eqref{mix:reverse}
+and the $L^2$ closeness of the scores. Also
+$R_\epsilon(l)\to1$ and $R_\epsilon(r)\to0$.
+Thus there exists an integer variable $D_\epsilon$ supported
+on $[l,r]$ whose survival probabilities agree with $R_\epsilon(T)$
+up to uniform $o(1)$ on the enlarged interval. For $l<T\le r$
+take the supremum over $T\le j\le r$ clipped at one, extending by
+one on the left and zero past $r$.
+
+For a compactly supported continuous function $w$, set
+$T'=T+\lfloor tW\rfloor$ and
+$\rho(z)=\rho_\epsilon(z-t)$ in \eqref{mix:shift}.
+The rounding changes the test by $o(1)$ uniformly for $t$ in
+the support of $w$. Multiply by $w(t)$ and integrate to obtain
+\begin{equation}\label{mix:kernel}
+ \mathbb E\left[H_T\frac{(w*\rho_\epsilon)(Z_T)}{\varphi(Z_T)}\right]
+   =\int w(t)\Pr(D_\epsilon\ge T+tW)\,dt+o(1).
+\end{equation}
+Replacing the rounded threshold by $T+tW$ costs at most
+$\|w\|_\infty/W$ after integration, by conditioning on
+$D_\epsilon$. All errors are uniform for $l\le T\le r$.
+
+Let $\epsilon$ decrease to zero sufficiently slowly. More explicitly,
+in \eqref{mix:kernel} the error before taking the approximate
+identity limit is uniform for $\|w\|_\infty\le1$ supported on
+$[-j,j]$ at fixed $\epsilon,j$. Use $\epsilon=1/j$ and increase
+$j$ diagonally. For each fixed $w$ the convolutions converge
+uniformly on a common compact support, where $\varphi$ is bounded
+away from zero. This defines one law $D$ independent of the test.
+Taking $w=b\varphi$ with compactly supported $b$ gives
+\eqref{mix:joint}. Truncation using tightness and the Gaussian
+tail gives the bounded continuous case.
+
+Taking $b=1$ proves \eqref{mix:general} on $[l,r]$.
+Both sides are nonincreasing and the endpoint means tend to
+one and zero. Hence the approximation is uniform everywhere.
+For \eqref{mix:bin}, take $T=k+\mathrm{Bin}(N-k,p)$ independent
+of $D$ and average the right side of \eqref{mix:general}.
+Whenever $k+(N-k)p\sim s$, the centred count divided by $\sqrt s$
+has a standard normal limit with uniform distribution-function
+error. Adding an independent normal of variance $W^2$ therefore
+gives \eqref{mix:bin}, even if $W/\sqrt s$ grows. For a sequence
+of means separated from $s$ by a fixed relative amount, the
+binomial variance is at most its mean and $D/s\to1$ uniformly on
+its support. Both expressions then agree up to $o(1)$ by
+Chebyshev's inequality and $W=o(s)$. The subsequence criterion
+proves uniformity.
+\end{proof}
+
+\subsection{Application and equality in a single width bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gridmix}]
+Use $s=n$, $f=(h-1)/\sigma_1$, $\alpha=\sigma_1$ from
+Section~\ref{sec:window}, and take $l,r$ nearest to
+$P_1^*\mp k/2$. We have $n^{3/4}\le k=o(n)$ eventually.
+Every fixed enlargement by $CW$ remains in the bracket of
+Section~\ref{sec:decision}. There $M=L^{o(1)}$,
+$\delta\le L^{-1/2+o(1)}$ by the estimates used for
+Theorem~\ref{thm:window}. Also $e\le L^{-1/12+o(1)}$
+by \eqref{crit:regular}, its exception estimate and
+$\sigma_1^2=\chi-1+O(L^{-1/2+o(1)})$. Thus
+Theorem~\ref{thm:generalmix} applies. The scales $W,\sqrt{W^2+n}$
+are asymptotic to $W_1,W_0$ respectively. Replacing either scale
+by an asymptotically equivalent one costs $o(1)$ uniformly since
+$\sup_x|x|\varphi(x)<\infty$. For each fixed $0<\eta<1/2$,
+the means at $P_1^*\mp\eta k$ tend to one and zero, respectively.
+Since $W_1=o(k)$ this gives the stated localization of $D_n$.
+
+Suppose item 1 holds for model $b$. In fixed-size units define
+$y_1(P)=P$ and $y_0(P)=k+(1-k/N)P$. Put
+\[
+ L_n=\Phi((D_n-y_b(P_{b,\lambda_1}))/W_b),\qquad
+ h=\Phi^{-1}(\lambda_1)-\Phi^{-1}(\lambda_2)>0 .
+\]
+The separation in the $y_b$ coordinate divided by $W_b$ also
+converges to $h$. Every subsequential distributional limit $L_*$
+on $[0,1]$ satisfies
+\[
+ \mathbb E L_*=\lambda_1,\qquad
+ \mathbb E F_h(L_*)=\lambda_2=F_h(\lambda_1),\qquad
+ F_h(v)=\Phi(\Phi^{-1}(v)-h).
+\]
+Indeed the fixed-size crossing error is $o(1)$ and $F_h$ extends
+continuously to both endpoints. The derivative computed after
+\eqref{dec:convolution} is strictly increasing, so strict Jensen
+forces $L_*=\lambda_1$ almost surely. Inverting at this interior
+value shows that $D_n$ differs from
+$y_b(P_{b,\lambda_1})+W_b\Phi^{-1}(\lambda_1)$ by
+$o_{\mathbb P}(W_b)$. Since $W_0/W_1$ is bounded and
+$u_{c_n}\to1/2$, \eqref{mix:fixed} places this deterministic
+centre within $o(W_1)$ of $c_n$. This proves item 2.
+The boundedness and uniform continuity of $\Phi$ imply item 3.
+Inverting at each fixed interior level, with $1-k/N\to1$,
+gives item 1 for every pair in both models.
+\end{proof}

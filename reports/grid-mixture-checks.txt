@@ -1,0 +1,3 @@
+72 prior and label combinations.
+2592 15424 11526 (observations, plant and deletion updates, forced label-site rows).
+Label information, entropy increments, total cost and moving-test identities agree exactly.
