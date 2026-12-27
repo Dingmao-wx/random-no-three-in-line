@@ -1,0 +1,55 @@
+PosteriorDeletion.cov_zero.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (x : Ω → ι → ℝ)
+  (k : ℝ) (hp : ∑ w, p w = 1) (hk : ∀ (w : Ω), ∑ i, x w i = k) (j : ι) : ∑ i, PosteriorDeletion.cov p x i j = 0
+PosteriorDeletion.delete_mass.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (x : Ω → ι → ℝ)
+  (i j : ι) :
+  ∑ w, p w * (1 - x w i) * x w j =
+    (1 - PosteriorDeletion.mean p x i) * PosteriorDeletion.mean p x j - PosteriorDeletion.cov p x i j
+PosteriorDeletion.delete_mean.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (x : Ω → ι → ℝ) (i j : ι)
+  (hi : PosteriorDeletion.mean p x i ≠ 1) :
+  (∑ w, p w * (1 - x w i) * x w j) / (1 - PosteriorDeletion.mean p x i) =
+    PosteriorDeletion.mean p x j - PosteriorDeletion.cov p x i j / (1 - PosteriorDeletion.mean p x i)
+PosteriorDeletion.forced.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (x : Ω → ι → ℝ) (i j : ι)
+  (hp : ∑ w, p w = 1) (hn : ∀ (w : Ω), 0 ≤ p w) (hu : ∀ (w : Ω), x w i ≤ 1) (hi : PosteriorDeletion.mean p x i = 1) :
+  PosteriorDeletion.cov p x i j = 0
+PosteriorDeletion.weighted_deletion.{u_1} {ι : Type u_1} [Fintype ι] (a f : ι → ℝ) (M : ι → ι → ℝ)
+  (h : ∀ (i : ι), a i = 1 → ∀ (j : ι), M i j = 0) :
+  ∑ i, f i * (1 - a i) * ((PosteriorDeletion.normSq fun j => a j - M i j / (1 - a i)) - PosteriorDeletion.normSq a) =
+    ∑ i, f i * (PosteriorDeletion.normSq (M i) / (1 - a i)) - 2 * ∑ i, f i * ∑ j, a j * M i j
+PosteriorDeletion.deletion.{u_1} {ι : Type u_1} [Fintype ι] (a : ι → ℝ) (M : ι → ι → ℝ)
+  (h : ∀ (i : ι), a i = 1 → ∀ (j : ι), M i j = 0) (hc : ∀ (j : ι), ∑ i, M i j = 0) :
+  ∑ i, (1 - a i) * ((PosteriorDeletion.normSq fun j => a j - M i j / (1 - a i)) - PosteriorDeletion.normSq a) =
+    ∑ i, PosteriorDeletion.normSq (M i) / (1 - a i)
+PosteriorDeletion.posterior_step.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ)
+  (x : Ω → ι → ℝ) (k : ℝ) (hp : ∑ w, p w = 1) (hn : ∀ (w : Ω), 0 ≤ p w) (hu : ∀ (w : Ω) (i : ι), x w i ≤ 1)
+  (hk : ∀ (w : Ω), ∑ i, x w i = k) :
+  ∑ i,
+      (1 - PosteriorDeletion.mean p x i) *
+        ((PosteriorDeletion.normSq fun j => (∑ w, p w * (1 - x w i) * x w j) / (1 - PosteriorDeletion.mean p x i)) -
+          PosteriorDeletion.normSq (PosteriorDeletion.mean p x)) =
+    ∑ i, PosteriorDeletion.normSq (PosteriorDeletion.cov p x i) / (1 - PosteriorDeletion.mean p x i)
+PosteriorDeletion.dual_max (a u z : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hu : 0 ≤ u) (hb : u ≤ 2 * (a * (1 - a))) :
+  PosteriorDeletion.dual a u z ≤ PosteriorDeletion.phi a u
+PosteriorDeletion.dual_attained (a u : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hu : 0 ≤ u) (hb : u ≤ 2 * (a * (1 - a))) :
+  ∃ z, 0 ≤ z ∧ z ≤ 2 ∧ PosteriorDeletion.dual a u z = PosteriorDeletion.phi a u
+PosteriorDeletion.phi_diff (a b u v : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) (hu : 0 ≤ u) (hv : 0 ≤ v)
+  (hs : u ≤ 2 * (a * (1 - a))) (ht : v ≤ 2 * (b * (1 - b))) :
+  PosteriorDeletion.phi a u - PosteriorDeletion.phi b v ≤ 4 * (|a - b| + |u - v|)
+PosteriorDeletion.phi_lipschitz (a b u v : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) (hu : 0 ≤ u)
+  (hv : 0 ≤ v) (hs : u ≤ 2 * (a * (1 - a))) (ht : v ≤ 2 * (b * (1 - b))) :
+  |PosteriorDeletion.phi a u - PosteriorDeletion.phi b v| ≤ 4 * (|a - b| + |u - v|)
+PosteriorDeletion.cross_bound (a b M : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hf : a = 1 → M = 0) :
+  2 * ((M + a * b) ^ 2 - a ^ 2 * b ^ 2) ≤ a * (1 - a) * b ^ 2 + 6 * (M ^ 2 / (1 - a))
+PosteriorDeletion.pair_square.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ)
+  (x : Ω → ι → ℝ) :
+  ∑ w, ∑ y, p w * p y * (∑ i, x w i * x y i) ^ 2 =
+    ∑ i, ∑ j, (PosteriorDeletion.cov p x i j + PosteriorDeletion.mean p x i * PosteriorDeletion.mean p x j) ^ 2
+PosteriorDeletion.posterior_variance.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ)
+  (x : Ω → ι → ℝ) (k : ℝ) (hp : ∑ w, p w = 1) (hn : ∀ (w : Ω), 0 ≤ p w) (hl : ∀ (w : Ω) (i : ι), 0 ≤ x w i)
+  (hu : ∀ (w : Ω) (i : ι), x w i ≤ 1) (hk : ∀ (w : Ω), ∑ i, x w i = k) :
+  PosteriorDeletion.normSq (PosteriorDeletion.mean p x) * (k - PosteriorDeletion.normSq (PosteriorDeletion.mean p x)) ≤
+    2 * (k * PosteriorDeletion.normSq (PosteriorDeletion.mean p x) - ∑ w, ∑ y, p w * p y * (∑ i, x w i * x y i) ^ 2) +
+      6 * ∑ i, PosteriorDeletion.normSq (PosteriorDeletion.cov p x i) / (1 - PosteriorDeletion.mean p x i)
+PosteriorDeletion.bit_deviation.{u_1} {ι : Type u_1} [Fintype ι] (r k : ℝ) (y : ι → ℝ) (hr : 0 ≤ r) (hr' : r ≤ 1)
+  (hy : ∀ (i : ι), y i = 0 ∨ y i = 1) (hs : ∑ i, y i = k * r) (hk : ↑(Fintype.card ι) = k) :
+  ∑ i, |y i - r| = 2 * k * r * (1 - r)
+PosteriorDeletion.binary_error (q : ℝ) (h0 : 0 ≤ q) (h1 : q ≤ 1) : |q - if 1 / 2 < q then 1 else 0| ≤ 2 * (q * (1 - q))

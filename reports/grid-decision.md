@@ -27,3 +27,22 @@ The condition R* = o(B) does not determine a mixing weight. For each number in [
 Run `python -B manuscripts/grid/check_decision.py` from the repository root with Python 3.10 or later. All assertions use rational arithmetic. Only the displayed grid curves are rounded. The checks cover weighted, sparse and uniform priors, forced sites, the covariance decomposition, the weighted deletion identity, the conditional averaging error and binomial smoothing. They do not establish any asymptotic statement.
 
 Related work includes [Barbier on overlap concentration](https://doi.org/10.1093/imaiai/iaaa008) and [Lee, Pernice, Rajaraman and Zadik on recovery](https://arxiv.org/abs/2503.15723). Section 15 addresses conditional selection between two ranges without adding side information. The paper and its dependencies await independent review. No priority claim is made.
+
+### What Lean verifies
+
+[Module](../lean/PosteriorDeletion.lean) · [16 statements](posterior-deletion-statements.txt) · [Axiom lists](posterior-deletion-axioms.txt)
+
+* `posterior_step` starts with normalized masses on a finite space and fixed total coordinate sum. It proves the conditional squared-norm identity underlying (15.2) before division by the noise count and plant size. `forced` proves that the covariance row vanishes at a site with inclusion probability one. The corresponding deletion has mass zero.
+* `weighted_deletion` retains the linear term for arbitrary weights in the expansion underlying (15.6). `phi_lipschitz` proves the scalar norm version of (15.7), including the endpoints. The vector inequality then follows on paper from the reverse triangle inequality.
+* `pair_square` expands the second moment of the inner product under the product of the posterior with itself. `posterior_variance` proves (15.3) multiplied by k² from finite posterior masses, using coordinatewise completion of squares. The coordinates can even take values throughout [0,1] provided their sum is fixed.
+* `bit_deviation` counts deviations for a binary restriction. `binary_error` bounds the error of thresholding a conditional mean at 1/2.
+
+The Lean module does not derive the observation law from the prior, formalize the full spatial comparison in Theorem 15.3, or certify the grid asymptotics and quantile limits.
+
+To reproduce in a configured Lean environment, run these commands from `lean/`.
+
+```sh
+lake build PosteriorDeletion
+lake env lean --trust=0 CheckPosteriorDeletion.lean
+lake env lean --trust=0 PrintPosteriorDeletion.lean
+```

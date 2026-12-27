@@ -702,3 +702,6 @@ name = "IntersectionEntropy"
 
 [[lean_lib]]
 name = "CriticalGrid"
+
+[[lean_lib]]
+name = "PosteriorDeletion"
