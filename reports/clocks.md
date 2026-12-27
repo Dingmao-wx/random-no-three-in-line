@@ -2,6 +2,43 @@
 
 [Research supplement](../manuscripts/clocks/clocks.pdf) · [Source](../manuscripts/clocks/clocks.tex) · [Lean statements](clock-entropy-statements.txt) · [Reproduction](../README.md#predicting-the-future-isolate-sets)
 
+## When does independence suffice?
+
+In a uniformly ordered $n$ by $n$ square, suppose the observer knows the complete prefix through $m=\lfloor cn\rfloor$ for fixed $c>0$. A predictor can assign any distribution on binary paths to each site using this information. Conditional on that prefix the sites are sampled independently. The target is the entire future sequence of labelled isolate sets.
+
+[Sections 11–13](../manuscripts/clocks/intervals.tex) extend the [earlier version](https://github.com/Dingmao-wx/random-no-three-in-line/blob/9e6f98a5d1aa6da1da73b5834783946b892486c6/manuscripts/clocks/clocks.pdf) to allow new isolates. Corollary 13.2 gives a fixed-density dichotomy in mean conditional total variation.
+
+- For $c\ge\pi/\sqrt{12}$ the product of the true one-site interval laws has error tending to zero.
+- For $0<c<\pi/\sqrt{12}$ every such product has error tending to one. Theorem 13.1 allows arbitrary marginals. The key test uses the impossibility of two new isolates arriving at the same rank. Concentrating the forecasts on a few sites to avoid collisions makes the missing births elsewhere detectable.
+
+For varying $m/n$ in a compact positive interval let $\mu$ be the Bernoulli isolation mean at $p=m/n^2$ and $L=\log n$. The sufficient condition $\mu^2 L\log L/n\to0$ and the necessary condition $\mu^2/(nL)\to0$ leave a gap. Equation (41) bounds the error from below. Its constant also describes the collision probability with correct marginals. The full optimal error in that window remains open.
+
+### Reusing the comparison
+
+1. Choose finite records observable by the final step, one per vertex. Measure the total variation change in each conditional record law after each observation. Theorem 11.1 bounds the expected conditional product error by the sum of expected products of changes for distinct ordered pairs at each step. This argument works for any finite filtration.
+2. For a uniform ordering of a hypergraph of bounded edge size, verify the joint availability estimate (36), including the forced sites. Sum the weighted pairs of possible completing arrivals in (37). Theorem 11.2 converts this sum into a path bound. Check the terminal tail separately if truncating the order.
+3. For $D$-regular linear $r$-uniform hosts with fixed $r\ge3$, $N$ vertices and $p=m/N$, Theorem 12.2 assumes $Dp^{r-1}\asymp\log N$ and $p\log N\to0$. It gives vanishing error for $\mu_m=m(1-p^{r-1})^D=o(\sqrt{m/\log N})$. This includes Steiner triple systems. The converse in Section 13 is specific to the square.
+
+### Sampling the intervals
+
+Use Python 3.10 or later in the [clocks directory](../manuscripts/clocks/). The [implementation](../manuscripts/clocks/site_intervals.py) computes exact rational probabilities for equations (39)–(40).
+
+```python
+from site_intervals import square_intervals, draw
+from random import Random
+laws = square_intervals(3, [(0, 0), (1, 1)], steps=3)
+print(laws[0, 1])
+print(draw(laws, Random(24)))
+```
+
+Coordinates start at zero. Keys are inclusive pairs of rank increments from $m$ or `None` for an empty interval. A right endpoint equal to `steps` includes survival to that horizon. For edges meeting pairwise in at most one vertex use `linear_intervals(vertices, edges, prefix, steps)`. Set `lines=True` when each edge represents a line on which all triples are forbidden. The independent draw may assign births to several sites at one rank.
+
+### Checks and remaining proof obligations
+
+[ProductReveal.lean](../lean/ProductReveal.lean) proves the finite bounded-test comparison on a tree with coherent marginal laws. The proof cancels the first-order terms and bounds the remaining pair contributions. The Lean calculation uses full absolute sums and unordered pairs. Section 11 takes the sign test separately for each initial prefix and converts to total variation. See the [eight declarations](../lean/CheckProductReveal.lean), [statements](product-reveal-statements.txt) and [axioms](product-reveal-axioms.txt). The site coupling, geometry, tail bounds and collision argument are paper proofs awaiting independent review.
+
+The [exact checks](../manuscripts/clocks/check_intervals.py) compare 5,380 site laws with enumeration across 618 prefixes and 37,674 ordered continuations. They also test the finite joint bound and collision inequalities. The [results](intervals-check.txt) include 51 cases with positive error and an upper bound below one. The bound is loose on many small instances. These checks cover finite examples only.
+
 ## What the observer sees
 
 Expose the square grid in uniform random order and reveal all arrivals through rank $m$, where $m/n$ stays in a compact positive interval. An isolated point lies in no triple of the current sample. The target is the sequence of **exact sets at every later integer rank**. Total variation compares the conditional laws of whole trajectories. We average the error over the initial history.
@@ -16,7 +53,7 @@ Write $L=\log n$, $A=6/\pi^2$ and let $\mu$ be the Bernoulli isolation mean at $
 | Sets of survivors from rank $m$ | Fixed order $j\ge2$ in (27) | Sharp scale $L^{2j+2}$ (Theorem 10.1) |
 | Sets of survivors from rank $m$ | All initially empty lines in (22) | Vanishes if $\mu^2 L\log L/n\to0$ (Theorem 9.1) |
 
-The first two formulas include zero and infinity. The positive constant $\mathcal J$ in equation (18) includes both the variation across locations and the random occupancy of a finite number of long lines followed by a summable tail. The scale for a common clock is specific to the predictor in equation (1). The sharp scales apply to the specified predictors. No necessity result is asserted for the rational formula or for arbitrary prediction rules.
+The first two formulas include zero and infinity. The positive constant $\mathcal J$ in equation (18) includes both the variation across locations and the random occupancy of a finite number of long lines followed by a summable tail. The scale for a common clock is specific to the predictor in equation (1). The sharp scales apply to the specified predictors. The lower bound for all products in Section 13 concerns complete paths including births. The optimal range for the rational survivor formula remains open.
 
 ## How to apply the finite bounds in another host
 

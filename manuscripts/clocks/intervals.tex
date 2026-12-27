@@ -1,0 +1,199 @@
+\section{Predicting new isolates as well as old ones}\label{whole}
+
+A pure death process necessarily fails when new isolated arrivals are frequent. Instead give each vertex its own random interval of isolation, possibly empty. We will sample these intervals independently with their exact one-vertex laws conditional on the initial prefix. The important issue is that the approximation should work jointly, even for records that retain both endpoints and all the site labels.
+
+\subsection{A comparison on a finite probability space}
+
+Let $\F_m\subseteq\cdots\subseteq\F_b$ be a filtration on a finite probability space. Let $Z_x$, $x\in V$, be finitely many finite-valued variables measurable at $b$. Write $P_{ix}=\law(Z_x\mid\F_i)$, and
+\[
+ \delta_{ix}=\TV(P_{i+1,x},P_{ix}).
+\]
+Thus $\delta_{ix}$ depends on the next observation. In the application $Z_x$ is the entire string of isolation indicators from $m$ through $b$.
+
+\begin{theorem}[Product of conditional marginals]\label{reveal}
+For any deterministic subset $J\subseteq V$,
+\begin{equation}\label{crossterm}
+ \E\TV\left(\law((Z_x)_{x\in J}\mid\F_m),
+                 \bigotimes_{x\in J}P_{mx}\right)
+ \ \le\ \sum_{i=m}^{b-1}\sum_{\substack{x,y\in J\\x\ne y}}
+                   \E[\delta_{ix}\delta_{iy}].
+\end{equation}
+The pair sum is ordered. If vertices are retained independently with probability $\tau$ independently of the experiment, and the chosen $J$ is revealed, the averaged bound is multiplied by $\tau^2$ relative to the full set.
+\end{theorem}
+\begin{proof}
+Take an arbitrary test of absolute value at most one, allowed to depend on the initial information. At each step integrate it against the product of current conditional marginals. The terminal product gives the test on the actual vector. At a step with old laws $P_x$ and updated laws $Q_x$, expand the product difference by changing factors in order. Subtract the terms with only one increment $Q_x-P_x$ and all other factors old. Each such term has conditional mean zero by the tower property. Telescope the previously changed factors once more. Each unordered pair occurs once with two increments and all other factors probability measures. Its absolute contribution is bounded by $4\delta_{ix}\delta_{iy}$ by summing absolute masses. Sum over steps. Taking the sign of the initial conditional mass difference as the test gives twice the mean distance. The final assertion follows by averaging the ordered pair sum.
+\end{proof}
+
+The bound uses changes of individual conditional distributions, with no need to condition on the records of other vertices. In particular, if revealing a variable changes just one coordinate law, that step costs zero.
+
+\subsection{A criterion depending only on the host and two-site estimates}
+
+Consider an arbitrary simple hypergraph on $N$ vertices, with edge sizes between two and a fixed $R$. Expose vertices in uniform order. Assume $1\le m\le i<b\le C_0m$ with $b=o(N)$, and put $p=i/N$ for the current step. A vertex $x$ is available at $i$ if no edge through $x$ has all its other vertices in $S_i$. This definition also applies to absent sites. Write $A_x$ for availability at this step. Suppose there are nonnegative weights $w_{ix}$ such that
+\begin{equation}\label{twoavail}
+ \Pr(A_x,A_y,U\subseteq S_i)
+       \le C_1 w_{ix}w_{iy}p^{|U|}\qquad
+ (x\ne y,\quad |U|\le2R).
+\end{equation}
+Here $U$ may include either anchor. Give $x$ the following list $\mathcal B_x$ of pairs $(z,B)$ of a possible arrival and a set of required vertices:
+\[
+ (x,\varnothing),\qquad
+ (z,e\setminus\{z\})\quad(e\ni x,\ z\in e\setminus\{x\}).
+\]
+Define the deterministic quantity
+\begin{equation}\label{hostsum}
+ W_i=\sum_{x\ne y} w_{ix}w_{iy}
+ \sum_{\substack{(z,B)\in\mathcal B_x\\(z',B')\in\mathcal B_y}}
+ p^{|B\cup B'|}\left(\frac{\ind_{\{z=z'\}}}{N}+\frac1{N^2}\right).
+\end{equation}
+
+\begin{theorem}[Vertex orders]\label{hostpath}
+For the exact isolation paths through $b$, the left side of \eqref{crossterm} for all vertices is $O(\sum_{i=m}^{b-1}W_i)$, with constants depending only on $R,C_0,C_1$.
+\end{theorem}
+\begin{proof}
+For fixed $\F_i$ write $a_v=\ind_{\{v\in S_i\}}+p$ and
+$g_x(z)=\sum_{(z,B)\in\mathcal B_x}\prod_{v\in B}a_v$, summing only over entries with first coordinate $z$. Given that the next vertex is $z$, we claim
+\begin{equation}\label{swap}
+ \delta_{ix}\ \lesssim\ \ind_{A_x}
+      \left(g_x(z)+N^{-1}\sum_u g_x(u)\right).
+\end{equation}
+Couple a uniform remaining order to one starting with $z$ by swapping $z$ with its first vertex $u$. The resulting order is uniform conditional on the first vertex being $z$, as each target has the same number of preimages. If $A_x$ fails, no later change can affect the record. Otherwise a difference requires $x=z$ or $x=u$, or an edge through $x$ meeting $\{z,u\}$ and completed by $b$ in one of the orders. An edge containing both swapped vertices cannot by itself change completion at any rank, since its last arrival is unchanged. For an edge containing just one swapped vertex all remaining required vertices, conditional on $z,u$, must be in the initial $i$ sites or in the next $b-i$ positions. The unexposed positions other than those of the swapped vertices are uniform. A prescribed set of $h\le R$ remaining vertices lies there with probability at most $(C p)^h$, by sampling without replacement. Union bound and average over $u$. If $z=u$ the coupling is identical. This proves \eqref{swap}.
+
+Multiply \eqref{swap} for two distinct sites and average over $z$. A common choice contributes at most a constant times $1/N$, and the products involving averages have coefficient $O(1/N^2)$. For any two entries, $a_v^2\le2a_v$ for large $N$. Expanding the product over their union and applying \eqref{twoavail} bounds its expectation with both availability indicators by $O(w_{ix}w_{iy}p^{|B\cup B'|})$. Now use Theorem~\ref{reveal}.
+\end{proof}
+
+\subsection{Computing the marginal laws}
+For a fixed starting prefix put $M=N-m$. For each available $x$ on the prefix, let $s_x(h)$ be the probability that a uniform $h$-subset of the remaining vertices other than $x$ leaves $x$ available. For an initially present isolate the probability of survival through $m+h$ is $s_x(h)$. For a vacant available site the probability of birth at $m+t$ and survival through $m+h$, for $1\le t\le h\le b-m$, is
+\begin{equation}\label{interval}
+                s_x(h-1)/M .
+\end{equation}
+Indeed, given the rank of $x$, the other $h-1$ positions form a uniform sample. Availability decreases, so its final value suffices. Differences in $h$ give the interval masses, with surviving mass at $b$ censored there. The empty interval receives the remaining probability. Unavailable sites have the empty interval with certainty.
+
+Suppose that after deleting $S_m$ from the links at $x$, the remaining forbidden sets form disjoint groups with a capacity on each. For sizes $l_a$ and capacities $c_a$, including unrestricted vertices, we have
+\begin{equation}\label{coefficient}
+ s_x(h)=\binom{M-\ind_{\{x\notin S_m\}}}{h}^{-1}
+ [u^h]\prod_a\left(\sum_{j=0}^{c_a}\binom{l_a}{j}u^j\right).
+\end{equation}
+For triple constraints on lines each punctured line with one old occupant has capacity zero on its vacant sites. An empty punctured line has capacity one. In a linear hypergraph the incident edges are disjoint off $x$ and each residual link of size $l_a$ has capacity $l_a-1$. These descriptions are local at a site, so the conditional product can be evaluated without counting legal configurations of the entire host.
+
+\section{Two full-path applications}\label{apps}
+Write $Q^{\rm int}_m$ for the product of the interval laws through $b$ just described, with every set after $b$ declared empty. The prediction records the identities of new isolates and their arrival ranks. In particular the support is much larger than that of the death processes in Section~1.
+
+\begin{theorem}[All arrivals on the square]\label{allgrid}
+With the notation of Section~1, uniformly on the prescribed compact density interval,
+\[
+ \E d(X,Q^{\rm int}_m)
+ \ \lesssim\ \mu^2 L\ell/n+(1+N/b)\mu_b .
+\]
+In particular the mean error tends to zero if $\mu^2L\ell/n\to0$, including fixed $c\ge\pi/\sqrt{12}$. The same conclusion holds with exact individual intervals run to the end of the ordering.
+\end{theorem}
+\begin{proof}
+Use $w_{ix}=w_x(p_i)$. To prove \eqref{twoavail}, require the prescribed vertices at cost $O(p_i^{|U|})$, then ignore their bits and both anchors in the link constraints. Bracket the remaining sample from below at $p_i-L/n^{3/2}$ as in \eqref{mix}. Omitting the joining line costs a bounded factor in the individual probabilities. The other boundedly many ignored bits cost at most $(1-p_i)^{-|U|}$. The same two-pencil upper estimate applies, regardless of which anchors are present, and the bracketing error is negligible relative to the product.
+
+Fix $x\ne y$ in \eqref{hostsum} and write $p=p_i\asymp n^{-1}$. The singleton entry $(x,\varnothing)$ describes arrival at $x$. Every other entry has the form $(z,\{x,t\})$ with $x,z,t$ collinear and distinct. There are $2D_x=O(NL)$ such entries and at most $m_x(t)$ for any fixed $t$.
+
+For the term with coefficient $1/N^2$, the sum of the powers of $p$ over the two lists is $O(L^2)$. Pairs involving an arrival entry cost $O(1+p^2NL)$. Disjoint required sets cost $O(p^4N^2 L^2)$. Equal required sets cost $O(p^2 m_x(y)^2)$. To meet in one vertex the third sites must coincide, or one must be the opposite anchor. Thus these pairs cost at most
+\[
+ O\left(p^3\left(\sum_t m_x(t)m_y(t)+m_x(y)NL\right)\right)=O(L)
+\]
+by the cube bound and Cauchy--Schwarz.
+
+For the common-arrival coefficient $1/N$, an entry describing arrival at an anchor paired with a triple costs $O(p^2m_x(y))$. Two triple entries with disjoint required sets cost at most $p^4\sum_zm_x(z)m_y(z)$. For intersecting required sets the two triples share the arrival and at least one more site. They are on the joining line of the anchors. Equal required sets cost $O(p^2m_x(y))$ and one shared required site costs $O(p^3m_x(y)^2)$, by choosing the arrival and one additional site on that line. Thus the two terms together for this pair, before the weights, are $O((L^2+U_{xy})/N^2)$.
+
+Now $\sum_x w_{ix}=\mu_i/p_i$ and the normalized weights are $\nu_i$. By \eqref{stripe2}, $W_i=O(\mu_i^2 L^2\ell/N)$. The geometric sum \eqref{tail} gives the first term of the theorem. A discrepancy after $b$ requires an isolate at $b$ or a later isolated arrival. As in Section~5, the mean number of such witnesses is at most $(1+N/b)\E|\I_b|$, which is $O((1+N/b)\mu_b)=o(1)$. This also bounds the cost of extending the product to exact individual intervals at every rank, by summing the same one-site probabilities.
+\end{proof}
+
+\paragraph{Combining the two predictors.}
+For the old sites one can use \eqref{rational} while keeping the exact interval law for every initially absent site. Indeed, the conditional product on the old sites is a projection of $Q^{\rm int}_m$ given the prefix. Its mean distance from the rational prediction is at most the sum of the preceding bound and \eqref{polyrate} at $\tau=1$ by the triangle inequality through the true survivor path. Independent multiplication by the new-site laws preserves this distance. In particular the hybrid has vanishing error in the same sufficient range. Section~\ref{lower} gives a converse for both predictors at fixed densities.
+
+\subsection{Regular linear hypergraphs of any fixed uniformity}
+Here $N$ denotes the number of vertices, with no geometry assumed. Let the host be $r$-uniform and $D$-regular with any two distinct edges meeting in at most one vertex. Write $q=r-1$, $p_i=i/N$ and $\mu_i=i(1-p_i^q)^D$, the independent-sampling mean. The link at each site is a matching, giving the marginal formula above.
+
+\begin{theorem}\label{linearall}
+Fix $r\ge3$ and $0<a<A_0<\infty$. Suppose
+\[
+ a\log N\le Dp_m^q\le A_0\log N,\qquad p_m\log N=o(1).
+\]
+Take $b=\lceil C_0' m\rceil$ for a fixed $C_0'>1$ with $a(C_0')^q>4$. For the complete isolation path in a uniform ordering,
+\[
+ \E d(X,Q^{\rm int}_m)\ \lesssim\
+       \frac{\mu_m^2\log N}{m}+(1+N/b)\mu_b.
+\]
+The error thus vanishes for $\mu_m=o(\sqrt{m/\log N})$.
+\end{theorem}
+\begin{proof}
+Since $qD\le N-1$, $m$ grows at least as a fixed power of $N$. For $m\le i\le b$ use $w_{ix}=w_i=(1-p_i^q)^D$. Given inclusion of $U$, discard every link meeting it or the other anchor, losing only $O_r(1)$ links from each matching. Bracket below at $t=p_i-\sqrt i\log N/N$, with failure probability $e^{-\Omega(\log^2 N)}$. The change in $Dp_i^q$ is $O(\log^2 N/\sqrt i)=o(1)$. With one anchor this already gives the required upper bound. With two, the surviving matchings are disjoint as collections of sets and intersect each other in at most one vertex per pair of links. Impose one matching and then the other. At a new link the earlier constraints can force a vertex absent only if the other $q-1$ vertices of a previous link are present, of conditional probability at most $t^{q-1}$ by negative correlation with decreasing constraints. Conditional on the outside bits the unforced bits are independent. Success therefore has probability at most $1-t^q+q t^{2q-1}$. Since $Dt^{2q-1}=O(p_m^{q-1}\log N)=o(1)$, multiplication proves \eqref{twoavail}. The one-anchor argument also bounds $\E|\I_b|$ by $O(\mu_b)$.
+
+For the common arrival term in \eqref{hostsum} there are $N$ choices of arrival, and at each one $O_r(D)$ pairs using an arrival entry or the same edge, costing $p_i^q$ per pair. Different edges at this site have disjoint required sets and cost $p_i^{2q}$ for each of $O_r(D^2)$ pairs. For the coefficient $1/N^2$ the two lists together over all anchors have $N$ arrival entries and $O_r(ND)$ edge entries. Two arrival entries, one of each type, or two entries with disjoint edges therefore contribute a total of $O_r((1+Dp_i^q)^2)$ after division by $N^2$ and before the weights. Equal edges add $O_r(Dp_i^q/N)$. The $O_r(ND^2)$ pairs of distinct intersecting edges add $O_r(D^2p_i^{2q-1}/N)$, which is $O_r((Dp_i^q)^2/i)$. Thus $W_i=O(w_i^2\log^2 N)$. Finally
+\[
+ w_i/w_m\le \exp\{-D(p_i^q-p_m^q)\}
+ \le \exp\{-a(i-m)\log N/m\}.
+\]
+Summation and the same late-arrival argument as on the grid prove the claim.
+\end{proof}
+
+For example, in every Steiner triple system, $D=(N-1)/2$. At $m=\lfloor c\sqrt{N\log N}\rfloor$ with fixed $1/\sqrt2<c<1$, the starting mean is polynomial in $N$. Corollary~\ref{STS} predicts the original lifetimes in this range. Theorem~\ref{linearall} also predicts the exact arrival and departure ranks of later isolated vertices. These are statements in mean conditional total variation for every sequence of such hosts.
+
+\section{A lower bound for every product prediction on the square}\label{lower}
+
+A product prediction may choose arbitrary one-site path laws after seeing the prefix. It can try to avoid predicting two births at the same step by concentrating each step's mass on one preferred site. The true process almost never gives birth at such a short list of preferred sites. This gives a converse uniform over product predictions.
+
+Let $c_\dagger=1/\sqrt{2A}=\pi/\sqrt{12}$. Conditional on $\F_m$, take any product law $Q$ across sites for the full binary records through $b$. No correctness of its marginals or interval structure is assumed. Write $d_b(X,Q)$ for the conditional distance through $b$.
+
+\begin{theorem}[Simultaneous arrivals]\label{universal}
+If $\mu^2/(nL)\to w\in[0,\infty]$, then uniformly over these laws,
+\begin{equation}\label{lowerformula}
+ \E\left(1-\exp\{-w/(8Ac_\dagger^3)\}-d_b(X,Q)\right)_+\to0.
+\end{equation}
+For the product of the true one-site marginals the conditional probability of two or more new sites starting isolation at a common rank tends in $L^1$ to the constant preceding $d_b$ in \eqref{lowerformula}. This last assertion concerns one test, not the whole distance.
+\end{theorem}
+
+\begin{corollary}[Fixed density]\label{sharpfixed}
+For $m=\lfloor cn\rfloor$ and fixed $c>0$, an asymptotically accurate conditional product prediction of the complete path exists exactly for $c\ge c_\dagger$. Below $c_\dagger$ the mean conditional distance of every product prediction tends to one.
+\end{corollary}
+\begin{proof}
+Substitute \eqref{mass} into Theorems~\ref{allgrid} and~\ref{universal}. At equality $\mu^2 L\ell/n=O(1/(L\ell))$.
+\end{proof}
+
+\subsection{The collision probability with correct marginals}
+For each initially vacant site, mark the first rank after $m$ through $b$ at which its isolation bit is one, leaving it unmarked if there is none. Index these ranks by $i$ for the arrival at $i+1$. Under the true law the mark requires arrival at that very rank. With correct marginals the total predicted mark intensity at $i$ is
+$B_i'=\E[a_i\mid\F_m]$ in the notation of Section~5. A site's total mark probability is at most $(b-m)/(N-m)=O(1/n)$. Replace its single categorical mark by independent Poisson counts with these same intensities. The cost per site is at most a constant times the square of its total mark probability, by coupling the totals and then assigning the same rank on a common singleton. The sum of these costs is $o(1)$ in mean: it is at most $O(1/n)$ times the expected total marks, which is $O(\mu/L)$ by exchangeability, \eqref{mass} and \eqref{tail}. Thus the conditional probability of no collision differs in mean absolute error by $o(1)$ from
+\[
+ \prod_{i=m}^{b-1} e^{-B_i'}(1+B_i').
+\]
+Uniformly $\max_i B_i'\le U_m/(N-b)=o_{\Pr}(1)$ by monotonicity of vacant availability and \eqref{birth}. The squared deviation estimate in the proof of \eqref{birth} gives
+\[
+ \E\sum_i(B_i'-\beta_i)^2
+ \lesssim \frac{\mu}{n^2L}+
+           \frac{\mu^2}{nL}\frac{F^2L^2}{n},
+ \qquad \beta_i=\mu_i/i .
+\]
+Along any subsequence with $c=m/n\to d>0$, \eqref{mass} and \eqref{tail} give
+\begin{equation}\label{betasquare}
+ \sum_i\beta_i^2\sim\frac{\mu^2}{nL}
+ \int_0^\infty d^{-2}e^{-4Ad u}\,du
+ =\frac{\mu^2}{4Ad^3 nL}.
+\end{equation}
+For $0<w<\infty$ necessarily $d=c_\dagger$. The squared deviation bound is $o(1)$ for finite $w$, and $o(\sum_i\beta_i^2)$ at infinity. Expanding $\log(1+t)-t$ at zero proves the collision assertion, with the infinite case following from a negative quadratic upper bound.
+
+\subsection{Why changing the marginals cannot remove the obstruction}
+Only $w>0$ needs proof. Pass to a subsequence with $c\to d$. Fix $T>0$, $0<\epsilon<1/2$, and use the first $\lfloor Tn/L\rfloor$ ranks after $m$. Throughout this interval $\beta_i\asymp_T\mu/n=o(1)$ and $\mu/L\to\infty$. Set $k=\lfloor\sqrt n\rfloor$. At each rank remove from consideration its $k$ largest site mark probabilities under $Q$, breaking ties deterministically. Use only initially vacant sites throughout. Call a rank deficient if its remaining sum is less than $(1-\epsilon)\beta_i$. These decisions are measurable at the start.
+
+Fix $\eta>0$. If there are at least $\eta n/L$ deficient ranks, let $S$ be their set and $B=\sum_{i\in S}\beta_i\gtrsim_{T,\eta}\mu/L$. Count marks at these ranks outside the removed lists. Under $Q$ the count is a sum of independent indicators over sites with mean and variance at most $(1-\epsilon)B$. Under the true law this count is $B+o_{\Pr}(\mu/L)$, uniformly over the choices made at the start. To verify this last statement, before removing the lists subtract the predictable birth probabilities $a_i$ at the selected ranks. The resulting martingale sum has second moment $O(\mu/L)$ because membership of each rank is known at $m$. The expected sum of $|a_i-\beta_i|$ is $o(\mu/L)$ by \eqref{birth}. The expected number of removed true marks is at most $k\lfloor Tn/L\rfloor/(N-m)=o(1)$, even conditional on the prefix. These bounds hold for each selection rule with the same constants. Cutting at $(1-\epsilon/2)B$ separates the laws on the event of many deficient ranks, with conditional errors tending to zero in mean on this event.
+
+At every other rank that is not deficient, the probabilities before removal can be decreased to numbers summing to $t_i=(1-\epsilon)\beta_i$, each at most $t_i/k$. Indeed if $k$ entries exceed the cap, they suffice after capping. Otherwise all entries outside the removed list are already below the cap. Under $Q$ the probability of a collision at this rank is therefore at least
+\[
+ (1-t_i)(1-1/k)t_i^2/2 .
+\]
+For the decreased probabilities sum the probabilities of exactly two marks, using the union bound on all remaining entries.
+
+The no-collision events across ranks have joint probability at most the product of their probabilities. To see this, expose the independent site indicators for marking a given rank. Conditional on these bits, the probability of no collision at the other ranks increases with the exposed bits, since a site used here is absent elsewhere. The indicator of no collision at the given rank decreases with these bits. Opposite monotonicity under the product law gives the inequality for this split, and induction gives the assertion. This uses only the first mark of each site, even if the proposed record has several intervals.
+
+If fewer than $\eta n/L$ ranks are deficient, their contribution to the sum of $\beta_i^2$ in the chosen window is $O_T(\eta\mu^2/(nL))$. A collision is impossible under the true law. Consequently the distance on this event is at least
+\[
+ 1-\exp\left\{-\tfrac12(1-o(1))(1-\epsilon)^2
+     \left(\sum_{0\le i-m<\lfloor Tn/L\rfloor}\beta_i^2
+             -O_T(\eta\mu^2/(nL))\right)\right\}.
+\]
+Combine the two events using the mean conditional error bound on the first. Use the truncated integral in \eqref{betasquare}, then let $\eta$ and $\epsilon$ decrease to zero and $T$ increase to infinity. At $w=\infty$ any fixed positive window and sufficiently small $\eta$ suffice. This proves Theorem~\ref{universal}.
+
+For moving densities, the sufficient condition $\mu^2 L\ell/n\to0$ and the necessary condition $\mu^2/(nL)\to0$ leave a logarithmic gap. Neither the exact transition of the optimal error inside this gap nor the optimal choice of dependent predictors follows from the fixed-density result.

@@ -1,0 +1,8 @@
+Square, three steps {'prefixes': 246, 'ordered_continuations': 25200, 'site_laws': 2214, 'updates': 33138, 'strictly_informative': 0, 'positive_collision': 213}
+Square, one step {'prefixes': 246, 'ordered_continuations': 828, 'site_laws': 2214, 'updates': 828, 'strictly_informative': 48, 'positive_collision': 21}
+Fano {'prefixes': 21, 'ordered_continuations': 1260, 'site_laws': 147, 'updates': 1785, 'strictly_informative': 0, 'positive_collision': 21}
+Four-uniform {'prefixes': 36, 'ordered_continuations': 7560, 'site_laws': 324, 'updates': 9324, 'strictly_informative': 0, 'positive_collision': 36}
+Mixed {'prefixes': 21, 'ordered_continuations': 1260, 'site_laws': 147, 'updates': 1785, 'strictly_informative': 0, 'positive_collision': 21}
+Empty {'prefixes': 10, 'ordered_continuations': 60, 'site_laws': 50, 'updates': 150, 'strictly_informative': 0, 'positive_collision': 10}
+Two active sites, three steps {'prefixes': 3, 'ordered_continuations': 666, 'site_laws': 39, 'updates': 815, 'strictly_informative': 3, 'positive_collision': 3}
+Total including unequal lines {'prefixes': 618, 'ordered_continuations': 37674, 'site_laws': 5380, 'updates': 49225, 'strictly_informative': 51, 'positive_collision': 349}

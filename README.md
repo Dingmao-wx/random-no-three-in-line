@@ -30,7 +30,7 @@ Research drafts for independent review. The collection studies random samples of
 
 **Optimum on the nonisolated core.** The [grid proof](lean/GridResidual.lean) gives the conditional Poisson law after removing all isolated points from the optimization problem. The [general comparison](reports/grid-residual.md) also allows nonlinear corrections depending on the counts. Observing both the original and the core optimum can reveal the total count.
 
-**Predicting future isolation.** The [clock comparison](reports/clocks.md) conditions on the complete prefix of a uniform ordering and compares the remaining paths at every rank. The draft derives a sequence of sharp transitions for fixed corrections and a [predictor for lines](manuscripts/clocks/line_clocks.py) that works for polynomially many original isolates under the stated bound. The finite [entropy](lean/ClockEntropy.lean), [deletion](lean/ClockKernel.lean) and [exchange](lean/ClockExchange.lean) inequalities are checked in Lean.
+**Predicting future isolation.** Given the full prefix of $\lfloor cn\rfloor$ arrivals in a uniformly ordered square grid, when can a product across sites predict every subsequent set of isolated points? The [draft](manuscripts/clocks/clocks.pdf) gives the fixed-density threshold $c=\pi/\sqrt{12}$. At and above it, [independent isolation intervals](manuscripts/clocks/site_intervals.py) with the correct conditional marginals have vanishing mean total variation error. Below it, every conditional product has error tending to one. The [guide](reports/clocks.md) covers the general hypergraph criterion, a hierarchy of simpler clocks and the scope of the [finite Lean comparison](lean/ProductReveal.lean).
 
 ## Main drafts
 
@@ -49,7 +49,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
-| [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 18 | [Source](manuscripts/clocks/) |
+| [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 24 | [Source](manuscripts/clocks/) |
 | [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |
 | [Detecting planted hyperedges and recovering vertex laws](manuscripts/transfer/transfer.pdf) | 23 | [Source](manuscripts/transfer/) |
@@ -748,19 +748,22 @@ lake env lean --trust=0 PrintGridResidual.lean
 
 ## Predicting the future isolate sets
 
-The [guide](reports/clocks.md) separates the formalized one-step comparison from the paper proofs for the paths. From the repository root run
+The [guide](reports/clocks.md) describes the finite comparisons in Lean and the paper proofs for the paths. From the repository root run
 
 ```sh
 python -B manuscripts/clocks/check_clocks.py
 python -B manuscripts/clocks/check_forecast.py
+python -B manuscripts/clocks/check_intervals.py
 cd lean
-lake build ClockEntropy ClockExchange ClockKernel
+lake build ClockEntropy ClockExchange ClockKernel ProductReveal
 lake env lean --trust=0 CheckClockEntropy.lean
 lake env lean --trust=0 PrintClockEntropy.lean
 lake env lean --trust=0 CheckClockExchange.lean
 lake env lean --trust=0 PrintClockExchange.lean
 lake env lean --trust=0 CheckClockKernel.lean
 lake env lean --trust=0 PrintClockKernel.lean
+lake env lean --trust=0 CheckProductReveal.lean
+lake env lean --trust=0 PrintProductReveal.lean
 ```
 
 ## Counting and overlap in the random no-three-in-line problem

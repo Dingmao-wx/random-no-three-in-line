@@ -672,3 +672,6 @@ name = "ClockExchange"
 
 [[lean_lib]]
 name = "ClockKernel"
+
+[[lean_lib]]
+name = "ProductReveal"

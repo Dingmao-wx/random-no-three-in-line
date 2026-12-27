@@ -1,0 +1,8 @@
+'Conditioning.Reveal.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.linear_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.common_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Reveal.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]

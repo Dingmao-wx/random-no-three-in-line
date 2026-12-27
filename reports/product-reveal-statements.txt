@@ -1,0 +1,51 @@
+structure Conditioning.Reveal.Law.{u_4} (α : Type u_4) [Fintype α] : Type u_4
+number of parameters: 2
+fields:
+  Conditioning.Reveal.Law.mass : α → ℝ
+  Conditioning.Reveal.Law.pos : ∀ (a : α), 0 ≤ self.mass a
+  Conditioning.Reveal.Law.total : ∑ a, self.mass a = 1
+constructor:
+  Conditioning.Reveal.Law.mk.{u_4} {α : Type u_4} [Fintype α] (mass : α → ℝ) (pos : ∀ (a : α), 0 ≤ mass a)
+    (total : ∑ a, mass a = 1) : Law α
+def Conditioning.Reveal.Coherent.{u_1, u_2, u_3} : {α : Type u_1} →
+  {ι : Type u_2} →
+    {β : Type u_3} → [inst : Fintype α] → [inst_1 : Fintype β] → Law β → (ι → Law α) → (β → ι → Law α) → Prop :=
+fun {α} {ι} {β} [Fintype α] [Fintype β] p P Q => ∀ (i : ι) (a : α), ∑ z, p.mass z * (Q z i).mass a = (P i).mass a
+def Conditioning.Reveal.prodTest.{u_1, u_2} : {α : Type u_1} →
+  {ι : Type u_2} → [inst : Fintype α] → (ι → Law α) → List ι → (List α → ℝ) → ℝ :=
+fun {α} {ι} [Fintype α] P x x_1 =>
+  List.brecOn (motive := fun x => (List α → ℝ) → ℝ) x
+    (fun x f x_2 =>
+      (match (motive := (x : List ι) → (List α → ℝ) → List.below (motive := fun x => (List α → ℝ) → ℝ) x → ℝ) x,
+          x_2 with
+        | [], f => fun x => f []
+        | i :: s, f => fun x => ∑ a, (P i).mass a * x.1 fun u => f (a :: u))
+        f)
+    x_1
+def Conditioning.Reveal.delta.{u_1, u_2} : {α : Type u_1} →
+  {ι : Type u_2} → [inst : Fintype α] → (ι → Law α) → (ι → Law α) → ι → ℝ :=
+fun {α} {ι} [Fintype α] P Q i => ∑ a, |(Q i).mass a - (P i).mass a|
+def Conditioning.Reveal.cross.{u_2} : {ι : Type u_2} → (ι → ℝ) → List ι → ℝ :=
+fun {ι} d x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List ι) → List.below x → ℝ) x with
+      | [] => fun x => 0
+      | i :: s => fun x => d i * (List.map d s).sum + x.1)
+      f
+Conditioning.Reveal.common_update.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {β : Type u_3} [Fintype α] [Fintype β]
+  (p : Law β) (P : ι → Law α) (Q : β → ι → Law α) (hc : Coherent p P Q) (s : List ι) (f : List α → ℝ)
+  (hf : ∀ (u : List α), |f u| ≤ 1) :
+  |∑ z, p.mass z * prodTest (Q z) s f - prodTest P s f| ≤ ∑ z, p.mass z * cross (delta P (Q z)) s
+Conditioning.Reveal.horizon.{u_1, u_2, u_3, u_4} {α : Type u_1} {ι : Type u_2} {β : Type u_3} [Fintype α] [Fintype β]
+  {Ω : Type u_4} [Fintype Ω] (n : ℕ) (level : ℕ → Law Ω) (branch : ℕ → Ω → Law β) (P : ℕ → Ω → ι → Law α)
+  (child : ℕ → Ω → β → Ω)
+  (hpush :
+    ∀ i < n,
+      ∀ (g : Ω → ℝ),
+        ∑ w, (level i).mass w * ∑ z, (branch i w).mass z * g (child i w z) = ∑ v, (level (i + 1)).mass v * g v)
+  (hc : ∀ i < n, ∀ (w : Ω), Coherent (branch i w) (P i w) fun z => P (i + 1) (child i w z)) (s : List ι)
+  (f : List α → ℝ) (hf : ∀ (u : List α), |f u| ≤ 1) :
+  |∑ w, (level n).mass w * prodTest (P n w) s f - ∑ w, (level 0).mass w * prodTest (P 0 w) s f| ≤
+    ∑ i ∈ Finset.range n,
+      ∑ w, (level i).mass w * ∑ z, (branch i w).mass z * cross (delta (P i w) (P (i + 1) (child i w z))) s
+'Conditioning.Reveal.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
