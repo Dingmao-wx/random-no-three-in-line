@@ -1,0 +1,51 @@
+LogRefinement.deriv_remainder (z a : ℝ) (ha : 0 < a) : HasDerivAt (LogRefinement.remainder z) ((a - z) * (1 - a) / a) a
+LogRefinement.minimum (z a : ℝ) (hz : 0 < z) (ha : 0 < a) (hz' : z ≤ 1) (ha' : a ≤ 1) :
+  LogRefinement.remainder z z ≤ LogRefinement.remainder z a
+LogRefinement.quadratic (z a : ℝ) (hz : 0 ≤ z) (ha : 0 ≤ a) (hz' : z ≤ 1) (ha' : a ≤ 1) (hs : a = 0 → z = 0) :
+  (z - a) ^ 2 ≤ 2 * (z * (Real.log z - Real.log a) - z + a)
+LogRefinement.zero_support.{u_1} {β : Type u_1} [Fintype β] (w r : β → ℝ) (hw : ∀ (b : β), 0 ≤ w b)
+  (hr : ∀ (b : β), 0 ≤ r b) (b : β) (hb : w b ≠ 0) (h : ∑ c, w c * r c = 0) : r b = 0
+LogRefinement.centre.{u_1} {β : Type u_1} [Fintype β] (w r : β → ℝ) (a : ℝ) (hw : ∑ b, w b = 1)
+  (ha : ∑ b, w b * r b = a) : ∑ b, w b * (r b - a) = 0
+LogRefinement.entropy_gap.{u_1} {β : Type u_1} [Fintype β] (w r : β → ℝ) (a : ℝ) (hw : ∑ b, w b = 1)
+  (ha : ∑ b, w b * r b = a) :
+  ∑ b, w b * (EntropyExchange.G (r b) - EntropyExchange.G a) = ∑ b, w b * r b * (Real.log (r b) - Real.log a)
+LogRefinement.sq_gap.{u_1} {β : Type u_1} [Fintype β] (w r : β → ℝ) (a : ℝ) (hw : ∑ b, w b = 1)
+  (ha : ∑ b, w b * r b = a) : ∑ b, w b * ((1 - r b) ^ 2 - (1 - a) ^ 2) = ∑ b, w b * (r b - a) ^ 2
+LogRefinement.gain.{u_1} {β : Type u_1} [Fintype β] (w r : β → ℝ) (a : ℝ) (hw : ∑ b, w b = 1) (hn : ∀ (b : β), 0 ≤ w b)
+  (hr : ∀ (b : β), 0 ≤ r b) (hr' : ∀ (b : β), r b ≤ 1) (ha : ∑ b, w b * r b = a) :
+  0 ≤ ∑ b, w b * ((1 - r b) ^ 2 - (1 - a) ^ 2) ∧
+    ∑ b, w b * ((1 - r b) ^ 2 - (1 - a) ^ 2) ≤ 2 * ∑ b, w b * (EntropyExchange.G (r b) - EntropyExchange.G a)
+LogRefinement.bayes_log (w r a : ℝ) (hs : a = 0 → w * r = 0) :
+  w * r * (Real.log r - Real.log a) = w * r * (Real.log (w * r / a) - Real.log w)
+LogRefinement.label_cost.{u_1, u_2} {β : Type u_1} {ι : Type u_2} [Fintype β] [Fintype ι] (w : β → ℝ) (r : β → ι → ℝ)
+  (q : ι → ℝ) (m : ℝ) (hw : ∑ b, w b = 1) (hn : ∀ (b : β), 0 ≤ w b) (hr : ∀ (b : β) (i : ι), 0 ≤ r b i)
+  (hq : ∀ (i : ι), ∑ b, w b * r b i = q i) (hm : ∀ (b : β), ∑ i, r b i = m) :
+  let gap := ∑ b, w b * ∑ i, (EntropyExchange.G (r b i) - EntropyExchange.G (q i));
+  let info := ∑ b, ∑ i, w b * r b i * (Real.log (r b i) - Real.log (q i));
+  let drop := ∑ b, ∑ i, w b * r b i * Real.log (w b * r b i / q i) - m * ∑ b, w b * Real.log (w b);
+  gap = info ∧ info = drop
+LogRefinement.label_gain.{u_1, u_2} {β : Type u_1} {ι : Type u_2} [Fintype β] [Fintype ι] (w : β → ℝ) (r : β → ι → ℝ)
+  (q : ι → ℝ) (hw : ∑ b, w b = 1) (hn : ∀ (b : β), 0 ≤ w b) (hr : ∀ (b : β) (i : ι), 0 ≤ r b i)
+  (hu : ∀ (b : β) (i : ι), r b i ≤ 1) (hq : ∀ (i : ι), ∑ b, w b * r b i = q i) :
+  let d := ∑ i, ∑ b, w b * ((1 - r b i) ^ 2 - (1 - q i) ^ 2);
+  0 ≤ d ∧ d ≤ 2 * ∑ i, ∑ b, w b * (EntropyExchange.G (r b i) - EntropyExchange.G (q i))
+LogRefinement.cost_sum (h d : ℕ → ℝ) (n : ℕ) (hd : ∀ i < n, d i = h (i + 1) - h i) :
+  ∑ i ∈ Finset.range n, d i = h n - h 0
+LogRefinement.moving_test.{u_1, u_2} {β : Type u_1} {ι : Type u_2} [Fintype β] [Fintype ι] (p : β → ℝ) (y : β → ι → ℝ)
+  (m k : ℝ) (f : ι → ℝ) (psi : ℝ) (psi' : ι → ℝ) (hp : ∑ b, p b = 1) (hn : ∀ (b : β), 0 ≤ p b)
+  (hy : ∀ (b : β) (i : ι), 0 ≤ y b i) (hm : ∀ (b : β), ∑ i, y b i = m) :
+  let q := EntropyExchange.marg p y;
+  let z := EntropyExchange.joint p y;
+  let before := ∑ i, f i * EntropyExchange.G (q i);
+  let after := fun j => ∑ i, f i * EntropyExchange.G (z j i / q j);
+  ∑ j, q j * (psi' j * after j - psi * before) =
+    psi *
+        ∑ i,
+          f i *
+            ∑ b,
+              p b * y b i * (EntropyExchange.score k (fun j => z i j / q i) (y b) - EntropyExchange.score k q (y b)) +
+      ∑ j, q j * ((psi' j - psi) * after j)
+LogRefinement.characteristic (rho phi : ℝ → ℝ) (x z d : ℝ) (hr : HasDerivAt rho d (x + z))
+  (hp : HasDerivAt phi (-z * phi z) z) (hn : phi z ≠ 0) :
+  deriv (fun v => rho (x + v) / phi v) z - z * (rho (x + z) / phi z) - deriv (fun u => rho (u + z) / phi z) x = 0

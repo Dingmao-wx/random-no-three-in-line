@@ -708,3 +708,6 @@ name = "PosteriorDeletion"
 
 [[lean_lib]]
 name = "EntropyExchange"
+
+[[lean_lib]]
+name = "LogRefinement"

@@ -29,3 +29,21 @@ Theorem 17.3 separates the general argument from all lattice estimates. Check th
 Run `python -B manuscripts/grid/check_mixture.py`. For each exact observation, labels range from a constant to full revelation. The program computes the change in the entropy functional, conditional mutual information from the joint label and deletion law, and successive label entropies separately. It checks telescoping and a moving polynomial test for the exchange step. Constants and prime logarithm coefficients are compared exactly with the arithmetic in [check_window.py](../manuscripts/grid/check_window.py).
 
 These checks do not test convergence, the size of the asymptotic error, or the concentration of the mixing law. See the [Section 16 discussion](grid-window.md) for related work. No claim of priority is made.
+
+### Lean coverage
+
+[Module](../lean/LogRefinement.lean) · [14 statements](log-refinement-statements.txt) · [Axiom audit](log-refinement-axioms.txt)
+
+* `label_cost` starts from the label probabilities w, the refined absence probabilities r and their mixture q at a given observation. It equates the change of the G sum, the information sum and the label entropy drop after clearing the common denominator. The posterior after deletion has masses w r / q on positive rows. Zero-mass terms are covered.
+* `quadratic` proves the scalar lower bound on the logarithmic divergence by differentiating the remainder in its second argument. `label_gain` sums the resulting bound to give both inequalities in (17.4) at one observation, multiplied by k. `cost_sum` is the discrete telescoping step.
+* `moving_test` applies [conditional entropy exchange](../lean/EntropyExchange.lean) to a test that changes upon deletion. `characteristic` proves the derivative cancellation for a differentiable numerator and a nonzero denominator satisfying the normal density derivative identity.
+
+The probabilistic identification of the smaller-sample posterior, averaging over the sample law, the error estimates in transport, localization, the central limit argument and the equality-case limit remain paper arguments.
+
+From `lean/` in a configured environment, run
+
+```sh
+lake build EntropyExchange LogRefinement
+lake env lean --trust=0 CheckLogRefinement.lean
+lake env lean --trust=0 PrintLogRefinement.lean
+```
