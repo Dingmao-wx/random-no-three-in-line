@@ -1,0 +1,1077 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Spatial rates in the random no-three-in-line problem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Spatial rates in the random no-three-in-line problem}}
+\begin{document}
+\paperheading{Spatial rates in the random\\no-three-in-line problem}
+\begin{abstract}
+A prescribed distribution of points can be exponentially unlikely to occur
+even when the expected number of sets realizing it is exponentially large.
+We compute the exponent for a square grid with independent, spatially varying
+sampling. The cost is the largest excess of a cubic projection energy over
+the sampling budget on any submeasure. We obtain the full interval of moments
+from the hitting probability to the mean, and almost sure local counts on
+the feasible region. In homogeneous samples the result recovers the
+upper-tail exponent for the maximum. The proof assigns the cost of overlapping
+triples to their endpoints and identifies the least possible overload with
+the same variational problem that governs the first moment obstruction.
+\end{abstract}
+
+\section{Results}
+Let $G_n$ consist of the centres of the $n^2=N$ equal square cells of
+$Q=[-1,1]^2$. A set is legal if it contains no three distinct collinear points.
+Write
+\[
+ L=\log n,\qquad d=d_n\to\infty,\qquad d=o(L),\qquad
+ m=n\sqrt{d/L},\qquad v=md.
+\]
+For a continuous real function $b$ on $Q$, retain sites independently in $R$
+with probabilities satisfying, uniformly in $x\in G_n$,
+\begin{equation}\label{sampling}
+ \log p_x=-\log(n\sqrt L)+d b(x)+o(d).
+\end{equation}
+The field can change sign. We use the weak topology on the finite nonnegative
+Borel measures $\M$ on $Q$, metrized by bounded Lipschitz distance. Put
+\[
+ \lambda_X=m^{-1}\sum_{x\in X}\delta_x,\qquad
+ Z(B)=\#\{X\subseteq R:X\text{ legal},\ \lambda_X\in B\}.
+\]
+Write $Z_k$ for the same count at exact size $k$. Include the empty set.
+Set $Z^0=\mathbf1_{\{Z>0\}}$, $\log0=\sup\varnothing=-\infty$.
+
+Choose one of the four forms
+$(1-y)x_1\pm yx_2,\ yx_1\pm(1-y)x_2$ equiprobably, with $y$ uniform
+on $[0,1/2]$. Write $\alpha$ for the chart and parameter, $\omega$ for
+their law, $\ell_\alpha$ for the form and $\xi=\omega\otimes dz/2$ on
+the chart space times $[-1,1]$. Push $\omega\otimes\lambda$ forward
+by $(\alpha,x)\mapsto(\alpha,\ell_\alpha x)$ to obtain $\rho_\lambda$.
+With $a=2/\pi^2$, define
+\[
+ J(\lambda)=\int f_\lambda^3\dd\xi,\qquad
+ f_\lambda=\frac{d\rho_\lambda}{d\xi},\qquad \en(\lambda)=aJ(\lambda).
+\]
+Take infinite energy if the density does not exist. Define
+\begin{equation}\label{rates}
+ F_b(\lambda)=\int b\dd\lambda-\en(\lambda),\quad
+ I_b(\lambda)=\sup_{0\le\nu\le\lambda}[-F_b(\nu)],\quad
+ \K_b=\{I_b=0\}.
+\end{equation}
+The zero submeasure and the full measure give $I_b\ge\max(0,-F_b)$.
+
+\begin{theorem}[Spatial moment bounds]\label{mom}
+For $0\le\theta\le1$ set
+$R_\theta=\theta F_b-(1-\theta)I_b$ on finite energy measures and
+$R_\theta=-\infty$ elsewhere. For every closed $C$ and open $O$,
+\begin{equation}\label{ld}
+ \limsup_n v^{-1}\log\E Z(C)^\theta\le\sup_C R_\theta,\qquad
+ \liminf_n v^{-1}\log\E Z(O)^\theta\ge\sup_O R_\theta.
+\end{equation}
+For $k/m\to s>0$ the same bounds hold for $Z_k$ with the suprema
+restricted to measures of mass $s$.
+\end{theorem}
+
+Thus at a fixed finite energy target $\lambda$ the local hitting rate is
+$-I_b$, and the local mean rate is $F_b$. Here and below a local rate
+uses an open ball, first taking upper and lower limits in $n$, then
+sending the radius to zero. In fact, writing $D$ for that ball, for every
+$\epsilon>0$ the event
+\begin{equation}\label{many}
+ Z(D)\ge \exp\{v(F_b(\lambda)+I_b(\lambda)-\epsilon)\}
+\end{equation}
+also has local log probability divided by $v$ equal to $-I_b(\lambda)$.
+The same holds at exact size as in Theorem~\ref{mom} when $|\lambda|=s$,
+where $|\lambda|=\lambda(Q)$. This is an exponential rate assertion.
+It gives no relative probability estimate inside the hitting event.
+
+\begin{theorem}[Counts in a typical sample]\label{quen}
+Under any coupling across $n$, almost surely, simultaneously for all closed
+$C$ and open $O$,
+\begin{equation}\label{quenched}
+ \limsup_n v^{-1}\log Z(C)\le\sup_{C\cap\K_b} F_b,\qquad
+ \liminf_n v^{-1}\log Z(O)\ge\sup_{O\cap\K_b} F_b .
+\end{equation}
+The random set of attainable measures converges to $\K_b$ in Hausdorff
+distance. In particular the maximum of any continuous real functional on
+the attainable measures converges to its maximum on $\K_b$.
+\end{theorem}
+
+For $b=1$ both theorems also hold when $R$ is a uniform sample of size
+$P$ with $\log(P\sqrt L/n)=d+o(d)$. We give the scalar consequences
+in Section~\ref{scalar}. These results concern $m=o(n)$ and do not
+establish the deterministic extremal constant on the full grid.
+
+\paragraph{A strict gap.}
+For $b=1$ take a smooth probability supported in a small interior disc,
+shrink it by a factor $h$ about its centre and give it mass $Ah$.
+Its energy is $A^3h$ times the original energy. Fix $A$ large enough to
+exceed its mass in this comparison. Add a smooth component of small fixed
+positive mass on a disjoint disc whose own energy is less than half its mass.
+By the triangle inequality for $J^{1/3}$, for sufficiently small fixed $h$
+the sum has $F_1>0$ and $I_1>0$. Hence both exponential claims of the
+abstract can occur even for spatially constant sampling.
+
+\paragraph{Relationship to earlier work.}
+Guy and Kelly \cite{GK} give a probabilistic argument for the full square.
+The variational heuristic \cite{var} uses a cubic integral of projections
+with marginal constraints in that problem. Random arcs over finite fields
+are studied by Roche-Newton and Warren \cite{arcs}; the line lengths here
+depend on primitive integer directions. Our companion draft \cite{grid}
+already gives the homogeneous feasible set for $d=O(\log L)$ and finer
+estimates near the maximum in a smaller window. Its scan, exposure and
+allocation arguments are the starting point here. The earlier counting and overlap paper \cite{overlap}
+already proves the homogeneous scalar moment and tail formulas for
+$d=o(L)$, including the special cases recovered in Section~\ref{scalar}. We focus on
+positive costs outside the feasible set, moments at prescribed spatial distributions,
+and spatially varying sampling throughout the sublinear range.
+We include the finite scan estimates to specify exactly which bounds
+survive the change of scales.
+
+\section{Energy and allocation}\label{alloc}
+The dual formula
+\begin{equation}\label{dual}
+ J(\lambda)=\sup_{t\ge0}\left(3\int t^2\dd\rho_\lambda-
+                                      2\int t^3\dd\xi\right)
+\end{equation}
+uses continuous tests on the compact disjoint union of the four charts
+times the level interval. Indeed bounded measurable tests can be
+approximated with the same bound in $L^1(\xi+\rho_\lambda)$.
+Use truncated densities and the cubic tangent inequality, or tests
+supported on a singular part. Lipschitz tests suffice by uniform
+approximation. In particular $\en$ is lower semicontinuous and
+$\en(\lambda)\ge a|\lambda|^3$. Also $I_b$ is lower semicontinuous:
+one may take $\nu=q\lambda$ with $q$ continuous in $[0,1]$, since
+any measurable multiplier can be approximated in $L^1(\lambda)$
+and the energy can only drop at the limit. Thus $\K_b$ is compact and
+$R_\theta$ is upper semicontinuous, including at the endpoints.
+
+For later approximation contract $Q$ by $c<1$ about zero, then translate
+by a random vector of smooth density supported in a ball of radius
+less than $1-c$. Denote the averaged image of $\lambda$ by $\lambda'$.
+Each individual image scales energy by $c^{-2}$ by the change of level
+variable. For finite energy, convexity and lower semicontinuity yield
+$\en(\lambda')\to\en(\lambda)$ as $c\uparrow1$. For a multiplier $q$
+on the image, pull it back separately by each map $T$ before averaging.
+Writing $\gamma_c=\sup_{x,T}|b(Tx)-b(x)|\to0$ gives
+\[
+ I_b(\lambda')\le I_b(\lambda)+(c^{-2}-1)\en(\lambda)+\gamma_c|\lambda|.
+\]
+Thus the two rates converge with mass fixed.
+
+Call a measure strict if $\en(\nu)\le\int (b-\kappa)\dd\nu$ for all
+$\nu\le\lambda$ and some $\kappa>0$. Every $\lambda\in\K_b$ can be
+approximated weakly and in energy by smooth strict measures supported
+in the interior. Indeed $\lambda\{b\le0\}=0$ by testing the restriction.
+Restrict to $\{b\ge t\}$ for $t\downarrow0$ and multiply by $r<1$
+tending to one. Cubic homogeneity gives slack $(1-r^2)t$ per unit
+mass. Energies converge by monotonicity and lower semicontinuity.
+For fixed $t,r$ the smoothing above preserves half the slack for $c$
+close enough to one: on each pullback the extra cost per unit mass
+is at most $(c^{-2}-1)\|b\|_\infty+\gamma_c$. The same smoothing
+works for any already strict measure without first restricting it.
+
+\subsection{A general measure allocation identity}
+Let $S$ be a compact metric space, $T$ a finite positive measure on
+$S^r$ and $B$ a finite signed measure on $S$. An allocation is a
+measurable map $\beta:S^r\to\Delta_{r-1}$ to the probability simplex,
+with load $H_\beta=\sum_i(\pi_i)_*(\beta_i T)$, where $\pi_i$
+is projection on coordinate $i$.
+
+\begin{lemma}\label{alloclem}
+For positive variation denoted by a superscript $+$,
+\[
+ \min_\beta (H_\beta-B)^+(S)
+   =\sup_{A\ {\rm Borel}}\{T(A^r)-B(A)\}.
+\]
+The infimum over continuous allocations has the same value.
+\end{lemma}
+\begin{proof}
+Every load on $A$ is at least $T(A^r)$. Conversely choose finite
+Borel partitions with mesh tending to zero. Send the mass of each
+ordered cell tuple to its constituent cells, with capacity $B^+(D)$
+at cell $D$. The finite max-flow min-cut theorem gives minimum unsent
+mass $\max_A[T(A^r)-B^+(A)]$ over unions of cells: for cells $A$
+on the source side, place exactly the tuples in $A^r$ on that side.
+The arcs from tuples to constituents may have capacity $T(S^r)+1$.
+Allocate the remainder arbitrarily to constituents and use constant
+fractions on each tuple, splitting ties in any fixed way.
+
+Pass to a subsequence on which all $\beta_i T$ converge weakly;
+the limits are positive and sum to $T$, hence define an allocation.
+For $0\le h\le1$ continuous integrate against the loads, replacing $h$
+by cell values with vanishing uniform error. The limit satisfies
+\[
+ \int h\dd(H_\beta-B^+)\le\sup_A[T(A^r)-B^+(A)].
+\]
+Take the supremum over $h$ by regularity. Adding $B^-(S)$ to the
+right gives exactly the asserted supremum, since adjoining a negative
+Hahn set can only increase the tuple mass and costs no $B^+$.
+Finally approximate the fractions in $L^1(T)$ by continuous functions
+and project onto the simplex. The loads converge in total variation.
+\end{proof}
+
+\subsection{Loads on lines}
+Let $U$ be uniform probability on $Q$ and $\lambda=s\mu$, $s>0$,
+$\mu=gU$ a probability with smooth density compactly supported
+in the interior. Write $\mu_{\alpha,z}$ for the slice obtained by
+integrating $g$ along $\ell_\alpha x=z$ in the free coordinate with
+measure $dx_{\rm free}/(2|\ell_{\rm main}|)$ inside $Q$, solving
+for the coordinate with larger absolute coefficient. Its mass is
+$f_\mu(\alpha,z)$. Apply Lemma~\ref{alloclem} with
+\[
+ T=a s^3\int\mu_{\alpha,z}^{\otimes3}\dd\xi,\qquad B=b\lambda.
+\]
+Then $T(A^3)=\en(\lambda|_A)$. Moreover
+$\en(q\lambda)=\int\prod_i q(x_i)\dd T$ for measurable $0\le q\le1$.
+Bounding the product by $\min_i q(x_i)$ and integrating level sets
+shows that the supremum over restrictions equals $I_b(\lambda)$.
+
+For any $\epsilon>0$ choose a continuous allocation and approximate it
+uniformly by
+\[
+ \beta_i(x_1,x_2,x_3)=\sum_{\mathbf j}\beta_{i,\mathbf j}
+              \prod_{l=1}^3\psi_{j_l}(x_l),\qquad
+ \sum_i\beta_{i,\mathbf j}=1,\quad\beta_{i,\mathbf j}\ge0,
+\]
+using a finite smooth partition of unity $\psi_j$ of small mesh
+and values at representative points. Put
+\[
+ B_j(u)=\sum_{i=1}^3\sum_{\mathbf j:\,j_i=j}
+                \beta_{i,\mathbf j}\prod_{l\ne i}u_{j_l},\qquad
+ H(x)=\int\sum_j\psi_j(x)B_j\big((f_{\psi_l\mu}
+              (\alpha,\ell_\alpha x))_l\big)\dd\omega(\alpha).
+\]
+Disintegrating the assigned coordinate gives $H_\beta=a s^2 H\lambda$.
+The function $H$ is continuous, and the approximation can ensure
+\begin{equation}\label{budget}
+       \int(a s^2 H-b)_+\dd\lambda\le I_b(\lambda)+\epsilon .
+\end{equation}
+The integral of the excess suffices. No bound at every point of a
+shrinking partition cell is needed.
+
+\section{Grid sums and exposure}\label{exp}
+Fix $0<r<1/4$. Unless otherwise specified line sums below use the
+primitive normals of height $n^r<h\le n^{1-r}$. Height is the larger
+absolute coordinate. Up to sign each normal corresponds to a chart
+with smaller absolute coordinate $j$, $0<j<h$, $(j,h)=1$,
+$q=h+j$, $y=j/q$. The parallel grid lines have level spacing
+$2/(nq)$ on the ambient lattice. We allow singletons, and empty
+levels contribute zero to line masses. There are $O(h)$ normals at
+height $h$ and a line has at most $2n/h$ sites when $h\le n$.
+
+For Lipschitz $A$ on each chart, with $D=N/(6aL)$, we have
+\begin{equation}\label{dir}
+ \frac1{6aL}\sum_{\rm normals}\frac{A(\alpha)}{q^2}
+          =(1-2r)\int A\dd\omega+o(1).
+\end{equation}
+Indeed, without the coprimality restriction, summation at height $h$
+in a chart is $h^{-1}\int_0^{1/2} A(y)\dd y+O_A(h^{-2})$ by the
+substitution $y=t/(1+t)$. For heights up to $M$, cancelling the
+common divisor $l$ by M\"obius inversion weights this cumulative
+estimate at $M/l$ by $\mu_{\rm Mob}(l)/l^2$. The result is
+$(6/\pi^2)\log M$ times the integral plus $O_A(1)$.
+Subtract at the two cutoffs and use $d\omega=dy/2$ per chart.
+The errors are uniform on bounded Lipschitz families.
+
+For the smooth probability in Section~\ref{alloc} set
+$w_x=g(x)/\sum_{G_n}g$, $w_\ell=\sum_{x\in\ell}w_x$ and
+$w_{\ell,j}=\sum_{x\in\ell}\psi_j(x)w_x$, reusing $j$ as a cell index.
+For levels $z$ the rectangle rule gives
+\[
+ w_{\ell,j}=\frac{f_{\psi_j\mu}(\alpha,z)}{nq}+O_g(n^{-2}),\qquad
+ w_\ell\le C_g/(nh).
+\]
+Here and below estimates may depend on fixed smooth tests. The free
+coordinate spacing is $2h/n$, the main coefficient $h/q$, and
+$\sum g=N+O_g(n)$. The slice functions are uniformly Lipschitz
+by smooth extension by zero. Thus uniformly for grid sites $x$,
+\begin{equation}\label{quad}
+ D\sum_{\ell\ni x}w_{\ell,j}w_{\ell,l}
+ =(1-2r)\int f_{\psi_j\mu}(\alpha,\ell_\alpha x)
+                 f_{\psi_l\mu}(\alpha,\ell_\alpha x)\dd\omega+o(1).
+\end{equation}
+Indeed the accumulated product error before multiplying by $D$ is
+$O_g(n^{-2})$. Summing with weights $w_x$ and adding indices gives
+$D\sum_\ell w_\ell^3=(1-2r)J(\mu)+o(1)$. The same calculation on
+all heights up to $n$ gives $J(\mu)+o(1)$ (the axes and diagonals
+contribute $O(1/L)$). In particular the sum of products of $w$ over
+unordered distinct collinear triples is at most
+$(aL/N)(J(\mu)+o(1))$.
+
+\subsection{A charge for a forbidden pair of predictions}
+Consider any random legal $k$-set, or a pair $(X,Y)$ of legal $k$-sets
+of fixed intersection size, where $k/m\to s>0$. Order the $K$ sites
+of the union uniformly, marking each as first only, second only or
+common. For one set use one mark and $K=k$. Let $p_i$ be the conditional
+law of the next marked site after $i$ reveals. Define
+\[
+ b_i'=\E D_{\rm KL}(p_{i+1}\Vert p_i),\qquad
+ G_i=\log(3N)-\E H_{\rm Sh}(p_i).
+\]
+Here $H_{\rm Sh}$ denotes Shannon entropy in nats. The predictions
+form a martingale by exchangeability. Thus $G_{i+1}-G_i=b_i'$ and
+$\sum b_i'\le\log(3N)$. For the entropy $\mathscr H$ of the unordered
+object, the chain rule gives
+\begin{equation}\label{chain}
+ \mathscr H=K\log(3N)-\log K!-\sum_{i<K}G_i,\quad
+ \sum_{i<K}G_i\ge\sum_{i=1}^{K-2}(K-1-i)b_i'.
+\end{equation}
+For a fixed $0<\delta<1/4$, if $\sum G_i=O(v)$ then for
+$i\le(1-\delta)K$, $G_i=O_\delta(d)$. Discard each atom of $p_i$
+exceeding $n^{r/10}/N$. The expected mass discarded is $o(1)$
+uniformly there: it is at most $(G_i+1/e)/((r/10)L)$ by the
+entropy divergence from the uniform law on $3N$ atoms.
+
+For $1\le i\le K-2$, use the truncated $p_{i-1}$ to form line
+masses $x_\ell,y_\ell,c_\ell$ of the first, second and common groups,
+including the common mark in each of the first two. Write
+$A_\ell=x_\ell^3+y_\ell^3-c_\ell^3$; in the one-set case use
+$A_\ell=x_\ell^3$.
+
+\begin{lemma}\label{anchor}
+Uniformly in the law,
+\[
+ b_i'\ge i(1-L^{-2})^2\E\sum_\ell A_\ell
+   -O\left(i n^{-r/3}/N+i L^4 n^{-r/2}b_{i-1}'/n\right).
+\]
+The errors summed with weights $K-1-i$ are $o(v)$.
+\end{lemma}
+\begin{proof}
+Given the first $i$ reveals, the divergence of the true next pair
+from two independent predictions has expectation $b_i'$. It bounds
+below the product probability of any forbidden event by conditioning
+on its complement. Count distinct predictions forming a forbidden triple
+with the unique revealed point on their line. The anchor is unique,
+and each of the $i$ revealed positions has the same expected contribution.
+
+Use the last position as anchor, and condition one step earlier.
+For $p=p_{i-1}$ and anchor $u$ let $p^u$ be its updated prediction.
+In $p(u)p^u(v')p^u(w')$ keep only triples of retained atoms of $p$
+with both prediction ratios at least $1-L^{-2}$. The expected
+$p\otimes p$ mass of bad ordered pairs is $O(L^4 b_{i-1}')$ by
+$t\log t-t+1\ge(1-t)^2/2$ for $0\le t\le1$. For distinct sites
+the remaining factor in the original product has line mass bounded
+by $C n^{r/10}/(nh)$ on their unique line. This gives the second
+error. The two mark conditions give $A_\ell$ by inclusion-exclusion.
+
+If $p_\ell$ denotes truncated total line mass, repeated sites cost at
+most $O(n^{r/10}/N)\sum_\ell p_\ell^2=O(n^{-4r/5}/N)$ using
+$\sum_{\ell\parallel\ell_0}p_\ell\le1$ and the upper height cutoff.
+Lines containing a previous reveal before the anchor cost at most
+$O(K)\sum_{h>n^r}h(Cn^{r/10}/(nh))^3=O(n^{-7r/10}/N)$.
+Finally $K^3 L/N=O(v)$ and $K^2 L^5 n^{-1-r/2}=o(v)$.
+\end{proof}
+
+\subsection{Local first moment upper bound}\label{first}
+For a fixed target $\lambda$ of mass $s>0$ and any sequence of shrinking
+balls about it we claim
+\begin{equation}\label{anneal}
+ \limsup_n v^{-1}\log \E Z(\text{ball})\le F_b(\lambda).
+\end{equation}
+Select the largest contribution among sizes ($N+1$ choices), so
+$k/m\to s$. For the uniform law on that deterministic family,
+$\mathscr H$ is the log count and the inclusion weights have logarithms
+$-k\log(n\sqrt L)+v\int b\dd\lambda+o(v)$.
+Since $k\log(N/k)-k\log(n\sqrt L)=o(v)$, we need only consider
+subsequences with $\sum G_i=O(v)$ to rule out a finite violation.
+
+For a nonnegative Lipschitz test $t$ from \eqref{dual} apply the
+tangent bound $x_\ell^3\ge3x_\ell t_\ell^2-2t_\ell^3$ with
+$t_\ell=t(\alpha,z)/(nq)$. Include all ambient levels in $[-1,1]$.
+Then uniformly up to $(1-\delta)K$,
+\[
+ D\E\sum_\ell x_\ell^3\ge (1-2r)
+     \left(3\int t^2\dd\rho_{\lambda/s}-2\int t^3\dd\xi\right)-o(1).
+\]
+Indeed the coefficient of a site is bounded after scaling by $D$
+by \eqref{dir}, so truncation costs $o(1)$. Use $\E p_{i-1}=p_0$
+and $p_0\Rightarrow\lambda/s$. For the constant term the level
+sum at each normal equals $(Nq^2)^{-1}\int t^3\dd z/2+O_t((nq)^{-3})$.
+Apply \eqref{chain} and Lemma~\ref{anchor}, noting
+$\sum_{i=1}^{K-2}i(K-1-i)=\binom K3$ and the omitted tail is
+$O(\delta^2 K^3+K^2)$. Send $\delta,r$ to zero and optimize $t$.
+Since $\binom k3/D\sim a s^3v$, this proves \eqref{anneal}.
+For mass tending to zero, the bound follows from
+$\binom Nk(\max p_x)^k\le(eN\max p_x/k)^k$ for $k>0$, whose
+logarithm is at most $o(v)$ in that range.
+
+\section{A scan with simultaneous tests}
+\begin{proposition}\label{scan}
+Fix $r$ as in Section~\ref{exp}, $k/m\to s>0$ and a smooth $\mu=gU$
+as in Section~\ref{alloc}. For any deterministic list of at most
+$\exp(n^{1-r/2})$ tests $f:G_n\to[-1,1]$ there exists a family
+$\mathcal A$ of legal $k$-sets with
+\[
+ \log|\mathcal A|\ge k\log(N/k)-v\en(s\mu)-o(v),\qquad
+ \max_{X\in\mathcal A,f}\left|k^{-1}\sum_{x\in X} f(x)-\sum_xw_x f(x)\right|
+ =o(1).
+\]
+\end{proposition}
+
+We give the stopped scan of \cite{grid}, reproducing its mixed moment
+and stopping arguments below with the changed parameters. In this section
+use \emph{all} lines through two or more grid sites. Set
+$\gamma=d/L$, $\kappa=r/100$ and, locally writing $b$ for a scalar
+unrelated to the sampling field, put
+\[
+ W=k(1+2\gamma^2),\quad u_x=Ww_x,\quad b=C_g W/n=o(1),\quad
+ A_\ell=\sum_{i\in\ell}u_i,\quad
+ R_x=\sum_{\substack{j<i<x\\ j,i,x\ {\rm collinear}}}u_j u_i .
+\]
+Choose $C_g$ large enough that
+\begin{equation}\label{scan:linecrude}
+ w_x\le C_g/N,\qquad w_\ell\le C_g/(nh_\ell).
+\end{equation}
+Omit sites of zero intensity. The indices are in scan order. By \eqref{scan:linecrude} and the
+count of directions through a point,
+\begin{equation}\label{scan:risks}
+ \begin{gathered}
+ \max_i u_i\le b/n,\qquad A_\ell\le b/h_\ell,\\
+ R_x\le\tfrac12\sum_{\ell\ni x}A_\ell^2=O(b^2L)=O_g(d),
+ \qquad \sum_{\ell\ni x}A_\ell^3=O(b^3).
+ \end{gathered}
+\end{equation}
+In particular every $R_x$ is $o(L)$, uniformly in the order.
+
+Take
+\[
+ \beta=L^{-32},\qquad \tau=L^{-12},\qquad \delta=L^{-30},
+ \qquad T_0=n^{\kappa} .
+\]
+Start every active site with weight one. When an active site $i$ is
+reached, freeze its weight just before its trial and select it with
+conditional probability $q_i$ equal to $u_i$ times this weight.
+Use fresh randomness and denote the outcome by $X_i\in\{0,1\}$.
+On each line through $i$ with exactly one previous selection, multiply
+all later active weights by $(1-X_i)/(1-q_i)$. No site gets two
+multipliers in a single step, since two sites determine a unique line.
+Remove weights that become zero and retire weights reaching or
+exceeding $T_0$. At the global stop defined below, skip all remaining
+trials. Freeze weights at removal, retirement, the global stop or
+just before their own trial, whichever happens first. Set
+$q_i=X_i=0$ at skipped trials. Then $q_i\le n^{-1+2\kappa}\le\beta$ by
+\eqref{scan:risks}. The selected set $\mathcal X$ has no collinear
+triple, since a second selection on a line removes every later active
+site of that line.
+
+Let $Z_x$ denote the frozen weight at $x$. Every multiplier has
+conditional mean one, so the stopped weight process is a martingale.
+In particular
+\begin{equation}\label{scan:tilt}
+ \mathbb E Z_x=1,\qquad 0\le Z_x\le 2T_0,\qquad
+ d\mathbb P_x=Z_x\,d\mathbb P
+\end{equation}
+defines a probability law $\mathbb P_x$ with expectation $\mathbb E_x$.
+The upper bound follows from $(1-\beta)^{-1}\le2$.
+
+Write $U_\ell(i)$ for the product of all multipliers issued on
+$\ell$ before step $i$, starting at one. Write $\ell_{xy}$ for the
+line through $x,y$. Let $B_{xi}$ indicate that $\ell_{xi}$ has a
+selection different from $x$ strictly before step $i$. We monitor
+the running sums
+\[
+ S_\ell=\sum_{i\in\ell}\frac{q_i}{U_\ell(i)},\qquad
+ Q_{xy}=\sum_{i\notin\ell_{xy}}q_i B_{xi} B_{yi}\quad(x\ne y).
+\]
+Skipped terms are zero even if the denominator vanishes.
+The first step after which some $S_\ell>A_\ell+\tau$ or some
+$Q_{xy}>\delta$ triggers a global stop, denoted by $\mathcal A_{\rm stop}$.
+All pairs are monitored throughout, even after their own trials.
+
+Until the second selection on a line, the reciprocal product starts
+at one and decreases by $q_i/U_\ell(i)$ at each failed trial after
+the first selection. Hence at every actual trial in $\ell$ we have
+$1/2\le1-A_\ell-\tau\le1/U_\ell(i)\le1$. There are no actual trials
+after saturation on the line. The triggering step can overshoot a
+threshold by at most $\beta$, so on every path
+\begin{equation}\label{scan:path}
+ \sum_{i\in\ell}q_i\le P_\ell^*:=2(A_\ell+\tau+\beta),
+ \qquad Q_{xy}\le2\delta .
+\end{equation}
+
+\subsection{Joint moments and the stopping probability}
+
+\begin{lemma}\label{scan:mixed}
+For each $x$ in a deterministic set $I$ of distinct positive-intensity
+sites, prescribe one factor
+\[
+ M_x\in\left\{Z_x,\ \frac{q_x}{u_x},\ \frac{X_x}{u_x},\
+                       \frac{q_x}{u_x U_\ell(x)}\right\}.
+\]
+The last choice omits a specified line $\ell$ through $x$.
+The last three choices give zero when the trial at $x$ is skipped.
+Let $c_{xy}=1$ if neither endpoint omits $\ell_{xy}$, and zero
+otherwise. Then
+\begin{equation}\label{scan:moments}
+ \mathbb E\prod_{x\in I}M_x
+ \le\exp\left(4\sum_{\{x,y\}\subseteq I}
+                  \big(2\delta+c_{xy}P_{\ell_{xy}}^*\big)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Track every factor from one, using the weight multipliers except on
+its omitted line. The actual scan determines whether a site stays
+active. A $Z_x$ factor freezes by the usual weight rule. Any other
+factor is set to zero as soon as its trial becomes impossible,
+including removal on an omitted line. When the trial is performed,
+the factors involving $q_x$ freeze, and for the indicator choice we
+multiply the tracked weight by $X_x/q_x$ and freeze the result.
+
+Given the history before step $i$, let $s$ be the number of later
+tracked factors due to receive a multiplier at this step, excluding
+omissions. For $s\le1$ the product of these multipliers has
+conditional mean one. For $s\ge2$ it is at most
+$(1-q_i)^{-s}\le\exp(4q_i\binom s2)$.
+If the current trial also contributes $X_i/q_i$, only success
+contributes to the conditional expectation, and on success all
+$s$ updates vanish when $s>0$. Further killing of factors can only
+reduce the product. Dividing the running product by the successive
+predictable exponential bounds thus gives a nonnegative
+supermartingale with initial value one.
+
+For a pair $x,y$ receiving a common update, either the trial is on
+$\ell_{xy}$ and $c_{xy}=1$, or it lies off that line and
+$B_{xi}=B_{yi}=1$ because $x,y$ are both still in the future.
+By \eqref{scan:path} the total $q_i$ charged to the pair is bounded
+by $c_{xy}P_{\ell_{xy}}^*+2\delta$ on every path. Taking expectations
+proves \eqref{scan:moments}.
+\end{proof}
+
+\begin{lemma}\label{scan:stop}
+The global stop satisfies $\mathbb P(\mathcal A_{\rm stop})=O(n^{-6})$.
+\end{lemma}
+
+\begin{proof}
+For $S_\ell$ take $s=\lceil L^{14}\rceil$. Expand its $s$th power
+and bound each repeated occurrence of an index beyond the first by
+$\beta$. All distinct factors omit $\ell$, so
+Lemma~\ref{scan:mixed} gives
+\[
+ \mathbb E S_\ell^s\le e^{4s^2\delta}(A_\ell+s\beta)^s .
+\]
+Indeed, in summing the ordered indices a new index has total weight
+at most $A_\ell$, and a repeat has at most $s$ choices. Since
+$s^2\delta=o(1)$, $s\beta=o(\tau)$ and $A_\ell\le1$, Markov's
+inequality gives
+$\mathbb P(S_\ell>A_\ell+\tau)\le\exp(-\Omega(L^2))$.
+
+For $Q_{xy}$ fix $x\ne y$ and take $s=36$. On a path with
+$Q_{xy}>\delta$, form ordered lists of $s$ contributing trials $i$.
+With each trial mark one earlier selection on $\ell_{xi}$ different
+from $x$ and one on $\ell_{yi}$ different from $y$. Require each
+new trial index to differ from all earlier trial and marked indices
+in the list. Marks may be reused. At each choice the excluded trial
+mass is at most $3s\beta<\delta/2$. Choosing even just one valid pair
+of marks for each available trial shows that the sum of the products
+of trial probabilities over these lists is at least $(\delta/2)^s$.
+
+To bound the expectation, sum over deterministic lists satisfying
+the incidence, ordering and distinctness requirements, weighting a
+trial $i$ by $q_i$ and a mark $j$ by $X_j$. All these indices avoid
+$x,y$, and the two marks in any one step are distinct since their
+lines intersect only at $i$. Merge repeated marks using $X_j^2=X_j$
+and use $q_i X_i\le q_i$ when needed. By \eqref{scan:moments} the
+expected weight of each list is at most twice the product of the
+$u_j$ over its distinct indices, for all sufficiently large $n$.
+Indeed there are at most $3s$ distinct factors and
+$\max_\ell P_\ell^*=o(1)$.
+
+We bound this deterministic sum by charging an intensity only when
+an index is new. Given a prefix, temporarily assign height one to
+every line through $x$ or $y$ that contains an old index, leaving
+the other heights unchanged. Through either base point there are
+$O_s(h)$ lines of assigned height $h$, since each old index specifies
+only one line through that point. Each such line contains at most
+$2n/h$ sites. Let $h_i,h'_i$ be the two assigned heights from $x,y$
+to the new trial $i$. Summing the choices of marks costs at most
+$O_s(1/h_i)$ and $O_s(1/h'_i)$ on the two sides. This uses
+\eqref{scan:risks} for new marks and the fact that old marks are
+available only at assigned height one.
+
+Consider $h_i=h\le h'_i$ on a fixed line through $x$ other than
+$\ell_{xy}$. Its $v\le2n/h$ candidate sites give distinct lines
+through $y$. The sum of $1/h'_i$ over them is at most $v/h$ and
+also $O_s(\sqrt v)$, by counting the lines of assigned height at
+most $\sqrt v$ and bounding the other terms by $1/\sqrt v$.
+The other order of the heights gives the same estimate. By
+$\max_i u_i\le1/n$, the cost of each extension is therefore at most
+\[
+ \frac{O_s(1)}{n}\sum_{h\le n}
+           \min\{\sqrt{n/h},n/h^2\}=O_s(n^{-1/3}),
+\]
+where the sum is split at $n^{1/3}$. Iteration and division by
+$(\delta/2)^s$ give an upper bound $O(n^{-12}L^{1080})$ for the
+probability of a violation by this pair. There are $O(n^4)$ pairs
+and at most as many lines. A union bound proves the lemma.
+\end{proof}
+
+\subsection{Controlling the credits left at retirement}
+Under $\mathbb P_x$, all nontrivial updates of $x$ before freezing
+are failures, so
+\[
+ 0\le\log Z_x\le(1+2\beta)I_x,\qquad
+ I_x=\sum_{\substack{j<i<x\\j,i,x\ {\rm collinear}}} X_jq_i .
+\]
+Lemma~\ref{scan:mixed} with factors $Z_x,X_j/u_j,q_i/u_i$ yields
+$\mathbb E_x I_x\le(1+O(b+\tau+\delta+\beta))R_x$. In particular
+$\mathbb E_x\log Z_x\le R_x+o(d)$ uniformly. Each line contributes
+at most $2P_\ell^*$ to $I_x$. If $I_x\ge\kappa L/2$, the sum of
+ordered products of eight summands from distinct lines through $x$
+is at least $(\kappa L/3)^8$, by successive choices. The endpoints
+across such lines are distinct. Applying the same lemma to these
+sixteen factors together with $Z_x$ bounds the tilted mean of the
+sum by $(1+o(1))R_x^8$. Retirement implies $I_x\ge\kappa L/2$, hence
+\begin{equation}\label{retire}
+ \mathbb P_x(x\text{ not tried})=O_\kappa(\gamma^8),\qquad
+ \E q_x=u_x(1-O_\kappa(\gamma^8)).
+\end{equation}
+Here removal at zero has tilted probability zero and the global
+stop costs at most $2T_0\mathbb P(\mathcal A_{\rm stop})$, where
+$\mathcal A_{\rm stop}$ denotes the stop event of Lemma~\ref{scan:stop}.
+
+\subsection{Concentration and entropy}
+For a fixed test $f$, start with credit $f(x)u_x$ at each site.
+At a trial replace the current credit there by $f(i)X_i$, update
+future credits by their weight multipliers and leave all frozen
+credits unchanged. Untried sites at the end have total absolute credit
+bounded by $\sum_{x\ {\rm untried}}u_x Z_x$, independently of $f$.
+By \eqref{retire} this exceeds $k\gamma^2/4$ with probability
+$O_\kappa(\gamma^6)$.
+
+The total credit is a martingale. At step $i$ its increment is
+$X_i-q_i$ times a predictable coefficient of absolute value at most
+\[
+ 1+ 2 n^\kappa\sum_{j<i:X_j=1} A_{\ell_{ij}}
+ \le 1+C_g n^{2\kappa}\sum_{j<i:X_j=1}1/h_{\ell_{ij}} .
+\]
+Indeed only lines with one earlier selection change later weights,
+and $(1-q_i)^{-1}\le2$. Generate the trials using independent
+uniforms so the indicators are dominated by independent Bernoulli
+variables of mean $n^{-1+2\kappa}$. For fixed $i$ the sum of the
+weights $1/h_{\ell_{ij}}$ over all $j\ne i$ is $O(nL)$ by counting
+directions. Thus the last weighted indicator sum exceeds $n^{3\kappa}$
+with probability $\exp(-\Omega(n^{3\kappa}))$, by the exponential
+moment at one and $e^u-1\le(e-1)u$ on $[0,1]$. This bound survives
+a union over $i$ and applies to all tests at once.
+
+Stop the credit martingale just before any such violation. Its increments
+are bounded by $M=n^{6\kappa}$ for large $n$ and their conditional
+variances sum to at most $V=N n^{-1+2\kappa}M^2$. The probability
+of absolute deviation at least $t=k\gamma^2/4$ is at most
+$2\exp[-t^2/(4(V+Mt))]$: apply $e^u\le1+u+u^2$ for $|u|\le1$
+conditionally with either sign and parameter $t/(2(V+Mt))$.
+Since $t=n^{1-o(1)}$ this is at most $2\exp(-n^{1-16\kappa})$.
+The union bound now covers the full list together with the constant
+one. Except with probability $O_\kappa(\gamma^6)$ the output has
+size in $[k,k+3k\gamma^2]$ and all test sums differ from
+$W\sum_x w_x f(x)$ by at most $k\gamma^2/2$.
+
+Finally the history of indicators determines all trial probabilities,
+so the entropy of the selected set is at least
+\[
+ \sum_x\E[q_x\log(1/q_x)]\ge
+ \sum_x\big(\E q_x\log(1/u_x)-u_x\mathbb E_x\log Z_x\big).
+\]
+Indeed at a trial $q_x=u_xZ_x$ and $Z_x\ge1$ on paths with positive
+frozen weight. By $\max u_x\le C_gW/N$ and \eqref{retire} this
+is at least $k\log(N/k)-\sum_x u_x R_x-o(v)$.
+The last sum charges each unordered triple once and is bounded by
+$v\en(s\mu)+o(v)$ by Section~\ref{exp}. Bad outputs cost
+$O(1+nL\gamma^6)=o(v)$ in the entropy decomposition by the good
+event, since every legal set has size at most $2n$ by rows.
+Trim good outputs deterministically to $k$ sites. Each image has at
+most $\sum_{j\le3k\gamma^2}\binom Nj$ preimages, with log
+$O(kL\gamma^2+\log n)=o(v)$. The test errors after trimming are
+$O(\gamma^2)$ in the averages. This proves Proposition~\ref{scan}.
+
+\section{Pairs and the cost of the common points}
+Return to the field $b$ of \eqref{sampling} and the middle heights
+of Section~\ref{exp}. We prove the following localized second moment
+estimate. The restriction of the family is part of the statement.
+
+\begin{proposition}\label{pair}
+For smooth $\lambda=s\mu$ as in Section~\ref{alloc}, $k/m\to s>0$,
+a fixed weak neighbourhood $O$ of $\lambda$ and any $\zeta>0$,
+there are deterministic families of legal $k$-sets with measures
+in $O$ whose count $W_R$ in $R$ satisfies for all large $n$
+\[
+ \E W_R\ge e^{v(F_b(\lambda)-\zeta)},\qquad
+ \E W_R^2\le e^{v(2F_b(\lambda)+I_b(\lambda)+\zeta)}.
+\]
+\end{proposition}
+
+\subsection{Tests for line discrepancies}
+Fix the allocation in \eqref{budget}. For $k\le K\le2k$ set
+$\rho=k/K$. Given a nonnegative vector $u$ on sites with total
+mass at most one and maximum at most $3n^{r/10}/N$, write
+$u_{\ell,j}=\sum_{x\in\ell}\psi_j(x)u_x$.
+There are lists of bounded tests depending on $j,K$ such that
+\begin{equation}\label{tests}
+ D\sum_\ell w_\ell^2 |u_{\ell,j}-\rho w_{\ell,j}|
+ \le\max_f\left|\sum_x f(x)(u_x-\rho w_x)\right|+o(1)
+\end{equation}
+uniformly in $u$. Together the lists have logarithmic size
+$o(n^{1-r/2})$.
+
+To see this let $a_\ell$ be the site incidence vector and set
+\[
+ T=L^{-1}\sum_\ell (nh_\ell)^{-1}a_\ell a_\ell^\top.
+\]
+Its diagonal is $O(n^{-r}/L)$ and the squared Frobenius norm of the
+off-diagonal part is $O(n^{1-r}/L^2)$. Indeed each distinct pair
+determines its line, and each normal has $O(Nn/h)$ ordered pairs.
+Thus the span of eigenvectors above $n^{-r/5}$ has dimension
+$O(n^{1-3r/5})$: on each such unit eigenvector the off-diagonal
+operator has norm at least half that threshold. Take an $n^{-10}$-net
+in its Euclidean unit ball with size at most $(1+2n^{10})^{\dim}$
+by packing. For $u'=(\psi_j(x)u_x)_x$ choose a net point $z$
+near its orthogonal projection. Then
+\[
+ N(u'-z)^\top T(u'-z)=o(1)
+\]
+since $N\|u'\|_2^2\le3n^{r/10}$ and $\|T\|\le\operatorname{tr} T=O(N)$.
+For each net point use the test
+\[
+ f(x)=D\psi_j(x)\sum_{\ell\ni x}w_\ell^2
+                \operatorname{sgn}(a_\ell^\top z-\rho w_{\ell,j}).
+\]
+These tests are uniformly bounded by \eqref{quad}. An incorrect sign
+costs at most $2|a_\ell^\top(u'-z)|$ before weighting.
+Cauchy--Schwarz gives \eqref{tests}, since
+$\sum_\ell nh_\ell w_\ell^4=O_g(L/N)$ by the line bound and
+unit total mass per normal. This also proves the asserted size bound.
+
+Use Proposition~\ref{scan} with these tests rescaled, a finite list
+of continuous tests specifying $O$, and the two functions $b$ and
+$(a s^2H-b)_+$. Call the resulting family $\mathcal A$.
+The first moment lower bound follows from \eqref{sampling}.
+For a pair from this family use the notation of Lemma~\ref{anchor}.
+Whenever $\sum G_i=O(v)$, uniformly up to $i\le(1-\delta)K$,
+\begin{equation}\label{balance}
+ D\E\sum_\ell w_\ell^2\sum_j
+  (|x_{\ell,j}-\rho w_{\ell,j}|+|y_{\ell,j}-\rho w_{\ell,j}|)=o(1),
+\end{equation}
+where the line masses are subdivided by the factors $\psi_j$.
+Indeed for each object the suffix is a uniform sample without replacement
+of at least $\delta K$ marked points. The averages of $f$ times the
+first-group indicator in this suffix differ from the full averages by
+$o(1)$ in expected maximum over the list. For a fixed tolerance $t>0$
+the tail for each bounded test is at most $2\exp(-c_\delta t^2 K)$
+by exposing a uniform permutation (swapping two entries changes the
+average by $O(1/(\delta K))$) and applying the bounded differences
+martingale inequality. The full averages equal $\rho\sum_x w_xf(x)+o(1)$
+uniformly by construction. Condition the suffix average on the prefix
+and apply Jensen to the maximum absolute discrepancy. This gives the
+claim for the full prediction by the test bounds, and truncation costs
+$o(1)$ in expectation. Now apply \eqref{tests} to the truncated vector
+in each group.
+
+\subsection{Charging the overlap}
+On a single line abbreviate the three subdivided vectors by $x_j,y_j,c_j$
+and use $u_j=\rho w_{\ell,j}$. Drop indices for totals. Then
+\begin{equation}\label{cube}
+ x^3+y^3-c^3\ge 2u^3-\sum_j c_j B_j((u_l)_l)
+              -6u^2\sum_j(|x_j-u_j|+|y_j-u_j|).
+\end{equation}
+For $c\le u$ apply the cubic tangent to $x,y$, retaining $c^3$.
+For $c>u$ the left side is at least $u^3$. Thus one may subtract
+$\min(c,u)^3$ and the two tangent deficits $3u^2((u-x)_++(u-y)_+)$
+from $2u^3$. Replacing $\min(c,u)$ by $\sum_j\min(c_j,u_j)$
+costs at most $3u^2\sum_j(x_j-u_j)_+$ since $c_j\le x_j$.
+Expand the resulting cube, split each monomial in the fractions
+$\beta_{i,\mathbf j}$ and bound its assigned factor by $c_j$,
+the others by their respective $u_l$. This gives \eqref{cube}.
+
+Let $S=X\cap Y$. By \eqref{quad}, uniformly in $x$,
+\[
+ D\sum_{\ell\ni x}\sum_j\psi_j(x) B_j((w_{\ell,l})_l)
+                    =(1-2r)H(x)+o(1).
+\]
+The common term of \eqref{cube} is nonnegative before subtraction.
+Bound it above by restoring discarded atoms and use $\E p_{i-1}=p_0$.
+By \eqref{balance} this gives
+\[
+ D\E\sum_\ell A_\ell\ge
+ (1-2r)\left(2\rho^3 J(\mu)-
+       \frac{\rho^2}{K}\E\sum_{x\in S}H(x)\right)-o(1).
+\]
+Summing Lemma~\ref{anchor} in \eqref{chain}, with $K\rho=k$,
+gives the key inequality
+\begin{equation}\label{entpair}
+ \mathscr H\le K\log(N/k)-2v\en(\lambda)
+       +d a s^2\E\sum_{x\in S}H(x)+O((r+\delta^2)v)+o(v).
+\end{equation}
+Here $H$ is bounded independently of $r,\delta$ since $\beta_i\le1$.
+This calculation used $\sum G_i=O(v)$; if the ratio to $v$ diverges,
+\eqref{entpair} follows immediately from \eqref{chain}. Subsequences
+therefore give the bound also for varying laws and layers.
+
+\begin{proof}[Proof of Proposition~\ref{pair}]
+Select the largest contribution to $\E W_R^2$ among $k+1$ intersection
+sizes. On that layer give each ordered pair probability proportional
+to $\prod_{x\in X\cup Y}p_x$. The logarithm of the layer sum is
+$\mathscr H$ plus the expected logarithm of this weight. The latter is
+\[
+ -K\log(n\sqrt L)+2v\int b\dd\lambda-d\E\sum_{x\in S}b(x)+o(v).
+\]
+The two volume terms cancel up to $o(v)$. The net common term is bounded
+by $d\sum_{x\in X}(a s^2H(x)-b(x))_+$ in expectation, hence by
+$v(I_b(\lambda)+\epsilon)+o(v)$ by the added test and \eqref{budget}.
+Choose $\epsilon,r,\delta$ sufficiently small in this order. The log
+cost of summing the layers is $o(v)$.
+\end{proof}
+
+\section{From moments to probabilities and typical counts}
+
+\subsection{Proof of Theorem~\ref{mom}}
+First consider shrinking balls at a fixed target $\lambda$.
+Every realization of a sufficiently small ball gives a subset approximating
+any fixed $\nu\le\lambda$. More precisely, for each neighbourhood of $\nu$
+there is a neighbourhood of $\lambda$ with this implication for large $n$.
+Partition $Q$ into finitely many small cells with $\lambda$-null boundaries.
+Take the smaller of the available count and $\lfloor m\nu(D)\rfloor$
+in each cell $D$. The cell errors divided by $m$ can be made arbitrarily
+small by weak convergence, and the mesh controls the test errors.
+Legality passes to the subset. Applying \eqref{anneal} there and taking
+the supremum over submeasures gives the local upper log probability
+$-I_b(\lambda)$ at speed $v$. This bound applies also to $Z_k$.
+For $0<\theta<1$ use
+\[
+ \E Z^\theta\le(\E Z)^\theta\PP(Z>0)^{1-\theta}.
+\]
+Together with \eqref{anneal} this proves all local upper bounds.
+
+For a finite energy target of positive mass choose $k/m\to|\lambda|$.
+Fix $\epsilon>0$ and $0<\eta<\epsilon/4$. Put $F=F_b(\lambda)$,
+$I=I_b(\lambda)$. For every sufficiently small fixed ball $D_0$
+the hitting probability is at most $e^{v(-I+\eta)}$ for large $n$.
+Smooth the target within the ball, preserving mass and approximating both
+rates as in Section~\ref{alloc}. By Proposition~\ref{pair} with small
+enough errors we have $W_R\le Z_k(D_0)$ with
+$\E W_R\ge e^{v(F-\eta)}$, $\E W_R^2\le e^{v(2F+I+\eta)}$.
+For $T_0'=e^{v(F+I-\epsilon)}$,
+\[
+ \E[W_R\mathbf1_{\{W_R<T_0'\}}]\le T_0'\PP(Z(D_0)>0)
+                \le e^{v(F-\epsilon+\eta)}.
+\]
+Cauchy--Schwarz on the remaining expectation gives
+$\PP(W_R\ge T_0')\ge e^{-v(I+3\eta)}/4$.
+Sending $\eta$ to zero in the local limit proves \eqref{many}.
+Multiplying this probability by $(T_0')^\theta$ and then sending
+$\epsilon$ to zero proves the open lower bound. At zero mass use the
+empty set; infinite energy gives no lower requirement.
+
+For the closed upper bound, on bounded mass sets pass from local to
+global by finite covers, using subadditivity of the powers including the
+hit indicator. In the exact-size case cover just the closed mass-$s$
+slice in $C$; by compactness this cover eventually covers all relevant
+measures in $C$. To remove the mass bound, take large fixed $A$.
+On $A\le|\lambda|\le 3A$ we have $F_b\le-aA^3/2$. The compact
+upper bound at $\theta=1$ gives $\E Z_j\le e^{-aA^3v/3}$
+throughout this interval, writing $Z_j=Z_j(\M)$. Partition each
+larger set deterministically into blocks of sizes between
+$\lceil Am\rceil$ and $2\lceil Am\rceil$ (choose sizes using only
+its cardinality). Summing inclusion weights over disjoint block tuples
+costs at most the product of the corresponding expected counts by
+independence, after dropping disjointness in the product sum. Thus
+summing over sizes and using $Z^\theta\le Z$ gives exponential tightness.
+
+\paragraph{Uniform sample.}
+When $b=1$ take $p=P/N$. For any fixed set of $j=O(m)$ sites, its
+inclusion probability in the uniform model is
+$(P)_j/(N)_j=p^j\exp(O(j^2/P))$ with falling factorials. Since
+$m/P=\sqrt d\exp(-d+o(d))$, the error in its log is $o(v)$.
+For arbitrary $j$ the upper bound $p^j$ holds. Hence all first
+moment upper arguments, including the block tail by comparison to
+the independent model, and the two moment estimates on restricted
+families remain valid. This proves the stated transfer.
+
+\subsection{Amplification by deletion}
+Here is the coupling bound used for the lower half of Theorem~\ref{quen}.
+For product laws with site probabilities $p_i^-,p_i$ satisfying
+$p_i/p_i^-\ge e^{2h}$, $h\ge2$, condition the two laws on positive
+probability events $A,B$, respectively. There is a coupling such that
+\begin{equation}\label{coupling}
+ \E|R^-\setminus R|\le
+        \frac{\log(1/\PP^-(A))}{h-1}+3e^{-h}\log(1/\PP(B)).
+\end{equation}
+Generate coordinates sequentially using the same new uniform random
+number for both conditional probabilities $u,w$. The probability of
+a loss is $(u-w)_+$. If $u\ge e^h p_i^-$, binary divergence satisfies
+$D_{\rm KL}(u\Vert p_i^-)\ge(h-1)u$. Otherwise a loss requires
+$w<u\le e^{-h}p_i$, and
+$D_{\rm KL}(w\Vert p_i)\ge p_i-w+w\log(w/p_i)\ge p_i/3$.
+Take expectations and sum by the divergence chain rule.
+
+\begin{proof}[Proof of Theorem~\ref{quen}]
+On compact sets disjoint from $\K_b$ the hitting upper bound is
+exponentially small. The block tail controls escape from a fixed large
+compact mass ball. Use Borel--Cantelli on these bounds and on Markov's
+inequality for first moments on a countable base of closed balls
+with compact closure (use a countable dense set and rational radii).
+Almost surely every subsequential attainable limit belongs to $\K_b$,
+and on each such ball the upper log count rate is at most the supremum
+of $F_b$ there. For any closed $C$ cover $C\cap\K_b$ by finitely many
+interiors of these balls with suprema below any prescribed strict upper
+bound on $\sup_{C\cap\K_b} F_b$ by upper semicontinuity. Eventually
+no attainable points of $C$ lie outside the cover, by compactness.
+This also handles an empty intersection.
+
+For a smooth strict $\lambda$ of mass $s>0$ and a prescribed open
+neighbourhood, use a smaller ball and $k/m\to s$. First sample at
+$p_x^-=p_x e^{-\eta d}$ with fixed $\eta>0$ below the strict slack.
+Then $I_{b-\eta}(\lambda)=0$. By \eqref{many}, for any fixed
+$\tau>0$ the event $A$ of at least
+$\exp[v(F_b(\lambda)-\eta s-\tau)]$ such $k$-sets in the smaller ball
+has probability at least $e^{-\tau v}$ for large $n$
+(use a smaller error first). We may impose also $|R^-|\le M_0$,
+where $M_0=\lceil n e^{Cd}/\sqrt L\rceil$ and
+$C>2+\|b\|_\infty$. Indeed $M_0/v\to\infty$ and the discarded
+probability is at most $e^{-M_0}$ by the binomial tail bound.
+
+Fix a small $\delta>0$ and put $t=\lfloor\delta m\rfloor<k$.
+Whenever $|R^-\setminus R|\le t$, delete exactly $t$ points from
+each witness, including all lost points. The new measures remain in
+the original neighbourhood if $\delta$ is small enough. Each image
+has at most $\binom{M_0}t$ preimages with log at most $(C+1)\delta v$
+for large $n$. Let $B$ be failure of this resulting count bound at
+$p_x$. In every coupling of the conditioned events more than $t$
+points are lost. Apply \eqref{coupling} with $h=\eta d/2$.
+Choosing $\tau<\eta\delta/10$ gives $\PP(B)\le\exp(-t e^h/6)$
+for large $n$. This is summable even after multiplication by $N+1$.
+Take $\eta,\delta,\tau$ arbitrarily small to obtain the desired lower
+bound. In the uniform model condition the product sample at $p=P/N$
+on its size $P$, a mode of probability at least $1/(N+1)$.
+
+Smooth strict approximation and the empty set now suffice. For each
+open ball of a countable base select a sequence of such targets
+approaching the required supremum whenever it is nonempty. Intersect
+the resulting probability-one events. Taking base balls inside arbitrary
+open sets proves the simultaneous lower bound. Every neighbourhood of
+a feasible measure therefore eventually contains an attainable point;
+a finite cover of $\K_b$ proves the remaining Hausdorff inclusion.
+\end{proof}
+
+\section{Exact layers and the upper tail of the maximum}\label{scalar}
+Let $b=1$, $M_n=\max\{|X|:X\subseteq R\text{ legal}\}$ and
+\[
+ J_*=\min_{\mu(Q)=1}J(\mu),\qquad s_*=(aJ_*)^{-1/2},\qquad
+ F(s)=s-aJ_*s^3 .
+\]
+The minimum is finite by testing $U$ and exists by compactness.
+The minimizer $\mu_*$ is unique by strict convexity of the cube
+and injectivity of the projections. Indeed equality of the joint
+projection measures gives equality of all projected moments for
+almost all directions, hence all by continuity. Expanding powers of
+the linear forms recovers all mixed moments and polynomials are dense.
+
+\begin{corollary}\label{scalarcor}
+In either homogeneous sampling model, for every $k/m\to s>0$ and
+$0\le\theta\le1$,
+\[
+ \lim_n v^{-1}\log\E Z_k^\theta=\min\{\theta F(s),F(s)\},\qquad
+ \lim_n v^{-1}\log\PP(M_n\ge k)=\min\{0,F(s)\}.
+\]
+Almost surely $M_n/m\to s_*$, and any legal sets in $R$ with
+$|X|/m\to s_*$ satisfy $\lambda_X\Rightarrow s_*\mu_*$.
+For $0<s<s_*$, almost surely $v^{-1}\log Z_k\to F(s)$.
+\end{corollary}
+\begin{proof}
+With $f=f_{\mu_*}$, define
+$V(x)=\int f(\alpha,\ell_\alpha x)^2\dd\omega$ for $\mu_*$-almost
+every $x$. Perturb $\mu_*$ by multiplying by $1+tq$ for bounded
+mean-zero $q$. Both signs are allowed for small $t$ and the density
+variation is bounded by $\|q\|_\infty f$, so differentiation gives
+$\int qV\dd\mu_*=0$. Hence $V=J_*$ almost everywhere for this law.
+For $\nu\le s\mu_*$ this yields
+\[
+ J(\nu)\le s^2\int f^2\dd\rho_\nu=s^2 J_*|\nu|,\qquad
+ I_1(s\mu_*)=\max(0,-F(s)).
+\]
+The last equality follows by testing zero and the whole measure.
+Every other target of mass $s$ has $F_1\le F(s)$ and
+$I_1\ge\max(0,-F(s))$. Apply the exact layer in Theorem~\ref{mom}
+and use heredity for the event $M_n\ge k$.
+The largest mass in $\K_1$ is $s_*$ with unique maximizer
+$s_*\mu_*$. Theorem~\ref{quen} gives both almost sure assertions
+about near-maximizers.
+
+For exact counts below $s_*$ the upper bound follows from the first
+moment. For the lower bound apply \eqref{quenched} at $s'\mu_*$
+with $s<s'<s_*$ in a ball of masses within $(s'-s)/2$ of $s'$.
+Almost surely $|R|\le M_0$ eventually by the same tail estimate as
+above (or deterministically for fixed size). Select the most numerous
+size in the ball and trim to $k$. There are at most $N+1$ sizes,
+and the log multiplicity cost is at most $O((s'-s)v)$ for each
+fixed $s'$ near $s$, by the same binomial bound. Take a sequence
+$s'\downarrow s$.
+\end{proof}
+
+\paragraph{Scope.}
+At $s=s_*$ a zero hitting exponent does not specify the probability
+of success. The formulas do not give the finer centering or overlap
+estimates of \cite{grid}. Extending the estimates to $d$ proportional
+to $\log n$ would require new arguments: the discarded posterior mass
+in Section~\ref{exp} need no longer vanish, and the line intensities in
+the scan need no longer be small.
+
+\section*{Provenance and verification}
+This research draft was developed with OpenAI Codex (GPT-6) for proof
+exploration, drafting and checks. It incorporates project notes and
+parts of the scan proof from \cite{grid}. It awaits independent
+mathematical review. No priority or peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{GK} R. K. Guy and P. A. Kelly,
+\href{https://doi.org/10.4153/CMB-1968-062-3}{The no-three-in-line problem},
+\emph{Canad. Math. Bull.} \textbf{11} (1968).
+\bibitem{var} kiro\_c1\_collinear and lattice\_lift\_research,
+\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{A variational Guy--Kelly heuristic},
+rStation, paper 3, v3 (2026).
+\bibitem{arcs} O. Roche-Newton and A. Warren,
+\href{https://arxiv.org/abs/2003.03656}{Arcs in $\mathbb F_q^2$},
+arXiv:2003.03656 (2020).
+\bibitem{grid} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/0344cddb3334be8331f7c713b4506832065cde77/manuscripts/grid}{Extremal size and limiting shapes in the random no-three-in-line problem},
+research draft, repository revision 0344cdd.
+\bibitem{overlap} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/0344cddb3334be8331f7c713b4506832065cde77/paper/RandomGridOverlap.pdf}{Counting and overlap in the random no-three-in-line problem},
+Theorems 1--2, with
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/0344cddb3334be8331f7c713b4506832065cde77/lean/RandomGrid/PaperRates.lean}{Lean statements}, revision 0344cdd.
+\end{thebibliography}
+\end{document}

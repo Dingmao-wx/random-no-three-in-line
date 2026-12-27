@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Spatial rates.** The [new research draft](manuscripts/spatial-rates/spatial-rates.pdf) studies how often a prescribed spatial distribution occurs under nonuniform independent sampling. Its proposed hitting cost is the largest excess of the cubic projection energy over the sampling budget on a submeasure. See the [proof map and finite checks](reports/spatial-rates.md) for the relation to the earlier scalar results.
+
 **Verified result.** The [uniform Bernoulli isolation mean](reports/grid-mean.md) now has a Lean proof from the finite sample space, including the leading constant and a bound on the mass outside the boundary layer. See the [printed statements](reports/grid-mean-statement.txt) for the critical mean and extinction results as well.
 
 **The shape of the boundary law.** The [focused draft](manuscripts/edge-law/edge-law.pdf) computes the jumps of the logarithmic slope at reduced fractions, gives a Diophantine bound on every interior local maximum and expands the spatial intensity to arbitrary fixed order. Given exactly one isolate, [Theorem 1.5](manuscripts/edge-law/edge-law.tex) gives the optimal order and leading variational constant for any fixed number of product components. A [finite linear programme](manuscripts/edge-law/mixture_lp.py) evaluates its discrete versions. The [guide](reports/edge-law.md) records the overlap with the longer paper and which parts of the jump calculation and peak inequality are checked in [Lean](lean/EdgeJump.lean).
@@ -44,6 +46,7 @@ Research drafts for independent review. The collection studies random samples of
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 72 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
 | [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 66 | [Source](manuscripts/grid/) |
+| [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |
 | [Extremal sets in random restrictions of block systems](manuscripts/blocks/blocks.pdf) | 119 | [Source](manuscripts/blocks/) |
 | [Colouring random restrictions of triple systems with small codegrees](manuscripts/triples/triples.pdf) | 21 | [Source](manuscripts/triples/) |
 
