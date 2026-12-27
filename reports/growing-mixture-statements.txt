@@ -1,0 +1,22 @@
+GrowingMixture.inverse_factorial (k j : ℕ) (hj : j ≤ k) :
+  k.choose j ^ 2 * k.factorial * (k - j).factorial ^ 2 = j.factorial * k.descFactorial (k - j) ^ 3
+GrowingMixture.inverse_bound (k j : ℕ) (hj : j ≤ k) :
+  k.choose j ^ 2 * k.factorial * (k - j).factorial ^ 2 ≤ j.factorial * (k ^ 3) ^ (k - j)
+GrowingMixture.nodal_coefficient (k m l : ℕ) (hm : m ≤ k) :
+  k.factorial * (m + l).choose l ^ 2 * l.factorial ≤ (k + l).factorial * (k + l).choose l
+GrowingMixture.weighted_test.{u_1} {ι : Type u_1} (s : Finset ι) (c m w : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i)
+  (hm : 1 / 2 ≤ ∑ i ∈ s, c i * m i) : 1 / 4 ≤ (∑ i ∈ s, c i ^ 2 * w i) * ∑ i ∈ s, m i ^ 2 / w i
+GrowingMixture.diagonal_sum.{u_1} {ι : Type u_1} (s : Finset ι) (a : ι → ℝ) (ha : ∀ i ∈ s, 0 ≤ a i) :
+  ∑ i ∈ s, a i ^ 2 ≤ (∑ i ∈ s, a i) ^ 2
+GrowingMixture.residual.{u_1} {ι : Type u_1} (s : Finset ι) (x y u v : ι → ℝ) (hx : ∑ i ∈ s, (x i - u i) * v i = 0)
+  (hy : ∑ i ∈ s, u i * (y i - v i) = 0) : ∑ i ∈ s, x i * y i - ∑ i ∈ s, u i * v i = ∑ i ∈ s, (x i - u i) * (y i - v i)
+GrowingMixture.tail_envelope (n : ℕ) (q b : ℝ) (z : ℕ → ℝ) (hq : 0 ≤ q) (hu : q ≤ 1 / 8) (hb : 0 < b)
+  (hz : ∀ i < n, |z i| ≤ q ^ (i + 1) / b) : (∑ i ∈ Finset.range n, |z i|) * b * (1 - q) ≤ q
+GrowingMixture.dominates_tail (n : ℕ) (q b a : ℝ) (z : ℕ → ℝ) (hq : 0 ≤ q) (hu : q ≤ 1 / 8) (hb : 0 < b)
+  (hs : b ^ 2 = 1 - q ^ 2) (ha : b - q / b ≤ a) (hz : ∀ i < n, |z i| ≤ q ^ (i + 1) / b) :
+  2 * ∑ i ∈ Finset.range n, |z i| < a
+GrowingMixture.positive_row.{u_1} {ι : Type u_1} (s : Finset ι) (z row : ι → ℝ) (c a : ℝ) (hc : 0 < c)
+  (hr : ∀ i ∈ s, |row i| ≤ 2 * c) (ha : 2 * ∑ i ∈ s, |z i| < a) : 0 < c * a + ∑ i ∈ s, row i * z i
+GrowingMixture.rotate_gram.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι]
+  (O : κ → ι → ℝ) (x y : ι → ℝ) (hO : ∀ (i j : ι), ∑ l, O l i * O l j = if i = j then 1 else 0) :
+  ∑ l, (∑ i, O l i * x i) * ∑ j, O l j * y j = ∑ i, x i * y i

@@ -50,17 +50,21 @@ The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate 
 
 The termwise analytic limits of the actual weight, the derivative majorants, the regularity estimates for the truncated weight, the asymptotic intensity expansion and the process results remain paper proofs. The two Lean 4.19.0 compilations used separate output directories and the same cached Mathlib revision. The trust-zero outputs matched.
 
+[GrowingMixture.lean](../lean/GrowingMixture.lean) checks ten finite steps in Section 6. [Statements](growing-mixture-statements.txt) and [axioms](growing-mixture-axioms.txt) are supplied. The module verifies the cubic falling-factorial identity and bound in (6.2), the weighted Cauchy--Schwarz step, the coefficient comparison in (6.4), and the finite sum-of-squares majorant. It verifies the residual identity under orthogonality, the geometric tail and strict dominance for q ≤ 1/8, positivity of a rotated row under entry bounds and preservation of inner products under orthonormal columns. Construction of the polynomial test and the Hilbert space projection, orthogonality of the specific cosine matrix, interpolation, infinite summation and asymptotic transfer are manuscript arguments.
+
 From the repository root run the following commands in a checkout with the pinned Lean and Mathlib versions.
 
 ```sh
 python -B manuscripts/edge-law/check_edge.py
 python -B manuscripts/edge-law/check_growing.py
 cd lean
-lake build EdgeJump Mixture
+lake build EdgeJump Mixture GrowingMixture
 lake env lean --trust=0 CheckMixture.lean
 lake env lean --trust=0 PrintMixture.lean
 lake env lean --trust=0 CheckEdgeJump.lean
 lake env lean --trust=0 PrintEdgeJump.lean
+lake env lean --trust=0 CheckGrowingMixture.lean
+lake env lean --trust=0 PrintGrowingMixture.lean
 ```
 
 The [standard-library script](../manuscripts/edge-law/check_edge.py) checks all 66,064 subsets of grids with side 2, 3 or 4, plus 447 fraction and parameter combinations. It compares a direct floor integral with a separate integrated series at 21 points, and checks the sign of the centered interaction in six finite models. The [output](edge-law-check.txt) reports the numerical truncation discrepancy. These checks do not establish asymptotic claims.

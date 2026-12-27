@@ -720,3 +720,6 @@ name = "RecoveryProfiles"
 
 [[lean_lib]]
 name = "SpatialCollision"
+
+[[lean_lib]]
+name = "GrowingMixture"
