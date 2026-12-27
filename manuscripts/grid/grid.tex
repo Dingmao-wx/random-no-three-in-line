@@ -44,6 +44,9 @@ uniform planted solution, we locate the transition from almost
 complete recovery to vanishing fractional overlap. On the latter
 side the intersection concentrates at the spatial second moment
 times the square of the layer size divided by the sample size.
+At the recovery centre the observation selects one of the two
+overlap ranges with high probability. Every limiting mixing weight
+is attainable by adjusting the noise level inside this centre.
 \end{abstract}
 
 \section{Introduction}
@@ -190,9 +193,11 @@ keep the spatial correction and cover fixed sample size as well.
 \input{gap}
 \input{sharp}
 \input{critical}
+\input{decision}
 \section{Questions}
-At the recovery centre in Theorem~\ref{thm:critpost}, what are
-the weights of the two overlap ranges? What is the corresponding
+What are the sharp widths in Corollary~\ref{cor:decwidth} and
+the limiting profiles about a specified finer centring?
+What is the corresponding
 law when an ordinary sample is conditioned only on a hit?
 Is the unregularized minimizer absolutely continuous with a square-integrable density? Can one obtain convergence of $\chi_D$ and evaluate the limiting correction? Section~\ref{sec:sharp} bypasses the precision requirement in \eqref{cell:target} by using a distribution on solutions. It remains to understand the optimal second moment error and the fluctuations on scales smaller than $B_0/d$.
 
@@ -204,6 +209,7 @@ and the literature cited here. This working draft awaits independent
 human verification.
 
 \begin{thebibliography}{99}
+\bibitem{Barbier} J. Barbier, Overlap matrix concentration in optimal Bayesian inference, \emph{Information and Inference} \textbf{10} (2021), 597--623. \href{https://doi.org/10.1093/imaiai/iaaa008}{doi:10.1093/imaiai/iaaa008}.
 \bibitem{ordered} Alswek123, No three in line: an ordered sweep above 1.568001, research notes and verification code, \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/6f3ba42d80ff699ed89c235f805bc44698fad0d1}{revision 6f3ba42} (2026).
 \bibitem{Gam} D. Gamarnik, The overlap gap property: a geometric barrier to optimizing over random structures, \href{https://arxiv.org/abs/2109.14409}{arXiv:2109.14409} (2021).
 \bibitem{GS} D. Gamarnik and M. Sudan, Limits of local algorithms over sparse random graphs, \href{https://arxiv.org/abs/1304.1831}{arXiv:1304.1831} (2013).

@@ -1,0 +1,369 @@
+\section{Which samples contribute to each overlap range?}\label{sec:decision}
+
+Suppose two posterior solutions have either very small or very large
+overlap. There are two distinct ways in which both alternatives
+could have positive probability. A typical observation might admit
+both types of pairs, or different observations might select different
+types. We distinguish these possibilities by deleting one noise site.
+
+For an observation $S$ let $\mu(S)$ be the posterior mean of the
+indicator vector of the plant, and put
+\[
+ Q(S)=\frac{\|\mu(S)\|^2}{k}
+      =\mathbb E\left[\frac{|X_1\cap X_2|}{k}\,\middle|\,S\right],
+ \qquad H(S)={\bf1}_{\{Q(S)>1/2\}} .
+\]
+Thus $1-Q(S)$ is the conditional squared error per planted point
+of the posterior mean. In this section probabilities include the
+random plant unless indicated otherwise.
+
+\begin{theorem}\label{thm:decision}
+Under the assumptions of Section~\ref{sec:critical}, in either model,
+\begin{equation}\label{dec:binary}
+  \mathbb E[Q(S)(1-Q(S))]\longrightarrow0 .
+\end{equation}
+For any fixed number of posterior draws, with probability tending to
+one every pair of distinct draw indices satisfies the same alternative.
+More precisely, for any fixed $\zeta>0$ all pairs satisfy
+\[
+ \begin{cases}
+ |X_i\setminus X_j|\le\zeta B/d & H(S)=1,\\
+ \big|\,|X_i\cap X_j|/(\chi B)-1\,\big|\le\zeta & H(S)=0 .
+ \end{cases}
+\]
+The plant itself may be included as one of the draws.
+For every $\lambda\in[0,1]$ there are sequences with $R_*=o(B)$
+and $P\sim n$ in each model for which $\Pr(H(S)=1)\to\lambda$.
+One can use the same deterministic sequence of sizes $k$ for
+all these limits.
+\end{theorem}
+
+Thus the centre condition alone cannot specify a universal mixture.
+The choices realizing the different weights change the noise level
+by a relative $o(k/P)$ around a suitable centre. We give a finer
+comparison between the two sampling models below. The theorem
+concerns the planted law. Unlike concentration of an overlap around
+a deterministic number, \eqref{dec:binary} permits $Q(S)$ to
+fluctuate between zero and one. For other concentration questions
+in Bayesian inference, including the effect of perturbing the
+observations, see Barbier \cite{Barbier}.
+
+\subsection{A deletion identity for any prior}
+
+Choose a random $k$-set $X$ on $N$ sites according to an arbitrary
+prior, where $1\le k<N$. Add $m=T-k$ uniformly chosen noise sites
+outside $X$. Denote the observation by $S_T$. Couple the observations
+by a uniform ordering of the complement of $X$. Put
+$u_T=\mathbb E Q(S_T)$. Given $S_T$, the posterior is the prior
+restricted to sets contained in $S_T$ and normalized. We identify
+sets and their indicator vectors in inner products. For the posterior
+at $S=S_T$ write
+\[
+ \mu=\mathbb E[X\mid S],\qquad \Sigma=\mathrm{Cov}(X\mid S),
+ \qquad v_i=\Sigma e_i/\sqrt k,\qquad
+ D(S)=\frac1k\sum_{i:\mu_i<1}\frac{\|v_i\|^2}{1-\mu_i}.
+\]
+With $X,Y$ independent under the posterior, let $r=X\cdot Y/k$,
+$\Delta(S)=\mathbb E[r(1-r)\mid S]$.
+
+\begin{lemma}\label{lem:decision}
+For $k<T\le N$,
+\begin{align}
+  u_{T-1}-u_T&=(k/m)\mathbb E D(S_T),\qquad 0\le D(S_T)\le1,
+                                                      \label{dec:step}\\
+  Q(S)(1-Q(S))&\le 2\Delta(S)+6D(S).                 \label{dec:variance}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $J$ be the last added site. Given $S$, its probability at
+$i\in S$ is $(1-\mu_i)/m$. Given $S,J=i$, the new mean is
+$\mu(S\setminus\{i\})=\mu-\sqrt k\,v_i/(1-\mu_i)$ whenever
+$\mu_i<1$. This follows by conditioning the posterior on $i\notin X$.
+Given $S_{T-1}$ the extra observation $J$ gives no information
+about $X$, since it is uniform outside $S_{T-1}$. Expand the
+squared norm and use $\sum_i v_i=0$ since the plant has constant
+size. This gives \eqref{dec:step}. To bound $D$, use
+$\|v_i\|\le 2\mu_i(1-\mu_i)$ by writing the covariance as the
+difference of two conditional means times $\mu_i(1-\mu_i)$
+and dividing by $\sqrt k$. Hence
+$\|v_i\|^2/(1-\mu_i)\le\mu_i$, including the zero convention at one.
+
+Put $Q=Q(S)$ and $a=Q(1-Q)$. Expanding the second moment of $r$
+using $\mathbb E[XX^\top\mid S]=\Sigma+\mu\mu^\top$ gives
+\[
+ a=\Delta(S)+\frac{\mathrm{tr}(\Sigma^2)}{k^2}
+                       +2\frac{\mu^\top\Sigma\mu}{k^2}.
+\]
+The middle term is bounded by $D$. For the last one, before
+the factor two, weighted Cauchy--Schwarz gives
+\[
+ \frac{\mu^\top\Sigma\mu}{k^2}
+ \le\frac{\|\mu\|}{k^2}
+       \left(\sum_i\mu_i^2(1-\mu_i)\right)^{1/2}
+       \left(\sum_{i:\mu_i<1}\frac{\|\Sigma e_i\|^2}{1-\mu_i}\right)^{1/2}
+ \le\sqrt{aD},
+\]
+since $\sum_i\mu_i(1-\mu_i)=k(1-Q)$. Now
+$2\sqrt{aD}\le a/2+2D$ proves \eqref{dec:variance}.
+\end{proof}
+
+For independent noise of rate $p$ outside the plant we have
+$T=k+\mathrm{Bin}(N-k,p)$ and the conditional law is exactly the
+fixed-size law. Write $u(p)=\mathbb E Q(S_T)$. Differentiating the
+binomial polynomial and using \eqref{dec:step} gives
+\begin{equation}\label{dec:bern}
+ -p u'(p)=k\mathbb E[{\bf1}_{\{T>k\}}D(S_T)] .
+\end{equation}
+At $T=k$ set $D=0$. Differentiating instead by the score of the
+binomial gives $|pu'(p)|\le\frac12\sqrt{(N-k)p/(1-p)}$ by
+Cauchy--Schwarz. Consequently for independent noise a vanishing
+$\mathbb E\Delta$ implies \eqref{dec:binary} if
+$\sqrt{(N-k)p/(1-p)}=o(k)$, with no assumption on the prior.
+At an individual fixed size this smoothing argument is unavailable.
+
+\subsection{A spatial comparison at one fixed size}
+
+The next statement uses a bounded test that separates a typical
+plant from the ambient population. Its error uses the prior
+distribution of the test and the posterior distribution of a pair.
+
+\begin{theorem}\label{thm:weighteddelete}
+For a deterministic vector $f$ with $|f_i|\le1$, $\sum_i f_i=0$,
+and $|\alpha|\le1$, write $e=\mathbb E|f\cdot X/k-\alpha|$
+under the prior. In the fixed-size model for $k<T\le N$,
+\begin{equation}\label{dec:weighted}
+ |\alpha|\mathbb E D(S_T)
+ \le 48\mathbb E\Delta(S_T)+3e+
+ \frac{m}{k}\left(\frac{T-1}{N-T+1}+
+                  \frac{k}{N-k}+\frac1{\sqrt m}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First weight the deletion identity by $f_J$. Put
+\[
+ D_f(S)=\frac1k\sum_{i:\mu_i<1}f_i\frac{\|v_i\|^2}{1-\mu_i}.
+\]
+The cross term no longer vanishes. Expanding as in
+Lemma~\ref{lem:decision} gives
+\begin{equation}\label{dec:transport}
+ \frac{m}{k}\mathbb E[f_J(Q(S_{T-1})-Q(S_T))]
+     =\mathbb E D_f(S_T)-2\mathbb E[\mu^\top\Sigma f/k^2].
+\end{equation}
+The absolute value of the last expectation before multiplication
+by two is at most $e$, by writing it as the expectation of
+$(\mu\cdot(X-\mu)/k)(f\cdot X/k-\alpha)$.
+Given $S_{T-1}$ the absolute mean of $f_J$ is bounded by
+$(T-1)/(N-T+1)$. Given $S_T$ its mean is the posterior
+expectation of the average test over the $m$ noise sites.
+Before posterior averaging, conditional on the plant that average
+has mean of absolute value at most $k/(N-k)$ and variance at
+most $1/m$ by sampling without replacement. Thus the absolute
+value of the left side of \eqref{dec:transport} is bounded by
+the last term of \eqref{dec:weighted}.
+
+It remains to justify replacing $D_f$ by $\alpha D$.
+For $0\le a\le1$ and $\|v\|\le2a(1-a)$ define
+\[
+ \phi(a,v)=\frac{\|v\|^2}{a(1-a)}
+   =\max_{\|z\|\le2}\{2z\cdot v-a(1-a)\|z\|^2\}
+\]
+with zero at the two endpoints. Complete the square to get the
+identity. Thus $0\le\phi\le1$ and
+\begin{equation}\label{dec:lip}
+ |\phi(a,v)-\phi(a',v')|\le4(|a-a'|+\|v-v'\|).
+\end{equation}
+This bound avoids any truncation at nearly certain sites.
+
+Work conditionally on $S$. We have
+\[
+ D_f=\mathbb E\left[\frac1k\sum_{i\in X} f_i\phi(\mu_i,v_i)
+                   \,\middle|\,S\right].
+\]
+For each $X$ put $a_X=\mathbb E[r\mid S,X]$,
+$v_X=\mathbb E[(Y-\mu)r/\sqrt k\mid S,X]$. These are averages
+of $(\mu_i,v_i)$ over $i\in X$, so they too lie in the domain
+by concavity of $a(1-a)$. Since $\|Y-\mu\|/\sqrt k\le2$,
+\begin{align*}
+ \frac1k\sum_{i\in X}(|\mu_i-a_X|+\|v_i-v_X\|)
+ &\le 3\mathbb E\left[\frac1k\sum_{i\in X}|Y_i-r|\,
+                                      \middle|\,S,X\right]\\
+ &=6\mathbb E[r(1-r)\mid S,X].
+\end{align*}
+The last equality counts the $kr$ ones in the restriction of
+$Y$ to $X$. Use \eqref{dec:lip} with $f_i-\alpha$ in place of
+$f_i$. Replacing every $\phi$ within $X$ by $\phi(a_X,v_X)$
+costs at most $48\Delta(S)$ on average. What remains is bounded
+in absolute value by $\mathbb E[|f\cdot X/k-\alpha|\mid S]$.
+Averaging gives $|\mathbb E D_f-\alpha\mathbb E D|\le
+48\mathbb E\Delta+e$. Together with \eqref{dec:transport} this
+proves the claim.
+\end{proof}
+
+\subsection{Application to the grid}
+
+\begin{proof}[Proof of the conditional assertion in Theorem~\ref{thm:decision}]
+Theorem~\ref{thm:critpost} implies $\mathbb E\Delta\to0$ since
+$\chi B/k=e^{-d+o(d)}$. Also $P=n^{1+o(1)}$, $k=n^{1+o(1)}$,
+$k/P\to0$ and $N=n^2$. Equation~\eqref{dec:bern} and
+\eqref{dec:variance} give the result for independent sampling.
+
+For fixed size we need a separating test. By Section~\ref{sec:variation},
+$\mu_*\ne U$. Choose a continuous function on the square with
+supremum norm at most $1/2$ whose integrals differ, and centre
+its grid values by their grid mean to get $f$. Take $\alpha$
+to be the integral against $\mu_*-U$, which is nonzero.
+We have $\langle fh\rangle\to\alpha$ for the profile $h$ of
+Section~\ref{sec:profile}. Indeed the smoothed grid law in
+\eqref{eq:w} differs from $U$ in total variation by $O(L^{-3})$.
+Multiplication by $g_{D_k}$ costs at most $e^{o(d)}$, and
+moving the test over the smoothing radius costs $o(1)$ by
+uniform continuity. Now use $\mu_{D_k}\Rightarrow\mu_*$.
+Lemma~\ref{lem:mesh} therefore gives $e=o(1)$ for the uniform
+full-grid prior. All terms in \eqref{dec:weighted} vanish for
+$T=P$. Apply \eqref{dec:variance}.
+
+Finally
+$\mathbb E|r-H(S)|=\mathbb E\min(Q(S),1-Q(S))
+\le 2\mathbb E[Q(S)(1-Q(S))]$.
+This rules out the wrong alternative in
+Theorem~\ref{thm:critpost}, since the two normalized ranges
+approach opposite endpoints. Take a union bound for any fixed
+number of pairs. The posterior conditional failure probability
+also tends to zero in probability by Markov's inequality.
+\end{proof}
+
+\subsection{Varying the weight inside the centre}
+
+\begin{proof}[Proof of attainability in Theorem~\ref{thm:decision}]
+Take $k$ to be a nearest integer to the positive root for $p=1/n$.
+Keep this $k$ fixed as the sampling intensity varies. In particular
+$\chi=\chi_{D_k}$ is unchanged. Regard $P$ temporarily as real
+and put
+\[
+ R_b(P)=F_{P/N}(k)+(\chi/2-b)k^2/P .
+\]
+This is exactly $R_*$ for the indicated sampling model. Uniformly
+for $P\sim n$ its derivative is $(1+o(1))k/n$, and
+$R_b(n)=O(d+(\chi+1)k^2/n)$ where here $d=\tfrac12\log L$.
+Thus a unique zero $P_b^*$ near $n$ exists, with
+$|P_b^*-n|=O((1+\chi)k)$ and $P_1^*-P_0^*\sim k$.
+For example, bracket the zeros by $n\pm 4(1+\chi)k$.
+Throughout this bracket enlarged by $2k$, all the hypotheses
+of Section~\ref{sec:critical} hold. Indeed $d$ changes by $o(1)$,
+and the log term in $F_p(x)/x$ changes by $O((1+\chi)k/n)$.
+Since $\Psi$ is nondecreasing, a change of this order in
+$\log x$ suffices to bracket the new root. The relative shift
+is at most $e^{-d+o(d)}$.
+
+At $P_b^*\pm\epsilon k$ for each fixed $0<\epsilon<1$,
+rounded for fixed size, $R_b(P)/B\to\pm\epsilon$. Consequently
+the mean overlap tends to one at the lower point and zero at
+the upper point by Theorem~\ref{thm:critpost}. For independent
+sampling the mean is continuous and nonincreasing in $P$ by
+\eqref{dec:bern}. For fixed size it is nonincreasing with steps
+at most $k/(T-k)=o(1)$ by \eqref{dec:step}. Take a crossing of
+any fixed level $\lambda\in(0,1)$. Its distance to $P_b^*$ is
+$o(k)$ since the bracketing holds for every $\epsilon$. The
+mean there tends to $\lambda$. The limits zero and one follow by
+a diagonal choice of levels. In all cases $R_*/B\to0$, and
+\eqref{dec:binary} implies $\Pr(H(S)=1)-\mathbb E Q(S)\to0$.
+\end{proof}
+
+\subsection{Comparison of the two transition widths}
+
+Keep the common sequence $k$ in the preceding proof. For
+$0<\lambda<1$ let $t_\lambda$ be the first fixed sample size with
+$u_T\le\lambda$, and let $p_\lambda$ solve $u(p)=\lambda$.
+The crossings exist for all sufficiently large $n$ by the preceding
+proof. The binomial polynomial is strictly decreasing on $(0,1)$
+when the sequence $u_T$ is nonconstant. Let $\Phi$ be the standard
+normal distribution function.
+
+\begin{corollary}\label{cor:decwidth}
+For any $0<\lambda_2<\lambda_1<1$,
+\begin{align}
+ (\log n)^{1-o(1)}&\le t_{\lambda_2}-t_{\lambda_1}=o(k),
+                                                       \label{dec:fixedwidth}\\
+ \liminf\frac{N(p_{\lambda_2}-p_{\lambda_1})}{\sqrt n}
+ &\ge \Phi^{-1}(\lambda_1)-\Phi^{-1}(\lambda_2),
+ \qquad N(p_{\lambda_2}-p_{\lambda_1})=o(k).            \label{dec:indwidth}
+\end{align}
+\end{corollary}
+\begin{proof}
+The upper estimates follow from the locations of the crossings.
+For the fixed-size lower bound work throughout the bracket for
+$T$ with $b=1$. Here $d=(\log L)/2+o(1)$ and
+$k/T=L^{-1/2+o(1)}$. In \eqref{dec:weighted} take the same $f$
+as before but choose the finite target $\alpha=\langle fh\rangle$,
+still bounded away from zero. Then $e\le L^{-1/2+o(1)}$.
+Indeed partition $[-1,1]$ into intervals
+of length at most $1/L$ and discard intervals of probability
+below this threshold. There are $O(L)$ intervals. On each remaining
+interval the conditional uniform law has entropy deficit at most
+$k/L$, so \eqref{pr:mesh} puts its mean within $L^{-1/2+o(1)}$
+of $\alpha$. This gives the stated bound on the mean absolute error.
+
+Also $\mathbb E\Delta\le L^{-1/2+o(1)}$. To see the required
+rate, take $\zeta=1/2$ in the two-range conclusion of
+Theorem~\ref{thm:critpost}. Outside its exception,
+$r(1-r)\le 2\chi B/k+B/(dk)$. The exception has probability
+at most $\exp(-n^{c})$ for some $c>0$ by the estimates in that
+proof. In detail, the deterministic exceptions have negative log
+probability of order at least the minimum of $kq^{1/2}$,
+$kL^{-1+\tau}$ and $k e^{-12\omega d_+}$ up to a fixed factor,
+where $q=k/T$ and $\tau$ is from \eqref{sharp:tests}.
+The deletion union bound costs $\exp(-\Omega(B))$ in probability
+under the uniform plant. These estimates apply to either posterior
+draw. The band exception costs $\exp(-\Omega(B^2/C))$ and the
+lower-count and forbidden-pair estimates inside the band cost
+$\exp(-\Omega(B))$ with the fixed margins in that proof.
+All these powers in the exponents are $n^{1+o(1)}$.
+Thus \eqref{dec:weighted} and \eqref{dec:step} give
+$u_{T-1}-u_T\le L^{-1+o(1)}$. All estimates hold for every
+sequence in the bracket and hence uniformly there. Summing proves
+\eqref{dec:fixedwidth}.
+
+For the independent model introduce an integer variable $K$
+with survival probabilities $\Pr(K\ge T)=u_T$, $k\le T\le N$.
+This is possible since $u_k=1$ and the sequence decreases.
+This variable summarizes the mean curve and is independent of
+the binomial count. We have exactly
+\[
+                u(p)=\Pr\{k+\mathrm{Bin}(N-k,p)\le K\}.
+\]
+At $p=p_{\lambda_1}$ put $z=(K-k-(N-k)p)/\sqrt n$.
+For a displacement $h_n\sqrt n/N$ with $h_n\to h\ge0$ finite,
+the binomial central limit theorem gives
+\begin{equation}\label{dec:convolution}
+ u(p)=\mathbb E\Phi(z)+o(1),\qquad
+ u(p+h_n\sqrt n/N)=\mathbb E\Phi(z-h)+o(1).
+\end{equation}
+Both variances are asymptotic to $n$. The approximation is
+uniform in the threshold by continuity of the normal distribution
+function. The function $v\mapsto\Phi(\Phi^{-1}(v)-h)$ extends
+continuously to $[0,1]$ and is convex there, since its derivative
+is $\exp(h\Phi^{-1}(v)-h^2/2)$. Jensen gives a lower bound
+$\Phi(\Phi^{-1}(\lambda_1)-h)$ for the second limit inferior.
+Take any subsequence realizing a finite limit of the normalized
+width and put $h_n=N(p_{\lambda_2}-p_{\lambda_1})/\sqrt n$.
+This proves \eqref{dec:indwidth}.
+\end{proof}
+
+\paragraph{Several noise levels on the same trajectory.}
+The variable $K$ above also describes finite collections of
+observations in the fixed-size coupling. For any fixed number
+of deterministic sizes $T_1<\cdots<T_l$ in the bracket, the law
+of $(H(S_{T_i}))_{i\le l}$ is within $o(1)$ in total variation
+of $({\bf1}_{\{T_i\le K\}})_{i\le l}$. Indeed for $s<t$,
+$\mathbb E[\mu(S_s)\mid S_t]=\mu(S_t)$ by the nested noise
+construction. Thus $\mathbb E[Q(S_s)\mid S_t]\ge Q(S_t)$ by
+Jensen. In particular
+\[
+ \Pr(H(S_s)=0,H(S_t)=1)
+ \le 2\mathbb E[(1-Q(S_t))H(S_t)]=o(1)
+\]
+by \eqref{dec:binary}. With high probability the finite list
+is nonincreasing. Its individual probabilities differ from the
+corresponding $u_{T_i}$ by $o(1)$, which determines the probabilities
+of all nonincreasing binary lists up to $o(1)$ by subtraction.
+This statement does not give a simultaneous coupling at every size.

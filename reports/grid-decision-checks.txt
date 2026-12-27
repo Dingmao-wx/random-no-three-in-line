@@ -1,0 +1,7 @@
+3x3 grid k = 3 mean overlap in order T=k,...,9: 1.00000 0.75877 0.60361 0.50163 0.42934 0.37540 0.33356
+3x3 grid k = 4 mean overlap in order T=k,...,9: 1.00000 0.83077 0.68640 0.58253 0.50662 0.44855
+3x3 grid k = 5 mean overlap in order T=k,...,9: 1.00000 0.91071 0.77952 0.67798 0.58469
+3x3 grid k = 6 mean overlap in order T=k,...,9: 1.00000 1.00000 0.94444 0.83333
+24 priors, 120 binomial mixtures.
+2893 10135 2590 (observations, positive deletion steps, forced sites skipped).
+All finite comparisons passed in rational arithmetic.

@@ -2,7 +2,7 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
-**Critical random grid.** [Section 14 of the main draft](manuscripts/grid/grid.pdf#page=66) gives a single quadratic minimization for fractional moments and the best testing risk at every cost ratio. Under uniform planting it separates the recovery transition from the ordinary maximum and locates the small overlap at the spatial second moment times k²/P. The [proof guide and calculator](reports/grid-critical.md) describe the assumptions and the open mixture problem.
+**Critical random grid.** [Section 14 of the main draft](manuscripts/grid/grid.pdf#page=66) gives a single quadratic minimization for fractional moments and the best testing risk at every cost ratio. Under uniform planting it separates the recovery transition from the ordinary maximum and locates the small overlap at the spatial second moment times k²/P. The [proof guide and calculator](reports/grid-critical.md) give the assumptions. [Section 15](reports/grid-decision.md) shows that a typical observation selects one of the overlap ranges. All limiting weights can occur inside the stated centre.
 
 **Random transversals.** At mean count one, the [transversal draft](manuscripts/transversals/transversals.pdf) gives a regime with an exponentially small probability of any solution and a Sibuya limit conditional on success. A single sparse row gives a Poisson estimate after conditioning. See the [projection test, window calculator and checks](reports/transversals.md).
 
@@ -51,7 +51,7 @@ Research drafts for independent review. The collection studies random samples of
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 72 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
-| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 72 | [Source](manuscripts/grid/) |
+| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 77 | [Source](manuscripts/grid/) |
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 13 | [Source](manuscripts/witness-moments/) |
 | [Random transversals and the Sibuya law at the first moment threshold](manuscripts/transversals/transversals.pdf) | 10 | [Source](manuscripts/transversals/) |
 | [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |
@@ -796,7 +796,7 @@ lake env lean --trust=0 PrintSimultaneousLoss.lean
 
 - [Theorem 1](lean/RandomGrid/PaperMain.lean) covers the maximum, counts, upper tails and overlap. It includes the special case of sampling exactly $n$ points from an $n$ by $n$ grid.
 - [Theorem 2](lean/RandomGrid/PaperRates.lean) gives the large deviation principle and moment estimates.
-- [Printed theorem statements](reports/paper-signatures.txt) and the [proof guide](lean/REVIEW.md) help compare the formal statements with the draft. The critical overlap distribution and the deterministic full-grid problem remain open in this work.
+- [Printed theorem statements](reports/paper-signatures.txt) and the [proof guide](lean/REVIEW.md) help compare the formal statements with the draft. The critical overlap distribution under ordinary sampling conditioned on a hit and the deterministic full-grid problem remain open in this work.
 
 ## Reproduce the checks
 

@@ -14,7 +14,7 @@ The calculator needs A = F−χB/2 and C = (χ−b)B, where χ is the squared de
 | G = A+C/2 = 0 | Does a linear test attain the best exponent? | At G ≥ 0 the best additive threshold has optimal exponent. For G ≤ −εB testing existence improves log risk by at least εB/2+o(B). |
 | R* = A+C = 0 | Is approximate recovery possible under planting? | On the positive side two posterior solutions share about χB sites. On the negative side they differ by o(B/d) sites per side. Both claims require a fixed εB margin. |
 
-At the recovery centre the two overlap ranges still capture probability tending to one under planting. The split between them is open. A zero exponent for exact recovery gives no guarantee that its probability tends to one. Conditioning the null on existence changes the sampling law differently from planting. The deterministic grid problem remains open here.
+At the recovery centre the two overlap ranges still capture probability tending to one under planting. [Section 15](grid-decision.md) shows why R* = o(B) does not specify their weights and how the sample selects a range. The profile on finer scales is open. A zero exponent for exact recovery gives no guarantee that its probability tends to one. Conditioning the null on existence changes the sampling law differently from planting. The deterministic grid problem remains open here.
 
 ### Suggested proof audit
 
