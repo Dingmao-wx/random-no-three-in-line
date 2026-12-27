@@ -1,0 +1,247 @@
+\section{Exchange after observing only the surviving sites}\label{exchange}
+
+The estimate in Section~4 pays for changes to the hazard even when those changes are hidden from the path being predicted. We now average over these unobserved changes. The argument gives independent clocks determined entirely by the starting sample. It also supplies a finite comparison for other hypergraphs.
+
+\subsection{A bound for a recorded history}
+Fix an initial prefix and any subset $J$ of its isolates to track. At step $i\to i+1$ let $H_i$ record the sets of survivors from $J$ up to $i$, and let $V_i$ be the current survivors. Write $D_i^J$ for the next deletion set. For $x\in V_i$ write $K_x(i)$ for the number of vacant sites that kill $x$. Take predictions $q_{ix}\in[0,1]$ depending only on the prefix, $J$ and $H_i$. Given the current record, predictions remove surviving points independently. Define
+\[
+ B_i=\sum_{x\in J}\E\left[\ind_{\{x\in V_i\}}
+  \left|\E[K_x(i)\mid H_i]-(N-i)q_{ix}\right|\right].
+\]
+Here and below expectations with the prefix fixed are over the continuation, and quantities for a dead point can be set to zero.
+
+\begin{lemma}[Path comparison]\label{visible}
+The conditional total variation error through rank $b$ is at most
+\begin{equation}\label{stepbound}
+ \sum_{i=m}^{b-1}\left\{\frac{B_i}{N-i}
+       +\E[|D_i^J|(|D_i^J|-1)]
+       +\E\left(\sum_{x\in V_i}q_{ix}\right)^2\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a test $0\le f\le1$ on deletion sets, approximate it by
+$f(\varnothing)+\sum_{x\in D}(f(\{x\})-f(\varnothing))$.
+The error is zero for $|D|\le1$ and at most $|D|$ otherwise, hence at most $|D|(|D|-1)$. Apply this at a given history to both kernels. Their linear terms differ by at most the sum of absolute marginal errors. For the product kernel its second factorial moment is at most the squared sum of its marginals. Telescope from the true process to the proposed law, using the true history up to each replacement and averaging the test over the proposed continuation afterwards. This proves \eqref{stepbound}.
+\end{proof}
+
+For a fixed $x\in J$ take $\Omega$ to be the ordered continuations of length $k=i-m$ in which $x$ survives. Each has the same unconditional probability $1/(M)_k$, where $M=N-m$ and $(M)_k$ is a falling factorial. On this space let $H$ be the map giving $H_i$. Use any collection of directed moves with source $s(e)$, reversal $e\mapsto\bar e$ an involution, and nonnegative weights $w_e$. Write
+\[
+ \partial w(u)=\sum_{s(e)=u}(w_e-w_{\bar e}).
+\]
+If $K_x(i)-(N-i)q_{ix}=\partial w+R$ on $\Omega$, the contribution of $x$ to $B_i$ is at most
+\begin{equation}\label{record}
+ \frac1{(M)_k}\left(\sum_{u\in\Omega}|R(u)|
+       +2\sum_e w_e\ind_{\{H(s(e))\ne H(s(\bar e))\}}\right).
+\end{equation}
+Indeed, multiply by the sign of the summed error on each record fibre and sum. Pairing the reversed terms in the divergence gives the difference of the two signs. This argument also covers an empty $\Omega$. No division by a survival probability is needed.
+
+\subsection{An explicit choice for triples on lines}
+Suppose every pair of vertices lies on at most one line and the forbidden triples are exactly the triples on these lines. For each $x$ the other vertices are partitioned by its lines, adding singleton groups for uncovered pairs. At rank $m$, the groups at a tracked point contain zero or one sampled point other than $x$. Let $\mathcal E_x$ be the empty groups, $l_a$ their sizes and $K_0=K_x(m)$. There are $M-K_0$ sites in the empty groups. Put
+\begin{equation}\label{rational}
+ T_x(k)=\sum_{a\in\mathcal E_x}\frac{l_a(l_a-1)}{M+k l_a},\qquad
+ q^*_{ix}=\left[\frac{K_0+kT_x(k)}{N-i}\right]_0^1 .
+\end{equation}
+For $u\in\Omega$, let $S$ be the $k$ distinct empty groups used by the continuation, and $a_r$ the group at position $r$. Thus
+$K=K_x(i)=K_0+\sum_{a\in S}(l_a-1)$.
+Set $f_a=(l_a-1)/(M+k l_a)$. A move replaces the entry at $r$ by any site in an empty group unused by the other entries. It has weight $f_{a_r}$, including for the identity replacement.
+
+\begin{theorem}[Prediction from the empty groups]\label{group}
+For the clocks \eqref{rational}, Lemma~\ref{visible} applies with each contribution to $B_i$ bounded by \eqref{record} for these moves and
+\[
+ R(u)=(K+k)\sum_{a\in S} f_a\le (K+k)^2/M .
+\]
+\end{theorem}
+\begin{proof}
+At position $r$ the number of allowed replacements is
+$M-K_0-\sum_{a\in S}l_a+l_{a_r}$. The sum of their reverse weights is
+$T_x(k)-\sum_{a\in S}l_af_a+l_{a_r}f_{a_r}$.
+Subtract the latter from the former times $f_{a_r}$ and sum over $r$. The terms $l_{a_r}f_{a_r}$ cancel, giving
+\[
+ \partial w=\sum_{a\in S}(M+kl_a)f_a-kT_x(k)
+                -(K+k)\sum_{a\in S} f_a
+            = K-K_0-kT_x(k)-R.
+\]
+Apply \eqref{record} before clipping. Projection onto $[0,N-i]$ can only decrease the error against the conditional mean on each record. The estimate for $R$ follows from $\sum_{a\in S} l_a\le K+k$.
+\end{proof}
+
+In particular, a single-site prediction incurs no charge for record changes in \eqref{record}. Many tracked sites may be treated simultaneously if replacing one position rarely changes another tracked lifetime. The next estimates verify this requirement without independence of the sites.
+
+\section{Polynomially many original sites on the grid}\label{poly}
+Return to the grid notation of Section~1. Use \eqref{rational} and the same terminal rule as for $Q_m$, and denote the resulting conditional law by $Q^*_m$. We allow an independent retention of each initial isolate with probability $\tau\in[0,1]$ before tracking. The chosen subset $J$ is revealed to the observer. Restrict both paths to $J$ and write $d_J$ for their conditional distance given $\F_m,J$.
+
+\begin{theorem}\label{polygrid}
+Uniformly in the starting density and $\tau$, with $v=\tau\mu$,
+\begin{equation}\label{polyrate}
+ \E d_J(Y,Q^*_m)
+ \ \lesssim\ \frac{vL+v^2L\ell}{n}+\tau\mu_b .
+\end{equation}
+In particular the whole original path has vanishing error if $\mu^2L\ell/n\to0$. This includes every fixed $c\ge\pi/\sqrt{12}$, with the usual integer rounding of $m$.
+\end{theorem}
+
+\subsection{Mixed times and weighted line populations}
+Write $\nu_i(x)=\pi_{ix}/\mu_i$. For $x\ne y$ put
+\[
+ E_{xy}=\{x\in S_m\cap\I_i,\ y\in\I_m\},\qquad
+ U_{xy}=m_x(y)+N^{-1}\sum_zm_x(z)m_y(z).
+\]
+Two bounds will be useful, uniformly in $m\le i\le b$:
+\begin{align}
+ \Pr(E_{xy},\,A'\subseteq S_i)&\lesssim
+       \pi_{ix}\pi_{my}\,n^{-|A'|}, \label{mix}\\
+ \sum_{x\ne y}\nu_i(x)\nu_j(y) U_{xy}&\lesssim L^2\ell
+                   \qquad(m\le j\le b).\label{stripe2}
+\end{align}
+In \eqref{mix}, $A'$ is any set of at most two further sites disjoint from the anchors. The same inclusion estimate holds for two isolates at $i$ with $\pi_{iy}$ replacing $\pi_{my}$, and for one isolate with its single weight.
+
+For \eqref{mix} require both anchors at $m$ and the extra sites at $i$, at cost $O(p_i p_m n^{-|A'|})$. Given their ranks, ignore those sites in the two isolation constraints. On the remaining sites both prefixes dominate the corresponding nested Bernoulli samples at thresholds $p_m-L/n^{3/2}$ and $p_i-L/n^{3/2}$ except with probability $\exp(-\Omega(L^2))$. Indeed use common independent uniform labels, and apply the binomial tail bound separately at the two ranks after removing the bounded number of prescribed sites. The desired constraints are decreasing in inclusion. Drop the joining line at each anchor, at a bounded multiplicative cost in the individual products. Deleting the other prescribed bits also costs a bounded factor.
+
+To bound the joint Bernoulli probability, first impose the larger-threshold pencil at $x$, then the smaller-threshold blocks at $y$. When one such block is exposed given the outside labels and earlier success, every site in the block is either unrestricted or forced above the larger threshold. This uses the single intersection of lines from different pencils and disjointness within the second pencil. The expected number forced, given earlier success, is at most $p_i\sum_{z\text{ in block}}m_x(z)$ by positive association of increasing functions of the labels, applied to earlier success and absence. As in \eqref{pencil}, the resulting log cost is $O(p_i^3\sum_zm_x(z)m_y(z))=O(1)$. The perturbation of the two individual products is $1+o(1)$ by \eqref{w}. This proves \eqref{mix}.
+
+For completeness we give the strip estimate behind \eqref{stripe2}, also used in the fixed-time comparison in \cite{B}. For $G_i(z)=\sum_x\nu_i(x)m_x(z)$ we have
+\[
+ \max_z G_i(z)=O(L\ell^2),\qquad \sum_z G_i(z)^2=O(NL^2\ell).
+\]
+In a strip of $w$ consecutive columns or rows the sum of $m_x(z)$ over $x$ is $O(N+nwL\log(en/w))$. For columns, the vertical line costs $O(N)$. A direction of height $h$ and horizontal component of absolute value $u>0$ costs $O((n/h)(1+\min(n/h,w/u)))$. For $u<h$ sum over $u$ splitting at $wh/n$. For $u=h$ there are $O(h)$ directions, with the minima summing to $O(w)$. Summing over $h$ proves the claim.
+
+Let $a\le a'$ be the two distances to the nearer sides in the two coordinates. The side estimate in Section~2 of \cite{B} gives
+$\nu_i(x)\lesssim F N^{-1}\exp(-\gamma aL/n)$ everywhere and the stronger bound with $aF$ in place of $aL$ except where $a\ge n/L^{4/5}$ or $a<n/L^{4/5}$ and $a'\le n/L^{2/5}$. Indeed for $a\ge n/L^2$ the opposite-ray count is at least a constant times $naL\log(ea'/a)$, and smaller $a$ only needs the uniform bound. The exceptional part has total weight $O(F e^{-\gamma L^{1/5}}+F/L^{6/5})=O(1/\ell)$. Sum the strip bound with geometric weights at widths $\lceil n/L\rceil$ and $\lceil n/F\rceil$ respectively. This gives maxima $O(L\ell^2)$ for the exceptional part and $O(L\ell)$ for the rest. Their sums over $z$ are $O(NL/\ell)$ and $O(NL)$ by the row bound. Multiplying each sum by its maximum gives the square estimate. Cauchy--Schwarz now proves \eqref{stripe2}.
+
+\subsection{What a replacement can reveal}
+For a site $y$ put $P_y=\sum_{z\in S_i}m_y(z)$. A useful consequence of \eqref{mix} is
+\begin{equation}\label{pencil2}
+ \E[\ind_{E_{xy}}(P_x^2+P_y^2)]\lesssim
+       \pi_{ix}\pi_{my} n^2L^2.
+\end{equation}
+Expand the squares, bounding an anchor term by $n$, the off-anchor diagonal by $O(n^{-1}\sum_zm_x(z)^2)$ and the other terms by $O(n^{-2}(\sum_zm_x(z))^2)$ after factoring out the anchor weights. The same argument applies with the one-time or one-anchor versions of \eqref{mix}.
+
+For a continuation counted at $x$, let $z$ be the entry at the replaced position and $z'$ the replacement. A change in the record of a different tracked site $y$ requires a triple through $y$ using $z$ in the original prefix or $z'$ in the modified prefix. This is necessary even when $y$ is already dead at rank $i$, since a changed first death must involve a changed site. We can count triples at rank $i$ without locating the first death.
+
+In the first case sum over at most $M$ choices of $z'$ and use $Mf_{a_r}\le m_x(z)$. Each $z$ occurs in at most one position. Apart from the independent factor $\tau^2$, the expected charge for the ordered pair $x,y$ in \eqref{record}, with the continuation probability included, is bounded by a constant times
+\[
+ \sum_{z\ne x,y} m_x(z)
+ \Pr\big(E_{xy},\,z\in S_i,\ \exists w\in S_i\setminus\{y,z\}
+                           \text{ collinear with }y,z\big)
+ \ \lesssim\ \pi_{ix}\pi_{my} U_{xy}.
+\]
+Indeed for $w=x$ there are at most $n$ sites on the joining line, with weight $m_x(y)$ and inclusion cost $O(1/n)$. Other witnesses cost $O(1/n^2)$ per pair $z,w$ by \eqref{mix}. In the second case there are at most $P_y$ choices of $z'$ per position, since the third point is still in $S_i$. The sum of the weights over positions is at most $P_x/M$. Use \eqref{pencil2}, then \eqref{stripe2} for the first case. This bounds the total expected charge for record changes by
+$O(\tau^2\mu_i\mu L^2\ell)$.
+
+The residual in Theorem~\ref{group} costs $O(\tau\mu_iL^2)$ by $K_x(i)\le P_x$ on survival and the one-anchor version of \eqref{pencil2}. For the squared sum of forecasts, $T_x(k)\le2D_x/M=O(L)$ and $K_x(m)\le K_x(i)$ on survival. The one- and two-anchor bounds at $i$ thus give
+\[
+ \E\left(\sum_{x\in V_i}q^*_{ix}\right)^2
+ \lesssim (\tau\mu_i+\tau^2\mu_i^2)L^2/N .
+\]
+Finally the proof of \eqref{col}, with \eqref{stripe2} in place of the maximum weight bound, gives $O(\tau^2\mu_i^2 L^2\ell/N)$ for the expected ordered simultaneous losses. All estimates concern true histories. Divide the record and residual terms by $N-i$, sum \eqref{stepbound} using \eqref{tail}, and charge at most $\tau\E|\I_b|$ for the terminal rule. This proves Theorem~\ref{polygrid}.
+
+\section{Sharp thresholds for a fixed number of corrections}\label{series}
+The rational clock uses the complete list of lengths of the empty groups. We ask how accurately one can predict using a fixed initial segment of its expansion. The comparison will also locate the transition for the single multiplier in \eqref{adaptive}.
+
+Write $Q^{(1)}_m=\widehat Q_m$. For a fixed integer $j\ge2$ replace $T_x(k)$ in \eqref{rational} by
+\begin{equation}\label{trunc}
+ T^{(j)}_x(k)=\sum_{a\in\mathcal E_x}\frac{l_a(l_a-1)}M
+                   \sum_{s=0}^{j-2}(-k l_a/M)^s .
+\end{equation}
+Clip the resulting death probability to $[h_i/2,2h_i]$ and denote the law by $Q^{(j)}_m$. This needs $K_x(m)$ and $j-1$ sums of powers weighted by $l_a(l_a-1)$, all measured at rank $m$. Clipping at late times avoids any assumption about convergence of a power series at large arguments. The exact finite remainder is used below.
+
+For $d>0$ put $r=2Ad$. Draw $(t,y)$ from $\rho_d$ in \eqref{rho} and given this pair take independent bits $\zeta_v$ with parameters $\theta_v=d\lambda_v/(1+d\lambda_v)$, with $\lambda_v=\lambda_v(y)$. Define
+\begin{equation}\label{gamma}
+ \Gamma_1=-\sum_v(\lambda_v^2+\lambda_v/d)(\zeta_v-\theta_v),
+ \qquad
+ \Gamma_j=\sum_v\lambda_v^{j+1}(1-\zeta_v)\quad(j\ge2).
+\end{equation}
+The first sum converges in mean square, the others absolutely. Put
+\begin{equation}\label{information}
+ \mathcal J_j(d)=\frac{(2j)!}{(2Ad)^{2j+2}}\E\Gamma_j^2,\qquad
+ \mathcal J_1(d)=\frac{2}{(2Ad)^4 d}\int\sum_v\lambda_v^3\,d\rho_d .
+\end{equation}
+The second formula uses $(\lambda_v^2+\lambda_v/d)^2\theta_v(1-\theta_v)=\lambda_v^3/d$. All these constants are finite by the height bound and positive by the vertical direction.
+
+\begin{theorem}[Successive corrections]\label{cascade}
+For each fixed $j\ge1$, if $\mu/L^{2j+2}\to z\in[0,\infty]$, then
+\[
+ d(Y,Q^{(j)}_m)\ \longrightarrow\
+    2\Phi\left(\tfrac12\sqrt{z\,\mathcal J_j(c_*)}\right)-1
+ \quad\text{in }L^1 .
+\]
+At infinity the limit is one. Thus $\mu=o(L^{2j+2})$ is necessary and sufficient for the stated predictor. This makes no claim of optimality over all possible uses of $j$ statistics.
+\end{theorem}
+
+\subsection{The first omitted coefficient}
+Consider the following statistics on the initial isolates, writing $l_v=m_v$ in the notation of Section~3 and omitting directions of length zero:
+\[
+ C_{1x}=T_x(0)-K_x(m)/m,\qquad
+ C_{jx}=\frac{n^{j-1}}{M^j}\sum_{a\in\mathcal E_x}l_a^j(l_a-1)
+                   \quad(j\ge2).
+\]
+There is an exact cancellation for the first statistic. With $p=m/N$ and $u_v=l_vp/(1+(l_v-1)p)$ as in Lemma~\ref{risk},
+\begin{equation}\label{cancel}
+ C_{1x}=-\sum_v(l_v-1)\left(\frac{l_v}M+\frac1m\right)(Z_v-u_v).
+\end{equation}
+Indeed multiplying the coefficient by $u_v$ gives $l_v(l_v-1)/M$. This centering is an algebraic identity. We do not assume independence of the $Z_v$ on the fixed-size slice.
+
+For every fixed positive integer $a$, uniformly over sites given their isolation at rank $m$, the $2a$-th moments of $C_{1x}$ are bounded. In the two-group proof of Lemma~\ref{risk}, the coefficients in \eqref{cancel} are bounded by a constant times $l_v/n$ and their squared sum weighted by $u_v$ is bounded. For the independent centered sum in each group expand the even moment. Every surviving index occurs at least twice, so each distinct index contributes at most a constant times $(l_v/n)^2 u_v$. The conditional transfer for each group preserves the bound. The same proof with \eqref{center} and \eqref{tail} gives
+\begin{equation}\label{moments}
+ \E\sum_{x\in\I_m}\left(1+|C_{jx}|^{2a}+|W_x(m)|^{2a}\right)
+     =O_{a,j}(\mu),
+\end{equation}
+since $C_{jx}$ for $j\ge2$ is deterministically bounded by summing the cubes of $l_v/n$.
+
+Suppose $c\to d>0$ and $\mu\to\infty$. Then
+\begin{equation}\label{emp}
+ \frac1\mu\sum_{x\in\I_m} C_{jx}^2\longrightarrow \E\Gamma_j^2
+                  \qquad\text{in probability}.
+\end{equation}
+To verify this, restrict to directions of height at most $H$. Their coefficients converge by \eqref{deg} to those in \eqref{gamma}. The one- and two-anchor finite-bit calculation in Lemma~\ref{LLN} was uniform for compact positive densities. Thus the normalized sum for the retained directions has the stated truncated mean limit by \eqref{rho}. Its diagonal variance is $O_H(1/\mu)$ and the off-diagonal error is $o_H(1)$ for fixed $H$ by \eqref{av} and the discarded-pair estimate there. Above height $H$ the conditional mean square tail in \eqref{cancel} is $O(1/H)$ by the two-group estimate. For $j\ge2$ even the absolute tail is $O_j(1/H)$. Cauchy--Schwarz and \eqref{moments} now allow $H\to\infty$.
+
+\subsection{The likelihood calculation}
+It is convenient to prove a statement for the retained set $J$ of Theorem~\ref{polygrid}. Let $c\to d$ and $\tau\mu/L^{2j+2}\to z<\infty$. By that theorem the true path restricted to $J$ can be replaced by $Q^*_m$ with vanishing mean error. Set $s=j+1$. In probability,
+\begin{equation}\label{randominfo}
+ |J|=O_{\Pr}(L^{2s}),\qquad
+ L^{-2s}\sum_{x\in J} C_{jx}^2\to z\E\Gamma_j^2,\qquad
+ \max_{x\in J}(|C_{1x}|+|C_{jx}|+|W_x(m)|)\le L^{1/4}
+\end{equation}
+where the last event has probability tending to one. Use \eqref{moments} with $a>4s$ for the maximum. For $z>0$ use \eqref{emp} and the conditional thinning variance, bounded in expectation by $O(\tau\mu)$ before normalization by \eqref{moments}. At zero Markov's inequality suffices. In fact $|J|/L^{2s}\to z$ by \eqref{anchors}--\eqref{av} and thinning.
+
+Fix any deterministic sequence of prefixes and retained sets satisfying the displayed limits and bounds. Write $u=kL/n$ and consider only $0\le u\le D\log L$, for a sufficiently large fixed $D$. The reference clock $Q^{(j)}_m$ has probability $q_{ix}\in[h_i/2,2h_i]$. The rational clock has probability at least a constant times $L/n$ throughout the remaining range, since $K_x(m)=2AmL+nW_x(m)$. Thus under both laws the probability that any retained site survives past this shorter horizon is $o(1)$ by the union bound. All likelihoods below use censoring at this horizon.
+
+Put $r_n=2Ac$ and $\delta_{ix}=q^*_{ix}/q_{ix}-1$. On this shorter interval, uniformly over retained sites and times,
+\begin{align}
+ q_{ix}&=(L/n)(r_n+o(1)),\nonumber\\
+ L^s\delta_{ix}
+   &=\sigma_j\,\frac{u^j C_{jx}}{r_n}+o(1),
+ \qquad \sigma_1=1,\quad \sigma_j=(-1)^{j-1}\ (j\ge2).\label{expand}
+\end{align}
+Here the $o(1)$ in the second line is absolute. To see this, $T_x(0)=K_x(m)/m+C_{1x}$, and $0\le T_x(0)-T_x(k)\lesssim k/n$ by the cube bound. For $j\ge2$, the identity for the finite geometric sum gives
+\[
+ T_x(k)-T^{(j)}_x(k)=
+ (-k/n)^{j-1}\frac{n^{j-1}}{M^j}
+ \sum_{a\in\mathcal E_x}\frac{l_a^j(l_a-1)}{1+kl_a/M}
+ =(-k/n)^{j-1}\big(C_{jx}+O_j(k/n)\big).
+\]
+Hence the unclipped numerators, when divided by $nL$, equal $r_n+O(L^{-3/4}+u/L)$, and no clipping occurs here. For $j=1$ the reference probability is $(K_x(m)+k K_x(m)/m)/N$ and the change from $N$ to $N-i$ produces relative error $O(1/n)$. Multiplying the preceding remainder estimates by $k$ and dividing by the reference numerator proves \eqref{expand}. Even the product of $u^j L^{1/4}$ and $O(L^{-3/4}+u/L)$ is $o(1)$ on this horizon.
+
+Under the reference law let $A_{ix}$ indicate that site $x$ reaches trial $i$ and let $B_{ix}$ be the success bit on that trial, using independent unused bits after a death. The linear coefficient of the log likelihood at $x$ is
+\[
+ Z_x=\sum_i A_{ix}\delta_{ix}\frac{B_{ix}-q_{ix}}{1-q_{ix}} .
+\]
+Its mean is zero. Orthogonality of successive centered trials gives variance
+$V_x=\sum_i\E A_{ix}\,\delta_{ix}^2 q_{ix}/(1-q_{ix})$. On compact $u$-intervals the survival probability tends uniformly to $e^{-ru}$ by \eqref{expand}, and everywhere on the shorter horizon it is at most $C e^{-\gamma u}$ for constants $C,\gamma>0$. Therefore
+\[
+ \sum_{x\in J}V_x \ \longrightarrow\
+ z\E\Gamma_j^2\,\frac1{r^2}
+       \int_0^\infty u^{2j}r e^{-ru}\,du
+ =z\mathcal J_j(d)=:V.
+\]
+Indeed the leading squared coefficients sum by \eqref{randominfo}, and the absolute remainder in \eqref{expand} contributes $o(1)$ to the sum of squared errors since $|J|=O(L^{2s})$. The mixed term follows by Cauchy--Schwarz.
+
+For details on the Taylor expansion put $b_x=(1+|C_{jx}|)L^{-s}$. We have $\sum b_x^2=O(1)$, $\max b_x=o(1)$ and $|\delta_{ix}|\lesssim b_x(1+u^j)$. For any fixed nonnegative integer $a$, the random sum $\sum_i A_{ix}(B_{ix}+q_{ix})(1+u^a)$ has bounded moments of every fixed order, uniformly in $x$. Indeed there is at most one success and the sum up to the last reached time is bounded by a polynomial in that time in $u$ units, which has an exponential tail. Consequently $\E|Z_x|^3=O(b_x^3)$. The negative quadratic coefficient before division by two is
+\[
+ \sum_i A_{ix}\delta_{ix}^2
+  \left(B_{ix}+(1-B_{ix})\frac{q_{ix}^2}{(1-q_{ix})^2}\right).
+\]
+Its expectation is $V_x$ and its second moment is $O(b_x^4)$. The cubic remainder in the log likelihood has expected absolute value $O(b_x^3)$ since $\max_{i,x}|\delta_{ix}|=o(1)$. Independence across clocks now gives convergence of the quadratic sum to $V$ in probability and a negligible remainder. The sum of the linear terms converges to a centered normal of variance $V$ by Lyapunov's theorem for $V>0$, and to zero in mean square otherwise.
+
+Thus the log likelihood under the reference law converges to a normal variable of mean $-V/2$ and variance $V$, allowing a point mass at zero. As in Section~6, applying $(1-e^t)_+$ gives conditional distance tending to $2\Phi(\sqrt V/2)-1$. Returning to random prefixes and retained sets uses the subsequence principle and boundedness. This proves the retained-set statement for every finite $z$.
+
+\paragraph{Removing the retention.}
+For the full set take $\tau=1$. If $0<z<\infty$, \eqref{mass} forces $d=c_*$. At zero take convergent subsequences of $c$, since the limit is then independent of $d$. Finally suppose $\mu/L^{2j+2}\to\infty$ and pass to a subsequence with $c\to d$. For any fixed $R>0$ retain with probability $R L^{2j+2}/\mu$ eventually. Restriction to a fixed retained subset can only decrease the conditional distance. The clocks still use the entire original prefix. Averaging over the restriction, the liminf of the mean full distance is at least $2\Phi(\sqrt{R\mathcal J_j(d)}/2)-1$. Let $R\to\infty$ and use positivity and boundedness to obtain convergence to one in $L^1$. This completes the proof of Theorem~\ref{cascade}.

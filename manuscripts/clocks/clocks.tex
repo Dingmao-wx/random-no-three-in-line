@@ -32,7 +32,7 @@
 \vspace{1em}
 {\LARGE\bfseries\color{ink}Predicting the disappearance of isolated points\\in a random grid\par}
 \begin{abstract}
-Reveal an $n$ by $n$ square grid in uniform random order. Given the entire prefix, how well do independent clocks predict the remaining path of the points that lie in no sampled collinear triple? For the path of sets at every integer time, a common death probability works precisely when the starting mean $\mu$ is $o(\log n)$. New arrivals give a Poisson transition. Tracking only points already isolated moves the threshold to $o((\log n)^2)$, with a Gaussian transition determined by the lattice directions at the boundary. A clock using just one additional integer per point works for this second problem up to $\mu=o((\log n)^3)$. The proof compares the one-step relative entropies and uses reverse sampling to estimate the next-step risk. A finite criterion for triple systems also gives a polynomial range of starting means for Steiner triple systems.
+Reveal an $n$ by $n$ square grid in uniform random order. Given the entire prefix, we predict the set of points lying in no sampled collinear triple at every remaining rank. With $\mu$ the starting mean and $L=\log n$, a common independent death clock works precisely for $\mu=o(L)$. New arrivals give a Poisson transition. For the original sites alone, the common clock works precisely for $\mu=o(L^2)$. A multiplier measured at the start changes this to $\mu=o(L^4)$. Further terms in an expansion give successive even powers, with explicit Gaussian transitions. An exchange argument gives a single rational formula valid for $\mu^2 L\log L=o(n)$. It charges only moves that change the recorded history. We give finite bounds for general triple systems and an application to Steiner triple systems.
 \end{abstract}
 
 \section{Two prediction problems}
@@ -89,10 +89,17 @@ Thus the two little-oh criteria in the abstract are necessary and sufficient, by
 Let $\widehat Q_m$ use $h_i r_x$ in place of $h_i$.
 
 \begin{theorem}[Observed line occupancy]\label{adapt}
-If $\mu=o(L^3)$, then $\E d(Y,\widehat Q_m)=o(1)$.
+If $\mu/L^4\to z\in[0,\infty]$, then
+\[
+ d(Y,\widehat Q_m)\longrightarrow
+ 2\Phi\left(\tfrac12\sqrt{z\,\mathcal J_1(c_*)}\right)-1,
+\]
+with $\mathcal J_1$ given by \eqref{information} and limit one at infinity.
 \end{theorem}
 
-No necessity assertion is made at the third scale. The observations distinguish the questions. For example, $\mu\sim L^{3/2}$ permits prediction of every original lifetime with common clocks, while the full path has distance tending to one.
+The same path can therefore give very different prediction errors. For example, $\mu\sim L^{3/2}$ permits prediction of every original lifetime with common clocks, while the full path has distance tending to one. For $\mu\sim L^3$ the multiplier makes the difference between vanishing and maximal error on the original sites.
+
+Sections~4--7 first give a direct bound valid at $\mu=o(L^3)$ for the multiplier and use it to prove the common-clock transition. Sections~\ref{exchange}--\ref{series} then average over the positions hidden from the observed record. The resulting formula \eqref{rational} uses the lengths of initially empty lines and predicts the original sites whenever $\mu^2 L\ell/n\to0$ (Theorem~\ref{polygrid}). Expanding it gives Theorem~\ref{adapt} and, for each fixed $j\ge2$, a predictor with threshold $L^{2j+2}$ (Theorem~\ref{cascade}).
 
 \paragraph{Relation to earlier results.}
 Puhalskii \cite{P} studies the isolate count in a growing graph with independent new edges. Here all triples are fixed and randomness comes from vertex order. The companion paper \cite{B} supplies the spatial asymptotics. The marked process in \cite{C} approximates even the completing edges at bounded starting mean, without revealing the full prefix. Revealing that prefix specifies which sites have already arrived and changes the prediction problem. We consider only the paths of isolation, allow diverging means, and condition on all previously revealed sites and ranks. This supplement shares its geometric inputs with \cite{B}.
@@ -249,7 +256,7 @@ The proposed numerator $Nh_i r_x$ is the projection of $(i/m)K_x(m)$ onto $[A iL
  \lesssim \frac{\mu_i}{nL}
  \left(\frac{i-m}{n}+\frac{L^2}{n^2}+\frac1{L^2}\right).
 \]
-By the geometric sum in \eqref{tail}, the total is $O(\mu/L^3)$. Lemma~\ref{KL} now proves Theorem~\ref{adapt}.
+By the geometric sum in \eqref{tail}, the total is $O(\mu/L^3)$. Lemma~\ref{KL} thus gives $\E d(Y,\widehat Q_m)=o(1)$ when $\mu=o(L^3)$. This preliminary bound suffices for Section~6.
 
 \section{New arrivals and the full path}
 Let $U_i$ count vacant sites that would be isolated upon arrival. Thus $a_i=U_i/(N-i)$ is the birth probability given the entire current history. Put $\beta_i=\mu_i/i$. We claim that
@@ -329,7 +336,7 @@ Taylor expansion now gives the log likelihood as
 \[
  \sum_x\varepsilon_x U_x-\tfrac12\sum_x\varepsilon_x^2+o_{Q_m}(1).
 \]
-The failed-trial quadratic terms have expectation $O(\max h_i\sum_x\varepsilon_x^2)$, censoring costs $o(\sum_x\varepsilon_x^2)$ in the quadratic term, and the remaining cubic error is $O(\sum_x|\varepsilon_x|^3)$ in mean. Independence and the third-moment bound give the normal limit with mean $-z\mathcal J/2$ and variance $z\mathcal J$ by Lyapunov's theorem. For the log likelihood $T$, total variation is $\E_{Q_m}(1-e^T)_+$. The integrand is bounded continuous, and integration against this normal law gives $2\Phi(\sqrt{z\mathcal J}/2)-1$. This holds in probability for the random prefixes by the subsequence principle, hence in $L^1$ by boundedness. Theorem~\ref{adapt} transfers it to the real path.
+The failed-trial quadratic terms have expectation $O(\max h_i\sum_x\varepsilon_x^2)$, censoring costs $o(\sum_x\varepsilon_x^2)$ in the quadratic term, and the remaining cubic error is $O(\sum_x|\varepsilon_x|^3)$ in mean. Independence and the third-moment bound give the normal limit with mean $-z\mathcal J/2$ and variance $z\mathcal J$ by Lyapunov's theorem. For the log likelihood $T$, total variation is $\E_{Q_m}(1-e^T)_+$. The integrand is bounded continuous, and integration against this normal law gives $2\Phi(\sqrt{z\mathcal J}/2)-1$. This holds in probability for the random prefixes by the subsequence principle, hence in $L^1$ by boundedness. The preliminary bound in Section~4 transfers it to the real path.
 
 \subsection{Separation above the second scale}
 Suppose $\mu/L^2\to\infty$. Inspect the old sites at $j=m+\lfloor n/L\rfloor$ on the left side with $t\in[T,T+1]$ and $1/3\le y\le2/3$, for a sufficiently large fixed $T$. Denote this region by $G$. Its starting Bernoulli mean $\mu_m(G)$ is comparable to $\mu$ by \eqref{rho} and compactness. Uniformly on $G$ for $p_m\le p\le p_j$,
@@ -420,8 +427,10 @@ $O((v_m+v_m^2)(\log N)^{5/2}/\sqrt N)=o(1)$ since $c^2>1/2$. Finally $v_b=o(1)$ 
 
 This corollary concerns the sites present at the initial rank. The polynomial range would not by itself justify ignoring new isolated arrivals in the full path. We do not claim optimality of the lower endpoint.
 
+\input{forecast}
+
 \paragraph{Verification and scope.}
-The finite entropy inequality, its log product formula and the uniform-arrival specialization are formalized in \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/lean/ClockEntropy.lean}{\texttt{ClockEntropy.lean}}. The path arguments and asymptotic results here are paper proofs. The finite tests in \texttt{check\_clocks.py} examine exact small examples. This supplement was developed and typeset with OpenAI Codex assistance and awaits independent review.
+The finite entropy inequality and its uniform-arrival specialization are formalized in \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/lean/ClockEntropy.lean}{\texttt{ClockEntropy.lean}}. The single-step test bound in Lemma~\ref{visible} is checked in \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/lean/ClockKernel.lean}{\texttt{ClockKernel.lean}}. The finite record inequality, the algebra of the replacement rows and the geometric remainder are checked in \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/lean/ClockExchange.lean}{\texttt{ClockExchange.lean}}. The identification of the moves, the path arguments and the asymptotic results are paper proofs. The implementation \texttt{line\_clocks.py} evaluates \eqref{rational} exactly. The scripts \texttt{check\_clocks.py} and \texttt{check\_forecast.py} test finite examples. This supplement was developed and typeset with OpenAI Codex assistance and awaits independent review.
 \begin{thebibliography}{9}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/d53ca40184c980395a7495f49013343ac82c852c/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Companion draft, Sections 2 and 3.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/d53ca40184c980395a7495f49013343ac82c852c/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft, marked completion theorem.

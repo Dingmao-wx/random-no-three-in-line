@@ -1,0 +1,7 @@
+'Conditioning.Clocks.drift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.visible_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.visible_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.block_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.block_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.clock_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

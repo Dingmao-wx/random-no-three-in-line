@@ -1,0 +1,38 @@
+def Conditioning.Clocks.drift.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} → [inst : Fintype E] → (E → Ω) → Equiv.Perm E → (E → ℝ) → Ω → ℝ :=
+fun {Ω} {E} [Fintype E] src rev w u => ∑ e, if src e = u then w e - w (rev e) else 0
+def Conditioning.Clocks.changed.{u_1, u_2, u_3} : {Ω : Type u_1} →
+  {E : Type u_2} → {H : Type u_3} → (E → Ω) → Equiv.Perm E → (E → ℝ) → (Ω → H) → E → ℝ :=
+fun {Ω} {E} {H} src rev w record e => if record (src e) = record (src (rev e)) then 0 else w e
+def Conditioning.Clocks.onRecord.{u_1, u_3} : {Ω : Type u_1} →
+  {H : Type u_3} → [inst : Fintype Ω] → (Ω → H) → (Ω → ℝ) → H → ℝ :=
+fun {Ω} {H} [Fintype Ω] record f a => ∑ u, if record u = a then f u else 0
+def Conditioning.Clocks.occupancy.{u_4} : {ι : Type u_4} → Finset ι → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} s l K => K + ∑ a ∈ s, (l a - 1)
+def Conditioning.Clocks.lineWeight : ℝ → ℝ → ℝ → ℝ :=
+fun M k l => (l - 1) / (M + k * l)
+def Conditioning.Clocks.rowDrift.{u_4} : {ι : Type u_4} → Finset ι → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ → ℝ → ι → ℝ :=
+fun {ι} s l f M K T a => (M - K - ∑ b ∈ s, l b + l a) * f a - (T - ∑ b ∈ s, l b * f b + l a * f a)
+def Conditioning.Clocks.truncation : ℝ → ℕ → ℝ :=
+fun a r => ∑ j ∈ Finset.range (r + 1), (-a) ^ j
+Conditioning.Clocks.visible_error.{u_1, u_2, u_3} {Ω : Type u_1} {E : Type u_2} {H : Type u_3} [Fintype Ω] [Fintype E]
+  [Fintype H] (src : E → Ω) (rev : Equiv.Perm E) (w : E → ℝ) (record : Ω → H) (hr : Function.Involutive ⇑rev)
+  (hw : ∀ (e : E), 0 ≤ w e) (actual residual : Ω → ℝ) (prediction : ℝ)
+  (hd : ∀ (u : Ω), actual u - prediction = drift src rev w u + residual u) :
+  ∑ a, |onRecord record (fun u => actual u - prediction) a| ≤ 2 * ∑ e, changed src rev w record e + ∑ u, |residual u|
+Conditioning.Clocks.block_drift.{u_4} {ι : Type u_4} (s : Finset ι) (l : ι → ℝ) {M : ℝ} (hM : 0 < M)
+  (hl : ∀ a ∈ s, 1 ≤ l a) (K T : ℝ) :
+  let k := ↑s.card;
+  let f := fun a => lineWeight M k (l a);
+  occupancy s l K - (K + k * T) = ∑ a ∈ s, rowDrift s l f M K T a + (occupancy s l K + k) * ∑ a ∈ s, f a
+Conditioning.Clocks.block_record.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {E : Type u_2} {H : Type u_3} [Fintype Ω]
+  [Fintype E] {ι : Type u_4} [Fintype H] (src : E → Ω) (rev : Equiv.Perm E) (w : E → ℝ) (record : Ω → H)
+  (hr : Function.Involutive ⇑rev) (hw : ∀ (e : E), 0 ≤ w e) (occ : Ω → Finset ι) (l : ι → ℝ) {M : ℝ} (hM : 0 < M)
+  (hl : ∀ (a : ι), 1 ≤ l a) (K T : ℝ) (k : ℕ) (hk : ∀ (u : Ω), (occ u).card = k)
+  (hd : ∀ (u : Ω), drift src rev w u = ∑ a ∈ occ u, rowDrift (occ u) l (fun b => lineWeight M (↑k) (l b)) M K T a) :
+  ∑ a, |onRecord record (fun u => occupancy (occ u) l K - (K + ↑k * T)) a| ≤
+    2 * ∑ e, changed src rev w record e + ∑ u, |(occupancy (occ u) l K + ↑k) * ∑ a ∈ occ u, lineWeight M (↑k) (l a)|
+Conditioning.Clocks.clock_remainder (a : ℝ) (ha : 0 ≤ a) (r : ℕ) :
+  1 / (1 + a) - truncation a r = (-a) ^ (r + 1) / (1 + a)
+'Conditioning.Clocks.block_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Clocks.clock_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

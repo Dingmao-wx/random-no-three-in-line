@@ -1,0 +1,21 @@
+def Conditioning.Clocks.evalLaw.{u_1} : {α : Type u_1} → [inst : Fintype α] → (Finset α → ℝ) → (Finset α → ℝ) → ℝ :=
+fun {α} [Fintype α] P f => ∑ A, P A * f A
+def Conditioning.Clocks.pairMean.{u_1} : {α : Type u_1} → [inst : Fintype α] → (Finset α → ℝ) → ℝ :=
+fun {α} [Fintype α] P => ∑ A, P A * pairs A
+def Conditioning.Clocks.hit.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → (Finset α → ℝ) → α → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] P x => ∑ A, if x ∈ A then P A else 0
+def Conditioning.Clocks.independent.{u_1} : {α : Type u_1} →
+  [inst : Fintype α] → [inst : DecidableEq α] → (α → ℝ) → Finset α → ℝ :=
+fun {α} [Fintype α] [DecidableEq α] q A => ∏ x, if x ∈ A then q x else 1 - q x
+Conditioning.Clocks.kernel_compare.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {f P Q : Finset α → ℝ}
+  (hp : ∀ (A : Finset α), 0 ≤ P A) (ht : ∑ A, P A = 1) (hq : ∀ (A : Finset α), 0 ≤ Q A) (hu : ∑ A, Q A = 1)
+  (hf : ∀ (A : Finset α), f A ∈ Set.Icc 0 1) :
+  |evalLaw P f - evalLaw Q f| ≤ ∑ x, |hit P x - hit Q x| + pairMean P + pairMean Q
+Conditioning.Clocks.independent_pairs.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {q : α → ℝ}
+  (hq : ∀ (x : α), 0 ≤ q x) : pairMean (independent q) ≤ (∑ x, q x) ^ 2
+Conditioning.Clocks.next_deletion.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {f P : Finset α → ℝ}
+  (hp : ∀ (A : Finset α), 0 ≤ P A) (ht : ∑ A, P A = 1) {q : α → ℝ} (hq : ∀ (x : α), q x ∈ Set.Icc 0 1)
+  (hf : ∀ (A : Finset α), f A ∈ Set.Icc 0 1) :
+  |evalLaw P f - evalLaw (independent q) f| ≤ ∑ x, |hit P x - q x| + pairMean P + (∑ x, q x) ^ 2
+'Conditioning.Clocks.next_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+3x3 square {'drifts': 3768, 'grid_calls': 126, 'nontrivial_bounds': 36, 'nonzero_remainders': 2112, 'positive_changed_moves': 3672, 'prefixes': 126, 'record_bounds': 378, 'risk_checks': 1080}
+unequal lines {'drifts': 4614, 'nontrivial_bounds': 2, 'nonzero_remainders': 1080, 'positive_changed_moves': 3784, 'prefixes': 74, 'record_bounds': 222, 'risk_checks': 666}
+4x4 square {'drifts': 105, 'grid_calls': 3, 'nontrivial_bounds': 1, 'nonzero_remainders': 44, 'positive_changed_moves': 232, 'prefixes': 3, 'record_bounds': 6, 'risk_checks': 22}
+one long line {'drifts': 2700, 'nontrivial_bounds': 20, 'nonzero_remainders': 160, 'positive_changed_moves': 0, 'prefixes': 36, 'record_bounds': 108, 'risk_checks': 216}
+All checks passed {'drifts': 11187, 'grid_calls': 129, 'nontrivial_bounds': 59, 'nonzero_remainders': 3396, 'positive_changed_moves': 7688, 'prefixes': 239, 'record_bounds': 714, 'risk_checks': 1984}

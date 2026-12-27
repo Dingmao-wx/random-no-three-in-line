@@ -666,3 +666,9 @@ name = "ResidueRelabel"
 
 [[lean_lib]]
 name = "ClockEntropy"
+
+[[lean_lib]]
+name = "ClockExchange"
+
+[[lean_lib]]
+name = "ClockKernel"
