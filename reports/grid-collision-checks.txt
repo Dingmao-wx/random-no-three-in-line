@@ -1,0 +1,11 @@
+Gaussian ramp inversion: 20 points, absolute error below 2e-10.
+Five weighted Gaussian integrals agree within 1e-11.
+Uniform square under one-sided compression
+epsilon       cubic remainder/epsilon      entropy remainder/epsilon
+0.25000000          1.398577855                0.150728290
+0.06250000          0.425142147                0.032616338
+0.01562500          0.134610816                0.007894846
+0.00390625          0.041434553                0.001958226
+0.00097656          0.012362384                0.000488599
+0.00024414          0.003596222                0.000122090
+Six determinant scalings agree within 2e-10.

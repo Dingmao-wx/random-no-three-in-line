@@ -140,7 +140,8 @@ For the fixed sample, the first moment already has the extra term $-B_k/2$. Opti
 \[
  M=k_0-\frac{\chi_{D_0} B_{k_0}}{2u}+o(B_{k_0}/d).
 \]
-The unexpanded denominator matters for this additive precision since boundedness of $\chi_{D_0}$ is not assumed.
+Section~\ref{sec:collision} proves $\chi_D=o(D^{3/2})$ and
+uses it to expand the denominator to the same additive precision.
 
 \subsection{What can be detected by spatial tests?}
 
@@ -205,10 +206,11 @@ keep the spatial correction and cover fixed sample size as well.
 \input{window}
 \input{mixture}
 \input{plantcentre}
+\input{collision}
 \section{Questions}
 Does the two-observation probability in \eqref{pc:replica} tend to $1/4$?
 Does the mixing law in Theorem~\ref{thm:gridmix} concentrate on
-scale $o(W_1)$? What are the sharp widths
+scale $o(W_1)$? What are the sharp widths and
 the limiting profiles about a specified finer centring?
 What is the corresponding
 law when an ordinary sample is conditioned only on a hit?

@@ -6,6 +6,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Common mixing law.** [Section 17](reports/grid-mixture.md) represents the two mean recovery curves by Gaussian mixtures with the same law of shifts. Attaining one width lower bound for a single pair of levels forces Gaussian profiles in both experiments. Whether this happens for the grid remains open. [Section 18](reports/grid-plantcentre.md) identifies the shift as a function of the hidden set alone and reduces equality to a two-observation test at half height.
 
+**Spatial correction.** [Section 19](reports/grid-collision.md) gives a polynomial bound on the second moment of the regularized spatial density, an expansion for the displacement of the random maximum and an exact limiting strip average on a flat side.
+
 **Prescribed recovery profiles.** A [standalone hypergraph draft](manuscripts/recovery-profiles/profiles.pdf) realizes any limiting survival function at fixed size on a transitive vertex set, even with near-uniform inclusion probabilities for all small sets. [Construction and checks](reports/recovery-profiles.md) explain the consequences for two observations of the same plant.
 
 **Random transversals.** At mean count one, the [transversal draft](manuscripts/transversals/transversals.pdf) gives a regime with an exponentially small probability of any solution and a Sibuya limit conditional on success. A single sparse row gives a Poisson estimate after conditioning. See the [projection test, window calculator and checks](reports/transversals.md).

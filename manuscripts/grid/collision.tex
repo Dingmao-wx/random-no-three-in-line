@@ -1,0 +1,236 @@
+\section{A polynomial bound for the spatial correction}\label{sec:collision}
+
+We bound the second moment that occurs in both the displacement
+and the Gaussian component of the recovery window. The proof
+uses two costs of the same perturbation. The entropy cost controls
+how much mass can be lost by smoothing a tall peak. The cubic cost
+controls the smoothed density at a point drawn from the original
+measure. Both estimates are needed at the same smoothing radius.
+
+\begin{theorem}\label{thm:collision}
+For $D\ge1$ and $t>0$ the minimizer in Lemma~\ref{lem:variation}
+satisfies
+\begin{equation}\label{col:tail}
+ \mu_D\{g_D>t\}\le \min(1,C\sqrt D/t),
+ \qquad U\{g_D>t\}\le C\sqrt D/t^2 .
+\end{equation}
+Consequently, as $D\to\infty$,
+\begin{equation}\label{col:chi}
+ \chi_D\le C\sqrt D\,(1+\log\|g_D\|_\infty)=o(D^{3/2}).
+\end{equation}
+The tail bounds also hold on any fixed planar convex body with
+nonempty interior, using its uniform probability and the unit
+projection energy in \eqref{var:unit}. The constant can depend
+on the body and on the fixed coefficient $a>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:collision}
+In Theorem~\ref{thm:sharp}, almost surely,
+\begin{align}
+ k_0-M&=o(B_0\sqrt d),\notag\\
+ M&=k_0-\frac{\chi_0 B_0}{4d}
+   +\frac{\chi_0 B_0(3-2H_0-\log D_0)}{8d^2}
+   +o(B_0/d).                                      \label{col:shift}
+\end{align}
+In particular at $p=1/n$ the displacement is
+$o(n(\log\log n)^{3/2}/\log n)$ in either experiment.
+On the sequence of Theorem~\ref{thm:window},
+$W_b=o(\sqrt n(\log\log n)^{3/4})$ for $b=0,1$.
+\end{corollary}
+\begin{proof}
+The root equation gives $\Psi(D_0)=d+1-\tfrac12\log D_0$,
+hence $D_0\sim d/\gamma$ and $0\le H_0\le R(D_0)=O(\log d)$.
+Write $e=3-2H_0-\log D_0$, so $u=2d+e$. In $1/(2u)$ the
+remainder after $1/(4d)-e/(8d^2)$ is $e^2/(8d^2u)$.
+It costs $o(B_0/d)$ by \eqref{col:chi}. This proves the
+expansion. For $P=n$ use $B_0=nD_0/L$. For the window,
+$D_k\sim D_0\asymp\log\log n$ and $W_b^2=n(\chi_{D_k}-b)$.
+This bounds the scale of the Gaussian component only. The
+plant-dependent shift of Section~\ref{sec:plantcentre}
+can still contribute to the width.
+\end{proof}
+
+\subsection{Two translation estimates}
+
+Use ordinary area density $f=d\mu_D/dx$, extended by zero.
+Write $r(\phi,z)$ for its projection density as in
+\eqref{var:unit}. On a general body $K$ translate the origin
+so $K$ contains a disk of radius $\rho>0$ about zero. Existence
+and boundedness for fixed $D$ follow as in the Euler equation
+argument of Section~\ref{sec:variation}, since the projections
+of the uniform law are bounded. Comparison with this law gives
+$J(\mu_D)\le J(U_K)$. The following bounds have constants
+independent of $D\ge1$:
+\begin{align}
+ \int_{\mathbb R^2}(\sqrt{f(x)}-\sqrt{f(x-w)})^2\,dx
+     &\le C D |w|,                                     \label{col:hell}\\
+ \int_{\mathbb T}\int_{\mathbb R}
+ (r+r^w)(r-r^w)^2\,dz\,d\phi &\le C|w|,\quad
+ r^w(\phi,z)=r(\phi,z-P_\phi w).                       \label{col:trans}
+\end{align}
+Indeed, average the density and its translate, then contract
+by $(1+|w|/\rho)^{-1}$. By convexity the support returns to $K$.
+The contraction increases the integral of $f\log f$ for the
+mixture by $2\log(1+|w|/\rho)$ and multiplies its energy by
+$(1+|w|/\rho)^2$. For $|w|\le\rho$ the total increase in the
+objective is $O(D|w|)$. By minimality this dominates the two
+nonnegative Jensen gaps of mixing, with coefficient $aD$ for
+the cubic gap. The latter gap before weighting is $3/8$ times
+the integral in \eqref{col:trans}. For the entropy gap use
+$s\log(s/m)-s+m\ge(\sqrt s-\sqrt m)^2$ for $s\ge0$, $m>0$,
+which follows from $v\log v-v+1\ge0$ at $v=\sqrt{s/m}$.
+Taking $m$ to be the midpoint gives at least a quarter of the
+squared difference of the two square roots, also when both
+inputs vanish. Larger translations follow from the bounded
+mass and energy.
+
+\subsection{A weighted estimate for filtered backprojection}
+
+Let $G(x)=e^{-\pi |x|^2}$ on $\mathbb R^2$ and
+$f_h=f*G_h$ where $G_h(x)=h^{-2}G(x/h)$.
+The next estimate holds for any bounded compactly supported
+probability density satisfying \eqref{col:trans}. Its constant
+uses only the constant in that bound.
+\begin{lemma}\label{lem:backproject}
+For $h>0$,
+\begin{equation}\label{col:back}
+                     \int f_h^2 f\,dx\le C/h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With the Fourier convention of Section~\ref{sec:variation}
+let $K$ now denote the one-dimensional kernel with
+$\widehat K(\tau)=|\tau|e^{-\pi\tau^2}$, and
+$K_h(s)=h^{-2}K(s/h)$. We have $\int K=0$ and
+$|K(s)|\le C/(1+s^2)$ by integrating twice by parts on each
+half-axis, retaining the derivative jump at zero. Fourier
+inversion in polar coordinates gives
+\begin{equation}\label{col:inversion}
+ f_h(x)=\tfrac12\int_{\mathbb T}\int_{\mathbb R}
+ K_h(s)\,[r(\phi,P_\phi x-s)-r(\phi,P_\phi x)]\,ds\,d\phi .
+\end{equation}
+Indeed the first term uses the Fourier slice
+$\widehat r(\phi,\tau)=\widehat f(\tau e_\phi)$ and the
+Jacobian $|\tau|$, with the signed radius covering the plane
+twice. The second term integrates to zero. All statements with
+a projection evaluated at $P_\phi x$ suffice almost everywhere
+under $f(x)\,dx\,d\phi$.
+
+For scalar offsets define
+\[
+ A(s)=\int_{\mathbb T}\int_{\mathbb R}
+ r(\phi,z)|r(\phi,z-s)-r(\phi,z)|^2\,dz\,d\phi .
+\]
+We cannot prescribe the same offset in every direction by one
+translation. Instead average \eqref{col:trans} over a uniform
+$w$ in the disk of radius $2b$. Each $P_\phi w$ has density at
+least $c/b$ for $|s|\le b$. Dropping the $r^w$ weight gives
+\begin{equation}\label{col:disk}
+                \int_{-b}^b A(s)\,ds\le C b^2 .
+\end{equation}
+In \eqref{col:inversion} apply Minkowski in $L^2(f\,dx)$,
+then Cauchy--Schwarz in angle. Projecting $f\,dx$ supplies
+exactly the weight $r$ in $A$, so
+\[
+ \|f_h\|_{L^2(f\,dx)}
+ \le C\int |K_h(s)|\sqrt{A(s)}\,ds .
+\]
+On $b/2<|s|\le b$ this integral is at most
+$Cb^{3/2}/(h^2+b^2)$ by \eqref{col:disk}. The sum over
+$b=2^j h$, $j\in\mathbb Z$, is $O(h^{-1/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:collision}]
+Concavity of the square root and \eqref{col:hell} give
+\[
+ \int(\sqrt f-\sqrt{f_h})^2\,dx\le C D h .
+\]
+Where $f>t$ and $f_h\le t/4$, the integrand is at least $f/4$.
+The remaining mass is at most $16t^{-2}\int f_h^2 f\,dx$.
+Hence
+\begin{equation}\label{col:balance}
+ \int_{\{f>t\}} f\,dx\le C\left(Dh+\frac{1}{ht^2}\right).
+\end{equation}
+Take $h=1/(t\sqrt D)$ and use $g_D=|K|f$ on the body $K$.
+This proves \eqref{col:tail}. On the square integrate
+$\mu_D\{g_D>t\}$ over $0<t<\|g_D\|_\infty$ and use
+\eqref{var:density} to obtain \eqref{col:chi}.
+\end{proof}
+
+\subsection{Density at a flat side}
+
+The maximum density cannot stay bounded. We record an exact
+boundary formula, taking the strip limit at fixed $D$.
+\begin{proposition}\label{prop:colside}
+For $Q=[-1,1]^2$, $D\ge0$ and $E_\epsilon=\{x\in Q:x_1>1-2\epsilon\}$,
+\begin{equation}\label{col:pressure}
+ \lim_{\epsilon\downarrow0}\frac{\mu_D(E_\epsilon)}{\epsilon}
+       =1+aD J(\mu_D).
+\end{equation}
+In particular $\|g_D\|_\infty\ge1+aD J_*$.
+\end{proposition}
+\begin{proof}
+We first justify the regularity needed away from the moving
+strip. For fixed $D$, $r$ is bounded and
+\[
+ \int_{\mathbb T}\int |\tau|\,|\widehat r(\phi,\tau)|^2\,d\tau\,d\phi
+       =2\|f\|_2^2<\infty .
+\]
+The integral stays finite with $r^2$ in place of $r$.
+Indeed by Plancherel the integral is a constant times the
+integral of squared differences at offset $s$ against
+$ds/s^2\,dz\,d\phi$, since
+$\int |1-e^{2\pi i s\tau}|^2ds/s^2=C|\tau|$.
+Use $|r^2-(r^w)^2|\le2\|r\|_\infty|r-r^w|$ for any offset.
+Thus $V(x)=\int r(\phi,P_\phi x)^2\,d\phi$ has distributional
+gradient in $L^2(\mathbb R^2)$. In detail, pairing with a
+Schwartz test and taking Fourier transforms in the projected
+variable gives the locally integrable transform
+$2\widehat{r^2}(\arg\xi,|\xi|)/|\xi|$ for $\xi\ne0$,
+by the same signed polar change of variables. There is no
+point mass at zero, since the preimage $\tau=0$ has zero
+measure. Multiplying by $\xi$ gives a square integrable
+function by the preceding estimate. The boundedness of $V$
+and the Euler equation now give $f\in H^1(Q^\circ)$ by the
+chain rule. The zero extension need not have this regularity.
+
+Send $x_1$ to $(1-\epsilon)x_1-\epsilon$, leaving $x_2$
+unchanged. Write $\nu$ for the image of $\mu_D$, with area
+density $f'$ and projections $r'$. For any invertible linear
+map $B$, the energy changes by the factor $|\det B|^{-1}$.
+Indeed, with $c=|B^T e_\phi|$ the projected cubic integral
+changes by $c^{-2}$ at the corresponding new normal, whose
+angular Jacobian is $|\det B|/c^2$. Therefore by the exact
+tangent identity after \eqref{var:euler},
+\begin{align}
+ -\log(1-\epsilon)+aD J(\mu_D)\frac{\epsilon}{1-\epsilon}
+   &=\mathrm{KL}(\nu\Vert\mu_D)
+       +aD\int(r'-r)^2(r'+2r)\,dz\,d\phi .           \label{col:compress}
+\end{align}
+For $D=0$ the assertion is immediate.
+
+On $Q\setminus E_\epsilon$ the integral of $(f'-f)^2$ is
+$O_D(\epsilon^2)$ by integrating the horizontal derivative
+along the displacement of length at most $2\epsilon$, using
+Cauchy--Schwarz and the uniformly bounded inverse Jacobians
+along the interpolation. The density factor $(1-\epsilon)^{-1}$
+also costs $O_D(\epsilon^2)$ in squared norm. Since $f$ is
+bounded below on $Q$ for fixed $D$, the integrand
+$f'\log(f'/f)-f'+f$ there is bounded by $C_D(f'-f)^2$.
+On $E_\epsilon$ it equals $f$. Thus the entropy term on the
+right is $\mu_D(E_\epsilon)+O_D(\epsilon^2)$.
+
+Finally $(f'-f)/\sqrt\epsilon$ is bounded in $L^2(Q)$ and tends
+weakly to zero by the interior estimate and shrinking support
+of the strip term. Its projections tend strongly to zero in
+$L^2(d\phi\,dz)$. Indeed the squared projection norm of $v$
+is $2\int|\widehat v(\xi)|^2/|\xi|\,d\xi$ by the slice formula.
+Outside a disk of radius $R$ use Plancherel and $1/R$, and
+inside use pointwise convergence and domination by $C_D/|\xi|$.
+Since the projections are uniformly bounded for fixed $D$ and
+$\epsilon<1/2$, the cubic remainder in \eqref{col:compress}
+is $o_D(\epsilon)$. Division by $\epsilon$ proves the result.
+\end{proof}
+
+The order of limits in \eqref{col:pressure} matters. A growing
+side average alone gives no divergent lower bound for $\chi_D$.
