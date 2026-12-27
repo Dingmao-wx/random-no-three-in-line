@@ -711,3 +711,6 @@ name = "EntropyExchange"
 
 [[lean_lib]]
 name = "LogRefinement"
+
+[[lean_lib]]
+name = "PlantCentre"

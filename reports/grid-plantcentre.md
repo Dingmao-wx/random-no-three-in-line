@@ -24,3 +24,19 @@ The common shift can be taken to be a deterministic function C(X). At a determin
 ### Finite tests
 
 Run `python -B manuscripts/grid/check_plantcentre.py` with Python 3.11 or later. Score conversion and the two-observation identities use fractions. The logarithmic calculations and variance checks use 65-digit decimal arithmetic with absolute tolerance 1e−49. These tests cover finite inputs only. For background on the general variance inequality see [Tropp, Probability in High Dimensions](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf). No priority claim is made. The manuscript awaits independent review.
+
+### Lean coverage
+
+[Module](../lean/PlantCentre.lean) · [15 statements](plant-centre-statements.txt) · [Axiom audit](plant-centre-axioms.txt)
+
+* `deletion_variance` proves the product variance bound for an arbitrary real function on a finite independent Bernoulli cube. Its right side is (1−p) times the expected sum of squared changes from deleting present bits. The recursive proof splits off one bit and uses nonnegativity of variance for the difference of the two slices. The plant is held fixed.
+* `log_square` proves q log²(q) ≤ (1−q)² via a derivative bound, including zero with the Lean convention. `reverse_mean` and `reverse_second` establish the finite sums entering the reverse drift and its second moment before division by the rate.
+* `pair_difference` computes the second moment of the difference between independent copies. `same_plant` and `half_height` relate joint success to the second moment of conditional success and to its mean squared deviation from half. `score_transfer` checks the scalar rearrangement for the two scores.
+
+The reverse process limit, quantitative grid estimates, conditional normal approximation, selection of the plant-dependent centre and equivalence of the asymptotic criteria remain paper arguments. From `lean/` in a configured environment, run
+
+```sh
+lake build PlantCentre
+lake env lean --trust=0 CheckPlantCentre.lean
+lake env lean --trust=0 PrintPlantCentre.lean
+```
