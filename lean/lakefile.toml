@@ -696,3 +696,6 @@ name = "WitnessPacking"
 
 [[lean_lib]]
 name = "TransversalRows"
+
+[[lean_lib]]
+name = "IntersectionEntropy"

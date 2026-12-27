@@ -44,3 +44,15 @@ The Bayesian overlap method has prior uses in [Mossel, Niles-Weed, Sun and Zadik
 `planted_comparison` proves both finite ratio inequalities multiplied by the total mass. Its input consists of an edge-event incidence relation, finite outcome weights, the four-term joint inclusion inequality, and a feasible positive score with nonnegative prices and complementary slackness. In the paper `g i j` is the intersection, `covered i s` means that the edge contains the subset, and `present i w` means that the sample contains the edge. `reverse_from_prices` needs no four-term inclusion assumption. The file does not formalize existence of the optimizer, the higher moment induction, or the grid application.
 
 With the repository's pinned toolchain run `lake build WitnessPacking` inside `lean/`, followed by `lake env lean --trust=0 CheckWitnessPacking.lean` and `lake env lean --trust=0 PrintWitnessPacking.lean`. The recorded results are from Lean 4.19.0 with cached Mathlib, using two output directories and trust level zero on the second pass.
+
+### Lean verification of finite steps in Section 4
+
+[IntersectionEntropy.lean](../lean/IntersectionEntropy.lean) · [Nine statements](intersection-entropy-statements.txt) · [Axiom lists](intersection-entropy-axioms.txt)
+
+* `coded_row`, `tree_bound` and `reference_mass` verify the mass bound for (4.4) after integrating out the sample. The state may hold a full ordered history, so the conditional code may depend on every previous edge. The capacity inequality is multiplicative and covers zero-probability unions.
+* `reference_kl` and `code_cost` compare the actual path law with the reference, allowing zero masses away from the actual support. `interpolate` verifies the cancellation of the conditional divergence at noninteger orders in (4.2).
+* `pair_mass`, `pair_reference` and `pair_entropy` give the order-one calculation on samples and two edge indices. Use the normalized inclusion density f, posterior d and score ratio L = Z/D. The hypothesis d(w,j)L(w,j) = z(j)f(j,w) is needed only when a first draw has positive mass. Choose b(i,j) to be the conditional probability of the observed intersection given the first edge. Then the right side is the conditional entropy in Theorem 4.1.
+
+The formalization does not derive the posterior formulas from the optimizer, identify the arbitrary-depth path divergence with the terms of (4.3), or formalize the variational argument, sharpness limit or grid asymptotics. The earlier module's header refers to the original section numbering. Its grid lemma now appears in Section 6.
+
+From `lean/` use `lake build IntersectionEntropy`, then `lake env lean --trust=0 CheckIntersectionEntropy.lean` and `lake env lean --trust=0 PrintIntersectionEntropy.lean`. Two Lean 4.19.0 builds with cached dependencies used separate output directories and trust level zero for the module and both inspection files.

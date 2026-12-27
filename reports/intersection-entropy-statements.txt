@@ -1,0 +1,42 @@
+IntersectionEntropy.coded_row.{u_1, u_2} {E : Type u_1} {S : Type u_2} [Fintype E] [Fintype S] [DecidableEq S]
+  (g : E → S) (cap h : S → ℝ) (z inc next : E → ℝ) (m : ℝ) (hm : 0 ≤ m) (hz : ∀ (i : E), 0 ≤ z i)
+  (hi : ∀ (i : E), 0 < inc i) (hc : ∀ (i : E), 0 < cap (g i)) (hh : ∀ (s : S), 0 ≤ h s) (hs : ∑ s, h s ≤ 1)
+  (hsub : ∀ (i : E), next i * cap (g i) ≤ m * inc i)
+  (hpack : ∀ s ∈ Finset.image g Finset.univ, ∑ i ∈ {i | g i = s}, z i ≤ cap s) :
+  ∑ i, h (g i) * (z i / inc i) * next i ≤ m
+IntersectionEntropy.tree_bound.{u_1, u_3} {E : Type u_1} {U : Type u_3} [Fintype E] (step : U → E → U) (a : U → E → ℝ)
+  (mass : U → ℝ) (ha : ∀ (u : U) (i : E), 0 ≤ a u i) (h : ∀ (u : U), ∑ i, a u i * mass (step u i) ≤ mass u) (n : ℕ)
+  (u : U) : IntersectionEntropy.tree step a mass n u ≤ mass u
+IntersectionEntropy.reference_mass.{u_1, u_2, u_3} {E : Type u_1} {S : Type u_2} {U : Type u_3} [Fintype E] [Fintype S]
+  [DecidableEq S] (start : E → U) (step : U → E → U) (mass : U → ℝ) (g : U → E → S) (cap : S → ℝ) (h : U → S → ℝ)
+  (t z inc : E → ℝ) (hm : ∀ (u : U), 0 ≤ mass u) (hz : ∀ (i : E), 0 ≤ z i) (hi : ∀ (i : E), 0 < inc i)
+  (ht : ∀ (i : E), 0 ≤ t i) (hts : ∑ i, t i = 1) (hstart : ∀ (i : E), mass (start i) = inc i)
+  (hc : ∀ (u : U) (i : E), 0 < cap (g u i)) (hh : ∀ (u : U) (s : S), 0 ≤ h u s) (hs : ∀ (u : U), ∑ s, h u s ≤ 1)
+  (hsub : ∀ (u : U) (i : E), mass (step u i) * cap (g u i) ≤ mass u * inc i)
+  (hpack : ∀ (u : U), ∀ s ∈ Finset.image (g u) Finset.univ, ∑ i ∈ {i | g u i = s}, z i ≤ cap s) (n : ℕ) :
+  ∑ i, t i / inc i * IntersectionEntropy.tree step (fun u j => h u (g u j) * (z j / inc j)) mass n (start i) ≤ 1
+IntersectionEntropy.reference_kl.{u_1} {E : Type u_1} [Fintype E] (p r : E → ℝ) (hp : ∀ (i : E), 0 ≤ p i)
+  (hr : ∀ (i : E), 0 ≤ r i) (hp1 : ∑ i, p i = 1) (hr1 : ∑ i, r i ≤ 1) (hs : ∀ (i : E), 0 < p i → 0 < r i) :
+  0 ≤ ∑ i, p i * Real.log (p i / r i)
+IntersectionEntropy.code_cost.{u_1} {E : Type u_1} [Fintype E] (p w b : E → ℝ) (hp : ∀ (i : E), 0 ≤ p i)
+  (hw : ∀ (i : E), 0 ≤ w i) (hb : ∀ (i : E), 0 ≤ b i) (hp1 : ∑ i, p i = 1) (hr1 : ∑ i, w i * b i ≤ 1)
+  (hs : ∀ (i : E), 0 < p i → 0 < w i ∧ 0 < b i) : ∑ i, p i * Real.log (w i / p i) ≤ ∑ i, p i * -Real.log (b i)
+IntersectionEntropy.interpolate (D J C A B η : ℝ) (u : ℕ) (hη : 0 ≤ η) (hη' : η ≤ 1)
+  (h₀ : ↑u * (D - J) ≤ (↑u + 1) * C + A) (h₁ : (↑u + 1) * (D - J) ≤ (↑u + 2) * C + (A + B)) :
+  (↑u + η) * (D - J) - (↑u + η + 1) * C ≤ A + η * B
+IntersectionEntropy.pair_mass.{u_1, u_4} {E : Type u_1} [Fintype E] {Ω : Type u_4} [Fintype Ω] (p : Ω → ℝ) (t : E → ℝ)
+  (f : E → Ω → ℝ) (d : Ω → E → ℝ) (ht : ∑ i, t i = 1) (hf : ∀ (i : E), ∑ w, p w * f i w = 1)
+  (hd : ∀ (w : Ω), ∑ j, d w j = 1) : ∑ i, ∑ j, ∑ w, IntersectionEntropy.pair p t f d i j w = 1
+IntersectionEntropy.pair_reference.{u_1, u_2, u_4} {E : Type u_1} {S : Type u_2} [Fintype E] [Fintype S] [DecidableEq S]
+  {Ω : Type u_4} [Fintype Ω] (p : Ω → ℝ) (t z : E → ℝ) (f : E → Ω → ℝ) (d L : Ω → E → ℝ) (g : E → E → S) (cap : S → ℝ)
+  (h : E → S → ℝ) (ht : ∀ (i : E), 0 ≤ t i) (hts : ∑ i, t i = 1) (hz : ∀ (j : E), 0 ≤ z j)
+  (hc : ∀ (i j : E), 0 < cap (g i j)) (hh : ∀ (i : E) (s : S), 0 ≤ h i s) (hs : ∀ (i : E), ∑ s, h i s ≤ 1)
+  (hk : ∀ (i j : E), (∑ w, p w * f i w * f j w) * cap (g i j) ≤ 1)
+  (hpack : ∀ (i : E), ∀ s ∈ Finset.image (g i) Finset.univ, ∑ j ∈ {j | g i j = s}, z j ≤ cap s)
+  (hr : ∀ (i j : E) (w : Ω), t i * (p w * f i w) ≠ 0 → d w j * L w j = z j * f j w) :
+  ∑ i, ∑ j, ∑ w, IntersectionEntropy.pair p t f d i j w * L w j * h i (g i j) ≤ 1
+IntersectionEntropy.pair_entropy.{u_1, u_4} {E : Type u_1} [Fintype E] {Ω : Type u_4} [Fintype Ω] (a : E → E → Ω → ℝ)
+  (L : Ω → E → ℝ) (b : E → E → ℝ) (ha : ∀ (i j : E) (w : Ω), 0 ≤ a i j w) (hl : ∀ (w : Ω) (j : E), 0 ≤ L w j)
+  (hb : ∀ (i j : E), 0 ≤ b i j) (hs : ∀ (i j : E) (w : Ω), 0 < a i j w → 0 < L w j ∧ 0 < b i j)
+  (ha1 : ∑ i, ∑ j, ∑ w, a i j w = 1) (hm : ∑ i, ∑ j, ∑ w, a i j w * L w j * b i j ≤ 1) :
+  ∑ i, ∑ j, ∑ w, a i j w * Real.log (L w j) ≤ ∑ i, ∑ j, ∑ w, a i j w * -Real.log (b i j)
