@@ -1,0 +1,54 @@
+WitnessPacking.row_bound.{u_1, u_3} {E : Type u_1} {S : Type u_3} [Fintype E] [DecidableEq S] (g : E → S) (cap : S → ℝ)
+  (z k : E → ℝ) (hz : ∀ (j : E), 0 ≤ z j) (hc : ∀ (j : E), 0 < cap (g j)) (hk : ∀ (j : E), k j ≤ 1 / cap (g j))
+  (hpack : ∀ s ∈ Finset.image g Finset.univ, ∑ j ∈ {j | g j = s}, z j ≤ cap s) :
+  ∑ j, z j * k j ≤ ↑(Finset.image g Finset.univ).card
+WitnessPacking.conditional_bound.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} {S : Type u_3} [Fintype E] [Fintype Ω]
+  [DecidableEq S] (p : Ω → ℝ) (f : E → Ω → ℝ) (i : E) (g : E → S) (cap : S → ℝ) (z : E → ℝ) (hz : ∀ (j : E), 0 ≤ z j)
+  (hc : ∀ (j : E), 0 < cap (g j)) (hk : ∀ (j : E), ∑ w, p w * f i w * f j w ≤ 1 / cap (g j))
+  (hpack : ∀ s ∈ Finset.image g Finset.univ, ∑ j ∈ {j | g j = s}, z j ≤ cap s) :
+  ∑ w, p w * f i w * WitnessPacking.count z f w ≤ ↑(Finset.image g Finset.univ).card
+WitnessPacking.forward_ratio.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Fintype E] [Fintype Ω] (p : Ω → ℝ) (a D : E → ℝ)
+  (f : E → Ω → ℝ) (B : ℝ) (ha : ∀ (i : E), 0 ≤ a i)
+  (hrow : ∀ (i : E), ∑ w, p w * f i w * WitnessPacking.count (fun j => a j / D j) f w ≤ B) :
+  ∑ w, ∑ i, p w * (a i * f i w) * (WitnessPacking.count a f w / D i) ≤ B * ∑ i, a i
+WitnessPacking.reverse_ratio.{u_1, u_2} {E : Type u_1} {Ω : Type u_2} [Fintype E] [Fintype Ω] (p : Ω → ℝ) (a D : E → ℝ)
+  (f : E → Ω → ℝ) (V : Ω → ℝ) (hp : ∀ (w : Ω), 0 ≤ p w) (ha : ∀ (i : E), 0 ≤ a i) (hf : ∀ (i : E) (w : Ω), 0 ≤ f i w)
+  (hv : ∀ (w : Ω), 0 ≤ V w) (hdom : ∀ (i : E) (w : Ω), 0 < f i w → D i ≤ V w) :
+  ∑ w, ∑ i, p w * (a i * f i w) * (D i / WitnessPacking.count a f w) ≤ ∑ w, p w * V w
+WitnessPacking.price_dominates.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} {S : Type u_3} [Fintype S]
+  (covered : E → S → Prop) [(i : E) → DecidablePred (covered i)] (event : Ω → S → Prop)
+  [(w : Ω) → DecidablePred (event w)] (y : S → ℝ) (hy : ∀ (s : S), 0 ≤ y s) (i : E) (w : Ω)
+  (h : ∀ (s : S), covered i s → event w s) : (∑ s, if covered i s then y s else 0) ≤ ∑ s, if event w s then y s else 0
+WitnessPacking.price_mean.{u_1, u_3} {E : Type u_1} {S : Type u_3} [Fintype E] [Fintype S] (covered : E → S → Prop)
+  [(i : E) → DecidablePred (covered i)] (y cap : S → ℝ) (a z : E → ℝ) (hy : ∀ (s : S), 0 ≤ y s)
+  (hcost : ∀ (i : E), (z i * ∑ s, if covered i s then y s else 0) = a i)
+  (htight : ∀ (s : S), 0 < y s → (∑ i, if covered i s then z i else 0) = cap s) : ∑ s, y s * cap s = ∑ i, a i
+WitnessPacking.reverse_from_prices.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} {S : Type u_3} [Fintype E] [Fintype Ω]
+  [Fintype S] (covered : E → S → Prop) [(i : E) → DecidablePred (covered i)] (event : Ω → S → Prop)
+  [(w : Ω) → DecidablePred (event w)] (p : Ω → ℝ) (a z D : E → ℝ) (f : E → Ω → ℝ) (y : S → ℝ) (hp : ∀ (w : Ω), 0 ≤ p w)
+  (ha : ∀ (i : E), 0 ≤ a i) (hf : ∀ (i : E) (w : Ω), 0 ≤ f i w) (hy : ∀ (s : S), 0 ≤ y s)
+  (hscore : ∀ (i : E), D i = ∑ s, if covered i s then y s else 0) (hcost : ∀ (i : E), z i * D i = a i)
+  (hcov : ∀ (i : E) (w : Ω), 0 < f i w → ∀ (s : S), covered i s → event w s)
+  (htight : ∀ (s : S), 0 < y s → (∑ i, if covered i s then z i else 0) = ∑ w, if event w s then p w else 0) :
+  ∑ w, ∑ i, p w * (a i * f i w) * (D i / WitnessPacking.count a f w) ≤ ∑ i, a i
+WitnessPacking.kernel_pair.{u_2} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (A B : Ω → Prop) [DecidablePred A]
+  [DecidablePred B] {b c t : ℝ} (hb : 0 < b) (hc : 0 < c) (ht : 0 < t)
+  (h : (∑ w, if A w ∧ B w then p w else 0) * t ≤ b * c) :
+  (∑ w, (p w * if A w then 1 / b else 0) * if B w then 1 / c else 0) ≤ 1 / t
+WitnessPacking.planted_comparison.{u_1, u_2, u_3} {E : Type u_1} {Ω : Type u_2} {S : Type u_3} [Fintype E] [Fintype Ω]
+  [Fintype S] [DecidableEq S] (covered : E → S → Prop) [(i : E) → DecidablePred (covered i)] (event : Ω → S → Prop)
+  [(w : Ω) → DecidablePred (event w)] (present : E → Ω → Prop) [(i : E) → DecidablePred (present i)] (g : E → E → S)
+  (p : Ω → ℝ) (a D : E → ℝ) (y : S → ℝ) (B : ℝ) (hp : ∀ (w : Ω), 0 ≤ p w) (ha : ∀ (i : E), 0 ≤ a i)
+  (hd : ∀ (i : E), 0 < D i) (hy : ∀ (s : S), 0 ≤ y s) (hscore : ∀ (i : E), D i = ∑ s, if covered i s then y s else 0)
+  (hcov : ∀ (i : E) (w : Ω), present i w → ∀ (s : S), covered i s → event w s) (hmeet : ∀ (i j : E), covered j (g i j))
+  (hB : ∀ (i : E), ↑(Finset.image (g i) Finset.univ).card ≤ B) (hm : ∀ (i : E), 0 < ∑ w, if present i w then p w else 0)
+  (hc : ∀ (s : S), 0 < ∑ w, if event w s then p w else 0)
+  (hsub :
+    ∀ (i j : E),
+      ((∑ w, if present i w ∧ present j w then p w else 0) * ∑ w, if event w (g i j) then p w else 0) ≤
+        (∑ w, if present i w then p w else 0) * ∑ w, if present j w then p w else 0)
+  (hpack : ∀ (s : S), (∑ i, if covered i s then a i / D i else 0) ≤ ∑ w, if event w s then p w else 0)
+  (htight : ∀ (s : S), 0 < y s → (∑ i, if covered i s then a i / D i else 0) = ∑ w, if event w s then p w else 0) :
+  let f := fun i w => if present i w then 1 / ∑ v, if present i v then p v else 0 else 0;
+  ∑ w, ∑ i, p w * (a i * f i w) * (WitnessPacking.count a f w / D i) ≤ B * ∑ i, a i ∧
+    ∑ w, ∑ i, p w * (a i * f i w) * (D i / WitnessPacking.count a f w) ≤ ∑ i, a i

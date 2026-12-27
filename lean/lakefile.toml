@@ -690,3 +690,6 @@ name = "Mixture"
 
 [[lean_lib]]
 name = "SpatialRates"
+
+[[lean_lib]]
+name = "WitnessPacking"
