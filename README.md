@@ -4,6 +4,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Verified result.** The [uniform Bernoulli isolation mean](reports/grid-mean.md) now has a Lean proof from the finite sample space, including the leading constant and a bound on the mass outside the boundary layer. See the [printed statements](reports/grid-mean-statement.txt) for the critical mean and extinction results as well.
 
+**The shape of the boundary law.** The [focused draft](manuscripts/edge-law/edge-law.pdf) computes the jumps of the logarithmic slope at reduced fractions, gives a Diophantine bound on every interior local maximum and expands the spatial intensity to arbitrary fixed order. The [guide](reports/edge-law.md) records the overlap with the longer paper and which parts of the jump calculation and peak inequality are checked in [Lean](lean/EdgeJump.lean).
+
 **Dependence and concentration.** A [finite comparison for arbitrary hypergraphs](reports/hypergraph-comparison.md) leads to [joint isolation bounds and a uniform variance theorem](reports/regional-variance.md) for any deterministic region of the square grid.
 
 **Critical Poisson law.** The [Lean proof](reports/poisson.md) gives total variation convergence for the Bernoulli isolate count throughout the critical window. It also gives a uniform approximation by a Poisson law with the actual regional mean whenever that mean stays bounded.
@@ -49,6 +51,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
+| [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 10 | [Source](manuscripts/edge-law/) |
 | [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 31 | [Source](manuscripts/clocks/) |
 | [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |

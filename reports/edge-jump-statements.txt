@@ -1,0 +1,47 @@
+def Conditioning.EdgeJump.arith : ℕ → ℕ → ℕ → ℝ :=
+fun a b k => if a ∣ b * k then ↑a / ↑b / ↑k ^ 2 else 0
+def Conditioning.EdgeJump.loss : ℝ → ℕ → ℕ → ℝ :=
+fun c a b => c * ((c / ↑b) ^ 2 / (1 + c / ↑b)) / ↑a
+def Conditioning.EdgeJump.ray : ℝ → ℕ → ℕ → ℕ × ℕ → ℝ :=
+fun c a b v => if v.2.Coprime v.1 ∧ b * v.2 = a * v.1 then loss c v.2 v.1 else 0
+def Conditioning.EdgeJump.jump : ℝ → ℕ → ℕ → ℝ :=
+fun c a d =>
+  c ^ 2 * (6 / Real.pi ^ 2) * (∑' (k : ℕ), arith a (a + d) k + ∑' (k : ℕ), arith d (a + d) k) -
+    (∑' (v : ℕ × ℕ), ray c a (a + d) v + ∑' (v : ℕ × ℕ), ray c d (a + d) v)
+def Conditioning.EdgeJump.controlled.{u_1} : {ι : Type u_1} → (ℝ → ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} f g =>
+  (∀ (i : ι), Filter.Tendsto (fun t => f t i) (nhdsWithin 0 (Set.Ioi 0)) (nhds (g i))) ∧
+    ∃ bound, Summable bound ∧ ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ (i : ι), ‖f t i‖ ≤ bound i
+def Conditioning.EdgeJump.aggregate : ℝ →
+  (ℝ → ℕ → ℝ) → (ℝ → ℕ → ℝ) → (ℝ → ℕ × ℕ → ℝ) → (ℝ → ℕ × ℕ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun c A B R S smooth t =>
+  smooth t +
+    (c ^ 2 * (6 / Real.pi ^ 2) * (∑' (k : ℕ), A t k + ∑' (k : ℕ), B t k) -
+      (∑' (v : ℕ × ℕ), R t v + ∑' (v : ℕ × ℕ), S t v))
+Conditioning.EdgeJump.floor_series (a b : ℕ) (ha : 0 < a) (h : a.Coprime b) :
+  HasSum (arith a b) (↑a / ↑b / ↑a ^ 2 * (Real.pi ^ 2 / 6))
+Conditioning.EdgeJump.ray_series (c : ℝ) (a b : ℕ) (hb : 0 < b) (h : a.Coprime b) : HasSum (ray c a b) (loss c a b)
+Conditioning.EdgeJump.rational_jump {a d : ℕ} {c : ℝ} (ha : 0 < a) (hd : 0 < d) (hc : 0 < c) (h : a.Coprime (a + d))
+  (g : d.Coprime (a + d)) : jump c a d = c ^ 2 * (↑a + ↑d) / ((↑a + ↑d + c) * ↑a * ↑d)
+Conditioning.EdgeJump.positive_jump {a d : ℕ} {c : ℝ} (ha : 0 < a) (hd : 0 < d) (hc : 0 < c) (h : a.Coprime (a + d))
+  (g : d.Coprime (a + d)) : 0 < jump c a d
+Conditioning.EdgeJump.sum_limit.{u_1} {ι : Type u_1} {f : ℝ → ι → ℝ} {g : ι → ℝ} (h : controlled f g) :
+  Filter.Tendsto (fun t => ∑' (i : ι), f t i) (nhdsWithin 0 (Set.Ioi 0)) (nhds (∑' (i : ι), g i))
+Conditioning.EdgeJump.aggregate_limit {a d : ℕ} {c : ℝ} (ha : 0 < a) (hd : 0 < d) (hc : 0 < c) (h : a.Coprime (a + d))
+  (g : d.Coprime (a + d)) {A B : ℝ → ℕ → ℝ} {R S : ℝ → ℕ × ℕ → ℝ} {smooth : ℝ → ℝ} (hA : controlled A (arith a (a + d)))
+  (hB : controlled B (arith d (a + d))) (hR : controlled R (ray c a (a + d))) (hS : controlled S (ray c d (a + d)))
+  (h0 : Filter.Tendsto smooth (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) :
+  Filter.Tendsto (aggregate c A B R S smooth) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (c ^ 2 * (↑a + ↑d) / ((↑a + ↑d + c) * ↑a * ↑d)))
+Conditioning.EdgeJump.no_common_slope {f : ℝ → ℝ} {y J : ℝ} (hj : 0 < J)
+  (hlim : Filter.Tendsto (fun t => (f (y + t) - f y) / t - (f y - f (y - t)) / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds J)) :
+  ¬∃ m,
+      Filter.Tendsto (fun t => (f (y + t) - f y) / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds m) ∧
+        Filter.Tendsto (fun t => (f y - f (y - t)) / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds m)
+Conditioning.EdgeJump.peak_avoidance (U V : ℝ → ℝ) (x r H K B : ℝ) (hne : r ≠ x) (hB : 0 ≤ B)
+  (hp : ∀ (y : ℝ), |y - x| ≤ 2 * |r - x| → U y ≤ U x)
+  (ht : ∀ (y : ℝ), |y - x| ≤ 2 * |r - x| → |U y - V y - (U x - V x)| ≤ B * |y - x|)
+  (hm :
+    let g := fun y => V y + K * y ^ 2 / 2 - H * max (y - r) 0;
+    2 * g x ≤ g (x + 2 * |r - x|) + g (x - 2 * |r - x|)) :
+  H ≤ 4 * K * |r - x| + 4 * B

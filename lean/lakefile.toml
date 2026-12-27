@@ -678,3 +678,6 @@ name = "ProductReveal"
 
 [[lean_lib]]
 name = "SimultaneousLoss"
+
+[[lean_lib]]
+name = "EdgeJump"

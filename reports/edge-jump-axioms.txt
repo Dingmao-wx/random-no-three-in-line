@@ -1,0 +1,8 @@
+'Conditioning.EdgeJump.floor_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.ray_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.rational_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.positive_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.sum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.aggregate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.no_common_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.EdgeJump.peak_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+# Derivative jumps in the boundary law for isolated lattice points
+
+[10-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+
+### Scope and relationship to other drafts
+
+In the model of this note a point must be sampled and lie in no sampled collinear triple to be counted. The law concerns locations of these points, with no optimization or conditioning on the maximum. In particular the peaks describe a limiting density, not exact maximizers on a finite board.
+
+The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf) already contains the leading weight, its constant, the Poisson limit and the leading last-rank distribution. Its Sections 2 and 3 are the source of the square-grid calculations. The [convex-domain draft](../manuscripts/convex/convex.pdf) gives an angular third-derivative argument for the disk. The [prediction paper](../manuscripts/clocks/clocks.pdf) studies entire paths conditional on an observed prefix. None of those later conclusions is used in the proofs here. The new focused edition and the overlapping sections of the longer paper should be disclosed together in a publication plan.
+
+### Proof map
+
+| Claim | Argument | Points to check independently |
+| --- | --- | --- |
+| 1.1, pp. 3–4 | The slope of the log weight jumps at every reduced rational. | Integrating the floor functions with a common lower cutoff leaves an entropy term. Canceling separate divergent harmonic sums loses it. The two reflected terms at the midpoint must both be included. |
+| 1.2, p. 5 | Every interior local maximum has irrationality exponent two. | Truncate both series at the same height. The jumps must stay nonnegative, the negative curvature is bounded by a logarithm, and the discarded derivative is uniformly small on compact interior intervals. |
+| 1.3, pp. 5–7 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
+| 1.4, pp. 7–9 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
+
+The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
+
+### Formalization and finite checks
+
+The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate the divisor and primitive-ray series, combine them into the positive jump formula, and establish a dominated limit argument for prescribed termwise limits. Here the fraction is written $a/(a+d)$ so that $d=b-a$. The functions called `arith` and `ray` are the magnitudes of the downward contributions before their signs and prefactors in $\log H_c$ are inserted. The `peak_avoidance` lemma gives the finite inequality at a maximum from the midpoint convexity and Lipschitz hypotheses used on page 5. See the [statements](edge-jump-statements.txt) and [axioms](edge-jump-axioms.txt).
+
+The termwise analytic limits of the actual weight, the derivative majorants, the regularity estimates for the truncated weight, the asymptotic intensity expansion and the process results remain paper proofs. The two Lean 4.19.0 compilations used separate output directories and the same cached Mathlib revision. The trust-zero outputs matched.
+
+From the repository root run the following commands in a checkout with the pinned Lean and Mathlib versions.
+
+```sh
+python -B manuscripts/edge-law/check_edge.py
+cd lean
+lake build EdgeJump
+lake env lean --trust=0 CheckEdgeJump.lean
+lake env lean --trust=0 PrintEdgeJump.lean
+```
+
+The [standard-library script](../manuscripts/edge-law/check_edge.py) checks all 66,064 subsets of grids with side 2, 3 or 4, plus 447 fraction and parameter combinations. It compares a direct floor integral with a separate integrated series at 21 points, and checks the sign of the centered interaction in six finite models. The [output](edge-law-check.txt) reports the numerical truncation discrepancy. These checks do not establish asymptotic claims.
+
+The figure source [plot_edge.py](../manuscripts/edge-law/plot_edge.py) uses NumPy, SciPy and Matplotlib and writes `profile.pdf` beside the script. The figure is illustrative. For each primitive direction the code counts capped and linear lengths separately, including slope ties on the appropriate side. The logarithmic weight is evaluated relative to the endpoint, so the unknown additive constant in a direct numerical evaluation of $D$ cancels. Compile `edge-law.tex` in that directory with pdfLaTeX and the supplied `profile.pdf`, repeating until references settle.
+
+### Literature and priority check
+
+The search on 27 December 2026 covered arXiv titles, abstracts and available full text, public web results and indexed rStation notes. Query families included *isolated collinear triples*, *random no-three-in-line grid*, *boundary layer*, *Davenport series*, *rational jumps* and *irrationality exponent at a local maximum*. These comparisons identify related mechanisms. They are not a certification of priority.
+
+- [Haukkanen and Merikoski](https://arxiv.org/abs/1108.1041) count lines and segments in rectangular grids. The local opposite-ray term here also keeps the position of the specified site.
+- [Ghosal](https://arxiv.org/abs/2605.07000) treats an extensible set by a random construction. The present law uses independent or uniform retention in one finite board. The [rStation random-support note](https://rstation.ai/problems/no_three_in_line/papers/4) instead relabels a bounded-degree support by row and column permutations.
+- [Penrose](https://arxiv.org/abs/1311.3897) treats isolated vertices for independent connection trials in a geometric graph. The present factorial moment argument uses intersections among the pencils of lines through designated anchors.
+- [Durand and Jaffard, Section 4](https://arxiv.org/pdf/1205.2343#page=7) develop the jump operator for Davenport series. Summing coefficients over multiples therefore has clear precedent. The specific candidate contribution here is the cancellation with the primitive chord terms, the bound on locations of peaks and the spatial correction in the grid model.
+
+No independent review or journal acceptance is recorded here. The publication date of any external version and its precise theorem scope must be assessed separately from repository timestamps.

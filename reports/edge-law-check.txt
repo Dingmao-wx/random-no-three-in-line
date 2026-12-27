@@ -1,0 +1,4 @@
+Exact subset probabilities and degree counts on sides 2, 3, 4: 66064 subsets
+Reduced fraction and density tests: 447
+21 floor-integral checks at cutoff 160, max difference 0.00291646
+Centered interaction verified on 6 finite product spaces
