@@ -61,6 +61,17 @@ print(critical_errors(1, 0))             # limiting affine example
 print(critical_errors(1, 1, t=0.5))      # half a hazard time, projective example
 ```
 
+### Rechecking the true schedule in Theorem 6.1
+
+Run `python -B manuscripts/linear-paths/check_true_order.py` to check the original vertex-order model. The [script](../manuscripts/linear-paths/check_true_order.py) takes all prefix sets and all ordered continuations for four small choices of system, prefix length and horizon. It recomputes threatened labels directly from their incident triples. The [output](true-order-check.txt) covers 36,240 continuations. This is distinct from the independent schedule calculation above.
+
+* At the start of a step an available old point has exactly $i-1$ partners that would kill it. An absent candidate has $i$. If the latter is known to arrive at a given later rank, the ordinary hazard before arrival is $i/(N-i-1)$. The code checks the entire single-label interval distribution with rational probabilities, including null outcomes. It also groups histories by exposed schedule and current set and tests uniformity over the remaining eligible sites.
+* A failed candidate can kill an old isolate even though a successful birth cannot. The finite models show 11,460 such failed arrivals, counted with multiplicity over continuations. In the proof the former are neglected only after an expectation estimate. For an old anchor and a scheduled arrival, the third point has to be fresh. The two fresh ranks give a cost $O(N^2p(H/N)^2w^2)=O(T^2/L)$ in the critical regime.
+* The common killer lists in Section 7 must exclude the initially available vacant labels on ordinary steps. The enumeration includes nonzero corrections. At the initial rank there is no deletion for a pair containing an old label because an old killer already has a completed link. For later ranks the proof counts new witnesses. In (27) the prefactor is $O(TL)$, so the total contribution is $O(T^3/L+T L^{-3/4}+TLw^2)$ for $T=30\log L$. In particular an unweighted relative error tending to zero would be insufficient.
+* On projecting the enlarged schedule law under the reference product, only successful births are observed. For a horizon $t$ the logarithmic factor from forbidden scheduled ranks is $\lambda(1-e^{-t})$. The hidden failures subtract $\lambda((1-e^{-t})-(1-e^{-2t})/2)$. The difference is precisely the visible Poisson contribution in Corollary 9.1. The finite conditional avoidance identity is checked separately by `check_profile.py`.
+
+These are internal checks. The uniform error after conditioning, the transfer of moments and the limiting optimality argument still require independent review.
+
 ### What to inspect in the proof
 
 * Section 6 detaches late births. The same label can contribute to both sides of this comparison, so the proof treats that diagonal separately.

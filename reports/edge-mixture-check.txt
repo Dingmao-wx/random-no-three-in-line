@@ -1,0 +1,6 @@
+Uniform binary example: C1=1/8, C2=0
+N   height   marginal product    C1         C2
+16    256       0.309456       0.267590   0.218991
+32    512       0.307693       0.266932   0.214850
+64   1024       0.307743       0.266738   0.213407
+Finite LP checks passed. Rows are numerical approximations.

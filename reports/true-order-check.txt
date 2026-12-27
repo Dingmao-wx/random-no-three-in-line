@@ -1,0 +1,9 @@
+N= 7 m=2 H=2 prefixes=21 orders=420 pools=168 scheduled=672 births=504 failures=168
+   common lists=504 eligible corrections=168 failed arrivals killing old isolates=168
+N= 9 m=3 H=2 prefixes=84 orders=2520 pools=720 scheduled=2880 births=2016 failures=864
+   common lists=9072 eligible corrections=1296 failed arrivals killing old isolates=648
+N= 9 m=2 H=3 prefixes=36 orders=7560 pools=3240 scheduled=19440 births=12528 failures=6912
+   common lists=15552 eligible corrections=6912 failed arrivals killing old isolates=5184
+N=13 m=3 H=2 prefixes=286 orders=25740 pools=4680 scheduled=37440 births=31200 failures=6240
+   common lists=70200 eligible corrections=14040 failed arrivals killing old isolates=5460
+True-order checks passed. All counts include multiplicity over ordered continuations.

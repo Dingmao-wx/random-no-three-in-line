@@ -1,0 +1,3 @@
+'Conditioning.Mixture.missing_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Mixture.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Mixture.interaction' depends on axioms: [propext, Classical.choice, Quot.sound]

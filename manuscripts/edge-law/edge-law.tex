@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each site uniformly in its cell. At the same order we quantify the dependence between depth and position along the edge, and the correction to the law of the last occurrence.
+Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. For one product the true marginals are strictly suboptimal.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -121,6 +121,29 @@ Both leading coefficients are strictly positive. In a uniform ordering let $J_n$
 The precise choice of scale matters. With $F_0=L\ell$ in the leading count formula the ratio of the actual mean to $K(c)n^{1-\lambda}/F_0$ is
 $1-(\log\ell)/\ell+O(1/\ell)$ by \eqref{scale} and Theorem~\ref{mean}. Even after correcting this choice, \eqref{dep} rules out an $o(1/W)$ approximation by \emph{any} product of a depth and a tangential law. Indeed the distance of any such product from $Q_n$ is at least a third of the left side, by projection and the triangle inequality.
 
+How well can we approximate the location law if a hidden label with $k$ possible values makes the coordinates independent? Let $\mathcal M_k$ be the mixtures of at most $k$ product probability laws on the two coordinates. Each law and mixing probability may vary with the board and the sampling model. Put $Z=-\psi(Y)$ and denote the leading product law of $(T,Y)$ by $\gamma$. For integrable functions $u_j,v_j$ of one variable write
+\[
+ \mathcal S_k=\left\{\sum_{j=0}^{k-1}
+    \big[u_j(T)Z^j+T^jv_j(Y)\big]\right\}.
+\]
+\begin{theorem}[Optimal mixtures]\label{mixtures}
+In either sampling model, uniformly for bounded $v$, for every fixed $k\ge1$,
+\begin{align}
+ \inf_{R\in\mathcal M_k}\TV(Q_n,R)
+ &=\frac{C_k+o(1)}{W^k},\label{mixrate}\\
+ C_k&=\frac12\inf_{\substack{S\in\mathcal S_k\\ \E S=\E G_k}}
+      \E|G_k-S|,\qquad G_k=\frac{T^k Z^k}{k!}.\label{mixconstant}
+\end{align}
+Here expectations are under $\gamma$ and $0<C_k<\infty$. In particular
+\[
+ \frac16\E|T-1|\,\E|Z-\E Z|\le C_1
+ <\frac12\E|T-1|\,\E|Z-\E Z|.
+\]
+Thus using the true marginals is strictly suboptimal for a single product, even at first order.
+\end{theorem}
+
+The upper bound uses nonnegative mixtures, and the lower bound allows component laws singular with respect to the leading law. Section~\ref{ranksec} gives a general approximation result underlying the formula.
+
 \paragraph{Context and overlap.}
 Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
 
@@ -129,7 +152,7 @@ This is a focused revision of the square boundary calculation in Sections 2--3 o
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{profile.pdf}
-\caption{The weight $H_{c_*}(y)/H_{c_*}(0)$ and the right derivative of $\log H_{c_*}$, with the midpoint jump highlighted. The plot uses 1,201 positions. Endpoint derivatives are omitted and the vertical slope range is clipped. The series and heights are truncated at 1,400.}
+\caption{The weight $H_{c_*}(y)/H_{c_*}(0)$ and the right derivative of $\log H_{c_*}$, with the midpoint jump highlighted. The plot uses 1,201 positions. Endpoint derivatives are omitted and the vertical slope range is clipped. Both truncations are at 1,400. The numerical plotting code was developed with OpenAI Codex.}
 \end{figure}
 
 \section{The edge weight and its derivatives}
@@ -162,7 +185,7 @@ so $\int_0^1 C_y(s)\,ds=y\log y+(1-y)\log(1-y)$, with $0\log0=0$.
 For this integral cut off at $\epsilon>0$ and use
 $\int_\epsilon^1\lfloor u/s\rfloor ds=
  u\sum_{k\le u/\epsilon}1/k-\epsilon\lfloor u/\epsilon\rfloor$ for $0\le u\le1$.
-The remaining integral against $R(s)$ gives the series by integrating each floor as a sum of indicators. Each of these series is absolutely convergent. Dropping $E(y)$ by canceling harmonic sums term by term would give the wrong endpoint behaviour.
+The remaining integral against $R(s)$ gives the series by integrating each floor as a sum of indicators. Each of these series is absolutely convergent. Dropping $E(y)$ by cancelling harmonic sums term by term would give the wrong endpoint behaviour.
 
 The $k$th bracket has Lipschitz constant at most $2/k^2$. Its one-sided derivatives therefore sum to those of the series by dominated convergence. For $y=a/b$ in lowest terms, the derivative of $B(y/k)$ has a downward jump of size $y/k^2$ precisely when $a$ divides $k$. Reflection gives the analogous downward jump $(1-y)/k^2$ when $b-a$ divides $k$. Since $A\sum k^{-2}=1$, the jump of $D'$ is
 \[
@@ -232,7 +255,7 @@ Write $\alpha=a/n$, $y=b/n$ and assume $\alpha\le L^{-4/5}$. Uniformly in this s
  (D_x-B_x)/n^2&=AL+D(y)+O(L^{-1/5}),\label{sameerr}\\
  \log w_x+p^2D_x&=\sum_v g(c\lambda_v(y))+O(L^{-1/5}).\label{rayerr}
 \end{align}
-For \eqref{sameerr}, subtract $n^2/d^2$ in \eqref{same}. Its sum gives $AL+C_\varphi-1+O(L/n)$ after normalization. For $s=d/n<\epsilon=L^{-1/5}$ the remaining normalized sum is $O(\epsilon)$, as is the small-$s$ integral in \eqref{ddef}. For $s\ge\epsilon$, the remaining integrand against the totient measure $n^{-2}\sum_d\varphi(d)\delta_{d/n}$ is
+For \eqref{sameerr}, subtract $n^2/d^2$ in \eqref{same}. Its sum gives $AL+C_\varphi-1+O(L/n)$ after normalisation. For $s=d/n<\epsilon=L^{-1/5}$ the remaining normalised sum is $O(\epsilon)$, as is the small-$s$ integral in \eqref{ddef}. For $s\ge\epsilon$, the remaining integrand against the totient measure $n^{-2}\sum_d\varphi(d)\delta_{d/n}$ is
 \[
  (1+\lfloor\alpha/s\rfloor+\lfloor(1-1/n-\alpha)/s\rfloor)
  (1+\lfloor y/s\rfloor+\lfloor(1-1/n-y)/s\rfloor)-1-s^{-2}.
@@ -253,9 +276,9 @@ The vertical line gives $y(1-y)+O(1/n)$ and the horizontal line contributes $O(\
  \lfloor\min(a/u,b/h)\rfloor\,
  \lfloor\min((n-1-a)/u,(n-1-b)/h)\rfloor .
 \]
-Restrict to $u\le a,h\le n$ and replace floors by real values and $n-1$ by $n$. This costs $O(\alpha\log(e/\alpha))$ after normalization by summing $O(n/\max(u,h))$ before division. The terms $h>n$ of the resulting homogeneous sum cost $O(\alpha)$ since each normalized term is at most $1/h^2$.
+Restrict to $u\le a,h\le n$ and replace floors by real values and $n-1$ by $n$. This costs $O(\alpha\log(e/\alpha))$ after normalisation by summing $O(n/\max(u,h))$ before division. The terms $h>n$ of the resulting homogeneous sum cost $O(\alpha)$ since each normalised term is at most $1/h^2$.
 
-Put $J(z)=\min(\alpha,y/z)\min(1-\alpha,(1-y)/z)$ for $z>0$. The normalized contribution is now
+Put $J(z)=\min(\alpha,y/z)\min(1-\alpha,(1-y)/z)$ for $z>0$. The normalised contribution is now
 $\sum_{u\le a}u^{-2}\sum_{h\ge1,\ (h,u)=1}J(h/u)$.
 By monotonicity and M\"obius inversion the inner sum differs from $\varphi(u)\int_0^\infty J(z)\,dz$ by $O(\alpha\tau(u))$. This follows by using mesh $d/u$ for each divisor $d$ of $u$, with error at most $J(0+)$ in the unscaled sum. The integral, split at $(1-y)/(1-\alpha)$ and $y/\alpha$, equals
 \[
@@ -265,13 +288,13 @@ The opposite sign uses $1-y$ in place of $y$, with the same one-unit rounding es
 
 
 \subsection{Integrating the expansion}
-We control discarded sites before expanding. If $a\ge n L^{-4/5}$, then $B_x\gg naL$. For each dyadic $R$ between $\sqrt n$ and $a/8$, take primitive directions with both positive components in $[R,2R)$. There are $\gg R^2$ of them by M\"obius inversion with error $O(R\log R)$. Reflect the tangential coordinate towards the nearer end if necessary. Both coordinates are now at most $(n-1)/2$ and at least $a$. The two open rays have at least constant multiples of $n/R$ and $a/R$ points. Summing gives the assertion. These sites contribute $O(F\exp(-c_1 L^{1/5}))$ to the normalized intensity, for some $c_1>0$.
+We control discarded sites before expanding. If $a\ge n L^{-4/5}$, then $B_x\gg naL$. For each dyadic $R$ between $\sqrt n$ and $a/8$, take primitive directions with both positive components in $[R,2R)$. There are $\gg R^2$ of them by M\"obius inversion with error $O(R\log R)$. Reflect the tangential coordinate towards the nearer end if necessary. Both coordinates are now at most $(n-1)/2$ and at least $a$. The two open rays have at least constant multiples of $n/R$ and $a/R$ points. Summing gives the assertion. These sites contribute $O(F\exp(-c_1 L^{1/5}))$ to the normalised intensity, for some $c_1>0$.
 
-Among the remaining sites the part with $\min(y,1-y)\le L^{-2/5}$ has normalized mass $O(FL^{-6/5})$ by \eqref{same}. On the rest with $a>0$, the bracket in \eqref{cross} is at least $\ell/3$ for large $n$. Hence $n^{Ac^2}w_x\le C\exp(-c_2 t)$ with $t=aF/n$ and $c_2>0$. The mass per cell after dividing by $\Lambda$ is exactly $c n^{Ac^2}w_x$ times its area $F/n^2$. Consequently the cells outside the range
+Among the remaining sites the part with $\min(y,1-y)\le L^{-2/5}$ has normalised mass $O(FL^{-6/5})$ by \eqref{same}. On the rest with $a>0$, the bracket in \eqref{cross} is at least $\ell/3$ for large $n$. Hence $n^{Ac^2}w_x\le C\exp(-c_2 t)$ with $t=aF/n$ and $c_2>0$. The mass per cell after dividing by $\Lambda$ is exactly $c n^{Ac^2}w_x$ times its area $F/n^2$. Consequently the cells outside the range
 \begin{equation}\label{middle}
  L^{-1/20}\le t\le L^{1/20},\qquad L^{-1/20}\le y\le 1-L^{-1/20}
 \end{equation}
-have total normalized mass $O(L^{-\eta})$ for some $\eta>0$, including $a=0$. The same is true for the absolute integrals of every fixed polynomial term in \eqref{expansion}, by exponential decay and integrability of powers of logarithms. Cells selected by their lower endpoints in \eqref{middle} all belong to the appropriate nearest side and cover the indicated rectangle up to a mesh width on each edge.
+have total normalised mass $O(L^{-\eta})$ for some $\eta>0$, including $a=0$. The same is true for the absolute integrals of every fixed polynomial term in \eqref{expansion}, by exponential decay and integrability of powers of logarithms. Cells selected by their lower endpoints in \eqref{middle} all belong to the appropriate nearest side and cover the indicated rectangle up to a mesh width on each edge.
 
 At these lower endpoints insert $\alpha=t/F$ in \eqref{cross}. Since $\log F=W$,
 \[
@@ -372,8 +395,89 @@ for some $\gamma>0$. Summing gives $O(1/L)$. At $i_0$ the probability is $O(n^{-
 
 
 
+\section{The cost of a finite mixture}\label{ranksec}
+
+Product mixtures arise as low-rank density models, for instance in the estimation problem of Vandermeulen and Ledent \cite{VL}. Here we ask for best approximation to a specified sequence of laws. We use the Schur complement description of fixed matrix rank (see Uschmajew and Vandereycken \cite{UV}). Our reference law tends to rank one and the inverse of the relevant block need not stay bounded.
+
+\begin{proposition}\label{abstractmix}
+Let $\gamma=\gamma_1\otimes\gamma_2$ be a product probability measure. For $0\le j<k$ let $a_{j,\epsilon},b_{j,\epsilon}$ be nonnegative integrable functions of the respective coordinates converging in their $L^1$ spaces to almost everywhere strictly positive functions $a_j,b_j$ as $\epsilon\downarrow0$. Assume each limiting family is linearly independent, with $a_0=b_0=1$. Let $B_\epsilon$ be the density obtained by normalising
+\[
+ \sum_{j=0}^{k-1}\epsilon^j a_{j,\epsilon}\otimes b_{j,\epsilon}.
+\]
+For probability laws $P_\epsilon$ satisfying
+\[
+ P_\epsilon=(B_\epsilon+\epsilon^k G)\gamma+o_1(\epsilon^k)
+\]
+in total absolute mass, with $G\in L^1(\gamma)$, one has
+\begin{equation}\label{mixabstract}
+ \lim_{\epsilon\downarrow0}\epsilon^{-k}
+   \inf_{R\in\mathcal M_k}\TV(P_\epsilon,R)
+ =\frac12\inf_{S\in\mathcal S,\ \E S=0}\|G-S\|_1 ,
+\end{equation}
+where $\mathcal S$ consists of all sums $\sum_{j<k}(u_j\otimes b_j+a_j\otimes v_j)$ with integrable factors. The assertion also holds along sequences.
+\end{proposition}
+
+\begin{proof}
+The expansion implies $\E G=0$. For the upper bound fix a representation of a mean-zero $S$. Replace each $a_{j,\epsilon}$ before normalisation by $(a_{j,\epsilon}+\epsilon^{k-j}u_j)_+$, and likewise for $b_{j,\epsilon}$ using $v_j$. The cost in $L^1$ of taking each positive part is $o(\epsilon^{k-j})$. Indeed, after division by this power it is bounded by $|u_j|$ on $\{a_{j,\epsilon}<\epsilon^{k-j}|u_j|\}$, whose measure tends to zero by convergence in measure and strict positivity of $a_j$. The cross terms cost $O(\epsilon^{2k-j})$ in the weighted products. Since the original normaliser tends to one, the new normalised mixture has density $B_\epsilon+\epsilon^k S+o_1(\epsilon^k)$. This proves the upper bound.
+
+For the lower bound it suffices to consider approximants at distance $O(\epsilon^k)$, since $B_\epsilon$ is admissible. We can first reduce to component densities. On each coordinate take a null set for the reference marginal carrying all singular parts of the finitely many component marginals. Resample that coordinate from the reference marginal whenever it falls in the set. The two independent kernels preserve every density law relative to $\gamma$, preserve the mixture class and make all components absolutely continuous. Applying them to $P_\epsilon$ changes it by $o_1(\epsilon^k)$ by the expansion and contraction. Denote the resulting approximating density by $R_\epsilon$.
+
+Choose $k$ bounded test functions on each coordinate dual to the respective limiting family. Such functions exist because the map from bounded functions to the $k$ integrals against the family has full range by linear independence. By inverting the matrices of integrals for small $\epsilon$ adjust the tests to be dual to the moving families. They converge in supremum norm to the original tests. Let $P,Q$ be the corresponding projections onto the moving spans, obtained by testing and reconstructing in the given basis. They act separately on the two coordinates by Fubini, with uniformly bounded norms on $L^1(\gamma)$ and convergence in operator norm to the limiting projections $P_0,Q_0$.
+
+Put $D=R_\epsilon-B_\epsilon$, so $\|D\|_1=O(\epsilon^k)$. The $k$ by $k$ coefficient matrix $M$ of $P Q R_\epsilon$ is the normalised diagonal matrix with entries $\epsilon^j$ plus $O(\epsilon^k)$ entrywise. Therefore $M$ is invertible with inverse norm $O(\epsilon^{1-k})$. Write
+\[
+ (I-P)Q R_\epsilon=\sum_i c_i\otimes b_{i,\epsilon},
+ \qquad
+ P(I-Q)R_\epsilon=\sum_j a_{j,\epsilon}\otimes d_j .
+\]
+All $c_i,d_j$ have $L^1$ norm $O(\epsilon^k)$ by testing $D$.
+Since $R_\epsilon$ is a sum of at most $k$ products,
+\begin{equation}\label{schur}
+ (I-P)(I-Q)R_\epsilon=\sum_{i,j} (M^{-1})_{ij}\,c_i\otimes d_j .
+\end{equation}
+Indeed write the density as $\sum_l f_l\otimes g_l$, absorbing the weights. If $A,B$ are the matrices whose columns are the test vectors of $f_l,g_l$, then $M=AB^\mathsf{T}$. Invertibility forces both matrices to be square and invertible. Substitution on the right of \eqref{schur} cancels them by $B^\mathsf{T} M^{-1}A=I$.
+
+The last block has norm $O(\epsilon^{k+1})$. It vanishes for $B_\epsilon$, so $(I-P_0)(I-Q_0)D=o_1(\epsilon^k)$ by operator convergence. Subtracting this block from $D$ gives a member of $\mathcal S$ by expanding the projections. The result has mean $o(\epsilon^k)$ because $\E D=0$. Subtract that mean using $1\in\mathcal S$ and divide by $\epsilon^k$. This approximates $D/\epsilon^k$ by mean-zero elements of $\mathcal S$ to $o_1(1)$ and proves the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mixtures}]
+Use $\epsilon=1/W$, $A_0(t)=t(\log t-2)$ and $Z=-\psi(Y)\ge0$. The conditional law $Q_n$ agrees up to $O_1(\epsilon^{k+1})$ with the normalised measure of density
+\begin{equation}\label{positive}
+ E_{2k}(\epsilon A_0(T))\sum_{j=0}^k\frac{\epsilon^j T^j Z^j}{j!}
+ \quad\text{relative to }\gamma,\qquad
+ E_{2k}(u)=\sum_{j=0}^{2k}\frac{u^j}{j!}.
+\end{equation}
+Indeed Lemma~\ref{transfer} allows conditioning on a singleton since its probability is bounded away from zero. For a Poisson process this location has the normalised intensity law. Apply \eqref{expansion}, replacing $c,\lambda$ by $c_*,1$ in the coefficients at cost $O_k(W/L)$ using the integrable exponential and logarithmic bounds. The polynomial in \eqref{positive} matches the expansion of $\exp(\epsilon f)$ through degree $k$, and all higher polynomial terms are integrable. It is positive since an even Taylor polynomial of the exponential is positive also on the negative half-line by the sign of the remainder.
+
+Omit the last summand and normalise to obtain $B_\epsilon$. The two moving families are $E_{2k}(\epsilon A_0(T)) T^j$ and $Z^j/j!$. They satisfy the proposition because all required moments are finite, $T,Z>0$ almost surely and both have infinite support. Restoring the last summand changes the normalised density by $\epsilon^k(G_k-\E G_k)+o_1(\epsilon^k)$. The proposition gives \eqref{mixconstant} after adding back the mean. All estimates hold along arbitrary sequences of bounded $v$. For positivity, choose bounded functions of $T$ and of $Z$ annihilating powers below $k$ and integrating to one against the respective $k$th powers, by the same full-range argument as above. Their product annihilates $\mathcal S_k$ and integrates against $G_k$ to $1/k!$, giving a strictly positive lower bound by duality.
+
+For $k=1$ the projection argument after \eqref{last} gives the stated lower bound. The additive approximation supplied by the true marginals leaves residual $R=(T-1)(Z-\E Z)$. Take $v(Y)=\operatorname{sgn}(Z-\E Z)-\E\operatorname{sgn}(Z-\E Z)$. The law of $Z$ has no atoms since $-\psi$ is strictly monotone on either half of the interval. Thus
+\[
+ \left.\frac{d}{ds}\E|R-sv(Y)|\right|_{s=0}
+ =-(2/e-1)\operatorname{Var}(\operatorname{sgn}(Z-\E Z))\ne0
+\]
+by dominated convergence and independence. A small perturbation of the appropriate sign improves the objective without changing the mean. This proves strictness.
+\end{proof}
+
+\begin{proposition}[Computing the coefficient]\label{lplimit}
+Replace $T,Z$ in \eqref{mixconstant} by independent finite-valued variables $T_m,Z_m$ whose laws converge weakly to the respective laws and whose absolute $k$th moments converge. Allow the one-coordinate functions to depend on the respective finite values. Then the resulting constants converge to $C_k$.
+\end{proposition}
+\begin{proof}
+On two independent uniform coordinates realise the pairs by marginal quantiles. Almost sure convergence at continuity points of the limiting quantiles and convergence of the moments give $L^1$ convergence of each power through $k$ by uniform integrability. The product targets converge in $L^1$ by independence. Allowing coefficient functions on the full uniform coordinates does not change any infimum: condition on the two variables and use Jensen's inequality. The same argument reduces $Y$ to $Z$ in \eqref{mixconstant}.
+
+Use the projections in Proposition~\ref{abstractmix} for the two families of powers below $k$. For large $m$ the moving families are independent by invertibility of the test matrices. The operators $I-(I-P_m)(I-Q_m)$ project onto the respective approximation spaces and converge in operator norm to the limiting projection. Hence an element in one space of bounded norm lies within $o(1)$ of the other space by applying the other projection. Adjust the means by constants, at further cost $o(1)$. Near minimisers have bounded norm by the triangle inequality and the admissibility of constant fits. This proves both inequalities for convergence.
+\end{proof}
+
+For finite marginals the problem is a linear programme. Twice its value in \eqref{mixconstant} is the maximum of $\E[(u-b)G_k]$ over $|u|\le1$ and scalar $b$ subject to $\E[(u-b)S]=0$ for every basis term in $\mathcal S_k$, by linear programming duality. For example, the accompanying code uses midpoint values $s_i=(i-1/2)/m$, $1\le i\le m$. Give $-2\log s_i$ weights proportional to $s_i$, and $-\psi(s_i^2/2)$ weights proportional to $s_i H_{c_*}(s_i^2/2)$, folding the two halves of the edge by symmetry. These quadratures converge as required since $s|\log s|^k$ extends continuously at zero. Uniformly convergent approximations to the relative edge weight suffice by the same argument. The numerical values for finite meshes are illustrative and carry no certified truncation bound.
+
 \paragraph{Scope and reproducibility.}
-The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}. Proof development, computation and drafting used OpenAI Codex assistance. This draft awaits independent review.
+The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
+
+\paragraph{Data availability.}
+No external dataset is required. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{source directory} contains the plotting code, numerical checks and a finite version of the optimisation in \eqref{mixconstant}.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with mathematical exploration, proof development and checking, drafting, typesetting and computation, including the code for Figure~1. Inputs included project notes, earlier drafts and the cited literature. This research draft awaits independent human verification.
 
 \begin{thebibliography}{9}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3.
@@ -383,5 +487,7 @@ The expansion concerns the intensity and the bounded extinction window. It gives
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
 \bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.
+\bibitem{UV} A. Uschmajew and B. Vandereycken, \href{https://doi.org/10.1007/978-3-030-31351-7_9}{Geometric methods on low-rank matrix and tensor manifolds}, in \emph{Handbook of Variational Methods for Nonlinear Geometric Data} (2020), 261--313.
+\bibitem{VL} R. A. Vandermeulen and A. Ledent, \href{https://papers.nips.cc/paper_files/paper/2021/hash/6591d327f6f731e589b0e869adadf940-Abstract.html}{Beyond smoothness: Incorporating low-rank analysis into nonparametric density estimation}, \emph{Advances in Neural Information Processing Systems} \textbf{34} (2021).
 \end{thebibliography}
 \end{document}

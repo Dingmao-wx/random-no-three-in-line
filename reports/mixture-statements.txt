@@ -1,0 +1,7 @@
+Conditioning.Mixture.missing_block.{u_1, u_2, u_3} {ι : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype ι]
+  [DecidableEq ι] (A B Ai Bi : Matrix ι ι ℝ) (C : Matrix α ι ℝ) (D : Matrix ι β ℝ) (ha : Ai * A = 1) (hb : B * Bi = 1) :
+  C * B * (Bi * Ai) * (A * D) = C * D
+Conditioning.Mixture.dual_bound.{u_1} {ι : Type u_1} (s : Finset ι) (p g a u : ι → ℝ) (b : ℝ) (hp : ∀ i ∈ s, 0 ≤ p i)
+  (hu : ∀ i ∈ s, |u i| ≤ 1) (hm : ∑ i ∈ s, p i * g i = ∑ i ∈ s, p i * a i) (hc : ∑ i ∈ s, p i * (u i - b) * a i = 0) :
+  |∑ i ∈ s, p i * (u i - b) * g i| ≤ ∑ i ∈ s, p i * |g i - a i|
+Conditioning.Mixture.interaction {x y mx my : ℝ} : x * y - (x * my + mx * y - mx * my) = (x - mx) * (y - my)

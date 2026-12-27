@@ -684,3 +684,6 @@ name = "EdgeJump"
 
 [[lean_lib]]
 name = "PairScore"
+
+[[lean_lib]]
+name = "Mixture"

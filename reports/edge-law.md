@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[10-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[13-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -12,12 +12,23 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 
 | Claim | Argument | Points to check independently |
 | --- | --- | --- |
-| 1.1, pp. 3–4 | The slope of the log weight jumps at every reduced rational. | Integrating the floor functions with a common lower cutoff leaves an entropy term. Canceling separate divergent harmonic sums loses it. The two reflected terms at the midpoint must both be included. |
-| 1.2, p. 5 | Every interior local maximum has irrationality exponent two. | Truncate both series at the same height. The jumps must stay nonnegative, the negative curvature is bounded by a logarithm, and the discarded derivative is uniformly small on compact interior intervals. |
-| 1.3, pp. 5–7 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
-| 1.4, pp. 7–9 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
+| 1.1, pp. 4–5 | The slope of the log weight jumps at every reduced rational. | Integrating the floor functions with a common lower cutoff leaves an entropy term. Canceling separate divergent harmonic sums loses it. The two reflected terms at the midpoint must both be included. |
+| 1.2, pp. 5–6 | Every interior local maximum has irrationality exponent two. | Truncate both series at the same height. The jumps must stay nonnegative, the negative curvature is bounded by a logarithm, and the discarded derivative is uniformly small on compact interior intervals. |
+| 1.3, pp. 6–8 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
+| 1.4, pp. 8–10 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
+| 1.5, pp. 10–13 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
+
+### Best approximation by mixtures
+
+Given exactly one isolate, suppose a hidden label has at most $k$ values, with independent depth and side position conditional on that label. Components, mixing weights and even their supports can depend on $n$. Theorem 1.5 gives a sharp error $(C_k+o(1))/W^k$ in total variation for every fixed $k$. This concerns the location after spreading within a cell. For $k=1$ the true marginal product is strictly worse at first order than the best possible product. This statement concerns the singleton location law. The [Steiner result](linear-paths.md) concerns prediction of entire binary paths in a different model.
+
+The reusable part is Proposition 5.1. Start with a sum of $k$ weighted products with weights of successive orders $1,\epsilon,\ldots,\epsilon^{k-1}$. The limiting factors must be strictly positive almost everywhere and separately linearly independent. At order $\epsilon^k$ the optimal coefficient reduces to an $L^1$ approximation by sums where one factor per term is free and the other is fixed. The zero-mass constraint matters. In the lower bound the top block has inverse norm $O(\epsilon^{1-k})$. Each mixed block is $O(\epsilon^k)$, so the remaining block is $O(\epsilon^{k+1})$. The upper bound takes positive parts before normalisation. Vanishing factors on a set of positive measure would require another argument.
+
+Proposition 5.2 justifies finite linear programmes when marginal laws and their absolute moments of order $k$ converge. Run `python -B manuscripts/edge-law/mixture_lp.py` with NumPy, SciPy and Matplotlib installed. The [solver](../manuscripts/edge-law/mixture_lp.py) checks a binary example, the mean constraint, dual residuals and agreement of primal and dual objectives. On the finest of the [three reported meshes](edge-mixture-check.txt) the coefficients for the true marginal product, best single product and best two-product mixture are approximately 0.307743, 0.266738 and 0.213407 respectively. The first two multiply $W^{-1}$ and the third multiplies $W^{-2}$. These are finite calculations without rigorous error bars for the continuum constants.
+
+[Mixture.lean](../lean/Mixture.lean) checks the matrix cancellation in (5.2) given the two inverse identities, the weak duality bound for finite feasible fits and the scalar centering identity. See the [statements](mixture-statements.txt) and [axioms](mixture-axioms.txt). It does not establish invertibility, projection convergence, linear programming strong duality or the asymptotic theorems.
 
 ### Formalization and finite checks
 
@@ -30,7 +41,9 @@ From the repository root run the following commands in a checkout with the pinne
 ```sh
 python -B manuscripts/edge-law/check_edge.py
 cd lean
-lake build EdgeJump
+lake build EdgeJump Mixture
+lake env lean --trust=0 CheckMixture.lean
+lake env lean --trust=0 PrintMixture.lean
 lake env lean --trust=0 CheckEdgeJump.lean
 lake env lean --trust=0 PrintEdgeJump.lean
 ```
@@ -47,5 +60,6 @@ The search on 27 December 2026 covered arXiv titles, abstracts and available ful
 - [Ghosal](https://arxiv.org/abs/2605.07000) treats an extensible set by a random construction. The present law uses independent or uniform retention in one finite board. The [rStation random-support note](https://rstation.ai/problems/no_three_in_line/papers/4) instead relabels a bounded-degree support by row and column permutations.
 - [Penrose](https://arxiv.org/abs/1311.3897) treats isolated vertices for independent connection trials in a geometric graph. The present factorial moment argument uses intersections among the pencils of lines through designated anchors.
 - [Durand and Jaffard, Section 4](https://arxiv.org/pdf/1205.2343#page=7) develop the jump operator for Davenport series. Summing coefficients over multiples therefore has clear precedent. The specific candidate contribution here is the cancellation with the primitive chord terms, the bound on locations of peaks and the spatial correction in the grid model.
+- [Vandermeulen and Ledent](https://papers.nips.cc/paper_files/paper/2021/hash/6591d327f6f731e589b0e869adadf940-Abstract.html) study estimation with product mixtures. The Schur complement argument for fixed rank is classical, as explained in [Uschmajew and Vandereycken, Chapter 9](https://link.springer.com/chapter/10.1007/978-3-030-31351-7_9). Here the proposed contribution concerns optimal total variation error along a degenerating sequence of mixtures, with nonnegative factors and a specified perturbation.
 
 No independent review or journal acceptance is recorded here. The publication date of any external version and its precise theorem scope must be assessed separately from repository timestamps.
