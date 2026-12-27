@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. For one product the true marginals are strictly suboptimal.
+Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -150,6 +150,24 @@ It does not give an error estimate uniform in growing $k$.
 \end{theorem}
 
 The upper bound uses nonnegative mixtures, and the lower bound allows component laws singular with respect to the leading law. Section~\ref{ranksec} gives a general approximation result underlying the formula.
+
+\begin{theorem}[A growing number of components]\label{growing}
+Write $D_{n,k}=\inf_{R\in\mathcal M_k}\TV(Q_n,R)$. In both
+models, uniformly for bounded $v$, if $k\to\infty$ and $k=o(W)$,
+then
+\begin{equation}\label{joint}
+ \log D_{n,k}=\log\frac{k!}{(4W)^k}
+   +O\left(\log(2k)+k\sqrt{k/W}\log(W/k)\right).
+\end{equation}
+In particular $(W^k D_{n,k}/k!)^{1/k}\to1/4$ in this joint limit.
+For $\log W=o(s)$ and $s=o(W)$ the least $k$ with
+$D_{n,k}\le e^{-s}$ is asymptotic to $s/\log(W/s)$.
+\end{theorem}
+
+The proof in Section~\ref{sec:growing} constructs nonnegative
+factors on a growing square and uses a polynomial test against
+arbitrary competing mixtures. It does not require a uniform
+remainder in the fixed-$k$ expansion.
 
 \paragraph{Context and overlap.}
 Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
@@ -570,6 +588,228 @@ Use the projections in Proposition~\ref{abstractmix} for the two families of pow
 
 For finite marginals the problem is a linear programme. Twice its value in \eqref{mixconstant} is the maximum of $\E[(u-b)G_k]$ over $|u|\le1$ and scalar $b$ subject to $\E[(u-b)S]=0$ for every basis term in $\mathcal S_k$, by linear programming duality. For example, the accompanying code uses midpoint values $s_i=(i-1/2)/m$, $1\le i\le m$. Give $-2\log s_i$ weights proportional to $s_i$, and $-\psi(s_i^2/2)$ weights proportional to $s_i H_{c_*}(s_i^2/2)$, folding the two halves of the edge by symmetry. These quadratures converge as required since $s|\log s|^k$ extends continuously at zero. Uniformly convergent approximations to the relative edge weight suffice by the same argument. The numerical values for finite meshes are illustrative and carry no certified truncation bound.
 
+\section{How many product components are needed?}\label{sec:growing}
+
+We prove Theorem~\ref{growing} through a kernel approximation
+result. Micchelli and Pinkus \cite{MP} studied best approximation
+by sums of products for totally positive kernels in mixed norms.
+Here both factors of each product must be nonnegative, the
+approximant has prescribed total mass, and the domain and kernel
+vary with the rank. We obtain the same logarithmic rate from a
+test valid even for singular competitors and a construction
+with positive factors.
+
+Let $k\to\infty$, $k=o(W)$ and put
+\[
+ H=\log(W/k),\qquad R=12kH,\qquad r=R^2/W=o(k).
+\]
+In this section $R$ is a cutoff. Suppose $a,b$ are measurable
+functions on $(0,R)$ satisfying, with fixed $c_0,C_0>0$,
+\begin{equation}\label{abweights}
+ c_0e^{-x}\le a(x),b(x)\le C_0(1+x^{-1/2})e^{-(1-\delta)x},
+ \qquad 0\le\delta\le C_0\log W/W .
+\end{equation}
+They may depend on $k,W$. Write $\mathcal D_k(P)$ for the
+least distance in total variation, interpreted as an infimum,
+from $P$ to mixtures of at most $k$ product probabilities.
+
+\begin{proposition}\label{kernel}
+Let $P$ have density proportional to $a(x)b(y)e^{xy/W}$
+on $(0,R)^2$. Then
+\[
+ \log\mathcal D_k(P)
+   =\log\frac{k!}{(4W)^k}+O(\log(2k)+\sqrt{kr}).
+\]
+\end{proposition}
+
+\subsection{A polynomial test for the lower bound}
+
+The normalising integral is bounded above and below by positive
+constants since $R/W=o(1)$ and $xy\le R(x+y)/2$ on the square.
+We may include its reciprocal in $a$. Extend all tests by zero
+outside the open interval. Given a competing mixture choose
+a nonzero real polynomial $p$ of degree at most $k$ so that
+$e^{-2x}p(x)/a(x)$ integrates to zero against every first marginal
+of its components. There are at most $k$ linear equations in
+$k+1$ unknowns. Use Borel versions satisfying the pointwise
+bounds, and normalise $\int_0^\infty e^{-2x}p(x)^2\,dx=1$.
+
+Write $p(x)=\sqrt2\sum_{i=0}^k u_i L_i(2x)$, with
+$\sum u_i^2=1$. The recurrence in Section~\ref{ranksec}
+gives $\int_0^\infty x e^{-2x}p(x)^2\,dx\le 2k+2$ by
+$2|u_i u_{i+1}|\le u_i^2+u_{i+1}^2$. Also
+$\|e^{-x}p(x)\|_\infty=O(\sqrt{k+1})$ on the half-line.
+Indeed $L_i'=-\sum_{j<i}L_j$ by the coefficients. Hence
+$\|(e^{-x}p)'\|_2=O(k+1)$ by orthogonality and
+Cauchy--Schwarz. Integrate the derivative of $(e^{-x}p)^2$.
+The product of the two tests obtained with $a$ and $b$ thus
+has supremum norm $O(k+1)$. Its expectation vanishes under
+the competitor. Under $P$ the expectation is
+\[
+ \sum_{j\ge0}\frac{m_j^2}{W^j j!},
+ \qquad m_j=\int_0^R e^{-2x}p(x)x^j\,dx .
+\]
+The series is absolutely integrable on the bounded square.
+Writing $p(x)=\sum c_j x^j$, we have
+$\sum_{j\le k}c_jm_j\ge1-(2k+2)/R\ge1/2$ eventually.
+The coefficient formula gives
+$|c_j|\le\sqrt{2(k+1)}\,2^j\binom kj/j!$. Consequently
+\begin{equation}\label{inversecost}
+ \sum_{j=0}^k c_j^2 W^j j!
+ \le 2(k+1)\frac{(4W)^k}{k!}
+         \sum_{l=0}^k\frac{(k^3/(4W))^l}{(l!)^2}.
+\end{equation}
+Indeed for $j=k-l$ the ratio
+$\binom kj^2 (4W)^j k!/(j!(4W)^k)$ equals
+$(k)_l^3/((4W)^l(l!)^2)$, with $(k)_l\le k^l$ the falling
+factorial. The sum in \eqref{inversecost} is bounded by
+$\exp(\sqrt{k^3/W})$ by squaring the exponential series at
+$\sqrt{k^3/(4W)}$. Thus Cauchy--Schwarz applied to
+$\sum c_jm_j$ gives a distance at least
+$c\,k!\exp(-\sqrt{k^3/W})/((k+1)^2(4W)^k)$, as required.
+
+\subsection{A positive factorisation for the upper bound}
+
+We first keep $d=\lfloor64r\rfloor$ Taylor terms as positive
+products, leaving $m=k-d\sim k$ components. The remainder of
+the kernel is
+\begin{equation}\label{feature}
+ \frac{(xy)^d}{W^d d!}\langle v(x),v(y)\rangle,\qquad
+ v_j(x)=\sqrt{\frac{d!}{W^j(d+j)!}}\,x^j
+ \quad(j\ge0).
+\end{equation}
+The point of this split is that $v_0=1$ and
+$0\le v_j(x)\le q^j$ on $[0,R]$, with
+$q=\sqrt{r/(d+1)}\le1/8$.
+
+Let $P_m$ be orthogonal projection in real $\ell^2$ onto the
+span of $v(x_i)$ at any $m$ distinct nodes in $(0,R)$.
+This span has dimension $m$ by the Vandermonde determinant.
+Replacing $v$ by $P_m v$ in \eqref{feature} gives a sum of
+$m$ nonnegative products, as we now show. Apply Gram--Schmidt
+in order to $P_m e_0,\ldots,P_m e_{m-1}$, which are independent
+by the same determinant. In this basis the coordinates $z_i(x)$
+of $P_m v(x)$ satisfy
+\[
+ z_0(x)\ge\sqrt{1-q^2}-q/\sqrt{1-q^2},\qquad
+ |z_i(x)|\le q^i/\sqrt{1-q^2}\quad (1\le i<m).
+\]
+Indeed the first unit vector pairs with $e_0$ to give
+$\|P_m e_0\|\ge1/\|v(x_1)\|\ge\sqrt{1-q^2}$.
+The $i$th unit vector for $i>0$ is orthogonal to $e_j$
+for $j<i$. Apply Cauchy--Schwarz to the remaining tail.
+Rotate coordinates by a real orthogonal matrix with constant
+first column $1/\sqrt m$ and all entries at most $\sqrt{2/m}$
+in absolute value. One such matrix has remaining columns
+$\sqrt{2/m}\cos(\pi i(l+1/2)/m)$, $1\le i<m$, $0\le l<m$,
+by summing geometric series. Since
+$z_0>\sqrt2\sum_{i>0}|z_i|$ for $q\le1/8$, every rotated
+coordinate is positive. The inner product is preserved.
+
+\subsection{Choosing the nodes}
+
+Set $\eta=(d+1)/k$ and $\alpha=1-\delta-\eta$, which tends
+to one. Use the roots of the monic polynomial
+\[
+ Q(x)=(-1)^m m!(2\alpha)^{-m}L_m(2\alpha x).
+\]
+These are distinct and positive by orthogonality, since otherwise
+multiplying by the product of the linear factors at the interior
+sign changes contradicts orthogonality. They are $O(m)$, hence
+less than $R$. Indeed the recurrence, evaluated at a root of
+$L_m$, makes the vector of the first $m$ Laguerre values an
+eigenvector of a tridiagonal matrix of maximum absolute row sum
+at most $4m$. This gives the bound after rescaling.
+
+Write $E(x)=\|(I-P_m)v(x)\|_2$. Approximate $v(x)$ by its
+polynomial interpolant at the nodes. Coordinates below $m$
+are exact. For $x^{m+l}$ the scalar interpolation error is
+bounded by $|Q(x)|\binom{m+l}{l}R^l$ by the derivative
+remainder, also at the nodes. It follows that
+\begin{align}
+ E(x)^2 &\le \frac{d!\,|Q(x)|^2}{W^m k!}
+     \sum_{l\ge0}\frac{k!}{(k+l)!}\binom{m+l}{l}^2 r^l
+ \le \frac{d!\,|Q(x)|^2}{W^m k!}\exp(r+2\sqrt{kr}).
+                                                        \label{nodal}
+\end{align}
+For the last step increase $m$ to $k$ in the sum. Vandermonde's
+identity then gives
+\[
+ \sum_{l\ge0}\binom{k+l}{l}\frac{r^l}{l!}
+ = e^r\sum_{j=0}^k\binom kj\frac{r^j}{j!}
+ \le e^r\left(\sum_{j\ge0}\frac{(\sqrt{kr})^j}{j!}\right)^2.
+\]
+Orthogonality makes the kernel error at most
+$(xy)^d E(x)E(y)/(W^d d!)$. For either weight $a$ or $b$,
+using $x^d e^{-\eta x}\le k^d$ and the Laguerre integral
+estimate in Section~\ref{ranksec}, we have
+\begin{align*}
+ \int_0^R x^d |Q(x)|a(x)\,dx
+ &\le C k^d \sqrt m\,m!(2\alpha)^{-m}\\
+ &\le k!2^{-k}\exp\{O(\log(2k)+r)\}.
+\end{align*}
+Indeed $k^d m!/k!\le(k/m)^d$, $d\le64r$ and
+$k\delta=O(\log(2k))$ since $\log W/W$ decreases for $W>e$.
+Substituting \eqref{nodal} in the product bound and integrating gives $L^1$
+error at most $k!(4W)^{-k}\exp\{O(\log(2k)+\sqrt{kr})\}$.
+The nonnegative approximant has positive integral. Normalising
+it at most doubles the error, and each product may be normalised
+separately with its mass absorbed in the mixing weight.
+This proves Proposition~\ref{kernel}.
+
+\subsection{Returning to the grid}
+
+\begin{proof}[Proof of Theorem~\ref{growing}]
+We need an exponentially small truncation error. The proof of
+Lemma~\ref{transfer} gives $O(e^{-c_1 W})$ for some $c_1>0$
+by its final factorial bound. Conditioning on a singleton costs
+a bounded factor. Thus it suffices to approximate the normalised
+intensity. In \eqref{middle} the error in \eqref{logsite} and
+the discarded mass are $O(e^{-c_2W})$ for some $c_2>0$ since
+$\log L\sim W$. We may replace $c,\lambda$ by $c_*,1$
+in the spatial density to the same precision with smaller $c_2$,
+using $|c-c_*|+|\lambda-1|=O(W/L)$, the uniform Lipschitz
+bound for $H_c$ and $|f|/W\le t/3$ there.
+
+Fold the two halves of the side by $z=-\psi(y)$ and let $w$
+be its leading density as in \eqref{densitybounds}. On the
+central rectangle the resulting unnormalised density, up to
+a constant, is
+\[
+ a(t)b(z)e^{tz/W},\qquad
+ a(t)=e^{-t+t(\log t-2)/W},\quad b(z)=w(z).
+\]
+The two branches have equal leading weight. Replacing the
+central rectangle by $(0,R)^2$ costs
+$O(e^{-c_3W}+e^{-R/2})$ in absolute mass. Indeed the omitted
+large coordinates are controlled by
+$C e^{-2t/3}(1+z^{-1/2})e^{-z}$ on the central region.
+Its upper cutoffs in $t,z$ exceed $R=o(W)$, and adding
+$0<t<L^{-1/20}$ on the new square costs $O(L^{-1/20})$.
+Mesh discrepancies obey the same bounds as in Section 3.
+The new weights satisfy \eqref{abweights} since
+$t(\log t-2)$ is bounded below and $\log R\le\log W$ eventually.
+Normalisation costs only a bounded factor.
+
+Mapping $y$ to $z$ and lifting back by an independent fair
+choice of branch both preserve the product mixture class and
+contract total variation. Thus the lifted model has exactly the
+same optimum as the folded model. Endpoint values of the fold
+may be assigned arbitrarily outside the support of the model
+density. The distance to a class is Lipschitz in the target
+law. Since $kH=o(W)$ and
+$\log(k!/(4W)^k)=-kH+O(k)$, the truncation error is negligible
+even compared with the lower bound of Proposition~\ref{kernel}.
+This gives \eqref{joint}.
+
+Finally put $h=\log(W/s)\to\infty$. For fixed $0<\epsilon<1$,
+round $(1\pm\epsilon)s/h$ to integers. Both tend to infinity
+and are $o(W)$, with $\log(W/k)\sim h$. By \eqref{joint} and
+Stirling's formula the negative logarithms of the optimal errors
+are $(1\pm\epsilon+o(1))s$. Monotonicity in $k$ proves the
+claim about the least number of components.
+\end{proof}
+
 \paragraph{Scope and reproducibility.}
 The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
 
@@ -579,13 +819,15 @@ No external dataset is required. The \href{https://github.com/Dingmao-wx/random-
 \paragraph{Use of AI tools.}
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with mathematical exploration, proof development and checking, drafting, typesetting and computation, including the code for Figure~1. Inputs included project notes, earlier drafts and the cited literature. This research draft awaits independent human verification.
 
-\begin{thebibliography}{9}
+\clearpage
+\begin{thebibliography}{99}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
 \bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{MP} C. A. Micchelli and A. Pinkus, \href{https://doi.org/10.1016/0021-9045(78)90036-9}{Some problems in the approximation of functions of two variables and $n$-widths of integral operators}, \emph{J. Approx. Theory} \textbf{24} (1978), 51--77.
 \bibitem{MS} H. N. Mhaskar and E. B. Saff,
 \href{https://www.math.vanderbilt.edu/saffeb/texts/59.pdf}{Extremal problems for polynomials with Laguerre weights} (1983).
 \bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.

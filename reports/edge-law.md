@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[15-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[18-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -16,7 +16,8 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.2, pp. 5–6 | Every interior local maximum has irrationality exponent two. | Truncate both series at the same height. The jumps must stay nonnegative, the negative curvature is bounded by a logarithm, and the discarded derivative is uniformly small on compact interior intervals. |
 | 1.3, pp. 6–8 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
 | 1.4, pp. 8–10 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
-| 1.5, pp. 10–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
+| 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
+| 1.6, pp. 14–17 | Exponential rate for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -32,9 +33,20 @@ Proposition 5.3 justifies finite linear programmes when marginal laws and their 
 
 [Mixture.lean](../lean/Mixture.lean) checks the matrix cancellation in (5.2) given the two inverse identities, the weak duality bound for finite feasible fits and the scalar centering identity. See the [statements](mixture-statements.txt) and [axioms](mixture-axioms.txt). It does not establish invertibility, projection convergence, linear programming strong duality or the asymptotic theorems.
 
+### Allowing more components as the board grows
+
+[Theorem 1.6](../manuscripts/edge-law/edge-law.pdf#page=3) and [Section 6](../manuscripts/edge-law/edge-law.pdf#page=14) treat every sequence k → ∞ with k/W → 0. Write D for the best total variation error conditional on a single isolated point. Then (W^k D/k!)^(1/k) tends to 1/4. The theorem gives a logarithmic error estimate. It does not assert D is asymptotic to the fixed-k formula with relative error tending to zero. For target error exp(−s), with log W ≪ s ≪ W in the little-o sense, the minimum component count is asymptotic to s/log(W/s).
+
+1. The transfer error at the end of Lemma 4.1 is exponentially small in W. Keep the exponential correction on the central rectangle of (3.6) before folding the two halves of the edge. The square cutoff R = 12k log(W/k) is much smaller than W. Extending exp(tz/W) to the entire quadrant would destroy integrability.
+2. For the lower bound take a degree-at-most-k polynomial annihilating the k first component marginals after reweighting. Its squared moments control the distance. In (6.2), at j = k − l, the ratio to the highest coefficient bound involves **three** falling factorials. The sum can grow as exp(√(k³/W)). Its logarithm is within the error allowed in (1.13).
+3. For the upper bound keep d = floor(64 R²/W) terms as products. The remaining features decay geometrically. Gram–Schmidt applied to the projected coordinate vectors and a cosine rotation give positive factors in exactly the remaining m = k − d coordinates. Orthogonality makes the kernel error a product of two interpolation errors. Both polynomial norms matter for the factor 4.
+4. The [finite audit](../manuscripts/edge-law/check_growing.py) checks the Laguerre and factorial algebra with exact fractions and constructs the projected factors with mpmath 1.3.0 at 230 decimal digits. [Results](edge-growing-check.txt) include four examples with d = 0, 1 or 3. The kernel matrices use the full exponential series via a hypergeometric function. The checks concern the analytic kernel, without simulating grids of the implied sizes.
+
+[Micchelli and Pinkus (1978)](https://doi.org/10.1016/0021-9045(78)90036-9) study best approximation by sums of products for totally positive kernels in mixed norms. For priority review, compare the moving cutoff, growing rank, probability normalisation and nonnegativity constraints together. The base method of separable approximation is classical. No priority for the joint rate is asserted pending independent checks.
+
 ### Formalization and finite checks
 
-The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate the divisor and primitive-ray series, combine them into the positive jump formula, and establish a dominated limit argument for prescribed termwise limits. Here the fraction is written $a/(a+d)$ so that $d=b-a$. The functions called `arith` and `ray` are the magnitudes of the downward contributions before their signs and prefactors in $\log H_c$ are inserted. The `peak_avoidance` lemma gives the finite inequality at a maximum from the midpoint convexity and Lipschitz hypotheses used on page 5. See the [statements](edge-jump-statements.txt) and [axioms](edge-jump-axioms.txt).
+The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate the divisor and primitive-ray series, combine them into the positive jump formula, and establish a dominated limit argument for prescribed termwise limits. Here the fraction is written $a/(a+d)$ so that $d=b-a$. The functions called `arith` and `ray` are the magnitudes of the downward contributions before their signs and prefactors in $\log H_c$ are inserted. The `peak_avoidance` lemma gives the finite inequality at a maximum from the midpoint convexity and Lipschitz hypotheses used on pages 5–6. See the [statements](edge-jump-statements.txt) and [axioms](edge-jump-axioms.txt).
 
 The termwise analytic limits of the actual weight, the derivative majorants, the regularity estimates for the truncated weight, the asymptotic intensity expansion and the process results remain paper proofs. The two Lean 4.19.0 compilations used separate output directories and the same cached Mathlib revision. The trust-zero outputs matched.
 
@@ -42,6 +54,7 @@ From the repository root run the following commands in a checkout with the pinne
 
 ```sh
 python -B manuscripts/edge-law/check_edge.py
+python -B manuscripts/edge-law/check_growing.py
 cd lean
 lake build EdgeJump Mixture
 lake env lean --trust=0 CheckMixture.lean

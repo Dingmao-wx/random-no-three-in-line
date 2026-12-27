@@ -1,0 +1,6 @@
+1050 exact coefficients of the nodal-error majorant.
+361 exact Laguerre inner products and 190 coefficient comparisons.
+k= 3  W=1000000000  d=0  m= 3  pairs= 400  min rotated coordinate times sqrt(m) = 0.97288742
+k= 5  W=100000000  d=0  m= 5  pairs= 484  min rotated coordinate times sqrt(m) = 0.87222568
+k= 8  W=100000000  d=1  m= 7  pairs= 576  min rotated coordinate times sqrt(m) = 0.85903413
+k=12  W=100000000  d=3  m= 9  pairs= 676  min rotated coordinate times sqrt(m) = 0.85459563
