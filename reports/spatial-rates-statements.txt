@@ -1,0 +1,20 @@
+RandomGrid.SpatialRates.charge_lower.{u_1} {ι : Type u_1} [Fintype ι] (A : RandomGrid.SpatialRates.Allocation ι)
+  (c u t : ι → ℝ) (ht : ∀ (i : ι), 0 ≤ t i) (hc : ∀ (i : ι), t i ≤ c i) (hu : ∀ (i : ι), t i ≤ u i) :
+  (∑ i, t i) ^ 3 ≤ RandomGrid.SpatialRates.charge A c u
+RandomGrid.SpatialRates.scalar_bound {x y c u t e f z : ℝ} (ht : 0 ≤ t) (htc : t ≤ c) (hu : 0 ≤ u) (hcx : c ≤ x)
+  (hy : 0 ≤ y) (he : u - (x - c + t) ≤ e) (hf : u - y ≤ f) (hz : t ^ 3 ≤ z) :
+  2 * u ^ 3 - z - 3 * u ^ 2 * (e + f) ≤ x ^ 3 + y ^ 3 - c ^ 3
+RandomGrid.SpatialRates.line_bound.{u_1} {ι : Type u_1} [Fintype ι] (A : RandomGrid.SpatialRates.Allocation ι)
+  (x y c u : ι → ℝ) (hc : ∀ (i : ι), 0 ≤ c i) (hu : ∀ (i : ι), 0 ≤ u i) (hcx : ∀ (i : ι), c i ≤ x i)
+  (hy : 0 ≤ ∑ i, y i) :
+  2 * (∑ i, u i) ^ 3 - RandomGrid.SpatialRates.charge A c u -
+      3 * (∑ i, u i) ^ 2 * (RandomGrid.SpatialRates.deficit u x + RandomGrid.SpatialRates.deficit u y) ≤
+    (∑ i, x i) ^ 3 + (∑ i, y i) ^ 3 - (∑ i, c i) ^ 3
+RandomGrid.SpatialRates.coefficient_sharp {C : ℝ} (h : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 2 - C * (1 - x) ≤ x ^ 3 + 1) : 3 ≤ C
+RandomGrid.SpatialRates.overload.{u_1, u_2} {ι : Type u_1} [Fintype ι] {E : Type u_2} [Fintype E] (w : E → ι → ℝ)
+  (b q : ι → ℝ) (r : E → ℝ) (hw : ∀ (e : E) (i : ι), 0 ≤ w e i) (hq : ∀ (i : ι), 0 ≤ q i) (hq' : ∀ (i : ι), q i ≤ 1)
+  (hr : ∀ (e : E) (i : ι), 0 < w e i → r e ≤ q i) :
+  ∑ e, r e * ∑ i, w e i - ∑ i, q i * b i ≤ ∑ i, max (∑ e, w e i - b i) 0
+RandomGrid.SpatialRates.many_witnesses.{u_1} {ι : Type u_1} [Fintype ι] (p W : ι → ℝ) (hp : ∀ (i : ι), 0 ≤ p i)
+  (hw : ∀ (i : ι), 0 ≤ W i) {T B g : ℝ} (ht : 0 ≤ T) (hg : 0 ≤ g) (hit : (∑ i, if 0 < W i then p i else 0) ≤ B)
+  (gap : g + T * B ≤ ∑ i, p i * W i) : g ^ 2 ≤ (∑ i, if T ≤ W i then p i else 0) * ∑ i, p i * W i ^ 2

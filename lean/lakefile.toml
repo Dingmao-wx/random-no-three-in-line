@@ -687,3 +687,6 @@ name = "PairScore"
 
 [[lean_lib]]
 name = "Mixture"
+
+[[lean_lib]]
+name = "SpatialRates"

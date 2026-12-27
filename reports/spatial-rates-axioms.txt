@@ -1,0 +1,6 @@
+'RandomGrid.SpatialRates.charge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.SpatialRates.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.SpatialRates.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.SpatialRates.coefficient_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.SpatialRates.overload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomGrid.SpatialRates.many_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]

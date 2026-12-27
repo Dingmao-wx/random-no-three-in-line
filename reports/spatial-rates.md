@@ -16,3 +16,14 @@ The [earlier counting and overlap paper](../paper/RandomGridOverlap.pdf) already
 4. Section 6 uses two limits for a local rate. A probability with the same exponent as the hit event can still be a vanishing fraction of that event. No conditional probability tending to one is inferred from this comparison.
 
 Run `python -B manuscripts/spatial-rates/check_allocation.py` from the repository root. In the two-cell example the full budget exceeds the total cost by 4, but one cell has deficit 2. The checker compares an integer flow with every cut for 1,280 further signed examples on up to eight vertices and arities one through five. This checks the finite identity on those inputs only.
+
+### Lean supplement
+
+[Source](../lean/SpatialRates.lean) · [Statements](spatial-rates-statements.txt) · [Axiom lists](spatial-rates-axioms.txt)
+
+- `charge_lower`, `scalar_bound` and `line_bound` prove (5.3) for every finite label set. The charge is written as an ordered triple sum, expanding the paper's contracted expression. Removing the common excess before taking the tangent only charges deficits below the target. This strengthens the [first draft](https://github.com/Dingmao-wx/random-no-three-in-line/blob/b1209188bb63fdc7f12de5f599a84a333097111c/manuscripts/spatial-rates/spatial-rates.pdf) with coefficient 6 and absolute discrepancies.
+- `coefficient_sharp` proves that the one-label special case already forces coefficient at least 3.
+- `overload` proves the lower bound on the excess for any given finite assignment, signed budgets and dominated edge tests. It does not construct an optimal assignment.
+- `many_witnesses` proves the finite truncated second moment step using a hit bound, a threshold and a guaranteed lower bound on the remaining expectation.
+
+From `lean/` run `lake build SpatialRates`, then `lake env lean CheckSpatialRates.lean` and `lake env lean PrintSpatialRates.lean`. The checks here used Lean 4.19.0 directly with cached Mathlib dependencies in two separate output directories. They agree on all six signatures and axiom lists. The measure allocation existence argument, the scan, the entropy estimates and the asymptotic spatial limits remain outside this supplement.

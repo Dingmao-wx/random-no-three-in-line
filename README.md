@@ -2,7 +2,7 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
-**Spatial rates.** The [new research draft](manuscripts/spatial-rates/spatial-rates.pdf) studies how often a prescribed spatial distribution occurs under nonuniform independent sampling. Its proposed hitting cost is the largest excess of the cubic projection energy over the sampling budget on a submeasure. See the [proof map and finite checks](reports/spatial-rates.md) for the relation to the earlier scalar results.
+**Spatial rates.** The [new research draft](manuscripts/spatial-rates/spatial-rates.pdf) studies how often a prescribed spatial distribution occurs under nonuniform independent sampling. Its proposed hitting cost is the largest excess of the cubic projection energy over the sampling budget on a submeasure. See the [proof map and finite checks](reports/spatial-rates.md) for the relation to the earlier scalar results. The [Lean supplement](lean/SpatialRates.lean) proves the sharp one-sided line inequality and other finite steps. The spatial limit theorems are still under review.
 
 **Verified result.** The [uniform Bernoulli isolation mean](reports/grid-mean.md) now has a Lean proof from the finite sample space, including the leading constant and a bound on the mass outside the boundary layer. See the [printed statements](reports/grid-mean-statement.txt) for the critical mean and extinction results as well.
 

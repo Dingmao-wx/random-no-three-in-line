@@ -803,19 +803,23 @@ in each group.
 
 \subsection{Charging the overlap}
 On a single line abbreviate the three subdivided vectors by $x_j,y_j,c_j$
-and use $u_j=\rho w_{\ell,j}$. Drop indices for totals. Then
+and use $u_j=\rho w_{\ell,j}$. Drop indices for totals. We have the sharp one-sided bound
 \begin{equation}\label{cube}
  x^3+y^3-c^3\ge 2u^3-\sum_j c_j B_j((u_l)_l)
-              -6u^2\sum_j(|x_j-u_j|+|y_j-u_j|).
+              -3u^2\sum_j\big((u_j-x_j)_++(u_j-y_j)_+\big).
 \end{equation}
-For $c\le u$ apply the cubic tangent to $x,y$, retaining $c^3$.
-For $c>u$ the left side is at least $u^3$. Thus one may subtract
-$\min(c,u)^3$ and the two tangent deficits $3u^2((u-x)_++(u-y)_+)$
-from $2u^3$. Replacing $\min(c,u)$ by $\sum_j\min(c_j,u_j)$
-costs at most $3u^2\sum_j(x_j-u_j)_+$ since $c_j\le x_j$.
-Expand the resulting cube, split each monomial in the fractions
-$\beta_{i,\mathbf j}$ and bound its assigned factor by $c_j$,
-the others by their respective $u_l$. This gives \eqref{cube}.
+Put $t_j=\min(c_j,u_j)$ and $t=\sum_j t_j$. Expand $t^3$, split
+each monomial in the fractions $\beta_{i,\mathbf j}$ and bound
+the assigned factor by $c_j$ and the others by the respective $u_l$.
+This gives $t^3\le\sum_j c_j B_j((u_l)_l)$. The identity
+\[
+ x^3-c^3+t^3-(x-c+t)^3=3(x-c)(c-t)(x+t)\ge0
+\]
+lets us take cubic tangents at $u$ for $x-c+t$ and $y$.
+Since $x_j\ge c_j$, we have $x_j-c_j+t_j\ge\min(x_j,u_j)$.
+This proves \eqref{cube}. The coefficient 3 is best possible even
+with one label: take $c=0$, $y=u=1$ and let $x$ increase to one
+from below. Only the negative deviations in \eqref{balance} are needed.
 
 Let $S=X\cap Y$. By \eqref{quad}, uniformly in $x$,
 \[
@@ -1053,7 +1057,10 @@ the scan need no longer be small.
 \section*{Provenance and verification}
 This research draft was developed with OpenAI Codex (GPT-6) for proof
 exploration, drafting and checks. It incorporates project notes and
-parts of the scan proof from \cite{grid}. It awaits independent
+parts of the scan proof from \cite{grid}. The companion Lean file \texttt{SpatialRates.lean} verifies finite
+inequalities including \eqref{cube} and sharpness of its coefficient.
+The asymptotic spatial theorems here have no such certification.
+The manuscript awaits independent
 mathematical review. No priority or peer-review claim is made.
 
 \begin{thebibliography}{9}
