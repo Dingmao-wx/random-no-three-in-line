@@ -1,0 +1,7 @@
+6592 observations and 9176 addition ratios.
+210 candidate sets in cyclic mixture check.
+n = 10^20, max absolute error divided by lambda*delta: 0.6933247
+n = 10^40, max absolute error divided by lambda*delta: 0.09700693
+n = 10^60, max absolute error divided by lambda*delta: 0.01183871
+n = 10^80, max absolute error divided by lambda*delta: 0.001364576
+Figure coordinates match the two limit curves.

@@ -1,0 +1,561 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\usepackage{tikz}
+\definecolor{mix}{RGB}{169,65,28}
+\input{curves}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Recovery profiles of transitive hypergraphs}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\hypersetup{pdftitle={Prescribing recovery profiles in vertex-transitive hypergraphs}}
+\begin{document}
+\paperheading{Prescribing recovery profiles in\\vertex-transitive hypergraphs}
+\begin{abstract}
+Plant a uniform edge of a uniform hypergraph and add random vertices.
+We construct vertex-transitive examples for which the expected posterior
+overlap, as the fixed sample size crosses a window of order $\sqrt n$
+about $n$, converges to any prescribed survival function at its continuity
+points. Independent noise gives the convolution with a standard Gaussian.
+All examples have $n^2$ vertices, edge size asymptotic to $n^{4/5}$,
+asymptotically the same edge count and the same inclusion probabilities
+as a uniform set up to relative error $\exp(-n^{1/32})$ for every
+set of at most $n^{1/32}$ vertices. We also give a model with a
+nonconstant spatial density in which both experiments have a Gaussian
+component. In that model two observations of the same plant can have
+strictly positive limiting decision covariance at half height even
+under a mean-square approximation of the logarithmic deletion costs.
+\end{abstract}
+
+\section{The two experiments}
+
+Let $\cF$ be a nonempty simple $k$-uniform hypergraph on $N$ sites.
+Draw $X$ uniformly from $\cF$. Add $T-k$ sites chosen uniformly
+without replacement from its complement, or include each site of the
+complement independently with probability $p$. Write $S$ for the
+observation and $y=T$ or $y=k+(N-k)p$ for its expected size.
+We use subscripts $1,0$ for fixed and independent sampling.
+The posterior is uniform on $\cF[S]=\{A\in\cF:A\subseteq S\}$.
+With $\mu_i=\Prob(i\in X\mid S)$ put
+\[
+ Q(S)=k^{-1}\sum_i\mu_i^2,\qquad
+ H(S)=\ind_{\{Q(S)>1/2\}},\qquad u_b(y)=\E Q(S).
+\]
+Thus $Q$ is the conditional expected intersection of two posterior
+draws divided by $k$. The normalized mean squared error of the posterior
+mean is $1-u_b$. Both curves are nonincreasing. Adding more noise
+outside the current observation does not depend on the plant given
+that observation, so conditional Jensen applies to the squared norm.
+We study the finer scale $x=(y-n)/\sqrt n$.
+
+Sharp thresholds for planted subgraphs and more general recovery
+curves were studied in \cite{MNSSZ,LPRZ}. The Bayesian formulation
+of spread estimates in \cite{spread} also uses posterior intersections.
+Our question concerns the shape inside a vanishing relative window,
+for a specified uniform prior. We use transitivity on vertices.
+Transitivity on \emph{edges} would make every conditional success
+probability given the plant identical by symmetry. A related draft
+\cite{grid} gives sufficient conditions for a Gaussian mixture in a
+grid experiment. The construction and proof below are independent of
+that draft.
+
+Take $n$ even, $N=n^2$, $k=2\lfloor n^{4/5}/2\rfloor$ and put
+$\lambda=k/\sqrt n$. A parameter $\theta\in\{1,1/2\}$ specifies an
+active set $U$ of size $m=\theta N$. All edges lie in $U$.
+When $\theta=1/2$, the other sites are isolated and transitivity
+refers only to $U$. Write $\Phi$ for the standard normal distribution
+function. For a law $\nu$ on $\mathbb R$ set
+\[
+ G_{\nu,\sigma}(x)=\int\Phi((a-x)/\sigma)\,d\nu(a)\quad(\sigma>0),
+ \qquad G_{\nu,0}(x)=\nu((x,\infty)).
+\]
+
+\begin{theorem}\label{thm:main}
+For each probability law $\nu$ on $\mathbb R$ and each choice of
+$\theta$, there is a sequence of deterministic simple hypergraphs
+invariant under a cyclic group acting regularly on $U$, with
+the following properties.
+\begin{enumerate}
+\item There is a common $M=M(n,\theta)$ independent of $\nu$,
+specified in \eqref{eq:target}, with $|\cF|/M=1+O(e^{-n^{1/32}})$.
+For every $A\subseteq U$ of size $j\le n^{1/32}$,
+\begin{equation}\label{eq:design}
+ \left|\frac{\Prob(A\subseteq X)}{(k)_j/(m)_j}-1\right|
+ \le e^{-n^{1/32}},
+\end{equation}
+where $(a)_j$ is a falling factorial.
+\item If $(y-n)/\sqrt n\to x$, then
+\[
+ u_b(y),\ \Prob(H=1)\ \longrightarrow\
+ G_{\nu,\sigma_b}(x),\qquad \sigma_b^2=1/\theta-b
+\]
+at every continuity point of this function. Moreover
+$\E|Q-H|\to0$ even at discontinuities.
+\item There are real functions $a_n(X)$ with law converging to
+$\nu$. Whenever $\sigma_b>0$, at the same levels,
+\begin{equation}\label{eq:conditional}
+ \E_X\left|\Prob(H=1\mid X)-
+       \Phi((a_n(X)-x)/\sigma_b)\right|\to0.
+\end{equation}
+For $\theta=1$ in the fixed-size experiment the corresponding
+approximation is by $\ind_{\{a_n(X)>x\}}$ at continuity points.
+\end{enumerate}
+\end{theorem}
+
+For example, use equally weighted atoms at $-a,a$ for $a>0$.
+At $x=0$ the mean tends to $1/2$. For two independent observations
+given the same plant, the limiting probability of two high decisions is
+\begin{equation}\label{eq:pair}
+ \tfrac14+(\Phi(a/\sigma_b)-\tfrac12)^2
+\end{equation}
+if $\sigma_b>0$, and $1/2$ if $\sigma_b=0$.
+Indeed the probability is the second moment of conditional success.
+For positive $\sigma_b$ the limit curve is strictly decreasing,
+so the same conclusion holds at the actual first half-height crossing
+by bracketing with $x=\pm\epsilon$. The point mass at zero instead
+gives $1/4$ at these positive-variance crossings. In particular the
+small-set data in \eqref{eq:design}, even with vertex transitivity
+on the entire population when $\theta=1$, do not determine this
+probability in independent noise.
+
+\begin{proposition}\label{prop:energy}
+The examples also satisfy, for $b=0$, uniformly for
+$|y-n|\le\sqrt n\log n$,
+\begin{equation}\label{eq:energy}
+ \E[Q(1-Q)]=o(1),\qquad
+ \E\sum_{i\in S\setminus X}
+ \left[-\log(1-\mu_i)-(1-H)\frac{k}{\theta n}\ind_{\{i\in U\}}\right]^2
+ =o(\lambda^2).
+\end{equation}
+\end{proposition}
+
+A site of posterior inclusion one cannot belong to $S\setminus X$.
+The weights in \eqref{eq:energy} have squared sum
+$n\lambda^2/\theta$. This gives the deletion hypothesis
+of \cite[Proposition 18.2]{grid}, with $\Lambda=\lambda/\sqrt\theta$
+on, for instance, the interval $|y-n|\le\frac12\sqrt n\log n$.
+It is therefore possible to satisfy that hypothesis and have
+nonconstant conditional success at half height.
+
+
+\section{A cyclic family with many balanced partitions}
+
+Identify $U$ with $\mathbb Z/m\mathbb Z$. Use the parameters
+\[
+ J=\lceil\exp(n^{1/25})\rceil,\qquad
+ g=n^{1/16},\qquad d=n^{1/32},\qquad B=\log n .
+\]
+Choose $J$ numbers $a_j$ in $[-B/4,B/4]$ whose uniform empirical
+law tends to $\nu$, for example by clipping midpoint quantiles.
+Let $k_{j,+}$ be the nearest integer to
+$k(1+\sqrt{2\theta(B-a_j)/\lambda})/2$, and set
+\[
+ k_{j,-}=k-k_{j,+},\qquad
+ \delta_j=(k_{j,+}-k_{j,-})/k.
+\]
+Thus $\delta_j\asymp n^{-3/20}\sqrt B$ and
+$\lambda\delta_j^2/(2\theta)=B-a_j+O(\lambda\delta_j/k)$.
+
+Choose balanced signs on $U$ independently for each $j$, uniformly
+among vectors with $m/2$ plus signs. Include their cyclic shifts.
+Index this list by $i=(j,s)$, write $f_i$ for a sign vector and
+inherit $a_i,\delta_i,k_{i,\pm}$ from $j$. There are $D=Jm$ indices.
+Let $\cL_i$ be the uniform law on $k$-sets in $U$ with
+$k_{i,\pm}$ sites of each sign. Define the auxiliary prior
+$\pi=D^{-1}\sum_i\cL_i$. Write $f(A)=\sum_{v\in A}f(v)$.
+
+\begin{lemma}\label{lem:dictionary}
+The signs may be fixed so that
+\begin{align}
+ |\langle f_i,f_l\rangle|&\le m n^{-1/3}\quad(i\ne l),
+                                                    \label{eq:corr}\\
+ \left|\frac{\pi\{X:A\subseteq X\}}{(k)_j/(m)_j}-1\right|
+     &\le e^{-3d}\qquad(|A|=j\le d,\ A\subseteq U).    \label{eq:dict}
+\end{align}
+Under $\cL_i$, except with probability at most $\exp(-n^{1/20})$,
+a plant satisfies
+\begin{align}
+ |f_l(X)|&\le k|\delta_i|n^{-1/3}+\sqrt k\, n^{3/100}
+                                    &&(l\ne i),       \label{eq:plant}\\
+ |X\cap(X+s)|&\le k/2 &&(s\ne0).                     \label{eq:orbit}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:corr} the mean inner product is zero for different
+base partitions, and $-m/(m-1)$ for distinct shifts of the same
+one. A transposition in a random permutation of a balanced list
+changes at most four summands. Exposing a permutation one place
+at a time has bounded martingale differences by swapping the
+next two possible values in the remaining completions. Azuma's
+inequality and a union bound over $D^2$ pairs suffice.
+For a fixed $A$, the average over shifts of one base partition's
+inclusion probability, divided by $(k)_j/(m)_j$, has mean one
+by permutation symmetry and lies in $[0,4^j]$ by the falling
+factorial formula. These $J$ random variables are independent,
+also when the prescribed counts differ. Hoeffding's inequality
+gives failure probability at most
+$2\exp(-2J e^{-6d}/16^j)$. Sum over at most $(1+m)^{\lfloor d\rfloor}$
+sets to obtain \eqref{eq:dict} simultaneously.
+
+For a plant from $\cL_i$ the mean of $f_l(X)$ is
+$k\delta_i\langle f_i,f_l\rangle/m$. Sampling within the two
+parts gives tails $2\exp(-c n^{6/100})$ at the displayed deviation,
+by the same exposure argument with $k$ draws. This beats the
+union over $D$ indices. For a nonzero shift the expected
+intersection is $O(k^2/m)$ by the pair inclusion bound. Replacing
+one selected point changes at most four terms, giving an
+$\exp(-\Omega(k))$ tail even after summing over shifts.
+\end{proof}
+
+Call a planted set satisfying \eqref{eq:plant}--\eqref{eq:orbit}
+good for index $i$ if it also belongs to the support of $\cL_i$.
+It belongs to no other layer since $f_i(X)=k\delta_i$.
+A good plant has a unique label $a_i$. Assign any remaining plants
+label zero.
+
+\section{Selecting whole orbits}
+
+Let $t_*$ be an even integer nearest to
+$k+(m-k)(n-k)/(N-k)$ and fix the common target
+\begin{equation}\label{eq:target}
+ M=\left(\frac{(m/2)_{k/2}}{(t_*/2)_{k/2}}\right)^2 e^{-\lambda B}.
+\end{equation}
+This has log $k\log n+O(k^2/n+\lambda B)$.
+For each cyclic orbit of $k$-sets in $U$ select the entire orbit
+independently with probability $M\pi(X)$ for a representative $X$.
+This is well defined since $\pi$ is shift invariant. The probabilities
+are at most $\exp(-c k\log n)$ since each layer has log size
+$k\log(m/k)+O(k)$ and $m/k\asymp n^{6/5}$. There is only one
+selection per orbit. The output is simple and has expected size $M$.
+
+For a sample $S$ let
+\[
+ P_i(S)=\cL_i\{X:X\subseteq S\},\qquad
+ A(S)=\frac MD\sum_i P_i(S).
+\]
+This last expression is the expected induced count before any
+planting. Call $S$ balanced if each sign part of each layer has
+$\theta n/2+O(k)$ points in $S$, using tolerance $4k$.
+
+\begin{lemma}\label{lem:select}
+One can fix the orbit choices with the following properties.
+\begin{enumerate}
+\item The count and inclusion conclusions of Theorem~\ref{thm:main}
+hold. All but an $\exp(-n^{1/25})$ fraction of edges are good,
+and the label distribution is within $o(1)$ in total variation
+of the empirical list.
+\item In every balanced $S$ with $A(S)\ge e^g$,
+\[
+  \mu_v=(1+o(1))k/(\theta n)\quad(v\in S\cap U)
+\]
+uniformly, and $H=0$ for large $n$.
+\item In the planted uniform ordering, outside a set of trajectories
+of probability at most $e^{-g/2}$, at every size $T\le 2n$
+with $A(S_T)\le e^{-g}$, the plant is the only induced edge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Any count of a prescribed collection of edges is a sum of
+independent variables in $[0,m]$. At mean $a$, the relative-error
+tail for $0<\epsilon\le1$ is at most
+$2\exp(-c\epsilon^2 a/m)$ by the multiplicative Chernoff bound
+after rescaling. Apply this with $\epsilon=e^{-3d}$ to the total,
+to the counts through sets of size at most $d$ and to the good
+edges of each index. Their means are respectively $M$,
+$M(k)_j/(m)_j$ up to the error in \eqref{eq:dict}, and
+$(1+O(e^{-n^{1/20}}))M/D$. The errors in the good counts
+sum to $o(M)$. The stronger bound on the bad fraction follows
+by Markov's inequality applied directly to the expected bad count.
+For part 2, the expected degree of $v$ inside $S$ is
+$(1+o(1))k A(S)/(\theta n)$ since in each layer the ratio is the
+prescribed sign count divided by the available sign count.
+Use relative error $1/n$ for these degrees and induced counts.
+Since $e^g$ dominates every polynomial, the bounds survive
+a union over all $2^N$ observations and sites. Then
+$Q\le\max_v\mu_v=o(1)$.
+
+For part 3 average the number of selected plants giving a failing
+trajectory, integrating over orderings separately for each plant.
+Conditional on selecting the plant's orbit the other orbits are
+unchanged. Given a trajectory, at each small-count size the
+expected number of other-orbit competitors is at most $e^{-g}$.
+For a plant satisfying \eqref{eq:orbit}, an orbit mate would require at least $k/2$
+specified additional sites, of probability at most $(3/n)^{k/2}$
+through size $2n$. Thus the average failure count is at most
+\[
+ M\{2n e^{-g}+m(3/n)^{k/2}+\exp(-\Omega(k))\}.
+\]
+Here we only exclude failures of \eqref{eq:orbit}, which have
+probability $\exp(-\Omega(k))$ independently of the need for
+\eqref{eq:plant}. Markov's
+inequality and concentration of the total give the claim.
+All the requirements hold together with probability tending to one.
+\end{proof}
+
+
+\section{Which partition determines recovery?}
+
+Fix a realization as in Lemma~\ref{lem:select}.
+For $t=|S\cap U|$ and $v_l=f_l(S\cap U)$ we have
+\begin{equation}\label{eq:fall}
+ P_l(S)=\prod_{\pm}\frac{((t\pm v_l)/2)_{k_{l,\pm}}}
+                               {(m/2)_{k_{l,\pm}}}.
+\end{equation}
+A good plant of index $i$ puts a small excess in its own plus
+part. Define
+\[
+ Z=\frac{t-t_*}{\theta\sqrt n}-x,\qquad
+ V=\frac{v_i-k\delta_i}{\theta\sqrt n}.
+\]
+Uniformly conditional on any such plant, for $|x|\le B$, $Z$
+converges in distribution to a centred normal of variance
+$1/\theta-b$ if this is positive. Indeed the noise count in
+$U$ is binomial with parameters $m-k,p$ or hypergeometric with
+population $N-k$, $m-k$ successes and $T-k$ draws. Its mean
+after adding $k$ is $t_*+\theta x\sqrt n+O(1+kB/\sqrt n)$.
+For the latter model one may couple uniform draws with replacement
+to sampling without replacement by redrawing repeats. The expected
+number of altered positions is $O(n^2/N)=O(1)$.
+If $\theta=b=1$, then $Z=0$ exactly since $n$ is even.
+The variable $V$ is tight in both experiments. In the latter
+zero-variance case $V$ has a standard normal limit by the same
+coupling, since the complement sign mean is $-k\delta_i/(N-k)$
+and its population variance tends to one.
+
+\begin{lemma}\label{lem:expansion}
+Uniformly for $|x|\le B$ and conditional on any good plant,
+with probability tending to one,
+\begin{equation}\label{eq:master}
+ \log A(S)=\lambda(x+Z-a_i+\delta_i V)
+                       +o(\lambda\delta_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With probability tending to one we have $|Z|,|V|\le 2B$
+and, for $l\ne i$,
+$|v_l|=O(\sqrt n\,n^{3/100})$. For the latter use
+\eqref{eq:plant}, the complement mean and the bounded sampling
+tail $\exp(-c n^{6/100})$ followed by a union bound over $D$
+indices. In independent sampling this tail follows by Bernstein's
+inequality since the variance is $O(n)$, and in uniform sampling
+by exposing the $O(n)$ draws. In particular $S$ is balanced.
+All $|v_l|$ are $O(n^{13/20}\sqrt B)$.
+
+Write $P_*=( (t_*/2)_{k/2}/(m/2)_{k/2})^2$. On this event,
+uniformly over the list, we claim
+\begin{equation}\label{eq:expand}
+ \log(P_l(S)/P_*)
+ = \lambda(x+Z)+\frac{k\delta_l v_l}{\theta n}
+     -\frac{\lambda^2\delta_l^2}{2\theta}+O(n^{1/10}B^3).
+\end{equation}
+We detail the error because the constant terms of order $k^3/n^2$
+would be too large to discard. For $r\asymp k$ and $u\asymp n$
+or $u\asymp n^2$ expand
+\[
+ \log(u)_r=r\log u-\sum_{j=1}^3
+           \frac{r^{j+1}}{j(j+1)u^j}+O(1).
+\]
+The omitted lower powers cost $O(k/n)$ and the Taylor remainder
+is $O(k^5/n^4)=O(1)$. The logarithmic terms after subtraction
+are $k(t-t_*)/t_*+k\delta_l v_l/t+
+O(k((t-t_*)^2+v_l^2)/n^2)$. Replacing the denominators by
+$\theta n$ costs $O(n^{1/10}B^2)$, using $t,t_*=\theta n+O(k)$.
+For $j=1,2,3$ the two sign terms in the numerator sum, before
+their factor $-1/(j(j+1))$, to
+\[
+ \frac{k^{j+1}}{t^j}
+ \left[1+\binom{j+1}2\delta_l^2+
+ O\left(\delta_l^4+|\delta_l v_l|/t+v_l^2/t^2\right)\right].
+\]
+The constant term is subtracted at $t_*$, so its change is
+$O((k^{j+1}/n^j) B/\sqrt n)$. For $j\ge2$ the quadratic term
+is $O(n^{1/10}B)$ or smaller. For $j=1$ retain it at
+$t=\theta n$ with error $O(n^{1/10}B)$. The remaining terms
+fit the stated error, and the denominator power terms are
+$O(k^2/m)$. This proves \eqref{eq:expand}.
+
+For $l=i$ the linear imbalance term is
+$\lambda^2\delta_i^2/\theta+\lambda\delta_i V$.
+For $l\ne i$ it is $O(\lambda\delta_l n^{3/100})=o(\lambda)$.
+Thus after the common term $\lambda(x+Z)$, the true layer gains
+$\lambda(B-a_i)+o(\lambda)$ and every other layer loses
+$\lambda(B-a_l)+o(\lambda)$. The sum of the latter contributions
+is negligible even after allowing $D$ choices.
+The cost $\log D=O(n^{1/25})$ and the expansion error are both
+$o(\lambda\delta_i)$. Equations \eqref{eq:target} and
+\eqref{eq:expand} give \eqref{eq:master}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the labels specified after Lemma~\ref{lem:dictionary}.
+When $\sigma_b>0$, \eqref{eq:master} puts $A(S)$ below $e^{-g}$
+or above $e^g$ according as $x+Z<a_i$ or $x+Z>a_i$,
+up to an event of vanishing probability. This follows from
+uniform normal approximation, tightness of $V$ and $g=o(\lambda)$.
+For $\theta=b=1$ use the finer test $x+\delta_i V<a_i$
+instead, since $g=o(\lambda\delta_i)$ and $V$ has a uniform
+normal approximation. The probability of the intermediate
+range tends to zero in either case, including for an atom
+at $x$ in the latter case.
+
+At the small end the plant is unique except on a negligible
+event by Lemma~\ref{lem:select}. For independent noise we first
+draw the count and then use the uniform ordering, with count
+above $2n$ exponentially unlikely. At the large end $Q=o(1)$
+by the same lemma. Consequently the tests predict $H$ with
+vanishing error and $\E|Q-H|\to0$. Conditioning on $X$ gives
+\eqref{eq:conditional} for positive variance. When $\theta=b=1$
+it gives the stronger approximation in mean absolute error
+\begin{equation}\label{eq:fine}
+ \Prob(H=1\mid X)=\Phi((a_i-x)/\delta_i)+o_{L^1}(1)
+\end{equation}
+on good plants, using the actual normalized displacement $x$.
+At any continuity point of the target survival function we can
+exclude an arbitrarily small neighbourhood of that point and
+then send its length to zero. This gives the asserted indicator
+approximation and convergence. The degree and count claims
+were proved in Lemma~\ref{lem:select}.
+\end{proof}
+
+
+\section{A short interval of uncertain counts}
+
+\begin{proof}[Proof of Proposition~\ref{prop:energy}]
+A qualitative central limit theorem is insufficient for controlling
+a squared loss on the intermediate count range. Instead, conditional
+on $X$, first order the $m-k$ active nonplant sites uniformly.
+Independently draw their noise count $J'$ with law
+$\operatorname{Bin}(m-k,p)$. Its largest atom is $O(n^{-1/2})$
+by Stirling's formula uniformly for $|x|\le B$.
+
+Along this order consider the range of counts for which the
+observation is balanced. This is an interval since every sign
+count increases weakly. At each step internal to the interval,
+adding an active site to a sign part of current size $r$ multiplies
+the corresponding layer probability by
+\[
+ \frac{r+1}{r+1-k_{l,\pm}}\ \ge\ 1+c k/n .
+\]
+All layer probabilities are positive here. Thus $\log A$ increases
+by at least $c' k/n$, so at most $1+O(gn/k)$ balanced counts
+can satisfy $|\log A|\le g$. The probability of that band is
+$O(g/\lambda+n^{-1/2})=o(k/n)$ since $g=n^{1/16}$.
+The probability of imbalance is also $o(k/n)$, uniformly over
+all plants: conditional sign counts have means within $2k$ of
+$\theta n/2$ and Bernstein tails $\exp(-c k^2/n)$ suffice for
+the union bound. The binomial tail for $|S|>2n$ and the uniqueness
+exception in Lemma~\ref{lem:select} are smaller still.
+
+All the bad observations can be defined using $S$ alone: take
+imbalance, excess size, the band and nonuniqueness at the small
+end. This matters when averaging the loss given $S$.
+For $q_i=1-\mu_i$, the expected unadjusted sum of squared losses
+given $S$ is $\sum_{i\in S}q_i\log^2 q_i\le\sum_i\mu_i^2\le k$,
+with zero at $q_i=0$. The inequality follows from
+$\sqrt q\,|\log q|\le1-q$. The squared weight sum is $O(\lambda^2)$
+on $|S|\le 2n$ and at most polynomial on its exponential tail.
+Thus bad observations contribute $o(\lambda^2)$.
+At the unique end $H=1$ and every noise loss vanishes.
+At the large end $H=0$ and on every active observed site
+$-\log(1-\mu_i)=(1+o(1))k/(\theta n)$ uniformly. Inactive
+sites cost zero. This proves the loss estimate. The same three
+ranges give the first assertion of \eqref{eq:energy}.
+\end{proof}
+
+\paragraph{Scope.}
+The construction changes the hypergraph with the target law.
+The uniform estimates concern subsets of the active set.
+When $\theta=1/2$ one can use the centred test
+$2\ind_U-1$ with plant average exactly one. In that case the
+same example has fixed-size spatial variance one and independent
+spatial variance two in the normalized coordinate. When $\theta=1$
+there are no inactive sites, and the finer fixed-size scale in
+\eqref{eq:fine} comes from the plant's own partition. These examples
+leave open whether the centre concentrates for legal sets of the
+square grid. In particular no geometric line constraint is imposed
+in this construction.
+
+\paragraph{Reproducibility and disclosure.}
+The proof is probabilistic and gives existence. The accompanying
+script checks finite identities and the expansion numerically and generates the solid curves of Figure~1.
+It does not generate the asymptotically large families.
+OpenAI Codex assisted with the construction, arguments, exposition,
+typesetting and code. This is a research draft for independent review.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.10cm,y=4.4cm,font=\small]
+ \foreach \a/\b in {0/0,.25/.25,.5/.50,.75/.75,1/1}{
+  \draw[black!14] (-5,\a)--(5,\a);
+  \node[left] at (-5,\a) {\b};
+ }
+ \foreach \a in {-4,-2,0,2,4}{
+  \draw[black!12] (\a,0)--(\a,1);
+  \node[below] at (\a,0) {$\a$};
+ }
+ \draw[ink,line width=1.25pt] plot coordinates {\singleplot};
+ \draw[mix,line width=1.25pt] plot coordinates {\mixedplot};
+ \draw[ink,densely dashed,thick] (-5,1)--(0,1)--(0,0)--(5,0);
+ \draw[mix,densely dashed,thick] (-5,1)--(-2,1)--(-2,.5)--(2,.5)--(2,0)--(5,0);
+ \fill[ink] (0,.5) circle(2pt);
+ \node at (0,-.17) {Normalized sample size $(y-n)/\sqrt n$};
+ \node[rotate=90] at (-5.98,.5) {Mean overlap};
+ \draw[ink,line width=1.5pt] (-4.5,1.12)--(-3.8,1.12);
+ \node[right] at (-3.7,1.12) {One centre at $0$};
+ \draw[mix,line width=1.5pt] (-.2,1.12)--(.5,1.12);
+ \node[right] at (.6,1.12) {Equal mass at $-2,2$};
+\end{tikzpicture}
+\caption{Two prescribed limit laws on the full population.
+Dashed steps show the fixed-size limits away from jumps, with
+vertical segments only as guides. Solid curves show independent
+noise. Both solid curves pass through $(0,1/2)$, yet their
+same-plant joint success probabilities there are $0.25$ and
+approximately $0.478$.}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{LPRZ} D. Lee, F. Pernice, A. Rajaraman and I. Zadik,
+The fundamental limits of recovering planted subgraphs,
+\href{https://arxiv.org/abs/2503.15723}{arXiv:2503.15723} (2025).
+\bibitem{MNSSZ} E. Mossel, J. Niles-Weed, Y. Sohn, N. Sun and I. Zadik,
+Sharp thresholds in inference of planted subgraphs,
+\href{https://proceedings.mlr.press/v195/mossel23a.html}{COLT 2023}.
+\bibitem{spread} E. Mossel, J. Niles-Weed, N. Sun and I. Zadik,
+A Bayesian proof of the spread lemma,
+\emph{Random Structures \& Algorithms} \textbf{66} (2025), e70008.
+\href{https://doi.org/10.1002/rsa.70008}{doi:10.1002/rsa.70008}.
+\bibitem{grid} Extremal size and limiting shapes in the random
+no-three-in-line problem, related research draft,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/2c65dd25a8608a73eecf5a25f09c57113c283764/manuscripts/grid}{Sections 16--18}.
+\end{thebibliography}
+\end{document}
