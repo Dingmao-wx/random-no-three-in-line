@@ -1,0 +1,10 @@
+255 binary families checked, 42 need a positive discrepancy.
+156 polynomial prefixes pass the projection test.
+96 one-row factorial identities and budgets checked.
+45 tilt comparisons and 6 centre equations checked.
+Mean one, k=q, d=(q-1)/2. Saddle predictions, not observed frequencies.
+ q    h        tilt      log hit   lambda_rec  lambda_0   lambda_hit
+  101    8.823  0.490641    -1.9337     9.81029   10.28213   10.75888
+  401   18.876  0.495631    -3.5575    19.68941   20.17521   20.66436
+ 1601   38.920  0.497866    -6.4183    39.61198   40.10481   40.59951
+64007  251.974  0.499669   -33.9784   252.51907  253.01792  253.51709

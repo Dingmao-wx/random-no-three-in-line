@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Random transversals and the Sibuya law}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Var}{\operatorname{Var}}
+\hypersetup{pdftitle={Random transversals and the Sibuya law at the first moment threshold}}
+\begin{document}
+\paperheading{Random transversals and the Sibuya law\\at the first moment threshold}
+\begin{abstract}
+Take a family of transversals of $k$ rows with $q$ sites each, such
+that every prescription on $d$ rows has exactly one extension. Retain
+sites independently with probability $p$. At $p=q^{-d/k}$ the expected
+number of surviving transversals is one. When $qp\to\infty$ and
+$k/(qp)\to\infty$, the probability of any survivor is exponentially
+small in $k/(qp)$, and conditional on survival the count tends in
+total variation to a Sibuya law of parameter $1/2$. We give an
+asymptotic equivalent for this probability, locate the Gaussian
+transition for existence and a separate transition for recovering
+a planted transversal, and describe the interaction with empty rows.
+The proof conditions on the row sizes. A general estimate deduces
+Poisson approximation from a one-sided second factorial moment
+bound and one sparse row. The required pair bound for arbitrary families is equivalent to a
+variance bound on every coordinate projection. No linear structure
+is needed.
+\end{abstract}
+
+\section{The discrepancy at mean one}
+Let $1\le d\le k$ and $q\ge2$ be integers. The ground set is
+$[k]\times[q]$. Each edge of $\HH$ selects one site in every row.
+Assume that for \emph{each} choice of $d$ rows and one site in each
+there is exactly one edge extending that choice. In the terminology
+of designs this is an orthogonal array of strength $d$ and index one.
+Thus $|\HH|=q^d$, and two distinct edges agree on at most $d-1$
+rows. We only make assertions for parameters admitting such a family.
+
+Retain sites independently with probability $p\in(0,1)$. Let $Z$ count
+the surviving edges, $H=\{Z>0\}$, and write
+\begin{equation}\label{param}
+ m=\E Z=q^d p^k,\quad \lambda=qp,\quad
+ h=\frac{k(1-p)}{\lambda},\qquad p_0=q^{-d/k}.
+\end{equation}
+Except in finite statements, the basic assumptions will be
+\begin{equation}\label{regime}
+             k\to\infty,\qquad p\to0,\qquad \lambda\to\infty.
+\end{equation}
+The results are uniform over the choice of the array. In fact the
+rare-event and window theorems below hold under the projection criterion
+of Proposition~\ref{projection} with $\delta=o(1)$, replacing $q^d$ by the family size. Use natural logs
+and total variation distance defined by the supremum over events.
+
+\begin{theorem}[At the first moment threshold]\label{first}
+Assume \eqref{regime}, $p=p_0$ and $h\to\infty$. Then
+\begin{equation}\label{hitfirst}
+ \log\PP(H)=-(1/8+o(1))h,\qquad
+ {\cal L}(Z\mid H)\ \xrightarrow{\ \rm TV\ }\ {\rm Sibuya}(1/2).
+\end{equation}
+The limiting law has generating function $1-\sqrt{1-z}$.
+If also $k/\lambda^2\to0$, then
+\begin{equation}\label{simple}
+             \PP(H)\sim\sqrt{2/h}\,\exp(-h/8).
+\end{equation}
+An equivalent without the extra hypothesis is given in
+Theorem~\ref{rare}.
+\end{theorem}
+
+Thus, given a hit, the probability of exactly one solution tends to
+$1/2$. The conditional laws are tight, even though their means diverge
+as $1/\PP(H)$. The limit has infinite mean. Prescribing the number of sites
+in each row produces quite different behaviour. If the prescribed
+row sizes give conditional mean tending to one and just one row is
+large and sparse, the count converges to $\Poi(1)$.
+
+\paragraph{A polynomial example and comparison.}
+Over a field of order $q$, take $k\le q$ distinct arguments and
+use as edges the evaluations of the polynomials of degree less than
+$d$. Interpolation verifies the hypothesis. With $k=q$ and
+$d/q\to\alpha\in(0,1)$, at $p_0$ one has $h=q^{d/q}-1$.
+Formula~\eqref{simple} holds when $\alpha<1/2$.
+The distinction between $q^{d/q}$ and $q^{d/q}-1$ matters in the
+equivalent.
+
+For this full-length example, Potukuchi \cite[Lemma 6 and Theorem 7]{Pot}
+already proved a sharp multiplicative threshold in the analysis of
+Andreev's problem. His degree bound is inclusive, so it corresponds
+to $d-1$ here. We study the displacement and width inside the
+multiplicative window and the count law when the event is rare.
+We work directly with incidence counts for an arbitrary array.
+The Sibuya distribution is classical; see e.g.\ Letac \cite{Letac}.
+It appears here by mixing Poisson probabilities over the local
+distribution of the log conditional mean. We include that computation.
+
+\subsection{Exact centring and two windows}
+For $L\sim\Bin(q,p)$ and real $t$ put
+\begin{equation}\label{cumulant}
+ K(t)=t\log m+k\log \E[(L/\lambda)^t\ind_{\{L>0\}}],
+\end{equation}
+where the summand is defined to be zero at zero, even for $t\le0$.
+All derivatives are of a finite sum on positive support. In particular
+$K(0)=\log \PP(\text{all rows nonempty})$ and $K(1)=\log m$.
+Let $\Phi$ denote the standard normal distribution function.
+
+Under the planted law $\QQ$ choose a uniform edge, include it and
+sample every other site independently with probability $p$. Given
+the sample, the edge is uniform among the $Z$ survivors. Write
+$P_{\rm rec}$ for the optimal probability of identifying this
+edge from the sample, without computational restrictions.
+
+\begin{theorem}[Existence and recovery]\label{windows}
+Under \eqref{regime} with $h\to\infty$,
+\begin{align}
+ \PP(H)&=e^{K(0)}
+       \left[\Phi\left(\frac{K'(0)}{\sqrt{K''(0)}}\right)+o(1)\right],
+                                                       \label{null}\\
+ P_{\rm rec}=\frac{\PP(H)}{m}
+      &=\Phi\left(-\frac{K'(1)}{\sqrt{K''(1)}}\right)+o(1).\label{plant}
+\end{align}
+For $j=0,1$ we have
+$K'(j)=\log m+(j-1/2)h+O(k/\lambda^2)$ and $K''(j)\sim h$.
+The two displays give additive errors inside their respective windows.
+In particular the error term in the centring cannot in general be
+discarded on the scale $\sqrt h$.
+\end{theorem}
+
+\begin{theorem}[The intervening rare events]\label{rare}
+Under \eqref{regime} suppose $h\to\infty$ and
+$\log m/h\to b\in(-1/2,1/2)$. There is a unique $\tau\in(0,1)$
+with $K'(\tau)=0$ for all sufficiently large parameters, and
+$\tau\to t_*=1/2-b$. Then
+\begin{align}
+ \PP(H)&\sim\frac{e^{K(\tau)}}{\sqrt{2\pi K''(\tau)}}
+                   \frac{\Gamma(1-\tau)}{\tau},\label{saddle}\\
+ {\cal L}(Z\mid H)&\ \xrightarrow{\ \rm TV\ }\ {\rm Sibuya}(t_*),
+ &\PP({\rm Sibuya}(t_*)=j)&=
+ \frac{t_*\Gamma(j-t_*)}{\Gamma(1-t_*)\,j!},\quad j\ge1.\label{sibuya}
+\end{align}
+In particular $h^{-1}\log\PP(H)\to-t_*^2/2$.
+\end{theorem}
+
+\begin{theorem}[Uniform relative approximation]\label{relative}
+Under \eqref{regime} let the family satisfy \eqref{projectiontest}
+with $\delta=o(1)$, and let $M$ be the conditional mean of $Z$
+given the row sizes. Given those sizes take $Y\sim\Poi(M)$. Then
+\begin{equation}\label{allf}
+ \sup_f\left|\frac{\E f(Z)}{\E f(Y)}-1\right|\longrightarrow0,
+\end{equation}
+where $f$ ranges over nondecreasing functions on $[0,\infty)$
+with $f(0)=0$, $f(1)=1$ and $f(x)/x^2$ nonincreasing for $x>0$.
+There is no restriction on $m$ or $h$ beyond \eqref{regime}.
+\end{theorem}
+This includes the hit probability, powers of all orders from zero
+to two and, after normalization, all caps $\min(x,t)$ for $t>0$.
+For example the best sum of the false negative probability and
+$c$ times the false positive probability in testing planting
+against ordinary sampling is $\E\min(Z,cm)/m$. Thus one mixed
+Poisson law estimates this optimum with vanishing relative error
+simultaneously at all costs, even for exponentially small risks.
+The statement does not assert total variation approximation of
+the unrestricted count for unbounded $M$.
+
+\paragraph{Route through the proof.}
+Section~\ref{row} gives a finite Poisson bound for general hypergraphs.
+Section~\ref{pairs} verifies its one-sided hypothesis for arrays and
+relates it to fractional packing. Sections~\ref{tilt} and \ref{proofs}
+prove the limit laws. Section~\ref{width} gives the location on the
+$p$ axis, including a regime in which the empty-row probability and
+the Gaussian factor both matter. Section~\ref{mom} quantifies the
+smaller error scale in the logarithms of the moments.
+
+\section{A second factorial moment and a single row}\label{row}
+The next result only requires one distinguished set of vertices.
+Every edge contains exactly one vertex in it. All other vertices
+may be sampled according to an arbitrary joint law independent of the
+distinguished set. As usual $(z)_2=z(z-1)$.
+
+\begin{theorem}[One-row Poisson estimate]\label{one}
+From a distinguished row of $q$ sites take a uniform $l$-subset
+independently of the other sites, with $2\le l\le q/2$.
+Let $r=l/q$ and let $Z$ count fully retained edges of a finite
+hypergraph as above. If $M=\E Z$ and
+$\E(Z)_2\le(1+\delta)M^2$ for some $\delta\ge0$, then
+\begin{equation}\label{pois}
+ \tv({\cal L}(Z),\Poi(M))\le
+        11\big[rM+(\delta+1/l)M^2\big].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expose everything outside the row. Let $n_a$ be the number of
+otherwise complete edges asking for site $a$. Define
+\[
+ N=\sum_a n_a,\qquad C=\sum_a(n_a)_2,\qquad
+ V=\Var(rN),\qquad \Delta=rM+(\delta+1/l)M^2 .
+\]
+Writing $(l)_2/(q)_2=r^2(1-\gamma)$ gives
+$0\le\gamma=(q-l)/(l(q-1))\le1/l$. Since $\E rN=M$,
+\begin{align*}
+ \E(Z)_2
+ &=r^2(1-\gamma)\E(N)_2+
+                  (r-r^2(1-\gamma))\E C\\
+ &=(1-\gamma)(M^2+V-rM)+(r-r^2(1-\gamma))\E C .
+\end{align*}
+In particular,
+\begin{equation}\label{two}
+ (1-\gamma)V+(1-r(1-\gamma))r\E C\le\Delta,\qquad
+                      V+r\E C\le2\Delta.
+\end{equation}
+This is why a one-sided bound on the second factorial moment is
+enough here. It controls both the random mean and the cost of sites
+asked for by more than one edge.
+
+Let $b=\#\{a:n_a>0\}$. Counting selected occupied sites instead of
+edges changes the result only if a site of multiplicity at least
+two is sampled, at cost at most $r\E C/2$. Conditional on the outside,
+the count of sampled occupied sites is hypergeometric. Its distance
+from $\Bin(b,r)$ is at most $4rb^2/q$. Indeed for $b\le q/2$ reveal
+the $b$ membership bits in order. After $j$ bits of sum $S_j$, the
+mean absolute change of the next probability from $r$ is
+$\E|rj-S_j|/(q-j)\le 2rj/(q-j)$. Couple each bit with an independent
+Bernoulli bit using a fresh uniform and sum. For $b>q/2$ the bound
+is at least one. Replacing $\Bin(b,r)$ by $\Poi(rb)$ costs at most
+$br^2$ by coupling the individual summands (the one-term distance is
+$r(1-e^{-r})$). Replacing $rb$ by $rN$ costs at most $r(N-b)\le rC/2$.
+
+For any event $A$, the function
+$g(x)=\PP(\Poi(x)\in A)$ has $|g''|\le2$, by taking two forward
+differences of the indicator inside the Poisson expectation.
+Taylor expansion at $M$ therefore costs at most $V$ to pass from
+the mixed law with mean parameter $rN$ to $\Poi(M)$.
+The combined error is at most
+\[
+ r\E C+V+rM+\frac4l(M^2+V)
+ \le 2\Delta+\Delta+4\Delta+4\Delta.
+\]
+\end{proof}
+
+\begin{remark}
+A second factorial moment alone would not imply a Poisson limit.
+For example a variable taking zero and two with equal probabilities
+has mean and second factorial moment both one. In Theorem~\ref{one}
+the sparse uniform row provides the last independent sampling step.
+\end{remark}
+
+\section{Conditioning on all row sizes}\label{pairs}
+For now take independent uniform subsets of sizes $l_1,\ldots,l_k$.
+Write $r_i=l_i/q$ and $M=q^d\prod_i r_i$. If any $l_i=0$ the count
+vanishes. Otherwise set
+\[
+ b_i=\frac{1-1/l_i}{1-1/q},\qquad c_i=1/r_i-b_i .
+\]
+Both are nonnegative. The joint inclusion probability of two choices
+in row $i$, divided by $r_i^2$, is $b_i+c_i$ for equal sites and
+$b_i$ for different ones. Notice $b_i+c_i/q=1$.
+
+\begin{lemma}[Pair comparison]\label{pair}
+For each $X\in\HH$, conditional on retaining $X$, the expected
+number of \emph{other} retained edges is at most $M$.
+Consequently $\E(Z)_2\le M^2$ and $\Var Z\le M$.
+\end{lemma}
+\begin{proof}
+For a uniform edge $Y$ and any $S\subseteq[k]$, put
+$A_S=\{Y_i=X_i\ \forall i\in S\}$. The array condition gives
+\[
+ \PP(A_S,\ Y\ne X)=
+ \begin{cases}
+ q^{-|S|}-q^{-d} & (|S|<d),\\
+ 0 & (|S|\ge d).
+ \end{cases}
+\]
+Divide the specified conditional expectation by $M$ and expand.
+It equals
+\[
+ \sum_{S\subseteq[k]}\prod_{i\in S}c_i\prod_{i\notin S}b_i
+            \PP(A_S,\ Y\ne X)
+ \le\prod_i(b_i+c_i/q)=1.
+\]
+Multiply by the probability of retaining $X$ and sum over $X$.
+\end{proof}
+
+For independent Bernoulli sampling with retention probabilities $p_i$
+constant within each row, the same calculation uses $b_i=1$,
+$c_i=1/p_i-1$, giving the factor $\prod_i(1+(1-p_i)/(qp_i))$
+in place of one. Thus fixing the row sizes removes a factor that
+can be exponentially large.
+
+\begin{corollary}\label{conditional}
+With the fixed sizes above,
+\begin{equation}\label{sand}
+       \frac M{1+M}\le\PP(H)\le\min(1,M).
+\end{equation}
+If $M$ stays bounded and a single row has $l_i\to\infty$,
+$l_i/q\to0$, the distance to $\Poi(M)$ tends to zero.
+\end{corollary}
+\begin{proof}
+Use Cauchy--Schwarz, the first moment bound and
+Theorem~\ref{one} with $\delta=0$.
+\end{proof}
+
+\subsection{A necessary and sufficient condition on the projections}
+For an arbitrary nonempty family of $n$ distinct transversals, write
+$N_S(v)$ for the number projecting to the word $v\in[q]^S$ on rows
+$S\subseteq[k]$. Put $M=n\prod_i r_i$.
+
+\begin{proposition}[Projection criterion]\label{projection}
+For $\delta\ge0$ the following are equivalent:
+\begin{enumerate}
+\item $\E(Z)_2\le(1+\delta)M^2$ for every vector of positive fixed
+row sizes, with independent uniform choices in the rows;
+\item for every $S\subseteq[k]$,
+\begin{equation}\label{projectiontest}
+ \sum_{v\in[q]^S}(N_S(v)-nq^{-|S|})^2\le n+\delta n^2 q^{-|S|}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The second condition says
+$n^{-2}\sum_v(N_S(v))_2\le(1+\delta)q^{-|S|}$ by expansion.
+This is exactly the first condition when the rows in $S$ have size
+one and all other rows are full. Conversely, average the expansion in
+Lemma~\ref{pair} over $X$. Its coincidence probabilities are precisely
+$n^{-2}\sum_v(N_S(v))_2$. All coefficients are nonnegative.
+\end{proof}
+
+\paragraph{Families of every size.}
+In particular $\delta=0$ suffices if the counts for each $S$ differ
+by at most one. Indeed for every positive count
+$N_S(v)-1\le n q^{-|S|}$. When $q$ is a prime power and $k\le q$
+such a family exists for every $1\le n\le q^k$. Enumerate polynomials
+of degree less than $k$ in base $q$, with the constant coefficient
+changing fastest, using any ordering of the field elements.
+Take the first $n$ evaluation words on $k$ fixed distinct arguments.
+For $s=|S|$ every aligned block of $q^s$ words fixes the higher
+coefficients and varies the lower $s$ freely. Its projection is
+bijective by interpolation. The final partial block has no repetition.
+This verifies the criterion simultaneously, even when $n$ is not
+a power of $q$. Deleting an arbitrary fraction $\epsilon=o(1)$ of
+any family satisfying the criterion at zero also works with
+$\delta=(1-\epsilon)^{-2}-1$, since deleting edges never increases
+the second factorial moment.
+
+\subsection{An elementary packing computation}\label{pack}
+We explain why the sublinear error below is meaningful even when
+a single edge has exponentially many possible intersections.
+Let $\pi(S)$ denote the inclusion probability of a subset of an edge.
+The fractional packing of \cite{pack} assigns edge masses $z_X\ge0$
+with $\sum_{X\supseteq S}z_X\le\pi(S)$, including the empty constraint.
+Return to an index-one array. Suppose the rows are independent,
+either fixed-size or Bernoulli, with site probabilities $r_i\ge1/q$
+within each row. Put $a=\prod_i r_i$,
+$M=q^d a$. Both the maximum total packing mass and the total mass
+at the maximizer of $\sum_X a\log z_X$ equal $\min(1,M)$.
+Indeed the empty and individual edge constraints give the upper
+bound. Assign equal masses $\min(1,M)/q^d$. A prescription on
+$s\le d$ rows receives at most $q^{-s}\le\pi(S)$.
+For $s\ge d$ at most one edge contains it, costing at most
+$a\le\pi(S)$. Jensen proves the logarithmic assertion.
+
+The resulting score $a/z_X$ is $\max(1,M)$. For fixed sizes the
+gap between the planted expectation of $\log Z$ and $\log\max(1,M)$
+is in $[0,\log2]$. The upper bound follows by conditional Jensen
+and Lemma~\ref{pair}; the lower bound follows from $Z\ge1$ under
+planting and $\E_\QQ[1/Z]=\PP(H)/M$. The planted law here takes
+a uniform edge and conditions the fixed-size experiment to contain
+it. For $q>k$ every restriction of a given edge to fewer than $d$
+rows can occur as its exact intersection with a second edge:
+after matching $s<d$ rows, each further row matches with probability
+$1/q$, so use a union bound. The same holds at $q=k$ for $s>0$.
+Thus when $d/k$ stays bounded below and $q\ge k$ the number of
+possible intersections grows exponentially in $k$. Counting those
+possibilities alone would allow a logarithmic loss of order $k$.
+
+\section{Fluctuations of the conditional mean}\label{tilt}
+Return to iid Bernoulli sampling. Let $L_i$ be the observed row
+sizes and $\mathcal L=(L_1,\ldots,L_k)$. Then
+\[
+ M=\E[Z\mid\mathcal L]=m\prod_i(L_i/\lambda).
+\]
+On positive rows write $U=\log M$. In expectations involving
+$U$ we work on $\{M>0\}$. Define the probability law $\PP_t$
+on sizes by the density $e^{tU-K(t)}\ind_{\{M>0\}}$ relative
+to their original law. The coordinates remain independent, each
+tilted by its own positive power weight $(L_i/\lambda)^t$ on
+positive support. In particular $\PP_0$ conditions on all rows
+being nonempty. The size marginal under planting is $\PP_1$:
+the sample likelihood ratio is $Z/m$ and its conditional mean
+given the sizes is $M/m$. A planted row has size $1+\Bin(q-1,p)$.
+
+\begin{lemma}\label{est}
+Under \eqref{regime}, uniformly on $0\le t\le2$ and also after one
+or two differentiations in $t$,
+\begin{equation}\label{expan}
+ K(t)=t\log m+\tfrac12 t(t-1)h+O(k/\lambda^2).
+\end{equation}
+Writing $s_t=\sqrt{K''(t)}$ we have $s_t^2\sim h$ and
+\begin{equation}\label{be}
+ \sup_x\left|\PP_t(U\le x)-
+       \Phi\left(\frac{x-K'(t)}{s_t}\right)\right|=O(k^{-1/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $D=(L-\lambda)/\lambda$ for one row. Its mean is zero,
+$\E D^2=(1-p)/\lambda$, $\E D^3=O(\lambda^{-2})$
+and $\E D^4=O(\lambda^{-2})$ by expanding centred independent
+Bernoulli variables. On $|D|\le1/2$ expand $(1+D)^t$ through
+the cubic with remainder $O(D^4)$, also for its first two $t$
+derivatives. Outside this interval the total error is exponentially
+small in $\lambda$: use the binomial Chernoff bounds, $|\log(L/\lambda)|
+\le\log\lambda$ on the lower positive tail and Cauchy--Schwarz with
+bounded fixed moments of $L/\lambda$ on the upper tail. The zero term
+in the unweighted Taylor polynomials also has exponentially small
+probability. Taking logs of the resulting one-row expectations proves
+\eqref{expan}. In the same way the tilted third absolute central
+moment of $\log(L/\lambda)$ is $O(\lambda^{-3/2})$, using
+$\E|D|^3\le(\E D^4)^{3/4}$. Its variance is asymptotic to
+$1/\lambda$ uniformly. The classical Berry--Esseen inequality
+now gives \eqref{be}.
+\end{proof}
+
+In the regime $h\to\infty$, $k^{-1/2}=o(1/\sqrt h)$.
+Consequently \eqref{be} also controls probabilities on the original
+scale of $U$ rather than only on its standard deviation scale.
+
+\begin{lemma}[An integral at zero tilt mean]\label{integral}
+Suppose $h\to\infty$, $t=t_n\to t_*\in(0,1)$ and $K'(t)=0$.
+For any continuous $g$ with
+$|g(x)|\le C\min(e^x,1)$,
+\begin{equation}\label{local}
+ s_t\E_t[e^{-tU}g(U)]\ \longrightarrow\
+             \frac1{\sqrt{2\pi}}\int_{\mathbb R} e^{-t_*x}g(x)\,dx .
+\end{equation}
+The same holds with $g(U)$ on the left replaced by a random function
+of the sizes obeying the same bound and approximating $g(U)$ uniformly
+on $|U|\le A$ for each fixed $A$, outside a set of $\PP_t$-probability
+$o(1/s_t)$.
+\end{lemma}
+\begin{proof}
+By \eqref{be}, for each fixed bounded interval the scaled probability
+$s_t\PP_t(U\in I)$ tends to $|I|/\sqrt{2\pi}$, including either
+choice of endpoints. It is bounded by an absolute constant on all
+unit intervals. Approximation by step functions gives the result on
+a compact interval. Outside it, sum a geometric bound over unit intervals
+using $t$ bounded away from zero and one. The same argument controls
+the approximation error in the last assertion.
+\end{proof}
+
+\begin{remark}
+In applying Lemma~\ref{integral} we require just one row of size
+in $[\lambda/2,2\lambda]$. Under any of the stated tilts a single
+row meets this condition with probability tending to one, by the
+tail estimates above. Independence makes failure for every row at
+most $2^{-k}$ eventually. Requiring all rows to be typical would
+unnecessarily exclude slow growth of $\lambda$.
+\end{remark}
+
+\section{Proofs of the limit laws}\label{proofs}
+\begin{proof}[Proof of Theorem~\ref{relative}]
+Work first conditionally on positive sizes, with at least one size
+in $[\lambda/2,2\lambda]$. For all allowed $f$, $1\le f(j)\le j^2$
+for positive integers $j$. If $M\to0$, both conditional expectations
+are $M+O(M^2)$, since $j^2\le2(j)_2$ for $j\ge2$ and both second
+factorial moments are at most $(1+\delta)M^2$.
+If $M\to\infty$, both conditional expectations are
+$(1+o(1))f(M)$. Indeed
+\[
+ \left|\frac{f(x)}{f(M)}-1\right|
+      \le 2\frac{|x-M|}M+\frac{(x-M)^2}{M^2}
+\]
+by the ratio assumption and monotonicity, and the conditional
+variances are at most $M+\delta M^2$.
+If $M\to u\in(0,\infty)$, Theorem~\ref{one} gives convergence
+to $\Poi(u)$ in total variation, and the second moments converge
+to $u+u^2$ by the one-sided factorial bound and truncation from
+below. Thus the squares are uniformly integrable and the difference
+of conditional expectations tends to zero uniformly over $f$.
+The Poisson expectation is at least $1-e^{-M}$. By subsequences the
+relative conclusion is uniform over all these vectors of sizes.
+
+We must control the exceptional vectors relative to the target,
+which can itself be very small. Let $A$ be the event that no row
+has size in $[\lambda/2,2\lambda]$. Under the original law and the
+tilts $1,2$ its probability is at most $e^{-c k\lambda}$, by
+independence and the one-row Chernoff bounds. For $m\le1$, the
+contribution of $A$ to either expectation is at most
+\[
+ \E[\ind_A(M+(1+\delta)M^2)]
+       \le e^{-c k\lambda}(m+(1+\delta)m^2e^h).
+\]
+Here $\E M^2=m^2(1+(1-p)/\lambda)^k$. For $m\ge1$, bound $f(x)$ by
+$f(m)(1+x^2/m^2)$ to get at most
+$f(m)e^{-c k\lambda}(1+1/m+(1+\delta)e^h)$.
+For a lower bound, the event $L_i\ge\lambda$ for all $i$ has
+probability at least $c_0^k$ for a fixed $c_0>0$ by the binomial
+central limit theorem. On this event $M\ge m$. At $m\le1$ the
+conditional Poisson expectation is at least $m/2$. At $m\ge1$
+it is at least $f(m)/32$, by the second moment bound
+$\PP(\Poi(m)\ge m/2)\ge1/8$ and $f(m/2)\ge f(m)/4$.
+These lower bounds dominate the exceptional contributions since
+$h=o(k)$ and $\lambda\to\infty$. Empty rows contribute zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{windows}]
+Under $\PP_0$, the conditional hit probability differs from
+$\ind_{\{U>0\}}$ by at most $e^{-|U|}$ off zero, by \eqref{sand}.
+Under $\PP_1$ the conditional probability of optimal recovery is
+$\PP(H\mid\mathcal L)/M$. Indeed every surviving edge is equally
+likely under planting, and the conditional sample law is biased
+by $Z/M$. The same sandwich gives an error at most $e^{-|U|}$
+from $\ind_{\{U<0\}}$. By \eqref{be} the probability of any fixed
+bounded interval tends to zero for both tilts. Take expectations,
+using $\PP(M>0)=e^{K(0)}$ and the sample likelihood $Z/m$.
+This proves both limits and the exact identity for recovery.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rare}]
+By \eqref{expan}, $K'(0)<0<K'(1)$ eventually, and $K''$ is strictly
+positive. Thus the unique zero $\tau$ converges to $t_*$ and
+$K(\tau)/h\to-t_*^2/2$. For any event $E\subseteq H$,
+\[
+ \PP(E)=e^{K(\tau)}
+            \E_\tau[e^{-\tau U}\PP(E\mid\mathcal L)].
+\]
+For $E=H$ the conditional probability is bounded by $\min(1,e^U)$
+and is approximated on every compact interval by
+$g(U)=1-\exp(-e^U)$ by Theorem~\ref{one}, Lemma~\ref{pair}
+and the single typical row observation. Indeed the uniform error
+there is $O_A(p+1/\lambda)$ off the exceptional set.
+For $E=\{Z=j\}$, $j\ge1$ fixed, use
+$g_j(x)=\exp(-e^x)e^{jx}/j!$ in exactly the same way.
+Lemma~\ref{integral}, the substitution $u=e^x$ and integration
+by parts give, for $0<t<1$,
+\begin{align*}
+ \int_{\mathbb R}e^{-tx}g(x)\,dx
+   &=\int_0^\infty(1-e^{-u})u^{-1-t}\,du=\Gamma(1-t)/t,\\
+ \int_{\mathbb R}e^{-tx}g_j(x)\,dx&=\Gamma(j-t)/j!.
+\end{align*}
+This proves \eqref{saddle} by continuity and gives the limits of
+the point probabilities in \eqref{sibuya}. The limiting masses sum
+to one by summing under the integral. Equivalently their generating
+function is $1-(1-z)^{t_*}$. Pointwise convergence to a probability
+mass function gives convergence in total variation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+Set $b=0$. For the equivalent, \eqref{expan} gives
+$K(\tau)=-h/8+O(k/\lambda^2)$ by comparing minima on $[0,1]$.
+Since $\Gamma(1/2)=\sqrt\pi$ and $s_\tau^2\sim h$,
+\eqref{saddle} gives \eqref{simple}.
+\end{proof}
+
+\paragraph{Transfer beyond arrays.}
+Only the identity for $M$, the row law, and the conditional pair
+bound entered these arguments. In particular Theorems~\ref{windows}
+and \ref{rare} hold for any nonempty transversal family with
+$m=|\HH|p^k$, if for every positive row-size vector
+$\E[(Z)_2\mid\mathcal L]\le(1+\delta_k)M^2$ with
+$\delta_k\to0$. In \eqref{sand} the lower bound becomes
+$M/(1+(1+\delta_k)M)$, so the error in the windows gains at most
+$\delta_k$. The size bias and row tilts are unchanged. For
+Theorem~\ref{rare} alone it suffices that the pair comparison hold
+on each compact range of $U$ off a set of tilted probability
+$o(1/s_\tau)$, since only the first moment upper bound is needed
+on the tails. These statements require no assumptions on the
+distribution of triples of edges.
+
+\section{Locating the windows on the probability axis}\label{width}
+Write $p_0=|\HH|^{-1/k}$, $\lambda_0=q p_0$,
+$h_0=k(1-p_0)/\lambda_0$ and assume \eqref{regime} holds at $p_0$
+with $h_0\to\infty$. The results of this section use the array
+condition or \eqref{projectiontest} with $\delta=o(1)$. Indicate
+dependence on $p$ by $K_p$. For $j=0,1$ define $p^{(j)}$ by
+$K_{p^{(j)}}'(j)=0$, where the prime denotes the tilt derivative.
+
+\begin{corollary}\label{location}
+For all sufficiently large parameters both centres exist uniquely and
+\begin{equation}\label{centre}
+ \log(p^{(j)}/p_0)=(1/2-j)(1-p_0)/\lambda_0+O(\lambda_0^{-2}).
+\end{equation}
+For fixed real $x$ set $p=p^{(j)}\exp(x\sqrt{h_0}/k)$. Then
+\[
+ \begin{array}{ll}
+ j=0: & \displaystyle
+ \PP(H)=(1-(1-p)^q)^k\big(\Phi(x)+o(1)\big),\\[2mm]
+ j=1: & \displaystyle P_{\rm rec}=\Phi(-x)+o(1).
+ \end{array}
+\]
+The separation of the two centres in log probability divided by the
+window width is asymptotic to $\sqrt{h_0}$.
+\end{corollary}
+\begin{proof}
+We have $K_p'(j)/k=\log(|\HH|^{1/k}/q)+\E_j\log L$.
+Differentiation in $\log p$ gives
+$\operatorname{Cov}_j(\log L,L)/(1-p)>0$ by the strictly increasing
+functions of the nonconstant positive row size. This derivative is
+$1+o(1)$ uniformly for $|\log(p/p_0)|\le2/\lambda_0$.
+Indeed in the proof of Lemma~\ref{est} the tilted variance of
+$D=(L-\lambda)/\lambda$ is $(1-p)/\lambda+O(\lambda^{-2})$.
+The tilted second moment of $\log(1+D)-D$ is $O(\lambda^{-2})$
+by the same tail and fourth moment bounds. Multiplying the covariance
+error by $\lambda$ costs $O(\lambda^{-1/2})$ by Cauchy--Schwarz.
+At the two endpoints of the displayed neighbourhood,
+\eqref{expan} gives opposite signs. Substitution at the root gives
+\eqref{centre}, since $(1-p)/\lambda$ varies by $O(\lambda_0^{-2})$
+there. The window width is $o(1/\lambda_0)$, so the mean value theorem
+and Theorem~\ref{windows} give both assertions.
+\end{proof}
+
+\paragraph{When empty rows and fluctuations coexist.}
+Take $k=q$ and choose $d$ so that $\lambda_0=\log k+c-1/2+o(1)$
+for a fixed $c$. This is possible along prime powers since the
+multiplicative mesh is $\exp((\log k)/k)$. In the existence window
+of Corollary~\ref{location}, $qp=\log k+c+o(1)$ because the change
+in $\lambda$ across a bounded window is $O(\sqrt{\lambda_0/k})$.
+Thus
+\[
+                 \PP(H)\longrightarrow e^{-e^{-c}}\Phi(x).
+\]
+In this example the zero of the conditional log mean is only
+one part of the existence transition. If instead
+$\lambda_0-\log k\to+\infty$, empty rows have vanishing probability
+there. The exact centres in \eqref{centre} should be computed using
+the binomial sums if the displayed remainder exceeds the window width.
+
+\paragraph{Bounded fluctuations.}
+Under \eqref{regime} with $h\to h_*\in[0,\infty)$ and $m\to m_*\in(0,\infty)$,
+$Z$ converges in total variation to the mixed Poisson law with parameter
+\begin{equation}\label{lognormal}
+               m_*\exp(\sqrt{h_*}\,G-h_*/2),\qquad G\sim N(0,1).
+\end{equation}
+Indeed $\lambda\gtrsim k$ so all rows are positive with high probability.
+Lemmas~\ref{est} and \ref{pair} and Theorem~\ref{one} give convergence
+of the parameter and uniform Poisson approximation on compact ranges of
+that parameter off a negligible event. Equivalently use
+Proposition~\ref{projection} when the array condition is relaxed.
+Truncate at a large compact range, then use convergence of each
+Poisson point probability and total mass one.
+
+\section{The logarithmic error of the packing}\label{mom}
+Let $Z^0=\ind_H$. We first give finite bounds for the arrays of
+Section 1. Assume $\lambda\ge1$. The deterministic moment of the
+logarithmic packing of Section~\ref{pack} is
+\[
+                 D_a=m\max(1,m)^{a-1}.
+\]
+For $a=0$ this is the fractional cover value. Independently sampling
+each site gives
+\begin{equation}\label{error}
+ \begin{array}{ll}
+ 0\le a\le1:& (1+e^h)^{a-1}D_a\le\E Z^a\le D_a,\\
+ 1\le a\le2:& D_a\le\E Z^a\le(1+e^h)^{a-1}D_a .
+ \end{array}
+\end{equation}
+Indeed the Bernoulli pair calculation after Lemma~\ref{pair} gives
+$\E Z^2\le m+m^2(1+(1-p)/\lambda)^k\le m+m^2 e^h$.
+Use $\E Z^a=m\E_\QQ Z^{a-1}$ and Jensen for $a-1$ under planting,
+with $Z\ge1$ there. The other side follows from Jensen under the
+original law and integrality. In particular the loss in log moments
+is $O(1+k/\lambda)=o(k)$ under \eqref{regime}, despite the number
+of possible intersections. Conditional on positive sizes one has
+the same bounds with $m$ replaced by $M$ and $1+e^h$ replaced by
+two, by Lemma~\ref{pair}. This last assertion is a moment comparison
+even if some $l_i=q$.
+
+Here is a more precise description, using only
+Proposition~\ref{projection} with $\delta=o(1)$. Put
+$F_b(t)=bt+t(t-1)/2$.
+
+\begin{theorem}[Moment rates]\label{moment}
+Suppose \eqref{regime}, $h\to\infty$ and $\log m/h\to b\in\mathbb R$.
+Then
+\begin{equation}\label{momentlim}
+ \lim h^{-1}\log\E Z^a=
+ \begin{cases}
+ \displaystyle\min_{t\in[a,1]} F_b(t),& 0\le a\le1,\\
+ \displaystyle\max_{t\in[1,a]} F_b(t),& 1\le a\le2 .
+ \end{cases}
+\end{equation}
+For $-1/2<b<1/2$ the planted information satisfies
+\begin{equation}\label{info}
+ \lim h^{-1}D_{\rm KL}(\QQ_R\Vert\PP)
+     =1/2,\qquad \lim h^{-1}H_\QQ(X\mid R)= b+1/2 ,
+\end{equation}
+where $X$ denotes the plant and $R$ the observed sample.
+\end{theorem}
+\begin{proof}
+Condition on sizes. The proof of \eqref{error} with the conditional
+factor $2+\delta$ compares $\E[Z^a\mid\mathcal L]$ within a constant
+to $\min(M,M^a)$ for $0\le a\le1$ and $\max(M,M^a)$ for $1\le a\le2$,
+both zero on empty rows. In the second case take the larger of the two
+expectations and use convexity of $F_b$ to get \eqref{momentlim}.
+In the first case the minimum is at most $M^t$ for any $t\in[a,1]$.
+For the lower bound fix a minimizer $t$ of $F_b$ on $[a,1]$.
+Under $\PP_t$, $U/h\to F_b'(t)$ in probability by Lemma~\ref{est}.
+The log of the ratio $\min(e^U,e^{aU})/e^{tU}$ divided by $h$
+therefore tends to zero: the slope is zero at an interior minimizer,
+nonnegative at the left endpoint and nonpositive at the right endpoint
+when $a<1$. At $a=1$ the ratio is one. Restrict to where the ratio
+is at least $e^{-\epsilon h}$ and undo the tilt. This proves the result.
+
+Finally, the sample likelihood is $Z/m$ and the posterior is uniform.
+Given the sizes under planting,
+\[
+ \max(0,U)\le \E_\QQ[\log Z\mid\mathcal L]
+              \le \log(1+(1+\delta)e^U).
+\]
+For the lower bound use the reciprocal identity from
+Section~\ref{pack}; for the upper bound use the conditional second
+moment. Under $\PP_1$, $U/h\to b+1/2$ in $L^2$. This yields
+\eqref{info} since the two quantities are $\E_\QQ\log Z-\log m$
+and $\E_\QQ\log Z$, respectively.
+\end{proof}
+
+For example at $m=1$, the log hit error is asymptotic in magnitude
+to $h/8$ and the information error to $h/2$. Thus order $h$ cannot
+generally be replaced by $o(h)$ for the original unconditioned
+packing. Conditioning on the sizes before evaluating the approximation
+accounts for both errors.
+
+\paragraph{Limitations.}
+The estimates for real moments stop at two. The one-row argument
+does not control large upper tails of the count. The equivalent
+\eqref{saddle} is stated for a limiting tilt strictly between zero
+and one. At the two endpoints we have additive window estimates.
+The incidence assumption is unrelated to the existence of a large
+no-three-in-line set on an entire integer grid.
+
+\section*{Provenance}
+This research draft was developed with OpenAI Codex (GPT-6) for
+mathematical exploration, proof checking, computation and writing.
+It awaits independent mathematical review. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Pot} A. Potukuchi,
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2019.25}{On the
+$\mathrm{AC}^0[\oplus]$ complexity of Andreev's problem},
+FSTTCS 2019, LIPIcs 150, article 25.
+\bibitem{Letac} G. Letac,
+\href{https://arxiv.org/abs/1808.08704}{Is the Sibuya distribution a progeny?},
+arXiv:1808.08704.
+\bibitem{pack} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/064c8d670bdb754708140235124fa662bc7cd190/manuscripts/witness-moments}{One fractional packing for weighted hypergraph counts},
+revision 064c8d6. All estimates used for the arrays are proved above.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Random transversals.** At mean count one, the [transversal draft](manuscripts/transversals/transversals.pdf) gives a regime with an exponentially small probability of any solution and a Sibuya limit conditional on success. A single sparse row gives a Poisson estimate after conditioning. See the [projection test, window calculator and checks](reports/transversals.md).
+
 **Weighted hypergraph counts.** One [fractional packing](manuscripts/witness-moments/witness-moments.pdf) estimates all fixed positive moments and the log likelihood of a planted edge. The [calculator and proof guide](reports/witness-moments.md) include certificates for approximate solutions. Section 5 gives a bound on every completion count through a typical legal grid set.
 
 **Spatial rates.** The [new research draft](manuscripts/spatial-rates/spatial-rates.pdf) studies how often a prescribed spatial distribution occurs under nonuniform independent sampling. Its proposed hitting cost is the largest excess of the cubic projection energy over the sampling budget on a submeasure. See the [proof map and finite checks](reports/spatial-rates.md) for the relation to the earlier scalar results. The [Lean supplement](lean/SpatialRates.lean) proves the sharp one-sided line inequality and other finite steps. The spatial limit theorems are still under review.
@@ -49,6 +51,7 @@ Research drafts for independent review. The collection studies random samples of
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
 | [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 66 | [Source](manuscripts/grid/) |
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 9 | [Source](manuscripts/witness-moments/) |
+| [Random transversals and the Sibuya law at the first moment threshold](manuscripts/transversals/transversals.pdf) | 10 | [Source](manuscripts/transversals/) |
 | [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |
 | [Extremal sets in random restrictions of block systems](manuscripts/blocks/blocks.pdf) | 119 | [Source](manuscripts/blocks/) |
 | [Colouring random restrictions of triple systems with small codegrees](manuscripts/triples/triples.pdf) | 21 | [Source](manuscripts/triples/) |
