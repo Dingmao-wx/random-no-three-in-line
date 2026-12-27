@@ -25,3 +25,19 @@ The fixed-size model has no random sample-count fluctuations. Its bound uses the
 Run `python -B manuscripts/grid/check_window.py`. The test compares all three conditional expressions in (16.2) and checks the fixed-size and independent identities separately using signed weights. Logarithms of positive rationals are expanded into prime logarithms with rational coefficients. The constant term is stored separately. No floating point tolerances are used. The experiment tests finite formulas only.
 
 For context on entropy derivatives see [Méasson, Montanari, Richardson and Urbanke](https://arxiv.org/abs/cs/0511039). For recovery of planted structures see [Lee, Pernice, Rajaraman and Zadik](https://arxiv.org/abs/2503.15723). No priority claim is made. The draft awaits independent review.
+
+### Lean coverage
+
+[Source](../lean/EntropyExchange.lean) · [17 statements](entropy-exchange-statements.txt) · [Axiom audit](entropy-exchange-axioms.txt)
+
+* `conditional_exchange` proves equality of the three finite sums in (16.2) multiplied by mk. Its inputs are nonnegative normalized posterior masses, nonnegative noise coordinates with constant total, and arbitrary real test weights. It derives the zero-mass and row-sum properties used to transpose the weights. Here G(q) denotes g(1−q), and the score is kV.
+* `deleted_coordinate` handles the coordinate removed from the observation for indicator data. `score_mean` verifies the conditional expectation given the observation, with the cardinality hypothesis. `nonneg_step` proves the conditional inequality for nonnegative weights.
+* `threshold_slack` checks the pointwise identity behind (16.7), including ties.
+
+The probabilistic interpretation of conditioning, (16.3)–(16.4), the second moment estimates on V, and the asymptotic width and equality arguments remain paper proofs. To reproduce in a configured Lean environment, run the following commands from `lean/`.
+
+```sh
+lake build EntropyExchange
+lake env lean --trust=0 CheckEntropyExchange.lean
+lake env lean --trust=0 PrintEntropyExchange.lean
+```

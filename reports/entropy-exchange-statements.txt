@@ -1,0 +1,67 @@
+EntropyExchange.symmD (z a b : ℝ) : EntropyExchange.D z a b = EntropyExchange.D z b a
+EntropyExchange.nonnegD (z a b : ℝ) (hz : 0 ≤ z) (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a * b = 0 → z = 0) :
+  0 ≤ EntropyExchange.D z a b
+EntropyExchange.boundsG (q : ℝ) (hq : 0 ≤ q) : 0 ≤ EntropyExchange.G q ∧ EntropyExchange.G q ≤ (1 - q) ^ 2
+EntropyExchange.output_term (z a b : ℝ) (hs : a * b = 0 → z = 0) :
+  b * (EntropyExchange.G (z / b) - EntropyExchange.G a) = EntropyExchange.D z a b + (z - a * b) * Real.log a
+EntropyExchange.input_term (z a b : ℝ) (hs : a * b = 0 → z = 0) :
+  z * (Real.log (z / a) - Real.log b) = EntropyExchange.D z a b + (z - a * b)
+EntropyExchange.output_sum.{u_1} {ι : Type u_1} [Fintype ι] (q f : ι → ℝ) (z : ι → ι → ℝ)
+  (hs : ∀ (i j : ι), q i * q j = 0 → z i j = 0) (ht : ∀ (i j : ι), z i j = z j i)
+  (hrow : ∀ (i : ι), ∑ j, (z i j - q i * q j) = 0) :
+  ∑ j, q j * ∑ i, f i * (EntropyExchange.G (z j i / q j) - EntropyExchange.G (q i)) =
+    ∑ i, f i * ∑ j, EntropyExchange.D (z i j) (q i) (q j)
+EntropyExchange.input_sum.{u_1} {ι : Type u_1} [Fintype ι] (q f : ι → ℝ) (z : ι → ι → ℝ)
+  (hs : ∀ (i j : ι), q i * q j = 0 → z i j = 0) (hrow : ∀ (i : ι), ∑ j, (z i j - q i * q j) = 0) :
+  ∑ i, f i * ∑ j, z i j * (Real.log (z i j / q i) - Real.log (q j)) =
+    ∑ i, f i * ∑ j, EntropyExchange.D (z i j) (q i) (q j)
+EntropyExchange.joint_symm.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ) (i j : ι) :
+  EntropyExchange.joint p y i j = EntropyExchange.joint p y j i
+EntropyExchange.support.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (hn : ∀ (w : Ω), 0 ≤ p w) (hy : ∀ (w : Ω) (i : ι), 0 ≤ y w i) (i j : ι)
+  (h : EntropyExchange.marg p y i * EntropyExchange.marg p y j = 0) : EntropyExchange.joint p y i j = 0
+EntropyExchange.total.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (m : ℝ) (hp : ∑ w, p w = 1) (hm : ∀ (w : Ω), ∑ i, y w i = m) : ∑ i, EntropyExchange.marg p y i = m
+EntropyExchange.balanced.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (m : ℝ) (hp : ∑ w, p w = 1) (hm : ∀ (w : Ω), ∑ i, y w i = m) (i : ι) :
+  ∑ j, (EntropyExchange.joint p y i j - EntropyExchange.marg p y i * EntropyExchange.marg p y j) = 0
+EntropyExchange.score_mean.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (m k : ℝ) (hp : ∑ w, p w = 1) (hm : ∀ (w : Ω), ∑ i, y w i = m) (hcard : ↑(Fintype.card ι) = m + k) :
+  ∑ w, p w * EntropyExchange.score k (EntropyExchange.marg p y) (y w) =
+    ∑ j, EntropyExchange.G (EntropyExchange.marg p y j)
+EntropyExchange.score_row.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (k : ℝ) (i : ι) :
+  ∑ w,
+      p w * y w i *
+        (EntropyExchange.score k (fun j => EntropyExchange.joint p y i j / EntropyExchange.marg p y i) (y w) -
+          EntropyExchange.score k (EntropyExchange.marg p y) (y w)) =
+    ∑ j,
+      EntropyExchange.joint p y i j *
+        (Real.log (EntropyExchange.joint p y i j / EntropyExchange.marg p y i) - Real.log (EntropyExchange.marg p y j))
+EntropyExchange.deleted_coordinate.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (i : ι) (hy : ∀ (w : Ω), y w i = 0 ∨ y w i = 1) (hi : EntropyExchange.marg p y i ≠ 0) :
+  EntropyExchange.joint p y i i / EntropyExchange.marg p y i = 1
+EntropyExchange.conditional_exchange.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ)
+  (y : Ω → ι → ℝ) (m k : ℝ) (f : ι → ℝ) (hp : ∑ w, p w = 1) (hn : ∀ (w : Ω), 0 ≤ p w)
+  (hy : ∀ (w : Ω) (i : ι), 0 ≤ y w i) (hm : ∀ (w : Ω), ∑ i, y w i = m) :
+  let q := EntropyExchange.marg p y;
+  let z := EntropyExchange.joint p y;
+  let left := ∑ j, q j * ∑ i, f i * (EntropyExchange.G (z j i / q j) - EntropyExchange.G (q i));
+  let middle :=
+    ∑ i,
+      f i * ∑ w, p w * y w i * (EntropyExchange.score k (fun j => z i j / q i) (y w) - EntropyExchange.score k q (y w));
+  let right := ∑ i, f i * ∑ j, EntropyExchange.D (z i j) (q i) (q j);
+  left = middle ∧ middle = right
+EntropyExchange.nonneg_step.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (p : Ω → ℝ) (y : Ω → ι → ℝ)
+  (m : ℝ) (f : ι → ℝ) (hp : ∑ w, p w = 1) (hn : ∀ (w : Ω), 0 ≤ p w) (hy : ∀ (w : Ω) (i : ι), 0 ≤ y w i)
+  (hm : ∀ (w : Ω), ∑ i, y w i = m) (hf : ∀ (i : ι), 0 ≤ f i) :
+  0 ≤
+    ∑ j,
+      EntropyExchange.marg p y j *
+        ∑ i,
+          f i *
+            (EntropyExchange.G (EntropyExchange.joint p y j i / EntropyExchange.marg p y j) -
+              EntropyExchange.G (EntropyExchange.marg p y i))
+EntropyExchange.threshold_slack (x z h : ℝ) (hh : 0 ≤ h) (hh' : h ≤ 1) :
+  let b := if x ≤ z then 1 else 0;
+  (h - b) * (x - z) = |x - z| * |h - b|

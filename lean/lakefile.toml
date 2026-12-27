@@ -705,3 +705,6 @@ name = "CriticalGrid"
 
 [[lean_lib]]
 name = "PosteriorDeletion"
+
+[[lean_lib]]
+name = "EntropyExchange"

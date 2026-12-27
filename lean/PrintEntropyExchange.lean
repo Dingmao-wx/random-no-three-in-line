@@ -1,0 +1,19 @@
+import EntropyExchange
+
+#check EntropyExchange.symmD
+#check EntropyExchange.nonnegD
+#check EntropyExchange.boundsG
+#check EntropyExchange.output_term
+#check EntropyExchange.input_term
+#check EntropyExchange.output_sum
+#check EntropyExchange.input_sum
+#check EntropyExchange.joint_symm
+#check EntropyExchange.support
+#check EntropyExchange.total
+#check EntropyExchange.balanced
+#check EntropyExchange.score_mean
+#check EntropyExchange.score_row
+#check EntropyExchange.deleted_coordinate
+#check EntropyExchange.conditional_exchange
+#check EntropyExchange.nonneg_step
+#check EntropyExchange.threshold_slack
