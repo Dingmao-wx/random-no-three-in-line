@@ -55,9 +55,14 @@ optimization tensorizes, and products of one-point examples require
 linear logarithmic errors. For order-specific packings we bound
 the error by conditional entropies of successive intersections of
 posterior draws. The coefficient is sharp at every integer order
-above one. In the random no-three-in-line problem this reduces
-the logarithmic error to sublinear in the set size, uniformly
-over a range of orders on either side of the grid transition.
+above one. A criterion based on short lists of subsets with large expected
+extension counts reduces the error of the single packing to
+sublinear in the rank. In the random no-three-in-line problem it
+applies on either side of the grid transition, simultaneously
+for a range of orders, all increasing concave observables and
+tests at every cost. A pair estimate extends the concave comparison
+to the critical ratio and gives simultaneous moment estimates
+through order two for random arcs in finite affine planes.
 \end{abstract}
 
 \section{The problem and one optimization}
@@ -801,106 +806,62 @@ intersection count $B$. The prior in $\QQ$ is uniform, denoted by $\nu$.
 If $s\ne s_*$, there exists $\epsilon=\epsilon(s)>0$ such that
 in either sampling model
 \begin{equation}\label{uniformgap}
- \sup_{0\le q\le1+\epsilon} G_q=o(k),\qquad
+ \sup_{0\le q\le1+\epsilon}G_q=o(k),\qquad
  \E_\QQ|\log Z-\log D_X|=o(k).
 \end{equation}
-In particular $\log\E Z^q=\log P_q+o(k)|q-1|$ uniformly over
-this interval for $q\ne1$.
+Uniformly on the same interval away from the single point $q=1$,
+\[
+ \log\E Z^q=\log M_q+o(k)|q-1|=\log P_q+o(k)|q-1|.
+\]
+The same optimizer gives $\E f(Z)=e^{o(k)}M(f)$ simultaneously
+for all nonzero increasing concave $f\ge0$ vanishing at zero.
+The nested price tests attain risk within $e^{o(k)}$ of optimum
+at every cost, with the low-cost modification in
+Theorem~\ref{thm:lists}(ii) below $s_*$.
 \end{theorem}
 
-The error $O(k)$ already gives the leading rate at speed $v$,
-since $v/k\to\infty$. That rate alone would allow a discrepancy
-exponential in $k$ between the moment and the packing value.
-The theorem uses the order-specific values $P_q$. It does not
-replace all of them by $M_q$ at this precision.
+Since $v/k\to\infty$, the leading rate at speed $v$ alone
+would allow a discrepancy exponential in $k$.
+The proof uses a deterministic criterion in the next section.
+It does not evaluate the common packing on the grid.
 
 \begin{proof}
-We record the inputs from \cite[Theorems 1--2 and Section 4]{grid}.
-First, $\log m=(B(s)+o(1))v$. Below $s_*$,
-$\log Z/v\to B(s)$ in probability. Above $s_*$,
-$\log\PP(Z>0)=(B(s)+o(1))v$. For $r=1+\theta\in(1,2)$
-sufficiently close to one,
+We verify the hypotheses of Theorem~\ref{thm:lists}. Write
+$h=\max(1,m)$. By \cite[Theorems 1--2 and Section 4]{grid},
+$\log m=(B(s)+o(1))v$ and for fixed $r>1$ sufficiently close to one,
 \[
- \log\E Z^r=(F(r)+o(1))v,\qquad
- F(q)=\max(qB(s),B(s))\quad(q\ge1).
+ \log\E Z^r=(\max(rB(s),B(s))+o(1))v.
 \]
-For the experiment $T^{(q)}$ giving the sample density $Z^q/\E Z^q$
-and then drawing two uniform solutions, define a bad pair by
-\[
- |X_1\cap X_2|\ge\alpha k\quad(s<s_*),\qquad
- |X_1\setminus X_2|\ge\alpha k\quad(s>s_*),
- \qquad 0<\alpha<1/2 .
-\]
-We first show that $\Pr_{T^{(1)}}(\mathrm{bad})\le e^{-c_\alpha v}$.
+This gives \eqref{listr}. Above $s_*$ we have $h=1$ eventually.
+Below $s_*$ we have $\log Z/v\to B(s)$ in probability under
+$\PP$ by the same input. Taking $t_0=m e^{-\delta_n v}$ with
+$\delta_n\downarrow0$ sufficiently slowly gives (ii).
 
-Indeed, let $N_X$ count bad partners for $X$ in the sample,
-and put $U=\sum_{X\subseteq R,\,X\in\HH}N_X^\theta$.
-The intersection estimate of \cite[Section 4]{grid} gives
+For \eqref{listload} fix $0<\alpha<1/2$. Uniformly for $S\subseteq X$
+outside the exceptional family in Theorem~\ref{completion}, we have
+with $u=|S|/k$
 \[
- \limsup v^{-1}\log\E U\le
- \max_{z\in A}\{rs-\theta z-r\gamma[s-(1-r^{-1/3})z]^3\},
+ \log b(S)\le (1-u)\log m+\epsilon_0 v_0+o(v).
 \]
-where $A=[\alpha s,s]$ below $s_*$ and $A=[0,(1-\alpha)s]$
-above it. The derivative in $z$ divided by $\theta$ tends uniformly
-on $[0,s]$ to $\gamma s^2-1$. Fix $r$ close enough to one that
-the derivative has strict sign throughout, independently of $\alpha$.
-The displayed maximum is then strictly below $F(r)$ by evaluating
-the unrestricted maximum at $0$ or $s$ respectively.
-
-Write $g(R)$ for the conditional bad-pair probability, zero on
-empty layers. Then $Z^r g\le U$ since $N_X/Z\le(N_X/Z)^\theta$
-on positive layers. Above $s_*$ use $Zg\le Z^r g$.
-Below $s_*$ split at $Z=e^{(B(s)-\beta)v}$ to obtain
-\[
- \E[Zg]\le e^{(B(s)-\beta)v}
-                 +e^{-\theta(B(s)-\beta)v}\E U .
-\]
-Choose $\beta>0$ small enough and divide by $m$ to prove the claim.
-In fact $\E[Z^r g]/\E Z^r$ is also exponentially small. For
-$1\le q\le r$ interpolate $\E[Z^q g]$ between these endpoints.
-The denominator has the uniform lower bound
-$\E Z^q\ge\max(m^q,m)$ by Jensen and integrality. Since $F$ is
-affine here, the bad probability is exponentially small uniformly
-on $[1,r]$.
-
-For $q<1$ we need the different experiment in Theorem~\ref{post}.
-Write $t$ for its prior and $J_z$ as in Lemma~\ref{chain}. We have
-\begin{equation}\label{priorchange}
- \log P_q=q\log m-qD_{\rm KL}(t\Vert\nu)-(1-q)J_z .
-\end{equation}
-Above $s_*$, $z_X\le\pi(X)=m\nu_X$ implies
-$J_z\ge D_{\rm KL}(t\Vert\nu)-\log m$. Hence
-\[
- D_{\rm KL}(t\Vert\nu)\le\log m-\log P_q
-    \le\log m-\log\PP(Z>0)=o(v).
-\]
-Below $s_*$, $J_z\ge0$. For any fixed $0<\beta<B(s)$,
-\[
- \log P_q\ge\log\E Z^q\ge q(B(s)-\beta)v+\log(1-o(1))
-\]
-uniformly for $0\le q<1$. For $qv\ge1$, \eqref{priorchange}
-thus gives $D_{\rm KL}(t\Vert\nu)=o(v)$ uniformly by letting
-$\beta$ decrease to zero. For $qv<1$, the same estimate and
-$\log P_q\le q\log m$ give $G_q=O(1)$ directly, including zero.
-
-Whenever $D_{\rm KL}(t\Vert\nu)=o(v)$ the law of the sample and
-two posterior draws in the new experiment has relative entropy
-at most $2D_{\rm KL}(t\Vert\nu)$ against the corresponding
-order-one law. Indeed the divergence of a single pair $(R,X)$
-equals the prior divergence. Passing to two draws doubles only
-the conditional term in the chain rule. Applying the log-sum
-inequality to the bad event gives probability at most
-$(2D_{\rm KL}(t\Vert\nu)+\log2)/(c_\alpha v)=o(1)$.
-
-Finally, for fixed $X_1$ the good intersections are determined
-by at most $\alpha k$ elements of $X_1$ or their complement.
-Coding the bad-event bit first gives
-\[
- H_1(T)\le\log2+k h(\alpha)+\Pr_T(\mathrm{bad})k\log2,
-\]
-where $h$ is binary entropy. Let $\alpha\downarrow0$ and use
-Theorem~\ref{post} and \eqref{abserr}, with $\epsilon=r-1$.
+Indeed $b(S)$ is the completion count times $\pi(X)/\pi(S)$.
+For independent sampling $\log\pi(S)=u\log\pi(X)$, and the
+uniform sample changes this equality by $O(k^2/(n^2p))=o(v)$
+by expanding the falling factorials. Also $v_0/v\to s^3$.
+Choose $\epsilon_0$ sufficiently small compared to
+$\alpha |B(s)|/(1+s^3)$. Below $s_*$ all loads with $u\ge\alpha$
+are then at most $h e^{-cv}$, and above $s_*$ the same holds for
+$u\le1-\alpha$, with some $c>0$. Reduce $c$ to cover the
+exceptional proportion as well. In either case the number of
+remaining subsets is at most
+$\sum_{j\le\alpha k}\binom kj\le\exp(k[-\alpha\log\alpha-
+(1-\alpha)\log(1-\alpha)])$. Letting $\alpha$ decrease verifies
+\eqref{listload}. Apply Theorem~\ref{thm:lists} with $1+\epsilon<r$.
+The claim about $G_q$ at one follows by \eqref{kl} and the absolute
+logarithmic error.
 \end{proof}
+
+\input{sparse}
+\input{pairscore}
 
 \paragraph{Open problems.}
 Determine the best dependence on rank in \eqref{small} and
@@ -916,7 +877,7 @@ exploration, proof checks and writing. The grid application uses
 an earlier project manuscript. The present arguments await independent
 review. No priority or peer-review claim is made.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{FKS} E. Friedgut, J. Kahn and C. Shikhelman,
 \href{https://arxiv.org/abs/1312.2432}{Thresholds and expectation-thresholds
 of monotone properties with small minterms}, arXiv:1312.2432.
@@ -943,5 +904,14 @@ recovering planted subgraphs}, arXiv:2503.15723.
 \bibitem{grid} Project companion manuscript,
 \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/53a386264bfa8c80232010f3276ca5f8c79d0318/paper/RandomGridOverlap.tex}{Counting and overlap in the random no-three-in-line problem},
 Section 4 and Theorem 2, repository revision 53a3862.
+\bibitem{spatial} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/678fd80321dca1aa54aaa7b9ae9466ce2d8a5631/manuscripts/grid/grid.pdf}{Extremal size and limiting shapes in the random no-three-in-line problem},
+Sections 1, 2 and 12, repository revision 678fd80.
+\bibitem{blocks} Project companion manuscript,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/25de82f97ae86534cffae2eaa2bd53f990403b46/manuscripts/blocks/blocks.pdf}{Extremal sets in random restrictions of block systems},
+Sections 1 and 4, repository revision 25de82f.
+\bibitem{BHKK} A. Bj\"orklund, T. Husfeldt, P. Kaski and M. Koivisto,
+\href{https://arxiv.org/abs/cs/0611101}{Fourier meets M\"obius: fast subset convolution},
+arXiv:cs/0611101.
 \end{thebibliography}
 \end{document}

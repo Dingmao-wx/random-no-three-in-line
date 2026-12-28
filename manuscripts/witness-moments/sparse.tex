@@ -1,0 +1,252 @@
+\section{Sparse lists of high loads}\label{lists}
+
+We give a criterion for replacing all the order-specific
+optimizations by the single packing \eqref{prog} at sublinear
+logarithmic cost. It uses the deterministic loads
+\[
+ b(S)=\frac{\sum_{X\supseteq S}a_X}{\pi(S)},\qquad
+ \nu_X=a_X/m,\qquad h=\max(1,m).
+\]
+Rescale the weights so that $w_X\ge1$. In particular
+$D_X\ge w_X$ and every feasible packing has mass at most $m/h$.
+A large load is relevant for two reasons. It can support an
+appreciable price, and it can account for an appreciable part of
+a conditional count.
+
+\begin{theorem}[One packing at sublinear cost]\label{thm:lists}
+Let $k\to\infty$, $k=o(v)$, and suppose \eqref{lsm} holds.
+For every $\xi>0$ assume there is a constant $c>0$ such that
+\begin{equation}\label{listload}
+ \nu\left\{X:\#\{S\subseteq X:b(S)>h e^{-cv}\}>e^{\xi k}\right\}
+ \le e^{-cv}
+\end{equation}
+eventually. For some fixed $r>1$ suppose
+\begin{equation}\label{listr}
+                \log\frac{\E Z^r}{m h^{r-1}}=o(v).
+\end{equation}
+One can equivalently use $M_r$ or $P_r$ in place of $\E Z^r$.
+Finally assume either
+\begin{enumerate}
+\item[(i)] $\log h=o(v)$, or
+\item[(ii)] $h=m$ and there are $0<t_0\le m$ with
+$\log(m/t_0)=o(v)$ and $\PP(Z\ge t_0)\ge e^{-o(k)}$.
+\end{enumerate}
+For every fixed $1<r'<r$,
+\begin{equation}\label{listconclusion}
+ \sup_{\substack{0\le q\le r'\\q\ne1}}
+ \frac{\max\{|\log(\E Z^q/M_q)|,|\log(P_q/M_q)|\}}{|q-1|}=o(k),
+ \qquad \E_\QQ|\log(Z/D_X)|=o(k).
+\end{equation}
+Moreover, uniformly over nonzero increasing concave functions
+$f\ge0$ vanishing at zero,
+\begin{equation}\label{listconc}
+           \max\{P_f/M(f),P_f/\E f(Z)\}\le e^{o(k)}.
+\end{equation}
+The tests of Theorem~\ref{info} have risk at most $e^{o(k)}$
+times optimal simultaneously at all costs, with one modification
+in case (ii): always reject when the cost times $m$ is below $t_0$.
+They remain nested.
+\end{theorem}
+
+The same assertions hold with any fixed rule for selecting
+multipliers, uniformly over the choice. The last hypothesis in
+(ii) controls the smallest caps, where exceptionally light edges
+under $\nu$ could otherwise matter. The constant $c$ in
+\eqref{listload} may deteriorate arbitrarily as $\xi$ decreases.
+No optimization is needed to define the lists.
+
+\subsection{A finite comparison for every cap}
+
+Write $C_*(t)=P_f$ for $f(x)=\min(x,t)$, and put
+$J(t)=\E\min(Z,t)$. For any cutoff $\lambda>0$ and list size
+$L_0\ge1$ designate $X$ as exceptional if it contains more than
+$L_0$ sets with $b(S)>\lambda$. Let $p_0$ be their $\nu$-mass.
+For every $t>0$,
+\begin{align}
+ C_*(t)&=\max_{z\in\pack,\ tz_X\le a_X}\ t\sum_X z_X,
+                                                        \label{listlp}\\
+ C_*(t)&\le (1+L_0+A\lambda/t)J(t)+m p_0,              \label{listprimal}\\
+ J(t)&\le m\,\mathrm{risk}(t/m)\le
+ \sum_S\pi(S)\min(y_S,t)
+ \le L_0 C(t)+m p_0+A\lambda m/h .                     \label{listdual}
+\end{align}
+Here $\mathrm{risk}$ uses the original price test with no
+modification. When $t\ge\lambda$, every constraint with
+$b(S)\le\lambda$ in \eqref{listlp} may be dropped exactly.
+In particular the cutoff is also a rule for reducing the linear
+program if high loads can be located efficiently.
+
+To see \eqref{listlp}, allow zero coordinates by continuity
+and truncate each feasible $z_X$ at $a_X/t$. Then
+$z^\up(S)\le\pi(S)b(S)/t$, proving the deletion assertion.
+For such $z$, $Z\ge tW$ in the notation of Section 2. On a
+nonexceptional $X$, grouping by intersections as in
+Lemma~\ref{conditional} gives
+\[
+ \E_X W\le\sum_{S\subseteq X}\min(1,b(S)/t)
+         \le L_0+A\lambda/t .
+\]
+Consequently $J(t)\ge t\E[W/(1+W)]\ge
+t\sum_{X\ {\rm nonexceptional}}z_X/(1+L_0+A\lambda/t)$
+by Jensen. Exceptional terms cost at most $mp_0$ in \eqref{listlp}.
+
+The first two inequalities of \eqref{listdual} were proved in
+Theorem~\ref{info}. For the last one use complementary slackness:
+the price sum is $\sum_X z_X^*\sum_{S\subseteq X}\min(y_S,t)$.
+On exceptional edges use $\sum y_S=D_X$. On the others the
+large loads contribute at most $L_0\min(D_X,t)$ per unit mass.
+For the rest use $y_S\le b(S)$, since for positive prices
+\[
+ \pi(S)y_S=\sum_{X\supseteq S}z_X^* y_S
+            \le\sum_{X\supseteq S}a_X .
+\]
+This proves \eqref{listdual}.
+
+\subsection{Small caps and nested tests}
+
+Fix $\xi>0$ and use \eqref{listload} with $L_0=e^{\xi k}$,
+$\lambda=h e^{-cv}$. For case (i) set $t_0=1$ for this proof.
+For all $t\ge t_0$ we have $J(t)\ge m e^{-o(v)}$.
+Indeed in case (i), $J(1)=\PP(Z>0)$ and H\"older gives
+$\PP(Z>0)\ge(m^r/\E Z^r)^{1/(r-1)}$.
+In case (ii) use $t_0\PP(Z\ge t_0)$. Thus the additive errors
+in \eqref{listprimal} and \eqref{listdual} are negligible uniformly,
+as is $A\lambda/t$. This proves the desired comparisons on that
+range by taking $\xi$ arbitrarily small.
+
+In case (i), $J(t),C(t)$ and $C_*(t)$ are linear up to one,
+since $Z\ge1$ on a hit, $D_X\ge1$ and $z_X\le a_X$.
+For the price test also note that $y_S>0$ forces $b(S)\ge1$
+by tightness and $D_X\ge1$. Hence
+\[
+ \sum_{S:y_S>0}\pi(S)\le L_0\sum_X z_X^*+A m p_0
+\]
+eventually since $\lambda<1$. Multiplying by $t$ proves the
+risk comparison below one. In case (ii), $C_*(t)\le t$ and
+$J(t)\ge t\PP(Z\ge t_0)$ below $t_0$. Also $C(t)/t$ is
+nonincreasing, so its bound from below at $t_0$ suffices.
+Always rejecting costs $t/m$ here. This proves the testing claim.
+
+To extend the cap inequalities to \eqref{listconc}, write an
+increasing concave function vanishing at zero as a nonnegative
+combination of caps, a linear term and a possible jump at zero.
+This follows by integrating the decreasing right derivative on
+the positive half-line, with its limit at infinity giving the
+linear coefficient. The hit indicator is the limit of caps
+divided by their heights as the height tends to zero. Apply the
+bounds to each feasible packing before taking the supremum.
+In particular \eqref{listconclusion} holds for $0\le q\le1/2$.
+
+
+\subsection{The price distribution near order one}
+
+We must avoid dividing an additive logarithmic error by a
+vanishing $|q-1|$. On $1/2\le q\le r'$ put
+\[
+ \mu_q(X)=a_XD_X^{q-1}/M_q,\qquad
+ p_X(S)=y_S/D_X\quad(S\subseteq X).
+\]
+The latter is a probability distribution on subsets of $X$.
+For $q<1$ we have the following upper bound, reversed for $q>1$:
+\begin{equation}\label{listpriceq}
+ \frac{P_q}{M_q}\le\frac{\sum_S\pi(S)y_S^q}{M_q}
+             =\E_{\mu_q}\sum_{S\subseteq X}p_X(S)^q.
+\end{equation}
+Indeed expand $a_X=z_X^*\sum_{S\subseteq X}y_S$. For any
+positive feasible $z$, subadditivity followed by H\"older gives
+\[
+ \sum_X a_X^q z_X^{1-q}\le
+ \sum_{S:y_S>0} y_S^q \sum_{X\supseteq S}(z_X^*)^q z_X^{1-q}
+ \le\sum_S\pi(S)y_S^q .
+\]
+For $q>1$ use superadditivity and Jensen with weights proportional
+to $z_X$ on the edges through $S$. The inner sum is then at least
+$\pi(S)^q(z^\up(S))^{1-q}\ge\pi(S)$. The equality in
+\eqref{listpriceq} follows by tightness.
+
+We record a change-of-measure estimate used twice. Let $Y$ be
+$D_X/h$ under $\nu$ or $Z/h$ under $\QQ$. In either case
+\begin{equation}\label{listtails}
+        \E Y^{-1}\le1,\qquad \E Y^{r-1}\le e^{o(v)} .
+\end{equation}
+The first follows from the bounds $m/h$ on packing mass and
+hit probability. The second follows from \eqref{listr} and
+Theorem~\ref{main}, since $k=o(v)$. This also proves the
+equivalence of the three options in \eqref{listr}.
+For $1/2\le q\le r'$ the tilt by $Y^{q-1}$ has normalizer
+$e^{o(v)}$, uniformly, by interpolation and
+$0\le\E\log Y\le o(v)$ from Jensen. Its normalized density
+has a bounded-order moment of some order $1+\delta>1$
+at most $e^{o(v)}$, by choosing $\delta$ so that
+$(1+\delta)(q-1)\in[-1,r-1]$. Thus events of probability
+$e^{-\Omega(v)}$ stay exponentially small by H\"older.
+
+Under $\nu$, exceptionality or $D_X<h e^{-cv/2}$ has probability
+at most $e^{-cv}+e^{-cv/2}$. This remains $e^{-\Omega(v)}$
+under $\mu_q$. Else all but at most $L_0$ price probabilities
+are bounded by $e^{-cv/2}$. Hence, uniformly,
+\begin{equation}\label{listpower}
+ \begin{cases}
+ \E_{\mu_q}\sum_S p_X(S)^q
+      \le L_0^{1-q}+(1-q)o(1),&1/2\le q<1,\\
+ \E_{\mu_q} H(p_X)\le\log L_0+o(1),&1/2\le q\le r'.
+ \end{cases}
+\end{equation}
+For the first line let $\beta$ be the mass outside the list.
+The two contributions are at most
+$L_0^{1-q}(1-\beta)^q+A^{1-q}\beta^q$.
+Use $(1-\beta)^q\le1-q\beta$ and
+\[
+ A^{1-q}\beta^q-\beta\le
+ (1-q)A^{1-q}\beta^q\log(A/\beta),
+\]
+interpreted by continuity at zero. On good edges
+$\beta\le A e^{-cv/2}$, so this costs $(1-q)o(1)$.
+On other edges use $A^{1-q}-1\le(1-q)A^{1-q}\log A$
+and their exponentially small probability. For the second line
+encode membership in the list and then the index inside or outside it.
+
+For $q>1$ Jensen gives
+$\log\E_{\mu_q}\sum_S p_X(S)^q\ge-(q-1)\E_{\mu_q}H(p_X)$.
+Together with \eqref{listpriceq}--\eqref{listpower} this proves
+$|\log(P_q/M_q)|\le|q-1|(\xi k+o(1))$ on both sides of one.
+
+\subsection{The posterior sees the same short lists}
+
+Under $\QQ$ take a second posterior draw. The probability that
+$X_1$ is exceptional or $b(X_1\cap X_2)\le\lambda$
+is $e^{-\Omega(v)}$. Indeed $\QQ(Z<h e^{-cv/2})\le e^{-cv/2}$
+by \eqref{listtails}. Conditional on the plant $X_1=X$,
+the expected count by weight of partners with $X\cap Y=S$
+is at most $b(S)$ by \eqref{lsm}. Sum over at most $A$ small
+loads and divide by $h e^{-cv/2}$ outside the lower tail.
+This gives the claim, including the exceptional probability.
+
+For $1<q\le r'$ the experiment in Theorem~\ref{post} is precisely
+the second tilt in \eqref{listtails}, with unchanged posterior
+draws. Thus each ordered pair obeys the same exponential estimate.
+Given $j$ earlier edges, on the good event their intersections
+with the next draw are specified by at most $L_0^j$ choices.
+Their union determines $S_j$. Off this event use $B_j$ choices.
+For each bounded $j$ this gives $H_j(T)\le j\xi k+o(1)$
+by first sending a bit of vanishing entropy.
+
+For $1/2\le q<1$ the prior in Theorem~\ref{post} is
+$t_X=a_X^q z_X^{1-q}/P_q$ for an order-specific optimizer $z$.
+By \eqref{listtails},
+\[
+ P_q\ge\E Z^q=m h^{q-1}\E_\QQ (Z/h)^{q-1}
+             \ge m h^{q-1} e^{-o(v)} .
+\]
+Since $\sum_X z_X\le m/h$, it follows that
+$\sum_X t_X^2/\nu_X\le e^{o(v)}$: the density relative to $\nu$
+is proportional to $(h z_X/a_X)^{1-q}$, with
+$2(1-q)\le1$. Thus $D_{\rm KL}(t\Vert\nu)=o(v)$.
+The relative entropy of the joint sample and two posterior draws
+in this planting against their law under $\QQ$ is at most twice
+the prior divergence. For one draw it equals that divergence, and
+only the conditional contribution doubles. By the binary log-sum
+inequality our bad event now has probability $o(1)$ uniformly.
+Hence $H_1(T)\le\xi k+o(k)$. The same holds at one directly.
+Theorem~\ref{post}, \eqref{abserr} and then $\xi\downarrow0$
+finish the proof of Theorem~\ref{thm:lists}.

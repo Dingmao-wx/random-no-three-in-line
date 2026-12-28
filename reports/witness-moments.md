@@ -1,6 +1,6 @@
 # One fractional packing for weighted hypergraph counts
 
-[13-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
+[18-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
 
 The input is any finite family of candidate sets with positive weights. For each subset of a candidate, the total assigned mass of candidates containing that subset cannot exceed its inclusion probability. Maximize a weighted sum of logarithms under these constraints. One resulting list of numbers gives moment bounds, likelihood estimates under planting and tests for every cost ratio. Section 3.2 also covers incomplete optimization. The law must have log-submodular **inclusion probabilities** for the two-sided bounds. The program only queries those probabilities, so the caller must check this assumption. Both uniform fixed-size sampling and independent retention qualify.
 
@@ -21,7 +21,7 @@ The checker enumerates the full probability space of 160 small instances, includ
 ### Scope and dependencies
 
 - The bounded-rank hit comparison using a fractional cover and a second moment is already in [Friedgut, Kahn and Shikhelman, Section 5](https://arxiv.org/abs/1312.2432). The logarithmic optimization has antecedents in [proportional fairness](https://doi.org/10.1057/palgrave.jors.2600523). The proposed contribution is the common moment and information comparison, including tensorization and cost-dependent testing. No global priority claim is made.
-- Section 4 records why a greedy cover can fail even at rank one. The transversal example shows that logarithmic losses of order the rank are unavoidable for these deterministic formulas.
+- Section 5 records why a greedy cover can fail even at rank one. The transversal example shows that logarithmic losses of order the rank are unavoidable for these deterministic formulas.
 - Theorem 6.2 is a deterministic completion estimate through almost every legal grid set. It uses the order-one count and the **critical** intersection estimate in Section 4 of the [overlap manuscript](../paper/RandomGridOverlap.tex). Its conclusion controls all subsets of a typical set simultaneously. The proof needs only Lemma 6.1 from this draft. It does not require solving a packing problem over all grid configurations.
 - This manuscript does not resolve the deterministic maximum in a square grid or the width of the critical overlap transition. It awaits independent review.
 
@@ -31,7 +31,25 @@ Theorem 4.1 concerns the **order-specific** optimum. On the low side, draw a pla
 
 Equation (4.4) describes a measure on samples and sequences of edges. For each overlapping subset the new edge can multiply the conditional mass by at most one before charging the probability assigned to that subset. Check this after integrating out the sample, not for one fixed sample. The relative entropy calculation gives (4.3). For noninteger q above one, interpolate two inequalities under the **same** tilted law. The Bell-number example shows sharpness of the coefficient in (4.2) at every integer q ≥ 2.
 
-Theorem 6.3 controls the log moment error divided by |q−1|, using a relative entropy gap at one. It obtains o(k) uniformly from zero through some 1+ε in both grid sampling models for each fixed limiting ratio strictly on either side of the threshold. It uses the companion manuscript's moment and intersection bounds. The exceptional pair probability has to be controlled under planting even below threshold. Typical samples under the null alone do not justify that step. At low orders, (6.4) changes the prior, with a separate direct estimate when qv < 1 below threshold.
+Theorem 6.3 uses the companion overlap estimates and Theorem 7.1. For each fixed limiting ratio strictly on either side of the threshold, both grid sampling models admit one packing with log error o(k) times |q−1| from zero through some 1+ε. At one, the log likelihood is approximated in mean absolute error under planting.
+
+### How to apply Sections 7 and 8
+
+1. Set a(X) = w(X)π(X), m = ∑a(X) and h = max(1,m). Use weights at least one for the asymptotic criteria. Count the subsets S of each X whose load ∑_{Y ⊇ S} a(Y)/π(S) exceeds the chosen cutoff. Measure the exceptional edges by a(X)/m. Check the quantifiers in (7.1), including k = o(v), and the raw moment hypothesis (7.2) at **one** r > 1. For large h also check the small-cap condition in Theorem 7.1. These hypotheses give simultaneous bounds through every fixed r' strictly below r. In case (ii) the nested tests always reject when cost times m is less than t₀.
+2. Alternatively compute H(X) from (8.2). The score D(X) is at most H(X) for any inclusion law. The high-order raw moment comparison in (8.1) needs an additional pair inequality, with constant one under independent sampling. Fixed-size sampling can have impossible unions. Do not transfer that constant to it by default.
+3. If large pair contributions concentrate on a small exceptional family, use (8.4) with the retained family in **both** sums. The lower-order estimate of Theorem 8.2 keeps the full optimizer. To continue through order two for the original family one needs the corresponding full pair estimate.
+4. Corollary 8.3 uses [grid](../manuscripts/grid/grid.pdf) Proposition 12.3 and the count estimate. For d tending to infinity with d ≤ C₀ log L and k/m₀ in a compact positive interval, it includes the critical ratio for orders zero through one, log scores and concave functions. The order-two extension uses a deterministic subfamily with its own mean and packing. Corollary 8.4 uses [blocks](../manuscripts/blocks/blocks.pdf) under its regularity, spectral and growth hypotheses. It covers the full family through order two, including the affine plane example. Both applications depend on research drafts.
+
+[Load calculator](../manuscripts/witness-moments/loads.py) · [Checks](../manuscripts/witness-moments/check_loads.py) · [Recorded output](sparse-loads-checks.txt)
+
+```sh
+python -B manuscripts/witness-moments/loads.py
+python -B manuscripts/witness-moments/check_loads.py
+```
+
+Use `tab = load_table(weights, pi)` with the inputs above. The subset transforms compute all loads and pair scores without listing edge pairs. Their cost still depends on the entire downward closure. The coefficients may be signed. Use `tab.exceptional(cutoff, limit)` for a finite list check and `tab.capped(t)` for (8.3) under (1.1). For (7.5), `tab.cap_rows(t)` returns only subset capacities with load above t. **Keep all box constraints 0 ≤ t z(X) ≤ a(X)**, even if this dictionary is empty.
+
+On 48 rational optimizer examples the checker compares 144 cap optima before and after pruning and verifies 864 cap and risk comparisons. The 336 deletion checks use floating-point logs. These finite checks do not verify the asymptotic hypotheses.
 
 The [entropy checker](../manuscripts/witness-moments/check_entropy.py) and [expected output](intersection-entropy-checks.txt) exercise 192 joint laws, with the coded reference measure built directly for three successive intersections. Tests include arbitrary conditionals with zeros, a packing with a deleted edge, and tilts of orders one through four under independent and uniform sampling. Reference masses are rational. Checks of logarithms and of the entropy identity use floating point. The Bell table uses exact partition weights and floating-point logarithms. These finite tests do not verify the grid asymptotics.
 

@@ -1,0 +1,246 @@
+\section{A pair bound and stability under deletion}\label{pairsec}
+
+There is a second way to obtain sublinear errors. It gives
+an explicit scale without computing the optimizer, and works at
+the critical ratio in two geometric examples.
+
+\subsection{A one-sided comparison with constant one}
+
+For any inclusion law, define
+\[
+ H_X=\sum_Y\frac{a_Y}{\pi(X\cap Y)},\qquad
+ \mathcal B=\sum_X a_X H_X .
+\]
+The following comparison sharpens the lower bound in \eqref{large}
+under independent sampling.
+
+\begin{proposition}\label{pairscore}
+For all $X$, $D_X\le H_X$. If
+$\pi(X)\pi(Y)\le K\pi(X\cap Y)\pi(X\cup Y)$ for every edge pair,
+then $D_X\le K\E_X Z$. Consequently
+\begin{equation}\label{pairdom}
+                 M_q\le K^{q-1}\E Z^q\qquad(q\ge2).
+\end{equation}
+For independent retention one may take $K=1$, which is sharp.
+\end{proposition}
+\begin{proof}
+For every choice of prices use the conditional probabilities
+$p_Y(S)=y_S/D_Y$ on subsets of $Y$. Tightness gives
+$y_S\pi(S)=\sum_{Y\supseteq S}a_Y p_Y(S)$ even at zero prices.
+Consequently
+\[
+ D_X=\sum_Y a_Y\sum_{S\subseteq X\cap Y}\frac{p_Y(S)}{\pi(S)}
+             \le \sum_Y\frac{a_Y}{\pi(X\cap Y)}.
+\]
+The inclusion comparison gives the second inequality.
+Apply Jensen with exponent $q-1$ conditional on $X\subseteq R$
+and sum with weights $a_X$. A single edge gives equality
+under independent retention.
+\end{proof}
+
+The normalization of the prices within each $Y$ is essential.
+Replacing the probabilities by one would count every subset of
+the intersection. The order-two comparison with $\mathcal B$
+still holds when some unions are impossible.
+
+
+\paragraph{Computing the comparison.}
+The quantities $b(S)$ and $H_X$ need no pair enumeration.
+Write $a^\up(S)=\sum_{Y\supseteq S}a_Y$ and let $c(S)$ be the
+subset M\"obius transform of $1/\pi(S)$, so
+$\sum_{T\subseteq S}c(T)=1/\pi(S)$. Then
+\begin{equation}\label{pairfast}
+ H_X=\sum_{T\subseteq X}c(T)a^\up(T),\qquad
+ \mathcal B=\sum_T c(T)a^\up(T)^2 .
+\end{equation}
+Expand the reciprocal at $X\cap Y$ and interchange sums.
+The transform coefficients may be signed. On the given downward
+closed family $\mathcal S$ the usual subset transforms
+\cite{BHKK} take $O(k|\mathcal S|)$ arithmetic operations for
+$k\ge1$. Process the vertices in order. At vertex $i$ subtract
+the entry of $S-i$ from that of $S$ for every $S$ containing $i$
+to compute the M\"obius transform. Addition gives the inverse,
+and adding from $S$ to $S-i$ gives the superset sums when
+the initial array is $a$ extended by zero. Every interval
+between comparable sets in the family is complete, so after any
+prefix the transform sums over changes in the processed vertices
+only. Store the incidences by vertex to get the stated cost.
+Generating the family or representing the numbers may cost more.
+
+Here is a direct cap certificate for arbitrary positive weights.
+For $t>0$ let $\ell_t(u)=1-u/(4t)$ on $0\le u\le2t$ and
+$\ell_t(u)=t/u$ above $2t$. Then under \eqref{lsm},
+\begin{equation}\label{paircap}
+ \sum_X a_X\ell_t(H_X)\le J(t)\le
+               \min\left(m,t,\sum_X a_X\min(1,t/w_X)\right).
+\end{equation}
+Indeed $J(t)=\sum_X a_X\E_X\min(1,t/Z)$.
+The upper bound uses $Z\ge w_X$ under $\PP_X$.
+The tangent to $t/u$ at $2t$ gives the convex decreasing
+minorant $\ell_t$. Apply Jensen and $\E_X Z\le H_X$.
+
+\subsection{A robust criterion}
+
+Suppose $w_X\ge1$, $h=\max(1,m)$ as before. For a count $Z'$
+restricted to a nonempty subfamily put $m'=\E Z'$,
+$\beta=1-m'/m$, $W_{\rm tot}=\sum_X w_X$.
+Let $\mathcal B'$ use just the retained edges in both sums.
+Define
+\begin{equation}\label{pairbudget}
+ d_*=(1-\beta)\log\frac{\mathcal B'}{m'h}
+          +\beta\log(W_{\rm tot}/h)+H_2(\beta),
+\end{equation}
+where $H_2$ denotes binary entropy. No membership constraint in
+the original packing is removed in the next result.
+
+\begin{theorem}\label{robust}
+Under \eqref{lsm}, for $0\le q<1$ all three quantities
+$\E Z^q,M_q,P_q$ belong to
+\begin{equation}\label{pairinterval}
+        m h^{q-1}\,[\exp(-(1-q)d_*),1].
+\end{equation}
+Also $\E_\QQ|\log(Z/D_X)|\le d_*+2$.
+For increasing concave $f\ge0$ vanishing at zero,
+$\E f(Z),M(f),P_f$ belong to
+\[
+            (m/h)f(h)\,[\exp(-d_*-1),1].
+\]
+For untrimmed counts ($\beta=0$), the three moments at
+$1<q\le2$ belong to $m h^{q-1}[1,\exp((q-1)d_*)]$.
+\end{theorem}
+\begin{proof}
+Write $Y=Z/h$ under $\QQ$ or $Y=D_X/h$ under $\nu$.
+In both cases $\E Y^{-1}\le1$. Moreover
+\begin{equation}\label{pairkl}
+ 0\le\E_\nu\log(D_X/h)\le\E_\QQ\log(Z/h)\le d_*.
+\end{equation}
+The first two comparisons use Jensen and \eqref{kl}. To see
+the last, decompose $Z=Z'+Z''$ and mix the two corresponding
+plantings with masses $1-\beta,\beta$, omitting zero pieces.
+For either piece $Z_i$ with mean $m_i>0$, its planting gives
+$\E_i[Z/Z_i]\le m/m_i$. Thus replacing $Z$ by the corresponding
+piece inside the logarithm costs at most $H_2(\beta)$ after
+averaging. Under the first planting, Jensen gives
+$\E'\log Z'\le\log(\E (Z')^2/m')\le\log(\mathcal B'/m')$
+by \eqref{lsm}. Bound $Z''$ by $W_{\rm tot}$.
+This proves \eqref{pairkl}. For the absolute error use
+$\E_\QQ D_X/Z\le1$ to bound the negative part by one.
+
+Jensen now gives $\E Y^{q-1}\ge\exp(-(1-q)d_*)$ on the low
+side. For a concave observable, $f(hY)/Y\ge
+f(h)\exp(-(\log Y)_+)$, and $\E(\log Y)_+\le d_*+1$.
+The upper bounds for all packings follow by Jensen after
+padding their total mass to $m/h$ with zero scores. The
+assignment packing of Theorem~\ref{opt} covers the sample
+quantity as well. When $\beta=0$, both expectations $\E Y$
+are at most $\mathcal B/(mh)$ by \eqref{lsm} and
+Proposition~\ref{pairscore}. Interpolate with one, and use
+Jensen and the mass bound for the lower estimates at $1<q\le2$.
+\end{proof}
+
+For caps the simple rule rejecting on any hit if $t<h$ and
+never rejecting otherwise costs at most $e^{d_*+1}$ times
+optimal at false positive cost $t/m$. Indeed it pays at most
+$\min(t/h,1)$ since the hit probability is at most $m/h$.
+
+
+\subsection{The critical ratio in two geometric models}
+
+In both applications the weights are one and $k$ is the edge
+size. If $N$ sites are sampled independently with probability $p$
+or exactly $Np$ of them are chosen uniformly, write $\pi_i$
+for the inclusion probability at size $i$. For $0\le j\le k$
+we have $\pi_k^2/\pi_j\le p^{2k-j}$ by the successive inclusion
+ratios. Thus an independent-sampling upper bound on the pair
+sum works in both models even though their means differ.
+
+\begin{corollary}[Square grid]\label{gridcritical}
+Use the grid notation of Theorem~\ref{gridgap}, now with
+$d\to\infty$, $d\le C_0\log L$ and $k/m_0$ in a fixed compact
+subinterval of $(0,\infty)$. There is $a>0$ such that all
+conclusions of Theorem~\ref{robust} for $0\le q<1$, log scores
+and concave functions hold with $d_*=k e^{-ad}$ in both sampling
+models, including at $s_*$. For a deterministic subfamily of
+relative size at least $1-\exp(-k e^{-O(d)})$ the conclusions
+also hold through order two using its own mean and packing.
+\end{corollary}
+\begin{proof}
+We use the companion grid results \cite[Theorem 1.1, Lemma 2.1
+and Proposition 12.3]{spatial}. With $N=n^2$ and $D=k^2L/N$,
+put $F_p=k[\log(Np/k)+1-\Psi(D)]$, where $\Psi(D)=
+\gamma D+O(\log(2+D))$ is the regularized minimum in that paper.
+The count estimate and the falling factorial expansion give
+\[
+ \log m=F_p+O(kL^{-1+o(1)}+k^2/(Np))=F_p+O(k e^{-a_1d})
+\]
+for some $a_1>0$. To apply the pair result with a nonnegative
+benchmark, take $p_*=(k/N)\exp(\Psi(D)-1)$, so $F_{p_*}=0$.
+The corresponding parameter is
+$d'=\Psi(D)-1+\frac12\log D\asymp d$.
+Thus $k/(n\sqrt{d'/L})$ stays in a compact positive
+interval. This auxiliary choice works on either side of the root.
+
+By (12.6)--(12.7) of \cite{spatial}, for a fixed sufficiently small
+positive parameter there is a family of the asserted relative size
+whose ordered pair counts $N_j$ at intersection size $j$ satisfy
+$\log(N_j p_*^{2k-j})\le k e^{-a_2 d}$ for some $a_2>0$
+when $N_j>0$. We have discarded the negative mixing term.
+Rescaling is exact:
+\[
+ N_j p^{2k-j}\le
+ \exp\big((2-j/k)F_p+k e^{-a_2 d}\big)
+ \le\exp\big(F_p+(F_p)_++k e^{-a_2 d}\big).
+\]
+Sum over $j$ to bound $\mathcal B'$. Since $k=n^{1+o(1)}$,
+$\log W_{\rm tot}=O(k\log n)$ and $d=O(\log L)$, both the
+cost of the $k+1$ layers and the exceptional terms in
+\eqref{pairbudget} are absorbed by decreasing $a$.
+Applying the theorem again on the retained family, now without
+deletion, gives the last assertion. The order-two statement
+does not transfer by merely adding back the discarded edges.
+\end{proof}
+
+\begin{corollary}[Spectrally mixing block systems]\label{blockscritical}
+Let a family of $B$-element blocks on $N$ sites be $D$-regular
+with each pair in at most one block and $B,D\ge N^\zeta$ for
+fixed $\zeta>0$. Suppose its point-by-block incidence matrix
+$A$ satisfies $\|A^\mathsf T x\|_2^2\le DB N^{-\delta}\|x\|_2^2$
+for $x\perp\mathbf1$ and fixed $\delta>0$.
+Use all $k$-sets taking at most $r-1$ sites per block as edges,
+with fixed $r\ge3$. Put
+\[
+ d=\log(pBD^{1/(r-1)})\to\infty,\qquad d=o(\log N),\qquad
+ k\asymp (N/B)(d/D)^{1/(r-1)} .
+\]
+For some $a>0$ both models satisfy all conclusions of
+Theorem~\ref{robust} through order two with $d_*=k e^{-ad}$
+and no deletion. This includes arcs in finite affine planes.
+\end{corollary}
+\begin{proof}
+Put $A_k=D(kB/N)^{r-1}/r!\asymp d$,
+$F=k(\log(Np/k)+1-A_k)$. By \cite[Theorem 1.2 and
+Proposition 4.1]{blocks}, for some $\alpha>0$,
+$\log m=F+O(kN^{-\alpha}+k^2/(Np))$, and for the full ordered
+pair counts and $u=j/k$,
+\begin{align*}
+ \log(N_j p^{2k-j})\le{}&(2-u)F-k A_k(u-u^r)\\
+   &+k[-2(1-u)\log(1-u)-u\log u]+O(kN^{-\alpha}+\log k)
+\end{align*}
+when $N_j>0$. This is the three-colour estimate with sizes
+$k-j,k-j,j$, followed by Stirling, with $0\log0=0$.
+For $t=\min(u,1-u)$ the loss $u-u^r$ is at least $t/2$
+and the entropy term in brackets is at most $C t\log(e/t)$.
+Maximizing $C t\log(e/t)-c d t$ gives $O(e^{-a_3d})$
+for some $a_3>0$. Now $(2-u)F\le F+F_+$,
+$k/(Np)=d^{1/(r-1)}e^{-d}$ up to bounded factors, and
+$k\ge N^{\Omega(1)}$ by $D(B-1)\le N-1$.
+Sum over $j$ and apply \eqref{pairbudget} with $\beta=0$.
+For the affine plane of order $q$,
+$AA^\mathsf T=qI+\mathbf1\mathbf1^\mathsf T$ and $D=q+1,B=q$,
+verifying the spectral hypothesis.
+\end{proof}
+
+These applications estimate logarithms on a scale smaller than
+the rank. They do not resolve corrections on every finer scale.
+For example the spatial displacement in the grid may be smaller
+than this error.

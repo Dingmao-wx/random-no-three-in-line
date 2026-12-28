@@ -1,0 +1,7 @@
+pair bound 25/4
+cap at 2 (Fraction(139, 192), Fraction(5, 4))
+capacity rows retained 2 of 7
+48 exact optimizer instances with 3 edges and positive rational weights.
+144 cap optima matched before and after pruning. 583 rows removed.
+864 finite cap and risk comparisons verified.
+336 deletion budgets checked using floating-point logarithms.
