@@ -1,0 +1,43 @@
+ResiduePath.miss_mem (x y : Bool) : 0 ≤ ResiduePath.miss x y ∧ ResiduePath.miss x y ≤ 1
+ResiduePath.triangle.{u_1} {α : Type u_1} [Fintype α] (p : α → ℝ) (hp : ∀ (i : α), 0 ≤ p i) (f g h : α → Bool) :
+  ResiduePath.err p f h ≤ ResiduePath.err p f g + ResiduePath.err p g h
+ResiduePath.symm.{u_1} {α : Type u_1} [Fintype α] (p : α → ℝ) (f g : α → Bool) :
+  ResiduePath.err p f g = ResiduePath.err p g f
+ResiduePath.bounds.{u_1} {α : Type u_1} [Fintype α] (p : α → ℝ) (hp : ∀ (i : α), 0 ≤ p i) (unit : ∑ i, p i = 1)
+  (f g : α → Bool) : 0 ≤ ResiduePath.err p f g ∧ ResiduePath.err p f g ≤ 1
+ResiduePath.complement.{u_1} {α : Type u_1} [Fintype α] (p : α → ℝ) (unit : ∑ i, p i = 1) (b : α → Bool) :
+  (ResiduePath.err p b fun x => true) = 1 - ResiduePath.err p b fun x => false
+ResiduePath.transfer.{u_1} {α : Type u_1} [Fintype α] (q z h : α → ℝ) (hq : ∀ (i : α), 0 ≤ q i)
+  (hh : ∀ (i : α), 0 ≤ h i ∧ h i ≤ 1) :
+  (ResiduePath.avg q fun i => z i * h i) ≤ 2 * ResiduePath.avg q h + ResiduePath.chi q z ∧
+    ResiduePath.avg q h ≤ (2 * ResiduePath.avg q fun i => z i * h i) + ResiduePath.chi q z
+ResiduePath.from_observation.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] {γ : Type u_3}
+  [Fintype γ] (p : α → ℝ) (q : β → ℝ) (w z : γ → ℝ) (hw : ∀ (i : γ), 0 ≤ w i) (f g : α → Bool) (u v : β → Bool)
+  (a b : γ → Bool)
+  (P :
+    ∀ (h : Bool → Bool → ℝ),
+      (ResiduePath.avg p fun i => h (f i) (g i)) = ResiduePath.avg w fun i => z i * h (a i) (b i))
+  (Q : ∀ (h : Bool → Bool → ℝ), (ResiduePath.avg q fun i => h (u i) (v i)) = ResiduePath.avg w fun i => h (a i) (b i)) :
+  ResiduePath.stepLaw p q f g u v (ResiduePath.chi w z)
+ResiduePath.path.{u_2} {β : Type u_2} [Fintype β] (q : β → ℝ) (hq : ∀ (i : β), 0 ≤ q i) (g : ℕ → β → Bool) (n : ℕ) :
+  ResiduePath.err q (g 0) (g n) ≤ ∑ i ∈ Finset.range n, ResiduePath.err q (g i) (g (i + 1))
+ResiduePath.independent.{u_2} {β : Type u_2} [Fintype β] (q : β → ℝ) (hq : ∀ (i : β), 0 ≤ q i) (u v : β → Bool)
+  (prod :
+    ((ResiduePath.err q u fun x => false) * ResiduePath.err q v fun x => true) =
+      ResiduePath.avg q fun i => ResiduePath.miss (u i) false * ResiduePath.miss (v i) true) :
+  ((ResiduePath.err q u fun x => false) * ResiduePath.err q v fun x => true) ≤ ResiduePath.err q u v
+ResiduePath.endpoints {s a b A B K : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) (ha : 0 ≤ a) (ha' : a ≤ 1) (hA : 0 ≤ A) (hB : 0 ≤ B)
+  (left : s ≤ 2 * a + A) (right : 1 - s ≤ 2 * b + B) (chain : a * b ≤ K) : s * (1 - s) ≤ A + 2 * B + 4 * K
+ResiduePath.binary_path.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (p : α → ℝ) (q : β → ℝ)
+  (hp : ∀ (i : α), 0 ≤ p i) (hq : ∀ (i : β), 0 ≤ q i) (up : ∑ i, p i = 1) (uq : ∑ i, q i = 1) (f : ℕ → α → Bool)
+  (g : ℕ → β → Bool) (b : α → Bool) (D : ℕ → ℝ) (n : ℕ) (hd : ∀ j ≤ n, 0 ≤ D j)
+  (step : ∀ j ≤ n, ResiduePath.stepLaw p q (f j) (f (j + 1)) (g j) (g (j + 1)) (D j))
+  (ind :
+    ((ResiduePath.err q (g 0) fun x => false) * ResiduePath.err q (g (n + 1)) fun x => true) =
+      ResiduePath.avg q fun i => ResiduePath.miss (g 0 i) false * ResiduePath.miss (g (n + 1) i) true) :
+  let s := ResiduePath.err p b fun x => false;
+  let e := fun j => ResiduePath.err p (f j) b;
+  s * (1 - s) ≤ e 0 + D 0 + 2 * (e (n + 1) + D n) + 4 * ∑ j ∈ Finset.range (n + 1), (2 * (e j + e (j + 1)) + D j)
+ResiduePath.minority {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 0 ≤ t) :
+  min a b ≤ 4 * a * b + 2 * (a + b + t - 1) ^ 2 + 2 * t
+ResiduePath.local_cost {w z h : ℝ} (hw : 0 ≤ w) (hh : 0 ≤ h) (hu : h ≤ 1) : w * (h * (z - 1)) ^ 2 ≤ w * (z - 1) ^ 2

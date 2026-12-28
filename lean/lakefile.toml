@@ -750,3 +750,6 @@ name = "OrderRange"
 
 [[lean_lib]]
 name = "PricedFamilies"
+
+[[lean_lib]]
+name = "ResiduePath"

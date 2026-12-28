@@ -23,3 +23,11 @@ It follows that every fixed positive γ gives an admissible t = (log d)^(−γ) 
 The planting tail and the cost of changing the prior in Corollary 23.2 use R in place of T. In [the companion packing paper](witness-moments.md), Theorem 10.1 also transfers (24.1) at the same order. The fixed-size penalty divided by t is at most O(k√d exp(−d)), which is absorbed by reducing b.
 
 Run `python -B manuscripts/grid/check_change.py` from the repository root. The projective counts and the distributions of paths between prime-power factors are exact rational checks. The factor test uses gcd of a uniform integer and a fixed modulus, which realizes independent capped exponents. The three prediction tests use two-dimensional residue observations with uniform, tilted and sparse-label inputs. These are finite examples. They do not verify the asymptotic approximation of harmonic moduli, the Fourier bounds or the entropy argument.
+
+## Formal scope
+
+[ResiduePath.lean](../lean/ResiduePath.lean) · [13 statements](change-statements.txt) · [Axiom report](change-axioms.txt)
+
+The main formal result is `binary_path` for J = n+1 in (24.11). It takes the product identity for the endpoint event and the two local comparisons for each adjacent pair. The separate theorem `from_observation` derives those local comparisons from a finite density and two pushforward identities. The two laws may live on different finite types. The proof includes the triangle chain, the endpoint comparison and the constants in (24.11). The lemma `minority` gives a pointwise estimate used to turn a small cross product into a binary predictor. No asymptotic theorem or arithmetic independence assertion is assumed to be formalized here.
+
+From `lean/` run `lake build ResiduePath`, then `lake env lean --trust=0 CheckResiduePath.lean` and `lake env lean --trust=0 PrintResiduePath.lean`. The recorded runs use Lean 4.19.0 and cached Mathlib in two separate output directories at trust level zero.
