@@ -741,3 +741,6 @@ name = "StratifiedMoments"
 
 [[lean_lib]]
 name = "CenteredMixture"
+
+[[lean_lib]]
+name = "SamplingLaw"

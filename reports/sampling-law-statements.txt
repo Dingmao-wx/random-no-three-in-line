@@ -1,0 +1,51 @@
+SamplingLaw.power_step {x s : ℝ} (hx : 0 ≤ x) (hs : 0 < s) : x ^ (s + 1) = x * x ^ s
+SamplingLaw.tangent {z v s : ℝ} (hz : 0 ≤ z) (hv : 0 ≤ v) (hs : 0 < s) :
+  (s + 1) * z * v ^ s ≤ z ^ (s + 1) + s * v * v ^ s
+SamplingLaw.retained.{u_3} {Ω : Type u_3} [Fintype Ω] (p u v : Ω → ℝ) {s a δ : ℝ} (hp : ∀ (i : Ω), 0 ≤ p i)
+  (hu : ∀ (i : Ω), 0 ≤ u i) (ha : 0 ≤ a) (hs : 0 < s) (hs1 : s ≤ 1) (ub : ∀ (i : Ω), u i ≤ a)
+  (uv : ∀ (i : Ω), u i ≤ v i) (avg : δ * a ≤ ∑ i, p i * u i) : δ * a ^ s ≤ ∑ i, p i * v i ^ s
+SamplingLaw.exchange.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} [Fintype ι] [Fintype σ] (w : ι → σ → ℝ) (a f : ι → ℝ)
+  (b g : σ → ℝ) {δ : ℝ} (hw : ∀ (i : ι) (j : σ), 0 ≤ w i j) (row : ∀ (i : ι), ∑ j, w i j = a i)
+  (col : ∀ (j : σ), ∑ i, w i j = b j) (dom : ∀ (i : ι) (j : σ), 0 < w i j → δ * g j ≤ f i) :
+  δ * ∑ j, b j * g j ≤ ∑ i, a i * f i
+SamplingLaw.mixture.{u_1, u_3} {ι : Type u_1} {Ω : Type u_3} [Fintype ι] [Fintype Ω] (a : ι → ℝ) (f : ι → Ω → ℝ)
+  (p Z V : Ω → ℝ) (s : ℝ) (hz : ∀ (o : Ω), ∑ i, a i * f i o = p o * Z o) :
+  ∑ i, a i * ∑ o, f i o * V o ^ s = ∑ o, p o * Z o * V o ^ s
+SamplingLaw.edge_bound.{u_1, u_3} {ι : Type u_1} {Ω : Type u_3} [Fintype ι] [Fintype Ω] (a D : ι → ℝ) (f : ι → Ω → ℝ)
+  (V : Ω → ℝ) {s : ℝ} (hs : 0 < s) (ha : ∀ (i : ι), 0 ≤ a i) (hd : ∀ (i : ι), 0 ≤ D i)
+  (hf : ∀ (i : ι) (o : Ω), 0 ≤ f i o) (unit : ∀ (i : ι), ∑ o, f i o = 1)
+  (support : ∀ (i : ι) (o : Ω), 0 < f i o → D i ≤ V o) : ∑ i, a i * D i ^ s ≤ ∑ i, a i * ∑ o, f i o * V o ^ s
+SamplingLaw.absorb.{u_3} {Ω : Type u_3} [Fintype Ω] (p Z V : Ω → ℝ) {δ s : ℝ} (hd : 0 ≤ δ) (hs : 0 < s)
+  (hp : ∀ (o : Ω), 0 ≤ p o) (hz : ∀ (o : Ω), 0 ≤ Z o) (hv : ∀ (o : Ω), 0 ≤ V o)
+  (mix : δ * ∑ o, p o * V o * V o ^ s ≤ ∑ o, p o * Z o * V o ^ s) :
+  δ ^ s * ∑ o, p o * Z o * V o ^ s ≤ ∑ o, p o * Z o ^ (s + 1)
+SamplingLaw.same_order.{u_1, u_2, u_3} {ι : Type u_1} {σ : Type u_2} {Ω : Type u_3} [Fintype ι] [Fintype σ] [Fintype Ω]
+  (a D : ι → ℝ) (b : σ → ℝ) (w : ι → σ → ℝ) (f : ι → Ω → ℝ) (g : σ → Ω → ℝ) (p Z V : Ω → ℝ) {δ s : ℝ} (hδ : 0 ≤ δ)
+  (hs : 0 < s) (hp : ∀ (o : Ω), 0 ≤ p o) (hz : ∀ (o : Ω), 0 ≤ Z o) (hv : ∀ (o : Ω), 0 ≤ V o) (ha : ∀ (i : ι), 0 ≤ a i)
+  (hd : ∀ (i : ι), 0 ≤ D i) (hf : ∀ (i : ι) (o : Ω), 0 ≤ f i o) (unit : ∀ (i : ι), ∑ o, f i o = 1)
+  (support : ∀ (i : ι) (o : Ω), 0 < f i o → D i ≤ V o) (hw : ∀ (i : ι) (j : σ), 0 ≤ w i j)
+  (row : ∀ (i : ι), ∑ j, w i j = a i) (col : ∀ (j : σ), ∑ i, w i j = b j)
+  (zlaw : ∀ (o : Ω), ∑ i, a i * f i o = p o * Z o) (vlaw : ∀ (o : Ω), ∑ j, b j * g j o = p o * V o)
+  (dom : ∀ (i : ι) (j : σ), 0 < w i j → δ * ∑ o, g j o * V o ^ s ≤ ∑ o, f i o * V o ^ s) :
+  δ ^ s * ∑ i, a i * D i ^ s ≤ ∑ o, p o * Z o ^ (s + 1)
+SamplingLaw.transition.{u_3} {Ω : Type u_3} [Fintype Ω] (f g V : Ω → ℝ) (K U : Ω → Ω → ℝ) {δ s : ℝ} (hs : 0 < s)
+  (hs1 : s ≤ 1) (hg : ∀ (i : Ω), 0 ≤ g i) (hv : ∀ (i : Ω), 0 ≤ V i) (hk : ∀ (i j : Ω), 0 ≤ K i j)
+  (hu : ∀ (i j : Ω), 0 ≤ U i j) (left : ∀ (i j : Ω), U i j ≤ V i) (right : ∀ (i j : Ω), U i j ≤ V j)
+  (out : ∀ (j : Ω), ∑ i, g i * K i j = f j) (survive : ∀ (i : Ω), 0 < g i → δ * V i ≤ ∑ j, K i j * U i j) :
+  δ * ∑ i, g i * V i ^ s ≤ ∑ j, f j * V j ^ s
+SamplingLaw.square_gap.{u_3} {Ω : Type u_3} [Fintype Ω] (p Z V : Ω → ℝ) {M : ℝ} (h : M ≤ ∑ i, p i * Z i * V i)
+  (h' : ∑ i, p i * V i * V i ≤ ∑ i, p i * Z i * V i) : ∑ i, p i * (Z i - V i) ^ 2 ≤ ∑ i, p i * Z i ^ 2 - M
+SamplingLaw.signed_row {a p n : ℝ} (ha : 0 ≤ a) (hn : 0 < n) (h : p ≤ 1 / (n + 1)) (x : ℝ) (j : ℕ) :
+  (n + 1 - ↑j) * ((1 - x) * a / (n + 1) + x * a / (n + 1)) ≤ a * (1 - p) ^ j
+SamplingLaw.split_row.{u_1} {ι : Type u_1} [Fintype ι] (load cap fraction : ι → ℝ) (h : ∀ (i : ι), load i ≤ cap i)
+  (hf : ∀ (i : ι), 0 ≤ fraction i) : ∑ i, load i * fraction i ≤ ∑ i, cap i * fraction i
+SamplingLaw.explicit_gap {L : ℝ} (hl : 9 / 10 < L) (hu : L ≤ 1) :
+  1 + (1 + 1025 / 1024 / 8192 * 33 ^ 2) / (L * (7 / 8) ^ 2) < 3 ∧ 4 < (1 + 1023 / 257) / L
+SamplingLaw.common_price.{u_2, u_3} {σ : Type u_2} {Ω : Type u_3} [Fintype σ] [Fintype Ω] (y old : σ → ℝ)
+  (both : Ω → σ → ℝ) (p : Ω → ℝ) {δ : ℝ} (hy : ∀ (j : σ), 0 ≤ y j)
+  (survive : ∀ (j : σ), 0 < y j → δ * old j ≤ ∑ o, p o * both o j) :
+  δ * ∑ j, y j * old j ≤ ∑ o, p o * ∑ j, y j * both o j
+SamplingLaw.nested.{u_3} {Ω : Type u_3} [Fintype Ω] (f g V : Ω → ℝ) (K : Ω → Ω → ℝ) {s : ℝ} (hs : 0 < s)
+  (hg : ∀ (i : Ω), 0 ≤ g i) (hv : ∀ (i : Ω), 0 ≤ V i) (hk : ∀ (i j : Ω), 0 ≤ K i j) (unit : ∀ (i : Ω), ∑ j, K i j = 1)
+  (out : ∀ (j : Ω), ∑ i, g i * K i j = f j) (mono : ∀ (i j : Ω), 0 < g i * K i j → V i ≤ V j) :
+  1 * ∑ i, g i * V i ^ s ≤ ∑ j, f j * V j ^ s
