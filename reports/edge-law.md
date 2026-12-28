@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[18-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[21-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -15,9 +15,9 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.1, pp. 4–5 | The slope of the log weight jumps at every reduced rational. | Integrating the floor functions with a common lower cutoff leaves an entropy term. Canceling separate divergent harmonic sums loses it. The two reflected terms at the midpoint must both be included. |
 | 1.2, pp. 5–6 | Every interior local maximum has irrationality exponent two. | Truncate both series at the same height. The jumps must stay nonnegative, the negative curvature is bounded by a logarithm, and the discarded derivative is uniformly small on compact interior intervals. |
 | 1.3, pp. 6–8 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
-| 1.4, pp. 8–10 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
+| 1.4, pp. 9–11 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
-| 1.6, pp. 14–17 | Exponential rate for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
+| 1.6, pp. 14–20 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -35,7 +35,7 @@ Proposition 5.3 justifies finite linear programmes when marginal laws and their 
 
 ### Allowing more components as the board grows
 
-[Theorem 1.6](../manuscripts/edge-law/edge-law.pdf#page=3) and [Section 6](../manuscripts/edge-law/edge-law.pdf#page=14) treat every sequence k → ∞ with k/W → 0. Write D for the best total variation error conditional on a single isolated point. Then (W^k D/k!)^(1/k) tends to 1/4. The theorem gives a logarithmic error estimate. It does not assert D is asymptotic to the fixed-k formula with relative error tending to zero. For target error exp(−s), with log W ≪ s ≪ W in the little-o sense, the minimum component count is asymptotic to s/log(W/s).
+[Theorem 1.6](../manuscripts/edge-law/edge-law.pdf#page=3) and [Section 6](../manuscripts/edge-law/edge-law.pdf#page=14) treat every sequence k → ∞ with k/W → 0. Write D for the best total variation error conditional on a single isolated point. Then (W^k D/k!)^(1/k) tends to 1/4. The theorem gives a logarithmic error estimate. The relative result below uses a smaller range. For target error exp(−s), with log W ≪ s ≪ W in the little-o sense, the minimum component count is asymptotic to s/log(W/s).
 
 1. The transfer error at the end of Lemma 4.1 is exponentially small in W. Keep the exponential correction on the central rectangle of (3.6) before folding the two halves of the edge. The square cutoff R = 12k log(W/k) is much smaller than W. Extending exp(tz/W) to the entire quadrant would destroy integrability.
 2. For the lower bound take a degree-at-most-k polynomial annihilating the k first component marginals after reweighting. Its squared moments control the distance. In (6.2), at j = k − l, the ratio to the highest coefficient bound involves **three** falling factorials. The sum can grow as exp(√(k³/W)). Its logarithm is within the error allowed in (1.13).
@@ -43,6 +43,21 @@ Proposition 5.3 justifies finite linear programmes when marginal laws and their 
 4. The [finite audit](../manuscripts/edge-law/check_growing.py) checks the Laguerre and factorial algebra with exact fractions and constructs the projected factors with mpmath 1.3.0 at 230 decimal digits. [Results](edge-growing-check.txt) include four examples with d = 0, 1 or 3. The kernel matrices use the full exponential series via a hypergeometric function. The checks concern the analytic kernel, without simulating grids of the implied sizes.
 
 [Micchelli and Pinkus (1978)](https://doi.org/10.1016/0021-9045(78)90036-9) study best approximation by sums of products for totally positive kernels in mixed norms. For priority review, compare the moving cutoff, growing rank, probability normalisation and nonnegativity constraints together. The base method of separable approximation is classical. No priority for the joint rate is asserted pending independent checks.
+
+### Relative error with a growing number of components
+
+[Equation (1.14)](../manuscripts/edge-law/edge-law.pdf#page=3) and [Section 7](../manuscripts/edge-law/relative.tex) give D = Cₖ W⁻ᵏ (1 + O((k³ + k log² W)/W)) when k grows with k³/W tending to zero. This retains the same constrained variational coefficient as in (1.10). For example k = floor(W^(1/4)) is included. This does not cover every k = o(W).
+
+The reusable kernel result is Proposition 7.1 on [pp. 17–20](../manuscripts/edge-law/edge-law.pdf#page=17). Take two probability densities between c exp(−x) and C(1 + x^(−1/2)) exp(−x) on the positive half-line. Multiply their product on the square of side 12k log(W/k) by exp(xy/W) and normalise. The relative error is O(k³/W) for this kernel. The extra k log² W/W term in the application comes from tilting one marginal.
+
+1. Scale the Laguerre polynomials so that the coefficient matrix of the polynomial kernel is close to the identity. Bound the coordinate tests by successively removing leading terms using the monic lower bound. This avoids a factor growing exponentially in k on the most expensive coordinates.
+2. After testing a competing mixture, drop all terms belonging to the approximation space before estimating the residual. Its norm costs the product of the two remaining errors. Control the mass of the residual as well as its norm.
+3. For a near minimiser of (7.1), delete an unbounded coefficient vector on an exceptional strip. The increase in norm plus absolute mean is bounded by twice the integral of the untouched part on the strip. This argument also controls the final restriction to the square.
+4. Complete the low blocks and rotate both factors. Uniform closeness to the first basis vector in the sum of absolute coordinates ensures positivity. No estimate on a single grid at the unphysical sizes implicit in large W is used.
+
+Run `python -B manuscripts/edge-law/check_relative.py` with mpmath 1.3.0. The [output](edge-relative-check.txt) covers 500 integer deletion inequalities and eight rational block calculations with a nonsymmetric mean-zero test residual for two exponential marginals. The reported residual divided by τ is a sum of absolute coefficient errors in the unscaled basis. The rotated lower estimates use 100-digit arithmetic and bounds from monomial coefficients across the interval. They are numerical checks without directed rounding. The chosen residual exercises both orientations and need not be optimal.
+
+A further search for product approximation of totally positive kernels, nonnegative rank and mixtures of product laws located the [Micchelli–Pinkus abstract](https://cris.technion.ac.il/en/publications/some-problems-in-the-approximation-of-functions-of-two-variables-/). It gives best sums of products in mixed norms for totally positive kernels. The point to compare here is relative precision for a varying exponential kernel with growing rank, nonnegative factors and prescribed mass. The search did not settle priority.
 
 ### Formalization and finite checks
 

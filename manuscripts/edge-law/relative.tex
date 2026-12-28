@@ -1,0 +1,241 @@
+\section{A relative error estimate}\label{sec:relative}
+
+The logarithmic estimate in Section~\ref{sec:growing} permits
+unbounded multiplicative errors. In a smaller range we recover
+the same variational coefficient as for fixed rank. The two
+issues are the conditioning of the polynomial basis and positivity
+of the factorisation after an almost optimal perturbation.
+
+\begin{proposition}\label{relativekernel}
+Let $\mu,\nu$ be probability laws with densities satisfying
+\eqref{densitybounds}, and use their product as reference law.
+Define $C_k$ by \eqref{mixconstant} for their two coordinates.
+Suppose $k\to\infty$, $k^3/W\to0$ and $R=12k\log(W/k)$.
+For $P$ proportional to $e^{xy/W}$ times the reference law
+on $(0,R)^2$,
+\[
+ \mathcal D_k(P)=\frac{C_k}{W^k}\left(1+O(k^3/W)\right).
+\]
+The constants are uniform for fixed density bounds.
+\end{proposition}
+
+\subsection{Scaled coordinates}
+
+Use $e_i(x)=(-1)^i L_i(2x)$,
+$\tau_i=i!/(4W)^i$, $g_i=\sqrt{\tau_i}e_i$, $\tau=\tau_k$,
+$\rho=\sqrt{k^3/W}$ and $s=\sqrt{k\tau}$. Let $g$ be the
+column of $g_i$ for $0\le i<k$. All function norms and integrals
+below use the respective reference laws. Vector $L^1$ norms
+sum the coordinate norms. For a matrix write $|M|_\Sigma$
+for the sum of absolute entries. When bounding its action on
+vectors we can also use the maximum absolute row or column sum.
+
+The distance scale is $s^2$. More precisely, put
+\begin{equation}\label{relh}
+ h=\inf\{\|H\|_1:\ \E H=0,\ e_k\otimes e_k-H\in\mathcal S_k\}.
+\end{equation}
+Then $\tau h/2=C_k/W^k$ by the leading coefficient of $e_k$
+and $\mathcal S_k$ containing all terms of lower degree in
+either coordinate. Also $h\asymp k$ by \eqref{sand} and
+\eqref{monic}.
+
+For each marginal there are bounded tests $\lambda_i$, $i<k$,
+dual to the $e_j$ for $j<k$, with $\int\lambda_i e_k=0$ and
+\begin{equation}\label{relt}
+ \|\lambda_i\|_\infty\le C^{k-i+1}/\sqrt{i+1},\qquad
+ B:=\max_{\text{two laws}}\sum_{i<k}
+       \|\lambda_i\|_\infty/\sqrt{\tau_i}
+        =O(1/\sqrt{k\tau_{k-1}}).
+\end{equation}
+Indeed on polynomials of degree at most $j$ the top coefficient
+in the $e_i$ basis has norm $O(1/\sqrt{j+1})$ by
+\eqref{monic}. Removing that term costs a bounded factor
+since $\|e_j\|_1=O(\sqrt{j+1})$. Descend from $k$ to $i$
+and extend the coefficient functional by Hahn--Banach.
+The sum follows since consecutive bounds going down have ratio
+at most $C\sqrt{2k/(4W)}$. Notice that $Bs=O(\sqrt{k/W})$.
+We will also use $\|e_j\|_2\le C^{j+1}$, immediate by the
+defining series and $\|x^i\|_2\le C^{i+1}i!$ from the density bound.
+
+We can work on the whole quadrant with the polynomial
+\[
+ K(x,y)=\sum_{j=0}^{2k}\frac{(xy)^j}{j! W^j},\qquad
+ N=\E K=1+O(1/W).
+\]
+Indeed the moments of order $j$ of either marginal are at most
+$Cj!$. On the square $R^2/W=o(1)$ and hence the integrated
+Taylor remainder is $O((2k+1)!/W^{2k+1})$. Outside the square
+the integral of $K$ is $O(e^{-R/2})$ by inserting
+$e^{(x-R)/2}+e^{(y-R)/2}$ and using the corresponding moments
+$O(2^j j!)$. Both errors are $o(s^2/W)$ by Stirling's formula.
+Normalisation and taking the distance to a class preserve this
+order.
+
+Binomial inversion gives
+$x^j=(j!/2^j)\sum_{i=0}^j\binom ji e_i(x)$. Thus in the
+coordinates $g_0,\ldots,g_{2k}$ the matrix of $K$ is $D D^\mathsf T$
+with
+\[
+ D_{ij}=\binom ji\sqrt{\tau_j/\tau_i}\quad(i\le j),
+ \qquad D_{ij}=0\quad(i>j).
+\]
+The diagonal is one and $D_{i,i+l}\le(C\rho)^l/l!$.
+Consequently we can write
+\begin{align}
+ K&=g(x)^\mathsf T M g(y)+U(x)^\mathsf T g(y)+g(x)^\mathsf T V(y)
+       +\tau e_k(x)e_k(y)+J(x,y),\label{relblock}\\
+ \|U\|_1+\|V\|_1&=O(s\rho),\qquad \|J\|_1=O(s^2\rho^2).
+                                                        \label{relerror}
+\end{align}
+Here $M$ is the leading $k$ by $k$ block. The row and column
+sums of absolute entries of $DD^\mathsf T-I$ are $O(\rho)$,
+with diagonal errors $O(\rho^2)$. For indices $i\ge k$ the
+sum of $\|g_i\|_1$ through $2k$ is $O(s)$ and omitting $i=k$
+reduces it to $O(s\sqrt{k/W})$ by the successive ratios of
+$\sqrt{\tau_i}$. The mixed blocks therefore give the bound on
+$U,V$. In the high block the $kk$ error is quadratic, the
+off-diagonal entries are $O(\rho)$ and all remaining diagonal
+terms involve two indices above $k$. This proves \eqref{relerror}.
+
+
+\subsection{A lower bound modulo the approximation space}
+
+Approximate $K/N$ by a product mixture and multiply the
+approximant by $N$, calling the result $F$. As in
+Proposition~\ref{abstractmix}, resampling on marginal null sets
+lets us take densities, without increasing the error. It suffices
+to treat $\|K-F\|_1=O(s^2)$ with a sufficiently large fixed
+constant. Write $F$ as the sum of the first three terms of
+\eqref{relblock} and an error $E$ of norm $O(s^2)$.
+Denote by $T_x,T_y$ the column tests $\lambda_i/\sqrt{\tau_i}$
+on the two coordinates. Use the matrix
+$A=\int T_x F T_y^\mathsf T$, with the integral over both variables.
+By duality,
+\[
+ |A-M|_\Sigma=O(Bs\rho+B^2s^2)=O(\rho^2).
+\]
+In particular $A$ is invertible with bounded inverse row and
+column sums. As $F$ has rank at most $k$, we have
+\begin{equation}\label{relreconstruct}
+ F(x,y)=\left(\int F(x,t)T_y(t)^\mathsf T\,d\nu(t)\right)
+ A^{-1}\left(\int T_x(t) F(t,y)\,d\mu(t)\right).
+\end{equation}
+This follows by factoring $F$ and cancelling the two invertible
+test matrices as in \eqref{schur}.
+
+Modulo functions in $\mathcal S_k$ we can drop all multiples of
+the $g_i(x)$ from the first parenthesis and of $g_i(y)$ from
+the second. The remaining vectors consist of $U,V$ and tests
+of $E$, so each has $L^1$ norm $O(s\rho+Bs^2)=O(s\rho)$.
+Their product through $A^{-1}$ therefore costs $O(s^2\rho^2)$
+in $L^1$ by independence. This step avoids a bound on the norm of a projection
+of $E$ back onto polynomials. We have shown
+\[
+ K-F=\tau e_k\otimes e_k-S+O_1(s^2\rho^2),
+ \qquad S\in\mathcal S_k .
+\]
+The left side has mean zero, so adjusting $S$ by a constant
+costs another $O(s^2\rho^2)$. By \eqref{relh},
+$\|K-F\|_1\ge\tau h-O(s^2\rho^2)$.
+
+\subsection{Restoring positivity without losing the coefficient}
+
+Choose $H$ in \eqref{relh} with norm at most $h+1/W$.
+Let $e=(e_0,\ldots,e_{k-1})^\mathsf T$. We have the identity
+\begin{equation}\label{relrepr}
+ H=e_k\otimes e_k+u(x)^\mathsf T e(y)+e(x)^\mathsf T v(y)
+                      -e(x)^\mathsf T D_0 e(y).
+\end{equation}
+Here $u,v$ are obtained by testing $H$ against $\lambda$ in
+$y,x$ respectively, and $D_0$ by testing in both coordinates
+in the order used for $A$. Indeed the product of the complementary
+projections kills $\mathcal S_k$ and preserves $e_k\otimes e_k$.
+
+We can bound $u,v$ pointwise for the construction. Delete the
+whole $u$ term where $\sum_i|u_i(x)|>C_1^k W^2$ and similarly
+for $v$ on the other coordinate. Call the result $H'$.
+For a sufficiently large base $C_1$ depending only on
+the density bounds,
+\begin{equation}\label{reltrim}
+               \|H'\|_1+|\E H'|\le h+O(1/W).
+\end{equation}
+To see this for the first deletion, write $H=A_1+A_2$ with
+$A_1=u^\mathsf T e$ and denote the deletion strip by $D$.
+The increase of norm plus absolute mean is at most
+\[
+ \int_D(|A_2|-|H|)+\int_D|A_1|\le2\int_D|A_2|.
+\]
+The measure of the strip is at most $C_2^k/(C_1^k W^2)$
+by \eqref{relt} and $\|H\|_1=O(k)$. Also the $L^2$ norm in $x$
+of $\int|A_2(x,y)|\,d\nu(y)$ is at most $C_3^k$ by the polynomial
+$L^2$ bound, \eqref{relt} and the same norm estimate on $H$.
+Cauchy--Schwarz proves the claim for this strip. The same proof
+works for the second strip since deleting part of $u$ only
+reduces its coefficient norms.
+
+Rewrite $\tau H'$ as in \eqref{relrepr}, now with $\tau e_k\otimes e_k$
+and the low basis $g$ instead of $e$. Call the new vector
+coefficients $u_*,v_*$ and the new matrix $D_*$. By
+\eqref{relt} and the test definitions,
+\[
+ \|u_*\|_1+\|v_*\|_1=O(s^2 B),\qquad
+ |D_*|_\Sigma=O(s^2 B^2).
+\]
+On the square the pointwise sums of the absolute vector coordinates
+are $o(1)$, since each is bounded by
+$\tau C_1^k W^2/\sqrt{\tau_{k-1}}=o(1)$.
+Put $M'=M+D_*$, $U'=U-u_*$ and $V'=V-v_*$.
+Complete the first three blocks of $K-\tau H'$ to rank at most $k$
+by taking
+\begin{equation}\label{relcompletion}
+ F=(g(x)^\mathsf T M'+U'(x)^\mathsf T)
+                   (g(y)+(M')^{-1}V'(y)).
+\end{equation}
+The row and column sums of $|M'-I|$ are $O(\rho)$.
+The additional term $U'^\mathsf T(M')^{-1}V'$ has norm
+$O(s^2\rho^2)$ by independence and \eqref{relerror}. Thus
+$K-F=\tau H'+O_1(s^2\rho^2)$.
+
+On $(0,R)$ the sum of $|g_i(x)|$ for $1\le i\le2k$ is $o(1)$.
+Indeed the defining series gives
+\[
+ |e_i(x)|\le\sum_{j=0}^i\binom ij (2R)^j/j!
+ \le (2R)^i\,e^{i^2/(2R)}/i!.
+\]
+The last inequality follows by comparing the term $j=i-l$
+with $j=i$. Hence $|g_i(x)|\le(CR/\sqrt W)^i/\sqrt{i!}$
+as $2k/R$ is bounded. Also $R/\sqrt W=O(W^{-1/6}\log W)=o(1)$
+since $k\le W^{1/3}$ eventually.
+By the mixed block formula for $U,V$ their absolute coordinate
+sums are also $o(1)$ uniformly. Thus both vectors in
+\eqref{relcompletion} differ from the first coordinate vector
+by $o(1)$ in $\ell^1$. Apply the same cosine rotation as in
+Section~\ref{sec:growing} to both. Every rotated entry is
+$(1+o(1))/\sqrt{k}>0$.
+
+Restrict $F$ to the square, extending by zero. This costs at most
+$2\int_{\text{outside}} K$ in the upper estimate for
+$\|K-F\|_1+|\E(K-F)|$, by the same deletion inequality as
+in \eqref{reltrim}. After normalisation the distance to $K/N$
+is therefore at most
+$(\tau h+O(s^2\rho^2))/(2N)$. Each rotated product is nonnegative
+on the square and can be normalised separately. Together with the
+lower bound and $N=1+O(1/W)$ this proves Proposition~\ref{relativekernel}.
+
+
+\begin{proof}[Proof of \eqref{relgrid}]
+Use the folded law in Section~\ref{sec:growing} with reference
+densities $e^{-t},w(z)$. The discarded mass is
+$O(e^{-cW}+e^{-R/2})=o(s^2/W)$ for a fixed $c>0$.
+The only extra factor is $A(t)=\exp(t(\log t-2)/W)$ on
+$(0,R)$, extended by one elsewhere. It satisfies
+$\delta_W:=\|A-1\|_\infty=O(k(\log W)^2/W)$.
+Tilting and normalising by $A$ preserves product mixtures and
+changes all pairwise distances by a relative $O(\delta_W)$.
+Indeed the mass discrepancy between two tilted probabilities
+before normalisation is bounded by $\|A-1\|_\infty$ times the
+original absolute distance, since their difference has mass zero.
+Use the triangle inequality and then the same argument with
+$1/A$. Taking infima and applying Proposition~\ref{relativekernel}
+gives the result in both sampling models.
+\end{proof}

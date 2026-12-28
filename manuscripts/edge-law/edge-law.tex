@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$.
+Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^3=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -146,7 +146,7 @@ The coefficients themselves satisfy
                         C_k\asymp k\,k!\,4^{-k}\qquad(k\to\infty).
 \end{equation}
 This last assertion takes the board limit first for each fixed $k$.
-It does not give an error estimate uniform in growing $k$.
+The next theorem gives two estimates for growing $k$.
 \end{theorem}
 
 The upper bound uses nonnegative mixtures, and the lower bound allows component laws singular with respect to the leading law. Section~\ref{ranksec} gives a general approximation result underlying the formula.
@@ -162,12 +162,20 @@ then
 In particular $(W^k D_{n,k}/k!)^{1/k}\to1/4$ in this joint limit.
 For $\log W=o(s)$ and $s=o(W)$ the least $k$ with
 $D_{n,k}\le e^{-s}$ is asymptotic to $s/\log(W/s)$.
+If also $k^3=o(W)$, the coefficient from \eqref{mixconstant}
+gives a relative estimate,
+\begin{equation}\label{relgrid}
+ D_{n,k}=\frac{C_k}{W^k}
+ \left(1+O\left(\frac{k^3+k(\log W)^2}{W}\right)\right).
+\end{equation}
 \end{theorem}
 
 The proof in Section~\ref{sec:growing} constructs nonnegative
 factors on a growing square and uses a polynomial test against
 arbitrary competing mixtures. It does not require a uniform
-remainder in the fixed-$k$ expansion.
+remainder in the fixed-$k$ expansion. For \eqref{relgrid},
+Section~\ref{sec:relative} uses a scaled polynomial basis to
+control the cost of preserving total mass and positivity.
 
 \paragraph{Context and overlap.}
 Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
@@ -759,7 +767,7 @@ This proves Proposition~\ref{kernel}.
 
 \subsection{Returning to the grid}
 
-\begin{proof}[Proof of Theorem~\ref{growing}]
+\begin{proof}[Proof of Theorem~\ref{growing} apart from \eqref{relgrid}]
 We need an exponentially small truncation error. The proof of
 Lemma~\ref{transfer} gives $O(e^{-c_1 W})$ for some $c_1>0$
 by its final factorial bound. Conditioning on a singleton costs
@@ -809,6 +817,8 @@ Stirling's formula the negative logarithms of the optimal errors
 are $(1\pm\epsilon+o(1))s$. Monotonicity in $k$ proves the
 claim about the least number of components.
 \end{proof}
+
+\input{relative}
 
 \paragraph{Scope and reproducibility.}
 The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.

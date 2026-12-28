@@ -1,0 +1,9 @@
+500 exact deletion checks for norm plus absolute mass.
+k= 3  W=     8100000  residual/tau= 3.5030896e-6  scaled lower bounds 0.75267755, 0.70254286
+k= 3  W=    81000000  residual/tau= 3.5030867e-7  scaled lower bounds 0.91381945, 0.91273462
+k= 5  W=    62500000  residual/tau= 1.0860003e-6  scaled lower bounds 0.82006867, 0.81999974
+k= 5  W=   625000000  residual/tau=     1.086e-7  scaled lower bounds 0.93816634, 0.93814341
+k= 9  W=   656100000  residual/tau= 3.0159276e-7  scaled lower bounds 0.88797742, 0.88795821
+k= 9  W=  6561000000  residual/tau= 3.0159275e-8  scaled lower bounds 0.96139836, 0.96139059
+k=14  W=  3841600000  residual/tau= 1.1870054e-7  scaled lower bounds 0.92320143, 0.92319236
+k=14  W= 38416000000  residual/tau= 1.1870054e-8  scaled lower bounds 0.97347975, 0.9734764
