@@ -6,6 +6,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Common mixing law.** [Section 17](reports/grid-mixture.md) represents the two mean recovery curves by Gaussian mixtures with the same law of shifts. Attaining one width lower bound for a single pair of levels forces Gaussian profiles in both experiments. Whether this happens for the grid remains open. [Section 18](reports/grid-plantcentre.md) identifies the shift as a function of the hidden set alone and reduces equality to a two-observation test at half height.
 
+**A test on single observations.** [Section 20](reports/grid-dirichlet.md) gives an equivalent Dirichlet inequality with a quantitative bound on the variance of conditional success. A [rational solver](manuscripts/grid/check_dirichlet.py) supplies upper and lower certificates for arbitrary finite reversible chains. The grid limit remains open.
+
 **Spatial correction.** [Section 19](reports/grid-collision.md) gives a polynomial bound on the second moment of the regularized spatial density, an expansion for the displacement of the random maximum and an exact limiting strip average on a flat side.
 
 **Prescribed recovery profiles.** A [standalone hypergraph draft](manuscripts/recovery-profiles/profiles.pdf) realizes any limiting survival function at fixed size on a transitive vertex set, even with near-uniform inclusion probabilities for all small sets. [Construction and checks](reports/recovery-profiles.md) explain the consequences for two observations of the same plant.
@@ -57,7 +59,7 @@ Research drafts for independent review. The collection studies random samples of
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 72 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
-| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 77 | [Source](manuscripts/grid/) |
+| [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 96 | [Source](manuscripts/grid/) |
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 13 | [Source](manuscripts/witness-moments/) |
 | [Random transversals and the Sibuya law at the first moment threshold](manuscripts/transversals/transversals.pdf) | 10 | [Source](manuscripts/transversals/) |
 | [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |

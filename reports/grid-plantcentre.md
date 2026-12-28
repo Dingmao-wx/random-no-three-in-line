@@ -8,7 +8,7 @@ Take the uniform grid plant X of Theorem 17.1. At the half-height crossing of th
 
 The joint success probability equals E[r(X)²]. Subtracting the square of the success probability leaves Var(r(X)). At half height E[r(X)] tends to 1/2. Theorem 18.1 shows that joint success tending to 1/4 in either model is necessary and sufficient for every interior pair to attain the Gaussian width lower bound in both models. This remains a criterion. The limiting joint success probability has not been computed.
 
-Two fresh plants give no such test. Two posterior draws within one observation answer a different question. The fixed-size crossing uses the first level below or equal to half, so the finite success probability need not equal 1/2. [A separate construction](recovery-profiles.md) shows that the same-plant criterion can fail under vertex transitivity and near-uniform small-set inclusion probabilities. The grid case remains open.
+Two fresh plants give no such test. Two posterior draws within one observation answer a different question. The fixed-size crossing uses the first level below or equal to half, so the finite success probability need not equal 1/2. [A separate construction](recovery-profiles.md) shows that the same-plant criterion can fail under vertex transitivity and near-uniform small-set inclusion probabilities. The grid case remains open. [Section 20](grid-dirichlet.md) gives an alternative criterion using one observation law and a reversible generator.
 
 ### What changes from Section 17
 

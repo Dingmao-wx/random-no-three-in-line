@@ -1,0 +1,317 @@
+\section{A one-observation test for sharp recovery}\label{sec:dirichlet}
+
+Section~\ref{sec:plantcentre} uses two observations of the same
+hidden set. Here we replace that test by a Dirichlet inequality
+on the space of single observations. All the conductances use
+only the mass of the smaller observation. We give a dual criterion
+by positive functions and an explicit family of tests that detects
+every failure of sharpness.
+
+Take the independent model of Proposition~\ref{prop:plantcentre}
+at a deterministic level $y$ such that $\Pr(H=1)\to1/2$.
+Assume its norm and alignment hypotheses on every bounded
+multiple of $W$ around $y$, with $y\sim n$.
+Only the local conclusions \eqref{pc:drift} and \eqref{pc:link}
+of its proof are needed. Put $p=(y-k)/(N-k)$ and write
+$\nu$ for the observation law. For a prior $\pi$ set
+\[
+ Z(S)=\sum_{X\subseteq S}\pi(X),\qquad
+ \nu(S)=p^{|S|-k}(1-p)^{N-|S|} Z(S)
+\]
+on the support $Z(S)>0$. Thus $F=\log Z$. For the uniform
+grid prior $Z$ is the number of legal $k$-sets inside $S$
+divided by their total number on the board. In particular
+\[
+ q_i(S)=\frac{Z(S\setminus\{i\})}{Z(S)},\qquad
+ Q(S)=\frac1k\sum_{i\in S}(1-q_i(S))^2 .
+\]
+Write $S+i$ and $S-i$ for adjoining and removing one vertex.
+For functions of a single observation define
+\begin{align}
+ \mathcal E(g)&=p\,\mathbb E_\nu\sum_{i\notin S}
+                         (g(S+i)-g(S))^2,\label{dr:energy}\\
+ \mathcal L g(S)&=p\sum_{i\notin S}(g(S+i)-g(S))
+ +(1-p)\sum_{i\in S}q_i(S)(g(S-i)-g(S)).             \label{dr:generator}
+\end{align}
+Omit terms of zero rate. This is a reversible generator since
+$p\nu(S)=(1-p)q_i(S+i)\nu(S+i)$ for $i\notin S$.
+In particular $\mathcal E(g)=-\mathbb E_\nu[g\mathcal Lg]$.
+
+For $K>0$ put $b_K=1-K(1-Q)$ and
+\begin{equation}\label{dr:defect}
+ B_n(K)=\max_{0\le g\le1}\{\mathbb E_\nu[b_K g^2]-\mathcal E(g)\},
+ \qquad B_*=\lim_{K\to\infty}\limsup_n B_n(K).
+\end{equation}
+The limit exists by monotonicity and the bounds zero and one.
+The penalty suppresses tests with appreciable squared mass on
+the low-overlap branch. The cap excludes arbitrarily large
+amplitudes on rare observations.
+
+\begin{theorem}\label{thm:dirichlet}
+Let $r(X)=\Pr(H=1\mid X)$ and $V_*=\limsup_n\mathrm{Var}(r(X))$.
+Under the local hypotheses above,
+\begin{equation}\label{dr:bounds}
+ \frac{c V_*}{\log(e/V_*)}\le B_*
+       \le C\sqrt{V_*}\log(e/V_*)
+\end{equation}
+with absolute positive constants and both bounds interpreted as
+zero at $V_*=0$. At every finite size and rate $0<p<1$,
+without the asymptotic hypotheses, one has
+\begin{equation}\label{dr:dual}
+ B_n(K)=\inf_{v>0}\mathbb E_\nu
+       \left[\left(b_K+\frac{\mathcal L v}{v}\right)_+\right].
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:dirgrid}
+At the independent half-height crossing of the grid in
+Theorem~\ref{thm:plantcentre}, equality in the Gaussian width
+bound for one pair of levels in either experiment is equivalent
+to $B_*=0$. Equivalently, every sequence of observation tests
+$0\le g_n\le1$ with $\mathbb E_\nu[(1-Q)g_n^2]\to0$ satisfies
+\begin{equation}\label{dr:poincare}
+                    \mathbb E_\nu g_n^2\le\mathcal E(g_n)+o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+At this crossing the overlap mean is $1/2$ and the binary
+estimate makes $\Pr(H=1)\to1/2$. The required local hypotheses
+hold by Section~\ref{sec:plantcentre}. Apply \eqref{pc:replica}
+and \eqref{dr:bounds}. If $B_*=0$, take $n\to\infty$ first
+at fixed $K$ in \eqref{dr:defect}. Conversely if $B_*>0$,
+choose maximisers along increasing $n$ with $K\to\infty$
+and objective at least $B_*/2$, setting $g_n=0$ elsewhere.
+The penalised mass before multiplication by $K$ is at most
+$1/K$ along this subsequence, contradicting \eqref{dr:poincare}.
+\end{proof}
+
+\subsection{Positive functions as certificates}
+
+We prove \eqref{dr:dual} for any finite reversible generator
+and any real potential $b$ in place of $b_K$. The ground state
+identity on a single edge is
+\[
+ (x-y)^2-(u-v)(x^2/u-y^2/v)=(vx-uy)^2/(uv)
+ \qquad(u,v>0).
+\]
+For background on this method on graphs see \cite{KPP}.
+Summing with the conductances gives
+$\mathcal E(g)\ge\mathbb E_\nu[g^2(-\mathcal Lv)/v]$.
+This proves the upper bound by every positive certificate.
+In the variables $\log v(S)$ the certificate objective is
+convex, since each ratio on an edge becomes an exponential
+of a difference.
+
+\begin{proposition}\label{prop:driteration}
+Let $d(S)$ be the total exit rate from $S$ and take
+$A(S)>0$ with $A(S)>d(S)-b(S)$. Start with $v_0=1$ and set
+\begin{equation}\label{dr:iteration}
+ v_{j+1}=\min\{1,v_j+(bv_j+\mathcal L v_j)/A\}
+\end{equation}
+pointwise. Over $0\le j<T$, the smallest dual value at $v_j$
+and the largest primal value at $g=v_j$ differ by at most
+$\mathbb E_\nu A/T$. For \eqref{dr:generator} and $b=b_K$
+one may take $A=d+K+1$, giving
+$\mathbb E_\nu A=2p(1-p)(N-k)+K+1$.
+\end{proposition}
+\begin{proof}
+The map in \eqref{dr:iteration} is order preserving with a
+strictly positive diagonal before clipping. Thus
+$0<v_{j+1}\le v_j\le1$. At a state write $v=v_j(S)$ and
+$w=(bv_j+\mathcal L v_j)(S)$. The difference of the dual and
+primal integrands is $(w/v)_+-vw$. If $w>0$ then $v=1$ by
+monotonicity and the difference vanishes. Otherwise the
+difference is $-vw\le A(S)(v-v_{j+1}(S))$.
+Integrate and telescope, then use the smallest gap among
+the first $T$ steps. The formula for the mean exit rate
+follows by doubling the expected upward rate by reversibility.
+\end{proof}
+
+This proves the reverse bound in \eqref{dr:dual} as well.
+The iteration requires only neighbours and the observation
+law. The number of states may be exponential.
+
+\subsection{The cost of a test near a half-space}
+
+For the upper bound in \eqref{dr:bounds}, condition on $X$ and
+use the generator $\mathcal L_X$ that refreshes each noise bit
+at rate one from its Bernoulli law. Averaging its Dirichlet
+form over $X$ gives exactly \eqref{dr:energy}, by counting
+upward transitions. We may use a different positive function
+for each $X$ in the ground state bound.
+Write
+\[
+ U=\sum_{i\notin X}\beta_i(\xi_i-p),\qquad
+ \beta_i=w_i/\Lambda,\qquad \xi_i={\bf1}_{\{i\in S\}} .
+\]
+Conditionally on any plant $U$ is asymptotically standard normal
+uniformly, since $\max|\beta_i|=o(1)$ and
+$p(1-p)\sum_{i\notin X}\beta_i^2=1+o(1)$ by \eqref{pc:norm}.
+For every smooth function $v$ with uniformly bounded first three
+derivatives we have
+\begin{equation}\label{dr:OU}
+ \mathcal L_X v(U)=-U v'(U)+v''(U)+o_{L^1}(1).
+\end{equation}
+Indeed the squared jump rate is
+$\sum_{i\notin X}\beta_i^2[p(1-\xi_i)+(1-p)\xi_i]$,
+of mean $2+o(1)$ and variance at most
+$p\sum_{i\notin X}\beta_i^4=o(1)$. The absolute cubic error
+is bounded by a constant times this rate times $\max|\beta_i|$.
+
+Write $a_X=\Phi^{-1}(r(X))$, allowing infinite endpoints.
+Fix $0<\epsilon<1/4$. For $a_X\le1$ put $t=(a_X)_+$,
+$\delta=\epsilon+2t$. Take $v(u)=\delta-u$ for $u\le t$,
+then increase its derivative smoothly from $-1$ to zero on
+$[t,t+\epsilon/2]$ using a fixed rescaled cutoff, keeping
+$v$ constant thereafter. Thus $v\ge\epsilon/2$.
+For $a_X>1$ take $v=1$. Set
+\[
+ D_X(u)=1+\frac{v''(u)-uv'(u)}{v(u)} .
+\]
+For fixed $\epsilon$ both its supremum norm and total variation
+are bounded by $C_\epsilon$ uniformly in $X$. Indeed to the
+left of the cutoff it is $\delta/(\delta-u)$, and the transition
+is on a bounded interval with uniform derivative bounds.
+
+By the conditional ground state bound and \eqref{dr:OU},
+uniformly in tests in the unit box, their objective is at most
+\[
+ \mathbb E\big[g^2\{D_X(U)-K(1-Q)\}\big]+o(1).
+\]
+For $K>2C_\epsilon$ drop the part with $H=0$. On the remaining
+part use $g^2\le1$ after taking the positive part and replace
+$H$ by $\mathbf1_{\{U\le a_X\}}$ by \eqref{pc:link}. Uniform
+conditional normal approximation now gives
+\begin{equation}\label{dr:upper}
+ B_n(K)\le\mathbb E\int_{-\infty}^{a_X}
+                 (D_X(u))_+\varphi(u)\,du+o(1),
+\end{equation}
+since the test functions of $u$ before the normal weight have
+uniformly bounded variation, including the cutoff at $a_X$.
+
+For $a_X\le1$ the integral over negative $u$ is at most
+$C\delta\log(e+1/\delta)$ by bounding the density on $[-1,0]$
+and using $\delta/(\delta-u)\le\delta$ below $-1$.
+The positive part costs at most $2t$ since $\delta-t\ge\delta/2$.
+Here $t\le C|r(X)-1/2|$. For $a_X>1$ the integral is at most
+one and $|r(X)-1/2|$ is bounded below. Hence with
+$h=\epsilon+|r(X)-1/2|$ the right side of \eqref{dr:upper}
+is bounded by $C\mathbb E[h\log(e/h)]+o(1)$.
+Concavity, Cauchy--Schwarz and $\mathbb E r\to1/2$ give the
+upper bound in \eqref{dr:bounds} after sending $\epsilon$ to zero.
+
+\subsection{An observable test from expected log growth}
+
+For fixed $R>0$ use the nested coupling $S_x$ at levels $y+xW$,
+$0\le x\le R$, so $S=S_0$. Put
+\[
+ T_R(S)=\left[R-\frac{\mathbb E[F(S_R)-F(S)\mid S]}{\Lambda}
+       \right]_{[0,R]},\qquad
+ h_R(t)=\min(R,\max(0,t)),
+\]
+where brackets denote clipping. To compute the expectation,
+adjoin each missing site independently with probability
+$\rho=(p_R-p)/(1-p)$. This calculation needs no knowledge of $X$.
+
+\begin{lemma}\label{lem:drforecast}
+At every fixed $R>0$,
+\begin{align}
+ \mathbb E|T_R(S)-h_R(a_X-U)|^2&=o(1),\label{dr:forecast}\\
+ \mathcal E(T_R)&\le
+   \mathbb E[\Phi(a_X)-\Phi(a_X-R)]+o(1).             \label{dr:forecastcost}
+\end{align}
+\end{lemma}
+\begin{proof}
+At each fixed $x\in[0,R]$, \eqref{pc:link} gives
+$H_x=\mathbf1_{\{U+x\le a_X\}}$ except with probability $o(1)$.
+Indeed apply its decision conclusion at $y+xW$, use
+$\mathbb E|r_x-\Phi(a_X-x)|=o(1)$ and replace $U_x$ by $U$
+by the increment bound and uniform conditional normal approximation.
+Given $S$, future additions are independent of $X$.
+Thus the decision approximation also holds in $L^1$ with
+$\mathbb E[H_x\mid S]$ in place of $H_x$, by Jensen conditional
+on $(X,S)$.
+
+By \eqref{pc:drift} and the replacement of $A$ by $H$ in its
+proof, $R-(F(S_R)-F(S))/\Lambda$ differs from
+$\int_0^R H_x\,dx$ by $o_{L^1}(1)$. The weight in the integral
+is $1+o(1)$ uniformly after the change of variables. Condition on $S$, integrate the
+preceding $L^1$ approximation by bounded convergence in $x$,
+and use $\int_0^R\mathbf1_{\{U+x\le a_X\}}\,dx=h_R(a_X-U)$.
+Clipping and boundedness give
+\eqref{dr:forecast}.
+
+For the energy use the downward expression
+\[
+ \mathcal E(g)=(1-p)\mathbb E\sum_{i\in S\setminus X}
+                       (g(S)-g(S-i))^2 .
+\]
+For such $i$, couple additions from $S-i$ and $S$ identically
+off $i$. The first process adds $i$ with probability $\rho$,
+giving the same terminal sample in that case. Consequently
+\begin{equation}\label{dr:couple}
+ |T_R(S)-T_R(S-i)|\le
+ \frac{|L_i(S)-(1-\rho)\mathbb E[L_i(S_R)\mid S]|}{\Lambda}.
+\end{equation}
+On the right $S-i$ has positive prior mass, so all costs exist.
+Jensen bounds the energy by the expectation with the square
+inside the conditional average. Apply \eqref{pc:alignment} at
+both endpoints, restricting the terminal sum to the initial
+noise sites. In the resulting normalised square sum we may
+replace the numerator before taking absolute values by
+$(H_R-H_0)w_i$ at cost $o(1)$ in expectation, by
+Cauchy--Schwarz, $\rho=o(1)$ and
+$\sum_{i\in S\setminus X}\beta_i^2\to1$ in $L^2$.
+The latter follows from the variance estimate for \eqref{dr:OU}.
+Thus $\mathcal E(T_R)\le\Pr(H_R\ne H_0)+o(1)$, giving
+\eqref{dr:forecastcost} by the two decision approximations.
+\end{proof}
+
+\subsection{A strict excess for dispersed centres}
+
+For a standard normal $G$ set
+$M_R(a)=\mathbb E h_R(a-G)^2$ and
+$M(a)=\mathbb E (a-G)_+^2$. We claim that for $R\ge4$,
+uniformly in extended real $a$,
+\begin{equation}\label{dr:convex}
+ M_R(a)\ge 2\Phi(a)-1/2+c_0(\Phi(a)-1/2)^2-Ce^{-c_1 R^2}
+\end{equation}
+with absolute $0<c_0\le1$ and $c_1>0$.
+Indeed $M(a)=(1+a^2)\Phi(a)+a\varphi(a)$ and
+$(M-2\Phi)'(a)=2a\Phi(a)$. At zero $M-2\Phi=-1/2$.
+Integrating the derivative gives excess at least $a^2/2$
+for $a\ge0$ and $\Phi(-1)\min(a^2,1)$ for $a\le0$.
+For $a\le2$ clipping costs at most
+$\mathbb E[(2-G)^2\mathbf1_{\{G<2-R\}}]\le Ce^{-c_1R^2}$.
+For $a>2$ use $M_R(a)\ge M_R(2)$ and $M(2)\ge4$ by Jensen.
+This proves the claim.
+
+Use $g=T_R/R$ in \eqref{dr:defect}. By \eqref{dr:forecast}
+and \eqref{pc:link} it vanishes in mean square on $H=0$.
+On $H=1$ the factor $1-Q$ has vanishing expectation there
+by the binary hypothesis. Thus the penalty is negligible for
+each fixed $K,R$. Moreover $\mathbb E T_R^2=\mathbb E M_R(a_X)+o(1)$
+by uniform conditional normal approximation. Combining
+\eqref{dr:forecastcost} and \eqref{dr:convex} and using
+$\mathbb E\Phi(a_X)=1/2+o(1)$ gives
+\begin{equation}\label{dr:certificate}
+ R^2 B_n(K)\ge c_0\mathrm{Var}(r(X))-Ce^{-c_1R^2}+o(1).
+\end{equation}
+Take the limsup in $n$ and then let $K$ grow. When $V_*>0$,
+choose $R^2=C'\log(e/V_*)$ with $C'$ a sufficiently large
+absolute constant. This finishes Theorem~\ref{thm:dirichlet}.
+
+The constant one in \eqref{dr:poincare} is sharp if $V_*=0$.
+Indeed $\mathbb E T_R^2\to M_R(0)$ and
+$\limsup_n\mathcal E(T_R)\le1/2-\Phi(-R)$, and both right
+sides tend to $1/2$ as $R$ grows. Tests $T_R/R$ are admissible
+at each fixed $R$. The same argument gives a further equivalent
+test at half height, namely
+\[
+ V_*=0\quad\Longleftrightarrow\quad
+ \lim_{R\to\infty}\limsup_n\mathbb E_\nu T_R^2=1/2 .
+\]
+For the reverse implication use \eqref{dr:convex} directly.
+The outer limit exists by the approximation by $M_R$ and
+monotonicity in $R$. Neither this calculation nor the finite
+duality evaluates the grid defect.
