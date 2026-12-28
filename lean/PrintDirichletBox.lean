@@ -1,0 +1,21 @@
+import DirichletBox
+
+#check DirichletBox.edge_bound
+#check DirichletBox.off_diagonal
+#check DirichletBox.weak_duality
+#check DirichletBox.step_eq
+#check DirichletBox.step_mono
+#check DirichletBox.iter_bounds
+#check DirichletBox.scalar_gap
+#check DirichletBox.step_gap
+#check DirichletBox.total_gap
+#check DirichletBox.finite_gap
+#check DirichletBox.arbitrary_accuracy
+#check DirichletBox.finite_duality
+#check DirichletBox.max_exists
+#check DirichletBox.weighted_act
+#check DirichletBox.test_eq
+#check DirichletBox.cert_eq
+#check DirichletBox.reversible_duality
+#check DirichletBox.chainIter_eq
+#check DirichletBox.reversible_gap

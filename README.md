@@ -6,7 +6,7 @@ Research drafts for independent review. The collection studies random samples of
 
 **Common mixing law.** [Section 17](reports/grid-mixture.md) represents the two mean recovery curves by Gaussian mixtures with the same law of shifts. Attaining one width lower bound for a single pair of levels forces Gaussian profiles in both experiments. Whether this happens for the grid remains open. [Section 18](reports/grid-plantcentre.md) identifies the shift as a function of the hidden set alone and reduces equality to a two-observation test at half height.
 
-**A test on single observations.** [Section 20](reports/grid-dirichlet.md) gives an equivalent Dirichlet inequality with a quantitative bound on the variance of conditional success. A [rational solver](manuscripts/grid/check_dirichlet.py) supplies upper and lower certificates for arbitrary finite reversible chains. The grid limit remains open.
+**A test on single observations.** [Section 20](reports/grid-dirichlet.md) gives an equivalent Dirichlet inequality with a quantitative bound on the variance of conditional success. A [rational solver](manuscripts/grid/check_dirichlet.py) supplies upper and lower certificates for arbitrary finite reversible chains. [Lean proofs](reports/grid-dirichlet.md#lean-verification) cover finite duality, attainment of the maximum and the iteration error bound. The grid limit remains open.
 
 **Spatial correction.** [Section 19](reports/grid-collision.md) gives a polynomial bound on the second moment of the regularized spatial density, an expansion for the displacement of the random maximum and an exact limiting strip average on a flat side.
 

@@ -723,3 +723,6 @@ name = "SpatialCollision"
 
 [[lean_lib]]
 name = "GrowingMixture"
+
+[[lean_lib]]
+name = "DirichletBox"

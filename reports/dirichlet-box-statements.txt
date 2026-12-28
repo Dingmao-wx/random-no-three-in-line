@@ -1,0 +1,64 @@
+DirichletBox.edge_bound {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (x y : ℝ) : 2 * (x * y) ≤ x ^ 2 / u * v + y ^ 2 / v * u
+DirichletBox.off_diagonal.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {v : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (hs : ∀ (i j : ι), c i j = c j i) (hv : DirichletBox.Pos v) (x : ι → ℝ) :
+  ∑ i, x i * ∑ j, c i j * x j ≤ ∑ i, x i ^ 2 / v i * ∑ j, c i j * v j
+DirichletBox.weak_duality.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {x v : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (hs : ∀ (i j : ι), c i j = c j i) (hx : DirichletBox.Box x) (hv : DirichletBox.Pos v) (d : ι → ℝ) :
+  DirichletBox.lower c d x ≤ DirichletBox.upper c d v
+DirichletBox.step_eq.{u_1} {ι : Type u_1} [Fintype ι] {A : ι → ℝ} (c : ι → ι → ℝ) (d : ι → ℝ) (ha : DirichletBox.Pos A)
+  (v : ι → ℝ) (i : ι) : DirichletBox.step c d A v i = min 1 (((A i + d i) * v i + ∑ j, c i j * v j) / A i)
+DirichletBox.step_mono.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {d A x v : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (ha : DirichletBox.Pos A) (hd : ∀ (i : ι), 0 < A i + d i) (h : x ≤ v) :
+  DirichletBox.step c d A x ≤ DirichletBox.step c d A v
+DirichletBox.iter_bounds.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {d A : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (ha : DirichletBox.Pos A) (hd : ∀ (i : ι), 0 < A i + d i) (n : ℕ) :
+  DirichletBox.Pos (DirichletBox.iter c d A n) ∧
+    DirichletBox.Box (DirichletBox.iter c d A n) ∧ DirichletBox.iter c d A (n + 1) ≤ DirichletBox.iter c d A n
+DirichletBox.scalar_gap {t a w : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) (ha : 0 < a) (h : min 1 (t + w / a) ≤ t) :
+  max 0 (w / t) - t * w ≤ a * (t - min 1 (t + w / a))
+DirichletBox.step_gap.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {d A v : ι → ℝ} (ha : DirichletBox.Pos A)
+  (hv : DirichletBox.Pos v) (hb : DirichletBox.Box v) (h : DirichletBox.step c d A v ≤ v) :
+  DirichletBox.upper c d v - DirichletBox.lower c d v ≤
+    DirichletBox.mass A v - DirichletBox.mass A (DirichletBox.step c d A v)
+DirichletBox.total_gap.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {d A : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (ha : DirichletBox.Pos A) (hd : ∀ (i : ι), 0 < A i + d i) (T : ℕ) :
+  ∑ j ∈ Finset.range T,
+      (DirichletBox.upper c d (DirichletBox.iter c d A j) - DirichletBox.lower c d (DirichletBox.iter c d A j)) ≤
+    ∑ i, A i
+DirichletBox.finite_gap.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} {d A : ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (ha : DirichletBox.Pos A) (hd : ∀ (i : ι), 0 < A i + d i) {T : ℕ} (hT : 0 < T) :
+  ∃ j < T,
+    DirichletBox.upper c d (DirichletBox.iter c d A j) - DirichletBox.lower c d (DirichletBox.iter c d A j) ≤
+      (∑ i, A i) / ↑T
+DirichletBox.arbitrary_accuracy.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (d : ι → ℝ) {ε : ℝ} (he : 0 < ε) :
+  ∃ v, DirichletBox.Pos v ∧ DirichletBox.Box v ∧ DirichletBox.upper c d v - DirichletBox.lower c d v < ε
+DirichletBox.finite_duality.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ι → ℝ} (hc : ∀ (i j : ι), 0 ≤ c i j)
+  (hs : ∀ (i j : ι), c i j = c j i) (d : ι → ℝ) :
+  sSup (DirichletBox.lower c d '' {x | DirichletBox.Box x}) = sInf (DirichletBox.upper c d '' {v | DirichletBox.Pos v})
+DirichletBox.max_exists.{u_1} {ι : Type u_1} [Fintype ι] (c : ι → ι → ℝ) (d : ι → ℝ) :
+  ∃ x, DirichletBox.Box x ∧ DirichletBox.lower c d x = sSup (DirichletBox.lower c d '' {x | DirichletBox.Box x})
+DirichletBox.weighted_act.{u_1} {ι : Type u_1} [Fintype ι] (μ : ι → ℝ) (r : ι → ι → ℝ) (b v : ι → ℝ) (i : ι) :
+  DirichletBox.act (DirichletBox.flow μ r) (DirichletBox.diag μ r b) v i = μ i * DirichletBox.residual r b v i
+DirichletBox.test_eq.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} {r : ι → ι → ℝ}
+  (hs : ∀ (i j : ι), μ i * r i j = μ j * r j i) (b x : ι → ℝ) :
+  DirichletBox.test μ r b x = DirichletBox.lower (DirichletBox.flow μ r) (DirichletBox.diag μ r b) x
+DirichletBox.cert_eq.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} (hμ : DirichletBox.Pos μ) (r : ι → ι → ℝ)
+  (b v : ι → ℝ) : DirichletBox.cert μ r b v = DirichletBox.upper (DirichletBox.flow μ r) (DirichletBox.diag μ r b) v
+DirichletBox.reversible_duality.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} {r : ι → ι → ℝ} (hμ : DirichletBox.Pos μ)
+  (hr : ∀ (i j : ι), 0 ≤ r i j) (hs : ∀ (i j : ι), μ i * r i j = μ j * r j i) (b : ι → ℝ) :
+  IsGreatest (DirichletBox.test μ r b '' {x | DirichletBox.Box x})
+    (sInf (DirichletBox.cert μ r b '' {v | DirichletBox.Pos v}))
+DirichletBox.chainIter_eq.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} (hμ : DirichletBox.Pos μ) (r : ι → ι → ℝ)
+  (b A : ι → ℝ) (n : ℕ) :
+  DirichletBox.chainIter r b A n =
+    DirichletBox.iter (DirichletBox.flow μ r) (DirichletBox.diag μ r b) (fun i => μ i * A i) n
+DirichletBox.reversible_gap.{u_1} {ι : Type u_1} [Fintype ι] {A μ b : ι → ℝ} {r : ι → ι → ℝ} (hμ : DirichletBox.Pos μ)
+  (hr : ∀ (i j : ι), 0 ≤ r i j) (hs : ∀ (i j : ι), μ i * r i j = μ j * r j i) (ha : DirichletBox.Pos A)
+  (hd : ∀ (i : ι), ∑ j, r i j - b i < A i) {T : ℕ} (ht : 0 < T) :
+  ∃ j < T,
+    DirichletBox.Pos (DirichletBox.chainIter r b A j) ∧
+      DirichletBox.Box (DirichletBox.chainIter r b A j) ∧
+        DirichletBox.cert μ r b (DirichletBox.chainIter r b A j) -
+            DirichletBox.test μ r b (DirichletBox.chainIter r b A j) ≤
+          (∑ i, μ i * A i) / ↑T

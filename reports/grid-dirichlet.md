@@ -39,3 +39,25 @@ Use rational inputs for exact arithmetic. The solver uses A = exit rate + |b| + 
 2. The upper bound on the defect allows a different positive function on each noise cube conditional on the plant. After averaging, the energy of the original test agrees with the observation energy. The shift by twice the positive part of the plant threshold avoids a logarithmic divergence at the moving endpoint.
 3. The lower bound uses a test of S alone. Predict the gain in log Z after adding more sites. New additions are independent of the hidden edge given S. If i was deleted, it can return with probability ρ. The factor 1−ρ in (20.12) accounts for this.
 4. Differentiating the Gaussian second moment minus twice the distribution function gives 2aΦ(a). This gives a strict excess for a dispersed threshold, even with mass escaping to infinity. The clipping error is controlled before sending R to infinity. No priority claim is made and the probabilistic arguments await independent review.
+
+## Lean verification
+
+[DirichletBox](../lean/DirichletBox.lean) · [19 theorem statements](dirichlet-box-statements.txt) · [Axiom dependencies](dirichlet-box-axioms.txt)
+
+* `reversible_duality` identifies the greatest primal value with the infimum over strictly positive functions. The state space is finite, the weights μ are strictly positive, the rates r are nonnegative and μᵢrᵢⱼ = μⱼrⱼᵢ. The potential is arbitrary. Neither irreducibility nor normalisation of μ is required. The proof does not assume that the dual infimum is attained.
+* `test_eq` counts each undirected edge with half the double sum. The weighted matrix has entries cᵢⱼ = μᵢrᵢⱼ and an additional diagonal μᵢ(bᵢ − ∑ⱼrᵢⱼ). `chainIter_eq` also weights the denominator by μᵢ so that the update agrees with the original chain.
+* `reversible_gap` gives one index j < T at which the same iterate certifies both bounds within (∑ᵢμᵢAᵢ)/T. This implies the bound using separate best values. It assumes T > 0 and Aᵢ > max(0, ∑ⱼrᵢⱼ − bᵢ).
+
+The module covers the general finite identity in Theorem 20.1 and the general iteration bound in Proposition 20.3. Verifying detailed balance for the specific observation law, evaluating its mean exit rate, analysing the Gaussian limits and proving the grid criterion remain outside this module. The Python implementation is checked separately.
+
+To reproduce from the repository root with the pinned dependencies, run
+
+```sh
+cd lean
+lake build DirichletBox
+lake env lean --trust=0 -o .lake/build/lib/lean/DirichletBox.olean DirichletBox.lean
+lake env lean --trust=0 CheckDirichletBox.lean
+lake env lean --trust=0 PrintDirichletBox.lean
+```
+
+The local runs used Lean 4.19.0 with the pinned Mathlib cache and two separate output directories. The statement and axiom reports agreed byte for byte.
