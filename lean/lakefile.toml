@@ -738,3 +738,6 @@ name = "SparseLoads"
 
 [[lean_lib]]
 name = "StratifiedMoments"
+
+[[lean_lib]]
+name = "CenteredMixture"

@@ -17,7 +17,7 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.3, pp. 6–8 | Expansion of the entire intensity for both sample laws. | Check the opposite-ray integral (3.5), the contribution of the corners and the truncated Taylor argument (3.6)–(3.7). Integrating the untruncated exponential correction over the whole half-line would be invalid. |
 | 1.4, pp. 9–11 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
-| 1.6, pp. 14–20 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
+| 1.6, pp. 14–22 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -61,6 +61,8 @@ A further search for product approximation of totally positive kernels, nonnegat
 
 ### Formalization and finite checks
 
+[CenteredMixture.lean](../lean/CenteredMixture.lean) adds eleven [statements](centered-statements.txt) with [axiom lists](centered-axioms.txt). They establish exponential centring, (7.9) for finite signed arrays, skew cancellation, the square root and derivative recurrences of the normalised exponential features including (7.15) coordinate by coordinate, preservation of the planar product, and positivity under explicit margin hypotheses. They do not establish the analytic block bounds, the integrated translation error, or the existence of sufficient asymptotic margins. Two builds use Lean 4.19.0 with cached Mathlib and trust level zero for the proof and both inspection files.
+
 The [Section 7 module](../lean/RelativeMixture.lean) covers eight new [statements](relative-mixture-statements.txt) with recorded [axiom dependencies](relative-mixture-axioms.txt). The rectangular matrix identities prove reconstruction (7.10), the expansion modulo low-coordinate terms and completion (7.14). The finite signed-array bounds cover deletion with mass correction, normalisation and the effect of a common tilt. The row estimate relates to the earlier cosine rotation. The module header uses the previous numbering. Weights in the finite inequalities are absorbed into the entries. The Hahn–Banach extensions, uniform estimates on the scaled polynomial blocks, passage to continuous mixtures and grid asymptotics are paper proofs. Two direct Lean 4.19.0 runs with the pinned Mathlib cache and separate build directories produced matching statement and dependency reports.
 
 The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate the divisor and primitive-ray series, combine them into the positive jump formula, and establish a dominated limit argument for prescribed termwise limits. Here the fraction is written $a/(a+d)$ so that $d=b-a$. The functions called `arith` and `ray` are the magnitudes of the downward contributions before their signs and prefactors in $\log H_c$ are inserted. The `peak_avoidance` lemma gives the finite inequality at a maximum from the midpoint convexity and Lipschitz hypotheses used on pages 5–6. See the [statements](edge-jump-statements.txt) and [axioms](edge-jump-axioms.txt).
@@ -75,7 +77,7 @@ From the repository root run the following commands in a checkout with the pinne
 python -B manuscripts/edge-law/check_edge.py
 python -B manuscripts/edge-law/check_growing.py
 cd lean
-lake build EdgeJump Mixture GrowingMixture RelativeMixture
+lake build EdgeJump Mixture GrowingMixture RelativeMixture CenteredMixture
 lake env lean --trust=0 CheckMixture.lean
 lake env lean --trust=0 PrintMixture.lean
 lake env lean --trust=0 CheckEdgeJump.lean
@@ -84,6 +86,8 @@ lake env lean --trust=0 CheckGrowingMixture.lean
 lake env lean --trust=0 PrintGrowingMixture.lean
 lake env lean --trust=0 CheckRelativeMixture.lean
 lake env lean --trust=0 PrintRelativeMixture.lean
+lake env lean --trust=0 CheckCenteredMixture.lean
+lake env lean --trust=0 PrintCenteredMixture.lean
 ```
 
 The [standard-library script](../manuscripts/edge-law/check_edge.py) checks all 66,064 subsets of grids with side 2, 3 or 4, plus 447 fraction and parameter combinations. It compares a direct floor integral with a separate integrated series at 21 points, and checks the sign of the centered interaction in six finite models. The [output](edge-law-check.txt) reports the numerical truncation discrepancy. These checks do not establish asymptotic claims.

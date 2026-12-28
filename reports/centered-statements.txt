@@ -1,0 +1,20 @@
+CenteredMixture.centre (x y a W : ℝ) :
+  Real.exp (x * y / W) = Real.exp (-a ^ 2 / W) * Real.exp (a * (x + y) / W) * Real.exp ((x - a) * (y - a) / W)
+CenteredMixture.mass.{u_1} {ι : Type u_1} [Fintype ι] (x A : ι → ℝ) (ha : ∀ (i : ι), 1 ≤ A i)
+  (hz : ∑ i, A i * x i = 0) : ∑ i, |x i| + |∑ i, x i| ≤ ∑ i, |A i * x i|
+CenteredMixture.skew.{u_1} {ι : Type u_1} [Fintype ι] (S : ι → ι → ℝ) (x : ι → ℝ) (h : ∀ (i j : ι), S i j = -S j i) :
+  ∑ i, x i * ∑ j, S i j * x j = 0
+CenteredMixture.step_sqrt (n : ℕ) : √↑(n + 1).factorial = √(↑n + 1) * √↑n.factorial
+CenteredMixture.up (t : ℝ) (n : ℕ) : √(↑n + 1) * CenteredMixture.feature (n + 1) t = t * CenteredMixture.feature n t
+CenteredMixture.base_deriv (t : ℝ) : HasDerivAt (fun x => Real.exp (-x ^ 2 / 2)) (-t * Real.exp (-t ^ 2 / 2)) t
+CenteredMixture.first (t : ℝ) : HasDerivAt (CenteredMixture.feature 0) (-CenteredMixture.feature 1 t) t
+CenteredMixture.recurrence (t : ℝ) (n : ℕ) :
+  HasDerivAt (CenteredMixture.feature (n + 1))
+    (√(↑n + 1) * CenteredMixture.feature n t - √(↑(n + 1) + 1) * CenteredMixture.feature (n + 2) t) t
+CenteredMixture.plane (a b x y c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
+  (c * a - s * b) * (c * x - s * y) + (s * a + c * b) * (s * x + c * y) = a * x + b * y
+CenteredMixture.first_margin {a b A B c s err d : ℝ} (hc : 0 ≤ c) (hs : 0 ≤ s) (ha : A ≤ a) (hb : b ≤ B)
+  (hd : |d| ≤ err) (gap : err < c * A - s * B) : 0 < c * a - s * b + d
+CenteredMixture.other_margin {x a b A B c s u err d : ℝ} (hx : 0 ≤ x) (hc : c ≤ 1) (hs : 0 ≤ s) (hu : 0 ≤ u)
+  (ha : A ≤ a) (hb : b ≤ B) (hd : |d| ≤ err) (gap : err < u * (s * A - (1 - c) * B)) :
+  0 < x + u * (s * a - (1 - c) * b) + d
