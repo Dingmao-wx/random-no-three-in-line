@@ -1,0 +1,6 @@
+24407 primitive characters, all projective weights through denominator 44
+2304 parent pairs, exact marginals and prime-power lcm bounds
+uniform binary path passed on 176400 sites
+tilted binary path passed on 176400 sites
+sparse binary path passed on 176400 sites
+9261 local minority bounds including missing mass

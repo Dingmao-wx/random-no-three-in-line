@@ -1,0 +1,447 @@
+\section{Mixing through a change of prime factors}\label{sec:change}
+
+The factor $T$ in Section~\ref{sec:priced} comes from moving
+the potential without using any mixing when the smaller colour
+has mass comparable to the entropy loss. We now obtain mixing
+even at much larger entropy losses. Throughout this section
+$d,k$ satisfy the hypotheses of Theorem~\ref{thm:strata}.
+
+\begin{theorem}\label{thm:change}
+For each fixed $\eta>0$ put $R_d=(\log d)^\eta$. There are
+$b,c>0$, allowed to depend on $\eta$, such that in both sampling
+models the full count satisfies
+\begin{equation}\label{ch:moment}
+ 0\le\log\frac{\mathbb E Z_k^{1+t}}{\mu h^t}
+       \le tk e^{-bd}\qquad (0<t\le c/R_d).
+\end{equation}
+The planting tail in Theorem~\ref{thm:priced} and the entropy
+estimate of Corollary~\ref{cor:pxprior} hold with $R_d$ in
+place of $T$.
+\end{theorem}
+
+In particular $t=(\log d)^{-\gamma}$ is covered eventually
+for every fixed $\gamma>0$, by taking $\eta<\gamma$.
+At $p=1/n$, $\log d=\log\log\log n+O(1)$.
+Our proof uses a fixed number of groups of primes depending on
+$\eta$ and does not give $\eta=0$.
+
+Here is the argument. If a cut has very few mixed lines then a
+random modulus almost determines its colour. A weighted version
+of the point law is nearly uniform modulo the same integer, by
+testing line errors against characters parallel to the normals.
+The information needed to determine the colour must come from
+small primes. Finally, replace these primes one group at a time
+by those from an independent modulus. Each replacement preserves
+the predicted colour even under uniform residues. The endpoints
+can be chosen coprime, which makes this impossible.
+
+\subsection{The estimate needed from the line loads}
+
+Keep the notation of Lemma~\ref{lem:px}. In particular $x$
+is the averaged subprobability constructed there, so that
+$\max_i x_i\le L^B/N$ by the good atom restriction.
+Write $x=v+z$ with $v,z\ge0$, and label the smaller colour of the original
+split by $b'$ (thus $b'=v$ for $\alpha\le1/2$ and $b'=z$
+otherwise). Write $a'=x-b'$.
+
+\begin{lemma}\label{lem:chmix}
+Fix $\eta>0$. Along any sequence with
+\[
+ s\ge L^{-1/10},\qquad \log(1/s)\le d,\qquad R_d u/d=o(s),
+\]
+one has
+\begin{equation}\label{ch:mix}
+ \liminf \frac{C_L\sum_\ell x_\ell v_\ell z_\ell}{s}>0 .
+\end{equation}
+For the subprobability $x$ this uses only the atom bound,
+\eqref{px:kl}--\eqref{px:energy} and the mass bounds
+$|b'|=s+O(u/d)$, $|a'|=1-s+O(u/d)$.
+\end{lemma}
+
+We prove the lemma in steps. Use unscaled integer coordinates
+for characters. Give the integers $n^{1/20}<r\le n^{1/10}$
+probabilities proportional to $1/r$. Then
+$\Pr(l\mid r)\ll1/l$ for all integers $l\ge1$, where the event
+means divisibility. The bound follows by summing the harmonic
+series over multiples. For fixed $l$ the probability tends to
+$1/l$.
+
+\paragraph{A common weight for all frequencies.}
+Use only primitive normals $e$ up to sign with height in
+$(n^{1/3},n^{1/2}]$, and let $\ell_e(i)$ be the line of normal
+$e$ through $i$. Put
+\[
+ G_i=C_L\sum_e w_{\ell_e(i)}^2,\qquad
+ \nu_i=G_i x_i/x(G).
+\]
+We have $G_i=V_{gU}(i)/6+O(n^{-c_2})$ uniformly, for some
+$c_2>0$, by the calculation of \eqref{lead:pot} over this
+logarithmic interval. In particular $c_3\le G_i\le V_i$ for
+some $c_3>0$ by the pointwise argument of
+Section~\ref{sec:priced}, and $x(G)\asymp1$ by \eqref{px:energy}.
+
+For a nonzero rational character $\theta$ of exact denominator $l$,
+write $e\parallel\theta$ if $\theta=t e/l$ modulo one for a unit
+$t$ modulo $l$. Define
+\[
+ \lambda_l=\frac1l\prod_{p\mid l,\ p\ {\rm prime}}(1+1/p)^{-1}.
+\]
+For every fixed $F$ we claim
+\begin{equation}\label{ch:spec}
+ \sum_{2\le l\le L^F}\lambda_l
+          \sum_{\operatorname{den}(\theta)=l}|\widehat\nu(\theta)|^2
+       \ll E_x+n^{-c_4}
+\end{equation}
+for some $c_4>0$.
+
+To see this, uniformly for these characters,
+\begin{equation}\label{ch:dir}
+ C_L\sum_{e\parallel\theta} w_{\ell_e(i)}^2
+              =\lambda_l G_i+O(n^{-c_5}).
+\end{equation}
+In the primitive residue pairs modulo $l$, exactly $\varphi(l)$
+out of $l^2\prod_{p\mid l}(1-p^{-2})$ generate the specified
+cyclic subgroup. Here and below the products over $p$ are over
+primes. We give details for using this proportion with the
+directional weights. By the line approximation in the proof of
+\eqref{scan:triples}, after multiplying by $N$ the leading
+weight is $f_{gU}(\alpha,\ell_\alpha i)^2/(h+j)^2$ with $h,j$
+the absolute coordinates of the normal in decreasing order.
+The sum of the absolute errors over these normals is
+$n^{-1/2+o(1)}$. On a dyadic height interval of size $H$ the
+weight has supremum $L^{O(1)}/H^2$ and Lipschitz constant
+$L^{O(1)}/H^3$ on each chart. Use M\"obius inversion on the
+common divisor $a$ of the coordinates. Only $(a,l)=1$ occurs
+in a primitive residue class. For $a\le\sqrt H$ the mesh in
+one residue class is $al$, so the error from the integral
+divided by $(al)^2$ is $O(L^{O(1)}/(Hal))$ by summing the
+interior and boundary squares. The tail $a>\sqrt H$ costs
+$O(L^{O(1)}H^{-1/2})$ even without congruences, by counting
+multiples of $a$ up to $2H$. The density per primitive class is
+$l^{-2}\sum_{(a,l)=1}\mu_{\rm Mob}(a)/a^2$. This proves
+\eqref{ch:dir} after summation, including truncated dyadic intervals.
+
+For each normal let $J_e=\sum_{\ell\perp e}w_\ell^3$,
+where $\ell\perp e$ means a line of normal $e$. On such lines
+a parallel character is constant. Write
+\[
+ D_e(\theta)=\sum_i(x_i-w_i)w_{\ell_e(i)}^2 e^{2\pi\mathrm i\theta\cdot i}.
+\]
+We have the simultaneous bound
+\begin{equation}\label{ch:bessel}
+ \sum_{\theta\parallel e}|D_e(\theta)|^2
+ \le 2J_e\sum_{\ell\perp e} w_\ell(x_\ell-w_\ell)^2 ,
+\end{equation}
+where only the indicated denominators up to $L^F$ are used.
+Indeed the characters as functions of the integer level $e\cdot i$
+are distinct rationals modulo one, spaced by at least $L^{-2F}$.
+Their Gram matrix under weights $w_\ell^3/J_e$ has off-diagonal
+entries $n^{-c_6}O(1)$. For clarity, $J_e\gg(nh)^{-2}$ by
+the number of levels and Jensen. Replacing $w_\ell^3$ by the
+cube of the line approximation costs a relative $O(L^5\|g\|_\infty^2
+h/n)$ in total absolute error. The main weights have total
+variation $O(L^{O(1)}/(nh)^3)$ including endpoints, by the
+Lipschitz bound in the projection variable. Summation by parts
+proves the Gram estimate. The row sums are at most two eventually.
+Apply Bessel's inequality to $(x_\ell-w_\ell)/w_\ell$ on positive
+weights to get \eqref{ch:bessel}.
+
+Finally $C_L\sum_{e\parallel\theta}J_e\ll\lambda_l$ by averaging
+\eqref{ch:dir} under $w$. By Cauchy--Schwarz,
+\[
+ \frac{|C_L\sum_{e\parallel\theta}D_e(\theta)|^2}{\lambda_l}
+ \ll C_L\sum_{e\parallel\theta}|D_e(\theta)|^2/J_e.
+\]
+Sum and use \eqref{ch:bessel}. On the left \eqref{ch:dir}
+replaces the numerator before squaring by
+$\lambda_l\widehat{G(x-w)}(\theta)+O(n^{-c_5})$.
+Also $\widehat{Gw}(\theta)=O(n^{-c_7})$ by the smooth
+approximation of $G$ above and summation by parts along a
+nonconstant coordinate, as in Lemma~\ref{lem:mix}.
+Here $V_{gU}$ has Lipschitz constant $L^{O(1)}$ by the
+projection bounds. There are only $L^{O(F)}$ terms and
+$\lambda_l^{-1}\le l^2$. This proves \eqref{ch:spec}.
+
+
+\subsection{Almost determining the colour from residues}
+
+Suppose along a subsequence the numerator of \eqref{ch:mix}
+is $o(s)$. Draw the site $I$ with law $\nu$, and at that site
+give the smaller colour, denoted by the event $B_1$, probability
+$b'_i/x_i$. Write $\sigma=\Pr(B_1)$. Then
+$\sigma\asymp s$ and $1-\sigma\gg1$, by the bounds on $G$,
+the masses and $x((V-M)_+)=o(s)$.
+
+Write $U_m$ for uniform measure on pairs of residues modulo $m$,
+$\nu_m$ for the reduction of $\nu$, and
+\[
+ \Delta(m)=\sum_{t\bmod m} U_m(t)
+        \left(\frac{\nu_m(t)}{U_m(t)}-1\right)^2
+   =\sum_{\theta\ne0:\ m\theta=0}|\widehat\nu(\theta)|^2 .
+\]
+All assertions in probability below are over the random modulus
+or moduli. For a nonnegative random quantity $A$, write
+$A=o_{\Pr}(s)$ if $A/s\to0$ in probability. We have
+\begin{equation}\label{ch:flat}
+                 \Delta(r)=o_{\Pr}(s).
+\end{equation}
+Indeed $r/\varphi(r)$ is bounded in probability, since its log
+has expectation $O(\sum_p p^{-2})$. On $r/\varphi(r)\le H_0$,
+the expected contribution of each denominator $l\le L^F$ has
+coefficient at most $O(H_0\lambda_l)$ by divisibility. For
+larger denominators, use
+\begin{equation}\label{ch:high}
+ \sum_{0<\operatorname{den}(\theta)\le n^{1/5}}
+                 |\widehat a(\theta)|^2\ll L^{B+1}
+                   \qquad(0\le a\le\nu).
+\end{equation}
+Here the sum includes zero frequency. The grid-uniform Gram
+matrix has bounded row sums, since there are $O(n^{3/5})$
+characters with coordinate separation at least $n^{-2/5}$
+in some coordinate for each pair, and
+$N\max_i\nu_i\ll L^{B+1}$. This proves \eqref{ch:high}
+by Bessel. Fix $F>4B+100$. The expected high contribution is
+$O(L^{B+1-F})$. Use \eqref{ch:spec}, Markov's inequality and
+then $H_0\to\infty$.
+
+\paragraph{Prediction from the full modulus.}
+With probability tending to one there is a binary test of
+$I\bmod r$ with error $o(s)$ for $B_1$. To verify this, first
+use the two submeasures $a',b'$ before weighting. The divisor
+argument in Lemma~\ref{lem:mix}, now in the upper bound direction,
+gives
+\[
+ \mathbb E_r\left[\frac{\varphi(r)}r r^2
+       \sum_{t\bmod r} a'_r(t)b'_r(t)\right]
+ \ll C_L\sum_\ell m_\ell v_\ell z_\ell+n^{-1/2}=o(s).
+\]
+Indeed the contribution from heights at most $L^A$, including
+the diagonal, is negligible by the atom bound. For the other
+pairs use $\sum_{r\mid g}\varphi(r)=g\le Nm_\ell$ as there.
+The last step is Cauchy--Schwarz with factors squared bounded
+by $C_L\sum x_\ell v_\ell z_\ell$ and $O(s)$, respectively.
+The factor $\varphi(r)/r$ may be removed for convergence in
+probability. Weight both parts by $G/x(G)$ on $V\le M$ only.
+Their cross sum is still $o_{\Pr}(s)$ after multiplication by
+$r^2$. The discarded weighted mass is $o(s)$ by \eqref{px:energy}
+and the bad-site estimate from Lemma~\ref{lem:px}.
+
+For the two retained densities relative to $U_r$, predict
+according to the larger one. Where their sum is at least $1/2$,
+the smaller density is at most four times their product.
+Elsewhere either the full density is below $3/4$, on a set of
+uniform mass at most $16\Delta(r)$, or the missing density is
+at least $1/4$. This proves the assertion by \eqref{ch:flat}.
+
+\paragraph{Discarding large prime factors.}
+Let $q$ be the part of $r$ supported on primes at most $L^F$,
+including their full powers. The test can first be reduced to
+$q$ with error $o_{\Pr}(s)$. For each weighted colour measure
+$a\le\nu$, its density modulo $r$ differs from the lift of its
+density modulo $q$ in expected squared $L^2(U_r)$ norm by
+$O(L^{B+1-F})$. Indeed every removed character has denominator
+greater than $L^F$, so \eqref{ch:high} applies as above.
+This costs $o_{\Pr}(s)$ in total variation. Average the test
+over the fibres, then choose a best binary test $A_q$ modulo $q$.
+Consequently
+\begin{equation}\label{ch:test}
+ \Pr_\nu(\{I\bmod q\in A_q\}\mathbin{\triangle} B_1)
+     =o_{\Pr}(s),\qquad U_q(A_q)=\sigma+o_{\Pr}(s).
+\end{equation}
+The notation $\Pr_\nu$ includes the colour randomization.
+For the second assertion use $\Delta(q)\le\Delta(r)$ and
+$|\nu_q(A_q)-U_q(A_q)|\le\sqrt{U_q(A_q)\Delta(q)}$,
+first obtaining $U_q(A_q)=O_{\Pr}(s)$.
+
+\paragraph{Discarding the intermediate primes.}
+Write $y=d^8$, $q=m b$ where $m$ is supported on primes up to $y$,
+and $b$ has all prime factors greater than $y$.
+We show that the best binary predictor from $I\bmod m$ alone
+has error $o_{\Pr}(s)$. This step uses entropy under the smaller
+colour, so that the relevant entropy budget is $O(d)$ even
+when $s$ is very small.
+
+In the law conditional on $B_1$, discard sites with
+$p_0(i)>e^d r_i$ and renormalize, using $r_i$ from
+\eqref{px:ref}. The discarded conditional probability is $o(1)$.
+Indeed the $p_0$-mass is $O(u/d)$ by \eqref{px:kl}, and
+the weighted tail above $V=M$ is $O(u/d)$. Denote the resulting
+probability by $\tau$. It has
+\[
+ N\max_i\tau_i\le e^{O(d)}.
+\]
+We used $G\le\max_i V_i\le e^{o(d)}$, $Nr_i\le e^{o(d)}$ and
+$\log(1/s)\le d$.
+
+For $J=\lceil d^2\rceil$ independent moduli take the corresponding
+$m_j,b_j,q_j$. With probability tending to one, the $b_j$ are
+pairwise coprime, since the failure probability is
+$O(J^2\sum_{l>y}l^{-2})$. Also $\prod q_j\le n^{1/2}$ with high
+probability since
+\[
+ \mathbb E\log q\ll\sum_{p\le L^F}\sum_{a\ge1}p^{-a}\log p
+                      =O((\log L)^2)
+\]
+by comparison to all integers, and $J=O((\log L)^2)$.
+On this event let $m_*$ be the least common multiple of all $m_j$.
+The joint residue under $\tau$ modulo $m_*\prod b_j$ has
+divergence $O(d)$ from uniform, by the atom bound and the
+number of grid sites in a residue class. Under uniform residues
+the coordinates modulo $m_*$ and the $b_j$ are independent.
+By the entropy chain rule and conditioning,
+\[
+ \sum_{j=1}^J
+ \mathbb E_\tau\,\mathrm{KL}\big(
+     \mathcal L_\tau(I\bmod b_j\mid I\bmod m_j)\Vert U_{b_j}\big)
+ \le O(d).
+\]
+Indeed conditioning on $m_*$ and previous coordinates only
+increases each expected divergence. Thus for a single random
+modulus the corresponding divergence tends to zero in
+probability, by exchangeability and $d/J\to0$.
+
+Let $h_r$ be the average of $\mathbf1_{A_q}$ over the $b$
+coordinate under uniform residues. Pinsker's inequality and
+\eqref{ch:test} give $\mathbb E_\tau h_r=1-o_{\Pr}(1)$.
+Restoring the discarded sites costs $o(1)$ conditionally.
+Also $U_m(h_r)=\sigma+o_{\Pr}(s)$, so by \eqref{ch:flat}
+and $0\le h_r\le1$,
+$\mathbb E_\nu h_r=\sigma+o_{\Pr}(s)$.
+The randomized prediction therefore has error $o_{\Pr}(s)$.
+For each $m$ fix a best binary predictor $f_m$ depending only
+on $m$. We have proved
+\begin{equation}\label{ch:small}
+ \Pr_\nu(f_m(I)\ne\mathbf1_{B_1})=o_{\Pr}(s),
+                 \qquad U_m(f_m)=\sigma+o_{\Pr}(s).
+\end{equation}
+Here and below functions of residues are lifted to the grid or
+to a multiple of their modulus when needed.
+
+
+\subsection{Changing one group at a time}
+
+The exponents of primes $p\le y$ in a harmonic modulus can be
+replaced jointly, with $o(1)$ error in total variation, by
+independent variables with $\Pr(E_p\ge a)=p^{-a}$ for integers
+$a\ge0$. Indeed for both laws the expected log of the small
+part is $O((\log y)^2)$, so we can restrict to values
+$m\le n^{1/100}$. For a given such value apply inclusion-exclusion
+over the primes up to $y$ to the divisibility condition $m\mid r$.
+Every divisor used is at most $m y^y=n^{1/100+o(1)}$.
+The harmonic probability of divisibility by $l$ in this range
+is $1/l+O(n^{-1/20})$ by integral comparison. Summing the errors
+over the values and at most $2^y$ terms proves the assertion.
+
+Partition the primes up to $y$ into $J_0'$ groups with
+$J_0'$ fixed sufficiently large in terms of $\eta$.
+Distribute the weights $1/p$ by adding each to a currently
+lightest group. Every group then has total weight at most
+$C\log\log d/J_0'+1$. For the elementary bound on the full sum,
+put $t=1+1/\log y$ and use
+$\sum_{p\le y}1/p\le e\log\sum_{n\ge1} n^{-t}$
+by the Euler product. Take two independent harmonic moduli $r,r'$.
+Starting from $m$, replace in order the groups of small prime
+powers by those from $m'$, their counterpart for $r'$.
+Every intermediate modulus has the original law up to $o(1)$
+in total variation. Thus \eqref{ch:small} holds simultaneously
+at every step.
+
+Let $a,b$ be two adjacent moduli on this path and $l_*$ their
+least common multiple. We claim
+\begin{equation}\label{ch:joint}
+                       \Delta(l_*)=o_{\Pr}(s).
+\end{equation}
+For a denominator $l$, let $\omega_0(l)$ be the number of its
+distinct prime divisors in the group being changed. Then
+\[
+              \Pr(l\mid l_*)\ll 2^{\omega_0(l)}/l .
+\]
+Indeed outside the group each prime power must divide its
+specified parent. Inside, assign the full power to one of the
+two parents. Use independence and the harmonic divisibility
+bound on each parent. This calculation uses the actual moduli,
+so total variation errors are never summed over characters.
+
+With high probability every group in the two parents together
+contains at most $\eta\log\log d/\log 2$ distinct present primes.
+This follows by the independent exponent approximation, since
+the mean is at most $2C\log\log d/J_0'+2$ and the variance
+is bounded by the same quantity. Take $J_0'$ large and use
+Chebyshev's inequality. Hence for every contributing $l$ we
+can restrict to $2^{\omega_0(l)}\le R_d$. Also
+$l_*/\varphi(l_*)$ is bounded in probability by the product
+of the two parent ratios. Repeating the expectation estimate
+for \eqref{ch:flat} restricted to these events, the low part is
+$O(H_0 R_d(E_x+n^{-c_4}))=o(s)$ for each fixed cutoff $H_0$
+on the totient ratio. The high part costs
+$O(R_d L^{B+1-F})$ by \eqref{ch:high}, since $l_*\le rr'\le n^{1/5}$.
+This proves \eqref{ch:joint}.
+
+\paragraph{A finite comparison for binary predictions.}
+We record the last step without arithmetic hypotheses. Let
+$F_0,\ldots,F_J$ be binary predictions, $J\ge1$, under two laws
+$P,Q$. Suppose $F_0,F_J$ are independent under $Q$. Under $P$
+let $B$ be a binary label of mean $\sigma$, and write
+$e_i=P(F_i\ne B)$. For each step $0\le i<J$ let $D_i$ be the
+chi-squared divergence of $P$ from $Q$ on any finite observation
+determining both predictions at that step, assumed finite. Then
+\begin{equation}\label{ch:path}
+ \sigma(1-\sigma)\le e_0+D_0+2(e_J+D_{J-1})
+           +4\sum_{i=0}^{J-1}\big(2(e_i+e_{i+1})+D_i\big).
+\end{equation}
+Indeed on each such observation, for every event $A$,
+$P(A)\le2Q(A)+D_i$ and $Q(A)\le2P(A)+D_i$,
+by integrating $z\le2+(z-1)^2$ and $1\le2z+(z-1)^2$
+for the density $z$. Thus $Q(F_i\ne F_{i+1})\le
+2(e_i+e_{i+1})+D_i$. Write $p=Q(F_0=1)$ and $q=Q(F_J=0)$.
+We have $\sigma\le 2p+e_0+D_0$ and
+$1-\sigma\le 2q+e_J+D_{J-1}$. Multiply the first inequality
+by $1-\sigma$, then use the second one and $p\le1$.
+The product $pq$ is at most the sum of the step disagreement
+probabilities by independence and the union bound. This proves
+\eqref{ch:path}.
+
+Apply \eqref{ch:path} with $P$ our weighted law including the
+label, and $Q$ uniform on residues modulo
+$\operatorname{lcm}(m,m')$. At each step observe residues modulo
+$l_*$. On the event that $r,r'$ are coprime, the endpoint
+predictions are independent under $Q$. This event has probability
+bounded away from zero, since the union bound over shared primes
+has limsup at most $\sum_p p^{-2}<1$ by the fixed-divisor limit
+and dominated convergence. By \eqref{ch:small} and
+\eqref{ch:joint} the right side is $o_{\Pr}(s)$ even on
+conditioning on this event. This contradicts
+$\sigma(1-\sigma)\gg s$ and proves Lemma~\ref{lem:chmix}.
+
+\subsection{Returning to moments}
+
+\begin{proof}[Proof of Theorem~\ref{thm:change}]
+We show that \eqref{px:gain} holds with $T$ replaced by $R_d$
+and a possibly smaller fixed $\beta$ in $\epsilon=e^{-\beta d}$.
+The constants below are uniform over the tests and the extensions.
+For $s\le C_1u$ consider \eqref{px:raw}, keeping the mixing term.
+If $s=O(R_d u/d)$ all costs, including $s\log(e/s)/d$, are
+$O(R_d u/d)$ since $T=o(d)$ and $u\ge\epsilon$.
+For the entropy term use monotonicity and evaluate at
+$\min(1,C R_d u/d)$.
+
+More precisely, Lemma~\ref{lem:chmix} implies there are fixed
+$K,c_*>0$ such that $\mathcal M\ge c_*s$ whenever
+$s\ge L^{-1/10}$ and $s>K R_d u/d$. Otherwise choose a sequence with both $\mathcal M/s$ and
+$R_du/(ds)$ tending to zero.
+These constants can be chosen before reducing $\beta$.
+Indeed the lemma only used the quantitative bounds on the
+replacement measure and $\log(1/s)=O(d)$, with fixed constants.
+One may impose $\log(1/s)\le d$ here by taking $\beta<1/2$
+and $d$ sufficiently large. Choose $\beta$ further so that
+$K R_d\epsilon/d\ge L^{-1/10}$ eventually.
+For $s>K R_d u/d$, the terms $\sqrt{su/d}$, $u/d$ and $sT/d$
+in \eqref{px:raw} are $o(s)$. Since $\log(e/s)\le
+\beta d+O(\log d)$ in this range, reducing $\beta$ once more
+pays both entropy terms from $c_*s$.
+When $s>C_1u$ use the unchanged
+\eqref{st:pair}. Thus the pair and level argument of
+Theorem~\ref{thm:priced} applies with $R_d$ throughout, starting
+from the improved \eqref{px:gain}. Size bias and the entropy
+inequality give the two planting assertions.
+\end{proof}
