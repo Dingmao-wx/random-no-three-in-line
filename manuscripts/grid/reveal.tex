@@ -1,0 +1,287 @@
+\section{Random exposure and a smaller loss}\label{sec:reveal}
+
+One can avoid the path of prime groups. We first prove a
+finite probability inequality for revealing independent random
+subsets of coordinates. The coordinates themselves may have any
+joint law. Its application to the grid replaces the factor
+$(\log d)^\eta$ in Theorem~\ref{thm:change} by
+\[
+                      R_d=\log(e+\log\log d).
+\]
+Here and below $d$ is sufficiently large.
+
+\begin{theorem}\label{thm:reveal}
+Under the hypotheses of Theorem~\ref{thm:strata}, there are
+fixed $b,c>0$ such that in both sampling models
+\begin{equation}\label{rv:grid}
+ 0\le\log\frac{\mathbb E Z_k^{1+t}}{\mu h^t}
+       \le tk e^{-bd}\qquad(0<t\le c/R_d).
+\end{equation}
+Under uniform planting the upper tail for $\log Z_k$ above
+$\log h+k e^{-bd}+x$ is at most $\exp(-cx/R_d)$ for $x\ge0$.
+For an arbitrary prior on solutions, Corollary~\ref{cor:pxprior}
+holds with $R_d$ in place of $T$.
+\end{theorem}
+
+The interval in \eqref{rv:grid} still shrinks. At $p=1/n$
+the denominator grows as the fifth iterated logarithm of $n$.
+The source of this loss is one integral in \eqref{rv:int} below.
+
+\subsection{Predicting from independently retained coordinates}
+
+Let $P$ be a joint law of a finite vector $Y$ and a binary label
+$B$. Each coordinate has a finite alphabet. Let $Q$ be any
+product law of full support on these alphabets, and set
+$\sigma=P(B=1)\in(0,1/2]$. A mask $S$ independent of the data
+includes each index $i$ independently with probability $p_i$.
+Write $P_S,Q_S$ for the coordinate marginals, and put
+\[
+ p_*=\max_i p_i,\quad J=\sum_i p_i,\quad
+ \delta=\mathbb E_S\chi^2(P_S\Vert Q_S),\quad
+ \chi^2(P_S\Vert Q_S)=\int(dP_S/dQ_S-1)^2\,dQ_S .
+\]
+A predictor can use both $S$ and $Y_S$.
+
+\begin{theorem}\label{thm:rvtest}
+If $p_*\le1/64$ and a binary predictor has average error
+at most $\sigma/64$ under $P$, then
+\begin{equation}\label{rv:necessary}
+       \delta\log(64(1+J))\ \ge\ \sigma/65536 .
+\end{equation}
+\end{theorem}
+
+The reference law is used only to measure departure from a
+product. The error is relative to the less frequent label.
+In particular the conclusion gives information for rare labels
+without a factor depending on their log probability.
+
+\paragraph{An auxiliary mixture.}
+Let $\bar P$ be an equal mixture of $P$ and $Q$, giving label zero
+in the $Q$ component. Put $\theta=\bar P(B=1)=\sigma/2$.
+The density $m_S=d\bar P_S/dQ_S$ is at least $1/2$ on every
+atom. For $0\le t\le1$ use masks with probabilities $tp_i$,
+denoting expectation over them by $\mathbb E_t$. Define
+\[
+ F(t)=\mathbb E_t\mathbb E_{\bar P}
+        [\bar P(B=1\mid Y_S)^2],\qquad
+ D(t)=\mathbb E_t\int (m_S-1)^2\,dQ_S .
+\]
+These functions are polynomials, with
+$F(0)=\theta^2$, $D(0)=0$, $D(1)=\delta/4$.
+
+\begin{lemma}\label{lem:rvder}
+For $p_*\le1/64$ and $0\le t\le1$, $D',D''\ge0$, and
+\begin{equation}\label{rv:der}
+ 0\le F'(t)\le 2p_*\theta+
+     2\sqrt{2(\theta+D(t))D''(t)}+\tfrac12 D'(t).
+\end{equation}
+Also $F'(t)\le J\theta$.
+\end{lemma}
+\begin{proof}
+Fix a mask and an observed value, write $m=m_S$ at this value,
+and use only indices outside $S$. Pointwise in the observed
+value define, as functions on one or two further coordinates,
+\[
+ g_i=m_{S+i}-m,\quad
+ g_{ij}=m_{S+i+j}-m-g_i-g_j\quad(i\ne j),\quad
+ q_i=p_i/(1-tp_i).
+\]
+The single terms are centered under $Q_i$ and the pair terms
+are centered in each variable under the corresponding product
+law. Norms below are under these reference laws. Put
+\[
+ H_1=\sum_i q_i\|g_i\|_2^2,\qquad
+ H_2=\sum_{i\ne j}q_iq_j\|g_{ij}\|_2^2
+\]
+with ordered pairs. Differentiating the multilinear mask
+expectation in each inclusion probability gives
+\begin{equation}\label{rv:diff}
+ D'(t)=\mathbb E_t\int H_1\,dQ_S,\qquad
+ D''(t)=\mathbb E_t\int H_2\,dQ_S .
+\end{equation}
+Indeed the derivative uses the difference on adding a coordinate.
+The second derivative uses the double difference on adding two
+distinct coordinates. Orthogonality gives exactly the squares
+above. The denominators in $q_i$ cancel the probabilities of
+absence from the current mask.
+
+Use the conditional law of the label and remaining coordinates
+under $\bar P$ given $Y_S$, denoting expectation by $E$. Write
+\[
+ r=E B,\quad v=r(1-r),\quad h_i=E[B\mid Y_i]-r,\qquad
+ A=\sum_i q_i E h_i^2,\qquad H=\sum_i q_i h_i .
+\]
+By the same first difference formula for the squared posterior,
+$F'(t)=\mathbb E_t\int mA\,dQ_S$. Each unconditional gain from
+one coordinate is at most $\theta$, so $F'(t)\le J\theta$.
+Now $E[(B-r)H]=A$, giving $A^2\le v E H^2$.
+The diagonal terms in $E H^2$ sum to at most
+$p_*A/(1-tp_*)$. For the off-diagonal terms use $E h_i=0$
+and subtract the product of the two conditional marginals.
+The difference of densities relative to $Q_i Q_j$ is
+\[
+                 g_{ij}/m-g_i g_j/m^2 .
+\]
+Since $m_{S+i}\ge1/2$, $\sum_i q_i\|h_i\|_2^2\le 2m A$.
+Cauchy--Schwarz first on the coordinate spaces and then
+over the ordered pairs bounds the absolute off-diagonal sum by
+\[
+ \left(\frac{\sqrt{H_2}}m+\frac{H_1}{m^2}\right)
+          \sum_i q_i\|h_i\|_2^2
+             \le 2A(\sqrt{H_2}+H_1/m).
+\]
+It follows, including when $A=0$, that
+\[
+ m A\le m v\,\frac{p_*}{1-tp_*}
+              +2m v\sqrt{H_2}+2 v H_1 .
+\]
+Use $v\le1/4$ and $\mathbb E_t\int mv\,dQ_S\le\theta$.
+Also $(mv)^2\le (mr)^2\le2mr+2(m-1)^2$,
+since $0\le mr\le m$. Integrating proves \eqref{rv:der}
+since $p_*\le1/64$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rvtest}]
+Take $a=1/(64(1+J))$. We have
+\begin{equation}\label{rv:int}
+ \left(\int_0^{1-a}\sqrt{D''(t)}\,dt\right)^2
+ \le \log(1/a)\int_0^1(1-t)D''(t)\,dt
+ \le \log(1/a)D(1)
+\end{equation}
+by Cauchy--Schwarz and integration by parts. On the final
+interval use $F'\le J\theta$. Thus
+\begin{equation}\label{rv:upper}
+ F(1)\le\theta^2+(2p_*+1/64)\theta+
+  2\sqrt{2(\theta+D(1))D(1)\log(1/a)}+D(1)/2 .
+\end{equation}
+If \eqref{rv:necessary} fails, then $D(1)\le\sigma/262144$
+and the square-root term including its coefficient is less than
+$\sigma/128$. With $\theta=\sigma/2$ this gives $F(1)<\sigma/6$.
+
+Let $f$ be the predictor. Expectations below include the mask
+with its original probabilities. We have
+$\mathbb E_P f\le 65\sigma/64$ and
+$\mathbb E_P Bf\ge63\sigma/64$. Writing $u=\mathbb E_Q f$,
+Cauchy--Schwarz gives
+\[
+ u\le 65\sigma/64+\sqrt{\delta u}
+       \le 65\sigma/64+u/8+2\delta ,
+\]
+so $u\le5\sigma/4$. The posterior second moment therefore satisfies
+\[
+ F(1)\ge\frac{(\mathbb E_{\bar P} Bf)^2}{\mathbb E_{\bar P} f}
+   \ge \frac{(63\sigma/128)^2}{5\sigma/4}>\sigma/6 ,
+\]
+a contradiction.
+\end{proof}
+
+\paragraph{A refinement by degrees.}
+For the sole purpose of identifying the remaining loss, write
+$D(t)=\sum_{j\ge1}d_j t^j$. All $d_j$ are nonnegative. Indeed
+decompose the full reference density minus one into the
+orthogonal components obtained by applying, in each coordinate,
+either averaging or identity minus averaging. Each component
+survives precisely when all its nonconstant coordinates are
+retained, giving the claimed expansion. Put
+$w_h=\sum_{2^h\le j<2^{h+1},\,j\ge2}d_j$ for $h\ge1$.
+Then
+\begin{equation}\label{rv:bands}
+ \int_0^1\sqrt{D''(t)}\,dt\le4\sum_{h\ge1}\sqrt{w_h}.
+\end{equation}
+In fact the contribution of a band starting at $k=2^h$ to the
+integrand is at most $2k\sqrt{w_h}\,t^{(k-2)/2}$.
+Consequently, in the setting of Theorem~\ref{thm:rvtest},
+if $\delta=o(\sigma)$ then $\sum_h\sqrt{w_h}\gg\sqrt{\sigma}$.
+Otherwise the same contradiction follows along a subsequence
+by integrating \eqref{rv:der} directly. In particular a bounded
+number of occupied bands cannot suffice in this regime.
+
+
+\subsection{Application to the grid}
+
+\begin{lemma}\label{lem:rvmix}
+Lemma~\ref{lem:chmix} holds with $R_d=\log(e+\log\log d)$.
+\end{lemma}
+\begin{proof}
+Suppose the mixing ratio tends to zero on a subsequence. Repeat
+Section~\ref{sec:change} up to and including \eqref{ch:small}.
+That argument only needs $E_x=O(u/d)=o(s)$, $u/d=o(s)$
+and the given size and atom conditions. It gives a weighted
+site law $\nu$, a binary label of probability comparable to $s$
+(with complementary probability bounded away from zero), and
+prediction from the small-prime part of a harmonic modulus.
+If necessary interchange the labels so the smaller probability
+$\sigma$ under $\nu$ is at most $1/2$. We still have
+$\sigma\asymp s$.
+
+Take $y=d^8$ as in Section~\ref{sec:change}. Condition the
+small-prime part to have no prime factors at most 64 and to
+be squarefree. This event has probability bounded away from
+zero, since in the independent exponent approximation it has
+probability
+\[
+ \prod_{p\le64}(1-1/p)\prod_{64<p\le y}(1-1/p^2)
+\]
+over primes. The conditional exponent law differs by $o(1)$
+in total variation from independent inclusions of primes
+$64<p\le y$ with probabilities $1/(p+1)$.
+Thus for this exact independent mask, the best error using
+residues of the selected primes is $o_{\Pr}(s)$ by
+\eqref{ch:small} and the Chinese remainder theorem.
+The error for each mask is at most $\sigma$ by constant
+prediction, so the average error is $o(\sigma)$.
+Only probabilities of events are transferred using total
+variation here.
+
+Apply Theorem~\ref{thm:rvtest} to the coordinate vector of
+residue pairs of a site under $\nu$ at all these primes, using
+the uniform product reference law. The average chi-squared
+divergence must be estimated under the exact mask law. For
+$m$ the product of the selected primes it equals
+\[
+ \delta=\mathbb E\Delta(m)=
+ \sum_{\substack{l>1\ {\rm squarefree}\\
+              p\mid l\ \Rightarrow\ 64<p\le y}}
+ \lambda_l\sum_{\operatorname{den}(\theta)=l}
+                         |\widehat\nu(\theta)|^2 .
+\]
+Indeed each contributing denominator divides $m$ with
+probability exactly $\prod_{p\mid l}(p+1)^{-1}=\lambda_l$.
+All denominators are at most $y^y=n^{o(1)}$.
+By \eqref{ch:spec} for $l\le L^F$ and \eqref{ch:high}
+above that cutoff, with $F>4B+100$, we obtain
+\[
+ \delta\ll E_x+n^{-c_4}+L^{B+1-F}=o(s/R_d).
+\]
+But $J=\sum_{64<p\le y}1/(p+1)=O(\log\log d)$ by the
+Euler product bound of Section~\ref{sec:change}, so
+$\log(64(1+J))=O(R_d)$. This contradicts \eqref{rv:necessary}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reveal}]
+Use Lemma~\ref{lem:rvmix} in the final argument of
+Theorem~\ref{thm:change}. We spell out the uniformity step.
+There are fixed $K,c_*>0$ with $\mathcal M\ge c_*s$
+when $s\ge L^{-1/10}$, $\log(1/s)\le d$ and
+$s>K R_du/d$, by contradiction along sequences.
+For $s\le K R_du/d$ the costs in \eqref{px:raw} and
+$s\log(e/s)/d$ are $O(R_du/d)$ by $T=o(d)$,
+$u\ge e^{-\beta d}$ and monotonicity of $s\log(e/s)$.
+In the other case take $\beta$ small enough to ensure both
+size conditions. The square-root and potential errors are
+$o(s)$ since $R_d\to\infty$, and both entropy terms are
+paid for by the gain $c_*s$ on further reducing $\beta$.
+This gives \eqref{px:gain} with the new $R_d$ when
+$s\le C_1u$. Use \eqref{st:pair} otherwise.
+The final pair and level bounds of Theorem~\ref{thm:priced}
+now apply with $R_d$ in place of $T$.
+\end{proof}
+
+For a fixed interval above one it would suffice to remove
+the logarithm in \eqref{rv:necessary} for the grid observations.
+Indeed the same sequence argument would give a gain $c_*s$
+for $s>K u/d$, and the square-root cost in \eqref{px:raw}
+could then be absorbed by enlarging $K$. By \eqref{rv:bands}
+it would also suffice to bound $\sum_h\sqrt{w_h}$ by a fixed
+multiple of $\sqrt{\delta}$ for these observations.
+Neither bound is assumed here.

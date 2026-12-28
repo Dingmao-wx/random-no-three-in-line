@@ -1,0 +1,4 @@
+24 joint laws, including rare labels and zero rates, passed at 9 times each
+3 product laws and 3 parity constraints passed, including pure highest degree
+384 identical fair bits passed the prediction hypothesis and cost bound
+32 conditioned squarefree divisibility probabilities matched exactly
