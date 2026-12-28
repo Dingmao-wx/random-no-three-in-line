@@ -1,0 +1,4 @@
+29791 line triples with all signs of the potential correction
+160 histogram mixtures including partial bins
+360 potential shifts and 1080 scaled bounds on finite incidence systems
+Prior change on 76 legal triples in both sampling models

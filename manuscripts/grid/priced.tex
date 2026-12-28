@@ -1,0 +1,360 @@
+\section{A larger interval by pricing the exceptional families}\label{sec:priced}
+
+We improve the exponent in Theorem~\ref{thm:strata} by a factor
+tending to infinity, with the same type of exponentially small
+error. Use its hypotheses and notation and put
+\[
+ T=\sqrt d+\log\|g_D\|_\infty,\qquad D=D_k.
+\]
+By Lemma~\ref{lem:variation}, $T=o(d)$.
+
+\begin{theorem}\label{thm:priced}
+There are fixed $b,c>0$ such that in both sampling models
+\begin{equation}\label{px:moment}
+ 0\le\log\frac{\mathbb E Z_k^{1+t}}{\mu h^t}
+       \le tk e^{-bd}\qquad (0<t\le c/T).
+\end{equation}
+Under uniform planting,
+$\Pr_1(\log Z_k>\log h+k e^{-bd}+x)\le e^{-cx/T}$ for $x\ge0$.
+In particular every fixed multiple of $1/d$ is covered eventually
+with the same $b$. The interval still shrinks.
+\end{theorem}
+
+\begin{corollary}\label{cor:pxprior}
+Let $\pi$ be any prior on $\mathcal F_k$, $U_k$ the uniform prior
+and $R$ the observed set after planting $X$ with prior $\pi$,
+using the original conditional sampling law. Then
+\[
+ H_\pi(X\mid R)\le\mathbb E_\pi\log Z_k
+ \le\log h+k e^{-bd}+(T/c)\mathrm{KL}(\pi\Vert U_k).
+\]
+In particular, conditioning the uniform prior on any fraction
+at least $e^{-ku}$ of the solutions adds at most $kTu/c$ to
+this bound, with no regularity hypothesis on that subfamily.
+\end{corollary}
+\begin{proof}
+The posterior has support size at most $Z_k$. The divergence of
+the two joint laws equals that of the priors. Apply the entropy
+inequality to $(c/T)\log Z_k$ and use
+$\mathbb E_1 Z_k^t=\mathbb E Z_k^{1+t}/\mu$ under uniform planting.
+\end{proof}
+
+In Section~\ref{sec:strata} a family of relative size $e^{-ku}$
+could cost $O(kdu)$ in a pair bound. Here we pay only $O(kTu)$.
+The key is to count a single family with a prescribed histogram
+before counting pairs. The histogram can be reproduced, up to a
+small loss of mass, by a measure whose line loads have squared
+error of order $u/d$. The replacement measure can depend on the
+test. This avoids a simultaneous constraint on all of its marginals.
+
+\subsection{A price on every site}
+
+Use the retained lines, $w,V,\mathcal J,C_L$ and $C_D=H_D+3aD J_D$
+as in Section~\ref{sec:strata}. Choose a fixed $M>2J(U)+2$.
+Set
+\[
+ P_i'=\min(V_i,M),\quad l_i=C_D-3aD P_i',\quad
+ Z_l=N^{-1}\sum_i e^{l_i},\quad r_i=e^{l_i}/(NZ_l).
+\]
+There is a fixed $\kappa>0$ for which, with $\xi=e^{-\kappa d}$,
+\begin{equation}\label{px:ref}
+ |Z_l-1|+\|r-w\|_1+r\{V>M\}
+       +r\{l>\log\|g_D\|_\infty+1\}=O(\xi).
+\end{equation}
+
+Indeed $\min_i V_i\ge J_*-o(1)$. To see this use the uniform
+approximation by $V_{gU}$ in the proof of \eqref{lead:pot}.
+The smooth laws $gU$ converge weakly to $\mu_*$ by
+\eqref{scan:smooth} and \eqref{var:gap}. For smooth densities
+supported in the interior the angular formula $W=V$ of
+Section~\ref{sec:variation} holds at every site by polar integration.
+The lower semicontinuity argument following
+Proposition~\ref{var:pointwise} therefore applies to any sequence
+of minimizing sites. It follows that $\max l_i=o(d)$.
+For uniform $Y$ in the cell of a uniform site $i$, compare
+$e^{l_i}$ to $g_D(Y)$ by \eqref{var:euler}. Capping the continuous
+potential at $M$ costs at most $e^{C_D-3aDM}$ in density.
+Between the capped potentials the exponential has Lipschitz
+constant $O(D)e^{o(d)}$, since the continuous density has
+log supremum $o(d)$ and $M>J_D+1$ eventually. The mean absolute potential discrepancy is
+$L^{-1/2+o(1)}$ as in \eqref{st:euler}. The same estimate holds
+between $Nw_i$ and $g_D(Y)$. These comparisons prove \eqref{px:ref},
+including the last tail since there the density discrepancy is
+at least a fixed fraction of $e^{l_i}$.
+
+In what follows $\epsilon=e^{-\beta d}$ for sufficiently small
+fixed $\beta>0$. We may take $\xi+L^{-1/4}=o(\epsilon^{10})$.
+Further restrictions on $\beta$ only use fixed constants.
+The deletion prices in the one- and two-set arguments may be taken
+equal and sufficiently large, followed by $B,A$ as in
+Section~\ref{sec:leading}. Constants multiplying the number of
+deletions in the estimates before absorption are independent of
+that price.
+
+\subsection{Replacing a prescribed histogram}
+
+Use the bounded tests $f$ of the common-colour tangent in
+Section~\ref{sec:strata}, now with
+\[
+ f_i=3\mathbf1_{\{V_i\le M\}} C_L
+                  \sum_{\ell\ni i}(w_\ell^2-g_\ell^2),
+             \qquad 0\le g_\ell\le w_\ell.
+\]
+Use its finer net for predictions restricted to $\{V\le M\}$.
+Include the indicator of $\{V>M\}$ separately. For each test
+split $[0,3M]$ into intervals of length at most $\epsilon^2$,
+separating the indicator values. A class for one test consists
+of all solutions with the same counts in these intervals.
+For $\epsilon\le u\le\delta d$, with a sufficiently small
+fixed $\delta>0$, keep solutions whose class for each test has
+relative size at least $e^{-2ku}$. Also impose the
+Section~\ref{sec:strata} restrictions $\mathcal A(\min(u,1))$.
+Denote the nested families by $\mathcal D(u)$. The net has log size
+at most $kL^{-4}$ and a single test has at most
+$(k+1)^{O(\epsilon^{-2})}$ histograms. Thus
+\begin{equation}\label{px:tail}
+ |\mathcal F_k\setminus\mathcal D(u)|/|\mathcal F_k|
+                         \le 2e^{-ku}.
+\end{equation}
+
+\begin{lemma}\label{lem:px}
+Given $X\in\mathcal D(u)$ and one test $f$, there is a subprobability
+$x\le p_0$ on the grid with $p_0$ a probability such that
+\begin{align}
+ 1-|x|&=O(u/d),& \mathrm{KL}(p_0\Vert r)&=O(u),\label{px:kl}\\
+ E_x:= C_L\sum_\ell (x_\ell-w_\ell)^2(x_\ell+2w_\ell)
+   &=O(u/d),& x((V-M)_+)&=O(u/d).\label{px:energy}
+\end{align}
+For every $C\subseteq X$ there is $v\le x$ such that
+\begin{equation}\label{px:couple}
+ 0\le |C|/k-|v|=O(u/d),\qquad
+ k^{-1}\sum_{i\in C}f_i\ge v(f)-\epsilon^2.
+\end{equation}
+Moreover $k^{-1}|X\cap\{V>M\}|=O(u/d)$.
+\end{lemma}
+
+\begin{proof}
+Take the entire class for $f$ alone. In its downward closure
+maximize $\log W-K\log(N/k)+J_0dK$ as in \eqref{lead:price},
+with $j=k-K$. The count theorem and the class size give
+\[
+ \log W+j\log(N/k)-J_0dj
+ \ge k(\log(N/k)+1-\Psi(D))-3ku .
+\]
+In particular $K\ge k/2$ by the crude binomial bound for large
+$J_0$. In a uniform random ordering of a uniform set of the
+maximizing layer, let $p_0$ be the first-site law.
+In \eqref{lead:chain} keep the full first-site entropy, which is
+$\log N+\log Z_l-p_0(l)-\mathrm{KL}(p_0\Vert r)$.
+Use \eqref{lead:atom} and \eqref{lead:anchor} for just one colour.
+Let $x$ be $K/k$ times the average of the predictions at times
+$i-1$ with weights $i(K-1-i)/\binom K3$, setting the prediction
+to zero on the bad atom event and averaging also over prefixes.
+Then $x\le (K/k)p_0$ by exchangeability, with missing mass
+$O(L^{-30})$ relative to this last measure. Jensen's inequality
+for the cube gives
+\[
+ \sum_{i=0}^{K-2}(K-1-i)b_i\ge kaD\mathcal J(x)-o(k\epsilon).
+\]
+Here one can retain the factor $1-O(L^{-6}+1/K)$ on the right
+first. The entropy chain and the lower bound on $\log W$ make
+the left side $O(kd)$, so removing this factor costs $o(k\epsilon)$.
+The anchor errors are those in the proof of \eqref{lead:cost}.
+
+Now $\mathcal J(x)=3x(V)-2\mathcal J(w)+E_x$.
+Since $P_i'$ is bounded, $k x(P')=Kp_0(P')+O(kL^{-30})$.
+Combining the estimates, using $\mathcal J(w)=J_D+O(L^{-1/2+o(1)})$
+and $K\log(k/K)\le j$,
+gives
+\[
+ (J_0d-C_D)j+K\mathrm{KL}(p_0\Vert r)+
+ kaD\{E_x+3x((V-M)_+)\}\le 4ku .
+\]
+This proves \eqref{px:kl}--\eqref{px:energy}. Each layer member
+extends to a set of the prescribed histogram. Thus $x$ has at
+most the original mass of $X$ in each bin. In each bin take the
+lesser of the available mass and the mass of $C$, as a
+submeasure of $x$. This proves \eqref{px:couple}.
+
+For any set of $r$-mass $O(\xi)$, $p_0$ gives it mass $O(u/d)$
+by the entropy inequality with the indicator multiplied by
+$\kappa d/2$. Apply this to \eqref{px:ref} for the separate
+indicator histogram and use the mass loss bound.
+\end{proof}
+
+\subsection{Mixing when the smaller part is very small}
+
+Write $s=\min(\alpha,1-\alpha)$ with $\alpha=|C|/k$, and
+let $v,x$ be as in Lemma~\ref{lem:px}. Put $z=x-v$. We need
+a mixing estimate only when the entropy of choosing the smaller
+colour is large relative to the class loss.
+
+\begin{lemma}\label{lem:pxmix}
+Suppose $s\to0$, $s\ge\epsilon^2$, $u=o(s\log(1/s))$ and
+$u/d=o(s)$. Then for some fixed $c_0>0$,
+\[
+ \mathcal M=C_L\sum_\ell x_\ell v_\ell z_\ell\ge c_0s.
+\]
+\end{lemma}
+\begin{proof}
+Let $b$ denote the smaller part and $a'$ the other one, so
+$|b|=(1+o(1))s$, $|a'|=1-o(1)$. Truncate $b$ from above at
+$s^{-1/8}w$ and $a'$ at $2w$, coordinatewise, writing $b',a''$
+for the results. We claim
+\[
+ |b'|\sim s,\qquad
+ \sum_{w_i>0}(a''_i-w_i)^2/w_i=O(u+s).
+\]
+Indeed the $p_0$-mass where $p_0>s^{-1/8}r$ is
+$O(u/\log(1/s))=o(s)$ by summing the nonnegative terms
+$p_0\log(p_0/r)-p_0+r$ there. Replacing the cap by $s^{-1/8}w$
+costs $O(s^{-1/8}\xi)$. For the other claim the squared
+Hellinger distance from $p_0$ to $w$ is $O(u+\xi)$ by
+\eqref{px:kl} and \eqref{px:ref}. Removing mass $O(s+u/d)$
+costs at most this mass in squared Hellinger distance from $p_0$.
+Truncating toward $w$ can only reduce the distance to $w$,
+and the cap permits conversion to the displayed square.
+
+Use the moduli and notation in \eqref{gap:residues}.
+Normalize the totient sum by $\Lambda$.
+Each nonzero frequency of denominator $l$ has coefficient
+$\lambda_\theta\le 1/l+O(1/\Lambda)$.
+The Bessel estimate from Lemma~\ref{lem:mix} gives
+\[
+ \sum_{\theta\ne0}\lambda_\theta|\widehat b'(\theta)|^2
+ \ll s^2 (s^{-1/4})^3+
+ (s^{1/4}+\Lambda^{-1})s^{7/8}=O(s^{9/8}).
+\]
+Indeed there are $O(R^3)$ frequencies of denominator at most $R$,
+and $\sum (b'_i)^2/w_i\le s^{-1/8}|b'|$ on the support.
+The corresponding sum for $a''$ is $O(u+s)$ by the other square
+bound and the Fourier decay of $w$. By Cauchy--Schwarz the
+nonzero contribution to the cross sum is $o(s)$.
+The zero frequency contributes $(6/\pi^2+o(1))s$.
+The discarded short-height and diagonal terms in
+Lemma~\ref{lem:mix} remain negligible with the extra factor
+$2s^{-1/8}$. Hence $C_L\sum_\ell m_\ell v_\ell z_\ell\gg s$.
+Its square is at most $\mathcal M$ times
+$C_L\sum_\ell m_\ell^2\min(v_\ell,z_\ell)=O(s)$.
+\end{proof}
+
+\subsection{The common-colour charge}
+
+For $s\le C_1u$ with $C_1$ fixed, we prove for each common-colour
+test in the new net
+\begin{equation}\label{px:gain}
+ k^{-1}\sum_{i\in C} f_i+2J_g\ge
+ 2\alpha J_D+\frac{4s\log(e/s)}{aD}-O(Tu/d).
+\end{equation}
+The entropy term is zero at $s=0$. For larger $s$ we use \eqref{st:pair} directly. The following calculations
+are uniform over $X\in\mathcal D(u)$ and $C\subseteq X$.
+
+Apply Lemma~\ref{lem:px} with this test. If the mask is removed
+from $f$, the increase of $v(f)$ is $O(u/d)$ by \eqref{px:energy}
+and $x\{V>M\}=O(u/d)$. The tangent identity used in
+\eqref{st:gain} works also for $v$ not dominated by $w$, since
+its final remainder is nonnegative. Thus the left side in
+\eqref{px:gain} is at least
+\[
+        3v(V)-\mathcal J(v)-O(u/d).
+\]
+Write $V^x_i=C_L\sum_{\ell\ni i}x_\ell^2$.
+Take $b=v$ if $\alpha\le1/2$ and $b=z$ otherwise. We have
+\begin{equation}\label{px:shift}
+ b(|V^x-V|)\ll\sqrt{su/d}+u/d .
+\end{equation}
+Indeed $b(V)\le M|b|+O(u/d)$ and
+$C_L\sum b_\ell(x_\ell-w_\ell)^2\le E_x$.
+Expand $x_\ell^2-w_\ell^2$ and use Cauchy--Schwarz.
+When $\alpha\le1/2$, the identity
+$v(V^x)-\mathcal J(v)=C_L\sum v_\ell z_\ell(x_\ell+v_\ell)$
+therefore gives
+\[
+ 3v(V)-\mathcal J(v)\ge 2v(V)+\mathcal M
+                              -O(\sqrt{su/d}+u/d).
+\]
+When $\alpha>1/2$ use $v=x-z$ instead. The exact identity is
+\[
+ 3v(V)-\mathcal J(v)=2\mathcal J(w)-E_x-2z(V)
+  +z(V^x-V)+C_L\sum_\ell z_\ell v_\ell(x_\ell+v_\ell).
+\]
+Here the last sum comes from
+$2x^2z-3xz^2+z^3=z(x-z)(2x-z)$.
+Thus the same lower bound holds with $2v(V)$ replaced by
+$2\mathcal J(w)-2z(V)$.
+
+For the first case, \eqref{px:ref} and \eqref{px:kl} show that
+$v(V)\ge\alpha J_D-O((sT+u)/d)$ by the formula for $l_i$.
+For the second case we claim
+\[
+ z(V)\le (1-\alpha)J_D+O((s\log(e/s)+sT+u)/d).
+\]
+Indeed $z$ has mass at most $s+O(u/d)$, and
+$V_i-J_D\le (H_D-l_i)/(3aD)+(V_i-M)_+$.
+Here $H_D\le\log\|g_D\|_\infty$,
+so its contribution is $O((sT+u)/d)$.
+For the negative log term,
+$\sum r_i e^{(-l_i)_+}\le1+1/Z_l$. With $p_0$ from the lemma,
+the entropy inequality applied to $(( -l_i)_+-y)_+/2$
+gives $p_0((( -l)_+-y)_+)=O(u+e^{-y})$. Taking
+$y=\log(1/(s+u/d))$ when $s+u/d<1$ gives
+$z((-l)_+)=O(s\log(e/s)+u)$, since $u\ge\epsilon$.
+If $s+u/d\ge1$ take $y=0$.
+Consequently in both cases the common charge is at least
+\begin{equation}\label{px:raw}
+ 2\alpha J_D+\mathcal M
+ -O\left(\sqrt{su/d}+\frac{u+sT+s\log(e/s)}d\right).
+\end{equation}
+
+For $s\le C_1u$ the first three costs are $O(Tu/d)$.
+If $s\log(e/s)\le Tu$ this proves \eqref{px:gain}.
+Otherwise $\log(e/s)>T/C_1$.
+Then $s>\epsilon^2$ since $s\log(e/s)>T\epsilon$, and $u=o(s\log(1/s))$. Also $u/d=o(s)$ since
+$\log(e/s)=O(d)$ and $T\to\infty$. Lemma~\ref{lem:pxmix}
+applies. Choosing $\beta$ sufficiently small, the gain $c_0s$
+pays both the remaining cost and the displayed entropy term in
+\eqref{px:gain}. The constant $c_0$ comes from the zero frequency
+and the uniform sum of $m_\ell^2$ through a point, independently
+of $\beta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:priced}]
+For the ordered pairs in $\mathcal D(u)$ at overlap $\alpha k$
+we claim
+\[
+ \log(W_u'(z)p^{2k-z})\le (2-\alpha)F_p(k)+O(kTu),
+                       \qquad z=\alpha k.
+\]
+When $s>C_1u$, take $C_1>C_1'/c_1$ where $C_1'$ is the
+error constant of \eqref{st:pair}. For the other overlaps repeat
+the prediction step of Proposition~\ref{prop:strata} with the
+new mask and \eqref{px:gain}. More explicitly, deleting $j$ sites
+costs at most $3Mj/k$ in that inequality. The remaining-subset
+and net errors are $O(L^{-1/4})$ as before. On good sites
+$l_i+3aD V_i=C_D$ exactly. The loss on bad sites is $O(ku)$
+by the last assertion of Lemma~\ref{lem:px} applied to both
+extensions, since $|l_i|=O(d)$. Normalizing the cross entropy
+costs $O(k\xi)$. Hence \eqref{st:cubic} and the summation of
+\eqref{lead:anchor} give the same cancellation as in
+Section~\ref{sec:strata}, with gain $4ks\log(e/s)$ and error
+$O(kTu+dj)$. The gain absorbs the factorial cost
+$3ks\log(e/s)$, and the deletion price absorbs the $j$ term.
+The crude layer argument for $K<k/2$ is unchanged.
+
+Partition into successive differences as in
+Theorem~\ref{thm:strata}, doubling from $\epsilon$ up to
+$\delta d$, and add a final level $2\delta d$ for all remaining
+solutions. At that level the crude second moment bound
+$\mathbb E Z_k^2\le\mu h\exp(O(kd))$ suffices. Indeed the number
+of coloured unions at each size $K$ is at most $\binom NK3^K$,
+and $\log\mu=O(kd)$ in absolute value.
+Thus at every level we have $\mathbb E(Z'_i)^2\le
+\mu h\exp(CkTu_i)$, while beyond the first
+$\mu_i/\mu\le2e^{-ku_i/2}$ by \eqref{px:tail}.
+At $t_0=c/T$ with $Cc<1/8$ and $t_0\le1/4$ the normalized
+$(1+t_0)$-moment of each such part is at most $2e^{-ku_i/4}$.
+The first part costs $\exp(O(k\epsilon))$.
+Minkowski over $O(1+d)$ parts followed by interpolation with
+the exact mean gives an upper log ratio $O(tTk\epsilon)$.
+Take $0<b<\beta$ and use size bias as in
+Theorem~\ref{thm:strata}.
+\end{proof}
