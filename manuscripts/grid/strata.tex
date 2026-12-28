@@ -1,0 +1,288 @@
+\section{Moments above one for the full family}\label{sec:strata}
+
+A small exceptional family in Proposition~\ref{prop:gap} may still
+dominate a high moment. We keep every solution, at the cost of
+restricting the order. The scale of the error here is coarser than
+in Section~\ref{sec:critical}.
+
+\begin{theorem}\label{thm:strata}
+Suppose $d\to\infty$, $d\le C_0\log L$ and $k/m$ stays in a fixed
+compact subinterval of $(0,\infty)$. In either sampling model write
+$\mu=\mathbb E Z_k$, $h=\max(1,\mu)$. There are constants $b,c>0$
+such that for the full count, uniformly for $0<t\le c/d$,
+\begin{equation}\label{st:moment}
+ 0\le \log\frac{\mathbb E Z_k^{1+t}}{\mu h^t}
+                         \le t k e^{-bd}.
+\end{equation}
+In particular, under the uniform planting of Section~\ref{sec:critical},
+for every $x\ge0$,
+\[
+ \Pr_1(\log Z_k>\log h+k e^{-bd}+x)\le \exp(-cx/d).
+\]
+\end{theorem}
+
+The proof has two ingredients. We charge a squared error in the
+one-point law when choosing the family to be counted. We then keep
+the quadratic remainder in a tangent bound for the common colour.
+It absorbs that part of the error in the charge which would otherwise
+be too large near complete overlap.
+
+\subsection{Tests with a cost depending on the second moment}
+
+Use $w,V,C_L,\mathcal J,J_D,H_D$ of Sections~\ref{sec:leading}
+and~\ref{sec:gap}. Write $w(f)=\sum_i w_i f_i$ and
+$X(f)=k^{-1}\sum_{i\in X} f_i$. In this section $\varepsilon=e^{-b_0d}$
+with a sufficiently small fixed $b_0>0$. It may be increased by
+reducing $b_0$ finitely many times. Constants in $O(\cdot)$ are
+uniform in the overlap and in the level $u$ below.
+
+For any list of at most $\exp(kL^{-4})$ tests of bounded supremum
+norm, and fixed $\eta>0$, let $\mathcal A(u)$ consist of solutions
+satisfying, for every listed $f$,
+\begin{equation}\label{st:tests}
+ |X(f)-w(f)|\le\eta w(f^2)+C_\eta u.
+\end{equation}
+With a suitable $C_\eta$ we have for $\varepsilon\le u\le 1$
+\begin{equation}\label{st:tail}
+ \Pr_{\mathcal F_k}(X\notin\mathcal A(u))\le e^{-ku},
+ \qquad \mathcal A(1)=\mathcal F_k
+\end{equation}
+under the uniform law.
+
+Indeed, for any law of entropy loss $kE$ relative to the uniform
+law on $\mathcal F_k$, its one-point law $p_0$ satisfies
+\begin{equation}\label{st:hell}
+ \sum_i(\sqrt{p_0(i)}-\sqrt{w_i})^2
+                \le C E+L^{-1/2+o(1)} .
+\end{equation}
+For $E\le1$ use the proof of Lemma~\ref{lem:mesh} with auxiliary
+parameter $\min(d,\frac12\log L)$, leaving $k,D$ unchanged.
+There the two nonnegative divergences after smoothing sum to
+at most $E+L^{-1+o(1)}$. The first dominates the squared
+Hellinger distance between $p_0$ and $K^*m'$ by the joint
+chain rule and projection, and the second dominates that between
+$\sigma$ and $\mu_D$. Apply the triangle inequality, contraction by
+$K^*$ and the bound of squared Hellinger distance by twice total
+variation to the other replacements in that proof. The normalized
+mesh profile differs from $w$ in $\ell^1$ by $L^{-1/2+o(1)}$
+as in the proof of \eqref{gap:exception}. Equivalently, apply the
+mesh bound to the scan law in \eqref{pr:scan}, whose one-point law
+is dominated by $(1+O(L^{-3}))w$. For $E>1$ the bound is immediate.
+Expanding $p_0$ about $\sqrt w$ in square roots and applying
+Cauchy--Schwarz gives
+\[
+ |p_0(f)-w(f)|\le\eta w(f^2)+O_\eta(E+L^{-1/2+o(1)}).
+\]
+Conditioning on one sign of a violation therefore costs at least
+$3ku$ in entropy for large enough $C_\eta$. A union bound proves
+\eqref{st:tail}, enlarging $C_\eta$ for the endpoint.
+
+\paragraph{A bounded potential on the sites used in the charge.}
+Set $C_D=H_D+3aD J_D$ and
+$l_i=\log\max(Nw_i,e^{-\lambda d})$ with a small fixed
+$\lambda>0$ satisfying $\lambda C_0<1/8$. Except on a set $B_0$
+of $w$-mass $O(\varepsilon)$ we have
+\begin{equation}\label{st:euler}
+ |l_i+3aD V_i-C_D|\le\varepsilon,\qquad V_i\le C .
+\end{equation}
+Here and below $C$ denotes a fixed sufficiently large constant.
+To check this, let $Y$ be uniform on the square and $i$ its grid
+cell. By \eqref{scan:grid}, the Lipschitz estimate for $g$ and
+the comparison in \eqref{lead:pot},
+\[
+ \mathbb E\big[|Nw_i-g_D(Y)|+|V_i-V_{\mu_D}(Y)|\big]
+                         \le L^{-1/2+o(1)}.
+\]
+Clipping the log at $-\lambda d$ costs a Lipschitz factor
+$e^{\lambda d}$. Weighting the comparison by $Nw_i$ costs
+$L^{o(1)}$. The region $g_D(Y)<e^{-\lambda d}$ has weighted
+mass at most $e^{-\lambda d}+L^{-1/2+o(1)}$. Now use
+\eqref{var:euler}, Markov's inequality and $D\asymp d$.
+Include $\mathbf1_{B_0}$ in \eqref{st:tests}, so
+$X(B_0)=O_\eta(u)$ for $X\in\mathcal A(u)$.
+Also $\sum_i e^{l_i}\le N(1+e^{-\lambda d})$ and
+$\max_i|l_i|=O(d)$.
+
+\subsection{A bound uniform over the levels}
+
+\begin{proposition}\label{prop:strata}
+There is a choice of the list in \eqref{st:tests} and fixed
+$\eta>0$ for which the ordered pair counts $W_u(z)$ in
+$\mathcal A(u)$ satisfy, whenever positive,
+\begin{equation}\label{st:pair}
+ \log(W_u(z)p^{2k-z})
+ \le (2-\alpha)F_p(k)-c_1kds+C_1kdu,
+ \quad \alpha=z/k,\quad s=\min(\alpha,1-\alpha)
+\end{equation}
+for $\varepsilon\le u\le1$ and constants $c_1,C_1>0$.
+\end{proposition}
+
+\begin{proof}
+Use the maximizing layer \eqref{lead:price}, writing $j$ for the
+number of deleted sites, $K=(2-\alpha)k-j$ and $\rho=k/K$ when
+$K\ge k/2$. We will use $J_0$ large and $A,B$ as in that proof.
+The constants multiplying $j$ below are independent of $J_0$.
+Take any surviving configuration and extend it to a pair $X,Y$
+in $\mathcal A(u)$. Let $C'$ be its surviving common set.
+
+\paragraph{The tangent for the common colour.}
+For each line take any $0\le g_\ell\le w_\ell$. Write
+\[
+ T_i=3C_L\sum_{\ell\ni i}(w_\ell^2-g_\ell^2),\qquad
+ f_i=T_i\mathbf1_{\{i\notin B_0\}},\qquad
+ J_g=C_L\sum_\ell g_\ell^3 .
+\]
+In particular $0\le f\le 3C$. Choose $y$ a lower $\alpha$-quantile
+of $f$ under $w$, taking its minimum or maximum at the endpoints.
+Include in the list the test
+\[
+ R=(y-f)_+\quad(\alpha\le1/2),\qquad
+ R=(y-f)_+-y\quad(\alpha>1/2).
+\]
+Only the finite choices of $g$ described below are needed.
+Let $v\le w$ have mass $\alpha$ and minimize $\sum v_i f_i$,
+filling the lowest values first. Then
+\[
+ k^{-1}\sum_{i\in C'} f_i
+ \ge\alpha y-X((y-f)_+)-3Cj/k
+ \ge\sum_i v_i f_i-\eta w(R^2)-C_\eta u-3Cj/k .
+\]
+The constant shift in $R$ cancels. Define
+\[
+ Q_g=C_L\sum_\ell(v_\ell-g_\ell)^2(v_\ell+2g_\ell).
+\]
+We have $w(R^2)\le C_3(s+Q_g+\varepsilon)$ for a fixed constant $C_3$.
+Indeed for $\alpha\le1/2$ the positive part is supported on
+$w$-mass at most $\alpha$. Otherwise $|R|\le f$, and
+Cauchy--Schwarz at each good site using $V_i\le C$ gives
+\[
+ w(f^2)\le 36C C_L\sum_\ell w_\ell(w_\ell-g_\ell)^2 .
+\]
+For $0\le v,g\le w$, $w(w-g)^2\le
+6w^2(w-v)+2(v+2g)(v-g)^2$ by separating $w=v+(w-v)$
+in the coefficient of $(v-g)^2$. The sum of the first type of
+term, including $C_L$, is $(w-v)(V)=O(s+\varepsilon)$
+by \eqref{gap:tails}. The extra $O(\varepsilon)$ is absorbed by $u$.
+
+The tangent identity is exact:
+\[
+ \sum_i v_i T_i+2J_g=3\sum_i v_iV_i-\mathcal J(v)+Q_g .
+\]
+By \eqref{gap:mix} and \eqref{gap:tails}, the right side is
+at least $2\alpha J_D+c_*s/2+Q_g-O(\varepsilon)$.
+For $\alpha\le1/2$ use the lower tail on $v$, otherwise subtract
+the upper tail on $w-v$ from $\mathcal J(w)$, with a fixed
+tolerance below $c_*/8$. Replacing $T$ by $f$ on the left loses
+$O(\varepsilon)$ by the upper tail and $w(B_0)=O(\varepsilon)$.
+Choosing $\eta$ small now gives
+\begin{equation}\label{st:gain}
+ k^{-1}\sum_{i\in C'} f_i+2J_g
+ \ge 2\alpha J_D+c_*s/4-O(u)-3Cj/k .
+\end{equation}
+
+\paragraph{From configurations to predictions.}
+At a step of \eqref{lead:anchor} with $K-i+1\ge kL^{-2}$,
+restrict the prediction to sites outside $B_0$ and divide by
+$\rho$. Denote its line masses on the two groups and the common
+colour by $x_\ell,y_\ell,c_\ell$ in these new units. Put
+$h_\ell=\min(c_\ell,w_\ell)$. On the good atom event of
+\eqref{lead:atom}, use the net in the proof of \eqref{gap:common}
+for the restricted common vector, obtaining
+$C_L\sum m_\ell(g_\ell-h_\ell)^2=O(L^{-2B-40})$.
+Include all resulting net choices, for all $K,z$, in the list.
+Their log number is at most $kL^{-4}$ by the rank estimate in
+Section~\ref{sec:leading}. Replacing $g$ by $h$ in the linear
+test against this prediction and in $J_g$ costs $O(L^{-8})$.
+Since $c_\ell$ may exceed $w_\ell$, we obtain the stated
+finer squared error by replacing the projection
+threshold in Section~\ref{sec:leading} by $L^{-3B-40}$.
+Its rank is $O(nL^{6B+78-A})$, still sufficient. Now use
+$c_\ell=O(L^B m_\ell)$, $w_\ell=L^{o(1)}O(m_\ell)$,
+$C_L\sum m_\ell^3=O(1)$ and Cauchy--Schwarz.
+
+Apply the remaining-subset argument following \eqref{lead:minus}
+to $f$ on the common colour. In expected maximum over this net,
+the prediction divided by $\rho$ applied to $f$ differs from the
+conditional mean of the first term in \eqref{st:gain} by
+$O(L^{-1/4})$. Thus \eqref{st:gain} holds in expectation on the
+good atom event with that term replaced by the predicted integral
+and $g$ by $h$, at additional cost $O(L^{-1/4}+L^{-30})$,
+including the event probability in the constant terms.
+
+For scalar $x,y\ge c\ge0$, $w\ge0$, $h=\min(c,w)$,
+\begin{equation}\label{st:cubic}
+ x^3+y^3-c^3
+ \ge 3w^2(x+y-c)-4w^3+3(w^2-h^2)c+2h^3 .
+\end{equation}
+For $c\le w$ this is the tangent inequality twice. Otherwise
+subtract the tangent from each positive cube and use that
+$(x-w)^2(x+2w)$ increases for $x\ge w$, paying the remainder
+at $c$ once. Restricting to good sites can only decrease the
+original cubic, by its expansion in the three separate colours.
+
+
+\paragraph{Cancellation of the spatial term.}
+Let $U'$ denote the surviving union and write
+$V'_i=V_i\mathbf1_{\{i\notin B_0\}}$. The expectation of
+$C_L\sum w_\ell^2(x_\ell+y_\ell-c_\ell)$ is
+$k^{-1}\mathbb E\sum_{i\in U'} V'_i$ by exchangeability,
+up to $O(L^{-30})$ on restricting to good atoms. Combining
+\eqref{st:cubic} with the preceding prediction estimate and summing
+\eqref{lead:anchor} as in \eqref{gap:charge} gives
+\begin{align*}
+ \sum_i(K-1-i)b_i\ \ge\ &
+ 3aD\mathbb E\sum_{i\in U'} V'_i\\
+ &+kaD\big[-4J_D+2\alpha J_D+c_*s/4-O(u)-O(j/k)\big].
+\end{align*}
+Here $\rho^3\binom K3/C_L=kaD(1+O(1/K))$,
+the omitted last steps cost $O(kdL^{-2})$ in the bounded
+lower estimate and the other errors are absorbed by $kdu$.
+In \eqref{lead:chain} use the present $l$, replacing the
+normalization error by $O(ke^{-\lambda d}+\log N)$.
+The sum of the spatial cost and the first term above is at least
+$K C_D-O(kdu)$ by \eqref{st:euler}, since at most $O(ku)$ sites
+of $U'$ are bad. The identity
+\[
+ (2-\alpha)C_D+(-4+2\alpha)aD J_D=(2-\alpha)\Psi(D)
+\]
+therefore leaves the desired one-point cost and a positive
+overlap charge. As in Proposition~\ref{prop:gap} the extra
+factorial terms cost at most $3ks\log(e/s)$, which is absorbed
+by half the charge and $O(kdu)$ on reducing $b_0$.
+Choose $J_0$ large to absorb $O(dj)$ in \eqref{lead:price}.
+If $K<k/2$, $j\ge k/2$ and the crude layer bound
+$\binom NK3^K$ suffices by increasing $J_0$, since
+$|F_p(k)|=O(kd)$ even when negative. This proves \eqref{st:pair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strata}]
+Use levels $u_0=\varepsilon$, $u_{i+1}=\min(2u_i,1)$ up to
+one. Partition the solutions into $\mathcal A(u_0)$ and successive
+differences, with sampled counts $Z_i'$ and means $\mu_i$.
+For $i>0$, $\mu_i\le\mu e^{-ku_i/2}$ by \eqref{st:tail}.
+In both models
+\[
+ \log\mu=F_p(k)+O(kL^{-1+o(1)}+k^2/P)=F_p(k)+O(k\varepsilon)
+\]
+by Theorem~\ref{thm:count}. A prescribed union is sampled with
+probability at most $p^{2k-z}$. Sum \eqref{st:pair} over $z$,
+using $(2-\alpha)F\le F+F_+$ for either sign of $F=F_p(k)$.
+For some $C_2>0$ this gives
+\[
+ \mathbb E (Z_i')^2\le\mu h\exp(C_2 kdu_i).
+\]
+At $t_0=c/d$ with $c$ sufficiently small, interpolation gives
+\[
+ \frac{\mathbb E(Z_i')^{1+t_0}}{\mu h^{t_0}}
+ \le(\mu_i/\mu)^{1-t_0}\exp(C_2 cku_i)
+ \le\begin{cases}
+ \exp(C_2 ck\varepsilon)&i=0,\\
+ \exp(-ku_i/4)&i>0 .
+ \end{cases}
+\]
+Minkowski's inequality over $O(1+d)$ levels yields a log ratio
+$O(k\varepsilon)$ for $Z_k$ at $t_0$. Interpolate with the exact
+mean for $0<t<t_0$ and reduce $b$ below $b_0$ to absorb $O(d)$.
+The lower bound follows from integrality and Jensen. The planting
+claim follows by size bias and Markov's inequality at $t_0$.
+\end{proof}
