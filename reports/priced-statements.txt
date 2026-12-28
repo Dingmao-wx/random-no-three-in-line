@@ -1,0 +1,36 @@
+PricedFamilies.tangent (x w : ℝ) : x ^ 3 = 3 * x * w ^ 2 - 2 * w ^ 3 + PricedFamilies.residual x w
+PricedFamilies.lost_bins.{u_1} {ι : Type u_1} [Fintype ι] (full kept picked : ι → ℝ)
+  (cap : ∀ (i : ι), picked i ≤ full i) (sub : ∀ (i : ι), kept i ≤ full i) :
+  ∑ i, picked i - ∑ i, min (picked i) (kept i) ≤ ∑ i, full i - ∑ i, kept i
+PricedFamilies.bin_value.{u_1} {ι : Type u_1} [Fintype ι] (picked kept f g : ι → ℝ) (width : ℝ)
+  (unit : ∑ i, picked i ≤ 1) (hw : 0 ≤ width) (hp : ∀ (i : ι), 0 ≤ picked i) (hk : ∀ (i : ι), 0 ≤ kept i)
+  (hf : ∀ (i : ι), 0 ≤ f i) (bins : ∀ (i : ι), g i ≤ f i + width) :
+  ∑ i, min (picked i) (kept i) * g i ≤ ∑ i, picked i * f i + width
+PricedFamilies.price_cancel (k j H J a D r E e : ℝ) :
+  (k - j) * (H + 3 * a * D * J) + k * a * D * (-2 * J + E + 3 * e) + r * j =
+    k * (H + a * D * J) + (r - (H + 3 * a * D * J)) * j + k * a * D * (E + 3 * e)
+PricedFamilies.common_small (v z w : ℝ) :
+  3 * v * w ^ 2 - v ^ 3 = 2 * v * w ^ 2 - v * ((v + z) ^ 2 - w ^ 2) + v * z * (v + z + v)
+PricedFamilies.common_large (v z w : ℝ) :
+  3 * v * w ^ 2 - v ^ 3 =
+    2 * w ^ 3 - PricedFamilies.residual (v + z) w - 2 * z * w ^ 2 + z * ((v + z) ^ 2 - w ^ 2) + z * v * (v + z + v)
+PricedFamilies.mix_gain {v z : ℝ} (hz : 0 ≤ z) : (v + z) * v * z ≤ z * v * (v + z + v)
+PricedFamilies.small_bound {v z : ℝ} (hv : 0 ≤ v) (hz : 0 ≤ z) (w : ℝ) :
+  2 * v * w ^ 2 + (v + z) * v * z - v * |(v + z) ^ 2 - w ^ 2| ≤ 3 * v * w ^ 2 - v ^ 3
+PricedFamilies.large_bound {v z : ℝ} (hz : 0 ≤ z) (w : ℝ) :
+  2 * w ^ 3 - 2 * z * w ^ 2 + (v + z) * v * z - PricedFamilies.residual (v + z) w - z * |(v + z) ^ 2 - w ^ 2| ≤
+    3 * v * w ^ 2 - v ^ 3
+PricedFamilies.error_charge {b x w : ℝ} (hb : b ≤ x) (hw : 0 ≤ w) : b * (x - w) ^ 2 ≤ PricedFamilies.residual x w
+PricedFamilies.shift_point {b x w r : ℝ} (hb : 0 ≤ b) (hw : 0 ≤ w) (hr : 0 < r) :
+  r * b * |x ^ 2 - w ^ 2| ≤ r ^ 2 * (b * w ^ 2) + (1 + r) * (b * (x - w) ^ 2)
+PricedFamilies.shift.{u_1} {ι : Type u_1} [Fintype ι] (b x w : ι → ℝ) {r : ℝ} (hr : 0 < r) (hb : ∀ (i : ι), 0 ≤ b i)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hbx : ∀ (i : ι), b i ≤ x i) :
+  r * ∑ i, b i * |x i ^ 2 - w i ^ 2| ≤ r ^ 2 * ∑ i, b i * w i ^ 2 + (1 + r) * ∑ i, PricedFamilies.residual (x i) (w i)
+PricedFamilies.shift_scale {T d A B C h u err : ℝ} (ht : 1 ≤ T) (hd : 0 < d) (hs : d ≤ T ^ 2) (hu : 0 ≤ u) (ha : 0 ≤ A)
+  (hb : 0 ≤ B) (size : C ≤ A * u) (cost : h ≤ B * u / d) (prev : 1 / T * err ≤ (1 / T) ^ 2 * C + (1 + 1 / T) * h) :
+  d * err ≤ (A + 2 * B) * T * u
+PricedFamilies.paid_split {s u T M a C : ℝ} (h : 0 < a) (small : s ≤ T * u ∨ (4 + C) * s ≤ a * M) (hC : 0 ≤ C)
+  (hm : 0 ≤ M) : 4 * s + C * s ≤ a * M + (4 + C) * max (T * u) 0
+PricedFamilies.rare {C c T u : ℝ} (ht : 0 < T) (hu : 0 ≤ u) (hc : c / T ≤ 1 / 4) (hC : C * c ≤ 1 / 8) :
+  (1 - c / T) * (-u / 2) + c / T * (C * T * u) ≤ -u / 4
+PricedFamilies.old_window {T d c A : ℝ} (ht : 0 < T) (hd : 0 < d) (h : A * T ≤ c * d) : A / d ≤ c / T

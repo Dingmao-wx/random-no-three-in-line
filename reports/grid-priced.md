@@ -23,3 +23,14 @@ For arbitrary priors, Corollary 23.2 controls expected log list size, hence cond
 The [packing paper](witness-moments.md) can use this new input in its Theorem 10.1. Under independent sampling M_(1+t) ≤ E Z^(1+t). For a uniform sample the extra cost in log units divided by t is O(k²/(pn²)) = O(k√d exp(−d)), which is absorbed by decreasing b. Assignment gives the corresponding upper bound for P_(1+t). Jensen and the packing mass bound give the same normalized lower bound of one. This application uses no reverse implication from the packing back to the raw moment.
 
 Run `python -B manuscripts/grid/check_priced.py`. The checks include both exact line identities with positive, zero and negative corrections, histogram mixtures, finite incidence systems and an asymmetric prior on all 76 legal triples on a 3 by 3 grid. In the prior test, the square root of each count is rounded up to multiples of 10⁻⁶ and all remaining comparisons use integer powers of rationals. This checks the rounded finite entropy bound. It does not prove the asymptotic theorem.
+
+## Lean verification
+
+[PricedFamilies.lean](../lean/PricedFamilies.lean) · [16 statements](priced-statements.txt) · [Axioms](priced-axioms.txt)
+
+* `lost_bins` and `bin_value` handle the mass and test cost in the binwise minimum. `tangent` and `price_cancel` verify the cubic and price identities used in the single-class estimate.
+* `common_small`, `common_large`, `mix_gain`, `small_bound` and `large_bound` handle both branches of the overlap argument.
+* `error_charge`, `shift_point`, `shift` and `shift_scale` give an alternative proof of the required potential error by Young's inequality with scale 1/T. The latter assumes the small-colour and residual budgets and T ≥ 1, d ≤ T².
+* `paid_split`, `rare` and `old_window` handle the scalar absorption, interpolation exponent and order comparison. The entropy chain, Fourier estimates, asymptotic passages and the complete theorem remain paper proofs.
+
+From `lean/` run `lake build PricedFamilies`, then `lake env lean --trust=0 CheckPricedFamilies.lean` and `lake env lean --trust=0 PrintPricedFamilies.lean`. The recorded checks use two separate output directories with Lean 4.19.0 and cached Mathlib.

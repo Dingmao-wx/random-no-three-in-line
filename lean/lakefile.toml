@@ -747,3 +747,6 @@ name = "SamplingLaw"
 
 [[lean_lib]]
 name = "OrderRange"
+
+[[lean_lib]]
+name = "PricedFamilies"
