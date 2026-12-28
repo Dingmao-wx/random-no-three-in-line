@@ -1,0 +1,13 @@
+500 exact deletion checks for norm plus absolute mass.
+k=3 W=8100000 side=1 coarse bound -0.036969 inconclusive
+k= 3 W=     8100000 residual/tau= 7.71606e-7 factor margins 0.03517 0.03517
+k= 3 W=    81000000 residual/tau= 7.71605e-8 factor margins 0.035183 0.035183
+k= 5 W=    62500000 residual/tau=    1.56e-7 factor margins 0.0033687 0.0033687
+k= 5 W=   625000000 residual/tau=    1.56e-8 factor margins 0.0033688 0.0033688
+k= 9 W=   656100000 residual/tau= 2.55296e-8 factor margins 4.3631e-5 4.3631e-5
+k= 9 W=  6561000000 residual/tau= 2.55296e-9 factor margins 4.3632e-5 4.3632e-5
+k=14 W=  3841600000 residual/tau= 6.63786e-9 factor margins 2.3062e-7 2.3062e-7
+k=14 W= 38416000000 residual/tau=6.63786e-10 factor margins 2.3062e-7 2.3062e-7
+k=4096 k^3/W=4 k^2/W=0.000976562 log10(tail/margin)=-1619.847
+k=16384 k^3/W=8 k^2/W=0.000488281 log10(tail/margin)=-12994.57
+k=65536 k^3/W=16 k^2/W=0.000244141 log10(tail/margin)=-78364.34

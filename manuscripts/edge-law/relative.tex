@@ -10,11 +10,11 @@ of the factorisation after an almost optimal perturbation.
 Let $\mu,\nu$ be probability laws with densities satisfying
 \eqref{densitybounds}, and use their product as reference law.
 Define $C_k$ by \eqref{mixconstant} for their two coordinates.
-Suppose $k\to\infty$, $k^3/W\to0$ and $R=12k\log(W/k)$.
+Suppose $k\to\infty$, $k^2/W\to0$ and $R=12k\log(W/k)$.
 For $P$ proportional to $e^{xy/W}$ times the reference law
 on $(0,R)^2$,
 \[
- \mathcal D_k(P)=\frac{C_k}{W^k}\left(1+O(k^3/W)\right).
+ \mathcal D_k(P)=\frac{C_k}{W^k}\left(1+O\big((k^2+k\log W)/W\big)\right).
 \]
 The constants are uniform for fixed density bounds.
 \end{proposition}
@@ -23,8 +23,8 @@ The constants are uniform for fixed density bounds.
 
 Use $e_i(x)=(-1)^i L_i(2x)$,
 $\tau_i=i!/(4W)^i$, $g_i=\sqrt{\tau_i}e_i$, $\tau=\tau_k$,
-$\rho=\sqrt{k^3/W}$ and $s=\sqrt{k\tau}$. Let $g$ be the
-column of $g_i$ for $0\le i<k$. All function norms and integrals
+$\rho=\sqrt{k^2/W}$ and $s=\sqrt{k\tau}$. Put $a=k/2$, and let
+$b$ be the column of $b_i(x)=(x-a)^i/\sqrt{i!W^i}$ for $0\le i<k$. All function norms and integrals
 below use the respective reference laws. Vector $L^1$ norms
 sum the coordinate norms. For a matrix write $|M|_\Sigma$
 for the sum of absolute entries. When bounding its action on
@@ -57,86 +57,138 @@ at most $C\sqrt{2k/(4W)}$. Notice that $Bs=O(\sqrt{k/W})$.
 We will also use $\|e_j\|_2\le C^{j+1}$, immediate by the
 defining series and $\|x^i\|_2\le C^{i+1}i!$ from the density bound.
 
-We can work on the whole quadrant with the polynomial
-\[
- K(x,y)=\sum_{j=0}^{2k}\frac{(xy)^j}{j! W^j},\qquad
- N=\E K=1+O(1/W).
-\]
-Indeed the moments of order $j$ of either marginal are at most
-$Cj!$. On the square $R^2/W=o(1)$ and hence the integrated
-Taylor remainder is $O((2k+1)!/W^{2k+1})$. Outside the square
-the integral of $K$ is $O(e^{-R/2})$ by inserting
-$e^{(x-R)/2}+e^{(y-R)/2}$ and using the corresponding moments
-$O(2^j j!)$. Both errors are $o(s^2/W)$ by Stirling's formula.
-Normalisation and taking the distance to a class preserve this
-order.
+The usual uncentred conversion from monomials to Laguerre
+polynomials has a first off-diagonal entry of order
+$\sqrt{k^3/W}$ near index $k$. Our choice of $a$ cancels that
+entry at the cut. We control the change of basis only across the
+cut, and undo the translation on the factors at the end.
 
-Binomial inversion gives
-$x^j=(j!/2^j)\sum_{i=0}^j\binom ji e_i(x)$. Thus in the
-coordinates $g_0,\ldots,g_{2k}$ the matrix of $K$ is $D D^\mathsf T$
-with
+Write $A(x,y)=\exp(a(x+y)/W)$ and $\|f\|_{1,A}=\E A|f|$,
+with the corresponding one-variable weight for marginal norms.
+Work on the whole quadrant with the even Taylor polynomial
 \[
- D_{ij}=\binom ji\sqrt{\tau_j/\tau_i}\quad(i\le j),
- \qquad D_{ij}=0\quad(i>j).
+ K(x,y)=\sum_{j=0}^{2k} b_j(x)b_j(y),\qquad N=\E AK=1+O(\rho^2).
 \]
-The diagonal is one and $D_{i,i+l}\le(C\rho)^l/l!$.
-Consequently we can write
+It is positive by Taylor's formula at negative arguments and
+by the coefficients at positive ones. Replacing $P$ by $AK/N$
+costs $o(s^2/W)$ in total variation. Indeed, the constant
+$e^{-a^2/W}$ in the original kernel cancels in normalisation.
+For $1\le j\le 2k+1$ the marginal integral of
+$|x-a|^j e^{ax/W+x/2}$ is at most $(Ck)^j$ by the density bound.
+Summing from $j=1$ gives the stated normaliser, since
+$\E A=1+O(k/W)$. Inserting $e^{(x-R)/2}+e^{(y-R)/2}$
+bounds the mass of $AK$ outside the square by $O(e^{-R/2})$.
+Inside, the weighted integrated remainder is at most
+\[
+      e^{R^2/W}\frac{(Ck^2/W)^{2k+1}}{(2k+1)!}.
+\]
+Both errors are $o(s^2/W)$ by Stirling and $R^2/W=o(k)$.
+
+\subsection{Changing basis only above the cut}
+
+Write $D$ for the triangular matrix expressing each $b_j$ as
+$\sum_{i\le j}g_i D_{ij}$ through $j=2k$, and $E=D^{-1}$.
+For $l=j-i\ge0$, both entries have a common factor
+$p_{ij}=\sqrt{j!/i!}(2\sqrt W)^{-l}$. Precisely,
 \begin{align}
- K&=g(x)^\mathsf T M g(y)+U(x)^\mathsf T g(y)+g(x)^\mathsf T V(y)
-       +\tau e_k(x)e_k(y)+J(x,y),\label{relblock}\\
- \|U\|_1+\|V\|_1&=O(s\rho),\qquad \|J\|_1=O(s^2\rho^2).
-                                                        \label{relerror}
+ D_{ij}/p_{ij}&=[z^l]e^{-kz}(1-z)^{-i-1},\nonumber\\
+ E_{ij}/p_{ij}&=[z^l]e^{kz/(1+z)}(1+z)^{-i-1}.\label{centre:inverse}
 \end{align}
-Here $M$ is the leading $k$ by $k$ block. The row and column
-sums of absolute entries of $DD^\mathsf T-I$ are $O(\rho)$,
-with diagonal errors $O(\rho^2)$. For indices $i\ge k$ the
-sum of $\|g_i\|_1$ through $2k$ is $O(s)$ and omitting $i=k$
-reduces it to $O(s\sqrt{k/W})$ by the successive ratios of
-$\sqrt{\tau_i}$. The mixed blocks therefore give the bound on
-$U,V$. In the high block the $kk$ error is quadratic, the
-off-diagonal entries are $O(\rho)$ and all remaining diagonal
-terms involve two indices above $k$. This proves \eqref{relerror}.
+For the first identity expand $e^{(2x-k)z}$ using
+$\sum_{i\ge0}e_i(x)t^i=(1+t)^{-1}e^{2xt/(1+t)}$ with
+$t=z/(1-z)$. Substitution of $z=t/(1+t)$ gives the inverse.
+In particular $D_{k-1,k}=0$. On $|z|=k^{-1/2}$ the logarithms
+of the two generating factors have modulus at most
+$C+|i+1-k|/\sqrt k$, by expansion through the linear term.
+Since $p_{ij}\le(C\sqrt{k/W})^l$, Cauchy's estimate gives
+\begin{equation}\label{centre:decay}
+ |D_{ij}|+|E_{ij}|
+       \le C(C\rho)^{j-i}\exp(|i+1-k|/\sqrt k).
+\end{equation}
+
+Use subscripts $L,H$ for indices below $k$ and at least $k$,
+respectively. Do not change the low monomial columns. Write
+\[
+ P_0=E_{LL}D_{LH},\qquad
+ q_j(x)=\sum_{i=k}^j g_i(x)D_{ij}\quad(k\le j\le2k).
+\]
+Thus the high monomial vector is $P_0^\mathsf T b+q$.
+For $i<k\le j$ we have
+\begin{equation}\label{centre:cross}
+ |(P_0)_{ij}|\le C(C\rho)^{j-i},\qquad
+ \|q_j\|_{1,A}\le Cs(C\rho)^{j-k},\qquad q_k=g_k .
+\end{equation}
+Indeed the two exponential losses in each matrix product
+are at most $e^{2(j-i)/\sqrt k}$, and the number of terms is
+at most $j-i$. Also $\|e_i\|_{1,A}=O(\sqrt{i+1})$ through $2k$.
+For the latter bound use \eqref{monic} and its proof on $x\le C_0 k$,
+where the weight is bounded. On the complement apply the $L^2$
+bound above and exponential decay with $C_0$ large.
+Consequently $\|g_i\|_{1,A}\le Cs(C\sqrt{k/W})^{i-k}$ for
+$i\ge k$, proving the second estimate by \eqref{centre:decay}.
+
+Expanding the high columns gives
+\begin{align}
+ K&=b(x)^\mathsf T M b(y)+U(x)^\mathsf T b(y)+b(x)^\mathsf T V(y)
+       +\tau e_k(x)e_k(y)+J(x,y),\label{relblock}\\
+ M&=I+P_0P_0^\mathsf T,\qquad U=V=P_0q,\nonumber\\
+ \|U\|_{1,A}+\|V\|_{1,A}&=O(s\rho),\quad
+ \|J\|_{1,A}=O(s^2\rho^2),\quad |M-I|_\Sigma=O(\rho^2).
+ \label{relerror}
+\end{align}
+Here $J$ is the sum of $q_j\otimes q_j$ for $j>k$.
+
+For each marginal take $T=E_{LL}(\lambda_i/\sqrt{\tau_i})_{i<k}$,
+so $\int T b^\mathsf T=I$. With $B$ from \eqref{relt} we have
+\begin{equation}\label{centre:tests}
+       \|T_i\|_\infty\le CB(C\rho)^{k-1-i}.
+\end{equation}
+Indeed the untransformed coordinate $j$ is bounded by
+$CB(C\sqrt{k/W})^{k-1-j}$ using \eqref{relt} and
+$B\gg1/\sqrt{k\tau_{k-1}}$ by duality. Apply \eqref{centre:decay},
+absorbing the exponential loss into the geometric base.
 
 
 \subsection{A lower bound modulo the approximation space}
 
-Approximate $K/N$ by a product mixture and multiply the
-approximant by $N$, calling the result $F$. As in
+Approximate $AK/N$ by a product mixture. As in
 Proposition~\ref{abstractmix}, resampling on marginal null sets
-lets us take densities, without increasing the error. It suffices
-to treat $\|K-F\|_1=O(s^2)$ with a sufficiently large fixed
-constant. Write $F$ as the sum of the first three terms of
-\eqref{relblock} and an error $E$ of norm $O(s^2)$.
-Denote by $T_x,T_y$ the column tests $\lambda_i/\sqrt{\tau_i}$
-on the two coordinates. Use the matrix
-$A=\int T_x F T_y^\mathsf T$, with the integral over both variables.
-By duality,
+lets us take densities without increasing the error. Multiply
+the approximating density by $N/A$ and call the result $F$.
+This preserves rank at most $k$. We have $\E A(K-F)=0$.
+Since $A\ge1$,
+\begin{equation}\label{centre:mass}
+ \|K-F\|_1+|\E(K-F)|\le\|K-F\|_{1,A}.
+\end{equation}
+It suffices to treat $\|K-F\|_{1,A}=O(s^2)$ with a sufficiently
+large fixed constant. Write $F$ as the first three terms of
+\eqref{relblock} plus an error $E_0$ of norm $O(s^2)$.
+Let $T_x,T_y$ be the two columns of tests in \eqref{centre:tests}.
+For $A_0=\int T_x F T_y^\mathsf T$, integrated over both variables,
 \[
- |A-M|_\Sigma=O(Bs\rho+B^2s^2)=O(\rho^2).
+ |A_0-M|_\Sigma=O(Bs\rho+B^2s^2)=O(\rho^2).
 \]
-In particular $A$ is invertible with bounded inverse row and
-column sums. As $F$ has rank at most $k$, we have
+Thus $A_0$ is invertible with bounded inverse row and column sums.
+By the rank constraint,
 \begin{equation}\label{relreconstruct}
  F(x,y)=\left(\int F(x,t)T_y(t)^\mathsf T\,d\nu(t)\right)
- A^{-1}\left(\int T_x(t) F(t,y)\,d\mu(t)\right).
+ A_0^{-1}\left(\int T_x(t) F(t,y)\,d\mu(t)\right).
 \end{equation}
 This follows by factoring $F$ and cancelling the two invertible
 test matrices as in \eqref{schur}.
 
-Modulo functions in $\mathcal S_k$ we can drop all multiples of
-the $g_i(x)$ from the first parenthesis and of $g_i(y)$ from
-the second. The remaining vectors consist of $U,V$ and tests
-of $E$, so each has $L^1$ norm $O(s\rho+Bs^2)=O(s\rho)$.
-Their product through $A^{-1}$ therefore costs $O(s^2\rho^2)$
-in $L^1$ by independence. This step avoids a bound on the norm of a projection
-of $E$ back onto polynomials. We have shown
+Modulo $\mathcal S_k$ drop multiples of $b_i(x)$ from the first
+parenthesis and of $b_i(y)$ from the second. What remains consists
+of $U,V$ and tests of $E_0$, each vector of $L^1$ norm
+$O(s\rho+Bs^2)=O(s\rho)$. Their product through $A_0^{-1}$
+costs $O(s^2\rho^2)$ in $L^1$ by independence. Hence
 \[
  K-F=\tau e_k\otimes e_k-S+O_1(s^2\rho^2),
  \qquad S\in\mathcal S_k .
 \]
-The left side has mean zero, so adjusting $S$ by a constant
-costs another $O(s^2\rho^2)$. By \eqref{relh},
-$\|K-F\|_1\ge\tau h-O(s^2\rho^2)$.
+Centre the residual by adjusting $S$ by a constant. By
+\eqref{centre:mass} and \eqref{relh} this gives
+$\|K-F\|_{1,A}\ge\tau h-O(s^2\rho^2)$.
 
 \subsection{Restoring positivity without losing the coefficient}
 
@@ -148,7 +200,7 @@ Let $e=(e_0,\ldots,e_{k-1})^\mathsf T$. We have the identity
 \end{equation}
 Here $u,v$ are obtained by testing $H$ against $\lambda$ in
 $y,x$ respectively, and $D_0$ by testing in both coordinates
-in the order used for $A$. Indeed the product of the complementary
+in the order used for $A_0$. Indeed the product of the complementary
 projections kills $\mathcal S_k$ and preserves $e_k\otimes e_k$.
 
 We can bound $u,v$ pointwise for the construction. Delete the
@@ -173,55 +225,112 @@ Cauchy--Schwarz proves the claim for this strip. The same proof
 works for the second strip since deleting part of $u$ only
 reduces its coefficient norms.
 
-Rewrite $\tau H'$ as in \eqref{relrepr}, now with $\tau e_k\otimes e_k$
-and the low basis $g$ instead of $e$. Call the new vector
-coefficients $u_*,v_*$ and the new matrix $D_*$. By
-\eqref{relt} and the test definitions,
+We also have $\|H'\|_2\le C_4^k W^2$ by the pointwise cutoffs,
+the bounds on $D_0$ from \eqref{relt} and the polynomial $L^2$
+estimate. Outside $[0,C_5(k+\log W)]^2$ the weighted $L^1$ norm
+of $H'$ is therefore $O(1/W)$ by Cauchy--Schwarz and exponential
+decay, taking $C_5$ sufficiently large. Inside, $A=1+O(\Delta)$,
+where $\Delta=(k^2+k\log W)/W$. Thus
+\begin{equation}\label{centre:tilt}
+       \|H'\|_{1,A}+|\E AH'|\le h+O(k\Delta).
+\end{equation}
+
+Rewrite $\tau H'$ in \eqref{relrepr} with $\tau e_k\otimes e_k$
+and low basis $b$ in place of $e$. Denote the new vector
+coefficients by $u_*,v_*$ and the matrix by $D_*$.
+Before deletion these are obtained by testing $\tau H$ against
+$T_y,T_x$ and both, respectively. Deleting a strip just sets
+the corresponding vector to zero there. By \eqref{centre:tests},
 \[
- \|u_*\|_1+\|v_*\|_1=O(s^2 B),\qquad
- |D_*|_\Sigma=O(s^2 B^2).
+ \|u_*\|_{1,A}+\|v_*\|_{1,A}=O(s^2B),\qquad
+ |(D_*)_{ij}|\le C s^2B^2(C\rho)^{2k-2-i-j}.
 \]
-On the square the pointwise sums of the absolute vector coordinates
-are $o(1)$, since each is bounded by
-$\tau C_1^k W^2/\sqrt{\tau_{k-1}}=o(1)$.
+For the weighted vector bounds, first use $\|H\|_1=O(k)$
+without the weight. The weight is bounded up to $C_5(k+\log W)$.
+On the tail use the pointwise sum bound
+$\tau C_6^k W^2/\sqrt{\tau_{k-1}}$ from the strip cutoffs,
+\eqref{centre:decay} and the change of basis, increasing $C_5$
+as necessary. This pointwise bound is itself $e^{-\omega(k)}$,
+since $k\to\infty$ and $W/k\ge k$ eventually.
+
 Put $M'=M+D_*$, $U'=U-u_*$ and $V'=V-v_*$.
 Complete the first three blocks of $K-\tau H'$ to rank at most $k$
 by taking
 \begin{equation}\label{relcompletion}
- F=(g(x)^\mathsf T M'+U'(x)^\mathsf T)
-                   (g(y)+(M')^{-1}V'(y)).
+ F=(b(x)^\mathsf T M'+U'(x)^\mathsf T)
+                   (b(y)+(M')^{-1}V'(y)).
 \end{equation}
-The row and column sums of $|M'-I|$ are $O(\rho)$.
-The additional term $U'^\mathsf T(M')^{-1}V'$ has norm
-$O(s^2\rho^2)$ by independence and \eqref{relerror}. Thus
-$K-F=\tau H'+O_1(s^2\rho^2)$.
+We have $|M'-I|_\Sigma=O(\rho^2)$.
+The additional term $U'^\mathsf T(M')^{-1}V'$ has weighted
+norm $O(s^2\rho^2)$ by the product structure of $A$ and
+\eqref{relerror}. Thus $\|K-F-\tau H'\|_{1,A}=O(s^2\rho^2)$.
 
-On $(0,R)$ the sum of $|g_i(x)|$ for $1\le i\le2k$ is $o(1)$.
-Indeed the defining series gives
+
+\subsection{A finite rotation for the translated factors}
+
+We show that the same orthogonal matrix makes both factors in
+\eqref{relcompletion} positive throughout $(0,R)$. Write
+$e^{-\omega(k)}$ for a bound smaller than $e^{-ck}$ eventually
+for every fixed $c>0$. Both factor vectors, written as columns,
+equal $b(x)+O_2(e^{-\omega(k)})$ uniformly on the interval,
+where the subscript denotes Euclidean norm. Indeed
+$\|b(x)\|_2\le e^{R^2/(2W)}=e^{o(k)}$ and its coordinates for
+$i\ge k/2$ are $e^{-\omega(k)}$ by Stirling. The bounds on
+$P_0$ and $D_*$ therefore give $\|(M'-I)^\mathsf T b(x)\|_2
+=e^{-\omega(k)}$, splitting the sum at $k/2$.
+For $k\le i\le2k$,
 \[
  |e_i(x)|\le\sum_{j=0}^i\binom ij (2R)^j/j!
- \le (2R)^i\,e^{i^2/(2R)}/i!.
+ \le (2R)^i e^{i^2/(2R)}/i!,
+ \qquad |g_i(x)|\le(CR/\sqrt W)^i/\sqrt{i!}=e^{-\omega(k)}.
 \]
-The last inequality follows by comparing the term $j=i-l$
-with $j=i$. Hence $|g_i(x)|\le(CR/\sqrt W)^i/\sqrt{i!}$
-as $2k/R$ is bounded. Also $R/\sqrt W=O(W^{-1/6}\log W)=o(1)$
-since $k\le W^{1/3}$ eventually.
-By the mixed block formula for $U,V$ their absolute coordinate
-sums are also $o(1)$ uniformly. Thus both vectors in
-\eqref{relcompletion} differ from the first coordinate vector
-by $o(1)$ in $\ell^1$. Apply the same cosine rotation as in
-Section~\ref{sec:growing} to both. Every rotated entry is
-$(1+o(1))/\sqrt{k}>0$.
+Compare the term $j=i-l$ to $j=i$ and use $R^2/W=o(k)$.
+Equations \eqref{centre:decay} and \eqref{centre:cross} now
+bound $U,V$ pointwise. The trimmed vectors already have the
+required uniform bound.
 
-Restrict $F$ to the square, extending by zero. This costs at most
-$2\int_{\text{outside}} K$ in the upper estimate for
-$\|K-F\|_1+|\E(K-F)|$, by the same deletion inequality as
-in \eqref{reltrim}. After normalisation the distance to $K/N$
-is therefore at most
-$(\tau h+O(s^2\rho^2))/(2N)$. Each rotated product is nonnegative
-on the square and can be normalised separately. Together with the
-lower bound and $N=1+O(1/W)$ this proves Proposition~\ref{relativekernel}.
+Use the real version of the truncated displacement operator
+from coherent state theory \cite{MPPN}. The following error
+estimate accounts for truncation. Put
+$f_i(t)=e^{-t^2/2}t^i/\sqrt{i!}$ and $f=(f_0,\dots,f_{k-1})$.
+Let $S$ be skew symmetric with $S_{i,i-1}=\sqrt i$ for
+$1\le i<k$ and all other subdiagonals zero. For coordinate
+vectors $\mathbf e_i$,
+\begin{equation}\label{centre:ode}
+ f'(t)=S f(t)-\sqrt k f_k(t)\mathbf e_{k-1}.
+\end{equation}
+With $t=(x-a)/\sqrt W$ and $u=a/\sqrt W$, the last term
+has norm $e^{-\omega(k)}$ throughout $[t,t+u]$, by Stirling
+and $R^2/W=o(k)$. Integrate after multiplication by
+$\exp(-tS)$, an orthogonal matrix. Hence rotating either factor
+by $\exp(uS)$ gives
+\[
+ e^{t^2/2} f(x/\sqrt W)+O_2(e^{-\omega(k)}).
+\]
+The main vector is nonnegative, has norm at most $e^{o(k)}$
+and its first coordinate is at least $e^{-o(k)}$.
 
+Finally rotate through angle $e^{-k}$ from $\mathbf e_0$ towards
+the unit vector constant on the other coordinates and zero at
+zero. Keep the orthogonal complement fixed. The first coordinate
+stays positive. Each other coordinate of the main vector gains
+at least
+\[
+ \big(\sin(e^{-k})e^{-o(k)}-(1-\cos(e^{-k}))e^{o(k)}\big)
+                                      /\sqrt{k-1},
+\]
+which dominates the perturbation. Both transformed factors are
+positive and the inner product is unchanged.
+
+Restrict $F$ to the square, extending by zero. This adds at most
+$2\int_{\text{outside}} AK$ to the upper estimate for
+$\|K-F\|_{1,A}+|\E A(K-F)|$, as in \eqref{reltrim}.
+After multiplying by $A$ each of the $k$ products is still
+nonnegative and separable. Normalising their sum costs at most
+the absolute mass discrepancy in the unnormalised $L^1$ bound.
+By \eqref{centre:tilt} the total variation error is at most
+$(\tau h+O(s^2\Delta))/(2N)$. The lower bound, $h\asymp k$
+and $N=1+O(\rho^2)$ finish Proposition~\ref{relativekernel}.
 
 \begin{proof}[Proof of \eqref{relgrid}]
 Use the folded law in Section~\ref{sec:growing} with reference
