@@ -2,6 +2,8 @@
 
 [Section 20, pp. 91–95](../manuscripts/grid/grid.pdf#page=91) · [Source](../manuscripts/grid/dirichlet.tex) · [Finite solver](../manuscripts/grid/check_dirichlet.py) · [Checks](grid-dirichlet-checks.txt) · [Two observations](grid-plantcentre.md)
 
+[Section 21](grid-obstacle.md) sharpens the comparison and gives an exact expression under a further concentration hypothesis.
+
 ## What can be checked without the hidden set?
 
 At independent half height, let r(X) be the chance of high posterior overlap for the hidden edge X. Section 18 reduces sharpness to the variance of r(X) going to zero. Theorem 20.1 compares that variance with a quantity computed from the law of one observation. The criterion still requires expectations under this law. A single sample cannot estimate those expectations on its own.

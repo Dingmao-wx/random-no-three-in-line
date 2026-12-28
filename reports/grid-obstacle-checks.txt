@@ -1,0 +1,9 @@
+7 boundary, ODE and primal integral checks passed.
+s           upper B log(1/V)/sqrt(V)    lower B log(1/V)/V
+1e-3       0.491762679146               1.08250061464
+1e-6       0.477919144653               1.00379442703
+1e-12      0.481792596272               0.987757529738
+1e-24      0.487513606894               0.987256898703
+1e-48      0.492107440521               0.99038734357
+1e-72      0.494103396785               0.992338458664
+Limiting constants from the proof: 1/2 and 1.

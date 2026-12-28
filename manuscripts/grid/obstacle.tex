@@ -1,0 +1,276 @@
+\section{Sharp bounds for the defect}\label{sec:obstacle}
+
+We determine both extremal orders in Theorem~\ref{thm:dirichlet},
+including the leading constants. A one-dimensional obstacle problem
+gives an upper bound for every prior in that theorem. When the plant
+contribution to the noise score concentrates on the scale of its
+noise fluctuations, this bound gives the exact defect. The two
+extremes can already be approached by vertex-transitive hypergraphs.
+
+Keep the hypotheses and notation of Theorem~\ref{thm:dirichlet}.
+For $a>0$ define $b=b(a)$ by
+\begin{equation}\label{ob:root}
+   \int_b^a e^{s^2/2}\,ds=e^{a^2/2}/a .
+\end{equation}
+Define $\mathcal J$ on $[0,1]$ by
+\[
+ \mathcal J(\Phi(a))=
+ \begin{cases}
+  0 & a\le0,\\
+  \Phi(b(a))&0<a<\infty,
+ \end{cases}
+ \qquad \mathcal J(0)=0,\quad\mathcal J(1)=1 .
+\]
+
+\begin{theorem}\label{thm:obstacle}
+One has
+\begin{equation}\label{ob:profile}
+ B_*\le\limsup_n\mathbb E\,\mathcal J(r(X)).
+\end{equation}
+Equality holds if there are deterministic $m_n$ such that
+\begin{equation}\label{ob:score}
+        \frac{\sum_{i\in X}w_i-m_n}{\Lambda}
+                      \longrightarrow 0\quad\text{in probability}.
+\end{equation}
+Without \eqref{ob:score}, as $V_*\downarrow0$ through positive
+values across sequences of experiments,
+\begin{equation}\label{ob:rates}
+ (1-o(1))\frac{V_*}{\log(1/V_*)}
+ \ \le\ B_*\ \le\
+ (1/2+o(1))\frac{\sqrt{V_*}}{\log(1/V_*)}.
+\end{equation}
+Both constants are optimal, even with uniform priors on
+vertex-transitive simple hypergraphs satisfying \eqref{ob:score}.
+\end{theorem}
+
+In particular the grid inherits both inequalities. For equality
+in \eqref{ob:profile} the additional condition would follow if
+$\sum_{i\in X}h_i$ concentrated about a deterministic value to
+$o_{\mathbb P}(W_0)$, since $w_i/\Lambda=h_i/W_0$.
+Section~\ref{sec:plantcentre} only used a weaker concentration
+estimate. Even \eqref{ob:score} alone does not imply $B_*=0$.
+
+\subsection{The Gaussian obstacle}
+
+Write $d\gamma(u)=\varphi(u)\,du$ and $Lf=f''-uf'$.
+For background on the Gaussian Dirichlet eigenvalue problem
+see \cite{CCLP}. Here the test has a pointwise upper bound.
+For finite $a$ we claim that
+\begin{equation}\label{ob:var}
+ \mathcal J(\Phi(a))=
+ \sup_{0\le f\le1,\ f\in C_c^\infty((-\infty,a))}
+              \int(f^2-(f')^2)\,d\gamma .
+\end{equation}
+The same convention gives values zero and one at the two
+infinite endpoints, allowing the zero function throughout.
+
+For $a\le0$ use $v(u)=-u$ on $u<a$, so $Lv=-v$.
+For $a>0$ let $b$ solve \eqref{ob:root}, uniquely since the
+integral increases from zero to infinity as $b$ decreases from $a$.
+Take $v=1$ on $u\le b$, and on $b<u<a$ put
+\begin{equation}\label{ob:opt}
+ v(u)=e^{-b^2/2}\left(e^{u^2/2}-u\int_b^u e^{s^2/2}\,ds\right).
+\end{equation}
+Its derivative is $-e^{-b^2/2}\int_b^u e^{s^2/2}\,ds$.
+Thus $v$ is continuously differentiable at $b$, decreases to zero
+at $a$ and satisfies $Lv=-v$ on the open transition interval.
+Integration by parts gives, for each admissible $f$,
+\[
+ \int(f^2-(f')^2)\,d\gamma
+  =\int_{u<a} f^2(1+Lv/v)\,d\gamma
+       -\int_{u<a}v^2((f/v)')^2\,d\gamma
+  \le\mathcal J(\Phi(a)).
+\]
+For $a>0$, integration by parts on $(b,a)$ shows that $v$
+itself gives $\Phi(b)$, since $v'(b)=v(a)=0$.
+Cut off far to the left and within distance $\eta$ of $a$,
+then mollify with smaller radius. The latter cutoff costs
+$O_a(\eta)$ in squared derivative norm of the difference since
+$v(u)=O_a(a-u)$. These approximations preserve the box and
+give \eqref{ob:var}.
+
+The function $b$ is increasing with
+$b'(a)=e^{(a^2-b^2)/2}/a^2$. Its limits are $-\infty,+\infty$
+as $a\downarrow0$ and $a\uparrow\infty$, respectively. Indeed
+$\int_b^0 e^{s^2/2}ds=e^{a^2/2}/a-\int_0^a e^{s^2/2}ds$ has
+derivative $-e^{a^2/2}/a^2$. Hence $\mathcal J$ is continuous.
+As $a\downarrow0$, writing $t=-b$ gives
+$e^{t^2/2}/t\sim\int_0^t e^{s^2/2}ds\sim1/a$,
+so $t^2\sim2\log(1/a)$. The normal tail estimate then gives
+\begin{equation}\label{ob:tail}
+ \mathcal J(1/2+z)\sim\frac{z}{2\log(1/z)}
+                    \qquad(z\downarrow0).
+\end{equation}
+
+\subsection{Transferring the upper bound}
+
+Fix $\epsilon>0$. There is a finite list of smooth positive
+functions $v$, constant outside bounded intervals and bounded
+away from zero, such that for each $a\in[-\infty,\infty]$ one
+of them satisfies
+\begin{equation}\label{ob:majorant}
+ \int_{u\le a}(1+Lv/v)_+\,d\gamma
+             \le\mathcal J(\Phi(a))+\epsilon .
+\end{equation}
+Indeed for finite $a$ choose $a'>\max(a,0)$ so close to
+$\max(a,0)$ that the profile increases by less than $\epsilon/3$.
+Use \eqref{ob:opt} for $a'$ with its constant left part.
+Before reaching $a'$, use a smooth cutoff in $(a,a')$ to
+interpolate to a positive constant, leaving $u\le a$ unchanged. Mollify at a sufficiently small
+radius. The original function is bounded below on $(-\infty,a]$,
+and near its join at $b(a')$ its first derivative is Lipschitz.
+Thus the second derivatives after mollification are locally
+uniformly bounded and converge off the join. Dominated convergence
+gives the strict version of \eqref{ob:majorant}. At both infinite
+endpoints use $v=1$. Continuity in $\Phi(a)$ and compactness
+give the finite list.
+
+Choose from the list given $a=a_X=\Phi^{-1}(r(X))$.
+Apply \eqref{dr:OU} and the conditional ground state bound as in
+\eqref{dr:upper}. For $K$ sufficiently large depending on the
+list, the part on $H=0$ can be discarded. All the normal
+approximations hold uniformly since the list is finite.
+This proves \eqref{ob:profile} on taking the indicated limits
+and then sending $\epsilon$ to zero.
+
+
+\subsection{Attaining the profile from the observation}
+
+The optimiser in \eqref{ob:opt} depends on the hidden threshold.
+We recover the value by combining two functions of $S$ whose
+first differences cancel on the relevant part of the sample space.
+Assume \eqref{ob:score}. Put
+\[
+ Y=\frac{\sum_{i\in S}w_i-p\sum_iw_i-(1-p)m_n}{\Lambda},
+ \qquad D_R=R-\mathbb E[F(S_R)-F(S)\mid S]/\Lambda .
+\]
+Then $Y-U=o_{\mathbb P}(1)$, and the proof of
+\eqref{dr:forecast} before clipping gives
+$D_R-h_R(a_X-U)=o_{L^1}(1)$ for fixed $R$.
+Write $\Delta_i f=f(S)-f(S-i)$ for $i\in S\setminus X$.
+Here $\Delta_i Y=\beta_i$. We also have
+\begin{equation}\label{ob:gradient}
+ \mathbb E\sum_{i\in S\setminus X}
+ \left|\Delta_i D_R+\beta_i{\bf1}_{\{0<a_X-U<R\}}\right|^2=o(1).
+\end{equation}
+In fact the signed difference in \eqref{dr:couple} before clipping
+is $[L_i(S)-(1-\rho)\mathbb E(L_i(S_R)\mid S)]/\Lambda$.
+Condition on $(X,S)$, which has the same future addition law.
+Move the square inside the conditional expectation. The two
+alignment estimates replace the signed difference inside by
+$\beta_i(H_R-H_0)$ with summed squared error $o(1)$.
+The decision approximations at $0,R$ give \eqref{ob:gradient},
+since $\sum_{i\in S\setminus X}\beta_i^2\to1$ in $L^2$ and the
+probability of a finite endpoint tie is $o(1)$.
+
+We describe the required family of tests. For each extended $a$
+choose a smooth compactly supported $0\le f\le1$ supported
+strictly below $a$, with value in \eqref{ob:var} within
+$\epsilon$ of the supremum. At $-\infty$ take zero. By continuity,
+the same support condition and accuracy $2\epsilon$ hold in a
+neighbourhood of $a$. Take a finite subcover with tests $f_j$,
+and a smooth nonnegative partition of unity $\alpha_j$ subordinate
+to this cover, constant in the two tails. This can be done in
+the coordinate $\Phi(a)$ on $[0,1]$. Use a smoothed
+square mean to combine the tests. For $\eta>0$ set
+\[
+ f_a(u)=\sqrt{\eta^2+\sum_j\alpha_j(a) f_j(u)^2}-\eta,
+ \qquad P(t,u)=f_{t+u}(u).
+\]
+This choice takes values in the box. The mass
+loss is at most $2\eta$ pointwise and Cauchy--Schwarz gives
+$(f_a')^2\le\sum_j\alpha_j(a)(f_j')^2$, differentiating at fixed $a$.
+Thus
+\begin{equation}\label{ob:patch}
+     \int(f_a^2-(f_a')^2)\,d\gamma
+                 \ge\mathcal J(\Phi(a))-2\epsilon-2\eta .
+\end{equation}
+
+The function $P$ has bounded first and second derivatives.
+It vanishes for $t\le0$, and for a sufficiently large fixed $R$
+it is independent of $t$ when $t\ge R$, by compact support in
+$u$ and constancy in the right tail. Therefore
+\[
+ P(h_R(a-u),u)=f_a(u),\qquad
+ (P_u-{\bf1}_{\{0<a-u<R\}}P_t)(h_R(a-u),u)=f_a'(u).
+\]
+These equalities include the infinite endpoints. Use
+$g(S)=P(D_R,Y)$. In probability $g-f_{a_X}(U)\to0$, so the
+penalty in \eqref{dr:defect} tends to zero at each fixed $K$ by
+binary overlap and \eqref{pc:link}. Moreover
+\begin{equation}\label{ob:chain}
+ \mathbb E\sum_{i\in S\setminus X}
+        |\Delta_i g-\beta_i f_{a_X}'(U)|^2=o(1).
+\end{equation}
+To see this, replace the increment of the first argument in the
+difference by the one in \eqref{ob:gradient}, using Lipschitz
+continuity. The remaining increments are bounded by $|\beta_i|$
+in each argument, so the sum of squared Taylor errors is bounded
+by a constant times $\sum_{i\in S\setminus X}\beta_i^4$ in expectation.
+Evaluate the derivatives at $(h_R(a_X-U),U)$ instead of $(D_R,Y)$
+using boundedness, convergence in probability and the $L^2$ bound
+on the squared jump sum. This proves \eqref{ob:chain}.
+
+The downward energy identity now gives
+$\mathcal E(g)=\mathbb E[f_{a_X}'(U)^2]+o(1)$.
+Conditional normal approximation applies uniformly to the
+squares of the tests and derivatives, which have common compact
+support and bounded first derivatives. Hence \eqref{ob:patch}
+gives $B_n(K)\ge\mathbb E\mathcal J(r(X))-2\epsilon-2\eta-o(1)$.
+Taking the limits proves equality in \eqref{ob:profile}.
+
+
+\subsection{The two sharp constants}
+
+Write $V=V_*>0$ and $\ell=\log(1/V)$. First we improve the
+lower bound by exploiting the exact coefficient in a Gaussian
+Cauchy--Schwarz inequality. For $G$ standard normal,
+integration by parts gives
+\[
+ \Phi(a)=\mathbb E[-G(a-G)_+]
+ \le \mathbb E[(-G)_+(a-G)_+]\le\sqrt{M(a)/2}.
+\]
+For $a\le2$, the clipping loss is bounded by
+$e_R=\mathbb E[(2-G)^2{\bf1}_{\{G<2-R\}}]$.
+For $a>2$ monotonicity gives $M_R(a)\ge M_R(2)\ge4-e_R$.
+It follows for all extended $a$ that
+$M_R(a)\ge2\Phi(a)^2-e_R$.
+Apply the test $T_R/R$ as in \eqref{dr:certificate}, bounding
+its unscaled energy by $\mathbb E r(X)+o(1)$. This gives
+\[
+ R^2 B_*\ge2V-e_R .
+\]
+Indeed the mean of $r$ tends to $1/2$, so the mean term
+$2(\mathbb E r)^2-\mathbb E r$ vanishes.
+Take $R=3+\sqrt{2\ell}$. Then $e_R=o(V)$ by Gaussian tail
+integration and $R^2\sim2\ell$, as required. Here $R$ is
+fixed within each sequence, before taking the size limit.
+
+For the upper bound put $z=(r(X)-1/2)_+$.
+At each size $\mathbb E z=(\mathbb E|r(X)-1/2|+\mathbb E r(X)-1/2)/2$,
+so $\limsup_n\mathbb E z\le\sqrt V/2$.
+Choose $q=\sqrt V\,\ell^2$. The part with $z>q$ in
+\eqref{ob:profile} is at most $CV/q$ in the upper limit,
+since $\mathcal J(1/2+z)\le Cz$ by \eqref{ob:tail}.
+On $0<z\le q$, \eqref{ob:tail} gives the uniform upper bound
+$(1+o(1))z/\ell$ as $V\downarrow0$. This proves \eqref{ob:rates}.
+
+To see sharpness, use the companion construction
+\cite[Theorem 1.1 and Proposition 1.2]{RP} at $\theta=1$, $y=n$.
+It allows the law of $r(X)$ to converge to any specified law on
+$(0,1)$ by using its image under $\Phi^{-1}$ as the centre law.
+The weights $w_i=k/n$ are constant, $\Lambda=k/\sqrt n$,
+$W=\sqrt n$, and the local hypotheses hold on every bounded
+multiple of $W$. Condition \eqref{ob:score} holds exactly.
+Choose laws of mean $1/2$. All expectations below are taken
+in those limiting laws.
+
+For the upper extreme give $1/2\pm s$ equal probabilities.
+Then $V=s^2$ and $B_*=\mathcal J(1/2+s)/2$.
+For the lower extreme take values $s$ and $1/2+s$ with
+probabilities $2s$ and $1-2s$, where $0<s<1/2$.
+Then $V=s(1/2-s)$ and $B_*=(1-2s)\mathcal J(1/2+s)$.
+Now let $s\downarrow0$. Formula \eqref{ob:tail} gives the two
+constants in \eqref{ob:rates}. The laws are varied after the
+asymptotic experiments have been taken. This does not assert
+a finite-size rate uniform in the family.
