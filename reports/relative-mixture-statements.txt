@@ -1,0 +1,22 @@
+RelativeMixture.reconstruct.{u_1, u_2, u_3} {ι : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype ι] [DecidableEq ι]
+  [Fintype α] [Fintype β] (L : Matrix α ι ℝ) (R : Matrix ι β ℝ) (X : Matrix ι α ℝ) (Y : Matrix β ι ℝ) (B : Matrix ι ι ℝ)
+  (h : X * (L * R) * Y * B = 1) : L * R * Y * B * (X * (L * R)) = L * R
+RelativeMixture.modulo_low.{u_1, u_2, u_3} {ι : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype ι] (G E : Matrix α ι ℝ)
+  (H F : Matrix ι β ℝ) (A B M : Matrix ι ι ℝ) :
+  (G * A + E) * M * (B * H + F) = G * (A * M * (B * H + F)) + E * M * B * H + E * M * F
+RelativeMixture.complete_block.{u_1, u_2, u_3} {ι : Type u_1} {α : Type u_2} {β : Type u_3} [Fintype ι] [DecidableEq ι]
+  (G U : Matrix α ι ℝ) (H V : Matrix ι β ℝ) (A B : Matrix ι ι ℝ) (h : A * B = 1) :
+  (G * A + U) * (H + B * V) = G * A * H + U * H + G * V + U * B * V
+RelativeMixture.delete_bound.{u_1} {ι : Type u_1} [Fintype ι] (a b c : ι → ℝ) (hd : ∀ (i : ι), a i = 0 ∨ c i = 0) :
+  (RelativeMixture.cost fun i => b i + c i) ≤ (RelativeMixture.cost fun i => a i + (b i + c i)) + 2 * ∑ i, |b i|
+RelativeMixture.normalise.{u_1} {ι : Type u_1} [Fintype ι] (x y : ι → ℝ) (hy : ∀ (i : ι), 0 ≤ y i) {m n : ℝ}
+  (hm : 0 < m) (hn : 0 < n) (hx : ∑ i, x i = m) (hs : ∑ i, y i = n) :
+  ∑ i, |x i / m - y i / n| ≤ (RelativeMixture.cost fun i => x i - y i) / m
+RelativeMixture.tilted_cost.{u_1} {ι : Type u_1} [Fintype ι] (x w : ι → ℝ) {δ : ℝ} (hw : ∀ (i : ι), |w i - 1| ≤ δ)
+  (hx : ∑ i, x i = 0) : (RelativeMixture.cost fun i => w i * x i) ≤ (1 + 2 * δ) * ∑ i, |x i|
+RelativeMixture.rotate_positive.{u_1} {ι : Type u_1} [Fintype ι] (row base x : ι → ℝ) (p c : ℝ)
+  (hp : ∑ i, row i * base i = p) (hb : ∀ (i : ι), |row i| ≤ c) (h : c * ∑ i, |x i - base i| < p) : 0 < ∑ i, row i * x i
+RelativeMixture.tilt_distance.{u_1} {ι : Type u_1} [Fintype ι] (x y w : ι → ℝ) {δ : ℝ} (hw : ∀ (i : ι), |w i - 1| ≤ δ)
+  (hy : ∀ (i : ι), 0 ≤ w i * y i) (hx : ∑ i, x i = ∑ i, y i) {m n : ℝ} (hm : 0 < m) (hn : 0 < n)
+  (ha : ∑ i, w i * x i = m) (hb : ∑ i, w i * y i = n) :
+  ∑ i, |w i * x i / m - w i * y i / n| ≤ ((1 + 2 * δ) * ∑ i, |x i - y i|) / m

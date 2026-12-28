@@ -61,6 +61,8 @@ A further search for product approximation of totally positive kernels, nonnegat
 
 ### Formalization and finite checks
 
+The [Section 7 module](../lean/RelativeMixture.lean) covers eight new [statements](relative-mixture-statements.txt) with recorded [axiom dependencies](relative-mixture-axioms.txt). The rectangular matrix identities prove reconstruction (7.5), the expansion modulo low-coordinate terms and completion (7.8). The finite signed-array bounds cover deletion with mass correction, normalisation and the effect of a common tilt. A separate row estimate controls positivity after rotation. Weights in the finite inequalities are absorbed into the entries. The Hahn–Banach extensions, uniform estimates on the scaled polynomial blocks, passage to continuous mixtures and grid asymptotics are paper proofs. Two direct Lean 4.19.0 runs with the pinned Mathlib cache and separate build directories produced matching statement and dependency reports.
+
 The [eight declarations](../lean/CheckEdgeJump.lean) in the new module evaluate the divisor and primitive-ray series, combine them into the positive jump formula, and establish a dominated limit argument for prescribed termwise limits. Here the fraction is written $a/(a+d)$ so that $d=b-a$. The functions called `arith` and `ray` are the magnitudes of the downward contributions before their signs and prefactors in $\log H_c$ are inserted. The `peak_avoidance` lemma gives the finite inequality at a maximum from the midpoint convexity and Lipschitz hypotheses used on pages 5–6. See the [statements](edge-jump-statements.txt) and [axioms](edge-jump-axioms.txt).
 
 The termwise analytic limits of the actual weight, the derivative majorants, the regularity estimates for the truncated weight, the asymptotic intensity expansion and the process results remain paper proofs. The two Lean 4.19.0 compilations used separate output directories and the same cached Mathlib revision. The trust-zero outputs matched.
@@ -73,13 +75,15 @@ From the repository root run the following commands in a checkout with the pinne
 python -B manuscripts/edge-law/check_edge.py
 python -B manuscripts/edge-law/check_growing.py
 cd lean
-lake build EdgeJump Mixture GrowingMixture
+lake build EdgeJump Mixture GrowingMixture RelativeMixture
 lake env lean --trust=0 CheckMixture.lean
 lake env lean --trust=0 PrintMixture.lean
 lake env lean --trust=0 CheckEdgeJump.lean
 lake env lean --trust=0 PrintEdgeJump.lean
 lake env lean --trust=0 CheckGrowingMixture.lean
 lake env lean --trust=0 PrintGrowingMixture.lean
+lake env lean --trust=0 CheckRelativeMixture.lean
+lake env lean --trust=0 PrintRelativeMixture.lean
 ```
 
 The [standard-library script](../manuscripts/edge-law/check_edge.py) checks all 66,064 subsets of grids with side 2, 3 or 4, plus 447 fraction and parameter combinations. It compares a direct floor integral with a separate integrated series at 21 points, and checks the sign of the centered interaction in six finite models. The [output](edge-law-check.txt) reports the numerical truncation discrepancy. These checks do not establish asymptotic claims.

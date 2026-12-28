@@ -1,0 +1,8 @@
+'RelativeMixture.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.modulo_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.complete_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.delete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.tilted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.rotate_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMixture.tilt_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
