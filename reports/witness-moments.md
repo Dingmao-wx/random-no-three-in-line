@@ -1,6 +1,6 @@
 # One fractional packing for weighted hypergraph counts
 
-[18-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
+[20-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
 
 The input is any finite family of candidate sets with positive weights. For each subset of a candidate, the total assigned mass of candidates containing that subset cannot exceed its inclusion probability. Maximize a weighted sum of logarithms under these constraints. One resulting list of numbers gives moment bounds, likelihood estimates under planting and tests for every cost ratio. Section 3.2 also covers incomplete optimization. The law must have log-submodular **inclusion probabilities** for the two-sided bounds. The program only queries those probabilities, so the caller must check this assumption. Both uniform fixed-size sampling and independent retention qualify.
 
@@ -37,8 +37,8 @@ Theorem 6.3 uses the companion overlap estimates and Theorem 7.1. For each fixed
 
 1. Set a(X) = w(X)π(X), m = ∑a(X) and h = max(1,m). Use weights at least one for the asymptotic criteria. Count the subsets S of each X whose load ∑_{Y ⊇ S} a(Y)/π(S) exceeds the chosen cutoff. Measure the exceptional edges by a(X)/m. Check the quantifiers in (7.1), including k = o(v), and the raw moment hypothesis (7.2) at **one** r > 1. For large h also check the small-cap condition in Theorem 7.1. These hypotheses give simultaneous bounds through every fixed r' strictly below r. In case (ii) the nested tests always reject when cost times m is less than t₀.
 2. Alternatively compute H(X) from (8.2). The score D(X) is at most H(X) for any inclusion law. The high-order raw moment comparison in (8.1) needs an additional pair inequality, with constant one under independent sampling. Fixed-size sampling can have impossible unions. Do not transfer that constant to it by default.
-3. If large pair contributions concentrate on a small exceptional family, use (8.4) with the retained family in **both** sums. The lower-order estimate of Theorem 8.2 keeps the full optimizer. To continue through order two for the original family one needs the corresponding full pair estimate.
-4. Corollary 8.3 uses [grid](../manuscripts/grid/grid.pdf) Proposition 12.3 and the count estimate. For d tending to infinity with d ≤ C₀ log L and k/m₀ in a compact positive interval, it includes the critical ratio for orders zero through one, log scores and concave functions. The order-two extension uses a deterministic subfamily with its own mean and packing. Corollary 8.4 uses [blocks](../manuscripts/blocks/blocks.pdf) under its regularity, spectral and growth hypotheses. It covers the full family through order two, including the affine plane example. Both applications depend on research drafts.
+3. If large pair contributions concentrate on a small exceptional family, use (8.4) with the retained family in **both** sums. The lower-order estimate of Theorem 8.2 keeps the full optimizer. To continue through order two for the original family the direct argument uses the corresponding full pair estimate.
+4. Corollary 8.3 uses [grid](../manuscripts/grid/grid.pdf) Proposition 12.3 and the count estimate. For d tending to infinity with d ≤ C₀ log L and k/m₀ in a compact positive interval, it includes the critical ratio for orders zero through one, log scores and concave functions. [Section 9](../manuscripts/witness-moments/transfer.tex) extends this range for moments to 1 + c/d on the full family. The order-two extension uses a deterministic subfamily with its own mean and packing. Corollary 8.4 uses [blocks](../manuscripts/blocks/blocks.pdf) under its regularity, spectral and growth hypotheses. It covers the full family through order two, including the affine plane example. Both applications depend on research drafts.
 
 [Load calculator](../manuscripts/witness-moments/loads.py) · [Checks](../manuscripts/witness-moments/check_loads.py) · [Recorded output](sparse-loads-checks.txt)
 
@@ -87,3 +87,11 @@ From `lean/` use `lake build IntersectionEntropy`, then `lake env lean --trust=0
 The module assumes the price identities, the incidence hypotheses and, where used, the kernel expansion or pair inequality. It does not construct an optimizer, verify the transform algorithm or formalize the asymptotic and geometric applications.
 
 From `lean/` run `lake build SparseLoads`, then `lake env lean --trust=0 CheckSparseLoads.lean` and `lake env lean --trust=0 PrintSparseLoads.lean`. For these logs Lean 4.19.0 used cached Mathlib and two separate output directories with trust level zero for all three files.
+
+### One bound at a higher order
+
+[Theorem 9.1 and Corollary 9.2](../manuscripts/witness-moments/witness-moments.pdf#page=18) · [Full grid proof](grid-strata.md)
+
+For every r > 1, a bound on the order-specific optimum at r gives the same normalized log error per unit of order above one for the single logarithmic optimizer up to 2 − 1/r. No four-term probability comparison is required for this implication. The proof uses the directional derivative against any feasible packing. A bound on the sample moment can replace the optimized input. If r ≤ 2, (9.3) needs just the means and within-part second moment bounds. Under (1.1), run the pair calculator separately on each part to supply them.
+
+For example, at r = 2 this route alone gives 3/2 for the common packing. For the full grid, Theorem 22.1 of the companion draft supplies r = 1 + c₀/d and permits any sufficiently small positive constant c in the endpoint 1 + c/d. Neither argument restores the second moment of the deleted grid solutions.

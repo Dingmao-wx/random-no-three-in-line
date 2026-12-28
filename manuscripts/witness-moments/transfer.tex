@@ -1,0 +1,85 @@
+\section{Transferring a moment bound across orders}\label{sec:transfer}
+
+A second moment after deletion need not control the full second
+moment. We give a finite alternative that uses only pairs within
+each part of a partition. It bounds the original score even if the
+prices depend on all the parts simultaneously.
+
+\begin{theorem}\label{thm:transfer}
+For any inclusion law and $r>1$,
+\begin{equation}\label{tr:holder}
+       M_{2-1/r}\le m^{1-1/r}P_r^{1/r}
+                        \le m^{1-1/r}(\E Z^r)^{1/r}.
+\end{equation}
+Suppose $w_X\ge1$, put $h=\max(1,m)$ and let
+$U\ge\E Z^r/(m h^{r-1})$. For $1<q\le 2-1/r$,
+\begin{equation}\label{tr:scores}
+  1\le\frac{M_q}{m h^{q-1}}\le U^{(q-1)/(r-1)} .
+\end{equation}
+The same bounds hold for $\E Z^q$ and $P_q$ through $q=r$.
+
+For $1<r\le2$, partition the edges into nonempty parts $i$ with
+counts $Z_i$, means $m_i$ and second moment upper bounds $B_i$.
+One can use
+\begin{equation}\label{tr:parts}
+ U=\left[\sum_i
+ \left\{(m_i/m)^{2-r}(B_i/(mh))^{r-1}\right\}^{1/r}\right]^r .
+\end{equation}
+Under \eqref{lsm} one may use the pair mass $\mathcal B_i$ from
+\eqref{pairfast} within each part. The parts may have overlapping
+vertex sets and arbitrary dependence.
+\end{theorem}
+\begin{proof}
+For positive feasible $z$, differentiate the log objective from
+$z^*$ towards $z$ to get $\sum_X z_X D_X\le m$. H\"older gives
+\[
+ M_{2-1/r}=\sum_X (z_XD_X)^{1-1/r}
+                         (a_X^r z_X^{1-r})^{1/r}
+ \le m^{1-1/r}M_{z,r}^{1/r}.
+\]
+Take the infimum. The assignment packing from the proof of
+Theorem~\ref{opt} gives the second inequality without \eqref{lsm}.
+Explicitly assign each outcome of positive count to one realized
+edge with probabilities proportional to its weight. The masses
+$z_X$ are positive and feasible and the conditional mean count
+given assignment to $X$ is $a_X/z_X$. Apply Jensen.
+
+The mass of every feasible packing is at most $m/h$, and
+$\Pr(Z>0)\le m/h$. Jensen gives all lower bounds.
+Log convexity between one and the endpoint of \eqref{tr:holder}
+gives \eqref{tr:scores}, since $2-1/r-1=(r-1)/r$.
+For the sample use log convexity up to $r$ and then the assignment
+inequality for $P_q$. Finally
+$\E Z_i^r\le m_i^{2-r}B_i^{r-1}$ by interpolation.
+Minkowski gives \eqref{tr:parts}. Under \eqref{lsm}, expansion
+of the square gives $\E Z_i^2\le\mathcal B_i$.
+\end{proof}
+
+In particular, given $r>1$ and $P_r\le m h^{r-1}e^{(r-1)b}$,
+the original optimizer has $M_q\le m h^{q-1}e^{(q-1)b}$
+through $2-1/r$, even without a sample moment estimate.
+For example $r=2$ reaches order $3/2$. An alternative way to
+obtain the same score bound from the sample alone is to apply
+H\"older under planting to
+$(D_X/Z)^{1-1/r} Z^{1-1/r}$ and use \eqref{ratios}.
+
+\begin{corollary}\label{cor:full}
+Under the grid hypotheses of Corollary~\ref{gridcritical} there
+are constants $a,c>0$ such that for the full family in either
+sampling model, uniformly for $1<q\le1+c/d$, all three quantities
+$\E Z^q,M_q,P_q$ lie in
+\[
+        m h^{q-1}\,[1,\exp((q-1)k e^{-ad})].
+\]
+This includes the critical ratio.
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem 22.1]{spatial} with $r=1+c_0/d$ and
+$U=\exp((r-1)k e^{-ad})$. Its $\mu$ is our $m$.
+Now $2-1/r=1+c_0/(d+c_0)\ge1+c_0/(2d)$ eventually.
+Apply Theorem~\ref{thm:transfer}.
+\end{proof}
+
+The gain above one tends to zero in this argument. A fixed interval
+above one at the critical ratio for the full grid family would
+require further control of exceptional solutions.
