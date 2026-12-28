@@ -732,3 +732,6 @@ name = "GaussianObstacle"
 
 [[lean_lib]]
 name = "RelativeMixture"
+
+[[lean_lib]]
+name = "SparseLoads"

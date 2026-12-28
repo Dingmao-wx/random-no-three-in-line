@@ -74,3 +74,16 @@ With the repository's pinned toolchain run `lake build WitnessPacking` inside `l
 The formalization does not derive the posterior formulas from the optimizer, identify the arbitrary-depth path divergence with the terms of (4.3), or formalize the variational argument, sharpness limit or grid asymptotics. The earlier module's header refers to the original section numbering. Its grid lemma now appears in Section 6.
 
 From `lean/` use `lake build IntersectionEntropy`, then `lake env lean --trust=0 CheckIntersectionEntropy.lean` and `lake env lean --trust=0 PrintIntersectionEntropy.lean`. Two Lean 4.19.0 builds with cached dependencies used separate output directories and trust level zero for the module and both inspection files.
+
+### Lean verification of the finite inequalities in Sections 7 and 8
+
+[SparseLoads.lean](../lean/SparseLoads.lean) · [Eleven statements](sparse-loads-statements.txt) · [Axiom lists](sparse-loads-axioms.txt)
+
+* `drop_row` and `prune_iff` prove equivalence of the row constraints of (7.5) with their pruned version under the coordinate upper bounds. Equality at the cutoff permits deletion. The same lower bounds and objective are used on each side.
+* `price_sum`, `price_mass`, `pair_bound` and `score_le_pairs` derive D(X) ≤ H(X) from the stationarity and tightness identities. Substitute the incidence matrix of subsets within edges for u, π(S) for cap and π(X ∩ Y) for meet. This step needs no inequality involving unions.
+* `conditional_bound`, `moment_bound` and `moment_from_prices` give (8.1) for real q = r + 1 ≥ 2. Take p to be the outcome law and f the inclusion indicator divided by the inclusion probability. The product expectation in the pair hypothesis is then π(X ∪ Y)/(π(X)π(Y)). Zero counts are allowed. The last theorem takes price identities and the pair inequality directly.
+* `transform_row` and `transform_mass` prove both contractions in (8.2) given the kernel expansion. The coefficients can be signed.
+
+The module assumes the price identities, the incidence hypotheses and, where used, the kernel expansion or pair inequality. It does not construct an optimizer, verify the transform algorithm or formalize the asymptotic and geometric applications.
+
+From `lean/` run `lake build SparseLoads`, then `lake env lean --trust=0 CheckSparseLoads.lean` and `lake env lean --trust=0 PrintSparseLoads.lean`. For these logs Lean 4.19.0 used cached Mathlib and two separate output directories with trust level zero for all three files.

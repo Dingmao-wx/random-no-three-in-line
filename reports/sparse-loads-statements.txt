@@ -1,0 +1,41 @@
+SparseLoads.drop_row.{u_1} {ι : Type u_1} (row : Finset ι) (a z : ι → ℝ) {t cap : ℝ} (ht : 0 < t)
+  (box : ∀ i ∈ row, t * z i ≤ a i) (small : ∑ i ∈ row, a i ≤ t * cap) : ∑ i ∈ row, z i ≤ cap
+SparseLoads.prune_iff.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} (rows : σ → Finset ι) (a z : ι → ℝ) (cap : σ → ℝ) {t : ℝ}
+  (ht : 0 < t) (box : ∀ (i : ι), t * z i ≤ a i) :
+  (∀ (s : σ), ∑ i ∈ rows s, z i ≤ cap s) ↔ ∀ (s : σ), t * cap s < ∑ i ∈ rows s, a i → ∑ i ∈ rows s, z i ≤ cap s
+SparseLoads.price_sum.{u_2} {σ : Type u_2} [Fintype σ] (y inc : σ → ℝ) {D : ℝ} (hD : 0 < D) (h : ∑ s, y s * inc s = D) :
+  ∑ s, y s * inc s / D = 1
+SparseLoads.price_mass.{u_1} {ι : Type u_1} [Fintype ι] (a z D u : ι → ℝ) {y cap : ℝ} (pos : ∀ (j : ι), 0 < D j)
+  (stat : ∀ (j : ι), a j = z j * D j) (tight : y * cap = y * ∑ j, z j * u j) : y * cap = ∑ j, a j * (y * u j / D j)
+SparseLoads.pair_bound.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} [Fintype ι] [Fintype σ] (a : ι → ℝ) (b : σ → ℝ)
+  (r : ι → σ → ℝ) (kernel : σ → ℝ) (g : ι → ℝ) (ha : ∀ (j : ι), 0 ≤ a j) (hr : ∀ (j : ι) (s : σ), 0 ≤ r j s)
+  (one : ∀ (j : ι), ∑ s, r j s = 1) (mass : ∀ (s : σ), b s = ∑ j, a j * r j s)
+  (dom : ∀ (j : ι) (s : σ), 0 < r j s → kernel s ≤ g j) : ∑ s, b s * kernel s ≤ ∑ j, a j * g j
+SparseLoads.transform_row.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} [Fintype ι] [Fintype σ] (a g : ι → ℝ) (c v : σ → ℝ)
+  (u : ι → σ → ℝ) (h : ∀ (j : ι), g j = ∑ s, c s * v s * u j s) : ∑ j, a j * g j = ∑ s, c s * v s * ∑ j, a j * u j s
+SparseLoads.transform_mass.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} [Fintype ι] [Fintype σ] (a : ι → ℝ) (g : ι → ι → ℝ)
+  (c : σ → ℝ) (u : ι → σ → ℝ) (h : ∀ (i j : ι), g i j = ∑ s, c s * u i s * u j s) :
+  ∑ i, a i * ∑ j, a j * g i j = ∑ s, c s * (∑ i, a i * u i s) ^ 2
+SparseLoads.conditional_bound.{u_1, u_3} {ι : Type u_1} {Ω : Type u_3} [Fintype ι] [Fintype Ω] (a g : ι → ℝ) (p : Ω → ℝ)
+  (f : ι → Ω → ℝ) (v : Ω → ℝ) (K : ℝ) (ha : ∀ (j : ι), 0 ≤ a j) (h : ∀ (j : ι), g j ≤ K * ∑ w, p w * v w * f j w) :
+  ∑ j, a j * g j ≤ K * ∑ w, p w * v w * ∑ j, a j * f j w
+SparseLoads.moment_bound.{u_1, u_3} {ι : Type u_1} {Ω : Type u_3} [Fintype ι] [Fintype Ω] (a D : ι → ℝ) (p Z : Ω → ℝ)
+  (f : ι → Ω → ℝ) {K r : ℝ} (hK : 0 ≤ K) (hr : 1 ≤ r) (ha : ∀ (i : ι), 0 ≤ a i) (hd : ∀ (i : ι), 0 ≤ D i)
+  (hp : ∀ (w : Ω), 0 ≤ p w) (hf : ∀ (i : ι) (w : Ω), 0 ≤ f i w) (one : ∀ (i : ι), ∑ w, p w * f i w = 1)
+  (count : ∀ (w : Ω), ∑ i, a i * f i w = Z w) (bound : ∀ (i : ι), D i ≤ K * ∑ w, p w * f i w * Z w) :
+  ∑ i, a i * D i ^ r ≤ K ^ r * ∑ w, p w * Z w ^ (r + 1)
+SparseLoads.score_le_pairs.{u_1, u_2} {ι : Type u_1} {σ : Type u_2} [Fintype ι] [Fintype σ] (a z D : ι → ℝ)
+  (y cap : σ → ℝ) (u : ι → σ → ℝ) (meet : ι → ι → ℝ) (ha : ∀ (i : ι), 0 ≤ a i) (hd : ∀ (i : ι), 0 < D i)
+  (hy : ∀ (s : σ), 0 ≤ y s) (hc : ∀ (s : σ), 0 < cap s) (hu : ∀ (i : ι) (s : σ), u i s ∈ Set.Icc 0 1)
+  (hm : ∀ (i j : ι), 0 < meet i j) (common : ∀ (i j : ι) (s : σ), 0 < u i s → 0 < u j s → meet i j ≤ cap s)
+  (stat : ∀ (i : ι), a i = z i * D i) (price : ∀ (i : ι), ∑ s, y s * u i s = D i)
+  (tight : ∀ (s : σ), y s * cap s = y s * ∑ j, z j * u j s) (i : ι) : D i ≤ ∑ j, a j * (1 / meet i j)
+SparseLoads.moment_from_prices.{u_1, u_2, u_3} {ι : Type u_1} {σ : Type u_2} {Ω : Type u_3} [Fintype ι] [Fintype σ]
+  [Fintype Ω] (a z D : ι → ℝ) (y cap : σ → ℝ) (u : ι → σ → ℝ) (meet : ι → ι → ℝ) (p Z : Ω → ℝ) (f : ι → Ω → ℝ) {K r : ℝ}
+  (hK : 0 ≤ K) (hr : 1 ≤ r) (ha : ∀ (i : ι), 0 ≤ a i) (hd : ∀ (i : ι), 0 < D i) (hy : ∀ (s : σ), 0 ≤ y s)
+  (hc : ∀ (s : σ), 0 < cap s) (hu : ∀ (i : ι) (s : σ), u i s ∈ Set.Icc 0 1) (hm : ∀ (i j : ι), 0 < meet i j)
+  (common : ∀ (i j : ι) (s : σ), 0 < u i s → 0 < u j s → meet i j ≤ cap s) (stat : ∀ (i : ι), a i = z i * D i)
+  (price : ∀ (i : ι), ∑ s, y s * u i s = D i) (tight : ∀ (s : σ), y s * cap s = y s * ∑ j, z j * u j s)
+  (hp : ∀ (w : Ω), 0 ≤ p w) (hf : ∀ (i : ι) (w : Ω), 0 ≤ f i w) (one : ∀ (i : ι), ∑ w, p w * f i w = 1)
+  (count : ∀ (w : Ω), ∑ i, a i * f i w = Z w) (pair : ∀ (i j : ι), 1 / meet i j ≤ K * ∑ w, p w * f i w * f j w) :
+  ∑ i, a i * D i ^ r ≤ K ^ r * ∑ w, p w * Z w ^ (r + 1)
