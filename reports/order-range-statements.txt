@@ -1,0 +1,54 @@
+OrderRange.mix_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (s : ℝ) : 0 < OrderRange.mix x y s
+OrderRange.mix_one (x y : ℝ) : OrderRange.mix x y 1 = y
+OrderRange.compose {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (t s : ℝ) :
+  OrderRange.mix x (OrderRange.mix x y t) s = OrderRange.mix x y (t * s)
+OrderRange.increase {x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hyz : y < z) (hs : 0 < s) :
+  OrderRange.mix x y s < OrderRange.mix x z s
+OrderRange.mono {x y X Y s : ℝ} (hx : 0 < x) (hy : 0 < y) (hu : x ≤ X) (hv : y ≤ Y) (hs : 0 < s) (ht : s ≤ 1) :
+  OrderRange.mix x y s ≤ OrderRange.mix X Y s
+OrderRange.holder.{u_1} {ι : Type u_1} [Fintype ι] {x y : ι → ℝ} (hx : ∀ (i : ι), 0 < x i) (hy : ∀ (i : ι), 0 < y i)
+  {s : ℝ} (hs : 0 < s) (ht : s ≤ 1) : ∑ i, OrderRange.mix (x i) (y i) s ≤ OrderRange.mix (∑ i, x i) (∑ i, y i) s
+OrderRange.spos.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {x : ι → ℝ} (hx : ∀ (i : ι), 0 < x i) : 0 < ∑ i, x i
+OrderRange.curve_pos.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T : ι → ℝ} (ha : ∀ (i : ι), 0 < a i)
+  (hT : ∀ (i : ι), 0 < T i) (b q t : ℝ) : 0 < OrderRange.curve a T b q t
+OrderRange.interpolate.{u_1} {ι : Type u_1} [Fintype ι] {a T : ι → ℝ} (ha : ∀ (i : ι), 0 < a i)
+  (hT : ∀ (i : ι), 0 < T i) (b q t : ℝ) {s : ℝ} (hs : 0 < s) (ht : s ≤ 1) :
+  OrderRange.curve a T b q (t * s) ≤ OrderRange.mix (OrderRange.curve a T b q 0) (OrderRange.curve a T b q t) s
+OrderRange.extend_up.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T : ι → ℝ} {b q t l Q : ℝ}
+  (ha : ∀ (i : ι), 0 < a i) (hT : ∀ (i : ι), 0 < T i) (hQ : 0 < Q) (hl : 0 < l) (hlt : l ≤ t)
+  (base : OrderRange.curve a T b q t ≤ OrderRange.mix (OrderRange.curve a T b q 0) Q t) :
+  OrderRange.curve a T b q l ≤ OrderRange.mix (OrderRange.curve a T b q 0) Q l
+OrderRange.extend_down.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T : ι → ℝ} {b q t l Q : ℝ}
+  (ha : ∀ (i : ι), 0 < a i) (hT : ∀ (i : ι), 0 < T i) (hQ : 0 < Q) (ht : 0 < t) (htl : t ≤ l)
+  (base : OrderRange.mix (OrderRange.curve a T b q 0) Q t ≤ OrderRange.curve a T b q t) :
+  OrderRange.mix (OrderRange.curve a T b q 0) Q l ≤ OrderRange.curve a T b q l
+OrderRange.left_boundary.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T : ι → ℝ} {b q l Q : ℝ}
+  (ha : ∀ (i : ι), 0 < a i) (hT : ∀ (i : ι), 0 < T i) (hQ : 0 < Q) (hl : 0 < l) (hl1 : l ≤ 1)
+  (opt : OrderRange.curve a T b q 1 ≤ Q) : OrderRange.curve a T b q l ≤ OrderRange.mix (OrderRange.curve a T b q 0) Q l
+OrderRange.right_boundary.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T : ι → ℝ} {b q l Q : ℝ}
+  (ha : ∀ (i : ι), 0 < a i) (hT : ∀ (i : ι), 0 < T i) (hQ : 0 < Q) (hl1 : 1 ≤ l)
+  (opt : Q ≤ OrderRange.curve a T b q 1) : OrderRange.mix (OrderRange.curve a T b q 0) Q l ≤ OrderRange.curve a T b q l
+OrderRange.obj_pos.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a z : ι → ℝ} (ha : ∀ (i : ι), 0 < a i)
+  (hz : ∀ (i : ι), 0 < z i) (q : ℝ) : 0 < OrderRange.obj a z q
+OrderRange.cancel {q A D Z : ℝ} (ha : 0 < A) (hd : 0 < D) (hz : 0 < Z) (b : ℝ) (hq : 0 < q) :
+  OrderRange.mix (Z * D ^ b) (A * D ^ (b + 1 / q * (q - b) - 1)) q = A ^ q * Z ^ (1 - q)
+OrderRange.above.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T z : ι → ℝ} {b q l : ℝ} (ha : ∀ (i : ι), 0 < a i)
+  (hT : ∀ (i : ι), 0 < T i) (hz : ∀ (i : ι), 0 < z i) (hq : 1 < q) (hl : 0 < l) (hr : l ≤ 1 / q)
+  (price : ∑ i, z i * T i ^ b ≤ OrderRange.curve a T b q 0) :
+  OrderRange.curve a T b q l ≤ OrderRange.mix (OrderRange.curve a T b q 0) (OrderRange.obj a z q) l
+OrderRange.below.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {a T z : ι → ℝ} {b q l : ℝ} (ha : ∀ (i : ι), 0 < a i)
+  (hT : ∀ (i : ι), 0 < T i) (hz : ∀ (i : ι), 0 < z i) (hq : 0 < q) (hq1 : q < 1) (hr : 1 / q ≤ l)
+  (price : ∑ i, z i * T i ^ b ≤ OrderRange.curve a T b q 0) :
+  OrderRange.mix (OrderRange.curve a T b q 0) (OrderRange.obj a z q) l ≤ OrderRange.curve a T b q l
+OrderRange.price_bound.{u_1, u_2} {ι : Type u_1} [Fintype ι] {a T z : ι → ℝ} {b q : ℝ} {κ : Type u_2} [Fintype κ]
+  (inc : κ → ι → ℝ) (y cap : κ → ℝ) (hy : ∀ (j : κ), 0 ≤ y j) (scores : ∀ (i : ι), T i ^ b = ∑ j, y j * inc j i)
+  (feas : ∀ (j : κ), ∑ i, z i * inc j i ≤ cap j) (cost : ∑ j, y j * cap j = OrderRange.curve a T b q 0) :
+  ∑ i, z i * T i ^ b ≤ OrderRange.curve a T b q 0
+OrderRange.row_formula (p e : ℝ) (j : ℕ) :
+  p ^ j * ((↑j + 2) * (↑j + 1) / 2 * e + (↑j + 2) * (1 - e) / 2) = OrderRange.load p e j
+OrderRange.row_step {p e : ℝ} (hp : 0 ≤ p) (he : 0 ≤ e) (j : ℕ) :
+  OrderRange.load p e (j + 1) ≤ OrderRange.load p e j * (3 * p * (1 + e) / 2)
+OrderRange.row_capacity {p e : ℝ} (hp : 0 ≤ p) (he : 0 ≤ e) (small : 3 * p * (1 + e) ≤ 2) (j : ℕ) :
+  OrderRange.load p e j ≤ 1
+OrderRange.half_rows {e : ℝ} (he : 0 ≤ e) (h : e ≤ 1 / 3) (j : ℕ) : OrderRange.load (1 / 2) e j ≤ 1
+OrderRange.quarter_rows {e : ℝ} (he : 0 ≤ e) (h : e ≤ 1) (j : ℕ) : OrderRange.load (1 / 4) e j ≤ 1

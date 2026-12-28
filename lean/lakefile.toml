@@ -744,3 +744,6 @@ name = "CenteredMixture"
 
 [[lean_lib]]
 name = "SamplingLaw"
+
+[[lean_lib]]
+name = "OrderRange"

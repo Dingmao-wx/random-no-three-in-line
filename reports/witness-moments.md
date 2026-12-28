@@ -163,3 +163,11 @@ The endpoints enclose the **order-specific optimum** P(q). For the raw moment on
 Corollary 11.2 bounds the interval width in divergence units before outward rounding. For the calculator the bound is log(factor) + (q−1)² R²/(8q), where R is the range of log scores. With exact optimization the precise worst price error at a given range is attained by two independent singleton edges. Its scalar maximization is the classical [generalized Kantorovich constant](https://www.mathnet.ru/eng/pa286).
 
 Run `python -B manuscripts/witness-moments/check_orders.py` from the repository root. It checks every row in two small blocks, a rank-17 hit gap, 1,575 power enclosures and 36 comparisons with explicit order-specific optima. Larger examples use rational bounds on the two types of cores without constructing their edge sets. They test both signs of q−b above and below order one, and the hit case. The full continuum and tensor argument are proved in the manuscript.
+
+### Lean verification in Section 11
+
+[OrderRange.lean](../lean/OrderRange.lean) · [Statements](order-range-statements.txt) · [Axioms](order-range-axioms.txt)
+
+The file treats finite positive arrays. `price_bound` proves the budget inequality from a row certificate. `cancel`, `holder`, `interpolate`, `extend_up` and `extend_down` yield `above` and `below` for any positive competitor. Take the order-q optimizer for the theorem. The other two comparisons follow from `left_boundary` and `right_boundary` given the same-order optimality inequality. At q = 0 only the first of these is used. The final five statements cover the scalar row formula and capacity recurrence for the adjacent levels, including the two group sizes.
+
+From `lean/` run `lake build OrderRange`, then `lake env lean --trust=0 CheckOrderRange.lean` and `lake env lean --trust=0 PrintOrderRange.lean`. We built all three files with Lean 4.19.0 at trust level zero twice using a cached Mathlib. The 23 statements do not formalize optimizer existence, the construction and amplification of examples, the divergence identity with logarithms, Corollary 11.2 or the calculator.
