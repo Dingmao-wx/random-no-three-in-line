@@ -1,0 +1,280 @@
+\section{Comparing two arbitrary optimizing orders}\label{sec:orders}
+
+Which other moments can be certified by the packing computed at a
+given order? We give the exact range along the line between two
+optimized log moments. Both ends are sharp even when every site
+is retained independently with probability one half.
+
+For $b>0$ let $z^{(b)}$ be the optimizer defining $P_b$, using
+\eqref{prog} at $b=1$ and setting $P_1=m$. Write
+\[
+ T_X=a_X/z_X^{(b)},\qquad H_t=\sum_X a_X T_X^{t-1}
+       \quad(t\in\mathbb R).
+\]
+Thus $H_b=P_b$, and for $b=1$ we have $H_t=M_t$. Negative indices
+refer only to the positive scores, with no mass added at zero.
+For a second order $q\ge0$ different from $b$ and $1$, put
+\[
+ t_\lambda=b+\lambda(q-b),\qquad
+ C_\lambda=P_b^{1-\lambda}P_q^\lambda,\qquad \lambda>0.
+\]
+
+\begin{theorem}[Sharp comparison of two orders]\label{ord:range}
+For every sampling law the following inequalities hold in exactly
+the indicated universal ranges.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Second order & $H_{t_\lambda}\le C_\lambda$
+             & $H_{t_\lambda}\ge C_\lambda$\\
+\midrule
+$q>1$ & $0<\lambda\le1/q$ & $\lambda\ge1$\\
+$0<q<1$ & $0<\lambda\le1$ & $\lambda\ge1/q$\\
+$q=0$ & $0<\lambda\le1$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside each stated range the proposed bound can fail by a factor
+$\exp(c k)$ for some $c>0$ along a sequence of simple uniform
+hypergraphs of rank $k$ on $O(k)$ vertices, with unit weights and
+independent fair retention. Constants may depend on $b,q,\lambda$.
+For $0\le q<1$ the entire column $H_{t_\lambda}\ge C_\lambda$,
+including sharpness, remains valid with $\E Z^q$ in place of $P_q$
+in $C_\lambda$.
+\end{theorem}
+
+For instance, the common log optimizer gives, for $0<q<1$,
+\begin{equation}\label{ord:small}
+ \E Z^q\le P_q\le m^{1-q}M_{2-1/q}^{\,q}.
+\end{equation}
+At $q=1/2$ this says $\E\sqrt Z\le\sqrt{m M_0}$. No score index strictly between zero and
+one works with the corresponding interpolation weights. At $q=0$ no fixed finite negative score
+index suffices for this type of upper bound on the hit probability.
+For $q>1$ and $b=1$ we recover \eqref{tr:holder}. In that case
+replacing $P_q$ by the raw moment can improve the range under
+independence, as seen in Section~\ref{sec:law}.
+
+\subsection{The comparison and its exact remainder}
+
+The positive argument works for any compact convex set of
+subprobabilities containing a strictly positive point. For the
+general relation between power utility and reverse R\'enyi
+projection see \cite[Section 6]{LRR}. Here we evaluate the
+projection at one order using the supporting hyperplane at another.
+
+\begin{proof}[Proof of the bounds]
+Log convexity of $H_t$ and $H_q\ge P_q$ for $q>1$ give
+$H_{t_\lambda}\ge C_\lambda$ for $\lambda\ge1$.
+For $0\le q<1$ use $H_q\le P_q$ and interpolate for $\lambda\le1$.
+For the other column suppose $q>0$ and put $\beta=t_{1/q}$.
+The first variation at $z^{(b)}$ gives
+$\sum_X z_X T_X^b\le P_b$ for every feasible $z$.
+Hence the vectors
+\[
+ h_X=\frac{a_X T_X^{\beta-1}}{H_\beta},\qquad
+ v_X=\frac{z_X^{(q)} T_X^b}{P_b}
+\]
+are a probability and a subprobability, respectively. Completing
+both at a cemetery state as in Section 3 gives the exact identity
+\begin{equation}\label{ord:gap}
+ \log(C_{1/q}/H_\beta)
+   =\frac{q-1}{q}D_q(h\Vert v),\qquad
+ D_q(h\Vert v)=\frac{\log\sum_X h_X^q v_X^{1-q}}{q-1}.
+\end{equation}
+Indeed $q(\beta-1)+b(1-q)=0$. Nonnegativity follows by Jensen
+applied to $(v_X/h_X)^{1-q}$ under $h$.
+Equality holds precisely when $h=v$.
+Now $\log(H_{t_\lambda}/C_\lambda)$ is convex and vanishes at
+zero. Interpolate to $1/q$ for $q>1$ and extrapolate from $1/q$
+for $q<1$. Finally $\E Z^q\le P_q$ for $q<1$ by assignment.
+\end{proof}
+
+\subsection{Two adjacent levels suffice for sharpness}
+
+\begin{proof}[Proof of sharpness]
+For the boundary at $\lambda=1$ take a three-leaf star and an
+isolated edge on disjoint sites. Put mass $1/6$ on each spoke and
+$1/4$ on the isolated edge. This is feasible and optimal at every
+$b$, by pricing the centre at $(3/2)^b$ and the isolated edge at
+one. Thus $H_q=P_q$ and strict log convexity gives both required
+failures across $\lambda=1$.
+
+For the other boundary take $n+1$ groups of $d$ fair sites each.
+A group is present if all its sites are present, with probability
+$p=2^{-d}$. Short cores consist of any $n-1$ whole groups, long
+cores of any $n$. For each short core use $2^{2d}$ copies,
+each with $2d$ additional private fair sites. For each long core
+use $J$ copies, each with $d$ additional private fair sites.
+All private sets are mutually disjoint and disjoint from the core
+sites. The edges are distinct and have size $(n+1)d$. Given the
+core, expected numbers of realized copies are one and $Jp$.
+
+Set
+\[
+ L=\binom{n+1}{2}p^{n-1},\qquad
+ u=1+2p^2 J n^{-1/b},\qquad \eta=1/u,\quad x=1-\eta .
+\]
+Use total masses $\eta p^{n-1}$ and $x p^{n-1}/2$ per short and
+long core respectively, split equally among copies. Then scores
+are $u$ and $u n^{1/b}$. Pricing each short core at $u^b$ certifies
+optimality once feasibility is checked, since two long cores
+extend each short core and a long core contains $n$ short cores.
+Consequently
+\begin{equation}\label{ord:curve}
+ H_t=L u^t(\eta+x n^{(t-b)/b}),\qquad P_b=L u^b.
+\end{equation}
+
+\paragraph{Capacity check.}
+Take either $d=1$, $\eta\le1/3$, or $d=2$, $x\le1/2$.
+A row containing a private site has at most one extension and the
+mass of that edge is at most its probability, since both scores
+are at least one. For other rows complete all touched groups,
+which keeps the extensions and can only reduce capacity.
+At $n$ groups the required inequality is $x\le2p$. For $n-1-j$
+groups, including the empty row, the load divided by capacity is
+\begin{equation}\label{ord:rows}
+ p^j\left\{\binom{j+2}{2}\eta+(j+2)x/2\right\}
+     =p^j(j+2)(1+j\eta)/2.
+\end{equation}
+It equals one at $j=0$. Consecutive ratios are at most
+$3p(1+\eta)/2\le1$.
+
+\paragraph{Bounds at the second order.}
+Write $F_q=P_q/(L u^q)$ and $G_q=\E Z^q/(L u^q)$.
+With constants independent of $n,J$, for $J\ge 2^d$,
+\begin{align}
+ F_q&\ll_q \eta^q+x^q n^{(q-b)/b} &&(q>1),\label{ord:high}\\
+ F_q\ge G_q&\gg_q \eta^q+x^q n^{(q-b)/b} &&(0\le q<1).\label{ord:low}
+\end{align}
+For the upper bound use the same masses with $(\eta,x)$ replaced
+by $(1/3,2/3)$ for $d=1$ and $(1/2,1/2)$ for $d=2$.
+The same row check applies, including private sites since $J\ge2^d$.
+The two terms in the objective acquire factors equal to the
+respective replacement proportions raised to $1-q$.
+
+For the lower bound, exactly $n-1$ present groups have probability
+$L(1-p)^2$. A specified copy on that core succeeds with probability
+$p^2$. Exactly $n$ present groups have probability $2Lp(1-p)/n$.
+There the long count is binomial with mean $Jp\ge1$ and second
+moment at most twice its mean squared. With probability at least
+$1/8$ it reaches half the mean by Paley--Zygmund. Use
+$Jp/u=x n^{1/b}/(2p)$. This proof also covers the hit convention
+at zero.
+
+\paragraph{Choosing the proportions.}
+Put $a=(q-b)/b\ne0$. We require $x/\eta\asymp n^{-\rho a}$, where
+\[
+ \rho=1/q\quad(q>1,\ \lambda>1/q),\qquad
+ \rho=\lambda\quad(0\le q<1,\ q\lambda<1).
+\]
+Choose $d=2$ for $a>0$ and $d=1$ for $a<0$, and take
+$J=\lceil n^{1/b-\rho a}/(2p^2)\rceil$. The exponent is positive,
+since for $a>0$ it is at least $1/q$. The row conditions hold for
+large $n$. Divide both sides of the comparison by $L u^{t_\lambda}$.
+The score side becomes $\eta+x n^{\lambda a}$ and the other side
+becomes $F_q^\lambda$.
+
+For $q>1$ we have $F_q\ll_q\eta^q$ by \eqref{ord:high}.
+If $a>0$ the score side diverges while $F_q$ stays bounded.
+If $a<0$ the score side is at least $\eta$, whereas
+$F_q^\lambda\ll_{q,\lambda}\eta^{q\lambda}=o(\eta)$.
+For $0\le q<1$ the score side is comparable to $\eta$.
+If $a>0$ then $G_q\gg_q n^{a(1-q\lambda)}\to\infty$ by
+\eqref{ord:low}. If $a<0$ then
+$G_q^\lambda/\eta\gg_{q,\lambda}\eta^{q\lambda-1}\to\infty$.
+These are the desired failures.
+
+Finally fix a finite example with strict failure and take Cartesian
+powers on disjoint sites. The product certificate in Theorem~\ref{opt}
+multiplies the optimizing masses at $b$, so all $H_t$ multiply.
+The optimized values and raw moments multiply too. Rank and vertex
+count grow linearly in the number of factors, giving the claimed
+exponential factors.
+\end{proof}
+
+\paragraph{A numerical hit separation.}
+Take $b=d=1$, $n=16$, $J=512$. Then $\eta=1/17$ and $x=16/17$.
+The common packing has mass $M_0=2L/17$. Exactly fifteen present
+groups contribute at least
+$L(1-(3/4)^4)/4=175L/1024$ to the hit probability, using all four
+private trials on the unique short core. Thus on $s$ independent
+factors of rank $17$ the hit probability exceeds the packing mass
+by a factor at least $(2975/2048)^s$.
+
+\subsection{How far can one reuse a numerical solution?}
+
+The comparison gives a computable interval without solving a second
+optimization problem. For positive scores $d_X$ obtained by summing
+nonnegative row prices over $S\subseteq X$, let $W$ be the price
+cost $\sum_S\pi(S)y_S$. For $q>0$, $q\ne1$, put
+\[
+ V_q(d)=W^{1-q}\left(\sum_X a_X d_X^{1-1/q}\right)^q.
+\]
+For any positive feasible $z$, the endpoints $V_q(d)$ and $M_{z,q}$
+bracket $P_q$. The price endpoint is lower for $q>1$ and upper
+for $q<1$. Indeed use $\sum_X z_X^{(q)}d_X\le W$ in the proof
+of \eqref{ord:gap}, replacing $T_X^b$ by $d_X$ and $P_b$ by $W$.
+The optimal order-$q$ prices attain equality. This also gives a
+one-sided bound on the raw moment via assignment.
+
+\begin{corollary}\label{ord:width}
+Use the primal and prices at $b$, so $d_X=T_X^b$ and $W=P_b$.
+Let $R=\max_X\log T_X-\min_X\log T_X$. The width of this interval
+in R\'enyi divergence units satisfies
+\begin{equation}\label{ord:widthbound}
+ 0\le\frac{\log(H_q/V_q(d))}{q-1}
+       \le\frac{(q-b)^2}{8q}R^2 .
+\end{equation}
+The constant $1/8$ is best possible. For the unfinished log search
+of Section 3.2 use $b=1$, $R$ computed from $d_X$, and replace $H_q$
+by $M_{z,q}$ on the left. Add $\log r$ to the upper bound, where
+$r$ is the maximum relative load before rescaling.
+\end{corollary}
+\begin{proof}
+Put $f(t)=\log H_t$. Its second derivative is the variance of
+$\log T_X$ with weights proportional to $a_X T_X^{t-1}$.
+Measuring squared deviations from the midpoint gives
+$0\le f''\le R^2/4$. The log ratio is
+$f(q)-q f(\beta)+(q-1)f(b)$, with $\beta=b+(q-b)/q$.
+Apply the convexity comparison at $\beta$ for $q>1$, or at $q$
+for $q<1$, to each of $f(t)$ and $R^2t^2/8-f(t)$. This yields
+\eqref{ord:widthbound}. For independent singleton edges of weights
+one and two with probabilities $1/3$ and $1/6$, both singleton
+constraints are saturated. At $b=1$ the log scores have equal
+prior masses, so $f''(1)=R^2/4$. As $q\to1$, Taylor expansion
+gives equality to leading order. This sharpness concerns the width
+between the two certificates.
+
+For the unfinished search take $H_t=\sum_X a_X d_X^{t-1}$, so
+$H_1=W=m$ and $M_{z,q}=r^{q-1}H_q$. The same argument applies.
+\end{proof}
+
+For example, after one log optimization the interval width at
+orders near one is quadratic in the displacement from one, apart
+from the measurable stopping error. The routine
+\texttt{Certificate.optimized} in \texttt{packing.py} encloses both
+endpoints by outward rational rounding for positive rational orders.
+The bound \eqref{ord:widthbound} precedes this numerical rounding.
+
+\paragraph{Exact worst case for the price certificate.}
+At fixed $b,q,R$ as in Corollary~\ref{ord:width} with exact
+optimization, put $s=\exp(|q-b|R/q)$. The maximum width and the
+maximum absolute error of the price endpoint in divergence units
+are both
+\[
+ \max_{0\le p\le1}\frac{1}{q-1}
+       \log\frac{1-p+p s^q}{(1-p+p s)^q}.
+\]
+The scalar extremum is the generalized Kantorovich constant
+in logarithmic units, cf.\ \cite{Dannan}. Indeed, under masses
+$a_X T_X^{b-1}/P_b$, take $Y=T_X^{(q-b)/q}$ divided by its
+minimum. Then $1\le Y\le s$ and $H_q/V_q(d)=\E Y^q/(\E Y)^q$.
+Replacing $Y$ by a variable on $\{1,s\}$ of the same mean increases
+the width by the chord inequality (weakly, in both cases).
+For $s>1$ the maximizing $p$ is interior. Take independent singleton
+edges of weights $1,e^R$ and choose inclusion probabilities
+proportional to the desired endpoint masses divided by the
+corresponding weights to power $b$, with sum at most one.
+All singleton constraints are simultaneously saturated at every
+order. Hence $H_q=P_q$ and the entire width is price error.
+For $s=1$ both errors vanish.

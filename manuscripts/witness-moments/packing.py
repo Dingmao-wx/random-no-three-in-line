@@ -30,6 +30,31 @@ def fixed_size(n, l):
     return lambda S: Q(comb(l, len(S)), comb(n, len(S)))
 
 
+def _power_interval(base, exponent, bits):
+    """Enclose a positive rational to a rational power, by integer comparisons."""
+    base, exponent = Q(base), Q(exponent)
+    if base <= 0 or type(bits) is not int or bits < 1:
+        raise ValueError("need a positive base and positive integer precision")
+    v = base**exponent.numerator
+    d = exponent.denominator
+    if d == 1:
+        return v, v
+    # Choose a dyadic step, then take the floor of (v / step**d)**(1/d).
+    e = (v.numerator.bit_length() - v.denominator.bit_length()) // d
+    step = Q(2)**(e - bits)
+    y = v / step**d
+    n = y.numerator // y.denominator
+    lo, hi = 0, 1 << ((n.bit_length() + d - 1)//d)
+    while hi-lo > 1:
+        mid = (hi+lo)//2
+        if mid**d <= n:
+            lo = mid
+        else:
+            hi = mid
+    assert 0 < lo and lo**d <= y < hi**d
+    return lo*step, (lo if lo**d == y else hi)*step
+
+
 @dataclass
 class Certificate:
     pi: dict
@@ -39,6 +64,32 @@ class Certificate:
     D: dict
     B: int
     factor: Q
+
+    def optimized(self, order, bits=64):
+        """Outward rational bounds on the order-specific packing P_q, Section 11.
+
+        Supply an int or Fraction. A modest numerator and denominator are
+        recommended. The lower endpoint for q>1 or upper endpoint for q<1
+        applies also to E[Z**q]. The other endpoint need not bound E[Z**q].
+        """
+        if isinstance(order, float):
+            raise TypeError("use Fraction for a fractional order")
+        q = Q(order)
+        if q <= 0 or type(bits) is not int or bits < 1:
+            raise ValueError("need a positive order and positive integer precision")
+        m = sum(self.a.values())
+        if q == 1:
+            return m, m
+        # For q>1 round primal terms up, price terms down. Reverse for q<1.
+        i = int(q > 1)
+        primal = sum(a*_power_interval(a/self.z[X], q-1, bits)[i]
+                     for X, a in self.a.items())
+        tilted = sum(a*_power_interval(self.D[X], 1-1/q, bits)[1-i]
+                     for X, a in self.a.items())
+        price = m*_power_interval(tilted/m, q, bits)[1-i]
+        lo, hi = (price, primal) if i else (primal, price)
+        assert 0 < lo <= hi
+        return lo, hi
 
     def expected_parts(self):
         """E of each summand y[S] * sum_{X containing S} raw[X] I_X / pi(X)."""

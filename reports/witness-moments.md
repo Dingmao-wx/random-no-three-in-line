@@ -1,6 +1,6 @@
 # One fractional packing for weighted hypergraph counts
 
-[23-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
+[27-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
 
 The input is any finite family of candidate sets with positive weights. For each subset of a candidate, the total assigned mass of candidates containing that subset cannot exceed its inclusion probability. Maximize a weighted sum of logarithms under these constraints. One resulting list of numbers gives moment bounds, likelihood estimates under planting and tests for every cost ratio. Section 3.2 also covers incomplete optimization. The law must have log-submodular **inclusion probabilities** for the two-sided bounds. The program only queries those probabilities, so the caller must check this assumption. Both uniform fixed-size sampling and independent retention qualify.
 
@@ -126,3 +126,40 @@ Run `python -B manuscripts/witness-moments/check_laws.py`. The compact n = 2 tes
 * `square_gap` proves the finite squared-error estimate. `signed_row`, `split_row` and `explicit_gap` cover the signed capacity of a tight row, averaging with nonnegative splitting fractions and the scalar separation at order two. The formal proof assumes the indicated estimates for the inputs. The construction of the laws, tensorisation and the exponential separation in full generality remain paper proofs.
 
 From `lean/` run `lake build SamplingLaw`, then `lake env lean --trust=0 CheckSamplingLaw.lean` and `lake env lean --trust=0 PrintSamplingLaw.lean`. The logs use Lean 4.19.0 with cached Mathlib and trust level zero for all three files in two separate output directories.
+
+### Comparing any two optimizing orders
+
+[Section 11](../manuscripts/witness-moments/orders.tex) · [Check program](../manuscripts/witness-moments/check_orders.py) · [Output](order-range-checks.txt)
+
+Fix the order b > 0 at which the packing was optimized, using the log optimizer at b = 1. Write T for its edge scores and H(t) for the resulting moment at order t. Compare H(b + λ(q−b)) with P(b)^(1−λ) P(q)^λ. Here λ > 0 and q differs from b and 1.
+
+| Second order | Score at most comparison | Score at least comparison |
+| --- | --- | --- |
+| q > 1 | λ ≤ 1/q | λ ≥ 1 |
+| 0 < q < 1 | λ ≤ 1 | λ ≥ 1/q |
+| q = 0 | λ ≤ 1 | never universally |
+
+Between the two boundaries either strict sign can occur. Outside any listed range, even fair independent retention on simple uniform hypergraphs with unit weights allows exponentially large failures. For q below one, including zero, the last column is unchanged if the raw moment replaces P(q) in the comparison. For q above one the distinction in Section 10 is essential. The endpoint proof works on convex sets of subprobabilities. See [Larsson, Ramdas and Ruf, Section 6](https://arxiv.org/abs/2402.18810) for reverse Rényi projection. The sharpness proof needs actual hypergraph realizations.
+
+### Certified intervals without reoptimizing
+
+From the manuscript directory try
+
+```python
+from fractions import Fraction as F
+from itertools import combinations
+from packing import solve, product_law
+
+family = {frozenset(X): 64 if r == 4 else 1
+          for r in (3, 4) for X in combinations(range(5), r)}
+cert = solve(family, product_law([F(1, 2)]*5))
+for q in (F(1, 2), F(2, 3), F(1), F(2)):
+    lo, hi = cert.optimized(q, bits=64)
+    print(q, lo, hi)
+```
+
+The endpoints enclose the **order-specific optimum** P(q). For the raw moment only the upper endpoint for q < 1 or the lower endpoint for q > 1 follows in general. At one both give the mean. Use positive integers or fractions with modest numerator and denominator. Large integer powers can be expensive. The bits parameter controls the dyadic step for each root, with each enclosure verified by integer comparisons. It does not prescribe the width of the final interval. Raising the precision reduces rounding error. More iterations may reduce the stopping error. Neither removes the cost of using prices from a different order.
+
+Corollary 11.2 bounds the interval width in divergence units before outward rounding. For the calculator the bound is log(factor) + (q−1)² R²/(8q), where R is the range of log scores. With exact optimization the precise worst price error at a given range is attained by two independent singleton edges. Its scalar maximization is the classical [generalized Kantorovich constant](https://www.mathnet.ru/eng/pa286).
+
+Run `python -B manuscripts/witness-moments/check_orders.py` from the repository root. It checks every row in two small blocks, a rank-17 hit gap, 1,575 power enclosures and 36 comparisons with explicit order-specific optima. Larger examples use rational bounds on the two types of cores without constructing their edge sets. They test both signs of q−b above and below order one, and the hit case. The full continuum and tensor argument are proved in the manuscript.

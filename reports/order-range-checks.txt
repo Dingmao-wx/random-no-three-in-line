@@ -1,0 +1,10 @@
+d=1  J=12  edges=72  rows=687  all capacities and scores pass
+d=2  J=8  edges=128  rows=29359  all capacities and scores pass
+rank 17  hit/M0 >= 2975/2048
+1575 signed rational powers verified by integer powers
+36 enclosures verified against exact order-dependent optima and sample side
+b=1  q=2  n=2^16  Hq/Pq > 63
+b=4  q=2  n=2^32  Hq/Pq > 56
+b=1  q=1/2  n=2^48  raw/Hq > 63
+b=1/4  q=1/2  n=2^32  raw/Hq > 383
+b=1  q=0  n=2^16  raw/Hq > 1023
