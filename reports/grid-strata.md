@@ -13,3 +13,11 @@ Take d → ∞, d ≤ C₀ log L and keep k/m in a compact positive interval in 
 - The layer sum uses the first moment loss of exceptional levels and the second moment bound *within* each level. Minkowski allows arbitrary dependence across levels. Interpolation with the full first moment is performed last so that the log error vanishes linearly at one.
 
 Run `python -B manuscripts/grid/check_strata.py` from the repository root. It checks finite scalar inequalities and exact rational examples including ties, masked sites, zero and complete overlap. It does not verify the entropy argument or asymptotics. The result is coarser than the spatial estimates of Section 14. The upper endpoint tends to one. The full second moment at criticality remains open here.
+
+### Lean scope
+
+[StratifiedMoments.lean](../lean/StratifiedMoments.lean) · [Statements](strata-statements.txt) · [Axioms](strata-axioms.txt)
+
+The module contains eleven finite theorems shared with [Section 9 of the packing draft](witness-moments.md). The grid steps are the tangent identity, positivity and monotonicity of its remainder, (22.8), the scalar cost of shifting the test, the quantile comparison with mass loss, the summed tangent identity, cancellation of the spatial constants, and the sign and size of the exceptional-level exponent. The quantile lemma takes as input the filling identity for a lower quantile and a test error. The rare-level lemma uses c/d ≤ 1/4 and Cc ≤ 1/8. The module does not derive the entropy or net estimates, carry out the asymptotic argument or verify Theorem 22.1 end to end.
+
+From `lean/` run `lake build StratifiedMoments`, then `lake env lean --trust=0 CheckStratifiedMoments.lean` and `lake env lean --trust=0 PrintStratifiedMoments.lean`. The two recorded checks use Lean 4.19.0, cached Mathlib, trust level zero for all three files and separate output directories.

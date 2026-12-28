@@ -1,0 +1,27 @@
+StratifiedMoments.tangent (x w : ℝ) : x ^ 3 = 3 * w ^ 2 * x - 2 * w ^ 3 + StratifiedMoments.rem3 x w
+StratifiedMoments.rem3_pos {x w : ℝ} (hx : 0 ≤ x) (hw : 0 ≤ w) : 0 ≤ StratifiedMoments.rem3 x w
+StratifiedMoments.rem3_mono {c x w : ℝ} (hw : 0 ≤ w) (hc : w ≤ c) (hx : c ≤ x) :
+  StratifiedMoments.rem3 c w ≤ StratifiedMoments.rem3 x w
+StratifiedMoments.clipped_cubic {x y c w : ℝ} (hx : c ≤ x) (hy : c ≤ y) (hc : 0 ≤ c) (hw : 0 ≤ w) :
+  3 * w ^ 2 * (x + y - c) - 4 * w ^ 3 + 3 * (w ^ 2 - min c w ^ 2) * c + 2 * min c w ^ 3 ≤ x ^ 3 + y ^ 3 - c ^ 3
+StratifiedMoments.shift_loss {v g w : ℝ} (hv : 0 ≤ v) (hg : 0 ≤ g) (hv' : v ≤ w) (hg' : g ≤ w) :
+  w * (w - g) ^ 2 ≤ 6 * w ^ 2 * (w - v) + 2 * StratifiedMoments.rem3 v g
+StratifiedMoments.price_budget.{u_1, u_2} {ι : Type u_1} [Fintype ι] {σ : Type u_2} [Fintype σ] (a z zopt D : ι → ℝ)
+  (u : ι → σ → ℝ) (y cap : σ → ℝ) (hy : ∀ (s : σ), 0 ≤ y s) (feas : ∀ (s : σ), ∑ i, z i * u i s ≤ cap s)
+  (tight : ∀ (s : σ), y s * cap s = y s * ∑ i, zopt i * u i s) (price : ∀ (i : ι), D i = ∑ s, y s * u i s)
+  (stat : ∀ (i : ι), a i = zopt i * D i) : ∑ i, z i * D i ≤ ∑ i, a i
+StratifiedMoments.transfer.{u_1} {ι : Type u_1} [Fintype ι] (a z D : ι → ℝ) {r m : ℝ} (hr : 1 < r)
+  (ha : ∀ (i : ι), 0 ≤ a i) (hz : ∀ (i : ι), 0 < z i) (hd : ∀ (i : ι), 0 ≤ D i) (budget : ∑ i, z i * D i ≤ m) :
+  ∑ i, a i * D i ^ (1 - 1 / r) ≤ m ^ (1 - 1 / r) * (∑ i, a i ^ r * z i ^ (1 - r)) ^ (1 / r)
+StratifiedMoments.quantile.{u_1} {ι : Type u_1} [Fintype ι] (X w c v f : ι → ℝ) (y shift loss err : ℝ)
+  (unitX : ∑ i, X i = 1) (unitW : ∑ i, w i = 1) (hc : ∀ (i : ι), 0 ≤ c i) (sub : ∀ (i : ι), c i ≤ X i) (hy : 0 ≤ y)
+  (mass : ∑ i, v i - loss ≤ ∑ i, c i) (fill : ∀ (i : ι), v i * (y - f i) = w i * max (y - f i) 0)
+  (test : ∑ i, X i * (max (y - f i) 0 - shift) ≤ ∑ i, w i * (max (y - f i) 0 - shift) + err) :
+  ∑ i, v i * f i - err - loss * y ≤ ∑ i, c i * f i
+StratifiedMoments.net_identity.{u_1} {ι : Type u_1} [Fintype ι] (v g w : ι → ℝ) :
+  ∑ i, v i * (3 * (w i ^ 2 - g i ^ 2)) + 2 * ∑ i, g i ^ 3 =
+    3 * ∑ i, v i * w i ^ 2 - ∑ i, v i ^ 3 + ∑ i, StratifiedMoments.rem3 (v i) (g i)
+StratifiedMoments.cancel (a D J H α : ℝ) :
+  (2 - α) * (H + 3 * a * D * J) + (-4 + 2 * α) * a * D * J = (2 - α) * (H + a * D * J)
+StratifiedMoments.rare_level {c d C u : ℝ} (hd : 0 < d) (hu : 0 ≤ u) (ht : c / d ≤ 1 / 4) (hC : C * c ≤ 1 / 8) :
+  (1 - c / d) * (-u / 2) + c / d * (C * d * u) ≤ -u / 4
