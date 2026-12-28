@@ -1,0 +1,3 @@
+Positive post-stop cost and positive interval excess confirmed
+269 ordered observation schedules passed, including all partial schedules
+3 prescribed divergence polynomials and 51 second-derivative identities passed

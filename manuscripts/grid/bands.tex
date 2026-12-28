@@ -1,0 +1,239 @@
+\section{The spectrum of a predictable label}\label{sec:bands}
+
+The degree condition in \eqref{rv:bands} concerns the unlabelled
+law. We give a different obstruction that uses the label itself.
+It applies to arbitrary finite alphabets. We then show that the
+logarithm in the integral estimate \eqref{rv:int} is sharp even
+for small perturbations of uniform grid residues. Sharpness of
+the prediction theorem does not follow from that example.
+
+Use the notation of Section~\ref{sec:reveal}. Write
+\[
+ b_S(y)=\frac{P(Y_S=y,B=1)}{2Q_S(y)},\qquad
+ U(t)=\mathbb E_t\int b_S^2\,dQ_S
+       =\theta^2+\sum_{j\ge1} a_j t^j .
+\]
+Thus $b_S=m_S r_S$ with $r_S$ the posterior under the mixture.
+As for $D$, all $a_j$ are nonnegative by product orthogonality.
+They refer to the subprobability of the positive label and
+include the mask weights. For $h=0,1,\ldots$ let
+\[
+ t_h=1-2^{-h},\qquad A_h=U(t_{h+1})-U(t_h),\qquad
+ R_h=\left(A_h-\frac{4p_*}{1-p_*}\sigma\,2^{-h-1}\right)_+ .
+\]
+
+\begin{theorem}\label{thm:bands}
+Suppose $p_*\le1/64$ and $\delta\le\sigma$. Then
+\begin{equation}\label{ba:sq}
+                \sum_{h\ge0}R_h^2\le256\sigma\delta .
+\end{equation}
+If in addition $\delta\le\sigma/65536$ and a predictor has
+error at most $\sigma/64$, then
+\begin{equation}\label{ba:mass}
+ \sum_h R_h\ge\sigma/100,\qquad
+ \frac{(\sum_h R_h)^2}{\sum_hR_h^2}
+                   \ge \frac{\sigma}{2560000\,\delta}.
+\end{equation}
+In particular, a set of $H$ intervals carrying at least half
+the excess mass must have $H\ge\sigma/(10240000\,\delta)$.
+\end{theorem}
+
+\begin{proof}
+We first justify comparing increments of $U$ with those of $F$.
+Draw independent uniform clocks on $[0,1]$, independent of data
+with law $Q$. Reveal coordinate $i$ by time $t$ if its clock is
+at most $tp_i$. Conditional on the clocks, $b_S,m_S$ are
+martingales in the revealed coordinates by marginalization.
+The expected sum of squared jumps of $b$ on an interval equals
+the increment of $U$, and likewise for $m$ and $D$.
+
+Stop at the first observation with $m>4/3$, if any. Include
+the jump causing the stop in the part before stopping. On this
+part $m_{\rm old}\le4/3$ and $m_{\rm new}\ge1/2$, so
+\[
+ (\Delta b)^2
+ \le 2m_{\rm old}^2(\Delta r)^2+2r_{\rm new}^2(\Delta m)^2
+ \le 8m_{\rm new}(\Delta r)^2+2(\Delta m)^2 .
+\]
+Weighting by $m_{\rm new}$ changes the law up to this observation
+to the mixture. Under the mixture $r$ is a martingale. Therefore,
+after dropping the stopping restriction from the upper bound,
+the expected cost on each interval is at most $8\Delta F+2\Delta D$.
+
+The total cost of jumps strictly after stopping is at most
+$\mathbb E_Q[b_{\rm end}^2\mathbf1_{\rm stop}]$, by summing
+conditional variances for each clock schedule. This is at most
+$16D(1)$. Indeed $b_{\rm end}\le m_{\rm end}$, and on stopping
+$m_{\rm stop}^2\le16(m_{\rm stop}-1)^2$. Conditional on the
+stopped history, adding the same future variance of $m$ to
+both squares preserves the inequality with factor 16.
+Average over clocks. Thus, with $\Delta_h$ denoting increments
+over $[t_h,t_{h+1}]$, there exist $e_h\ge0$ with
+\begin{equation}\label{ba:stop}
+ A_h\le8\Delta_h F+2\Delta_h D+e_h,\qquad
+                      \sum_h e_h\le16D(1).
+\end{equation}
+
+Use the proof of Lemma~\ref{lem:rvder} with the diagonal
+coefficient $p_* /(1-p_*)$ before rounding it up to $2p_*$.
+Put $C_h=\int_{t_h}^{t_{h+1}}(1-t)D''(t)\,dt$.
+The reciprocal weight integrates to $\log 2$ on each interval.
+Consequently
+\[
+ R_h\le 16\sqrt{2(\theta+D(1))C_h\log 2}
+                     +6\Delta_hD+e_h .
+\]
+Here $\sum C_h\le D(1)$ by integration by parts.
+The triangle inequality in $\ell^2$, bounding the last two
+norms by their $\ell^1$ norms, gives
+\[
+ \|(R_h)\|_2\le16\sqrt{2(\theta+D(1))D(1)\log 2}+22D(1)
+                    \le16\sqrt{\sigma\delta}
+\]
+since $D(1)=\delta/4\le\sigma/4$ and $\log 2<1$.
+
+For a binary predictor $f$ as in the second assertion, write
+$u=\mathbb E_Q f$, including the original mask.
+Then $u\le65\sigma/64+\sqrt{\delta u}\le
+65\sigma/64+u/16+4\delta$, so $u\le9\sigma/8$.
+The integral of $b_S f$ under the masked reference is at least
+$63\sigma/128$. Hence $U(1)\ge\sigma/5$ by Cauchy--Schwarz.
+Subtract $U(0)=\sigma^2/4\le\sigma/8$ and a total diagonal
+allowance at most $4\sigma/63$ to obtain \eqref{ba:mass}.
+In particular $\delta>0$. The last assertion follows by
+Cauchy--Schwarz on the chosen intervals.
+\end{proof}
+
+\paragraph{Ordinary degree bands.}
+For $k=2^h$ we have
+\begin{equation}\label{ba:degree}
+ \sum_{k\le j<2k}a_j\le12 A_h .
+\end{equation}
+Indeed $(1-1/(2k))^j\ge1/4$ in this range by Bernoulli's
+inequality at exponent $k$ followed by squaring. The ratio
+of $(1-1/k)^j$ to this power is at most
+$\exp(-k/(2k-1))\le2/3$. Subtract and use positivity.
+
+\begin{corollary}\label{cor:ba}
+Consider a sequence with $p_*\le1/64$ such that for each
+$\eta>0$ the number of rates above $\eta$ is bounded uniformly
+along the sequence. Suppose $\delta=o(\sigma)$ and the prediction
+error is $o(\sigma)$. Then
+\[
+ \sum_{j\ge1} a_j=\frac{\sigma(1-\sigma)}4+o(\sigma).
+\]
+For any collection $\mathcal H$ of dyadic degree bands with
+$|\mathcal H|\delta=o(\sigma)$,
+\begin{equation}\label{ba:diffuse}
+             \sum_{h\in\mathcal H}\ \sum_{2^h\le j<2^{h+1}}a_j
+                          =o(\sigma).
+\end{equation}
+The collection may depend on the law.
+\end{corollary}
+\begin{proof}
+First $U(1)=\sigma/4+o(\sigma)$. For the lower bound repeat
+the predictor estimate with error $o(\sigma)$, so that
+$u\le(1+o(1))\sigma$. For the upper bound use $2b_S\le P_S/Q_S$
+to get $2U(1)\le\theta+\sqrt{\delta U(1)}$.
+Now fix $\eta>0$ and set all rates above $\eta$ to zero.
+This amounts to conditioning on an event of probability bounded
+below for fixed $\eta$. Prediction still has error $o(\sigma)$,
+and the divergence can only decrease by the nonnegative degree
+expansion. Each coefficient $a_j$ can only decrease as well.
+Since the endpoint estimate holds before and after conditioning,
+the sum of the decreases is $o(\sigma)$. For the modified law,
+the sum in \eqref{ba:diffuse} is at most
+\[
+ 12\left(\frac{4\eta}{1-\eta}\sigma+
+                  16\sqrt{|\mathcal H|\sigma\delta}\right)
+\]
+for $0<\eta<1/64$, by \eqref{ba:degree} and \eqref{ba:sq}.
+Let $\eta$ decrease to zero after taking the limit superior.
+\end{proof}
+
+\paragraph{Consequence for the grid.}
+Consider a putative failure of Lemma~\ref{lem:chmix} with $R_d=1$,
+so $u/d=o(s)$ and the mixing ratio tends to zero. Follow the
+argument of Lemma~\ref{lem:rvmix} through the squarefree
+conditioning. Let $\nu^+$ be the submeasure of $\nu$ on the
+less frequent label, including any label randomization.
+Its coefficients in this section are exactly
+\[
+ a_j=\frac14\sum_{\substack{l\ {\rm squarefree},\ \omega(l)=j\\
+                       p\mid l\ \Rightarrow\ 64<p\le d^8}}
+        \lambda_l\sum_{\operatorname{den}(\theta)=l}
+                       |\widehat{\nu^+}(\theta)|^2
+                  \qquad(j\ge1),
+\]
+where $\omega(l)$ counts distinct prime divisors. This follows
+from Parseval with mask probabilities $t/(p+1)$.
+Here $\delta\ll u/d$ by the two denominator bounds, since
+$u\ge e^{-\beta d}$ with $\beta$ sufficiently small.
+There are at most $1/\eta$ primes with rate above $\eta$.
+Thus any $o(sd/u)$ bands together carry $o(s)$, whereas the
+total positive-degree mass is comparable to $s$.
+In particular, showing that a bounded number of bands capture
+a fixed positive fraction of this label mass on every such
+sequence would suffice for a fixed moment interval, by the end
+of Section~\ref{sec:reveal}. We do not assert that concentration.
+
+\subsection{Sharpness of the integral estimate}
+
+For $D$ with nonnegative coefficients, $D(0)=0<D(1)$, put
+\[
+ \mathcal I(D)=\frac{1}{D(1)}
+              \left(\int_0^1\sqrt{D''(t)}\,dt\right)^2 .
+\]
+
+\begin{proposition}\label{prop:ba}
+The supremum of $\mathcal I(D)$ for degree at most $K$ is
+$(1+o(1))\log K$ as $K\to\infty$. The lower bound is attained
+asymptotically by the mixture divergences of the independent
+prime masks of Lemma~\ref{lem:rvmix} on a sequence of grids,
+with $K=\lfloor J\rfloor$ and site densities uniformly tending
+to one relative to uniform grid measure. The same leading term
+holds in this example if the integral stops at $1-1/(64(1+J))$.
+\end{proposition}
+\begin{proof}
+For the upper bound use \eqref{rv:int} with $a=1/K$ and
+$D''\le K^2D(1)$ on the remaining interval. This gives
+$\mathcal I(D)\le(\sqrt{\log K}+1)^2$.
+For the lower bound take
+\[
+ H_K(t)=\sum_{j=2}^K t^j/j,\qquad
+ (1-t)^2 H_K''(t)=1-t^{K-1}(1+(K-1)(1-t)).
+\]
+On $0\le t\le 1-(\log K)/K$ the subtracted term is $o(1)$
+uniformly, by monotonicity of $(1+x)e^{-x}$ for $x\ge0$.
+Integrate and use $H_K(1)\sim\log K$. This range also lies
+below the stated truncation point.
+
+To realize the polynomial up to a positive factor, take $n=M!$
+and grid retention $1/n$, so $d=\frac12\log\log n$ and
+$y=d^8<M$ eventually. All primes in $(64,y]$ divide $n$.
+Their residue pairs under the uniform grid law are independent
+and uniform. The sum $J=\sum_{64<p\le y}1/(p+1)$ tends to
+infinity by divergence of the sum of reciprocal primes.
+Enumerate these primes and let $\phi_i$ be $\sqrt2$ times
+the cosine of $2\pi$ times the first residue divided by the
+$i$th prime. Each has mean zero and second moment one.
+Write $\rho_j=\prod_{i\le j}(p_i+1)^{-1}$ here with $p_i$
+denoting the primes. Change the uniform grid density to
+\[
+             1+e^{-\sqrt d}\sum_{j=2}^K
+                      \frac{\prod_{i\le j}\phi_i}{\sqrt{j\rho_j}} .
+\]
+This integrates to one and differs uniformly from one by $o(1)$,
+since $K=O(\log\log d)$ and the sum is bounded in absolute
+value by $K(2(y+1))^{K/2}$. The products are orthogonal and
+survive precisely when their entire prefix is observed.
+Thus $D(t)=e^{-2\sqrt d}H_K(t)/4$, as claimed.
+\end{proof}
+
+For any label on this example,
+under the reference law the positive-degree label energy is
+at most $p_*$ times the full squared label density norm,
+by product orthogonality. The latter is at most
+$(1+o(1))\sigma/4$ in the normalization of $b$.
+Since $U(0)\le\sigma/8$, this excludes the predictor bound
+$U(1)\ge\sigma/5$ when $\delta\le\sigma/65536$.
