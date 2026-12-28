@@ -1,0 +1,9 @@
+18 edges, 63 capacities verified
+162 edges, 3903 capacities verified
+1188 edges, 64741 capacities verified
+2048 paired outcomes; M2 = 56133/8192 paired E Z^2 = 1161/128 independent E Z^2 = 8150031/65536
+8623 conditional survival checks on uniform slices
+n=  16 score ratio=1.454545 paired second moment ratio=2.253671
+n=  64 score ratio=1.969231 paired second moment ratio=2.267680
+n= 256 score ratio=2.976744 paired second moment ratio=2.271963
+n=1024 score ratio=4.980545 paired second moment ratio=2.273539

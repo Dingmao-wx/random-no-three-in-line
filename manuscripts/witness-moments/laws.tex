@@ -1,0 +1,304 @@
+\section{The sharp range depends on the sampling law}\label{sec:law}
+
+The exponent $2-1/r$ in Theorem~\ref{thm:transfer} has two
+different interpretations. If the input is $P_r$, it is optimal
+even for independent sampling. If the input is the sample moment,
+independence allows the entire interval up to $r$. We first prove
+the positive assertion, including a quantitative variant for a
+uniform sample, and then give a common example for the obstructions.
+Throughout this section \eqref{lsm} is required only where specified.
+
+\subsection{A comparison at the same order}
+
+Write $V_R=\sum_S y_S\ind_{\{S\subseteq R\}}$ and denote conditional
+expectations given inclusion of a set $S$ by $\E_S$.
+Call a coupling of $R_S,R_X$ admissible if its marginals are the
+sample laws conditioned on $S\subseteq R$ and $X\subseteq R$,
+respectively. We use one coupling for each $S\subseteq X$ with
+$y_S>0$ and $X\in\HH$. No joint consistency is needed.
+
+\begin{theorem}\label{law:upper}
+Suppose for these pairs there are admissible couplings satisfying
+\begin{equation}\label{law:retain}
+ \PP(T\subseteq R_X\mid R_S)\ge\delta\ind_{\{T\subseteq R_S\}}
+       \qquad (y_T>0)
+\end{equation}
+for some $0<\delta\le1$. Then
+\begin{equation}\label{law:same}
+ M_q\le \delta^{-(q-1)}\E Z^q\qquad(1<q\le2).
+\end{equation}
+For $\delta=1$ this holds for all real $q>1$, in particular
+for independent retention. For a uniform $l$-subset with $l\ge2k$
+it holds for all real $q>1$ with
+$\delta=(l-k)_k/(l)_k$.
+\end{theorem}
+\begin{proof}
+For any function $g$ of the sample, tightness of priced rows gives
+\begin{equation}\label{law:exchange}
+ \E[(Z-V_R)g(R)]=\sum_X z_X^*\sum_{S\subseteq X}
+             y_S\big(\E_X g-\E_S g\big).
+\end{equation}
+Indeed the two marginal masses of the array $z_X^*y_S$ on
+incidences are $a_X$ and $\pi(S)y_S$. After division by $m$,
+this is a coupling of the indices used to size bias the sums $Z$
+and $V_R$, respectively. For the general method of size biasing a
+sum see \cite{AGK}. Take $s=q-1$ and
+$g(R)=V_R^s$. In the coupling let $U$ be the total price of
+sets present in both samples. Then
+$U\le\min(V_{R_S},V_{R_X})$ and $\E[U\mid R_S]\ge\delta V_{R_S}$.
+For $0<s\le1$ use $U^s\ge U V_{R_S}^{s-1}$ when $V_{R_S}>0$.
+If $\delta=1$, $U=V_{R_S}$ almost surely and any $s>0$ works.
+Hence $\E_X g\ge\delta\E_S g$.
+Writing $H=\E[ZV_R^s]$, the two marginal sums give
+\[
+ M_q\le H,\qquad \delta\,\E V_R^q\le H,\qquad
+ H\le(\E Z^q)^{1/q}(\E V_R^q)^{s/q}.
+\]
+The first inequality uses $D_X\le V_R$ on inclusion of $X$,
+and the last is H\"older. Substitution gives \eqref{law:same}.
+
+For independent retention add $X$ to $R_S$. For uniform sampling
+keep $X$ and a uniformly chosen $(l-|X|)$-subset of $R_S\setminus X$.
+Symmetry outside $X$ gives the required law. Any $T\subseteq R_S$
+with $y_T>0$ uses at most $k$ sites outside $X$, proving
+\eqref{law:retain} by the falling factorial formula. For $q\ge2$
+use Proposition~\ref{pairscore}. With $b=|Y\setminus X|\le k$
+and $N$ the population size,
+\[
+ \frac{\pi(Y)}{\pi(X\cap Y)}\le\frac{(l)_b}{(N)_b},\qquad
+ \frac{\pi(X\cup Y)}{\pi(X)}\ge\frac{(l-k)_b}{(N)_b}.
+\]
+Their ratio is at most $\delta^{-1}$.
+\end{proof}
+
+A single edge shows that the constant one under independence is sharp.
+Thus an upper bound on the sample moment at $r>1$ gives the
+upper bound of \eqref{tr:scores} through $r$ for independent
+sampling. For the uniform sample add at most
+\[
+ \log(1/\delta)\le k^2/(l-2k+1)
+\]
+to the log error divided by $q-1$. In the grid of
+Corollary~\ref{cor:full} this is $O(k\sqrt d\,e^{-d})$.
+Consequently one may use the very endpoint of the sample estimate
+\cite[Theorem 22.1]{spatial} for the original packing in both models,
+decreasing the constant in the error exponent if needed.
+
+Without restrictions on the weights the endpoint $r$ under
+independence cannot be exceeded. Use an empty edge of weight one
+and a singleton of weight $p^{-1/r}$ retained with probability $p$.
+The sample $r$th moment stays bounded as $p\downarrow0$, but
+$D_X\ge w_X$ implies $M_q\ge p^{1-q/r}$ for $q>r$.
+
+\paragraph{A remainder formula.}
+Under $\delta=1$ every increasing function of $V_R$ gives a
+nonnegative right side in \eqref{law:exchange}. Write
+$B_q(z,v)=z^q-v^q-qv^{q-1}(z-v)$. For $q>1$ the exact gap
+\begin{align}
+ \E Z^q-M_q={}&\E B_q(Z,V_R)+(q-1)\E[(Z-V_R)V_R^{q-1}]
+       \nonumber\\
+ &+\sum_X a_X\E_X[V_R^{q-1}-D_X^{q-1}]\label{law:gap}
+\end{align}
+is therefore a sum of three nonnegative quantities.
+For example $\E(Z-V_R)^2\le\E Z^2-M_2$.
+With all independent probabilities strictly between zero and one,
+equality at any $q>1$ forces a single edge. Indeed the first
+term forces $Z=V_R$ on every outcome. The last term at the full
+sample forces every edge to have score $m_{\rm full}=\sum_X w_X$. Thus on the outcome $R=X$
+we have $Z\ge D_X=m_{\rm full}$ and every edge is contained in $X$.
+
+This assertion does not extend to arbitrary convex functions.
+Take three independent sites with probability $0<p<1/2$.
+Use singleton weights $1-2p$ and pair weights $2$.
+Singleton prices one and other prices zero give feasible masses
+$p-2p^2$ and $p^2$, respectively, with tight singleton rows.
+Then $\PP(Z>0)=M_0+p^3$. For $0<t<1-2p$ the convex function
+$f(x)=(x-t)_+$ satisfies $M(f)-\E f(Z)=tp^3>0$.
+
+\subsection{A matching obstruction with two laws on the same edges}
+
+\begin{theorem}\label{law:sharp}
+Fix $r>1$. For every $q>2-1/r$ there exist simple uniform
+hypergraphs of unbounded rank $k$, with unit weights and
+$O_{q,r}(k)$ vertices, and two sampling laws on each of them
+with the following properties.
+\begin{enumerate}
+\item Law I retains each vertex independently with probability $1/2$.
+Law II chooses exactly one
+site uniformly from each of a collection of disjoint pairs,
+independently across pairs. Both obey \eqref{lsm}.
+\item The two inclusion functions agree on the entire downward
+closure $\mathcal S$. In particular $m,\pack,D,M_q,P_r$ agree.
+\item For some $c>0$ independent of $k$,
+\begin{equation}\label{law:separate}
+ m^r\le P_r\le\E_{\rm II} Z^r\le m^r(1+e^{-ck}),\qquad
+ \E_{\rm I} Z^q\ge M_q\ge m^q e^{ck}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Taking $q=r$ shows that even the entire table of edge-subset
+probabilities cannot predict the $r$th moment up to factors
+$e^{o(k)}$ throughout \eqref{lsm}. For general $q$ the theorem
+makes the endpoint in \eqref{tr:scores} sharp for sample inputs
+under \eqref{lsm}, and for $P_r$ inputs even under independence.
+
+\begin{proof}
+\textit{A block.}
+First allow biased pairs, integer weights and edges of unequal sizes.
+Take $2n$ pairs of sites labelled $+,-$, with $n$ large.
+Use the paired law with plus probability $p=1/(8n)$. Law I retains
+all sites independently with the same marginals.
+Use the following edges on a block.
+\begin{itemize}
+\item For every set of $n-1$ plus signs, leave one of the other
+$n+1$ positions unspecified and require a minus everywhere else.
+Include each of these $n+1$ edges with weight one.
+\item For every set of $n$ plus signs require a minus everywhere
+else. Include this edge with weight $J=\lceil n^{1+1/r}\rceil$.
+\end{itemize}
+Call these two types short and long. A short edge has probability
+$p^{n-1}(1-p)^n$ and a long edge has $p$ times this.
+Let
+\[
+ \lambda=\binom{2n}{n-1}p^{n-1},\quad
+ b=\lfloor1/\lambda\rfloor,\quad L=b\lambda,\quad
+ u=(n+1)(1-p)^n(1+Jp/n),\quad x=\frac{Jp}{n+Jp}.
+\]
+Take the union of families on $b$ disjoint blocks. Here
+$\lambda\to0$, $1/2\le L\le1$, $u\asymp n$ and
+$x\asymp n^{-(1-1/r)}$.
+Price every row of $n-1$ plus signs in a block at $u$, and
+no other row. Scores are $u$ and $nu$.
+The proposed primal masses $a_X/D_X$ on individual edges are
+\begin{equation}\label{law:mass}
+ z_{\rm short}=\frac{(1-x)p^{n-1}}{n+1},\qquad
+ z_{\rm long}=\frac{xp^{n-1}}{n+1}.
+\end{equation}
+
+\paragraph{All constraints.}
+At $n-1$ prescribed plus signs there are $n+1$ edges of
+each type, giving equality. Prescribing $j$ additional minus signs
+leaves fraction $1-j/(n+1)$ of each type, at most $(1-p)^j$.
+At $n$ prescribed plus signs only one edge remains and its
+mass is at most $p^n(1-p)^n$ for large $n$, since
+$x=o(1)$ and $(n+1)p(1-p)^n$ stays positive and bounded away
+from zero. At $i<n-1$ plus signs within one block sum the tight
+rows containing these signs. Each relevant edge is counted at
+least once, so its row total is at most
+\[
+ \binom{2n-i}{n-1-i}p^{n-1}\le p^i (2np)^{n-1-i}
+                      \le p^i/4.
+\]
+At most $n$ prescribed minus signs cost a factor
+$(1-p)^n\ge1-np=7/8$. Finally the empty row has total mass
+$L(1-x+x/n)\le1$. Thus the prices certify the log optimizer.
+
+\paragraph{Counting under Law II.}
+Denote the whole $b$-block count by $Z_0$ and its mean by $m_0$.
+The mean is $Lu$ and the long edges carry fraction $x$ of it.
+Consequently
+\begin{equation}\label{law:scale}
+ \frac{M_{q,0}}{m_0^q}
+ =L^{1-q}(1-x+x n^{q-1})\ \longrightarrow\ \infty .
+\end{equation}
+In contrast the $r$th moment ratio under Law II is bounded.
+Indeed a block with $n-1$ plus signs has count $n+1$, a block
+with $n$ plus signs has count $n+J$, and all others count zero.
+These cases have probabilities $\lambda(1-p)^{n+1}$ and
+$\lambda (n+1)p(1-p)^n/n$, respectively, for the two nonzero
+counts. Thus the sum of the individual $r$th moments is $O_r(n^r)$.
+If $N_i$ counts other nonzero blocks and $Y_i$ is block $i$'s
+count, then
+\[
+        Z_0^r\le\sum_i Y_i^r(1+N_i)^{r-1}.
+\]
+The number $N_i$ is independent of $Y_i$ and has uniformly
+bounded exponential moment at one by the product formula for
+independent indicators of bounded total mean. Hence
+$\E_{\rm II} Z_0^r/m_0^r=O_r(1)$.
+
+\paragraph{Amplifying while keeping the input bounded.}
+Take $n$ a power of two. By \eqref{law:scale} and the uniform
+sample bound, fix $n$ and a positive integer $a$ so that $A=M_{q,0}/m_0^q$ satisfies
+\[
+    A>2^a>B=\E_{\rm II} Z_0^r/m_0^r\ge1 .
+\]
+On disjoint copies take a Cartesian product of $t$ such families.
+Require also $at$ extra plus signs on independent fair pairs.
+This event has probability $2^{-at}$. A single mandatory edge of
+unit weight and probability $g$ has primal mass $g$ and score one.
+By tensorisation the product with this extra edge has total packing
+mass at most $2^{-at}$, moment score $2^{-at}M_{q,0}^t$ and sample
+$r$th moment $m_0^{rt}(B/2^a)^t$ under the paired law.
+
+On $t$ separate fair pairs add all but one of the $2^t$ complete
+sign patterns as edges, each of weight $\lceil m_0^t\rceil$.
+Their inclusion probabilities $2^{-t}$ form a feasible packing
+by disjointness of these events under the paired law, saturating
+every edge constraint. This packing is optimal since every
+coordinate reaches its own upper bound. The two packings together
+are feasible even at the empty row. Restriction of any packing to
+either family is feasible there, so their union is optimal.
+The new mean is $m=m_0^t(1+O(e^{-\gamma t}))$ for some
+$\gamma>0$, since $m_0>1$. By Minkowski the $L^r$ norm of the
+sum under the paired law is at most
+$\lceil m_0^t\rceil+m_0^t(B/2^a)^{t/r}$. Thus its $r$th moment
+ratio differs from one by exponentially little, whereas
+$M_q/m^q\gg_q(A/2^a)^t$.
+
+\paragraph{Making every pair fair.}
+Write $p=2^{-d}$ with fixed integer $d$. Replace each biased
+position by $d$ fair pairs, mapping one binary word to plus
+and all others to minus. Expand each edge into all compatible
+word choices, retaining its weight. The paired count is unchanged
+in law. Split its mass uniformly over the choices.
+For any row of specified bits consider all touched positions.
+Group the contributing edges by their old signs on these positions.
+For each sign pattern the old row total is at most its probability,
+and the fraction retained in this group is exactly the probability
+of the specified bits conditional on that pattern. Sum to obtain
+feasibility. For an old priced row give each complete word
+realisation the same price as the old row. These rows are tight
+by the same calculation with one sign pattern, and scores are
+unchanged. Ordinary fair positions can be treated as one-bit words.
+
+\paragraph{Removing weights and equalising sizes.}
+All edges so far have size at most $(2nd+a)t$ and the sum of their
+integer weights is at most $e^{C_{n,a} t}$, with $n$ now fixed.
+Replace each edge by as many copies as its weight. Choose a pool
+of $O_{n,a}(t)$ new positions and pad each copy with a distinct
+nonempty set of positions up to size $k=(2nd+a+1)t$.
+This is possible since, with $H t$ available positions and each
+padding size $j$ between $t$ and $k$, there are at least
+$(Ht/j)^j$ choices. Take $H$ sufficiently large.
+At each new position use a fair pair of sites. For each padded
+copy include all $2^j$ choices of signs on its padding as
+unit-weight edges. They are distinct, and exactly one choice
+matches each realised copy under Law II.
+
+Divide the original primal mass equally over its copies and
+then over the choices of signs. A row specifying $h$ padding
+signs receives at most $2^{-h}$ times the old row total on
+its original sites. Its capacity has the same factor.
+The old prices still certify optimality, since all original row
+totals are unchanged and each score is unchanged.
+Every edge specifies at most one sign per position, so Law I
+agrees on all rows. Law II satisfies \eqref{lsm} by independence
+of pairs and impossibility of conflicting signs. Theorem~\ref{law:upper}
+and the assignment bound finish \eqref{law:separate}.
+\end{proof}
+
+\paragraph{Explicit parameters at order two.}
+For $q=r=2$ one can take $n=1024$, $J=32768$, $d=13$ and $a=2$.
+Indeed \eqref{law:mass} is feasible since $x=1/257$ and
+$(n+1)p(1-p)^n\ge7/64$. The ratio $A$ is at least
+$1+1023/257>4$. Put $p_1=\lambda(1-p)^{n+1}$ and
+$p_2=\lambda(n+1)p(1-p)^n/n$. Independence of blocks gives
+\[
+ B=1-1/b+\frac{b\{p_1(n+1)^2+p_2(n+J)^2\}}{(Lu)^2}<3 .
+\]
+For the inequality use $L\ge1-\lambda>9/10$,
+$u\ge7(n+1)/8$ and $(n+J)/(n+1)<33$.
+Thus $k=26627t$ works. These constants serve to specify an example
+without taking a preliminary limit in $n$.

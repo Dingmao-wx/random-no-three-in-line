@@ -1,6 +1,6 @@
 # One fractional packing for weighted hypergraph counts
 
-[20-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
+[23-page draft](../manuscripts/witness-moments/witness-moments.pdf) · [Source](../manuscripts/witness-moments/witness-moments.tex) · [Calculator](../manuscripts/witness-moments/packing.py) · [Checks](../manuscripts/witness-moments/check_packing.py)
 
 The input is any finite family of candidate sets with positive weights. For each subset of a candidate, the total assigned mass of candidates containing that subset cannot exceed its inclusion probability. Maximize a weighted sum of logarithms under these constraints. One resulting list of numbers gives moment bounds, likelihood estimates under planting and tests for every cost ratio. Section 3.2 also covers incomplete optimization. The law must have log-submodular **inclusion probabilities** for the two-sided bounds. The program only queries those probabilities, so the caller must check this assumption. Both uniform fixed-size sampling and independent retention qualify.
 
@@ -97,3 +97,22 @@ For every r > 1, a bound on the order-specific optimum at r gives the same norma
 For example, at r = 2 this route alone gives 3/2 for the common packing. For the full grid, Theorem 22.1 of the companion draft supplies r = 1 + c₀/d and permits any sufficiently small positive constant c in the endpoint 1 + c/d. Neither argument restores the second moment of the deleted grid solutions.
 
 In [StratifiedMoments.lean](../lean/StratifiedMoments.lean), `price_budget` derives the inequality ∑ z(X)D(X) ≤ m from feasibility and the price identities. The theorem `transfer` proves the first comparison of (9.1) for **every** positive feasible competitor before taking the infimum. The exponent on D is 1 − 1/r. Its hypotheses only require the budget and elementary sign conditions. The infimum, assignment step, partition estimate and application to the grid remain paper arguments. See the [statements](strata-statements.txt), [axioms](strata-axioms.txt) and [reproduction commands](grid-strata.md).
+
+### The sharp range and the role of sampling
+
+[Section 10](../manuscripts/witness-moments/witness-moments.pdf#page=19) · [Source](../manuscripts/witness-moments/laws.tex) · [Checks](../manuscripts/witness-moments/check_laws.py) · [Output](sampling-law-checks.txt)
+
+For r > 1, suppose the input is at most m h^(r−1) times U, where h = max(1,m) and the weights are at least one. The table lists the upper endpoint for the common score moment at q, with normalised log error per q−1 at most log(U)/(r−1) plus the indicated cost.
+
+| Input | Sampling assumption | Endpoint | Additional cost |
+| --- | --- | --- | --- |
+| Order-specific packing Pᵣ | Any law | 2 − 1/r | 0 |
+| Raw moment E Zʳ | Any law | 2 − 1/r | 0 |
+| Raw moment E Zʳ | Independent retention | r | 0 |
+| Raw moment E Zʳ | Uniform sample of l ≥ 2k sites | r | ≤ k²/(l−2k+1) |
+
+Theorem 10.1 uses a coupling of the conditional sample laws. In independent retention, the price sum V has a smaller q-th moment than the count and D ≤ V on a realised edge. The exact identity (10.4) bounds the mean squared error of V by E Z² − M₂. A three-site example shows why this comparison does not suffice for every convex loss.
+
+Theorem 10.2 makes the first two endpoints sharp, including within the log-submodular class. It uses one simple uniform hypergraph, with unit weights, for both laws. All individual marginals equal one half. The laws agree on every subset of every edge. The paired law chooses one site per pair, which is different from a uniform sample of the same total size. At q = r, even the complete table of probabilities used in the packing cannot determine the moment within a subexponential factor in rank. The upper endpoint for an independent raw moment cannot be extended in general, as shown by a weighted example on one site.
+
+Run `python -B manuscripts/witness-moments/check_laws.py`. The compact n = 2 test uses p = 1/4 to keep the binary expansion small. It checks all capacities and all paired outcomes, and computes the independent second moment by summing over ordered edge pairs. This miniature example checks the transformations. Its own paired moment exceeds its packing score. The separate exact n = 1024 calculation uses the parameters of the proof and verifies the strict inequalities A > 4 > B **before** amplification. Further tests check conditional survival on uniform slices. These finite calculations do not replace the proof for arbitrary real orders.

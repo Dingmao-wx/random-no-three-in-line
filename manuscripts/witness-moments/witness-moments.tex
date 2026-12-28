@@ -44,27 +44,26 @@
 We study the total weight of the edges contained in a random vertex
 set. One deterministic logarithmic optimization gives estimates for
 the hit probability, all increasing concave observables and every
-fixed positive real moment. The errors in logarithms are at most
-linear in the rank, independently of the number of vertices and
-the range of the weights. Under planting, the same optimizer assigns
-each edge a score that tracks the sample log likelihood with exponential
-tails. Its multipliers give nested tests at every cost ratio. The
-estimates hold for log-submodular inclusion probabilities, including
-unequal independent sampling and uniform fixed-size sampling. The
-optimization tensorizes, and products of one-point examples require
-linear logarithmic errors. For order-specific packings we bound
-the error by conditional entropies of successive intersections of
-posterior draws. The coefficient is sharp at every integer order
-above one. A criterion based on short lists of subsets with large expected
-extension counts reduces the error of the single packing to
-sublinear in the rank. In the random no-three-in-line problem it
-applies on either side of the grid transition, simultaneously
-for a range of orders, all increasing concave observables and
-tests at every cost. A pair estimate extends the concave comparison
-to the critical ratio and gives simultaneous moment estimates
-through order two for random arcs in finite affine planes.
-At criticality the full grid family admits a shrinking interval
-above one by a transfer between moment orders.
+fixed positive real moment. For log-submodular inclusion probabilities the
+logarithmic errors are at most linear in the rank. Under independent
+retention the common packing gives a lower bound with constant
+one for every real moment above one. We also give a quantitative
+version for uniform fixed-size sampling.
+For general inclusion laws a bound at order $r>1$ transfers to
+the common packing at order $2-1/r$. This endpoint is sharp.
+On the same uniform hypergraph two laws can agree on all subset
+probabilities used by the optimization while their moments differ
+by an exponential factor in the rank. This holds with unit weights,
+vertex marginals one half and a number of vertices linear in the rank.
+
+The packing also estimates planted likelihoods and gives nested
+tests at every cost. For order-specific packings we bound the
+error by posterior intersection entropies with sharp coefficient
+at every integer order above one. Short lists of subsets with large
+extension counts give sublinear logarithmic errors. Applications
+include the random no-three-in-line problem on both sides of the
+transition and at criticality, and moments through order two for
+random arcs in finite affine planes.
 \end{abstract}
 
 \section{The problem and one optimization}
@@ -865,6 +864,7 @@ logarithmic error.
 \input{sparse}
 \input{pairscore}
 \input{transfer}
+\input{laws}
 
 \paragraph{Open problems.}
 Determine the best dependence on rank in \eqref{small} and
@@ -881,6 +881,7 @@ an earlier project manuscript. The present arguments await independent
 review. No priority or peer-review claim is made.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
 \bibitem{FKS} E. Friedgut, J. Kahn and C. Shikhelman,
 \href{https://arxiv.org/abs/1312.2432}{Thresholds and expectation-thresholds
 of monotone properties with small minterms}, arXiv:1312.2432.
@@ -913,6 +914,8 @@ Sections 1, 2, 12 and 22, repository revision cb415f1.
 \bibitem{blocks} Project companion manuscript,
 \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/25de82f97ae86534cffae2eaa2bd53f990403b46/manuscripts/blocks/blocks.pdf}{Extremal sets in random restrictions of block systems},
 Sections 1 and 4, repository revision 25de82f.
+\bibitem{AGK} R. Arratia, L. Goldstein and F. Kochman,
+Size bias for one and all, \href{https://arxiv.org/abs/1308.2729}{arXiv:1308.2729}.
 \bibitem{BHKK} A. Bj\"orklund, T. Husfeldt, P. Kaski and M. Koivisto,
 \href{https://arxiv.org/abs/cs/0611101}{Fourier meets M\"obius: fast subset convolution},
 arXiv:cs/0611101.
