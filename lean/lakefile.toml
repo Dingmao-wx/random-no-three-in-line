@@ -756,3 +756,6 @@ name = "ResiduePath"
 
 [[lean_lib]]
 name = "RandomExposure"
+
+[[lean_lib]]
+name = "LabelSpectrum"

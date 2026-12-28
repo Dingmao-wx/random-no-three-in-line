@@ -1,0 +1,27 @@
+LabelSpectrum.jump {m n r t : ℝ} (hm : 0 ≤ m) (hu : m ≤ 4 / 3) (hn : 1 / 2 ≤ n) (ht : 0 ≤ t) (hv : t ≤ 1) :
+  (n * t - m * r) ^ 2 ≤ 8 * n * (t - r) ^ 2 + 2 * (n - m) ^ 2
+LabelSpectrum.stopped {m : ℝ} (hm : 4 / 3 ≤ m) : m ^ 2 ≤ 16 * (m - 1) ^ 2
+LabelSpectrum.stopped_branch.{u_1} {ι : Type u_1} [Fintype ι] (w m b : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (unit : ∑ i, w i = 1) (hb : ∀ (i : ι), 0 ≤ b i) (cap : ∀ (i : ι), b i ≤ m i) (stop : 4 / 3 ≤ ∑ i, w i * m i) :
+  ∑ i, w i * b i ^ 2 ≤ 16 * ∑ i, w i * (m i - 1) ^ 2
+LabelSpectrum.interval_charge {a f d e p l x r : ℝ} (step : a ≤ 8 * f + 2 * d + e) (der : f ≤ p * l + x + d / 2)
+  (excess : r = max (a - 8 * p * l) 0) (hx : 0 ≤ x) (hd : 0 ≤ d) (he : 0 ≤ e) : r ≤ 8 * x + 6 * d + e
+LabelSpectrum.interval_square {r x y s c : ℝ} (hr : 0 ≤ r) (upper : r ≤ x + y) (root : x ^ 2 ≤ 384 * s * c) :
+  r ^ 2 ≤ 768 * s * c + 2 * y ^ 2
+LabelSpectrum.root_square {x s d c : ℝ} (hc : 0 ≤ c) (hd : d ≤ s) (h : x ^ 2 ≤ 512 * (s / 2 + d / 4) * c) :
+  x ^ 2 ≤ 384 * s * c
+LabelSpectrum.sum_of_squares.{u_1} {ι : Type u_1} [Fintype ι] (y : ι → ℝ) (h : ∀ (i : ι), 0 ≤ y i) :
+  ∑ i, y i ^ 2 ≤ (∑ i, y i) ^ 2
+LabelSpectrum.band_bound.{u_1} {ι : Type u_1} [Fintype ι] (r x y c : ι → ℝ) {s d : ℝ} (hd : 0 ≤ d) (hs : d ≤ s)
+  (hr : ∀ (i : ι), 0 ≤ r i) (hy : ∀ (i : ι), 0 ≤ y i) (hc : ∀ (i : ι), 0 ≤ c i) (upper : ∀ (i : ι), r i ≤ x i + y i)
+  (root : ∀ (i : ι), x i ^ 2 ≤ 512 * (s / 2 + d / 4) * c i) (curvature : ∑ i, c i ≤ d / 4)
+  (errors : ∑ i, y i ≤ 22 * (d / 4)) : ∑ i, r i ^ 2 ≤ 256 * s * d
+LabelSpectrum.predictor_mean {s d u z : ℝ} (hs : 0 < s) (hd0 : 0 ≤ d) (hd : d ≤ s / 65536) (shift : u ≤ 65 * s / 64 + z)
+  (cs : z ^ 2 ≤ d * u) (hu : 0 ≤ u) : u ≤ 9 * s / 8
+LabelSpectrum.label_lower {s u a v : ℝ} (hs : 0 < s) (hv : 0 ≤ v) (ha : 63 * s / 128 ≤ a) (hu : u ≤ 9 * s / 8)
+  (cs : a ^ 2 ≤ v * u) : s / 5 ≤ v
+LabelSpectrum.excess_lower {s v w : ℝ} (hs : 0 < s) (half : s ≤ 1 / 2) (hv : s / 5 ≤ v)
+  (hw : v - s ^ 2 / 4 - 4 * s / 63 ≤ w) : s / 100 ≤ w
+LabelSpectrum.half_mass {s d H m : ℝ} (hs : 0 < s) (hm : s / 200 ≤ m) (cs : m ^ 2 ≤ H * (256 * s * d)) :
+  s ≤ 10240000 * H * d
+LabelSpectrum.degree_gap {x y : ℝ} (hx : 1 / 4 ≤ x) (hy : y ≤ 2 * x / 3) : 1 / 12 ≤ x - y

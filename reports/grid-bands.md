@@ -43,3 +43,17 @@ assert band <= 12*gain
 ~~~
 
 The bounds include the entire uncomputed tail via U(1) minus the last computed value of U. The example illustrates the unconditional square-sum estimate. It does not meet the accurate prediction hypothesis.
+
+## Formal coverage
+
+[LabelSpectrum.lean](../lean/LabelSpectrum.lean) · [13 statements](bands-statements.txt) · [Axioms](bands-axioms.txt)
+
+The module covers the jump bound, the conditional terminal estimate on a stopped branch, the finite square-sum bound for arbitrary selections of intervals, and numerical steps in the mass and degree estimates. In `band_bound` the integrated curvature and error budgets are hypotheses. The clock process, passage to infinitely many intervals, asymptotic corollary, arithmetic application and sharpness construction are paper proofs.
+
+From lean with the pinned toolchain and dependencies, run
+
+~~~sh
+lake build LabelSpectrum
+lake env lean --trust=0 CheckLabelSpectrum.lean
+lake env lean --trust=0 PrintLabelSpectrum.lean
+~~~
