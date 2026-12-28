@@ -1,0 +1,32 @@
+RandomExposure.mix_floor {z : ℝ} (hz : 0 ≤ z) : 1 / 2 ≤ (1 + z) / 2
+RandomExposure.exposure_weight {p t : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1 / 64) (ht : t ≤ 1) :
+  0 < 1 - t * p ∧ p / (1 - t * p) ≤ 2 * p ∧ p / (1 - t * p) * (1 - t * p) = p
+RandomExposure.posterior_gain.{u_1} {ι : Type u_1} [Fintype ι] (w f : ι → ℝ) (r : ℝ) (unit : ∑ i, w i = 1)
+  (mean : ∑ i, w i * f i = r) : ∑ i, w i * (f i - r) ^ 2 = ∑ i, w i * f i ^ 2 - r ^ 2
+RandomExposure.pair_difference {m : ℝ} (hm : 0 < m) (x y z : ℝ) :
+  (m + x + y + z) / m - (m + x) / m * ((m + y) / m) = z / m - x * y / m ^ 2
+RandomExposure.reference_norm.{u_1} {ι : Type u_1} [Fintype ι] (w h z : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hz : ∀ (i : ι), 1 / 2 ≤ z i) : ∑ i, w i * h i ^ 2 ≤ 2 * ∑ i, w i * z i * h i ^ 2
+RandomExposure.diagonal.{u_1} {ι : Type u_1} [Fintype ι] (q a : ι → ℝ) {p : ℝ} (hq : ∀ (i : ι), 0 ≤ q i)
+  (ha : ∀ (i : ι), 0 ≤ a i) (cap : ∀ (i : ι), q i ≤ 2 * p) : ∑ i, q i ^ 2 * a i ≤ 2 * p * ∑ i, q i * a i
+RandomExposure.offdiag {m A h k W : ℝ} (hm : 0 < m) (hh : 0 ≤ h) (hk : 0 ≤ k) (cap : W ≤ 2 * m * A) :
+  (k / m + h / m ^ 2) * W ≤ 2 * A * (k + h / m)
+RandomExposure.gain_charge {m A h k v p S : ℝ} (hm : 0 < m) (ha : 0 ≤ A) (hh : 0 ≤ h) (hk : 0 ≤ k) (hp : 0 ≤ p)
+  (hv : 0 ≤ v) (hu : v ≤ 1 / 4) (cs : A ^ 2 ≤ v * S) (energy : S ≤ 2 * p * A + 2 * A * (k + h / m)) :
+  m * A ≤ 2 * p * (m * v) + 2 * (m * v) * k + h / 2
+RandomExposure.mixed_square {m r : ℝ} (hm : 0 ≤ m) (hr : 0 ≤ r) (hu : r ≤ 1) :
+  (m * (r * (1 - r))) ^ 2 ≤ 2 * (m * r) + 2 * (m - 1) ^ 2
+RandomExposure.predictor_shift {d u z : ℝ} (hd : 0 ≤ d) (hu : 0 ≤ u) (hz : z ^ 2 ≤ d * u) : z ≤ u / 8 + 2 * d
+RandomExposure.predictor_mean {s d u z : ℝ} (hs : 0 < s) (hd : d ≤ s / 65536) (hu : u ≤ 65 * s / 64 + z)
+  (hy : z ≤ u / 8 + 2 * d) : u ≤ 5 * s / 4
+RandomExposure.posterior_lower {s a u F : ℝ} (hs : 0 < s) (ha : 63 * s / 128 ≤ a) (hu : u ≤ 5 * s / 4) (hf : 0 ≤ F)
+  (cs : a ^ 2 ≤ F * u) : s / 6 < F
+RandomExposure.terminal_piece {J θ : ℝ} (hj : 0 ≤ J) (ht : 0 ≤ θ) : 1 / (64 * (1 + J)) * (J * θ) ≤ θ / 64
+RandomExposure.root_term {s d L z : ℝ} (hs : 0 < s) (hd : 0 ≤ d) (hl : 1 ≤ L) (small : d * L < s / 65536)
+  (hz : z ^ 2 ≤ 8 * (s / 2 + d / 4) * (d / 4) * L) : z < s / 128
+RandomExposure.posterior_upper {s d p z F : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 2) (hp : p ≤ 1 / 64) (hd : d ≤ s / 65536)
+  (hz : z < s / 128) (bound : F ≤ (s / 2) ^ 2 + (2 * p + 1 / 64) * (s / 2) + z + d / 8) : F < s / 6
+RandomExposure.prediction_cost {s d L p z F a u q r : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 2) (hd : 0 ≤ d) (hl : 1 ≤ L)
+  (hp : p ≤ 1 / 64) (hf : 0 ≤ F) (ha : 63 * s / 128 ≤ a) (hu : 0 ≤ u) (hq : q ≤ 65 * s / 64) (transfer : u ≤ q + r)
+  (cs₁ : r ^ 2 ≤ d * u) (cs₂ : a ^ 2 ≤ F * ((q + u) / 2)) (root : z ^ 2 ≤ 8 * (s / 2 + d / 4) * (d / 4) * L)
+  (bound : F ≤ (s / 2) ^ 2 + (2 * p + 1 / 64) * (s / 2) + z + d / 8) : s / 65536 ≤ d * L

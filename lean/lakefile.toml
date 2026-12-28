@@ -753,3 +753,6 @@ name = "PricedFamilies"
 
 [[lean_lib]]
 name = "ResiduePath"
+
+[[lean_lib]]
+name = "RandomExposure"

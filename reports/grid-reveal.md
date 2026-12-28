@@ -37,3 +37,17 @@ assert x.derivative_bounds(half)
 ~~~
 
 The test compares the polynomial derivatives against direct differences on masks, checks parity laws and rare labels, and verifies the prime divisibility calculation. A separate symmetric example with 384 repeated bits meets the prediction hypothesis. These finite examples do not verify the limiting grid argument.
+
+## Lean coverage
+
+[Source](../lean/RandomExposure.lean) · [16 statements](reveal-statements.txt) · [Axiom report](reveal-axioms.txt)
+
+The module checks finite identities for the posterior gain, the difference of pair densities, bounds on diagonal and off-diagonal contributions, and the numerical contradiction. In `prediction_cost`, d denotes δ and L denotes the logarithmic factor. The integrated upper bound, transfer and Cauchy–Schwarz inequalities are hypotheses. The mask differentiation, integration, arithmetic estimates and Theorem 25.1 remain paper proofs.
+
+With the pinned toolchain and dependencies, run from lean
+
+~~~sh
+lake build RandomExposure
+lake env lean --trust=0 CheckRandomExposure.lean
+lake env lean --trust=0 PrintRandomExposure.lean
+~~~
