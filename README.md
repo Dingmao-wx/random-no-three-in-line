@@ -8,7 +8,7 @@ Research drafts for independent review. The collection studies random samples of
 
 **A test on single observations.** [Section 20](reports/grid-dirichlet.md) gives an equivalent Dirichlet inequality with a quantitative bound on the variance of conditional success. A [rational solver](manuscripts/grid/check_dirichlet.py) supplies upper and lower certificates for arbitrary finite reversible chains. [Lean proofs](reports/grid-dirichlet.md#lean-verification) cover finite duality, attainment of the maximum and the iteration error bound. The grid limit remains open.
 
-**Sharp constants.** [Section 21](reports/grid-obstacle.md) solves the one-dimensional Gaussian obstacle problem. Two families of vertex-transitive hypergraphs attain the opposite extremal orders for the limiting defect, including both leading constants.
+**Sharp constants.** [Section 21](reports/grid-obstacle.md) solves the one-dimensional Gaussian obstacle problem. Two families of vertex-transitive hypergraphs attain the opposite extremal orders for the limiting defect, including both leading constants. [Lean](reports/grid-obstacle.md#lean-verification) checks the positive-threshold free boundary and the finite-interval energy comparison.
 
 **Spatial correction.** [Section 19](reports/grid-collision.md) gives a polynomial bound on the second moment of the regularized spatial density, an expansion for the displacement of the random maximum and an exact limiting strip average on a flat side.
 

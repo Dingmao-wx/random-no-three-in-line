@@ -1,0 +1,19 @@
+import GaussianObstacle
+
+#check GaussianObstacle.deriv_E
+#check GaussianObstacle.deriv_density
+#check GaussianObstacle.cont_E
+#check GaussianObstacle.deriv_area
+#check GaussianObstacle.deriv_v
+#check GaussianObstacle.deriv_slope
+#check GaussianObstacle.initial
+#check GaussianObstacle.terminal
+#check GaussianObstacle.area_lower
+#check GaussianObstacle.root_unique
+#check GaussianObstacle.root_lt
+#check GaussianObstacle.decreasing
+#check GaussianObstacle.in_box
+#check GaussianObstacle.transition_integral
+#check GaussianObstacle.deriv_boundary
+#check GaussianObstacle.transition_bound
+#check GaussianObstacle.obstacle_bound

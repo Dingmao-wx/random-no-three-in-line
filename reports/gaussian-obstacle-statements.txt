@@ -1,0 +1,27 @@
+GaussianObstacle.deriv_E (x : ℝ) : HasDerivAt GaussianObstacle.E (x * GaussianObstacle.E x) x
+GaussianObstacle.deriv_density (x : ℝ) : HasDerivAt GaussianObstacle.density (-x * GaussianObstacle.density x) x
+GaussianObstacle.cont_E : Continuous GaussianObstacle.E
+GaussianObstacle.deriv_area (b x : ℝ) : HasDerivAt (GaussianObstacle.area b) (GaussianObstacle.E x) x
+GaussianObstacle.deriv_v (b x : ℝ) : HasDerivAt (GaussianObstacle.v b) (GaussianObstacle.slope b x) x
+GaussianObstacle.deriv_slope (b x : ℝ) :
+  HasDerivAt (GaussianObstacle.slope b) (x * GaussianObstacle.slope b x - GaussianObstacle.v b x) x
+GaussianObstacle.initial (b : ℝ) : GaussianObstacle.v b b = 1 ∧ GaussianObstacle.slope b b = 0
+GaussianObstacle.terminal {a b : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) : GaussianObstacle.v b a = 0
+GaussianObstacle.area_lower {b a : ℝ} (h : b ≤ a) : a - b ≤ GaussianObstacle.area b a
+GaussianObstacle.root_unique {a : ℝ} (ha : 0 < a) : ∃! b, GaussianObstacle.Root a b
+GaussianObstacle.root_lt {a b : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) : b < a
+GaussianObstacle.decreasing (b : ℝ) : StrictAntiOn (GaussianObstacle.v b) (Set.Ici b)
+GaussianObstacle.in_box {a b x : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) (hx : x ∈ Set.Ico b a) :
+  0 < GaussianObstacle.v b x ∧ GaussianObstacle.v b x ≤ 1
+GaussianObstacle.transition_integral {a b : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) :
+  ∫ (x : ℝ) in b..a, GaussianObstacle.payoff (GaussianObstacle.v b) (GaussianObstacle.slope b) x = 0
+GaussianObstacle.deriv_boundary {f df : ℝ → ℝ} {x b : ℝ} (hd : HasDerivAt f (df x) x)
+  (hp : GaussianObstacle.v b x ≠ 0) :
+  HasDerivAt (GaussianObstacle.boundaryTerm b f) (GaussianObstacle.payoff f df x + GaussianObstacle.loss b f df x) x
+GaussianObstacle.transition_bound {a b c : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) (hbc : b ≤ c) (hca : c < a)
+  {f df : ℝ → ℝ} (hd : ∀ x ∈ Set.Icc b c, HasDerivAt f (df x) x) (hc : ContinuousOn df (Set.Icc b c)) (hz : f c = 0) :
+  ∫ (x : ℝ) in b..c, GaussianObstacle.payoff f df x ≤ 0
+GaussianObstacle.obstacle_bound {a b c l : ℝ} (ha : 0 < a) (h : GaussianObstacle.Root a b) (hlb : l ≤ b) (hbc : b ≤ c)
+  (hca : c < a) {f df : ℝ → ℝ} (hd : ∀ (x : ℝ), HasDerivAt f (df x) x) (hc : Continuous df)
+  (hb : ∀ x ∈ Set.Icc l b, |f x| ≤ 1) (hz : f c = 0) :
+  ∫ (x : ℝ) in l..c, GaussianObstacle.payoff f df x ≤ ∫ (x : ℝ) in l..b, GaussianObstacle.density x

@@ -20,3 +20,27 @@ For r ≤ 1/2 use J(r) = 0. For 1/2 < r < 1 set a = Φ⁻¹(r) and solve (21.1) 
 * For the lower bound, Gaussian integration by parts and the second moment of the negative half of a standard normal give M(a) ≥ 2Φ(a)². A clipping radius 3 + √(2 log(1/V)) controls the error at the required scale.
 
 Run `python -B manuscripts/grid/check_obstacle.py` with Python 3.10+ and mpmath 1.3.0. The script checks boundary values, the differential equation, the integral on the transition interval and the two examples at 105 decimal digits of working precision. The normalised values need not approach their limits monotonically. The checks are numerical. They do not establish the probabilistic limit or literature priority.
+
+## Lean verification
+
+[GaussianObstacle](../lean/GaussianObstacle.lean) · [17 statements](gaussian-obstacle-statements.txt) · [Axiom dependencies](gaussian-obstacle-axioms.txt)
+
+For a > 0, `root_unique` and `root_lt` give a unique solution b < a to (21.1). The module uses the Gaussian density without its constant factor. It defines v by the formula on the free interval, extended analytically for differentiation. Only its values on [b,a] are used in the candidate.
+
+* `deriv_v`, `deriv_slope`, `initial`, `terminal`, `decreasing` and `in_box` give the differential equation, the two endpoint conditions and the shape on the transition interval.
+* `transition_integral` evaluates the weighted integral of v² − (v′)² on [b,a] exactly as zero by the fundamental theorem of calculus.
+* `deriv_boundary` gives the identity with a square remainder. `transition_bound` integrates up to c < a with f(c) = 0 to avoid dividing by zero. `obstacle_bound` gives the resulting upper bound on [l,c] by the Gaussian mass of [l,b] for l ≤ b ≤ c < a. For a smooth compactly supported test below a, l and c can be chosen outside its support.
+
+The passage to smooth compact approximations on the entire half-line, the a ≤ 0 case, the normal tail asymptotics, the transfer to the observation experiment and the optimal constants in Theorem 21.1 remain paper arguments. For finite reversible chains see the [separate Lean module](grid-dirichlet.md#lean-verification).
+
+Reproduce in a configured checkout using the pinned dependencies.
+
+```sh
+cd lean
+lake build GaussianObstacle
+lake env lean --trust=0 -o .lake/build/lib/lean/GaussianObstacle.olean GaussianObstacle.lean
+lake env lean --trust=0 CheckGaussianObstacle.lean
+lake env lean --trust=0 PrintGaussianObstacle.lean
+```
+
+The local checks used Lean 4.19.0 with a cached copy of the pinned Mathlib revision in two separate output directories. Both statement lists and both dependency lists matched byte for byte.

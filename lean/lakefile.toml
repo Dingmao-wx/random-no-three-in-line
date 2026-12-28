@@ -726,3 +726,6 @@ name = "GrowingMixture"
 
 [[lean_lib]]
 name = "DirichletBox"
+
+[[lean_lib]]
+name = "GaussianObstacle"
