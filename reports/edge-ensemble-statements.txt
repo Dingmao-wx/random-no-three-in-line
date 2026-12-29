@@ -1,0 +1,37 @@
+EdgeEnsemble.telescope (f : ℕ → ℝ) (m k : ℕ) :
+  EdgeEnsemble.diff k f m = ∑ i ∈ Finset.range k, EdgeEnsemble.diff 1 f (m + i)
+EdgeEnsemble.double_sum (f : ℕ → ℝ) (m k : ℕ) :
+  EdgeEnsemble.diff k (EdgeEnsemble.diff k f) m =
+    ∑ i ∈ Finset.range k, ∑ j ∈ Finset.range k, EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 f) (m + i + j)
+EdgeEnsemble.bounded_sum (f : ℕ → ℝ) (k : ℕ) (b : ℝ) (h : ∀ i < k, |f i| ≤ b) : |∑ i ∈ Finset.range k, f i| ≤ ↑k * b
+EdgeEnsemble.shift (f : ℕ → ℝ) (m j : ℕ) (b : ℝ) (h : ∀ i < j, |EdgeEnsemble.diff 1 f (m + i)| ≤ b) :
+  |f (m + j) - f m| ≤ ↑j * b
+EdgeEnsemble.second_step (f : ℕ → ℝ) (m k : ℕ) (b : ℝ) (hb : 0 ≤ b)
+  (h : ∀ i < 2 * k, |EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 f)) (m + i)| ≤ b) :
+  |EdgeEnsemble.diff k (EdgeEnsemble.diff k f) m - ↑k ^ 2 * EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 f) m| ≤
+    2 * ↑k ^ 3 * b
+EdgeEnsemble.perturb_second (f g : ℕ → ℝ) (m k : ℕ) (e : ℝ) (h0 : |f m - g m| ≤ e) (h1 : |f (m + k) - g (m + k)| ≤ e)
+  (h2 : |f (m + k + k) - g (m + k + k)| ≤ e) :
+  |EdgeEnsemble.diff k (EdgeEnsemble.diff k f) m - EdgeEnsemble.diff k (EdgeEnsemble.diff k g) m| ≤ 4 * e
+EdgeEnsemble.falling_moment.{u_1} {ι : Type u_1} (s : Finset ι) (p u : ι → ℝ) (θ v : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hmean : ∑ i ∈ s, p i * u i = θ) (hvar : ∑ i ∈ s, p i * (u i - θ) ^ 2 = v) :
+  ∑ i ∈ s, p i * (u i * (u i - 1)) = v + θ ^ 2 - θ
+EdgeEnsemble.count_score {A c : ℝ} (hc : 0 < c) (ha : A * c ^ 2 = 1) (j M : ℝ) :
+  c / 2 * (2 * A * c) ^ 2 * ((j - M) ^ 2 - M) = 2 / c * ((j - M) ^ 2 - M)
+EdgeEnsemble.conditional_normalization {P Q : ℝ} (hp : 0 < P) (hq : 0 < Q) (p q : ℝ) :
+  p / P - q / Q = (p - q - (P - Q) * (q / Q)) / P
+EdgeEnsemble.centred_score (θ c b j M Z U V K : ℝ) :
+  θ * (b * (j - M) + Z) + c / 2 * ((b * (j - M) + Z) ^ 2 + U + K) -
+      (θ * (b * (j - M)) + c / 2 * ((b * (j - M)) ^ 2 + j * V + K)) =
+    (θ + c * b * (j - M)) * Z + c / 2 * (Z ^ 2 - j * V + U)
+EdgeEnsemble.slope_constant {z c : ℝ} (hz : z ≤ 5 / 3) (hl : 6 / 5 ≤ c) (hu : c ≤ 129 / 100) :
+  z + c ^ 3 * (z - c / (2 + c)) ≤ 9 / 2
+EdgeEnsemble.mean_sign {m z γ : ℝ} (hm : 0 < m) (hz : z - 1 ≤ 9 / 16) (hg : 9 / 16 < γ) : m * (-1 - γ + z) < 0
+EdgeEnsemble.cube_cancel.{u_1} {α : Type u_1} [DecidableEq α] (s : Finset α) (x : α) (hx : x ∉ s) (f : Finset α → ℝ)
+  (h : ∀ t ⊆ s, f (insert x t) = f t) : ∑ t ∈ (insert x s).powerset, (-1) ^ t.card * f t = 0
+EdgeEnsemble.recover_second (f g : ℕ → ℝ) (m k : ℕ) (b e : ℝ) (hb : 0 ≤ b)
+  (hf : ∀ i < 2 * k, |EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 f)) (m + i)| ≤ b)
+  (hg : ∀ i < 2 * k, |EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 g)) (m + i)| ≤ b)
+  (h0 : |f m - g m| ≤ e) (h1 : |f (m + k) - g (m + k)| ≤ e) (h2 : |f (m + k + k) - g (m + k + k)| ≤ e) :
+  |↑k ^ 2 * (EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 f) m - EdgeEnsemble.diff 1 (EdgeEnsemble.diff 1 g) m)| ≤
+    4 * e + 4 * ↑k ^ 3 * b

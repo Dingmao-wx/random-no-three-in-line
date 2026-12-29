@@ -771,3 +771,6 @@ name = "EdgeDimension"
 
 [[lean_lib]]
 name = "VertexDemands"
+
+[[lean_lib]]
+name = "EdgeEnsemble"

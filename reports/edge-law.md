@@ -219,3 +219,13 @@ For the distance conditional on exactly $j\ge1$ isolates, keep j fixed. Put $M_n
 4. In (9.8) centering is within the count stratum. At a bounded value of the residual coefficient, a nonzero quadratic in one exponential depth guarantees positive distance at scale $1/n$. For the second row of the table the sign of the mean correction is essential. The derivative estimate in (9.10) and a bound for Euler's constant give it analytically.
 
 Run `python -B manuscripts/edge-law/check_ensemble.py`. The script enumerates additions of orders one to four on the 3 by 3 grid, verifies the signed configuration differences and checks binomial averaging. A separate calculation on three Poisson cells expands the atom probabilities up to degree two, then conditions on each of five counts. It checks the score using exact fractions, including nonzero rounding. These are finite consistency checks.
+
+[EdgeEnsemble.lean](../lean/EdgeEnsemble.lean) · [14 statements](edge-ensemble-statements.txt) · [Axiom report](edge-ensemble-axioms.txt)
+
+For a real-valued test of the process, `cube_cancel` proves cancellation when an addition has no effect at any corner. With step k, `double_sum` expresses the coarse second difference as a sum of k² fine differences. If both sequences have third differences bounded by b in the interval and differ by at most e at the three coarse mesh points, `recover_second` bounds the fine second difference of their discrepancy, multiplied by k², by 4e + 4k³b. Other lemmas verify finite averaging, normalization and score algebra, and the final scalar implications of the sign argument. The geometry of the witnesses, the probability bounds, Poisson differentiation and the limits are paper proofs.
+
+~~~sh
+lake build EdgeEnsemble
+lake env lean --trust=0 CheckEdgeEnsemble.lean
+lake env lean --trust=0 PrintEdgeEnsemble.lean
+~~~
