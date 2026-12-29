@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense and have packing dimension zero. On a certified interval around the extinction parameter the left peak decreases by jumps. We obtain the asymptotic number of jumps above a given size. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense and have packing dimension zero. On a certified interval around the extinction parameter the left peak decreases by jumps. We count the jumps above a given size and prove a Poisson limit for the jumps seen from a typical parameter. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -89,7 +89,11 @@ $c_*$ itself has more than two maxima. Theorem~\ref{thm:sparse}
 bounds the packing dimension of the tie parameters by zero even
 for equal-height local peaks in the left half. Corollary~\ref{cor:visits}
 computes the range measure on arbitrary compact parameter intervals
-by accounting for repeated visits.
+by accounting for repeated visits. Theorems~\ref{thm:response}
+and \ref{thm:displacement} describe fluctuations on a regular
+interval. A suitably normalised peak displacement tends to one
+in probability, yet at almost every fixed parameter it has
+arbitrarily large subsequential limits.
 
 Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
 \[
@@ -839,6 +843,7 @@ claim about the least number of components.
 \input{metric}
 \input{ties}
 \input{sparse}
+\input{response}
 \input{ensemble}
 
 \paragraph{Scope and reproducibility.}

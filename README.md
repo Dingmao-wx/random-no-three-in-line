@@ -72,6 +72,8 @@ Research drafts for independent review. The collection studies random samples of
 
 [Theorems 8.9–8.11](reports/edge-law.md#typical-parameters-and-the-set-of-peak-locations) describe how the peaks change with the parameter. Almost every positive parameter gives exactly two reflected global peaks, yet parameters giving more are dense. Over any nondegenerate compact positive parameter interval the left peaks sweep out a set of length zero with positive finite Hausdorff measure for the gauge $s\log(1/s)$. [Theorem 8.12](reports/edge-law.md#counting-changes-of-the-global-peak) confines the left peak to $(0.410,0.422)$ for $1.282\le c\le1.283$. There it decreases by jumps at a countable dense set of parameters. The theorem counts the jumps above each small size asymptotically and computes the exact range measure. [Section 8.6](reports/edge-law.md#exceptional-peaks-and-repeated-visits) proves packing dimension zero for tie parameters on the entire positive axis, computes range measure with repeated visits and gives a sharp covering estimate under a rational separation condition. Whether the extinction parameter itself is a jump is open.
 
+**Fluctuations in peak position.** [Theorems 8.17 and 8.18](reports/edge-law.md#a-poisson-law-for-peak-motion) give a Poisson limit for the nearby jumps on regular intervals. After a change of parameter, the normalised displacement converges to one in probability, with an explicit tail. At almost every fixed observation point its subsequential limits fill $[1,\infty]$ on either side.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -94,7 +96,7 @@ These files share results and proofs with the main drafts and with one another. 
 | Working manuscript | Pages | Files |
 |---|---:|---|
 | [When can independent lifetimes predict isolation in a linear hypergraph?](manuscripts/linear-paths/linear-paths.pdf) | 19 | [Source](manuscripts/linear-paths/) |
-| [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 47 | [Source](manuscripts/edge-law/) |
+| [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 50 | [Source](manuscripts/edge-law/) |
 | [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 31 | [Source](manuscripts/clocks/) |
 | [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |

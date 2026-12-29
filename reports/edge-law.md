@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[47-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[50-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -24,7 +24,8 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 8.11, pp. 34–35 | Exact gauge for the union of left global peak locations. | Check the uniform cutoff, the last bad prefix and the modulus between arbitrary peak positions. |
 | 8.12, pp. 35–38 | Exact jump count and range measure, with a certified interval containing the extinction parameter. | Check (8.29) at gap endpoints and the smoothing scale in (8.33). |
 | 8.13–8.16, pp. 38–41 | Packing dimension zero for ties, a visit formula and sharp covering bounds. | Separate the graph pieces and check the determinant at successive uses of a coordinate. |
-| 9.1–9.4, pp. 41–46 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
+| 8.17–8.18, pp. 41–45 | A Poisson law for jumps and the displacement tail. | Verify the signed digit marks, the two-way gap correspondence and the clipped intervals. |
+| 9.1–9.4, pp. 45–50 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -272,9 +273,21 @@ lake env lean --trust=0 CheckEdgeSparse.lean
 lake env lean --trust=0 PrintEdgeSparse.lean
 ```
 
+### A Poisson law for peak motion
+
+[Section 8.7, pp. 41–45](../manuscripts/edge-law/edge-law.pdf#page=41) · [Proofs](../manuscripts/edge-law/response.tex) · [Exact finite checks](../manuscripts/edge-law/check_response.py) · [Transcript](edge-response-check.txt)
+
+The randomness here comes from sampling a parameter, or from observing a typical fixed parameter at different scales. The limiting density is deterministic. Take a regular interval as in Theorem 8.12, use the coordinate $u=\Theta(c)$ of Section 8.7, and denote the least left peak by $Z(u)$. Each peak jump of size $h$ at $v$ gives a point with coordinates $\log\log(1/h)-t$ and $(v-u)/(h\log(1/h))$. As $t$ grows, counts in disjoint bounded rectangles approach independent Poisson counts with means equal to the areas. The empirical law over integer $t$ has the same limit at almost every fixed observation point.
+
+Theorem 8.18 asks a separate question. Put $L=\log(1/\delta)$, sample $u$ uniformly from $[0,M-\delta]$ and set $Y_\delta=L|Z(u+\delta)-Z(u)|/\delta$. This tends to one in probability and for fixed $z>1$ its upper tail is asymptotic to $1/((z-1)L)$. At almost every fixed $u$, all values from one through positive infinity occur as subsequential limits on each side. Neither conclusion decides the behaviour at the single parameter $c_*$.
+
+For reproduction run `python -B manuscripts/edge-law/check_response.py`. It uses rational enclosures to choose the cutoff from the prefix, checks the clipped zero mark and two parity weights, and sums 3,504 leaves of a tilted digit tree. It also checks the clipped length bound by direct counting for 37,171 interval configurations satisfying the successive-pair hypothesis. These calculations do not establish a limit law.
+
+For independent review compare [Ghosh, Kirsebom and Roy](https://arxiv.org/abs/1904.07582) on ordinary continued fractions. Here the cutoff depends on the preceding digits. Verify the two parity averages separately and check that the conditional product argument allows a change of path density. In (8.42) the mass deficit is the gauge of the largest gap. Condition (8.43) excludes both a convergent assigned to a different, larger gap and a nearer parameter hidden behind a larger jump. The displacement tail uses (8.27) and the loss from overlapping observation intervals. It does not follow by taking a shrinking window in the Poisson limit.
+
 ### How much does fixing the sample size change?
 
-[Theorem 9.1, p. 41](../manuscripts/edge-law/edge-law.pdf#page=41) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
+[Theorem 9.1, p. 45](../manuscripts/edge-law/edge-law.pdf#page=45) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
 
 In the bounded extinction window let $L=\log n$ and $M=e^{-v}K(c_*)$. For the process of isolated sites, the total variation distance between independent retention at $c/n$ and sampling exactly $\lfloor cn\rfloor$ sites is asymptotic to
 

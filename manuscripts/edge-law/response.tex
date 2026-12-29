@@ -1,0 +1,302 @@
+\subsection{A Poisson law for the motion of a peak}\label{sec:response}
+
+Theorem~\ref{thm:ties} counts jumps throughout an interval. We now
+look from a single parameter and keep only jumps close enough to
+affect the displacement on their own scale. We either sample the observation
+point once or count frequencies as one zooms in at a fixed typical
+point.
+The finite random grid plays no role in either experiment.
+
+Fix a regular interval $J=[a,b]$, for example $[1.282,1.283]$.
+Use $w$ from Corollary~\ref{cor:visits} and put
+\[
+ \Theta(c)=\int_a^c w(d)\,dd,\qquad M=\Theta(b),\qquad
+ Z(u)=\min X(\Theta^{-1}(u)),\quad 0\le u\le M.
+\]
+This parameter coordinate is bi-Lipschitz by regularity.
+Let $\sigma=1$ for increasing motion and $-1$ for decreasing motion.
+For each interior jump write $v=\Theta(c)$ and $h_v=d(c)>0$.
+Set $\varphi(h)=h\log(1/h)$ and form the point measure
+\begin{equation}\label{rs:proc}
+ \Xi_t(u)=\sum_v \delta_{\left(
+   \log\log(1/h_v)-t,\;(v-u)/\varphi(h_v)\right)} .
+\end{equation}
+Only finitely many jumps enter a bounded window at any fixed $t$.
+
+\begin{theorem}[Jumps seen from a typical parameter]\label{thm:response}
+Under any absolutely continuous probability law for $u$ in $[0,M]$,
+$\Xi_t(u)$ converges in law as $t\to\infty$ to a Poisson process of unit
+area intensity on $\mathbb R^2$. For Lebesgue almost every single
+$u$ the empirical laws $N^{-1}\sum_{k=1}^N\delta_{\Xi_k(u)}$
+converge to that same law. In particular on disjoint bounded
+rectangles the counts converge jointly to independent Poisson
+variables of means the respective areas, in both experiments.
+\end{theorem}
+
+\begin{theorem}[Displacement]\label{thm:displacement}
+Fix $z>1$. For $u$ uniform on $[0,M-\delta]$ and $\delta\downarrow0$,
+\begin{equation}\label{rs:tail}
+ \Pr\left\{\frac{\log(1/\delta)}{\delta}
+        |Z(u+\delta)-Z(u)|>z\right\}
+            \sim \frac{1}{(z-1)\log(1/\delta)} .
+\end{equation}
+The normalised displacement tends to one in probability.
+For almost every fixed $u$, on each side separately the set of
+subsequential limits of
+\[
+       \frac{\log(1/|s|)}{|s|}|Z(u+s)-Z(u)|
+                   \quad(s\to0)
+\]
+in the extended half-line is $[1,\infty]$.
+\end{theorem}
+
+The two theorems concern different observations. For instance
+the limiting probability of seeing no jump with first coordinate
+in $[0,1]$ and second coordinate in $[-R,R]$ is $e^{-2R}$.
+In \eqref{rs:tail} the displacement is observed at one prescribed
+scale, without searching a window of logarithmic scales.
+
+\paragraph{A law for digits under the cutoff.}
+We give the probabilistic argument explicitly, since the
+ordinary continued fraction process in \cite{GKR} has no
+prefix-dependent truncation. With the notation of
+Section~\ref{sec:metric}, start under any one of the laws
+$\mathbb Q_D$ there, with its fixed prefix. For all sufficiently
+large $n$ record the points
+\begin{equation}\label{rs:digits}
+ \left(\log(2\alpha n)-t,\quad
+ \sigma(-1)^{n+1}\frac12
+       \left(\frac{2A L_n}{a_{n+1}}-1\right)_+\right),
+ \qquad r_+=\max(r,0).
+\end{equation}
+These points satisfy both conclusions of Theorem~\ref{thm:response}.
+
+First, \eqref{met:good} holds eventually under $\mathbb Q_D$.
+Indeed $L_n\gg n$ deterministically by the denominator recursion,
+so each omitted probability $r_n$ is $O(1/n)$. The likelihood
+ratio on depth-$n$ cylinders against ordinary digits is at most
+polynomial in $n$, including the fixed prefix. Thus the exponential
+bounds in \eqref{met:good} still sum. We also have
+\[
+ \sum_{i\le n,\ i\equiv j\ (2)} (1+t_i)=\xi n/2+o(n),
+                   \qquad j=0,1.
+\]
+For ordinary digits apply the same bounded martingale argument
+to $P^2$, which preserves the same law and contracts the Lipschitz
+seminorm by $(7/8)^2$. The same polynomial comparison applies.
+
+Given the first $n$ digits, for fixed $0\le l<r$ the probability
+that the unsigned mark lies in $(l,r]$ is
+\begin{equation}\label{rs:prob}
+ \frac{2(r-l)(1+t_n)}{2A L_n}+O_{l,r,D}\left(
+                             \frac{\log L_n}{L_n^2}\right).
+\end{equation}
+Indeed subtract the tails of \eqref{met:kernel} at the thresholds
+$2A L_n/(1+2r)$ and $2A L_n/(1+2l)$ and divide by $1-r_n$.
+Rounding costs $O_{l,r}(L_n^{-2})$. The clipped mass at zero is
+$O_D(\log L_n/L_n^2)$ by \eqref{met:cut}. Even without
+\eqref{met:good} all bounded mark windows cost $O(1/n)$.
+On any fixed first-coordinate interval $[p,q]$ the indices range
+from $e^{t+p}/(2\alpha)$ to $e^{t+q}/(2\alpha)$ up to rounding.
+By partial summation on the required parity, $L_n\sim\alpha n$
+and $\xi=2A\alpha$, the sum of the conditional probabilities
+for a rectangle on either side of zero tends almost surely to
+$(q-p)(r-l)$.
+
+Take a nonnegative simple function $f$ on disjoint bounded
+rectangles. Let $B_{n,t}$ be the exponential of minus $f$ at
+the point in \eqref{rs:digits}, and $p_{n,t}$ its conditional
+expectation given the first $n$ digits. Products below run
+over the finite index window spanning the support. We have
+\[
+ \prod_n p_{n,t}\ \longrightarrow\
+       b_f=\exp\left(-\int_{\mathbb R^2}(1-e^{-f})\right),
+ \qquad
+ U_t=\prod_n (B_{n,t}/p_{n,t}).
+\]
+The first assertion follows by taking logarithms, since the
+sum of squared deficits tends to zero. For large $t$ the
+denominator product is bounded away from zero deterministically
+by the $O(1/n)$ bound. Successive conditioning gives $U_t$
+mean one even given the digits up to the start of the window.
+Thus the Laplace limit holds also after weighting by any fixed
+integrable density on path space, by approximation in $L^1$
+by prefix functions.
+
+For integer $t=k$ split the indices $k$ into finitely many
+residue classes of step greater than the width of the
+first-coordinate window plus two. Within a class the digit
+blocks are disjoint eventually. The bounded $U_k-1$ are then
+martingale differences for the filtrations at the ends of the
+blocks. Their averages converge to zero almost surely by the
+square-summable bound after division by the index in the class.
+This gives the empirical Laplace limit too. Use rational
+rectangles and rational weights simultaneously. Convergence
+of the count laws on this ring gives tight counts on every
+compact set and determines the point process limit in the
+vague topology. Approximation by inner and outer rational boxes
+extends the count statement to arbitrary rectangles.
+
+These conclusions apply to the digits of $x=Z(u)$ under
+every absolutely continuous law of $u$. Indeed the proof of
+Theorem~\ref{thm:typical} puts almost every such peak on good
+paths with a cutoff \eqref{met:cut} from some prefix onward.
+Partition these parameters measurably by the countable choices
+of rectangle, prefix and $D$ in the transfer argument there,
+using the first applicable choice. On each piece the image law
+of the digits is absolutely continuous with respect to the
+corresponding $\mathbb Q_D$, since the parameters of any null
+family of allowed good paths have zero length by \eqref{met:cost}
+and \eqref{met:balance}. The change to $u$ is bi-Lipschitz.
+Sum over the pieces. This use of absolute continuity is essential
+for convergence in law, beyond the transfer of almost sure events.
+
+\paragraph{The largest gap in a displacement.}
+Use the compact set $E$ of extreme positions in the proof of
+Theorem~\ref{thm:ties}. Each internal gap has a corresponding
+parameter, possibly an endpoint of $J$. Use the same notation
+$v,h_v$ for endpoint gaps in the next estimates. Let $q_v$ be
+a reduced fraction of least denominator $b_v$ in the gap.
+For short gaps \eqref{tie:scale} and the uniform restriction
+in Theorem~\ref{thm:gauge} give
+\begin{equation}\label{rs:centre}
+ \varphi(h_v)\sim 2/(A b_v^2),\qquad
+ h_v\sim 1/(A b_v^2\log b_v),\qquad
+ q_v=\text{midpoint of the gap}+o(h_v).
+\end{equation}
+Indeed each endpoint is at distance at least
+$(1-o(1))/(2A b_v^2\log b_v)$ from $q_v$.
+
+For $x,y\in E$ let $H=|x-y|$ and let $g$ be the largest gap
+between them, taking zero if none, with $\varphi(0)=0$. Uniformly
+as $H\downarrow0$, their parameter coordinates satisfy
+\begin{equation}\label{rs:largest}
+       |u_x-u_y|=\varphi(H)-\varphi(g)+o(\varphi(H)).
+\end{equation}
+To see this use \eqref{tie:increment}. A crossed approximant
+of inverse squared denominator comparable to $\varphi(H)$ is
+the unique rational of smallest denominator in the segment
+by spacing. Its gap then has length comparable to $H$ by
+\eqref{rs:centre}. Conversely, if $g/H$ is bounded away from zero along a sequence,
+its fraction of denominator $b\asymp\varphi(H)^{-1/2}$ must
+be the approximant in \eqref{tie:increment}. Otherwise, writing
+$d\le Q$ for the approximant denominator, the determinant
+bound gives $1\le bdH+b/Q=o(1)$ with the $Q$ used there.
+Two gaps of length comparable to $H$ are impossible by the
+same spacing. This proves \eqref{rs:largest} by considering
+subsequences on which $g/H$ has a limit.
+
+\paragraph{From digits to actual jumps.}
+We exclude a possible obstruction. A rational near a
+peak could lie in a much longer gap, or a nearby jump could
+be hidden behind a larger one. For almost every $u$ and each
+fixed $C>0$, only finitely many gaps with $b_v\ge2$ satisfy
+\begin{equation}\label{rs:bad}
+             |u-v|\le C/(b_v^2\log^2 b_v).
+\end{equation}
+Indeed at most $b$ gaps are assigned denominator $b$, and
+$\sum_{b\ge2}1/(b\log^2 b)<\infty$. Apply the first Borel--Cantelli
+lemma and take integer $C$ simultaneously.
+
+Fix such a $u$ in the interior, off ties and with the typical
+digit properties above, and put $x=Z(u)$. We show the following
+two assertions for each fixed sufficiently large $R$.
+\begin{enumerate}
+\item For every sufficiently small jump with
+$|v-u|\le R\varphi(h_v)$, we have $|x-q_v|=O_R(h_v)$.
+\item Every reduced $q=p/b$ with large denominator and
+$|x-q|\le R/(b^2\log b)$ is the assigned fraction of its gap.
+\end{enumerate}
+For the first assertion join $x$ to the farther endpoint of
+the jump. The segment length $H$ tends to zero by uniqueness
+at $u$ and compactness. If $H/h_v$ were unbounded, pass to a
+subsequence tending to infinity. Then \eqref{rs:largest} forces
+a different gap of length $g\sim H$ at some $v'$ between $u$
+and $v$, endpoints allowed. By spacing,
+$1/(b_v b_{v'})\le H$, so $b_v\gg b_{v'}\log b_{v'}$ by
+\eqref{rs:centre}. Thus $|u-v'|\le R\varphi(h_v)$ contradicts
+\eqref{rs:bad} for large $b_{v'}$.
+
+For the second assertion $x$ is interior to the hull of $E$
+and is no gap endpoint. The rational is in a gap whose length
+tends to zero. If it differs from the assigned fraction, with
+denominator $d\le b$, then $1/(bd)$ is at most the gap length.
+Again $b\gg d\log d$. The nearer endpoint is within $R/(b^2\log b)$
+of $x$, so its parameter distance from $u$ is $O_R(1/b^2)$
+by \eqref{rs:largest}. This contradicts \eqref{rs:bad}.
+
+For either family we now have $e=|x-q_v|=O_R(h_v)$, so $q_v$
+is a convergent $p_n/q_n$ of $x$ by the argument after
+\eqref{ct:cf}. Conversely every large index of bounded mark
+in \eqref{rs:digits} meets the second condition with a suitably
+enlarged $R$ by \eqref{ct:cf}. Between $x$ and the nearer
+endpoint all gaps have length $o(h_v)$ by spacing. Applying
+\eqref{rs:largest} there, with distance $e-h_v/2+o(h_v)$,
+gives
+\[
+ \frac{|v-u|}{\varphi(h_v)}
+  =\frac e{h_v}-\frac12+o(1)
+  =\frac12\left(\frac{2A L_n}{a_{n+1}}-1\right)_++o(1).
+\]
+Here $\varphi(sh)/\varphi(h)=s+o(1)$ uniformly for bounded
+$s\ge0$, and $a_{n+1}\gg_R L_n$. The sign of $v-u$ is
+$\sigma(-1)^{n+1}$ by alternation, with $p_0/q_0=0$.
+Also $\log\log(1/h_v)=\log(2\alpha n)+o(1)$ by
+\eqref{rs:centre} and \eqref{met:good}. Thus within any bounded
+window the two processes match in both directions up to vanishing
+coordinate errors, allowing a slightly enlarged window.
+Sandwich rectangle counts between those on fixed inner and outer
+enlargements and then shrink the boundary strips. Their limiting
+Poisson probabilities of nonempty strips tend to zero, both for
+sampled points and for empirical frequencies. This proves
+Theorem~\ref{thm:response}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:displacement}]
+Put $L=\log(1/\delta)$ and $s=\delta/L$. For fixed $a_0>0$
+the probability that $[u,u+\delta]$ contains an interior jump
+larger than $a_0s$ is asymptotic to $1/(a_0L)$. Indeed the
+number of candidates is asymptotic to $M/(a_0\delta L)$ by
+\eqref{tie:count}, giving the upper bound by union. For the
+lower bound fix $B>a_0$ and keep jumps in $(a_0s,Bs]$.
+Two successive retained jumps at parameter distance at most
+$\delta$ must have a jump larger than $Bs$ between them for
+all small $\delta$. Otherwise join their two outer endpoints.
+With largest gap at most $Bs$, \eqref{rs:largest} forces
+$H=O_B(s)$ since $\varphi(s)\sim\delta$. Here $H\to0$ follows
+first by compactness and order, since any positive limiting
+segment would contain a fixed positive gap. But the two
+assigned fractions are separated by at least a constant times
+$\delta$ by \eqref{rs:centre}, a contradiction. Each close
+successive pair therefore costs a distinct discarded jump.
+In the union of the length-$\delta$ intervals ending at retained
+jumps the loss is at most $\delta$ per close successive pair,
+plus $2\delta$ for clipping at the boundary. This gives a lower
+limit after multiplication by $L$ of at least $1/a_0-2/B$.
+Let $B$ increase to infinity.
+
+Away from the null set of endpoint ties take $H=|Z(u+\delta)-Z(u)|$.
+Whenever $H/s$ remains bounded, \eqref{rs:largest} gives
+$H/s=1+g/s+o(1)$ uniformly, since $\varphi(ts)/\delta=t+o(1)$
+for bounded $t\ge0$. If $H/s\to\infty$, then also
+$g/s\to\infty$ by the same estimate when $H\to0$, and by
+compactness and nullity of $E$ when $H$ stays away from zero.
+A gap is crossed exactly when its parameter is in the observation
+interval, up to endpoint ties. Thus the event in \eqref{rs:tail}
+is sandwiched by the events
+for jumps above $(z-1\pm\epsilon)s$ for any fixed small
+$\epsilon>0$. This proves the tail and the lower bound
+$H/s\ge1-o(1)$, hence convergence in probability.
+
+At every interior point of uniqueness, on either side, the
+same lower bound follows from \eqref{rs:largest}, even when
+the moving endpoint is a tie. For almost every such $u$,
+Theorem~\ref{thm:response} gives arbitrarily small jumps on
+each side with $|v-u|/\varphi(h_v)\to r$ for any $r>0$,
+by taking nested rational windows of positive area. The
+correspondence above puts the farther endpoint at distance
+$(1+r+o(1))h_v$ from $Z(u)$. Approach that endpoint from
+beyond the jump, with parameter error $o(|v-u|)$ and spatial
+error $o(h_v)$, using the one-sided limits. The normalised
+displacement tends to $1+1/r$. Closure in the extended
+half-line proves the assertion.
+\end{proof}
