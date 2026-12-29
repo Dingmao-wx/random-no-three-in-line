@@ -1,0 +1,33 @@
+ModalRank.band_cuts {k l : ℤ} (h : k ≤ l) (r : ℤ) (a : ℝ) :
+  ModalRank.band k l r a = ModalRank.cut k r a - ModalRank.cut l r a
+ModalRank.band_change {k l r s : ℤ} (a b : ℝ) (hm : |s - r| ≤ 1) :
+  |ModalRank.band k l s b - ModalRank.band k l s a| ≤ ModalRank.band (k - 1) (l + 1) r |b - a|
+ModalRank.edge_strip {k l r s : ℤ} (h : k ≤ l) (a b : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) (hm : |s - r| ≤ 1) :
+  |ModalRank.band k l s b - ModalRank.band k l r a - (ModalRank.hit k r a - ModalRank.hit l r a)| ≤
+    ModalRank.band (k - 1) (l + 1) r |b - a| + ModalRank.failed k r s + ModalRank.failed l r s
+ModalRank.strip_sum.{u_1} {ι : Type u_1} (E : Finset ι) (r s : ι → ℤ) (a b w : ι → ℝ) {k l : ℤ} (h : k ≤ l)
+  (ha : ∀ i ∈ E, 0 ≤ a i ∧ a i ≤ 1) (hw : ∀ i ∈ E, 0 ≤ w i) (hm : ∀ i ∈ E, w i ≠ 0 → |s i - r i| ≤ 1) :
+  |∑ i ∈ E, w i * (ModalRank.band k l (s i) (b i) - ModalRank.band k l (r i) (a i)) -
+        ∑ i ∈ E, w i * (ModalRank.hit k (r i) (a i) - ModalRank.hit l (r i) (a i))| ≤
+    ∑ i ∈ E,
+      w i *
+        (ModalRank.band (k - 1) (l + 1) (r i) |b i - a i| + ModalRank.failed k (r i) (s i) +
+          ModalRank.failed l (r i) (s i))
+ModalRank.balance_band.{u_1} {ι : Type u_1} (S : Finset ι) (w : ι → ι → ℝ) (v : ι → ℝ) :
+  ∑ i ∈ S, ∑ j ∈ S, w i j * (v j - v i) = ∑ i ∈ S, (∑ j ∈ S, w j i - ∑ j ∈ S, w i j) * v i
+ModalRank.hit_bound (k r : ℤ) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) : |ModalRank.hit k r a| ≤ ModalRank.hit k r 1
+ModalRank.strip_flatness.{u_1} {ι : Type u_1} (S : Finset ι) (w : ι → ι → ℝ) (r : ι → ℤ) (a m : ι → ℝ) (L : ℝ) {k l : ℤ}
+  (h : k ≤ l) (ha : ∀ i ∈ S, 0 ≤ a i ∧ a i ≤ 1) (hw : ∀ i ∈ S, ∀ j ∈ S, 0 ≤ w i j)
+  (hm : ∀ i ∈ S, ∀ j ∈ S, w i j ≠ 0 → |r j - r i| ≤ 1) :
+  |L * (∑ i ∈ S, m i * ModalRank.hit k (r i) (a i) - ∑ i ∈ S, m i * ModalRank.hit l (r i) (a i))| ≤
+    ∑ i ∈ S, |∑ j ∈ S, w j i - ∑ j ∈ S, w i j| * ModalRank.band k l (r i) 1 +
+        ∑ i ∈ S, |∑ j ∈ S, w i j - L * m i| * (ModalRank.hit k (r i) 1 + ModalRank.hit l (r i) 1) +
+      ∑ i ∈ S,
+        ∑ j ∈ S,
+          w i j *
+            (ModalRank.band (k - 1) (l + 1) (r i) |a j - a i| + ModalRank.failed k (r i) (r j) +
+              ModalRank.failed l (r i) (r j))
+ModalRank.band_boundary {k l r s K : ℤ} (hK : |s - r| ≤ K) (hk : K < |r - k|) (hl : K < |r - l|) (a : ℝ) :
+  ModalRank.band k l r a = ModalRank.band k l s a
+ModalRank.distance_at_atom {mass p peak a err d : ℝ} (ha : 0 < a) (hpeak : 0 < peak) (hp : a * peak ≤ p) (he : 0 ≤ err)
+  (h : |mass - p * d| ≤ peak * err) : |mass / p - d| ≤ err / a

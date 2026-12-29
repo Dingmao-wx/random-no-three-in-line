@@ -831,3 +831,6 @@ name = "SliceOverlap"
 
 [[lean_lib]]
 name = "ModalRank"
+
+[[lean_lib]]
+name = "ModalStrip"

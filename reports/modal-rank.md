@@ -40,11 +40,21 @@ The finite script checks 1,344 strip comparisons on nonsymmetric directed moves 
 - `square_step`, `stopped_squares` and `local_energy` give the binary identity, the drift for the included observations and the error bound for the remaining observations. The input measure for the last inequality can be restricted to an interval. No independence of that input measure is required.
 - `conditional_at_atom` gives a finite bound after dividing at the specified atom. Its assumptions include the strip comparison, the two flatness bounds and a lower bound relative to the largest atom.
 
+The [localised move estimate](../lean/ModalStrip.lean) has [nine further statements](modal-strip-statements.txt) and an [axiom report](modal-strip-axioms.txt). In particular `strip_flatness` proves the finite inequality behind Lemma 16.2 for arbitrary nonnegative directed weights, allowing transitions that lower the statistic. It bounds the difference of two labelled atom masses by the sum of three quantities.
+
+1. Charge the absolute incoming minus outgoing imbalance on the intervening ranks.
+2. Compare total outgoing mass with the proposed multiple of the source probability on the two endpoint ranks.
+3. On each edge charge the label difference only for sources in the enlarged interval, and failures only at the adjacent cuts.
+
+The hypotheses allow zero-weight edges between arbitrary ranks. `band_boundary` bounds where a rank displacement can change the interval indicator, and `distance_at_atom` quantifies division of a joint error by an atom probability.
+
 ~~~sh
 cd lean
-lake build ModalRank
+lake build ModalStrip
+lake env lean --trust=0 CheckModalStrip.lean
+lake env lean --trust=0 PrintModalStrip.lean
 lake env lean --trust=0 CheckModalRank.lean
 lake env lean --trust=0 PrintModalRank.lean
 ~~~
 
-The high-probability estimates, construction of the couplings, stopped path representation and verification of the hypotheses on the grid remain paper proofs. No formal proof of Theorem 16.1 as a whole is claimed.
+The high-probability estimates, construction of the couplings, stopped path representation, signed interpolation and separation by columns remain paper proofs. No formal proof of Theorem 16.1 as a whole is claimed.
