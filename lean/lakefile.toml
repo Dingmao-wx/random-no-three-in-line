@@ -828,3 +828,6 @@ name = "SlicePeak"
 
 [[lean_lib]]
 name = "SliceOverlap"
+
+[[lean_lib]]
+name = "ModalRank"

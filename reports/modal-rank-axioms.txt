@@ -1,0 +1,8 @@
+'ModalRank.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.flux_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.compare_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.atom_from_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.stopped_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalRank.conditional_at_atom' depends on axioms: [propext, Classical.choice, Quot.sound]

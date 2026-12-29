@@ -20,3 +20,20 @@ The result assumes $\mu\le n^{1/2-\delta}$ with fixed $\delta>0$. For each fixed
 - For $L^{-20}\le\mu$ the relaxed mean $\lambda$ exceeds $T^2$ by every fixed power of $L$. The cost of changing a label divided by $\lambda$ is $o(n^{-1/2})$. The elementary lower bound $p_*\gg n^{-1/2}$ is needed here. Smaller means are handled separately by conditioning on a single isolate.
 
 The finite script checks the crossing bound with arbitrary before and after indicators and tests all 256 Boolean events on three bits under dependent weights. Its cutoffs include small values to exercise the stopping rule. Only cutoffs above one are used for the final inequality. These checks do not establish the probabilistic estimates or priority.
+## What Lean proves
+
+[ModalRank.lean](../lean/ModalRank.lean) imports mathlib directly. It proves eight finite inequalities and identities. See the [formal statements](modal-rank-statements.txt) and [axiom report](modal-rank-axioms.txt).
+
+- `crossing` and `flux_estimate` charge an incorrect crossing to a change of label or to a failed move at one of two adjacent ranks. The finite edge measure is the source mass times the move weight.
+- `compare_cuts` and `atom_from_interval` transfer bounds from cuts to individual masses.
+- `square_step`, `stopped_squares` and `local_energy` give the binary identity, the drift for the included observations and the error bound for the remaining observations. The input measure for the last inequality can be restricted to an interval. No independence of that input measure is required.
+- `conditional_at_atom` gives a finite bound after dividing at the specified atom. Its assumptions include the strip comparison, the two flatness bounds and a lower bound relative to the largest atom.
+
+~~~sh
+cd lean
+lake build ModalRank
+lake env lean --trust=0 CheckModalRank.lean
+lake env lean --trust=0 PrintModalRank.lean
+~~~
+
+The high-probability estimates, construction of the couplings, stopped path representation and verification of the hypotheses on the grid remain paper proofs. No formal proof of Theorem 16.1 as a whole is claimed.
