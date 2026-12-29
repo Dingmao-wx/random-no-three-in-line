@@ -861,3 +861,6 @@ name = "MotifRates"
 
 [[lean_lib]]
 name = "GridLabels"
+
+[[lean_lib]]
+name = "GridCurve"

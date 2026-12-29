@@ -1,0 +1,38 @@
+Conditioning.GridCurve.first_shift.{u_1} {I : Type u_1} (s : Finset I) (w x : I → ℝ) (c : ℝ) :
+  (Conditioning.GridCurve.firstMoment s w fun i => x i - c) =
+    Conditioning.GridCurve.firstMoment s w x - (∑ i ∈ s, w i) * c
+Conditioning.GridCurve.second_shift.{u_1} {I : Type u_1} (s : Finset I) (w x : I → ℝ) (c : ℝ) :
+  (Conditioning.GridCurve.secondMoment s w fun i => x i - c) =
+    Conditioning.GridCurve.secondMoment s w x - (∑ i ∈ s, w i) ^ 2 * c
+Conditioning.GridCurve.drop_term.{u_1} {I : Type u_1} [DecidableEq I] {s : Finset I} {i : I} (hi : i ∈ s) {f : I → ℝ}
+  (hz : f i = 0) : ∑ j ∈ s.erase i, f j = ∑ j ∈ s, f j
+Conditioning.GridCurve.drop_zero.{u_1} {I : Type u_1} [DecidableEq I] {s : Finset I} {i : I} (hi : i ∈ s) (w x : I → ℝ)
+  (hz : x i = 0) (hx : ∀ j ∈ s, 0 ≤ x j) :
+  Conditioning.GridCurve.firstMoment (s.erase i) w x = Conditioning.GridCurve.firstMoment s w x ∧
+    Conditioning.GridCurve.secondMoment (s.erase i) w x = Conditioning.GridCurve.secondMoment s w x
+Conditioning.GridCurve.minimum_energy.{u_1} {I : Type u_1} (s : Finset I) (w x : I → ℝ) (a t : ℝ) (ha : 0 ≤ a)
+  (hx : ∀ i ∈ s, x i ∈ Set.Icc 0 a) :
+  0 ≤ Conditioning.GridCurve.secondMoment s w x - 2 * t * Conditioning.GridCurve.firstMoment s w x + a * t ^ 2
+Conditioning.GridCurve.bridge.{u_1} {I : Type u_1} (s : Finset I) (w x : I → ℝ)
+  (hx : ∀ i ∈ s, x i ∈ Set.Icc 0 (1 / 2)) : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, w i * w j * (min (x i) (x j) - 2 * x i * x j)
+Conditioning.GridCurve.radius_range {x : ℝ} (h : x ∈ Set.Icc 0 1) : Conditioning.GridCurve.radius x ∈ Set.Icc 0 (1 / 2)
+Conditioning.GridCurve.folded_ordered {x y : ℝ} (hy : y ∈ Set.Icc 0 1) (h : x ≤ y) :
+  Conditioning.GridCurve.direction x * Conditioning.GridCurve.direction y *
+      (min (Conditioning.GridCurve.radius x) (Conditioning.GridCurve.radius y) -
+        2 * Conditioning.GridCurve.radius x * Conditioning.GridCurve.radius y) ≤
+    Conditioning.GridCurve.kernel x y - 2 * x * y
+Conditioning.GridCurve.folded {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Conditioning.GridCurve.direction x * Conditioning.GridCurve.direction y *
+      (min (Conditioning.GridCurve.radius x) (Conditioning.GridCurve.radius y) -
+        2 * Conditioning.GridCurve.radius x * Conditioning.GridCurve.radius y) ≤
+    Conditioning.GridCurve.kernel x y - 2 * x * y
+Conditioning.GridCurve.product_sum.{u_1} {I : Type u_1} (s : Finset I) (a x : I → ℝ) :
+  ∑ i ∈ s, ∑ j ∈ s, a i * a j * (Conditioning.GridCurve.kernel (x i) (x j) - 2 * x i * x j) =
+    ∑ i ∈ s, ∑ j ∈ s, a i * a j * Conditioning.GridCurve.kernel (x i) (x j) - 2 * (∑ i ∈ s, a i * x i) ^ 2
+Conditioning.GridCurve.two_cutoffs.{u_1} {I : Type u_1} (s : Finset I) (a x : I → ℝ) (ha : ∀ i ∈ s, 0 ≤ a i)
+  (hx : ∀ i ∈ s, x i ∈ Set.Icc 0 1) :
+  (∑ i ∈ s, a i * x i) ^ 2 ≤ 1 / 2 * ∑ i ∈ s, ∑ j ∈ s, a i * a j * (min (x i) (x j) + if 1 < x i + x j then 1 else 0)
+Conditioning.GridCurve.linear_cell {cap x : ℝ} (hx : x ∈ Set.Icc 0 cap) (g t : ℝ) : t * x - cap * max (t - g) 0 ≤ g * x
+Conditioning.GridCurve.square_dual {b : ℝ} (hb : 0 < b) (x p : ℝ) : p * x - p ^ 2 / (2 * b) ≤ b * x ^ 2 / 2
+Conditioning.GridCurve.cap_optimal.{u_1} {I : Type u_1} (s : Finset I) (u x : I → ℝ) (t : ℝ) (ht : 0 ≤ t)
+  (hu : ∀ i ∈ s, x i ≤ u i) (hm : ∑ i ∈ s, min t (u i) ≤ ∑ i ∈ s, x i) : ∑ i ∈ s, min t (u i) ^ 2 ≤ ∑ i ∈ s, x i ^ 2

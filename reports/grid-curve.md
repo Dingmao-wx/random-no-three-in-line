@@ -20,3 +20,17 @@ The convex programme (1.2) retains mass $m$ under two density caps in each bound
 Run `python -B manuscripts/grid-curve/check_curve.py` with assertions enabled. It imports the boundary profile routines in the same repository, evaluated here at $c_0$. The first three lines are exact checks. The later table takes $b=1$ and estimates the profile by finite sums and midpoint integration. It illustrates the analytic brackets, with no certified rounding or truncation enclosure. Build the TeX with three passes of `pdflatex -no-shell-escape -halt-on-error grid-curve.tex` inside its folder.
 
 The manuscript cites [Fekete and Kunszenti-Kovács](https://arxiv.org/abs/2203.07581) for related sampling lemmas and [Tropp](https://users.cms.caltech.edu/~jtropp/books/Tro14-Introduction-Matrix-FnTML-rev.pdf) for matrix Bernstein. The asymptotic proof and dependencies require independent verification. No priority claim is made.
+
+### Formal verification
+
+[Source](../lean/GridCurve.lean) · [14 statements](grid-curve-statements.txt) · [Axiom report](grid-curve-axioms.txt)
+
+The theorem `Conditioning.GridCurve.two_cutoffs` is Lemma 6.1 for any finite set, arbitrary nonnegative masses and real levels in the closed unit interval. The short-line indicator is strict. The Lean proof of the positive kernel uses finite induction on the smallest remaining level in `minimum_energy`, allowing signed coefficients. It then applies the centred inequality `bridge` and the pointwise comparison `folded`. It needs neither a uniform mesh nor an integral identity.
+
+The lemmas `linear_cell`, `square_dual` and `cap_optimal` check the finite inequalities behind the dual and the scalar bound. The limiting optimisation problem, random sampling comparison, line estimates and asymptotic theorem remain paper arguments. In the pinned environment, run from `lean/`.
+
+```sh
+lake build GridCurve
+lake env lean --trust=0 CheckGridCurve.lean
+lake env lean --trust=0 PrintGridCurve.lean
+```
