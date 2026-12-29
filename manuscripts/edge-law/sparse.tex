@@ -1,0 +1,243 @@
+\subsection{Exceptional parameters and repeated visits}\label{sec:sparse}
+
+The density of ties in Theorem~\ref{thm:globalpeaks} is compatible
+with a much stronger smallness conclusion than Lebesgue nullity.
+We first isolate a covering argument. Use the maximum norm. A bounded
+set has Assouad dimension zero if for each $\eta>0$ its intersection
+with any ball of radius $R$ can be covered by $O_\eta((R/r)^\eta)$
+balls of radius $r$, for $0<r<R$. We use packing dimension in its
+equivalent form as the infimum, over countable covers, of the
+supremum of the upper box dimensions of the pieces. See, for example,
+Fraser, Olson and Robinson \cite[Section 2]{FOR}.
+
+\begin{lemma}[Separated cuts]\label{lem:cuts}
+Let $F\subset\mathbb R^m$ be bounded. Suppose that for every $K>1$
+and every sufficiently small $D>0$ there are sets $Q_i(D)$ on the
+coordinate axes, each with mutual distances greater than $D$.
+Whenever $u,v\in F$ and $D/K<\|u-v\|_\infty\le D$, some $Q_i(D)$
+has a point strictly between $u_i$ and $v_i$. Then $F$ has Assouad
+dimension zero. In particular this holds if every sufficiently close
+distinct pair at distance $h$ straddles, in some coordinate, a
+reduced fraction of denominator $b$ satisfying
+\[
+                         b^{-2}\ge h L(h),\qquad L(h)\to\infty .
+\]
+\end{lemma}
+\begin{proof}
+In a subset of diameter at most $D$, each coordinate hull contains
+at most one cut. Record for each point on which side of each cut
+it lies, assigning equality consistently. Each of at most $2^m$
+classes has diameter at most $D/K$. Thus $n$ iterations give at
+most $2^{mn}$ sets of diameter $D/K^n$. Take $K$ with $K^\eta>2^m$
+and start at $D=2R$, stopping at the first diameter bound at most $r$.
+Larger starting scales cost a fixed factor by boundedness.
+For the fraction criterion use all reduced fractions with
+$b^{-2}>D$, which are separated by more than $D$ by the integer
+determinant bound. Take $D$ small enough that $L(h)>K$ for $h\le D$.
+\end{proof}
+
+\begin{theorem}[Exceptional peaks]\label{thm:sparse}
+The following sets are each countable unions of bounded sets of
+Assouad dimension zero.
+\begin{enumerate}
+\item All triples $(c,x,y)$ with $c>0$ and $0<x<y<1/2$ such that
+$x,y$ are local maxima of $H_c$ of equal height.
+\item All pairs $(c,x)$ with $c>0$ and $0<x<1/2$ a local maximum
+of $H_c$ with $\partial_cG(c,x)=0$.
+\end{enumerate}
+Consequently the parameters with extra global maxima have packing
+dimension zero, as do all left global peak positions at such
+parameters. The same conclusions hold for parameters outside the
+interiors of all regular intervals and their left global peaks.
+For each fixed $c>0$ the full set $X(c)$ has Assouad dimension zero.
+\end{theorem}
+
+\begin{proof}
+Work on compact interior rectangles. Throughout we may partition
+local maxima into countably many sets on each of which
+\[
+ |x-a/b|\ge \delta/(b^2\log(2b))
+\]
+for a common $\delta>0$ and every reduced fraction. This follows
+from Theorem~\ref{thm:local} and irrationality, with no strictness
+assumption. For global maxima the bound is already uniform on
+compact parameter intervals by Theorem~\ref{thm:gauge}.
+
+We record a consequence for two local maxima $u<v$ at parameters
+$c,d$ in these sets. If $h=v-u$ and $|d-c|\le M h$ with fixed $M$,
+then, uniformly as $h\downarrow0$, there is a reduced fraction
+$a/b\in(u,v)$ with
+\begin{equation}\label{sp:cross}
+                  b^{-2}\sim (A/2)h\log(1/h).
+\end{equation}
+Indeed $G(c,u)=G(d,v)=0$ and the parameter derivative is bounded,
+so $G(c,v)-G(c,u)=O_M(h)$. The spatial calculation preceding
+\eqref{tie:scale} uses only uniform avoidance up to the step
+of comparing the two parameters. Explicitly, use
+$Q=\lceil h^{-1/2}\log^{1/8}(1/h)\rceil$ and a reduced
+$a/b$ with $b\le Q$ and $|u-a/b|\le1/(bQ)$. Subtract the two
+instances of \eqref{loc:der} at fixed $c$, using \eqref{jump}
+and the uniform error estimate in the proof of
+Theorem~\ref{thm:local}. With $T=\log(1/h)$ this gives
+\[
+ u(1-u)[G(c,v)-G(c,u)]
+    =-AhT/2+b^{-2}\mathbf1_{\{u<a/b<v\}}+o(hT).
+\]
+The jump must occur, proving \eqref{sp:cross}. In particular
+Lemma~\ref{lem:cuts} applies directly to $X(c)$ at fixed $c$.
+
+For triples consider $F(c,x,y)=\log H_c(x)-\log H_c(y)$.
+The longest-ray argument in Theorem~\ref{thm:globalpeaks}
+gives finite order $k\ge1$ at each parameter zero. Split by $k$
+and into countably many boxes on which $|\partial_c^k F|$
+is bounded below by a positive constant. On the part of order $k$,
+$\partial_c^{k-1}F=0$. Its uniform spatial Lipschitz bound and
+the mean value theorem in $c$ imply, for any two triples there,
+\[
+             |c-d|\le M\max(|x-x'|,|y-y'|).
+\]
+Thus the triples form a Lipschitz graph over the two positions.
+Apply \eqref{sp:cross} in the coordinate of larger displacement,
+interchanging the points if necessary. Lemma~\ref{lem:cuts} gives
+Assouad dimension zero on the projected piece and hence on the
+graph, since the projection is bi-Lipschitz there.
+
+For the pairs split by multiplicity $k\ge2$ of the parameter zero
+of $G$ as in \eqref{met:cost}. On each piece
+$|c-d|\le M|x-x'|$ by the argument in Section~\ref{sec:ties}.
+Indeed the smooth part of $\partial_c^{k-1}G$ is Lipschitz and
+the jumps at denominators in $[B,2B)$ between positions at distance
+$h$ cost $O(h/B+B^{-3})$. Uniform avoidance implies
+$B^{-2}=O(h\log(1/h))$ in the first nonempty range, so the sum is
+$O(h)$. This gives the same conclusion using one coordinate.
+
+Coordinate projections of bounded pieces cannot increase upper
+box dimension. Every left global maximum at a tie occurs in
+a triple. A unique left global maximum with nonzero $\partial_cG$
+gives a regular neighbourhood by compactness and relative continuity,
+as in Section~\ref{sec:ties}. This proves all the assertions.
+\end{proof}
+
+In particular the dense set of tie parameters has upper box
+dimension one on every open bounded positive interval, despite
+packing dimension zero. The result leaves its countability on
+the full axis open.
+
+\begin{corollary}[Counting repeated visits]\label{cor:visits}
+On any nondegenerate compact $J\subset(0,\infty)$ put
+$n_J(u)=\#\{c\in J:u\in X(c)\}$ for $u\in E_J$. This Borel
+function is bounded. Choose $x(c)=\min X(c)$ and put
+$w(c)=2x(c)(1-x(c))|\partial_c G(c,x(c))|/A$. For every
+nonnegative Borel $f$ on $E_J$,
+\begin{equation}\label{sp:area}
+ \int_{E_J} f(u)n_J(u)\,d\mathcal H^\varphi(u)
+       =\int_J f(x(c))w(c)\,dc .
+\end{equation}
+In particular $\mathcal H^\varphi(E_J)=\int_J w(c)/n_J(x(c))\,dc$.
+\end{corollary}
+\begin{proof}
+The compact graph of maximizing pairs gives Borel measurability
+of the least selection. The event $n_J(u)\ge k$ is a countable
+union of compact projections by requiring $k$ parameters separated
+by at least $1/l$, $l=1,2,\ldots$. At every maximizing pair some
+parameter derivative of $G$ of order $j\ge1$ is nonzero by
+Lemma~\ref{lem:select}. In a small rectangle it stays nonzero
+at irrational spatial arguments, so each fixed position has at
+most $j$ parameter zeros there by Rolle's theorem. A finite
+subcover bounds $n_J$.
+
+On a regular closed subinterval $I$ the proof of
+\eqref{tie:content} gives $\mathcal H^\varphi|_{E_I}$ equal
+to the image of $w(c)\,dc$ under $x$. Indeed the upper bound
+in \eqref{tie:increment} applied to covers of each Borel subset
+gives domination of the image measure by $\mathcal H^\varphi$,
+and the total masses agree. Each position has one visit in $I$.
+
+Take the maximal closed dyadic subintervals of $J$ that are
+regular, using successive bisections of $J$. Their interiors
+are disjoint. Every point in the interior of a regular interval
+is covered, since sufficiently short cells containing it inherit
+regularity. Uncovered parameters and their peak positions have
+packing dimension zero by Theorem~\ref{thm:sparse}. Shared endpoints
+are countable and each of their fibres has dimension zero.
+All these spatial sets are $\mathcal H^\varphi$-null since
+$\varphi(s)=o(s^{1/2})$. Thus summing the image identities over
+the cells counts each visit exactly once off a null set and gives
+\eqref{sp:area}. Take $f=1/n_J$ for the last assertion.
+\end{proof}
+
+\paragraph{How much can the cuts alone prove?}
+For a nonempty bounded set let $N(F,s)$ be the least number of
+sets of diameter at most $s$ covering it. Here is a sharp estimate
+for the logarithmic case of Lemma~\ref{lem:cuts}.
+
+\begin{proposition}\label{prop:sharpcover}
+Suppose the fraction criterion of Lemma~\ref{lem:cuts} holds with
+$L(h)=a\log(1/h)$ for some $a>0$. With $T=\log(1/s)$,
+\begin{equation}\label{sp:entropy}
+ \limsup_{s\downarrow0}\frac{\log N(F,s)\log T}{T}
+                     \le \frac{m\log 2}{2}.
+\end{equation}
+The bound applies with $m=1$ to every $X(c)$, and with $m=2$
+to each bounded graph piece of triples in the proof of
+Theorem~\ref{thm:sparse}. Even for $m=1$ the fraction condition
+allows uncountable compact sets attaining equality, with the
+asymptotic constant in \eqref{sp:cross}.
+\end{proposition}
+
+\begin{proof}
+Start with finitely many pieces of sufficiently small diameter.
+For each pair choose once and for all one witnessing coordinate
+and fraction. In a current piece of diameter $D>s$ choose a pair
+at distance $h>D/2$. Cut along its witness $q$ in coordinate $i$.
+For any pair left in one child and witnessed in that same
+coordinate, its fraction $q'$ must differ from $q$, since a
+witness is strictly between the coordinates. If the new distance
+is $t$, both fractions are in the old coordinate hull, whence
+\[
+ D^2\ge |q-q'|^2
+    \ge a^2 h t\log(1/h)\log(1/t)
+    \ge (a^2/2)D t\log^2(1/D).
+\]
+When that coordinate is next used on this path, the diameter is
+therefore at most $4D/(a^2\log^2(1/D))$. This applies even when
+the witnessing coordinate does not realise the maximum distance.
+
+For successive uses of any one coordinate the log inverse
+diameters $u$ increase by at least $2\log u-O_a(1)$, and are
+less than $T$. Start small enough that each increment exceeds one.
+There are at most $T/\log^2 T+1$ uses before $u\ge T/\log^2 T$,
+and thereafter at most $(1+o(1))T/(2\log T)$ uses.
+Summing over coordinates bounds the depth of this binary tree
+and proves \eqref{sp:entropy}. A fixed bi-Lipschitz change of
+metric preserves the bound.
+
+For sharpness start at a reduced $p/b$ in $(0,1/2)$ of sufficiently
+large denominator, away from the endpoints. Take the two neighbours
+$r_\pm/d_\pm$ determined by $br_\pm-pd_\pm=\pm1$,
+$0<d_\pm<b$. With $k=\lfloor2A\log b\rfloor$ put the children at
+\[
+             \frac{kp+r_\pm}{kb+d_\pm}.
+\]
+They are reduced and their distances to the parent are
+$1/(b(kb+d_\pm))$. Each further step costs at most $O(1/\log^2 b)$
+times the preceding one, uniformly down the tree, by the denominator
+recursion. Thus paths converge uniformly, and two limits first
+separating at $p/b$ straddle it at mutual distance
+$h\sim 1/(A b^2\log b)$. This gives \eqref{sp:cross} uniformly
+and a compact copy of the binary path space.
+
+At depth $n$ the log denominators satisfy
+$u_{n+1}=u_n+\log u_n+O(1)$ uniformly, hence
+$u_n\sim n\log n$. Indeed the increments are at least one,
+and induction gives $u_n=O((n+2)^2)$, then summation gives
+$u_n=O(n\log n)$ and a second summation gives the equivalent.
+One limit from each depth-$n$ subtree thus gives $2^n$ points
+with minimum separation $\exp(-(2+o(1))n\log n)$, using a
+sibling pair also for the upper bound on this minimum. Take
+$s$ half this separation. This proves sharpness, also in
+$m$ dimensions by taking Cartesian powers and using a coordinate
+of largest displacement. The construction concerns the cut
+condition alone. It does not assert that these points maximise
+any $H_c$.
+\end{proof}

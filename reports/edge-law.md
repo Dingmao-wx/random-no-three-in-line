@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[44-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[47-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -23,7 +23,8 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 8.9–8.10, pp. 30–34 | Typical digit laws and exactly two global peaks almost everywhere. | Verify the restricted path probabilities, multiple zeros and analytic separation of tied peaks. |
 | 8.11, pp. 34–35 | Exact gauge for the union of left global peak locations. | Check the uniform cutoff, the last bad prefix and the modulus between arbitrary peak positions. |
 | 8.12, pp. 35–38 | Exact jump count and range measure, with a certified interval containing the extinction parameter. | Check (8.29) at gap endpoints and the smoothing scale in (8.33). |
-| 9.1–9.4, pp. 38–43 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
+| 8.13–8.16, pp. 38–41 | Packing dimension zero for ties, a visit formula and sharp covering bounds. | Separate the graph pieces and check the determinant at successive uses of a coordinate. |
+| 9.1–9.4, pp. 41–46 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -246,9 +247,24 @@ lake env lean --trust=0 CheckEdgeTies.lean
 lake env lean --trust=0 PrintEdgeTies.lean
 ```
 
+### Exceptional peaks and repeated visits
+
+[Section 8.6, pp. 38–41](../manuscripts/edge-law/edge-law.pdf#page=38) · [Proof](../manuscripts/edge-law/sparse.tex) · [Binary example](../manuscripts/edge-law/check_sparse.py) · [Transcript](edge-sparse-check.txt)
+
+Theorem 8.14 proves packing dimension zero for all positive parameters with equal-height local peaks at two distinct positions in the left half. It includes global ties. These are dense, so the upper box dimension of the whole set of global tie parameters in a bounded open interval is one. The Assouad dimension bound applies to individual pieces of a countable cover and to each fixed global fibre. No global countability or uniqueness at the extinction parameter follows. For the dimension conventions see [Fraser, Olson and Robinson, Section 2](https://arxiv.org/abs/1407.6689).
+
+For a direct check follow four steps.
+
+1. Stratify a tie by the first nonzero parameter derivative of its height difference at fixed positions. On each rectangle the parameter is a Lipschitz function of the pair of positions. This uses the longest ray for nonidentity and does not require strict local peaks.
+2. Compare the two larger-displacement coordinates at the same parameter using (8.3). The parameter error costs only the displacement, forcing (8.34). For a multiple stationary zero the lower-order derivative used for the Lipschitz estimate has jumps of order at most the inverse cube of the denominator.
+3. Lemma 8.13 covers a set cut by separated thresholds. In Proposition 8.16 assign each pair a witness once. Track the next use of the same coordinate along a path. The determinant bound then saves two powers of the logarithm. The sharp example satisfies the crossing asymptotic. It is a test of the geometric hypothesis alone and is not asserted to be a peak set.
+4. In Corollary 8.15 the multiplicity counts distinct parameter visits to a position. A finite rectangle cover and Rolle's theorem give a uniform bound on a compact parameter interval. Sum the image measures on maximal regular dyadic cells, excluding shared endpoints and the uncovered exceptional fibres. Dividing by the visit count gives the exact gauge measure even if there are returns.
+
+Run `python -B manuscripts/edge-law/check_sparse.py` with assertions enabled. Rational enclosures check the two children and all adjacent subtree gaps through depth ten. The product packing size follows by taking a Cartesian square. This does not test stationarity or prove the asymptotic rate.
+
 ### How much does fixing the sample size change?
 
-[Theorem 9.1, p. 39](../manuscripts/edge-law/edge-law.pdf#page=39) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
+[Theorem 9.1, p. 41](../manuscripts/edge-law/edge-law.pdf#page=41) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
 
 In the bounded extinction window let $L=\log n$ and $M=e^{-v}K(c_*)$. For the process of isolated sites, the total variation distance between independent retention at $c/n$ and sampling exactly $\lfloor cn\rfloor$ sites is asymptotic to
 

@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense. On a certified interval around the extinction parameter the left peak decreases by jumps. We obtain the asymptotic number of jumps above a given size. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense and have packing dimension zero. On a certified interval around the extinction parameter the left peak decreases by jumps. We obtain the asymptotic number of jumps above a given size. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -85,7 +85,11 @@ just one global maximizing pair. Theorem~\ref{thm:gauge}
 determines the Hausdorff gauge of their locations. On
 $[1.282,1.283]$, Theorem~\ref{thm:ties} counts the jumps of the
 left peak and evaluates its range measure. It leaves open whether
-$c_*$ itself has more than two maxima.
+$c_*$ itself has more than two maxima. Theorem~\ref{thm:sparse}
+bounds the packing dimension of the tie parameters by zero even
+for equal-height local peaks in the left half. Corollary~\ref{cor:visits}
+computes the range measure on arbitrary compact parameter intervals
+by accounting for repeated visits.
 
 Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
 \[
@@ -834,6 +838,7 @@ claim about the least number of components.
 \input{dimension}
 \input{metric}
 \input{ties}
+\input{sparse}
 \input{ensemble}
 
 \paragraph{Scope and reproducibility.}
@@ -858,6 +863,8 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with math
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
 \bibitem{EW} T. Eichinger and S. Winter, \href{https://arxiv.org/abs/1703.09140}{Regularly varying functions, generalized contents, and the spectrum of fractal strings}, arXiv:1703.09140.
+\bibitem{FOR} J. M. Fraser, E. J. Olson and J. C. Robinson,
+\href{https://arxiv.org/abs/1407.6689}{Some results in support of the Kakeya Conjecture}, arXiv:1407.6689.
 \bibitem{GKR} A. Ghosh, M. Kirsebom and P. Roy,
 Continued fractions, the Chen--Stein method and extreme value theory,
 \emph{Ergodic Theory Dynam. Systems} \textbf{41} (2021), 461--470.
