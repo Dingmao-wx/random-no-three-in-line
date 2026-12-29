@@ -1,0 +1,290 @@
+\subsection{Counting changes of the global peak}\label{sec:ties}
+
+We give an exact size formula on intervals where the direction of
+motion is fixed. This includes a neighbourhood of $c_*$.
+Write $X(c)$ for the set of global maximizers in the left half.
+Call a nondegenerate compact parameter interval $J$ regular here
+if there is a closed interval $V\subset(0,1/2)$ containing all
+these sets in its interior, with
+$\partial_cG$ of constant sign and bounded away from zero at
+all irrational spatial arguments on $J\times V$.
+Recall that $G=c^{-2}(\log H_c)'$.
+For $c\in J$ let $x(c)\in X(c)$ be any selection and set
+\begin{equation}\label{tie:mass}
+ \mathcal M(J)=\int_J \frac{2x(c)(1-x(c))}{A}
+                       |\partial_cG(c,x(c))|\,\mathrm dc .
+\end{equation}
+
+\begin{theorem}[Peak changes]\label{thm:ties}
+The interval $[1.282,1.283]$ is regular, contains $c_*$ in its
+interior and has
+\[
+ X(c)\subset(0.410,0.422),\qquad
+ \partial_c G(c,x)<-1/500
+ \quad (0.410\le x\le0.422,\ x\notin\mathbb Q).
+\]
+Almost every positive parameter is interior to some regular interval.
+
+On every regular $J$, all selections are strictly monotone,
+decreasing for negative sign. The parameters with more than one
+left maximum are countable and dense. Put
+$d(c)=\max X(c)-\min X(c)$. In the interior these are the
+jump sizes of every selection, and all its variation there
+is accounted for by jumps. As $s\downarrow0$,
+\begin{equation}\label{tie:count}
+ \#\{c\in J:d(c)>s\}
+        \sim\frac{\mathcal M(J)}{s\log^2(1/s)} .
+\end{equation}
+With $E_J$ and $\varphi$ as in Theorem~\ref{thm:gauge},
+\begin{equation}\label{tie:content}
+ \mathcal H^\varphi(E_J)
+ =\lim_{s\downarrow0}\log(1/s)
+       \big|\{x:\operatorname{dist}(x,E_J)<s\}\big|
+ =\mathcal M(J).
+\end{equation}
+Hausdorff measure uses the sum of the gauges of the diameters.
+\end{theorem}
+
+Thus for the limiting density the extinction parameter is in a
+region of strictly decreasing left peak positions. We do not
+determine whether $c_*$ itself is a jump. For background on
+complementary intervals and generalised contents see
+Eichinger and Winter \cite{EW}. We will need an arithmetic argument
+to count gaps at the logarithmic scale in \eqref{tie:count}.
+
+\paragraph{The interval certificate.}
+Put $V=[0.410,0.422]$, $J=[1.282,1.283]$. We include the details
+of the finite computation so that the two strict inequalities can
+be checked using rational arithmetic alone.
+For irrational $v$ put
+\[
+ T(v)=v S(1/v),\quad N_j(v)=\#\{u\ge1:u<j/v,\ (u,j)=1\},
+ \quad R(c,v)=\sum_{j\ge1} N_j(v)\frac{cv^2}{j^2(j+cv)} .
+\]
+Then with $v=1-x$,
+\[
+ G(c,x)=A[\log(v/x)+T(v)-T(x)]+2x-1+R(c,x)-R(c,v).
+\]
+This follows by grouping the active rays of Lemma~\ref{lem:select}
+by their vertical component. Differentiating $R$ replaces its
+fraction by $v^2/(j(j+cv)^2)$. After $n$ terms the nonnegative
+tails of $T,R,\partial_c R$ are bounded respectively by
+$v/n,cv/n,v/n$, since $N_j(v)\le j/v$.
+
+On the mesh cell $(i/h,(i+1)/h)$ the two extreme floors for $j/v$
+are $\lfloor jh/(i+1)\rfloor$ and $\lceil jh/i\rceil-1$.
+Count coprime integers up to each by M\"obius inversion.
+Bound each fraction in $R$ and its derivative by monotonicity in
+$v$ and $c$ separately, reversing the parameter direction in the
+derivative. If the floors agree at $k$, the $j$th term of $T$
+is $((1+k)v-j)/j^2$. Otherwise use $[0,(i+1)/(hj^2)]$.
+The script \texttt{check\_ties.py} rounds each term outwards in
+units of $10^{-12}$, using the rational enclosures of $A$ and
+logarithms in \texttt{critical.py} (Machin's formula and the
+series for twice the inverse hyperbolic tangent after range reduction).
+
+Let $V_c=c^{-2}\log H_c$. Integrate the bounds for $G$ starting
+at $0.419$, using the mesh and truncation pairs $(h,n)$ below.
+The last column bounds $V_c(0.419)-V_c(x)$ below, including
+partial last cells by using the worse endpoint of the linear
+bound. All cut points are mesh points.
+\[
+\begin{array}{@{}ccl@{}}
+ \text{range tested}&\text{successive endpoints and }(h,n)&
+                  \text{lower bound}\\
+ {[0.02,0.410]}&0.4:(32000,1024),\ 0.3:(4000,256),\ 0.02:(1000,64)& 9\cdot10^{-5}\\
+ {[0.422,0.5]}&0.440:(32000,1024),\ 0.500:(4000,256)&10^{-5}
+\end{array}
+\]
+These bounds apply by absolute continuity. For $0<x<0.02$ use
+$T(v)\ge 2v-1$, $AT(x)\le x$, and
+$R(c,v)\le c/(1+c)+c(\zeta(2)-1)$ since $N_1(v)=1$.
+Then $G>0$ by $A>3/5$, $\log49>3.8$ and $\zeta(2)<5/3$.
+Finally the mesh $(4000,2000)$ on $V$ gives the upper bound
+$-2368059541/10^{12}$ for $\partial_cG$. This proves the
+certificate, with $c_*\in\operatorname{int} J$ by the same
+enclosure of $A$.
+
+\paragraph{Regularity and order.}
+In the multiplicity rectangles of \eqref{met:cost} with $r\ge2$
+the parameter map on global peaks is Lipschitz. Indeed, on each
+compact positive parameter interval the uniform avoidance proved
+in Theorem~\ref{thm:gauge} applies. The smooth terms of
+$\partial_c^{r-1}G$ have bounded total Lipschitz constant.
+For positions distance $s$ apart, the jump sum from denominators
+in $[R,2R)$ is $O(s/R+R^{-3})$. In the first nonempty range
+$R^{-2}=O(s\log(1/s))$, so the sum is $O(s)$.
+Apply the mean value theorem in the parameter. Since the spatial
+set has length zero by Theorem~\ref{thm:gauge}, so do all these
+parameter images. Thus almost everywhere the unique left maximum
+of Theorem~\ref{thm:globalpeaks} is a simple parameter zero of $G$.
+Relative continuity of $\partial_cG$ and compactness of maximizing
+pairs now give a regular neighbourhood.
+
+On regular $J$, for $u<v$ in $V$, $V_c(v)-V_c(u)$ is strictly
+monotone in $c$ with the prescribed sign by integrating $G$.
+The maximizers are therefore ordered, and different parameters
+cannot share one since $G$ vanishes there. Consequently the
+intervals spanned by $X(c)$ for different $c$ are disjoint.
+Positive lengths occur countably often, and densely by
+Theorem~\ref{thm:globalpeaks}. At interior parameters the one-sided
+limits are exactly the two extreme maximizers by compactness
+and order. Let $E$ be the union of these extremes, including
+both extremes at the endpoints of $J$. This set is compact,
+since a sequence approaching from either side can only converge
+to the corresponding extreme. Its complementary intervals in
+its convex hull are precisely the open intervals between the
+two extremes at a tie. Indeed distinct parameters have intervening
+parameters with strictly intermediate maxima. As $E$ is null, the
+lengths of these gaps account for the full displacement, with
+the endpoint convention stated above.
+
+\paragraph{An increment formula.}
+Use either $K=E$ or $K=E_J$. Both are compact null sets,
+and each $u\in K$ comes from exactly one parameter $c(u)$.
+This inverse is continuous by compactness. Push the measure in
+\eqref{tie:mass} onto $K$ by a monotone selection of extreme
+maximizers and call the result $\omega$. It has no atoms and is
+independent of the selection. For $u<v$ in $K$ put $h=v-u$,
+$T=\log(1/h)$. Uniformly as $h\downarrow0$, one has
+\begin{equation}\label{tie:increment}
+ \omega([u,v])=hT-\frac{2}{A b^2}\mathbf1_{\{u<q<v\}}+o(hT)
+\end{equation}
+for an approximant $q=a/b$ chosen as in the proof of
+Theorem~\ref{thm:local}. Indeed take $Q=\lceil h^{-1/2}T^{1/8}\rceil$
+and $b\le Q$, $|q-u|\le1/(bQ)$ in lowest terms.
+The uniform avoidance of Theorem~\ref{thm:gauge} makes all error
+bounds there uniform, in particular $\log b=T/2+O(\log T)$ and
+$E_b(|q-u|+h)=o(hT)$. Apply \eqref{loc:der} at both endpoints
+with parameter $c(u)$, including the jump in \eqref{jump} when
+$q$ is between them. This gives
+\[
+ G(c(u),v)-G(c(u),u)=
+ \frac{-AhT/2+b^{-2}\mathbf1_{\{u<q<v\}}}{u(1-u)}+o(hT).
+\]
+Here a crossed rational has $b^{-2}=O(hT)$ by avoidance.
+The left side equals $G(c(u),v)-G(c(v),v)$.
+The sign and monotonicity established above show it is
+nonpositive. The parameter difference is $O(hT)$ since
+$|\partial_cG|$ is bounded below. All maximizing positions
+at strictly intermediate parameters are in $[u,v]$.
+Thus multiplication by $-2u(1-u)/A$ gives \eqref{tie:increment}
+by uniform continuity of $\partial_cG$ on $J\times E_J$.
+
+For a complementary gap of $K$ the endpoints have the same
+parameter, so the left side of \eqref{tie:increment} vanishes.
+For any sufficiently short gap of length $h$ the approximant
+therefore lies inside it and
+\begin{equation}\label{tie:scale}
+            h\log(1/h)\sim 2/(A b^2).
+\end{equation}
+Since $h=o(b^{-2})$, spacing shows this is the unique rational
+of smallest denominator there. In particular, writing $N_K(s)$
+for the number of internal gaps longer than $s$,
+\begin{equation}\label{tie:crude}
+                  N_K(s)=o(1/(s\log(1/s))).
+\end{equation}
+Indeed apart from finitely many gaps their assigned fractions
+have denominator at most $C/\sqrt{s\log(1/s)}$. They are
+separated by at least $c_0s\log(1/s)$ for a fixed $c_0>0$.
+All but finitely many lie in any fixed neighbourhood of the
+compact null set $K$. Use disjoint intervals of the separation
+length and then shrink the neighbourhood.
+
+\paragraph{The measure constant.}
+Put $D_K(s)=\sum_{h\le s}h$ over gap lengths with repetitions.
+We claim
+\begin{equation}\label{tie:tail}
+                  D_K(s)\log(1/s)\longrightarrow\mathcal M(J).
+\end{equation}
+Delete the gaps longer than $s$ from the hull. The remaining
+closed components have total length $D_K(s)$ and endpoints
+in $K$. For fixed large $B_0$, subdivide from the left of each
+component into pieces with endpoints in $K$ and lengths in
+$[B_0s,(B_0+1)s]$, leaving a final piece of length below $B_0s$.
+Take the first point of $K$ at or beyond the target distance
+each time. By \eqref{tie:crude} the remainders together have
+length $o(1/\log(1/s))$ and $\omega$-mass $o(1)$, using the
+upper bound in \eqref{tie:increment}.
+For each full piece a crossed approximant must lie in a gap of
+length at most $s$, so by minimality of the assigned denominator
+and \eqref{tie:scale} the subtracted term is at most
+$(1+o(1))s\log(1/s)$. The mass of a full piece of length $h$
+is therefore between
+$(1-1/B_0-o(1))h\log(1/s)$ and $(1+o(1))h\log(1/s)$.
+Sum, let $s$ decrease to zero, then let $B_0$ tend to infinity.
+This proves \eqref{tie:tail}.
+
+Write $K_s$ for the open $s$-neighbourhood of $K$.
+Its length is $2s+D_K(2s)+2sN_K(2s)$, giving the limit in
+\eqref{tie:content}. To bound Hausdorff measure from above,
+cover each remaining component by intervals of length $s$,
+using at most $D_K(s)/s+N_K(s)+1$ intervals altogether.
+For the reverse bound use the upper bound in \eqref{tie:increment}
+on the hull of each covering set intersected with $K$, taking
+closures. This gives $\mathcal H^\varphi(K)=\omega(K)$.
+In particular extra nonextreme maximizing positions contribute
+zero gauge measure.
+
+\paragraph{Counting the jumps.}
+Use $K=E$ and assign to each internal gap one reduced fraction
+of least denominator. Let $P(B)$ count assignments with denominator
+at most $B$. We show
+\begin{equation}\label{tie:farey}
+                 P(B)\sim\frac{A\mathcal M(J) B^2}{4\log B}.
+\end{equation}
+On the circle let $\sigma_B$ be uniform on reduced fractions of
+denominator at most $B$. Their number is $(A/2+o(1))B^2$ by
+\eqref{tot}. For fixed $0<\epsilon<1$, put $r=B^{-2+\epsilon}$.
+Convolving $\sigma_B$ with the uniform probability on $[-r,r]$
+gives a density whose $L^2$ distance to one is $o(1/\log B)$.
+Indeed for integer $k\ne0$, expanding coprimality gives
+\[
+ |\widehat\sigma_B(k)|\ll B^{-2}
+   \sum_{d\le B}\sum_{l\mid(d,k)}l
+ \ll B^{-1}\tau(|k|),
+\]
+where $\tau$ is the divisor count. By Parseval the squared
+distance is at most
+\[
+ C B^{-2}\sum_{k\ge1}\tau(k)^2\min(1,(kr)^{-2})
+       \ll_\eta B^{-2}r^{-1-2\eta}
+\]
+for $0<\eta<1/2$ by the divisor bound. Take $\eta$ small
+compared to $\epsilon$.
+
+All assigned fractions counted in $P(B)$ are within $r$ of $K$
+up to $o(B^2/\log B)$ exceptions, by \eqref{tie:crude} at $r$.
+Their smoothed mass lies in $K_{2r}$. Conversely integrating the
+density over $K_r$ gives a lower bound for $\sigma_B(K_{2r})$.
+We must remove unassigned fractions in $K_{2r}$. The two exterior
+strips contribute $O(1+rB^2)$ points by spacing. Within the hull,
+a gap of length at most $B^{-2}$ can contain at most one such
+fraction, necessarily assigned. In longer gaps the number is at most
+\[
+ 2N_K(B^{-2})+
+ B^2\big(D_K(4r)-D_K(B^{-2})+4r N_K(4r)\big)
+\]
+by spacing on the two strips at the ends of each gap. Dividing
+by $B^2/\log B$, the upper limit of this error is at most
+$\mathcal M(J)(1/(2-\epsilon)-1/2)$ by
+\eqref{tie:crude} and \eqref{tie:tail}. Since both $|K_r|$
+and $|K_{2r}|$ are asymptotic to
+$\mathcal M(J)/((2-\epsilon)\log B)$, sending $\epsilon$ to zero
+proves \eqref{tie:farey}.
+
+Finally apply \eqref{tie:scale} with
+$B=(2/(A s\log(1/s)))^{1/2}$. For each fixed $\eta\in(0,1)$,
+the counts at $(1-\eta)B$ and $(1+\eta)B$ bound $N_E(s)$
+from below and above up to a bounded error. Use \eqref{tie:farey},
+$\log B\sim\tfrac12\log(1/s)$ and then let $\eta$ tend to zero.
+This gives \eqref{tie:count} and completes the proof of
+Theorem~\ref{thm:ties}.
+
+In particular, weighting each parameter with $d(c)>s$ by
+$s\log^2(1/s)$ gives measures converging weakly on $J$ to the
+measure in \eqref{tie:mass}. Indeed the formula holds on every
+nondegenerate subinterval, the limit has no atoms and endpoint
+terms cost at most $2s\log^2(1/s)$ per interval. Also the sum of
+the jumps at most $s$ is asymptotic to $\mathcal M(J)/\log(1/s)$
+by \eqref{tie:tail} for $K=E$.

@@ -1,0 +1,8 @@
+Mobius count
+Direction -1 scaled lower margin 772741843851/8000000000000000
+Direction 1 scaled lower margin 50381959367/4000000000000000
+Mixed derivative upper bound -2368059541/1000000000000
+GCD refinement
+Direction -1 scaled lower margin 996273239593/10000000000000000
+Direction 1 scaled lower margin 546562650311/40000000000000000
+Mixed derivative upper bound -482555601/200000000000

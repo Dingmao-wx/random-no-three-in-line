@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[40-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[44-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -19,10 +19,11 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
 | 1.6, pp. 14–22 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
 | 8.1, 8.5 and 8.6, pp. 22–28 | A second-order limit superior and a test at the threshold. | Check the two block sums and the reflected displacement. |
-| 8.8, pp. 28–30 | Both critical behaviours have parameter sets of Hausdorff dimension one. | Check the uniform slope gap, the midpoint argument and the cost of prescribed digits. |
-| 8.9–8.10, pp. 30–33 | Typical digit laws and exactly two global peaks almost everywhere. | Verify the restricted path probabilities, multiple zeros and analytic separation of tied peaks. |
-| 8.11, pp. 33–34 | Exact gauge for the union of left global peak locations. | Check the uniform cutoff, the last bad prefix and the modulus between arbitrary peak positions. |
-| 9.1–9.4, pp. 34–39 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
+| 8.8, pp. 29–30 | Both critical behaviours have parameter sets of Hausdorff dimension one. | Check the uniform slope gap, the midpoint argument and the cost of prescribed digits. |
+| 8.9–8.10, pp. 30–34 | Typical digit laws and exactly two global peaks almost everywhere. | Verify the restricted path probabilities, multiple zeros and analytic separation of tied peaks. |
+| 8.11, pp. 34–35 | Exact gauge for the union of left global peak locations. | Check the uniform cutoff, the last bad prefix and the modulus between arbitrary peak positions. |
+| 8.12, pp. 35–38 | Exact jump count and range measure, with a certified interval containing the extinction parameter. | Check (8.29) at gap endpoints and the smoothing scale in (8.33). |
+| 9.1–9.4, pp. 38–43 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -173,7 +174,7 @@ lake env lean --trust=0 PrintEdgeCritical.lean
 
 ### Dimension on the sampling parameter axis
 
-[Theorem 8.8, pp. 28–30](../manuscripts/edge-law/edge-law.pdf#page=28) · [Proof](../manuscripts/edge-law/dimension.tex) · [Exact checks](../manuscripts/edge-law/check_dimension.py) · [Transcript](edge-dimension-check.txt)
+[Theorem 8.8, pp. 29–30](../manuscripts/edge-law/edge-law.pdf#page=29) · [Proof](../manuscripts/edge-law/dimension.tex) · [Exact checks](../manuscripts/edge-law/check_dimension.py) · [Transcript](edge-dimension-check.txt)
 
 For every fixed real t, in every open positive parameter interval, the set of c admitting an irrational stationary x with κ = π²/12 and D − F = t has Hausdorff dimension one. At t = 0 this holds separately for strict peaks and stationary points that are neither maxima nor minima. Theorem 8.9 shows that even the union over finite t is Lebesgue null. It does not decide membership for a given c.
 
@@ -199,7 +200,7 @@ lake env lean --trust=0 PrintEdgeDimension.lean
 
 [Theorems 8.9–8.11](../manuscripts/edge-law/edge-law.pdf#page=30) · [Proofs](../manuscripts/edge-law/metric.tex) · [Exact checks](../manuscripts/edge-law/check_metric.py) · [Transcript](edge-metric-check.txt)
 
-Lebesgue measure here is on the c axis. For almost every positive c every interior local maximum attains the first threshold π²/12, has D equal to minus infinity and is strict. Theorem 8.9 gives a logarithmic counting law and a series test. In the latter the exceptional parameters may depend on the prescribed sequence. For almost every c the two global maxima are reflections and every selection of the left maximum has derivative zero there. Ties between distinct left maxima occur on a dense null set. The countability argument requires the strong quadratic limit at both peaks. None of the almost-everywhere arguments decides the individual case c = π/√6.
+Lebesgue measure here is on the c axis. For almost every positive c every interior local maximum attains the first threshold π²/12, has D equal to minus infinity and is strict. Theorem 8.9 gives a logarithmic counting law and a series test. In the latter the exceptional parameters may depend on the prescribed sequence. For almost every c the two global maxima are reflections and every selection of the left maximum has derivative zero there. Ties between distinct left maxima occur on a dense null set. The Section 8.4 countability argument requires the strong quadratic limit at both peaks. None of the almost-everywhere arguments decides the individual case c = π/√6.
 
 In contrast, Theorem 8.11 measures a set on the spatial axis. For any compact positive interval of parameters of positive length, collect **all** left global peak positions, including ties. This set has zero length, dimension one and positive finite Hausdorff measure in the gauge s log(1/s).
 
@@ -219,9 +220,23 @@ lake env lean --trust=0 PrintEdgeMetric.lean
 
 The formal proofs include the cylinder length ratio (digit j + 1), the allowed mass, the tail probability difference bound, finite renormalization and a survival bound given the accumulated loss. The null transfer lemma assumes countable interval covers of arbitrarily small total weight. The tie lemma deduces countability from local separation and displacement inequalities. The remaining algebra includes a reflected crossing estimate and sums of bounds for good runs. The probabilistic estimates, analytic multiplicity argument, construction of the covers and the full Hausdorff measure theorem remain paper proofs.
 
+### Counting changes of the global peak
+
+[Theorem 8.12, pp. 35–38](../manuscripts/edge-law/edge-law.pdf#page=35) · [Proofs](../manuscripts/edge-law/ties.tex) · [Interval certificate](../manuscripts/edge-law/check_ties.py) · [Transcript](edge-ties-check.txt)
+
+Throughout $1.282\le c\le1.283$, including $\pi/\sqrt6$, every left global maximizer lies strictly between 0.410 and 0.422. The parameter derivative of the normalized spatial slope is below $-1/500$ throughout this spatial interval at irrational positions. Thus every selection of left maxima is strictly decreasing. The parameters with multiple left maxima are countable and dense in this window. This does not decide whether $\pi/\sqrt6$ itself is such a parameter. Section 8 concerns a limiting density.
+
+On each compact interval $J$ satisfying the sign and confinement assumptions, the same integral $\mathcal M(J)$ in (8.26) gives the Hausdorff measure with gauge $s\log(1/s)$, the logarithmic neighbourhood limit and the leading coefficient of the jump count. Each tie counts once, by its full span even if it contains more than two left maxima. The number with span greater than $s$ is asymptotic to $\mathcal M(J)/(s\log^2(1/s))$. Almost every positive parameter has a regular neighbourhood. Countability on all of $(0,\infty)$ is open in this work.
+
+Run `python -B manuscripts/edge-law/check_ties.py` with assertions enabled. The first pass encloses both the integrated slope and the mixed derivative by integer rounding and rational series bounds, using Möbius inversion for coprime counts. The second uses a finer grid, longer series and direct coprimality counts. Both share the formulas and the log and pi enclosures. The certificate is part of the proof of the specific parameter interval. The general counting theorem requires no numerical input.
+
+For independent review, check the uniform remainder in (8.29) for endpoints at different parameters, the treatment of short components in (8.32), and the count of fractions in the ends of long gaps in (8.33). A general relation between one-dimensional neighbourhoods and gap sizes by itself does not justify differentiating a logarithmic asymptotic. The proof uses spacing and smoothing of reduced fractions at a larger scale. For context see [Eichinger and Winter](https://arxiv.org/abs/1703.09140).
+
+The related [uniform-slice draft](../manuscripts/slices/slices.pdf) uses the intensity estimates in Sections 1–4 and the sign of the mean correction in Section 9. Its growing-count comparison is separate. The proof of Theorem 8.12 is internal to this manuscript and uses no conditional limit from that draft.
+
 ### How much does fixing the sample size change?
 
-[Theorem 9.1, p. 35](../manuscripts/edge-law/edge-law.pdf#page=35) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
+[Theorem 9.1, p. 39](../manuscripts/edge-law/edge-law.pdf#page=39) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
 
 In the bounded extinction window let $L=\log n$ and $M=e^{-v}K(c_*)$. For the process of isolated sites, the total variation distance between independent retention at $c/n$ and sampling exactly $\lfloor cn\rfloor$ sites is asymptotic to
 

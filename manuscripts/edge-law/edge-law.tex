@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense. On a certified interval around the extinction parameter the left peak decreases by jumps. We obtain the asymptotic number of jumps above a given size. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -82,9 +82,10 @@ denominator tends to infinity is at least $\pi^2/12$.
 Theorems~\ref{thm:typical} and \ref{thm:globalpeaks} show that
 for almost every $c$ every peak attains this bound and there is
 just one global maximizing pair. Theorem~\ref{thm:gauge}
-determines the Hausdorff gauge of their locations. For a
-prescribed $c$, including
-$c_*$, the metric conclusions alone give no such guarantee.
+determines the Hausdorff gauge of their locations. On
+$[1.282,1.283]$, Theorem~\ref{thm:ties} counts the jumps of the
+left peak and evaluates its range measure. It leaves open whether
+$c_*$ itself has more than two maxima.
 
 Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
 \[
@@ -832,10 +833,16 @@ claim about the least number of components.
 \input{local}
 \input{dimension}
 \input{metric}
+\input{ties}
 \input{ensemble}
 
 \paragraph{Scope and reproducibility.}
-The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
+The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. The interval assertion in Theorem~\ref{thm:ties} uses the rational
+certificate in \texttt{check\_ties.py}. The formal lemmas for
+Section~\ref{sec:ties} cover order, countability and selected
+estimates. The numerical certificate and the analytic passage
+to the limit require separate verification.
+Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
 
 \paragraph{Data availability.}
 No external dataset is required. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{source directory} contains the plotting code, numerical checks and a finite version of the optimisation in \eqref{mixconstant}.
@@ -843,12 +850,14 @@ No external dataset is required. The \href{https://github.com/Dingmao-wx/random-
 \paragraph{Use of AI tools.}
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with mathematical exploration, proof development and checking, drafting, typesetting and computation, including the code for Figure~1. Inputs included project notes, earlier drafts and the cited literature. This research draft awaits independent human verification.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
 \bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
+\bibitem{EW} T. Eichinger and S. Winter, \href{https://arxiv.org/abs/1703.09140}{Regularly varying functions, generalized contents, and the spectrum of fractal strings}, arXiv:1703.09140.
 \bibitem{GKR} A. Ghosh, M. Kirsebom and P. Roy,
 Continued fractions, the Chen--Stein method and extreme value theory,
 \emph{Ergodic Theory Dynam. Systems} \textbf{41} (2021), 461--470.
