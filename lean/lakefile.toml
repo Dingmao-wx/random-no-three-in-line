@@ -843,3 +843,6 @@ name = "SliceTrade"
 
 [[lean_lib]]
 name = "SliceRare"
+
+[[lean_lib]]
+name = "EdgeTies"

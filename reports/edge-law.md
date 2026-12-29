@@ -234,6 +234,18 @@ For independent review, check the uniform remainder in (8.29) for endpoints at d
 
 The related [uniform-slice draft](../manuscripts/slices/slices.pdf) uses the intensity estimates in Sections 1–4 and the sign of the mean correction in Section 9. Its growing-count comparison is separate. The proof of Theorem 8.12 is internal to this manuscript and uses no conditional limit from that draft.
 
+[EdgeTies.lean](../lean/EdgeTies.lean) · [12 statements](edge-ties-statements.txt) · [Axiom report](edge-ties-axioms.txt)
+
+Lean derives the strict ordering from decreasing differences and exclusion of shared maximizers. It proves countability from disjoint ordered spans and checks conditional estimates for gap remainders, lower sums on cells, the mass of short pieces and the change of scale. The analytic hypotheses, the interval certificate, the distribution of reduced fractions and the full asymptotic conclusions of Theorem 8.12 are outside this formalization.
+
+From the lean directory run
+
+```sh
+lake build EdgeTies
+lake env lean --trust=0 CheckEdgeTies.lean
+lake env lean --trust=0 PrintEdgeTies.lean
+```
+
 ### How much does fixing the sample size change?
 
 [Theorem 9.1, p. 39](../manuscripts/edge-law/edge-law.pdf#page=39) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)

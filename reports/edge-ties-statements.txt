@@ -1,0 +1,28 @@
+Conditioning.EdgeTies.order_peaks {U : ℝ → ℝ → ℝ} {c d x y : ℝ} (hd : x < y → U d y - U d x < U c y - U c x)
+  (hx : U c y ≤ U c x) (hy : U d x ≤ U d y) (hne : x ≠ y) : y < x
+Conditioning.EdgeTies.countable_spans {J : Set ℝ} (a b : ℝ → ℝ) (hord : ∀ x ∈ J, ∀ y ∈ J, x < y → b y ≤ a x) :
+  {x | x ∈ J ∧ a x < b x}.Countable
+Conditioning.EdgeTies.displacement {d delta t k : ℝ} (hd : 0 < d) (h : d * |delta| ≤ |t|) (hk : |t| ≤ k) :
+  |delta| ≤ k / d
+Conditioning.EdgeTies.crossing {v cost e r : ℝ} (hv : 0 < v) (he : e < 1) (hr : |r| ≤ e * v) (h : 0 = v - cost + r) :
+  0 < cost
+Conditioning.EdgeTies.gap_error {v cost e r : ℝ} (hv : 0 < v) (hr : |r| ≤ e * v) (h : 0 = v - cost + r) :
+  |cost / v - 1| ≤ e
+Conditioning.EdgeTies.piece {h s B L m a r e : ℝ} (hB : 0 < B) (hs : B * s ≤ h) (hL : 0 ≤ L) (he : 0 ≤ e) (ha : 0 ≤ a)
+  (hc : a ≤ (1 + e) * s * L) (hr : |r| ≤ e * h * L) (hm : m = h * L - a + r) :
+  (1 - e - (1 + e) / B) * h * L ≤ m ∧ m ≤ (1 + e) * h * L
+Conditioning.EdgeTies.subdivision.{u_1} {ι : Type u_1} (S : Finset ι) (h m : ι → ℝ) (L low high R D total δ : ℝ)
+  (hD : D = ∑ i ∈ S, h i + R) (ht : 0 ≤ total - ∑ i ∈ S, m i) (ht' : total - ∑ i ∈ S, m i ≤ δ)
+  (hlo : ∀ i ∈ S, low * (h i * L) ≤ m i) (hhi : ∀ i ∈ S, m i ≤ high * (h i * L)) :
+  low * ((D - R) * L) ≤ total ∧ total ≤ high * ((D - R) * L) + δ
+Conditioning.EdgeTies.separated {a b x y h : ℝ} (hb : 0 < b) (hy : 0 < y) (hd : 1 ≤ |a * y - x * b|)
+  (hs : |a / b - x / y| ≤ h) : 1 ≤ h * (b * y)
+Conditioning.EdgeTies.threshold {A s L B M : ℝ} (ha : 0 < A) (hs : 0 < s) (hl : 0 < L) (hb : B ^ 2 = 2 / (A * s * L)) :
+  A * M * B ^ 2 / (4 * (L / 2)) = M / (s * L ^ 2)
+Conditioning.EdgeTies.tube {M D r n L δ : ℝ} (hl : 0 ≤ L) (hr : 0 ≤ r) (hn : 0 ≤ n) (hd : |D * L - M| ≤ δ)
+  (he : 2 * r * (1 + n) * L ≤ δ) : |(2 * r + D + 2 * r * n) * L - M| ≤ 2 * δ
+Conditioning.EdgeTies.mesh_margin (value loss : ℕ → ℝ) (n : ℕ) (step : ∀ i < n, loss i ≤ value (i + 1) - value i)
+  (k : ℕ) (hk : k < n) {u v margin : ℝ} (hu : 0 ≤ u) (hu' : u ≤ 1) (partial_cell : value k + u * loss k ≤ v)
+  (cert : margin ≤ ∑ i ∈ Finset.range k, loss i + min 0 (loss k)) : margin ≤ v - value 0
+Conditioning.EdgeTies.remnants.{u_1} {ι : Type u_1} (S : Finset ι) (mass : ι → ℝ) (s : ℝ)
+  (hc : ∀ i ∈ S, mass i ≤ s * Real.log (1 / s)) : ∑ i ∈ S, mass i ≤ ↑S.card * s * Real.log (1 / s)
