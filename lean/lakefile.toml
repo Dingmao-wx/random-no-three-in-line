@@ -765,3 +765,6 @@ name = "EdgeLocal"
 
 [[lean_lib]]
 name = "EdgeCritical"
+
+[[lean_lib]]
+name = "EdgeDimension"

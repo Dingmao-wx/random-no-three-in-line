@@ -1,0 +1,23 @@
+Conditioning.EdgeDimension.supported_bound.{u_1} {X : Type u_1} [MeasurableSpace X] {E : Set X}
+  {μ : MeasureTheory.Measure X} (h : μ Eᶜ = 0) {T F : Set X} (hsub : T ∩ E ⊆ F) : μ T ≤ μ F
+Conditioning.EdgeDimension.split_mass.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] {E : Set X}
+  {μ : MeasureTheory.Measure X} {s : NNReal} (h : Conditioning.EdgeDimension.SplitBounds E μ s) (T : Set X) :
+  μ T ≤ EMetric.diam T ^ ↑s
+Conditioning.EdgeDimension.split_dimension.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  {E : Set X} {μ : MeasureTheory.Measure X} {s : NNReal} (h : Conditioning.EdgeDimension.SplitBounds E μ s)
+  (hpos : μ E ≠ 0) : ↑s ≤ dimH E
+Conditioning.EdgeDimension.full_dimension {S : Set ℝ}
+  (h : ∀ (s : NNReal), 0 < s → s < 1 → ∃ E μ, E ⊆ S ∧ μ E ≠ 0 ∧ Conditioning.EdgeDimension.SplitBounds E μ s) :
+  dimH S = 1
+Conditioning.EdgeDimension.cylinder_distance {p a b d z w : ℝ} (hb : 0 < b) (hd : 0 ≤ d) (hz : 0 ≤ z) (hw : 0 ≤ w)
+  (det : |a * b - p * d| = 1) :
+  |(p + a * z) / (b + d * z) - (p + a * w) / (b + d * w)| = |z - w| / ((b + d * z) * (b + d * w))
+Conditioning.EdgeDimension.gap_scale {b d z w g : ℝ} (hb : 0 < b) (hd : 0 ≤ d) (hu : d ≤ b) (hz : z ∈ Set.Icc 0 1)
+  (hw : w ∈ Set.Icc 0 1) (hg : 0 ≤ g) (hs : g ≤ |z - w|) : g / (4 * b ^ 2) ≤ |z - w| / ((b + d * z) * (b + d * w))
+Conditioning.EdgeDimension.minimum_derivative {b d : ℝ} (hb : 0 < b) (hd : 0 ≤ d) (hu : d ≤ b) :
+  1 / (b * (b + d)) / 2 ≤ 1 / (b + d) ^ 2
+Conditioning.EdgeDimension.parameter_gap {u v g M x y : ℝ} (hM : 0 < M) (hmain : 2 * g ≤ |u|) (herr : |v - u| ≤ g)
+  (hslope : |v| ≤ M * |x - y|) : g / M ≤ |x - y|
+Conditioning.EdgeDimension.simple_order {r : ℕ} (ratio : 2 ^ r = 2) : r = 1
+Conditioning.EdgeDimension.weight_bound {Z C P D loss len : ℝ} {k : ℕ} (hz : 0 < Z) (hl : 0 ≤ len)
+  (hprod : D ≤ loss * len) (hbudget : loss ≤ C * Z ^ k) (hprob : P = D / Z ^ k) : P ≤ C * len

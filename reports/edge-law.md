@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[29-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[31-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -178,3 +178,15 @@ For every fixed real t, in every open positive parameter interval, the set of c 
 3. The countable exclusion words used for Theorem 8.6 are omitted. Free blocks form a finite separated family. Insertion after j⁸ free blocks costs sublinearly in the logarithm of the derivative product. The probability estimate uses prefixes just before splits, so it requires no uniform lower bound on the size of a forced child relative to its parent.
 
 Run `python -B manuscripts/edge-law/check_dimension.py`. A finite example uses 32 one-digit branches and an integer lower bound on the sum of the minimum derivatives raised to the power 2/3. The script also checks endpoint gaps, mesh prescriptions and derivative products with exact fractions. It does not perform the infinite construction.
+
+[EdgeDimension.lean](../lean/EdgeDimension.lean) · [10 statements](edge-dimension-statements.txt) · [Axioms](edge-dimension-axioms.txt)
+
+The Lean proof of `split_mass` works in an arbitrary extended metric space. Use a measure supported on E. At each x in E take sets Cₙ along its path, with C₀ covering E, and scales Lₙ tending to zero. Points of E in Cₙ within distance strictly less than Lₙ from x belong to Cₙ₊₁. Assume the mass of Cₙ is at most Lₙ raised to s. If a test set had mass greater than its diameter raised to s, its intersection with E would lie in every Cₙ along any path it meets. The limiting mass bound rules this out. This argument also covers sets of diameter zero.
+
+For the paper take Lₙ = γ times the length of the prefix interval before split n. Use the corresponding compact parameter cylinders as Cₙ, and multiply the projected probability by γ to the power s divided by C₁. The theorems `split_dimension` and `full_dimension` give the Hausdorff dimension conclusions from these hypotheses. Six further lemmas check the determinant, distortion, separation and weight comparisons and the final multiplicity implication. Constructing the projected measures and verifying the hypotheses for the actual density, including the slope estimates and Taylor limits, remain outside the formal proof.
+
+~~~sh
+lake build EdgeDimension
+lake env lean --trust=0 CheckEdgeDimension.lean
+lake env lean --trust=0 PrintEdgeDimension.lean
+~~~
