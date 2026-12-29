@@ -1,0 +1,498 @@
+\section{Rare counts under a change of sampling law}\label{sec:rare}
+
+The error in a Poisson approximation in absolute mass can exceed
+the probability of a particular count by many orders of magnitude.
+We give a relative comparison, including the marks. There is a
+correction even after the sample size is fixed.
+
+Use $N=n^2$, $p=c/n$, $m=cn$ integral and $|v_n(m)|\le C_0$,
+with $v_n$ as in Section~\ref{gridtail}. Write $\pi_x$ for the
+independent isolate probabilities, $M=\sum_x\pi_x$ and
+$\nu(x)=\pi_x/M$. Keep this same $M$ in both models. The limiting
+probability $\xi$ on the boundary has density proportional to
+$H_{c_*}(y)$ on the four sides together, by \cite[Sections 1--4]{grid}.
+For $X$ on the boundary and $Z$ in the interior put
+\[
+ R(X,Z)=|\{s\in\mathbb R:X+s(Z-X)\in[0,1]^2\}|,\qquad
+ g(Z)=A\int R(X,Z)\,\dd\xi(X).
+\]
+The bars in this definition denote length. Let $U$ be uniform
+on the square and put $V_g=\operatorname{Var}(g(U))$.
+
+\begin{theorem}\label{rare}
+We have $0<V_g<\infty$. For each fixed $T<\infty$ and integers
+$0\le b\le T\sqrt n/L$, put $t=bL/\sqrt n$. Uniformly in this
+range, in independent sampling and on the uniform $m$-set respectively,
+\begin{align}
+ \frac{\Prb_p(J=b)}{e^{-M}M^b/b!}
+   &=\exp\left\{\tfrac12 c_*^3 t^2\,\E g(U)^2\right\}+o(1),
+       \label{rare:ind}\\
+ \frac{\Prb_m(J=b)}{e^{-M}M^b/b!}
+   &=\exp\left\{\tfrac12 c_*^3 t^2 V_g\right\}+o(1).
+       \label{rare:fixed}
+\end{align}
+In particular the ratio of the second probability to the first is
+$\exp(-2t^2/c_*)+o(1)$. Given this count, the uniformly ordered
+list of all the isolates in either model has distance $o(1)$
+in total variation from $\nu^{\otimes b}$.
+\end{theorem}
+
+Using the limiting mean instead of $M$ in the Poisson mass
+would require control of its relative error on the scale $1/b$.
+We keep the finite mean throughout.
+
+\subsection{A general transfer for factorial measures}
+
+For a set of active labels let $\alpha_b$ be the expected counting
+measure on ordered lists of $b$ distinct active labels. Its mass
+is $\E(J)_b$. Use superscripts $p$ and $[k]$ for independent
+sampling and a uniform $k$-set. Here we require one distinct root
+per label, as in vertex isolation, and activation can only be lost
+on enlarging the set once the root is present.
+
+\begin{lemma}\label{rare:tilt}
+Let $m=Np$, $\sigma^2=Np(1-p)\to\infty$, $b=o(\sigma)$,
+and $p_s=pe^{s/\sigma}/(1-p+pe^{s/\sigma})$. Suppose for measures
+$\gamma_n$ of bounded mass on the list space, $a_n>0$, and a
+fixed $\lambda\in\mathbb R$,
+\[
+ a_n^{-1}\alpha_b^{p_s}=e^{-\lambda s}\gamma_n+o_1(1)
+\]
+for each fixed real $s$ near zero. Then for integral $m$,
+\[
+           a_n^{-1}\alpha_b^{[m]}=e^{-\lambda^2/2}\gamma_n+o_1(1).
+\]
+\end{lemma}
+\begin{proof}
+For any sequence of tests with values in $[0,1]$ write $a_k$
+for their integrals against $\alpha_b^{[k]}/a_n$ and $G_n$
+for the integral against $\gamma_n$. Pass to a subsequence on
+which $G_n\to G$. Weight the distribution of $(K-m)/\sigma$,
+$K\sim\operatorname{Bin}(N,p)$, by $a_K$. Its Laplace transform
+tends to $G\exp(s^2/2-\lambda s)$ by the binomial likelihood
+identity and the binomial normal limit for exponential moments
+(the cubic error in the log transform is $O_s(1/\sigma)$).
+Thus the measures converge weakly to $G$ times the normal law of
+mean $-\lambda$ and variance one. Indeed for $G>0$ normalise
+and use the continuity theorem for moment generating functions,
+and for $G=0$ use the total masses.
+
+For $k\ge b$, $a_k/(k)_b$ decreases weakly. Each specified list
+requires its roots, with probability $(k)_b/(N)_b$, and after
+prescribing them the remaining condition is decreasing.
+On $|k-m|\le H\sigma$ for fixed $H$, $(k)_b/(m)_b=1+o(1)$
+since $b\sigma/m=o(1)$. Thus the weighted mass in $[0,H]$
+divided by the unweighted mass there gives a lower bound on $a_m$
+up to a factor $1+o(1)$, and $[-H,0]$ gives an upper bound.
+Let $H$ decrease to zero after taking limits. The density ratio
+at zero gives $a_m\to G e^{-\lambda^2/2}$. Tests and subsequences
+were arbitrary, proving the norm assertion.
+\end{proof}
+
+\subsection{The transverse lattice kernel}
+
+Write $m_x(z)$ for the number of other sites on the line $xz$,
+with $m_x(x)=0$. Set $G(z)=\sum_x\nu(x)m_x(z)$ and $F=LW$.
+The following estimates also apply to nonintegral independent means
+in a bounded window.
+\begin{lemma}\label{rare:potential}
+With grid functions extended over equal square cells,
+\[
+      G/L\longrightarrow g\quad\text{in }L^2([0,1]^2),
+   \qquad \E g(U)=2A,\qquad 0<V_g<\infty .
+\]
+Also $\max_z G(z)=O(LW^2)$.
+\end{lemma}
+\begin{proof}
+We give details of the convergence since a uniform bound for the
+kernel on the boundary is too large here. With $G_x$ denoting
+the angular integral of Section~\ref{sec:gridexp}, the product of
+the one-line probabilities and \eqref{pencilcost} give
+\begin{equation}\label{rare:env}
+ \nu(x)\le C F n^{-2} \exp(-Ac^2 L G_x).
+\end{equation}
+Here $M$ is bounded above and away from zero. As in the proof
+of \eqref{pencilsum}, in scaled coordinates $0\le a\le y\le1/2$
+one has $G_x\ge c_1 a(1+\log(y/a))$ for $a>0$.
+Thus there is a bound $CF n^{-2}e^{-c_2 La}$ everywhere,
+improvable to $CF n^{-2}e^{-c_3 Fa}$ outside
+$a>L^{-1/2}$ and $y<L^{-1/4}$ (discard the union).
+The discarded mass is $O(W L^{-1/4}+F e^{-c_2\sqrt L})$.
+
+For a strip of $w$ consecutive columns with $w$ between $n/F$
+and $2n/L$ up to rounding, let $d$ be the horizontal distance
+in lattice steps from $z$ to the strip. We use
+\begin{equation}\label{rare:strip}
+ \sum_{x\ {\rm in\ strip}}m_x(z)
+ \le C n^2\mathbf1_{\{d=0\}}+
+         C nw L\log\frac{en}{d+w}.
+\end{equation}
+The column containing $z$ costs at most $n^2$. At horizontal
+offset $i>0$ use $m_x(z)\le n\gcd(i,|j|)/\max(i,|j|)$
+for vertical offset $j$. Expanding the gcd over divisors of $i$
+and summing gives $Cn\,\tau(i)\log(en/i)$.
+On any interval of length $u$ in $[1,n]$ the sum of $\tau$
+is $O(u L+\sqrt n)$ by pairing complementary divisors.
+For $d\ge w$ this suffices directly. Otherwise sum over dyadic
+subintervals of $[1,2w]$ and absorb $O(\sqrt n L^2)$ in $O(wL)$.
+
+Strips of width $\lceil n/L\rceil$ with the weaker envelope give
+the asserted maximum. Since $\sum_z m_x(z)=O(n^2L)$, the discarded
+mass therefore contributes $o(1)$ in normalised $L^2$ by multiplying
+the $L^1$ and supremum bounds for its potential divided by $L$.
+For the stronger envelope take successive strips of width
+$\lceil n/F\rceil$. For each strip the logarithm in
+\eqref{rare:strip} has bounded third moment over uniform $z$,
+by integration of $\log^3(e/u)$ on $(0,1]$ and the bound
+$O(F^{-1}\log^3 F)$ on the strip itself. The first term after
+weighting and division by $L$ has third moment $O(W^3/F)$.
+Sum the resulting $L^3$ bounds with exponentially decreasing
+coefficients. In particular the squares are uniformly integrable.
+
+It remains to identify the limit in $L^1$. By the intensity
+estimate in \cite[Sections 1--4]{grid}, the site weights can be
+approximated in total absolute mass to arbitrary accuracy by
+$F n^{-2}f(Fa,y)$ on the four sides, with smooth functions $f$
+compactly supported away from chart boundaries. Indeed approximate
+the normalised limiting density in the depth and side coordinates
+and average on the cells. Here use the full oriented side coordinate
+$0<y<1$. The row sum bound transfers the approximation to $G/L$
+in $L^1$. For such a function fix $Z$ in the interior and let $z$
+be its grid site. Uniformly on the support,
+\[
+ m_x(z)=\gcd(|x_1-z_1|,|x_2-z_2|)\,R(X,Z_n)+O(1)
+\]
+where $X=x/(n-1)$ and $Z_n=z/(n-1)$. This follows by counting
+integer steps on the chord. Expand the gcd as a sum of totients.
+For divisors $d\le n/L^4$, the congruence $x\equiv z\bmod d$
+gives a Riemann sum with mesh $O(Fd/n)$ in the scaled chart.
+Thus the weighted sum of $R$ in the congruence class is
+$d^{-2}(\int f(t,y)R(X_y,Z)\,\dd t\,\dd y+o(1))$ uniformly,
+where $X_y$ is the side point. The chord length is continuous
+there and the mesh tends uniformly to zero.
+For larger $d$ write the normal displacement as $kd$ in absolute
+value. Then $1\le k\le L^4$, there are $O(n/(Fk)+1)$ possible
+$d$ at fixed $k$ and $O_Z(k)$ tangential choices, with
+$\phi(d)\le n/k$. Their total after weighting is $O_Z(\log L+FL^4/n)$.
+Since $\sum_{d\le n/L^4}\phi(d)/d^2\sim AL$, this proves the
+limit for smooth weights. Their potentials divided by $L$ have
+bounded third moments by the same strip estimate. For the limiting
+operator $\int R(X,Z)\,\dd Z=2$ at each boundary point by radial
+integration from $X$ (each ray of available length $a$ contributes
+$a^2$). This gives $L^1$ continuity in the input and
+$\E g(U)=2A$. Uniform integrability gives the claimed $L^2$ result.
+Finally $g$ is unbounded near the middle of any side. At distance
+$\delta$ from it, integrate over tangential offsets from $\delta$
+to a small constant. The side density is bounded below there
+and $R$ is bounded below by a constant over the offset. Thus
+$g$ grows at least logarithmically on these strips.
+\end{proof}
+
+\subsection{Comparing many prescribed isolates}
+
+Let $X_1,\ldots,X_b$ be independent with law $\nu$. Call the
+list admissible when all sites are distinct and no three are
+collinear. Define the likelihood $D$ to be zero off this event
+and otherwise the probability that all listed sites are isolates
+divided by $\prod_i\pi_{X_i}$, in independent sampling.
+We show that uniformly in the range of Theorem~\ref{rare},
+\begin{equation}\label{rare:ratio}
+ \E\left|D-\exp\{\tfrac12 c_*^3t^2\E g(U)^2\}\right|=o(1).
+\end{equation}
+Constants implicit below may depend on $T,C_0$.
+Collisions and collinear triples have probability $o(1)$ by
+$\max\nu\le CF/n^2$, $\max G=O(LW^2)$ and a union bound,
+the expected number of bad triples being $O(b^3 F(1+\max G)/n^2)$.
+
+For distinct $x,y$ define
+\[
+ K(x,y)=p^3\sum_{z\notin xy}m_x(z)m_y(z),\qquad
+ R_{xy}=-2\log\Prb(\operatorname{Bin}(m_x(y),p)\le1).
+\]
+Use zero diagonals. We will use the transverse intersection bound
+of \cite{long}, in its section on the second window,
+\begin{equation}\label{rare:det}
+ \max K\le n^{-1+o(1)},\qquad
+ p^2\sum_{z\in D'}m_y(z)\le n^{-1+o(1)}
+      \quad(D'\text{ a grid line not through }y).
+\end{equation}
+For completeness, at dyadic heights $H\le J$ for the two
+directions fix the first primitive vector $v$. The nonzero
+determinant with the other direction divides $\det(v,y-x)\ne0$.
+For each of $n^{o(1)}$ possible signed divisors the second vectors
+differ by multiples of $v$, giving $O(1+J/H)$ choices.
+Thus there are at most $HJn^{o(1)}$ intersections, each costing
+$O(1/(nHJ))$. For the second estimate fix the direction of $D'$
+instead, leaving at most $(1+J)n^{o(1)}$ choices at height $J$.
+
+Write $K_B=\sum_{i<j}K(X_i,X_j)$ and define $R_B$ similarly.
+By Lemma~\ref{rare:potential},
+\begin{equation}\label{rare:K}
+ \E K_B=\binom b2 p^3\sum_z G(z)^2+o(1)
+       =\tfrac12 c_*^3 t^2\E g(U)^2+o(1).
+\end{equation}
+Indeed the omitted collinear part for each pair is
+$O(p^3(F/n^2)\sum_v m_v(x)^4)=O(F/n)$ uniformly at the first
+anchor, grouping the second anchor and $z$ by line through $x$.
+The diagonal costs $O(F/n^2)$ by the cube sum of line lengths.
+Changing one input alters $K_B$ by at most $bn^{-1+o(1)}$.
+The bounded differences exponential bound therefore gives
+\[
+ \E e^{s(K_B-\E K_B)}\le
+    \exp\{O(s^2 b^3 n^{-2+o(1)})\}\qquad(s\in\mathbb R).
+\]
+This follows also by exposing the inputs successively and
+applying the bounded-range exponential inequality to the successive
+martingale increments. In particular $K_B-\E K_B=o_{\Prb}(1)$.
+
+\paragraph{Control of atypical joining lines.}
+For $\rho=1+1/L$ we claim
+\begin{equation}\label{rare:join}
+             \E[\mathbf1_{\rm adm} e^{\rho R_B}]\le1+o(1).
+\end{equation}
+Fix an admissible prefix and add a site $x$ preserving admissibility.
+Write $r_x=\sum_y R_{xy}$ over the prefix. The joining directions
+are distinct. Along a direction with $j$ other sites,
+$R_{xy}=2p^2\binom j2+O((pj)^3)\le C/H^2$ at height $H$.
+Up to height $\sqrt b$, subtract two instances of
+\eqref{pencilcost}. Above that height each term is $O(1/b)$.
+Thus for $b\ge1$,
+\[
+ r_x\le Ac^2(1+G_x)\log b+O(1),\qquad
+               \nu(x)e^{\rho r_x}\le C Fb/n^2 .
+\]
+The last step uses \eqref{rare:env}, $Ac^2\le1$ eventually and
+$\rho\log b<L$. For the linear term,
+$\sum_x\nu(x)r_x\le C b F/n$ by the cube sum of line sizes.
+For bounded $r_x$ we have $e^{\rho r_x}-1=O(r_x)$.
+When $r_x$ exceeds twice the maximum possible single term plus one,
+$\sum_{y\ne y'}R_{xy}R_{xy'}$ is bounded below by an absolute
+positive constant. For two fixed distinct old sites,
+\[
+ \sum_{x\notin yy'}R_{xy}R_{xy'}=O(L^2).
+\]
+Indeed two prescribed directions give at most one transverse
+intersection and $\sum_{H\le n}O(H)H^{-2}=O(L)$.
+Thus the conditional integral of $\mathbf1_{\rm adm} e^{\rho r_x}$
+is at most $1+C(bF/n+b^3 F L^2/n^2)$. Iteration proves
+\eqref{rare:join}, since $b^2 F/n+b^4 F L^2/n^2=O(W/L)$.
+
+\paragraph{Merging copies of a site.}
+Condition on selecting an admissible anchor list. Drop the joining
+lines, keeping all other punctured lines at the anchors. Let $P$
+be the probability that each retained block has occupancy at most
+one. To impose the omitted constraints one must also clear the
+nonanchor sites on joining lines. By positive association for
+decreasing events, the true conditional probability lies between
+$P\exp(-C p\sum_{i<j}m_{X_i}(X_j))$ and $P$.
+The exponent in absolute value tends to zero in probability
+by $b^2 p\max G=o(1)$.
+
+Start the retained tests with independent copies of every site
+for each containing block. The success probability is then
+$\prod_i(\pi_{X_i}/p)\,e^{R_B}$. Merge the copies at each
+nonanchor $z$ successively into one variable. At a single merge
+call the two sets of neighbours $A_1,A_2$, consisting of the other
+members of blocks attached to the respective copies. They project
+to disjoint sets of original sites, since the corresponding lines
+meet only at $z$. Within their union each site occurs once.
+On all other variables impose the graph constraints remaining
+when the two copies are absent. Write $E_i$ for the event of some
+occupied neighbour in $A_i$ under this conditional law. The ratio
+of success probabilities after and before the merge is exactly
+\begin{equation}\label{rare:merge}
+ 1+\frac{p(1-p)\Prb(E_1\cap E_2)}
+         {\E[(1-p\mathbf1_{E_1})(1-p\mathbf1_{E_2})]} .
+\end{equation}
+In particular the log increase is at most
+$p^3|A_1||A_2|/(1-p)$ by the union bound and negative correlation
+of any increasing event with the decreasing success event.
+Summing gives
+\begin{equation}\label{rare:upper}
+                    D\le\mathbf1_{\rm adm}\exp(R_B+K_B/(1-p)).
+\end{equation}
+By H\"older with powers $\rho,L+1$, \eqref{rare:join} and the
+exponential bound for $K_B$, $\E D\le\exp(\E K_B)+o(1)$.
+
+\paragraph{Matching lower estimate.}
+We detail errors on typical lists only. For any nonanchor $u$ put
+$B_u=\sum_i m_{X_i}(u)$. Each variable at $u$ has degree at most
+$B_u$ throughout the process. For $u\in A_1,v\in A_2$ call the
+pair forbidden if some anchor lies on $uv$. Otherwise the two
+variables can both be occupied. In the conditional law used in
+\eqref{rare:merge}, the probability that these are the only
+occupied neighbours in $A_1\cup A_2$ is at least
+\[
+          p^2[1-p(B_u+B_v+B_z)] .
+\]
+Indeed force the two variables present and remove all their
+neighbours and the remaining members of $A_1\cup A_2$.
+The constraints on the remaining variables have success probability
+at least the original denominator by deletion of vertices.
+Use $(1-p)^j\ge1-jp$ and $|A_1|+|A_2|\le B_z$.
+These events for different pairs are disjoint. Each fraction in
+\eqref{rare:merge} is $O(n^{-1+o(1)})$ times at most $b$ by
+\eqref{rare:det}, since one side is a single new copy. Thus
+replacing the log by its linear part costs $o_{\Prb}(1)$ in total.
+
+To compare the resulting sum to $K_B$, index its potential
+contributions by two anchors $x,y$, a site $z\notin xy$ and
+neighbours $u\in xz\setminus\{x,z\}$, $v\in yz\setminus\{y,z\}$.
+Each such pair of blocks meets in the merge calculation exactly once
+if retained. The weight is $p^3$ per choice. The following losses
+are all $o_{\Prb}(1)$.
+\begin{itemize}
+\item Replacing the two line sizes by the neighbour counts loses
+at most $C b^2 p^3 n^2 L=o(1)$ by the row sum bound.
+Conditional on $x,y$ each further anchor hits $xz$, $yz$ or $uv$
+with probability $O(F/n)$. Neither $x$ nor $y$ lies on $uv$.
+Thus omitting dropped blocks and forbidden pairs costs at most
+$O(bF/n)\E K_B=o(1)$ in expectation. This includes cases of $z$
+itself being another anchor.
+\item For $p(B_u+B_v+B_z)$ all further anchors contribute at most
+$3bp\max G=o(1)$ in conditional expectation per choice. For
+the terms of the two original pencils on their own lines, the
+total expected loss is at most
+\[
+ C b^2 p^4\sum_z G(z)\E_\nu m_X(z)^2
+ \le C b^2 p^4 (\max G)n^3=o(1).
+\]
+Here $\sum_z m_X(z)^2=O(n^3)$ and $m_x(u)=m_x(z)$.
+For the other pencil at $u$, sum over $y$ at fixed
+$x,z,u$. Since $y\notin zu$, \eqref{rare:det} gives
+\[
+ \sum_{y\notin zu}\nu(y)m_y(z)m_y(u)
+ \le (CF/n^2)n^{2+o(1)}=n^{o(1)} .
+\]
+Thus the total is at most $b^2 p^4 n^{2+o(1)}=o(1)$.
+The term at $v$ is identical after exchanging the two anchors.
+\end{itemize}
+All estimates on admissible lists may discard the admissibility
+indicator when bounding nonnegative errors by independent averages.
+The lower estimate, $R_B\ge0$ and \eqref{rare:upper} imply
+\eqref{rare:ratio}. Indeed the negative part of $D-\exp(\E K_B)$
+is bounded and tends to zero in probability, and the upper bound
+on the expectation then controls the positive part.
+
+\subsection{Conditioning and extracting the exact count}
+
+\begin{proof}[Proof of Theorem~\ref{rare}]
+Work along any subsequence on which $t\to t_0$ and $M\to M_0>0$.
+In the notation of Lemma~\ref{rare:tilt}, \eqref{rare:ratio} says
+\[
+ M^{-b}\alpha_b^p=\gamma_n+o_1(1),\qquad
+ \gamma_n=\exp\{\tfrac12 c_*^3t_0^2\E g(U)^2\}\nu^{\otimes b}.
+\]
+It applies at $p_s$ as well, which is in a bounded window.
+Write $\pi_x(s)$ for the corresponding single-site probability.
+Logarithmic differentiation of the one-line products gives,
+uniformly in $x$ and for fixed $s$,
+\[
+ \log\frac{\pi_x(s)}{\pi_x}
+   =-\frac{2sAc^2 L}{\sigma}(1+G_x)
+                        +O_s(1/\sigma+L/\sigma^2).
+\]
+Indeed for a block of size $j$ the derivative of the log success
+probability with respect to the log odds is
+$-j(j-1)p^2/(1+(j-1)p)$. Replacing the denominator by one
+costs $O(p^3\sum_v m_v^3)=O(1)$ per pencil, and the root contributes
+$1-p$. Integrate using \eqref{pencilcost} at $b=1$.
+By \eqref{rare:env}, $\E_\nu G_X=o(1)$, since $G_X$ is bounded
+and its positive fixed level sets have vanishing mass.
+Therefore under $\nu^{\otimes b}$ the product of the $b$ ratios
+converges in $L^1$ to $e^{-2st_0/\sqrt{c_*}}$ by the uniform
+bound on the sum of the log ratios. This also bounds the ratio of
+the two $b$th powers of the total means, so the tilted error stays
+$o_1(1)$ in the original normalisation.
+Lemma~\ref{rare:tilt} gives the fixed-size result for factorial
+measures, multiplying $\gamma_n$ by $\exp(-2t_0^2/c_*)$.
+This subtracts $(2A)^2$ from $\E g(U)^2$ in the exponent's
+coefficient because $Ac_*^2=1$.
+
+Finally for each model the law of the ordered list on $J=b$,
+weighted by the probability of that event, is
+\[
+          \frac1{b!}\sum_{j\ge0}\frac{(-1)^j}{j!}
+                     \operatorname{pr}_b\alpha_{b+j},
+\]
+where the projection retains the first $b$ entries. A list in a
+configuration of size $k\ge b$ receives the alternating binomial
+sum for $k-b$, giving the identity and the Bonferroni bounds.
+For each fixed $j$ the estimates already proved at $b+j$ have
+the same limiting scalar factor as at $b$. After division by
+$M^b/b!$, the error of stopping before index $j$ is bounded in
+norm by the mass of that term, tending to the corresponding
+factor times $M_0^j/j!$. Let $j$ tend to infinity. This gives
+the asserted probabilities and conditional laws. Subsequence
+compactness proves uniformity, including bounded counts.
+\end{proof}
+
+The correction at this count scale has two sources. Sharing a
+sampled site between different line tests contributes the second
+moment of the potential. Fixing the size removes the square of
+its spatial mean. The residual variance is strictly positive, even
+though the conditional locations still have a product approximation.
+
+\subsection{Selection bias in the original sample size}
+
+For related work on relative right-tail probabilities in Poisson
+approximation see Chen, Fang and Shao \cite{CFS} and Liu and Xia
+\cite{LX}. In the present window the unconditional mean stays
+bounded. The following consequence gives a joint approximation for
+a count that can grow, with the sample size still on its lattice.
+
+\begin{corollary}\label{rare:normal}
+In Theorem~\ref{rare} suppose $t\to t_0$. In the independent model,
+given $J=b$, the joint law of the original sample size $K$ and
+the uniformly ordered list of isolates is within $o(1)$ in total
+variation of
+\[
+ \law\left(\left\lfloor m+\sigma
+             (Z-2t_0/\sqrt{c_*})\right\rfloor\right)
+             \otimes\nu^{\otimes b},
+ \qquad Z\sim N(0,1),\quad \sigma^2=Np(1-p).
+\]
+If $b\to\infty$, in both models $\Prb(J\ge b)\sim\Prb(J=b)$.
+In the independent model one may then condition on $J\ge b$ in
+the joint approximation, keeping the first $b$ isolates.
+\end{corollary}
+\begin{proof}
+Put $\lambda=2t_0/\sqrt{c_*}$ and $s_k=(k-m)/\sigma$.
+On each fixed compact interval of $s_k$, apply \eqref{rare:fixed}
+at size $k$, with its own independent means at probability $k/N$.
+The log odds shift multiplied by $\sigma$ is $s_k+o(1)$.
+The product estimate in the preceding proof is uniform on this
+interval. It gives a factor $e^{-\lambda s_k}+o(1)$ on the
+$b$th power of the mean and changes the normalised product of
+the marks by $o_1(1)$. The means themselves differ by $o(1)$.
+Thus
+\[
+ \Prb_p(K=k\mid J=b)=\Prb_p(K=k)
+          \big(e^{-\lambda s_k-\lambda^2/2}+o(1)\big).
+\]
+The binomial local normal limit by Stirling's formula gives
+the claimed shifted normal cell masses with uniform error
+$o(1/\sigma)$ there. The conditional marks given $K=k,J=b$
+satisfy Theorem~\ref{rare} on each slice, so summing on compact
+intervals gives the joint approximation. Letting the intervals
+increase accounts for all the mass. Finally
+$\Prb(J\ge b+1)\le\E(J)_{b+1}/(b+1)!$ is $O(\Prb(J=b)/(b+1))$
+by the factorial comparison and the boundedness of $M$.
+\end{proof}
+
+\paragraph{Fixed-size site weights.}
+There is also a fixed-size analogue of \eqref{fieldpoly} at
+the real centre. Uniformly in the window and for some $\eta'>0$,
+\[
+ \E_m\prod_{x\in I} w_x =
+ \exp\left(\sum_x\pi_x(w_x-1)\right)\big(1+O_D(W^{-D})\big)
+             \qquad(|w_x|\le1+\eta')
+\]
+for each fixed $D>0$. Indeed Section 4 of \cite{grid} gives the
+unweighted error $O_{2D}(W^{-2D})$ against the centre Poisson law,
+after projecting onto sites. Both laws have bounded exponential
+moments by Theorem~\ref{gridexp} and bounded $M$. Cauchy--Schwarz
+for their absolute difference gives the error in norm with weight
+$1+\eta'=e^{\theta/2}$. The exponential is bounded away from zero,
+so the fixed-size polynomial is also zero-free throughout this
+polydisk for sufficiently large $n$.

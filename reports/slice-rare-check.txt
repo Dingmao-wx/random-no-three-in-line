@@ -1,0 +1,3 @@
+Merge identities with both probability bounds 4800
+Side, samples, normalized joint checks, exact marked strata 3 512 1723 733
+Side, samples, normalized joint checks, exact marked strata 4 65536 33573 17668

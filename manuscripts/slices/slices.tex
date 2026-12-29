@@ -55,6 +55,10 @@ according to the number of prescribed isolates gives a uniform
 exponential moment, a zero-free polydisk for separate site weights
 and inversion error
 $\exp(-\Omega(n/\log^2 n))$ for the labelled grid law.
+For counts up to order $\sqrt n/\log n$ we obtain a relative
+Poisson formula. The correction depends on the second moment of a
+boundary potential in independent sampling and on its variance
+at fixed size. Conditional locations still have a product limit.
 \end{abstract}
 
 \section{A bound from one smaller sample}
@@ -543,6 +547,7 @@ negative contribution. This yields both assertions.
 \input{window}
 \input{peak}
 \input{analytic}
+\input{rare}
 
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
@@ -562,9 +567,11 @@ The projection remainder,
 the construction in Section~5 and the sharp asymptotics in
 Theorem~\ref{global} and Corollary~\ref{sharpgrid}, and the exact location in
 Theorem~\ref{peak} remain paper
-proofs for review. Sections~\ref{sec:orders}--\ref{sec:gridexp} also require
+proofs for review. Sections~\ref{sec:orders}--\ref{sec:rare} also require
 independent mathematical review. The finite tests in
 \texttt{check\_analytic.py} include path replay and complex weights.
+The script \texttt{check\_rare.py} checks merging, conditioning
+and extraction of the exact count on small samples.
 This draft was developed with generative AI assistance and has not
 been independently refereed.
 
@@ -585,6 +592,13 @@ processes, \href{https://arxiv.org/abs/1603.00196}{arXiv:1603.00196}, 2016.
 \bibitem{JS} P. Jacquet and W. Szpankowski,
 Analytical depoissonization and its applications,
 \emph{Theoretical Computer Science} \textbf{201} (1998), 1--62.
+\bibitem{CFS} L. H. Y. Chen, X. Fang and Q.-M. Shao,
+Moderate deviations in Poisson approximation: a first attempt,
+\href{https://arxiv.org/abs/1207.1605}{arXiv:1207.1605}, 2013.
+\bibitem{LX} Q. Liu and A. Xia, On moderate deviations in Poisson approximation,
+\href{https://arxiv.org/abs/1906.10016}{arXiv:1906.10016}, 2019.
+\bibitem{long} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/89c5d1eedfa971cc6efd7e033223406524d982c2/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem},
+research draft, version \texttt{89c5d1e}.
 \bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c524c44b93dad5e911254e263c474fdee3539042/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points},
 research draft, version \texttt{c524c44}, Sections 1--4 and 9.
 \end{thebibliography}

@@ -1,6 +1,6 @@
 # From one moment to differences of the labelled law
 
-[Eighteen-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
+[Twenty-five-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
 
 ## Applying the results
 
@@ -12,7 +12,7 @@
 
 ## Sharp differences above a fixed lower endpoint
 
-[Section 6](../manuscripts/slices/slices.pdf#page=7) and [the grid application](../manuscripts/slices/slices.pdf#page=9) use the same observation rule at all sample sizes. The theorem compares signed measures before taking norms.
+[Section 6](../manuscripts/slices/slices.pdf#page=7) and [the grid application](../manuscripts/slices/slices.pdf#page=10) use the same observation rule at all sample sizes. The theorem compares signed measures before taking norms.
 
 - Proposition 6.1 shows that the first moment of the retained sample size below a cutoff controls the cost of transferring each fixed power of a deletion statistic.
 - Theorem 6.2 needs a bounded moment of order $q+1$ one width earlier, and a qualitative marked Poisson limit at every fixed nonnegative displacement. For singleton roots the width only has to diverge and be small relative to both $m$ and $N-m$. Larger roots require the additional growth condition in Section 6.2. The empty-box and occupied-pair example shows what can fail near full occupancy.
@@ -24,7 +24,7 @@ The additional Python checks compare 252 finite moment bounds, 400 score coeffic
 
 ## Exact location for sufficiently large grids
 
-[Theorem 8.1](../manuscripts/slices/slices.pdf#page=10) and its [source](../manuscripts/slices/peak.tex) give the unique integer maximizer $m$ for fixed $v_0$ and fixed $q\ge1$, for the labelled isolate law and its count. The step can range over all integers from 1 to $\epsilon h$ for some fixed $\epsilon>0$, or be $th+O(1)$ for fixed $t>0$. The proof establishes strict decrease near $m$. Beyond that interval it compares each norm with the value at $m$. There is no explicit threshold in $n$.
+[Theorem 8.1](../manuscripts/slices/slices.pdf#page=11) and its [source](../manuscripts/slices/peak.tex) give the unique integer maximizer $m$ for fixed $v_0$ and fixed $q\ge1$, for the labelled isolate law and its count. The step can range over all integers from 1 to $\epsilon h$ for some fixed $\epsilon>0$, or be $th+O(1)$ for fixed $t>0$. The proof establishes strict decrease near $m$. Beyond that interval it compares each norm with the value at $m$. There is no explicit threshold in $n$.
 
 - The comparison (8.1) works in any real normed space. At a flat endpoint it allows error much larger than a one-step drop. It uses the second difference of the **vector**, including at a kink of the norm.
 - In (8.2) keep the positive independent intensity at $m$. All bounded shifts share its mark kernel to arbitrary inverse powers of $W$. The sign of the mean correction comes from the analytic calculation in the proof of Corollary 9.4 of the [boundary draft](../manuscripts/edge-law/edge-law.pdf). This additional dependence enters in Section 8. The earlier comparison of sampling schemes is not needed.
@@ -64,6 +64,22 @@ lake build SliceTrade
 lake env lean --trust=0 CheckSliceTrade.lean
 lake env lean --trust=0 PrintSliceTrade.lean
 ~~~
+
+## Relative probabilities at growing counts
+
+[Theorem 12.1](../manuscripts/slices/slices.pdf#page=19) · [Proofs](../manuscripts/slices/rare.tex) · [Finite tests](../manuscripts/slices/check_rare.py) · [Transcript](slice-rare-check.txt)
+
+Let $L=\log n$ and let the mean sample size $m$ be integral and in the bounded extinction window. For $0\le b\le T\sqrt n/L$ put $t=bL/\sqrt n$. The ratio of the exact probability of $b$ isolates on the uniform slice to its counterpart in independent sampling is $\exp(-2t^2/c_*)+o(1)$. Given the count, in either model, the ordered list of isolate sites is within vanishing total variation of independent draws from the **finite** normalised Bernoulli isolate intensity. Counts tending to infinity in this range give the same comparison for upper tails. Keep the actual Bernoulli mean in the reference Poisson mass.
+
+The common spatial function $g$ in Section 12 integrates the chord parameter length from a random boundary point through a given interior point. The independent correction uses its second moment under uniform area. Conditioning removes the square of its mean. [Corollary 12.4](../manuscripts/slices/slices.pdf#page=24) identifies the corresponding bias in the original sample size as a shift of $-2t/\sqrt{c_*}$ standard deviations when $t$ has a limit. Page 25 also gives a zero-free polydisk of site weights for fixed size in the real window.
+
+**Transfer beyond the grid.** Lemma 12.2 applies to marked factorial measures with one distinct root per label and decreasing constraints after forcing the roots. It requires $b=o(\sigma)$ and a measure comparison under each fixed log-odds shift $s/\sigma$ near zero. Here $\sigma$ is the standard deviation of the independent sample size. A factor $\exp(-\lambda s)$ under tilting becomes $\exp(-\lambda^2/2)$ on the central slice, without assuming a local central limit theorem for the weighted measures.
+
+**What to audit.** Check convergence in area mean square in Lemma 12.3, uniformity of the congruence sums, the near-critical exponent $1+1/L$ for the joining lines, and the conditional probabilities when copies of a site are merged. The lower bound must account for forbidden neighbour pairs and for constraints from other pencils. Finally check the two orders of limits in the exact-count extraction. The comparison uses the transverse determinant argument from the [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-line/blob/89c5d1eedfa971cc6efd7e033223406524d982c2/manuscripts/boundary/window.tex).
+
+[Chen, Fang and Shao](https://arxiv.org/abs/1207.1605) and [Liu and Xia](https://arxiv.org/abs/1906.10016) treat relative Poisson tail estimates. The specific claims here concern two sampling schemes, the spatial correction and a conditional list of increasing length. Independent priority review remains necessary.
+
+Run `python -B manuscripts/slices/check_rare.py` to reproduce the merge, monotonicity, tilt and exact-count checks. These are finite consistency tests.
 
 ## Points for independent review
 
