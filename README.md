@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Repeated hypergraphs.** [The full error curve](reports/motif-rates.md) for simulating sparse independent sets is determined by translated Poisson laws in both sampling schemes. [Theorems 1.1–1.3](manuscripts/motif-rates/motif-rates.pdf#page=2) give a moment criterion for equality with uniform hypergraph entropy, an explicit four-cycle gap and an unbounded gap on balanced complete bipartite graphs.
+
 **Predicting random independent sets.** [A witness bound](reports/prediction.md) controls what a shared label can buy in approximating a product law conditioned to avoid a hypergraph. It applies at unbounded rank, also at fixed size. The [matching curve](manuscripts/prediction/prediction.pdf#page=2) gives the optimal error at every limiting logarithmic label rate. [The grid application](manuscripts/prediction/prediction.pdf#page=7) allows the predictor to see every sampled point belonging to a sampled triple.
 
 **Finite differences on uniform slices.** [A general bound for hypergraphs](manuscripts/slices/slices.pdf) controls differences of the entire labelled isolation law by one earlier count moment. It yields a binomial inversion formula to each fixed order. In a connected 3-uniform example, the count loses part of the leading distance between sampling schemes. The [Lean proofs](reports/slices.md#lean-verification) cover the first two finite theorems and the [grid specialization](lean/SliceGrid.lean). See the [formal statements](reports/slice-law-statements.txt) and [application guide](reports/slices.md).

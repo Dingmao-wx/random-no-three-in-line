@@ -1,0 +1,804 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{The cost of simulating sparse independent sets}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\bbN}{\mathbb N_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf1}
+\newcommand{\cost}{\mathcal I}
+\newcommand{\hc}{h_*}
+\hypersetup{pdftitle={The cost of simulating sparse independent sets on repeated hypergraphs}}
+\begin{document}
+\paperheading{The cost of simulating sparse independent sets\\on repeated hypergraphs}
+\begin{abstract}
+Consider many disjoint copies of a fixed uniform hypergraph. Draw
+vertices independently and condition on containing no edge. How
+many values must a shared random label have to approximate this
+law by independent choices given the label? In the window of a
+bounded positive expected number of edges we determine the limiting
+total variation error at every exponential rate. The same formula
+holds when both the target and every component have fixed total
+size. It optimises over mixtures of translated Poisson laws with
+parameters given by moments of a single random vector. We characterise
+when the threshold for vanishing error equals uniform hypergraph
+entropy. For the four-cycle we compute a strictly positive extra
+cost caused by its two nonedges. On balanced complete bipartite
+graphs the gap diverges, and we determine it up to $o(1)$.
+\end{abstract}
+
+\section{A threshold beyond hypergraph entropy}
+Let $F$ be a nonempty simple $r$-uniform hypergraph on $[d]$,
+$2\le r\le d$, with isolated vertices allowed. On $m$ disjoint
+labelled copies use independent sampling $P$ at probability $p$,
+and write $A$ for containing no edge. Set
+\[
+ m\longrightarrow\infty,\qquad mp^r\longrightarrow\lambda\in(0,\infty),
+ \qquad k=dmp,\qquad \frac{\log K}{k}\longrightarrow R\in[0,\infty].
+\]
+Use natural logarithms and $0\log0=0$. A predictor draws one
+label from at most $K$ possibilities, then samples every site
+independently with arbitrary probabilities in $[0,1]$ depending
+on the label and the site. The target is $P(\cdot\mid A)$.
+Write $e_K$ for the infimum total variation error. In the
+second experiment $k$ is integral. Restrict the base and each
+component separately to total size $k$ by conditioning, whenever
+this has positive probability, and again allow arbitrary label
+weights. The target now conditions the uniform $k$-set on $A$.
+Write $e_K^{[k]}$ for this error. Labels have no structural
+restriction such as symmetry across copies.
+
+For $X$ a random nonnegative vector on $[d]$, write
+\[
+ M_S(X)=\E\prod_{i\in S}X_i,\qquad
+ \cost(X)=\frac1d\sum_{i=1}^d\E[X_i\log X_i].
+\]
+A set is independent if it contains no edge. Define
+\begin{equation}\label{star}
+ \hc(F)=\min_X\cost(X),\quad
+ \begin{cases}
+ \E X_i=1 & (i\in[d]),\\
+ \{i:X_i>0\}\ \text{is independent almost surely},\\
+ M_S(X)\le1 & (2\le |S|\le r).
+ \end{cases}
+\end{equation}
+Compare this to the uniform hypergraph entropy in nats
+\begin{equation}\label{korner}
+ h(F)=\min_{I}\ \frac1d\sum_i\log(1/u_i),\qquad
+ u_i=\Pr(i\in I),
+\end{equation}
+over random independent sets $I$, with infinite objective for
+a zero marginal. This is the independent-set formulation of
+K\"orner's entropy (see Newman and Wigderson \cite{NW}).
+Indeed if a uniform vertex is encoded by a random independent
+set containing it, the conditional relative entropy for vertex
+$i$ against the output law is at least $-\log u_i$. Conversely,
+given an optimiser in \eqref{korner}, draw from its law conditioned
+on containing the input vertex. Average relative entropy against
+the chosen law is the objective and dominates mutual information,
+by subtracting the relative entropy of the actual output law
+against the chosen law. Extending each set to a maximal one
+can only increase the marginals.
+
+\begin{theorem}[Vanishing error]\label{threshold}
+Both errors have a common limit, zero exactly when $R\ge\hc(F)$.
+One has $h(F)\le\hc(F)\le\log d$. Equality on the left holds
+exactly when some optimiser of \eqref{korner} satisfies
+\[
+ \Pr(S\subseteq I)\le\prod_{i\in S}u_i\qquad(2\le |S|\le r).
+\]
+\end{theorem}
+
+For a complete $r$-uniform hypergraph, both thresholds are
+$\log(d/(r-1))$. Indeed $\sum u_i\le r-1$ gives the lower
+bound, and the uniform $(r-1)$-set meets the criterion by
+sampling without replacement. For a single edge this is
+$\log(r/(r-1))$. For graphs even transitivity need not suffice.
+
+\begin{theorem}[Complete multipartite graphs]\label{part}
+Let $F$ have $b\ge2$ parts each of size two, with all cross edges
+and no other edges. Then
+\[
+ h(F)=\log b,\qquad
+ \hc(F)=\log b+J(\sqrt{1-1/b}),\quad
+ J(t)=\tfrac12\big((1+t)\log(1+t)+(1-t)\log(1-t)\big).
+\]
+In particular the gap for the four-cycle is $J(1/\sqrt2)$.
+\end{theorem}
+
+The obstruction is observable. On the four-cycle an entropy
+minimiser chooses one side uniformly and doubles both site
+probabilities there. This avoids all edges, but gives twice
+the target limiting mean to each opposite pair. The additional
+term pays for reducing these means without losing the marginals.
+
+\begin{theorem}[An unbounded gap]\label{large}
+Let $F_{b,a}$ be the complete $b$-partite graph with $a$
+vertices per part. Fix $b\ge2$, put $c=b^{-1/2}$ and let
+$a\to\infty$. Then $h(F_{b,a})=\log b$ and
+\begin{align*}
+ \hc(F_{b,a})={}&\log(ab)-c\log a+(1-c)\log\log a\\
+      &+\log c+(1-c)(1-\log 2)+o(1).
+\end{align*}
+\end{theorem}
+In particular even for complete bipartite graphs the two
+costs can be arbitrarily far apart. This is an expansion of
+the threshold for fixed graphs. The sampling limit in $m$ is
+taken first, with no uniform assertion for growing $a$.
+
+\paragraph{Background.}
+Multivariate common information \cite{LXC} and channel synthesis
+\cite{Cuff} motivate the use of a random list of product laws.
+The block distribution here varies with $m$, the rate is per
+expected selected vertex and the error may have a nonzero limit.
+The fixed-size experiment also couples different copies.
+The two-party sampling question of G\"o\"os and Watson \cite{GW}
+allows dependence within each party. Our earlier draft \cite{Pred}
+treats a matching, and supplies a witness bound for unrelated
+hypergraphs at small rates. We give a self-contained proof here
+including the two-variable optimisation. We make no assertion
+about general communication protocols.
+
+\section{The full error curve}\label{full}
+Put $\cS=\binom{[d]}r$. For $0\le R<\infty$ let $\cP_R$ consist
+of laws of $X\ge0$ satisfying
+\begin{equation}\label{feas}
+ \E X_i=1,\qquad \cost(X)\le R,\qquad
+ M_S(X)\le1\quad(2\le |S|<r),\qquad
+ M_S(X)<\infty\quad(|S|=r).
+\end{equation}
+At $R=\infty$ allow any finite cost. Given such a law and
+$z\in\bbN^{\cS}$, let
+\[
+ Q_{X,z}=\law\big((z_S+N_S)_{S\in\cS}\big),\qquad
+ N_S\text{ independent},\quad N_S\sim\Poi(\lambda M_S(X)).
+\]
+Let $\cQ_R$ be their finite convex hull. The target count law
+$T$ has independent Poisson coordinates of means zero on $F$
+and $\lambda$ on $\cS\setminus F$. Write
+$\ov(U,V)=\sum_y\min(U(y),V(y))=1-\TV(U,V)$ for probability laws.
+\begin{theorem}[Error at rate $R$]\label{curve}
+In each experiment the limiting error is
+\begin{equation}\label{value}
+             L(R)=1-\sup_{Q\in\cQ_R}\ov(T,Q).
+\end{equation}
+One can restrict to $z_S=0$ for $S\in F$ and to laws of $X$
+with at most $2+\sum_{j=1}^r\binom dj$ atoms.
+\end{theorem}
+
+This gives a finite-dimensional optimisation to any prescribed additive
+truncation error. On the box $B_l=\{0,\ldots,l\}^{\cS}$ keep
+only its terms in the overlap sum. The change is at most
+$T(B_l^c)\le|\cS\setminus F|\Pr(\Poi(\lambda)>l)$.
+Only translations inside the box and $|B_l|+1$ components are
+needed by convexity in $\R^{B_l}$ and Carath\'eodory's theorem.
+These are bounds on dimension, with no claim of convexity in
+the atom locations. The atom bound in the theorem follows by
+applying the same theorem to the vector of all indicated
+monomials and the cost. An integrable barycentre lies in the
+convex hull even for unbounded ranges. It lies in the closure
+by separation, and if on a relative boundary, a supporting
+hyperplane contains the random vector almost surely. Induct on
+dimension, using that a convex set contains the relative interior
+of its closure. A shift on a forbidden coordinate contributes
+zero overlap and can be removed.
+
+The translations model finitely many exceptional copies. To
+see why the lower moments have inequalities, one can supply a
+deficit for an $s$-set by assigning a large intensity $B$ to its
+sites with probability of order $B^{-s}$. The entropy cost tends
+to zero for $s\ge2$. We next justify the converse, including
+components with no uniform bound on intensities.
+
+\section{From arbitrary predictors to Poisson laws}\label{converse}
+Write $Y_S$ for the number of copies containing all of $S$, with
+additional vertices allowed. We observe $Y=(Y_S:|S|=r)$ and
+use the smaller sets as additional tests. Throughout, $d,r,F$
+are fixed.
+
+\subsection{Counts with a size condition}
+Any product component conditioned on size $k$ can be calibrated
+to have unconditioned mean $k$ by multiplying all finite positive
+odds by the same scalar. This preserves the conditional law.
+The mean ranges continuously between the two endpoint counts,
+where the restricted law is deterministic.
+
+Conditional product samples are stochastically increasing in their
+size. To see this, the count masses have interval support and are
+log-concave. Convolution with a bit preserves both properties by
+expansion, the mixed term in the log-concavity inequality being
+$a_j a_{j-1}-a_{j+1}a_{j-2}\ge0$ for the previous masses.
+Consequently the conditional chance of the last bit being one
+increases with size, including the support endpoints. Couple it
+monotonically at consecutive sizes and induct on the remaining
+bits, whose sizes agree or differ by one.
+
+For a calibrated product, the probability of size $k$ is
+$\Omega((1+\sqrt k)^{-1})$ uniformly. For variance $v<1/2$
+use Chebyshev. Otherwise the fourth central moment is at most
+$v+3v^2\le5v^2$ by expansion. Interpolation bounds the first
+absolute central moment below by $\sqrt{v/5}$. Each side
+contributes half, and distances above $20\sqrt v$ contribute
+at most $\sqrt v/20$. Hence some atom on each side within this
+distance has mass $\Omega(1/\sqrt v)$. Log-concavity gives
+the bound at $k$ since $v\le k$.
+
+Suppose now that $v\sim k$. Change the odds by factors
+$1\pm k^{-1/4}$. The means move by $(1+o(1))k^{3/4}$ in opposite
+directions, with variance $O(k)$. Use one nested chain of
+conditional samples, independent of all counts, to sandwich both
+the original and the size-$k$ sample between these laws with
+probability $1-o(1)$, by Chebyshev. All inclusion probabilities
+change by factors $1+O(k^{-1/4})$, including the forced sites.
+Thus, writing $\mu_S=\E Y_S$ before conditioning, we have
+\begin{equation}\label{sandwich}
+ \begin{cases}
+ Y_S/\mu_S\to1\text{ in probability under either law}
+                                      &\mu_S\to\infty,\\
+ Y_S\text{ agrees in the coupling with probability }1-o(1)
+                                      &\mu_S=O(1).
+ \end{cases}
+\end{equation}
+For the first line use independence across copies under the
+two tilted products. For the second, the tilted counts may be
+drawn in stochastic order, so the expected difference of the two
+extreme $Y_S$ is $O(k^{-1/4}\mu_S)$.
+
+For the base law, copies with more than $r$ sites occur with
+probability $O(mp^{r+1})=o(1)$ in total. Exact patterns of size
+$r$ have individual probabilities $p^r(1+O(p))$ per copy.
+Their joint counts tend in total variation to independent
+$\Poi(\lambda)$ variables, by multiplying their generating
+functions or expanding the multinomial probabilities.
+By \eqref{sandwich} this holds also at fixed size for $Y$.
+Conditioning the forbidden counts to vanish therefore costs
+a probability tending to $e^{-\lambda|F|}>0$, and under both
+targets $Y$ tends in total variation to $T$. For each nonempty
+$S$ of size $s<r$ the targets have $Y_S/(mp^s)\to1$ in
+probability by \eqref{sandwich}. Fix a deterministic tolerance
+$\eta_m\downarrow0$ slowly enough that all these ratio tests
+hold within $\eta_m$ with probability $1-o(1)$. Call their
+intersection $G$.
+
+\subsection{Removing components of high entropy}
+It suffices for the converse to consider $R<\infty$. Write $q$
+for a component's $dm$ unconditioned probabilities, calibrated
+on the slice. In the product case discard components with
+$|\sum q_i-k|>k^{3/4}$. Their weighted contribution to overlap
+is $o(1)$ by restricting to counts within $k^{3/4}/2$ of $k$.
+The target is there with high probability, and uniformly each
+discarded component has probability $o(1)$ there by Chebyshev
+using variance at most its mean.
+
+Let $D_q$ be relative entropy against $P$ before conditioning.
+Under the unconditioned component the log likelihood has variance
+\[
+ \sum_i q_i(1-q_i)\log^2\frac{q_i(1-p)}{p(1-q_i)}
+                      =O(k\log^2 m).
+\]
+Forced bits contribute zero. Split the $\log q_i$ term at $m^{-2}$
+using monotonicity of $u\log^2 u$ near zero, and bound
+$(1-q_i)\log^2(1-q_i)$ by a constant. Take $\epsilon_m\downarrow0$
+slowly enough that $\log K\le (R+\epsilon_m)k$,
+$\epsilon_m k\gg\log m$ with ratio tending to infinity and
+$\log^2m/(\epsilon_m^2\sqrt{k})=o(1)$.
+For all components with $D_q>(R+3\epsilon_m)k$ take the union
+of their respective likelihood events above
+$\exp((R+2\epsilon_m)k)$. Each such component gives the union
+probability $1-o(1)$ even on the slice by Chebyshev and the
+central mass bound. Under $P$ its probability is at most
+$e^{-\epsilon_m k}$ by the union bound, hence $o(1)$ under
+either target. This removes these components at a further
+$o(1)$ cost in overlap. No factor $K$ multiplies the exceptional
+probabilities under the components, since the weights sum to one.
+
+For the remaining laws consider a uniformly chosen copy $j$
+and its profile $X^{(m)}=(q_{ji}/p)_{i=1}^d$. Then
+\begin{equation}\label{entropy}
+ \cost(X^{(m)})=k^{-1}\sum_{ji}q_{ji}\log(q_{ji}/p)
+       \le D_q/k+o(1)\le R+o(1)
+\end{equation}
+by $u\log(u/v)\ge u-v$ for the omitted terms. Since $u\log u$
+is bounded below and superlinear at infinity, these coordinates
+are uniformly integrable. In particular $\sum q_{ji}^2=o(k)$
+by splitting at $q_{ji}=Bp$ and then letting $B\to\infty$.
+Thus $v\sim k$ as required in \eqref{sandwich}.
+
+\subsection{The exceptional copies}
+Fix a box $B_l$. Uniformly for each remaining component $U$,
+there is $Q\in\cQ_R$ such that
+\begin{equation}\label{dominance}
+       U(G,Y=y)\le Q(y)+o(1)\qquad(y\in B_l).
+\end{equation}
+We prove this by subsequences. Along any sequence pass to a
+subsequence where every mean $\mu_S$, $|S|=r$, has a limit
+in $[0,\infty]$, and similarly for $\mu_S/(mp^{|S|})$ for
+smaller nonempty sets. If any first limit is infinite or
+any second limit differs from one, the left sides vanish by
+\eqref{sandwich} (use Markov for a ratio tending to zero).
+Otherwise pass to a weak limit $X$ of the profiles. Uniform
+integrability gives the first moments, and lower semicontinuity
+gives \eqref{feas} by \eqref{entropy} and
+\[
+                 M_S(X^{(m)})=\mu_S/(mp^{|S|}).
+\]
+Uniform integrability of single coordinates need not preserve
+higher moments in the weak limit.
+
+In the unconditioned product retain copies with
+$\max_i q_{ji}/p\le B_m$, where $B_m\to\infty$ sufficiently
+slowly. Choose continuity cutoffs for the limit law and
+diagonalise so that the truncated moments of order $r$ converge
+to those of $X$ and $mp^{r+1}B_m^{r+1}\to0$. These moments use
+the original denominator $m$. On the retained copies, the
+probability of seeing more than $r$ sites anywhere is $o(1)$.
+The total probabilities of each exact $r$-pattern converge to
+$\lambda M_S(X)$ and the maximum probability per copy tends
+to zero. Consequently their counts converge in total variation
+to the independent Poisson vector in $Q_{X,0}$. For example,
+in a copy with total rare probability $u$, replacing its
+categorical vector by independent Poisson counts of the same
+means costs $O(u^2)$ by expanding the zero and singleton masses.
+The sum of these costs tends to zero.
+
+The other copies contribute an independent, integer-valued
+vector with finite support for each $m$. Convolution thus puts
+the unconditioned count law within $o(1)$ of a finite mixture
+of translates. By \eqref{sandwich} on the entire count vector
+the same comparison holds after conditioning on size.
+Restricting to $G$ can only lower the masses. This proves
+\eqref{dominance}, since failure of uniformity would give a
+contradicting sequence. Average the comparisons with the label
+weights, assigning any admissible law to discarded weight.
+Projecting to $Y$ inside $G$ bounds overlap above by the box
+overlap plus $T(B_l^c)+o(1)$. Let $l\to\infty$ to obtain the
+lower bound on the error in \eqref{value}.
+
+\section{Realising all the count laws}\label{upper}
+\subsection{Completing the smaller moments}
+Suppose first that $R>0$. In computing the supremum it suffices
+to use bounded, finitely supported profiles $X$ with
+$\cost(X)<R$ and
+\begin{equation}\label{proper}
+                   M_S(X)=1\qquad(1\le |S|<r).
+\end{equation}
+Indeed use the atom bound of Section~\ref{full}, then mix
+arbitrarily little of the constant vector $\1$ into the law
+to obtain strict cost slack. Now mix in a still smaller amount
+of the uniform random vector $d e_i$ to make all constraints
+of orders $2,\ldots,r-1$ strict. This preserves the means.
+All order-$r$ moments change arbitrarily little. For $r=2$
+this already suffices.
+
+Otherwise multiply all coordinates by $1-\rho$ and use this
+law with mass $1-\rho$, reserving $\rho$ of probability. Each
+singleton deficit is $2\rho-\rho^2$. For each $S$ of size
+$r-1,r-2,\ldots,2$ in that order, add the atom $B\1_S$ with
+mass $\Delta_S/B^{|S|}$ where $\Delta_S$ is the current
+deficit. Its contribution to each nonempty proper subset is
+at most $1/B$ and all other incomparable moments are unchanged.
+For fixed small $\rho$ and sufficiently large $B$, all deficits
+when used are positive, the total added mass is $O_d(B^{-2})$,
+and the cost is $O_d((\log B)/B)$. Complete each singleton
+with an atom $4d e_i$ of mass the remaining deficit divided by
+$4d$. Together these cost $O_d(\rho)$ and use at most $\rho/2$
+of probability. Fill the balance by zero. None of the added
+atoms contributes an order-$r$ moment. Taking $\rho$ small
+and then $B$ large gives \eqref{proper} with the desired
+approximation and strict slack. Poisson laws vary continuously
+in total variation with their means.
+
+\subsection{An averaged experiment}
+Fix such an $X$ and a translation $z$. Choose $h=\sum_S z_S$
+distinct copies uniformly, with prescribed exact patterns
+$S$ of multiplicities $z_S$, uniformly assigned. Force all
+their bits. On each remaining copy independently draw a
+profile $X$ and use independent bits of probabilities $pX_i$.
+These are valid for large $m$. Average over this randomness
+to give a law $U$ before conditioning on size. On the slice
+condition this \emph{average} on total size $k$, so the mixing
+law is reweighted by the component size probabilities.
+
+On a regular (unforced) copy the averaged exact pattern
+probabilities $u_D$ satisfy, with $v_D=p^{|D|}(1-p)^{d-|D|}$,
+\begin{equation}\label{expansion}
+ u_D=\begin{cases}
+    v_D+O(p^r),&|D|<r,\\
+    p^r M_D(X)+O(p^{r+1}),&|D|=r,\\
+    O(p^{|D|}),&|D|>r.
+ \end{cases}
+\end{equation}
+This follows by inclusion-exclusion using \eqref{proper}.
+In either experiment the exact $r$-pattern counts converge
+to $Q_{X,z}$ and copies with more than $r$ sites have vanishing
+probability in total, as we now verify.
+
+We use a local estimate. For $m-O(1)$ independent identically
+distributed integer variables in $[0,d]$ with singleton
+probability $dp+O(p^2)$, zero probability $1-dp+O(p^2)$ and
+second factorial moment $O(p^2)$, the sum has variance
+$\sim k$. Its probability at an integer within $O(1)$ of its
+mean is $(1+o(1))/\sqrt{2\pi k}$. Indeed the characteristic
+function of one variable has squared modulus at most
+$1-2u_0u_1(1-\cos t)$, using its zero and singleton masses
+$u_0,u_1$. After centring, rescale $t=w/\sqrt k$. The third
+absolute centred moment is $O(p)$, giving convergence of the
+product to $e^{-w^2/2}$ for bounded $w$. On $|t|\le\pi$ the
+modulus bound gives an integrable majorant $e^{-c w^2}$.
+Fourier inversion proves the estimate.
+
+Unconditionally the count claim follows from \eqref{expansion}.
+For the size restriction the regular copies have mean $dp$
+exactly. Even after prescribing any fixed feasible vector of
+exact $r$-counts and excluding larger copies, the remaining
+small copies are independent with the law restricted to sizes
+below $r$, given the exceptional positions and patterns.
+Their mean per copy changes by $O(p^r)$, hence the total mean
+including the prescribed copies is $k+O(1)$. The local estimate
+applies both before and after this prescription. The ratio of
+central masses tends to one for each fixed count vector of
+positive limiting probability. These masses already exhaust
+a limiting probability of one. This proves the claim.
+
+\subsection{No further loss in the small patterns}
+Given the exact $r$-counts and no larger patterns, their positions
+are uniform by exchangeability of copies, including under the
+size restriction. For the remaining copies compare the small
+pattern laws $u^<$ and $v^<$ obtained by normalising the two
+laws in \eqref{expansion} on $|D|<r$. Under the base these
+are independent before imposing the remaining size. Under
+either small pattern law, the log likelihood
+$Z=\log(u^<_D/v^<_D)$ has
+\[
+ |Z|=O(p),\qquad \E Z^2=O(p^{r+1}),\qquad |\E Z|=O(p^{r+1}).
+\]
+Indeed each relative change is $O(p^{r-|D|})$. Sum its square
+against $v^<$ and use cancellation of the linear term in the
+mean. For $m-O(1)$ copies the sum of the means and the total
+variance are $O(p)$. At any fixed positive tolerance the
+centred sum has tail $O(e^{-c/p})$. To see this, for
+$|\theta|\le c_0/p$ the centred exponential moment is bounded
+by $\exp(C\theta^2\operatorname{Var} Z)$ by Taylor's formula.
+Take $\theta=\pm c_1/p$ for sufficiently small $c_1$ depending
+on the tolerance. Since $k$ grows polynomially in $1/p$, the
+same convergence in probability holds after conditioning on
+the remaining total by the local estimate. The log normalisation
+correction tends to zero by that estimate as well.
+
+Thus the conditional small pattern laws are within $o(1)$ in
+total variation, by integrating the bounded positive part
+$(1-e^{\sum Z+o(1)})_+$ under the base. The conclusion holds
+with or without fixing the total. The target uses precisely
+the base conditional laws on every count vector in its support
+when no larger patterns occur. Truncating to finitely many
+count vectors and then removing the truncation shows that any
+fixed finite mixture of these averaged experiments has limiting
+overlap with the target equal to the corresponding count
+overlap. This uses the same conditional reference on each
+fibre for every mixture component.
+
+\subsection{Paying for the labels}
+Let $P_\omega$ be the product given all random choices above,
+and consider the joint experiment of drawing $\omega$ and its
+output. The unconditioned log likelihood against $P$ has mean
+$k\cost(X)+o(k)$ and variance $O(k)$ under this joint experiment.
+Indeed each regular copy contributes in expectation
+$p\sum_i\E X_i\log X_i+O(p^2)$, using $\E X_i=1$ in the
+expansion of the vacant terms. Its second moment is $O(p)$ by
+fixed finite support, ignoring null outcomes. The forced
+contribution is deterministic of order $O(\log m)$.
+Chebyshev gives an $O(1/k)$ exceptional probability at any
+fixed tolerance on the scale $k$. Conditioning the joint law
+on total size $k$ preserves convergence by the local estimate.
+For the restricted component likelihood against the restricted
+base one adds
+$\log P(|\cdot|=k)-\log P_\omega(|\cdot|=k)$.
+Under the reweighted mixing law the probability that the second
+size mass is below $e^{-\epsilon k}$ is at most
+$e^{-\epsilon k}/U(|\cdot|=k)=o(1)$.
+
+Consequently in either experiment we may truncate the component
+densities against the corresponding base above
+$B=\exp(k(\cost(X)+\epsilon))$ with average discarded mass
+$o(1)$. Draw a list of $L$ labels independently from the
+appropriate mixing law. At each point the second moment of the
+truncated density is at most $B$ times its mean. Cauchy--Schwarz
+after integrating against the base bounds the expected integrated
+absolute fluctuation of the list average by $\sqrt{B/L}$.
+Restoring the tails shows that some list approximates the averaged
+experiment in total variation if $B/L\to0$. Split the $K$ slots
+among the fixed finite number of desired experiments in equal
+shares up to rounding, with arbitrary mixture weights between
+lists. The strict slack ensures the claim. At $R=0$, Jensen
+forces $X=\1$, so all count laws have probability at most
+$e^{-\lambda |F|}$ of avoiding the forbidden patterns. The
+unshifted law attains this overlap and using the base achieves
+it in the limit. This proves Theorem~\ref{curve} at every rate.
+
+\section{When does the error vanish?}\label{zero}
+A minimiser in \eqref{star} exists. The uniform law on $d e_i$
+is feasible with cost $\log d$. For a minimising sequence
+bounded cost gives uniform integrability of the first moments
+as in \eqref{entropy}. Take a weak limit and use lower
+semicontinuity for the cost and product moments, including
+the zero edge moments that express independence of the support.
+
+If $R\ge\hc(F)$ use an optimiser in \eqref{star}. On every
+allowed $r$-set add an independent Poisson translation of
+mean $\lambda(1-M_S(X))$. This exactly gives $T$ and truncating
+the translation law gives finite mixtures arbitrarily close.
+The strict slack construction proves achievability even at
+equality.
+
+Conversely suppose $R$ is finite and a sequence of mixtures
+converges in total variation to $T$. Treat their component
+parameters as random under their weights. On each forbidden
+coordinate $M_S(X)$ tends to zero in probability by testing for
+a positive count. On any allowed coordinate and for every
+$\epsilon>0$ the weight with $M_S(X)>1+\epsilon$ tends to
+zero. Indeed at integer threshold $u$ this weight times
+$\Pr(\Poi(\lambda(1+\epsilon))\ge u)$ is bounded by the mixture
+tail, since translations are nonnegative. The ratio of the
+target tail to this Poisson tail is at most
+$e^{\lambda\epsilon}(1+\epsilon)^{-u}$ by termwise comparison.
+First pass to the limit and then let $u\to\infty$.
+There are finitely many coordinates, so select individual laws
+with all edge moments tending to zero and all other order-$r$
+moments at most $1+o(1)$. Weak compactness with the cost bound
+gives a feasible limit in \eqref{star} of cost at most $R$.
+
+For any feasible $X$, let $I$ be its positive support.
+Conditional Jensen gives
+\[
+ \E X_i\log X_i\ge \log(1/u_i),
+ \qquad\text{with equality exactly for }X_i=\1_{\{i\in I\}}/u_i .
+\]
+Thus equality with $h(F)$ requires the displayed form in every
+coordinate and an optimal support law. Substitution yields the
+criterion in Theorem~\ref{threshold} and also proves sufficiency.
+
+\subsection{The price of a nonedge}
+We give the analytic estimate needed for Theorem~\ref{part}.
+It is the supporting inequality used for a matching in \cite{Pred}.
+
+\begin{lemma}\label{two}
+Suppose $U,V\ge0$, $\E U=\E V=1$ and $\E UV\le a\in(0,1)$.
+Then
+\[
+ \tfrac12\E(U\log U+V\log V)\ge J(\sqrt{1-a}).
+\]
+Equality is attained by a fair permutation of
+$1+\sqrt{1-a},1-\sqrt{1-a}$.
+\end{lemma}
+\begin{proof}
+Set $s=(U+V)/2$, $t=|U-V|/(2s)$ with $t=0$ at $s=0$.
+The two quantities are $UV=s^2(1-t^2)$ and the cost integrand
+$s\log s+sJ(t)$. Put $t_0=\sqrt{1-a}$,
+$\gamma=2t_0/\operatorname{arctanh}t_0$. Minimise
+\[
+             s^2(1-t^2)+\gamma(s\log s+sJ(t))
+\]
+over $0\le t\le1$. For $0<s\le\gamma/2$ the minimum is
+at zero. For larger $s$ it is at the unique positive solution
+$g=t/\operatorname{arctanh}t=\gamma/(2s)$, since
+$J'(t)=\operatorname{arctanh}t$ and $g$ decreases from one to
+zero by the integral formula for $\operatorname{arctanh}$.
+The minimum is convex in $s$. Its first derivative is continuous
+at the switch, and its second derivative on the first interval
+is $2+\gamma/s$. On the second, subtracting the squared mixed
+derivative divided by the second $t$ derivative gives
+\[
+ 2(1-t^2)+2g-\frac{2t^2(1-t^2)}{g-(1-t^2)}
+        =2\frac{g^2-(1-t^2)}{g-(1-t^2)}>0 .
+\]
+Here $\operatorname{arctanh}t<t/\sqrt{1-t^2}$ follows by
+comparing derivatives. Extend to zero by continuity. Jensen
+at $\E s=1$ bounds the expected objective below by
+$a+\gamma J(t_0)$. Subtract $\E UV\le a$ and divide by
+$\gamma$. The claimed law gives equality directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{part}]
+Every independent set lies in a single part. Its size is at
+most two, and a uniform part attains the entropy bound $\log b$
+by Jensen. Symmetrise a law in \eqref{star} by permuting parts
+and swapping sites within them. Assign the zero vector a uniform
+part, so the active part is uniform. Given a particular active
+part, divide its two coordinates by $b$ to obtain $U,V$ of
+means one. The allowed pair bound gives $b\E UV\le1$, and the
+total cost is $\log b+\tfrac12\E(U\log U+V\log V)$. Apply
+Lemma~\ref{two} with $a=1/b$. Conversely choose a uniform part,
+use $b(U,V)$ there for the equality law and zero elsewhere.
+This meets every constraint.
+\end{proof}
+
+\begin{corollary}[One pair per copy]\label{match}
+For $d=r=2$ the limiting error is $1-e^{-\lambda(1-t_R^2)}$,
+where $J(t_R)=\min(R,\log2)$.
+\end{corollary}
+\begin{proof}
+Only the zero count contributes. For $0<R<\log2$,
+Lemma~\ref{two} forces $M_{\{1,2\}}\ge1-t_R^2$ (zero product
+already requires $\log 2$), and its equality law attains this.
+The endpoint cases follow from Sections~\ref{upper} and
+\ref{zero}.
+\end{proof}
+
+\section{Large independent parts}\label{big}
+\begin{proof}[Proof of Theorem~\ref{large}]
+Write $d=ab$, $L=\log a$ and $\gamma_0=1-c$. As before
+a uniform part attains $h(F_{b,a})=\log b$. For any law in
+\eqref{star} write
+\[
+ W=\frac1d\sum_iX_i,\qquad P_i=\frac{X_i}{dW},\qquad
+ M=\max_i P_i .
+\]
+When $W=0$ use an arbitrary point mass for $P$. Thus $\E W=1$
+and $P$ has support in a single part. Write $H(P)$ for Shannon
+entropy in nats and $H_2$ for binary entropy. Then
+\begin{equation}\label{costpart}
+ \cost(X)=\log d+\E[W\log W]-\E[WH(P)].
+\end{equation}
+The allowed pair constraints bound the expected sum of ordered
+off-diagonal products by $d(a-1)$. Since $\sum_iP_i^2\le M$,
+\begin{equation}\label{collision}
+ \E[W^2(1-M)]\le \E[W^2(1-\textstyle\sum_iP_i^2)]
+                      \le (a-1)/d\le c^2 .
+\end{equation}
+
+\paragraph{Construction.}
+Take $\pi=1-2\gamma_0/(cL)$ for sufficiently large $a$ and
+$\beta=c\sqrt\pi$. With probability $\pi$ use $P$ uniform
+on a uniform part and $W=\beta/\pi$. Otherwise use $P$ a
+uniformly located point mass and $W=(1-\beta)/(1-\pi)$.
+Set $X=dWP$. The means are one by symmetry. Every within-part
+pair has moment $b\beta^2/\pi=1$, and cross products vanish.
+Writing $D_{\rm bin}(u\Vert v)=u\log(u/v)+(1-u)\log((1-u)/(1-v))$,
+the cost equals
+\[
+ \log d-\beta L+D_{\rm bin}(\beta\Vert\pi).
+\]
+Here $\beta=c-\gamma_0/L+O(L^{-2})$ and
+$D_{\rm bin}(\beta\Vert\pi)=c\log c+\gamma_0\log(cL/2)+o(1)$,
+giving the claimed upper bound.
+
+\paragraph{Lower bound.}
+Use an optimiser and now define
+\[
+ A=\E M,\qquad \beta=\E[W(1-M)],\qquad \gamma=1-\beta .
+\]
+Cauchy--Schwarz in \eqref{collision} gives
+$\beta^2\le c^2(1-A)$. Splitting entropy at the largest atom
+gives $H(P)\le H_2(M)+(1-M)L$. Since $\E[W\log W]\ge0$,
+comparison with the construction shows
+$0\le c-\beta=O(\log L/L)$, hence $A=o(1)$. The binary term
+can now be dropped at cost $o(1)$. Indeed, for $0<\eta<1/2$,
+\[
+ \E[W(1-M)\1_{\{M>\eta\}}]\le c\sqrt{A/\eta}
+\]
+by \eqref{collision} and Markov. On $\eta<M<1-\eta$ this
+bounds the $W$-weighted mass by $c\sqrt{A/\eta}/\eta$. Off this
+interval $H_2(M)\le H_2(\eta)$. Let $a\to\infty$ and then
+$\eta\downarrow0$ to get $\E[WH_2(M)]=o(1)$.
+
+Jensen with weights $M$ and $1-M$ separately gives
+\[
+ \E[W\log W]\ge
+ \gamma\log(\gamma/A)+\beta\log(\beta/(1-A)).
+\]
+Set $x=(c-\beta)L>0$, where strictness follows from $M\ge1/a$.
+Then $A\le2x/(cL)$. For large $a$ the ratio $cL/(2x)$ exceeds
+one, and $\gamma\ge\gamma_0$. It follows that
+\begin{align*}
+ \E[W\log W]&\ge \gamma_0\log(cL/(2x))
+       +\gamma_0\log\gamma_0+c\log c+o(1),\\
+ \cost(X)&\ge\log d-cL+\gamma_0\log L+\log c
+      +x+\gamma_0\log(\gamma_0/(2x))+o(1).
+\end{align*}
+The last two terms involving $x$ are minimised at $x=\gamma_0$
+with sum $\gamma_0(1-\log2)$. This matches the construction.
+\end{proof}
+
+\subsection{A finite bound from pairs}
+The leading lower bound has a short proof that works beyond
+multipartite graphs. Let $D$ be the number of ordered distinct
+pairs lying in some independent set. It is enough to use any
+upper bound on $D$.
+\begin{proposition}\label{finite}
+If every independent set has size at most $a$, then
+\[
+             \hc(F)\ge\log(d/2)-\frac{\sqrt D}{d}\log a.
+\]
+For $F_{b,a}$ this gives $\hc(F_{b,a})\ge\log(ab/2)-b^{-1/2}\log a$
+at every $a$.
+\end{proposition}
+\begin{proof}
+Take a feasible $X$, and in each realisation write $s=\sum_i X_i$,
+$m_0=\max_iX_i$ and $u=s-m_0$. Then
+\[
+ u^2\le su\le s^2-\sum_iX_i^2
+      =\sum_{i\ne j}X_iX_j,\qquad \E u\le\sqrt D
+\]
+by the pair constraints and Cauchy--Schwarz. Apply the tangent
+$x\log x\ge x(1+\log v)-v$ at $v=d/2$ to one largest entry,
+and at $v=d/(2a)$ to every other positive entry. The sum of
+tangent locations is at most $d$, so
+\[
+       \sum_i X_i\log X_i\ge s(1+\log(d/2))-u\log a-d .
+\]
+Take expectations using $\E s=d$. In the multipartite case
+$D=d(a-1)\le d^2/b$.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The number of sites per copy and the uniformity are fixed.
+The proof uses independence across disjoint copies before
+conditioning. It gives no positive-rate formula for a square
+grid of overlapping collinear triples. The companion script
+\texttt{check\_motif.py} verifies finite moment constructions,
+exact averaged laws on small examples and the conditioning of
+their label weights. Those checks do not establish the limits.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026, available through OpenAI)
+assisted with mathematical exploration, proof development,
+literature searches, drafting, typesetting and verification code.
+Inputs included the cited project drafts and literature.
+This research draft awaits independent mathematical review and
+human author confirmation of attribution and permissions.
+
+\begin{thebibliography}{9}
+\bibitem{Cuff} P. Cuff,
+\href{https://arxiv.org/abs/1208.4415}{Distributed channel synthesis},
+arXiv:1208.4415.
+\bibitem{GW} M. G\"o\"os and T. Watson,
+\href{https://cs.memphis.edu/~twwtson1/papers/sds.pdf}{A lower bound
+for sampling disjoint sets}, author manuscript, 2020.
+\bibitem{LXC} W. Liu, G. Xu and B. Chen,
+\href{https://arxiv.org/abs/1010.3613}{The common information of
+$N$ dependent random variables}, arXiv:1010.3613.
+\bibitem{NW} I. Newman and A. Wigderson,
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/HNW96/entropy.pdf}{Lower bounds on formula size of Boolean functions using
+hypergraph-entropy}, author manuscript, Section 1.
+\bibitem{Pred}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/4bbcc7f49803c8b1de95687a558e97dab9e4baa1/manuscripts/prediction/prediction.pdf}{Approximating random independent sets by mixtures of products},
+associated research draft, Sections 1--3.
+\end{thebibliography}
+\end{document}
