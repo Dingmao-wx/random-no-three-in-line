@@ -1,0 +1,29 @@
+# Predicting a random independent set
+
+[Ten-page draft](../manuscripts/prediction/prediction.pdf) · [Source](../manuscripts/prediction/prediction.tex) · [Finite checks](../manuscripts/prediction/check_prediction.py) · [Transcript](prediction-check.txt)
+
+### Applying the witness bound
+
+Draw independent bits of probabilities $p_i$ and let $A$ mean that no hyperedge occurs. Condition on $A$ to obtain the target. Predictors share a random label taking at most $K$ values and make independent site decisions given the label. The weights and probabilities may be optimised jointly.
+
+1. On every failed sample choose one present edge, possibly at random. Write $l_i$ for the probability that it contains site $i$. Put $D=\sum_i l_i^2/p_i$. A simple upper bound substitutes the sum of probabilities of all incident edges for $l_i$. This can lose an arbitrarily large factor, as the reservoir example on page 2 shows.
+2. If $P(A)$ stays positive and $D(1+\log K)\to0$, even the best mixture has limiting error equal to the failure probability up to $o(1)$. The base product itself attains that accuracy. Theorem 1.1 also gives a finite lower bound. Neither part assumes a rank bound.
+3. For a uniform sample of size $k$, use the independent loads at probability $k/N$ and require $k\to\infty$, $k/N$ bounded away from one, and slice success probability bounded below. Each component is conditioned on total size. Calibrate the odds before comparing affinities. Uniformly small loads control the effect of changing the expected sample size by more than a standard deviation.
+
+### The matching and the grid
+
+[Theorem 1.2](../manuscripts/prediction/prediction.pdf#page=2) gives the exact asymptotic optimal error for a matching of $m$ pairs when $mp^2\to\lambda\in(0,\infty)$. Write $R=\lim \log K/(2mp)$. Choose $0\le t\le1$ with
+
+$$
+((1+t)\log(1+t)+(1-t)\log(1-t))/2=\min(R,\log 2).
+$$
+
+The limiting error is $1-\exp(-\lambda(1-t^2))$. The converse allows components with completely different site probabilities. Check the mass and imbalance optimisation in Lemma 3.1 and the tail truncation for the random list. The total-size law allows unequal numbers of left and right endpoints. Compare [Cuff on channel synthesis](https://arxiv.org/abs/1208.4415) and [Göös and Watson on sampling disjoint sets](https://cs.memphis.edu/~twwtson1/papers/sds.pdf). The component restriction here is stronger than conditional independence between two parties.
+
+[Theorem 4.2](../manuscripts/prediction/prediction.pdf#page=7) gives a different experiment. Reveal every sampled site belonging to a sampled collinear triple. Predict the remaining sites, using probabilities and mixture weights chosen after this observation. In the first pair window $\mu^2\log n\log\log n/n\to b\in(0,\infty)$ with $c\to\pi/\sqrt{12}$, even $\log K=o(\mu)$ gives optimal error $1-e^{-b\Gamma}+o(1)$ in mean. The conditional error converges in probability to the same constant. The positive-rate curve for this grid remains open.
+
+The [conditional factorisation](../manuscripts/conditioning-v2/conditioning-v2.pdf) and [weighted grid estimates](../manuscripts/boundary/boundary.pdf) come from earlier drafts. Check the first moment version of the weighted field, resampling after isolate deletion in Lemma 4.3, the shared occupied site in the second moment and the distinction between $c/n$ and the residual proposal probability. The general theorem and the matching calculation do not use the grid estimates.
+
+### Reproduction
+
+Run `python -B manuscripts/prediction/check_prediction.py` with assertions enabled. The script checks the first witness inequality with uniform choice among present edges in 20,655 comparisons, including forced bits. It averages every orientation of four pairs at four biases and computes all 512 samples of the 3 by 3 grid, checking 87 covered sets and 150 covered-set and size combinations. The convexity diagnostic uses floating point at 66,300 arguments. These are finite checks only. No mixture optimisation or numerical claim of priority is inferred from them.

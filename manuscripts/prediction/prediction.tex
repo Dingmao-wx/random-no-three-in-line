@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Product mixtures under avoidance}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ov}{\operatorname{ov}}
+\hypersetup{pdftitle={Approximating random independent sets by mixtures of products}}
+\begin{document}
+\paperheading{Approximating random independent sets\\by mixtures of products}
+\begin{abstract}
+How much can a shared random label help independent decisions avoid
+a forbidden configuration? We bound the possible gain in total
+variation by the loads of a single selected witness of failure.
+The bound allows overlapping hyperedges of arbitrary sizes, also
+at fixed sample size. For a sparse random subset of a matching
+we compute the entire limiting error as a function of the logarithm
+of the number of labels per expected selected vertex. The same
+curve holds at fixed total size. On a square grid we expose all
+sampled points that lie in a sampled collinear triple. In the first
+pair transition we determine the optimal error in predicting the
+remaining points with a subexponential number of labels. Both
+coordinate and oblique lines contribute to the limit.
+\end{abstract}
+
+\section{What can a shared label buy?}
+Let $P_p$ include sites of a finite set $V$ independently with
+probabilities $0<p_i<1$. For a hypergraph $\mathcal H$ of
+nonempty subsets let $A$ be the event of containing no edge.
+Write $a=P_p(A)>0$. Our target is $T=P_p(\cdot\mid A)$.
+For a predictor choose one of at most $K$ labels and, given
+the label, include sites independently with arbitrary probabilities
+in $[0,1]$. Denote the least total variation error by $e_K$.
+Total variation is the supremum over events. Simply ignoring
+the constraint gives error $1-a$.
+
+There is a second experiment. Given a size $k$, take $P$ uniform
+on the $k$-sets, with $P(A)>0$, and target $P(\cdot\mid A)$.
+Each component of a predictor is now an arbitrary product law
+conditioned on size $k$, defined whenever that size has positive
+probability. Write $e_K^{[k]}$ for the infimum error. This permits
+unequal odds, compulsory sites and exclusions. Neither experiment
+allows arbitrary dependence between sites within a component,
+apart from the explicit size constraint.
+
+Our first bound uses a choice of one present edge whenever avoidance
+fails. Randomised choices are allowed. Let $W$ be the chosen edge,
+empty on $A$, and put
+\begin{equation}\label{load}
+ l_i=P_p(i\in W),\qquad
+ D=\sum_i l_i^2/p_i,\qquad
+ d_i=\sum_{e\ni i}\prod_{j\in e\setminus\{i\}}p_j .
+\end{equation}
+Thus $D\le\sum_i p_i d_i^2$. Minimising $D$ over choices is a
+convex program. No pairwise independence or bound on edge sizes
+is needed for the following finite estimate.
+
+\begin{theorem}[A witness bound]\label{main}
+For any $t>0$,
+\[
+  1-a-2\sqrt{Dt}-\sqrt{K/a}\,e^{-t/2}
+          \le e_K\le 1-a .
+\]
+In particular, if $a$ is bounded away from zero and
+$D(1+\log K)\to0$, then $e_K=1-a+o(1)$.
+
+For the fixed-size experiment set $p_i=k/|V|=p$ in \eqref{load}.
+Suppose $k\to\infty$, $p\le1-\epsilon$ for fixed $\epsilon>0$,
+$P(A)$ is bounded away from zero and $D(1+\log K)\to0$.
+Without a rank bound, $e_K^{[k]}=1-P(A)+o(1)=1-a+o(1)$.
+\end{theorem}
+
+For example consider a sequence of simple graphs on $N$ vertices
+of maximum degree at most a constant times their average degree
+$d$. If $p=o(1)$, $k=Np\to\infty$ and $Ndp^2/2\to\lambda>0$,
+then $D=O(1/k)$. The sum of probabilities for pairs of distinct
+incident edges is $O(Nd^2p^3)=o(1)$. Hence $a\to e^{-\lambda}$
+by the product lower bound and Janson's inequality \cite{Zhao}.
+For $\log K=o(k)$ the optimal error tends to
+$1-e^{-\lambda}$ in either experiment (use integral $k$ on
+the slice). The graph may have triangles and large degrees.
+
+\paragraph{An unbounded-rank example.}
+Take $m$ disjoint pairs and a common reservoir of $m$ additional
+vertices. Each edge consists of one pair and any $h$ reservoir
+sites. Set $p\sim m^{-1/2}$, $k=3mp$, $h\to\infty$ and
+$h=o(\sqrt k)$. The reservoir contains at least $h$ sites
+with probability tending to one, so $a\to e^{-1}$. The same
+limit holds at fixed integral size by applying the bounded-rank
+permutation comparison below to the pairs and Chebyshev to the
+reservoir count (the sampling covariances are nonpositive).
+Choose a completed pair and $h$ present reservoir sites uniformly
+on failure. By symmetry the two loads are $(1-a)/m$ per pair
+endpoint and $h(1-a)/m$ per reservoir site, giving
+$D=(1-a)^2(2+h^2)/(mp)$. Thus $\log K=o(k/h^2)$ gives no
+asymptotic improvement. In contrast the expected edge count is
+$mp^2\binom mh p^h\to\infty$ and the bound by $d_i$ diverges,
+already from the endpoints since
+$d_i=p\binom mh p^h\ge p(mp/h)^h$ there.
+
+The matching shows how the answer changes at positive rates.
+All logarithms are natural. Define the increasing function
+\[
+ J(t)=\tfrac12\big((1+t)\log(1+t)+(1-t)\log(1-t)\big),
+              \qquad 0\le t\le1 ,
+\]
+using $0\log0=0$. Write $t_R=J^{-1}(\min(R,\log2))$.
+
+\begin{theorem}[The matching curve]\label{match}
+On $m$ disjoint pairs with $p_i=p$, assume $mp^2\to\lambda\in(0,\infty)$.
+Put $k=2mp$ and suppose $(\log K)/k\to R\in[0,\infty]$.
+Then
+\begin{equation}\label{curve}
+       e_K\longrightarrow 1-\exp\{-\lambda(1-t_R^2)\}.
+\end{equation}
+The identical limit holds for $e_K^{[k]}$ when $k$ is integral.
+\end{theorem}
+
+Thus at rate zero the constraint costs its full probability of
+failure, and rate $\log 2$ suffices for vanishing error. A component
+can bias the choice on each pair. The nontrivial point in the
+converse is that concentrating the bias on some pairs, or varying
+their total masses, cannot improve the curve.
+
+\paragraph{Relation to sampling and isolation.}
+The use of a small random list of component laws is related to
+soft covering in channel synthesis \cite{Cuff}. Splitting the
+matching into left and right endpoints produces disjoint sets.
+G\"o\"os and Watson \cite{GW} study the communication cost of
+sampling disjoint sets and discuss earlier bounds at square-root
+sizes. Our components factor over individual sites, a stronger
+restriction than conditional independence of the two parties.
+Our slice fixes the total size only. Theorem~\ref{match} makes
+no claim for unrestricted communication protocols.
+
+The application in Section~\ref{grid} predicts isolates after
+observing every covered site. The conditional factorisation
+is shared with \cite{Cond}. The lattice estimates we use are
+from \cite{Boundary}, where other experiments include observing
+the independence number. Here the observed set itself determines
+the residual forbidden sets. The predictor may adapt all its
+components to that observation. The total variation lower bounds
+below hold against this full class.
+
+\section{Witnesses and changes of product law}
+For probability measures put $\ov(P,Q)=\sum_x\min(P(x),Q(x))
+=1-\TV(P,Q)$. Define $H(p,q)=\sum_i(\sqrt{p_i}-\sqrt{q_i})^2$.
+For a component $P_q$ the affinity satisfies
+\[
+ \sum_x\sqrt{P_p(x)P_q(x)}
+ =\prod_i\big(\sqrt{p_iq_i}+\sqrt{(1-p_i)(1-q_i)}\big)
+ \le e^{-H(p,q)/2}.
+\]
+The square-root overlap bound for $T$ costs an additional
+factor $a^{-1/2}$. In a mixture $\sum_j w_j P_{q_j}$, the
+part with $H(p,q_j)>t$ contributes at most
+$\sqrt{K/a}\,e^{-t/2}$ to overlap, by subadditivity of the
+square root and $\sum_j\sqrt{w_j}\le\sqrt K$.
+
+For the other components couple by common uniforms. If $A$ fails
+in the first sample but holds in the second, at least one vertex
+of $W$ is lost. Choose $W$ from the first sample with independent
+auxiliary randomness. Thus
+\begin{equation}\label{change}
+ P_q(A)-P_p(A)
+ \le\sum_i l_i(1-q_i/p_i)_+
+ \le2\sqrt{D H(p,q)} .
+\end{equation}
+The last step uses $(1-u)_+\le2(1-\sqrt u)_+$ and
+Cauchy--Schwarz. The remaining overlap is bounded by the mass
+on $A$. This proves the first part of Theorem~\ref{main},
+taking $t$ larger than $\log K$ by a sufficiently slowly
+diverging amount in the limit.
+
+\paragraph{Three elementary facts about a size constraint.}
+A product law conditioned on size $k$ can be represented with
+unconditioned mean $k$. Multiply all finite positive inclusion
+odds by the same scalar, keeping forced bits. The conditional
+law is unchanged, and the mean spans the open feasible interval.
+At either endpoint take the deterministic law.
+
+For a sum $S$ of independent bits of integral mean $k$,
+\begin{equation}\label{central}
+              \Pr(S=k)\ge c/(1+\sqrt k)
+\end{equation}
+with a universal $c>0$. Write $v=\operatorname{Var} S\le k$.
+For $v<1/2$ use Chebyshev. Otherwise the fourth centred
+moment is at most $v+3v^2\le5v^2$ by expansion. Interpolation
+gives $\E|S-k|\ge\sqrt{v/5}$, split equally across the two
+sides. The contribution from distances greater than $20\sqrt v$
+is at most $\sqrt v/20$. Thus on each side there is a mass at
+least $c'/\sqrt v$ at some integer within that distance. The
+mass function has interval support and is log-concave. Indeed
+convolution with a bit preserves these properties by expanding
+the adjacent log-concavity inequality, whose mixed coefficient
+is $a_j a_{j-1}-a_{j+1}a_{j-2}\ge0$ for the old masses.
+This proves \eqref{central}.
+
+Finally the conditional probability of a decreasing event decreases
+weakly with size. Induct on the number of sites. The conditional
+inclusion probability of the last bit increases weakly with size
+by log-concavity of the remaining count masses, including the
+support endpoints. Couple this bit monotonically at successive
+sizes. The two remaining sizes then agree or differ by one, so
+the induction gives nested sets.
+
+\paragraph{Proof on the slice.}
+Set $p=k/|V|$ and let $u(j)$ be the uniform size-$j$ probability
+of $A$. Write $S$ for the product count. We first prove
+$u(k)=a+o(1)$ without assuming bounded rank. Choose $b\to\infty$
+so slowly that $b^2D=o(1)$ and $\delta=b/\sqrt k=o(1)$.
+Under independent sampling at $(1-\delta)p$, write $S^-$ for
+the count. By \eqref{change} and monotonicity,
+\[
+       a\le \E u(S^-)\le a+2\sqrt{D k\delta^2}=a+o(1).
+\]
+By Chebyshev, uniformly at $j\ge k-b\sqrt k/2$,
+$u(j)\le \E u(S^-)/\Pr(S^-\le j)\le a+o(1)$.
+This covers $k$ and all but $o(1)$ of the original count law.
+On $S\ge k$ we have the further bound $u(S)\le u(k)$.
+Since $\Pr(S\ge k)$ is bounded below by the fourth moment
+argument above ($\operatorname{Var} S\ge\epsilon k$), averaging
+forces $u(k)\ge a-o(1)$. In particular $a$ is bounded below.
+On subsequences where $a\to1$ the conclusion is immediate.
+Else we may assume $1-a$ bounded below. Then
+$1-a\le\sum_i l_i\le\sqrt{kD}$, so $\log K=o(k)$.
+
+Calibrate each component to mean $k$. We claim the affinity
+between its size-$k$ restriction and the base size-$k$ law
+is at most $C_\epsilon e^{-H(p,q)/4}$.
+Indeed restricting the square-root sum multiplies the product
+affinity by
+\[
+ \frac{\Pr_r(S=k)}
+ {\sqrt{\Pr_p(S=k)\Pr_q(S=k)}},\quad
+ r_i=\frac{\sqrt{p q_i}}
+ {\sqrt{p q_i}+\sqrt{(1-p)(1-q_i)}}.
+\]
+For $H(p,q)\ge c_\epsilon k$ use \eqref{central} and absorb
+the $O(\sqrt k)$ factor. Below this threshold
+$\sum_i|q_i-p|\le 2\sqrt{kH(p,q)}$ by Cauchy--Schwarz.
+Thus $\sum_i q_i(1-q_i)\ge \epsilon k/2$ for small enough
+$c_\epsilon>0$. Since $r_i$ lies between $p$ and $q_i$,
+its count variance $v_r$ satisfies the same bound. Fourier
+inversion gives $\Pr_r(S=k)=O(v_r^{-1/2})$ by integrating
+the modulus bound $\exp(-2v_r\sin^2(t/2))$ over $[-\pi,\pi]$.
+This proves the claim.
+
+Take $t=3\log K+b^2$. The overlap from components above $t$
+is at most $C_\epsilon\sqrt{K/u(k)}e^{-t/4}=o(1)$.
+For the rest $H\le t=o(k)$. Reduce the odds by the factor
+$1-\delta$, obtaining $q^-$. The count mean decreases by at
+least $\delta\sum_i q_i(1-q_i)$ and variance stays at most $k$.
+Also $q_i^-\ge(1-\delta)q_i$, hence
+$H(p,q^-)\le2t+2\delta^2 k$. Monotonicity with size gives
+\[
+ P_q(A\mid S=k)
+ \le P_{q^-}(A)/P_{q^-}(S\le k)
+ \le a+2\sqrt{D(2t+2b^2)}+o(1)=a+o(1).
+\]
+This proves Theorem~\ref{main}.
+
+For later use, when rank is bounded by $r$, comparing the
+uniform and product avoidance probabilities needs no load
+assumption. In a uniform permutation, deleting from size $i$
+to $j<i$ hits a selected edge, when present, with probability
+at most $r(i-j)/i$. Apply this comparison between size $k$
+and the binomial count, at a cost at most $r/\sqrt k$.
+
+\section{The optimal bias on a matching}
+\subsection{The converse}
+The cases $R=0$ and $R\ge\log 2$ of the lower bound follow
+from Theorem~\ref{main} and nonnegativity, respectively.
+Assume $0<R<\log2$. First reduce the components to an entropy
+budget. In the product experiment discard those with
+$|\sum_i q_i-k|>k^{3/4}$. Their combined overlap with the
+target is $o(1)$, since the target count lies within $k^{3/4}/2$
+of $k$ with high probability and each discarded law puts
+$o(1)$ mass there by Chebyshev (variance at most its mean).
+In the slice experiment take the calibrated representation.
+
+Let $D_q$ be the relative entropy of the unconditioned $P_q$
+against $P_p$. Under $P_q$ the log likelihood has variance
+\[
+ \sum_i q_i(1-q_i)
+       \log^2\frac{q_i(1-p)}{p(1-q_i)}=O(k\log^2 m).
+\]
+The summands at forced bits are zero. For the term involving
+$\log q_i$ split at $m^{-2}$ and use the monotonicity of
+$x\log^2 x$ near zero. The factor
+$(1-q_i)\log^2(1-q_i)$ is bounded. Thus for any fixed
+$\epsilon>0$ the log likelihood is within $\epsilon k$ of
+$D_q$ with probability $1-O_\epsilon(\log^2 m/k)$.
+The exceptional probability remains $o(1)$ after conditioning
+on size by \eqref{central}. For all components with
+$D_q>(R+3\epsilon)k$, take the union of the events that their
+unconditioned likelihood exceeds $\exp((R+2\epsilon)k)$.
+Under $P_p$ this has mass at most $K\exp(-(R+2\epsilon)k)$.
+Under the target in either experiment it still has mass $o(1)$
+by \eqref{central} and the positive limiting avoidance probability.
+The combined overlap from these components therefore vanishes.
+
+For a remaining component let $x_j,y_j$ be its two probabilities
+on pair $j$ divided by $p$. Write $s_j=(x_j+y_j)/2$ and
+$t_j=|x_j-y_j|/(2s_j)$, taking zero when $s_j=0$.
+Use an overbar to average over pairs. Then
+\begin{equation}\label{budget}
+ \overline s=1+o(1),\qquad
+ \overline{s\log s+sJ(t)}\le R+3\epsilon+o(1).
+\end{equation}
+Indeed the second left side is $k^{-1}\sum_i q_i\log(q_i/p)$,
+and the remaining entropy terms are at least
+$\sum_i(p-q_i)=o(k)$ by $u\log(u/v)\ge u-v$.
+Also $\sum_i q_i^2=o(k)$ uniformly. On $q_i>\sqrt p$,
+$q_i\log(q_i/p)\ge q_i\log(1/p)/2$ and the sum of the negative
+parts elsewhere is at most $k/e$. The other squares cost
+$O(k\sqrt p)$. In particular the variance permits an
+odds reduction as in the proof on the slice.
+
+\begin{lemma}[Balancing the pair masses]\label{balance}
+For $0<t_0<1$ put $\gamma=2t_0/\operatorname{arctanh}t_0$.
+There is a real $d$ such that for all $s\ge0$, $0\le t\le1$,
+\[
+ s^2(1-t^2)+\gamma(s\log s+sJ(t))
+ \ge 1-t_0^2+\gamma J(t_0)+d(s-1).
+\]
+\end{lemma}
+\begin{proof}
+Minimise the left side over $t$ at fixed $s>0$.
+Since $J'(t)=\operatorname{arctanh}t$, the minimum is at
+zero for $2s\le\gamma$ and otherwise at the unique solution
+$g=t/\operatorname{arctanh}t=\gamma/(2s)$. This ratio
+decreases strictly from one to zero by integration of
+$1/(1-t^2)$. The resulting function of $s$ has continuous
+first derivative, including at the switch. On the first
+piece its second derivative is $2+\gamma/s$. On the second,
+implicit differentiation, or subtracting the squared mixed
+derivative divided by the second $t$ derivative, gives
+\[
+ 2(1-t^2)+2g-\frac{2t^2(1-t^2)}{g-(1-t^2)}
+      =2\frac{g^2-(1-t^2)}{g-(1-t^2)}>0 .
+\]
+Indeed $\operatorname{arctanh}t<t/\sqrt{1-t^2}$ by comparing
+derivatives. Take the tangent at $s=1$ and extend to zero
+by continuity.
+\end{proof}
+
+Apply the lemma with $t_0=t_R$ to \eqref{budget}. The sum of
+pair occurrence probabilities is at least
+\[
+       mp^2\overline{s^2(1-t^2)}
+        \ge mp^2(1-t_R^2-3\gamma\epsilon-o(1)).
+\]
+Independence of the pairs gives the exponential of minus this
+lower bound as an upper bound on the avoidance probability.
+For the slice apply the bound after reducing odds by the factor $1-k^{-1/4}$, which
+multiplies the lower bound on the sum by at least
+$(1-k^{-1/4})^2$, and divide by $1-o(1)$ as before. Letting
+$\epsilon\downarrow0$ gives the claimed converse.
+
+\subsection{Achievability with a common list}
+For $R>0$ fix $0<t<1$ with $J(t)<R$. Orient each pair by an
+independent fair sign. In one component take probabilities
+$p(1+t),p(1-t)$ on the favoured and other endpoints.
+In either experiment the component success probability $a_t$
+is independent of the signs and tends to
+$\exp(-\lambda(1-t^2))$. In the unconditioned product case
+this follows by multiplication. For the slice sandwich the
+size-$k$ probability by changing the odds by factors
+$1\pm k^{-1/4}$. The means move by order $k^{3/4}$, while
+the variances are $O(k)$ and each pair probability changes
+by a relative $o(1)$. Use monotonicity and Chebyshev on
+both sides.
+
+Let $Q_\omega$ be a component conditional on success and
+$\bar Q$ its average over orientations. On the slice this
+average is exactly the target by symmetry. In the other
+experiment the pair occupations under $\bar Q$ are independent
+bits with probability
+\[
+ \frac{2p-2p^2(1-t^2)}{1-p^2(1-t^2)}
+                  =\frac{2p}{1+p}+O(p^2).
+\]
+Given occupation the position is fair, as in the target.
+The one-pair chi-squared divergence is $O(p^3)$, so the
+product divergence is at most $(1+O(p^3))^m-1=o(1)$ by
+multiplying second moments of likelihoods. Thus
+$\TV(\bar Q,T)=o(1)$.
+
+Given the occupied pairs under $Q_\omega$, endpoints are chosen
+independently with bias $t'=t/(1-p(1-t^2))$, meaning favoured
+probability $(1+t')/2$. The occupied-pair law does not depend on
+$\omega$, and the number occupied divided by $k$ tends to one
+in probability. Hence the log density of $Q_\omega$ against
+$\bar Q$ divided by $k$ tends to $J(t)$ in probability under
+$Q_\omega$, uniformly over signs. Indeed its terms are
+$\log(1\pm t')$ with mean $J(t')$ and bounded variance.
+
+Take $K$ independently chosen orientations and average their
+success laws. In each density against $\bar Q$ discard the part
+above $B=\exp(k(J(t)+\epsilon))$ with $J(t)+\epsilon<R$.
+The expected discarded mass is $o(1)$. At each point the
+truncated density has second moment at most $B$ times its mean,
+which is at most one. The expected integrated absolute fluctuation
+of the average about its truncated mean is at most $\sqrt{B/K}$.
+Restoring the tails proves that some list has success law
+$o(1)$ from $T$. Using the same list before conditioning costs
+at most $1-a_t+o(1)$. Let $t$ increase to $t_R$. For $R=0$
+the baseline suffices. This proves Theorem~\ref{match}.
+
+\section{Predicting isolates after seeing all covered sites}\label{grid}
+For a vertex sample $S$ let $C=C(S)$ be the set of sites in
+at least one edge contained in $S$. These are the covered sites.
+Write $I=S\setminus C$ and
+\[
+ V(D)=\{x\notin D:\text{ no edge contained in }D\cup\{x\}
+                                      \text{ contains }x\}.
+\]
+On observing $C$ retain the distinct residual sets $e\setminus C$
+of size at least two contained in $V(C)$. The conditional law of
+the isolates $I$ is independent sampling on $V(C)$ at the original
+probabilities conditioned on avoiding the residual sets. At fixed
+sample size $m$ it is uniform sampling there at size $k=m-|C|$
+under the same condition. Indeed the old covered vertices stay
+covered and no new edge is permitted. This is the covered-part
+identity of \cite[Section 2]{Cond}.
+
+The predictor can choose all its component weights and site
+probabilities after seeing $C$. Components use sites in $V(C)$
+and at fixed size are conditioned on size $k$. Let $E_K(C)$ be
+the infimum conditional error using $K$ components. Its expectation
+is the least joint error with the correct covered-part marginal,
+interpreting least as an infimum. The base proposal uses the
+actual sampling law on $V(C)$ before residual avoidance, retaining
+the size constraint when applicable.
+
+\begin{corollary}[Random residual graphs]\label{residual}
+Let $p$ be the common proposal probability in independent sampling,
+or $k/|V(C)|$ at fixed size. Suppose in probability $p=o(1)$,
+$s=p|V(C)|\to\infty$ and the residual pairs form a graph $G$ with
+\[
+ p^2|G|\to\theta<\infty,\quad
+ (1+\log K)p^3\sum_x\deg_G(x)^2\to0.
+\]
+If the sum of $p^{|e|}$ over the remaining residual sets tends
+to zero in probability, then $E_K(C)\to1-e^{-\theta}$ in
+probability and in mean. The base proposal attains this limit.
+\end{corollary}
+\begin{proof}
+Pass to almost sure subsequences. The product and Janson
+bounds give pair avoidance probability tending to $e^{-\theta}$,
+since the overlapping pair sum is at most $p^3\sum_x\deg_G(x)^2$.
+The same holds at fixed size by the permutation comparison.
+The further exclusions cost $o(1)$ even after conditioning on
+pair avoidance, by the union bound and the fact that a prescribed
+$j$-set is present with probability at most $p^j$ in either base
+law. Apply Theorem~\ref{main} to the pair graph and use
+boundedness for convergence in mean.
+\end{proof}
+
+\subsection{The covered square grid}
+Take all collinear triples in the $n$ by $n$ square grid.
+Sample independently at $p=c/n$ or uniformly at size $\lfloor cn\rfloor$.
+Hereafter $p$ always denotes $c/n$. Set
+$A_0=6/\pi^2$, $c_0=\pi/\sqrt{12}$, $F=\log n\log\log n$.
+Let $\pi_x$ be the independent probability that $x$ is an
+isolate and $\mu=\sum_x\pi_x$. Use the tangential density
+$f(y)=H_{c_0}(y)/\int_0^1 H_{c_0}(z)\,dz$ of
+\cite[Section 2]{Boundary}, with edge position in $[0,1]$.
+Put
+\begin{equation}\label{constant}
+ \Gamma=\frac{c_0 e^{c_0}}{32(1+c_0)^2}
+           +\frac{A_0c_0}8\int_0^1 f(y)^2\,dy .
+\end{equation}
+\begin{theorem}[The covered grid]\label{gridmain}
+Suppose $c\to c_0$, $\mu^2 F/n\to b\in(0,\infty)$ and
+$\log K=o(\mu)$. In either model
+\[
+               E_K(C)\longrightarrow 1-e^{-b\Gamma}
+\]
+in probability and in mean, also for the error of the base proposal.
+\end{theorem}
+The first transition in \cite{Boundary} compares the unconditional
+pattern to a fixed product of Poisson laws, also allowing the
+independence number to be observed. There axis pairs determine
+the limiting distance. Here the observer sees every covered site
+and the second term in \eqref{constant} comes from oblique lines.
+
+\paragraph{Grid inputs.}
+Let $m_{xy}$ be the number of sites on the joining line minus one,
+with $m_{xx}=0$. Write $w_x=\pi_x/p$, $\nu_x=\pi_x/\mu$.
+We specify the dependence on the earlier project draft
+\cite{Boundary}. Its Theorem 1.1 and single-site estimates give
+\[
+ |I|/\mu\to1\text{ in probability},\quad
+ \max_x w_x\le n^{-1/2+o(1)},\quad
+ \min_x w_x\ge n^{-O(1)},\quad \mu=n^{1/2+o(1)}.
+\]
+The lower bound also follows by multiplying line probabilities
+using $\sum_y m_{xy}=O(n^2\log n)$. This last bound follows by
+counting $O(j)$ primitive directions of maximum coordinate $j$,
+with $O(n/j)$ sites per line.
+
+For continuous $\phi$ with $\phi(r)=\beta r+O(r^2)$ near zero,
+the weighted lattice estimate in the section on boundary pair
+and triple sums of \cite{Boundary} gives
+\begin{align}
+ \frac nF\sum_{x,y}\nu_x\nu_y\phi(m_{xy}/n)
+   &\to\frac{\phi(1)}{16}+\frac{A_0\beta}4\int_0^1 f(y)^2\,dy,
+                                                     \label{field}\\
+ \sum_x\nu_x\bigg(\sum_y\nu_y m_{xy}\bigg)^2&=O(F^2),
+ \quad \sum_{\{x,y,z\}\ {\rm collinear}}\nu_x\nu_y\nu_z=O(F^2/n^2).
+                                                     \label{sums}
+\end{align}
+Indeed the boundary profile in each chart is
+$h(t,y)=(\alpha/4)e^{-\alpha t}f(y)$ with $\alpha=A_0 c_0^2=1/2$.
+The exceptional mass and maximum field bounds are the stripe
+and tail estimates there, valid also at $c_0$. For
+\eqref{field} use the proof of the weighted estimate. It gives
+local convergence after truncation of the scaled field to
+$\phi(1)(\alpha/4)e^{-\alpha t}+A_0\beta f(y)/4$ on removing
+the truncation, with discarded terms vanishing in weighted
+square mean and hence in mean. Integrating against the four
+charts gives \eqref{field}, since
+$4\int_0^\infty(\alpha e^{-\alpha t}/4)^2dt=1/16$.
+Use the linear pair kernel and constant triple kernel for
+\eqref{sums}.
+
+
+\subsection{Restoring availability after deletion}
+For disjoint sets $X,Z$ of bounded size let $w_X=\prod_{x\in X}w_x$.
+All errors below are uniform over the sites, with constants
+depending on these size bounds.
+\begin{lemma}\label{restore}
+In either model,
+\begin{align*}
+ \Pr(X\subseteq V(S),\,Z\subseteq S)&=O(p^{|Z|}w_X),\\
+ \left|\Pr(X\subseteq V(C),\,Z\subseteq C)
+      -\Pr(X\subseteq V(S),\,Z\subseteq S)\right|
+ &\le p^{|Z|}w_X n^{-1/2+o(1)} .
+\end{align*}
+\end{lemma}
+\begin{proof}
+A pencil at a centre tests that every line through it has at
+most one sampled site other than the centre. For boundedly many
+distinct centres discard all joining lines, a bounded number
+of additional lines and a bounded number of prescribed sites.
+Requiring the remaining pencils costs at most a constant times
+the product of the $w$'s of the centres. We give details since
+we also use the relative comparison below.
+
+A block of length $j\le n$ has success probability
+$g(j)=(1-p)^j+jp(1-p)^{j-1}$ bounded below. Deleting a site
+costs $O(jp^2)$ in log probability. Dropping finitely many
+whole blocks thus costs $O(1)$ per centre. On the remaining
+blocks the joint probability differs from the product by a
+factor $1+o(1)$. Indeed impose blocks successively as in the
+pencil comparison of \cite{Boundary}. Each earlier block meets
+a new one in at most one site. Given the exterior of the new
+block under earlier successes, some sites are forced empty and
+the others are independent. At a site $z$ of a new block through
+$x$, an earlier pencil through $y$ forces a deletion only if
+an exterior partner is present. By Harris's inequality this
+costs at most $p m_{yz}$ conditionally on earlier successes.
+The relative gain per deletion is $O(p^2m_{xz})$. The total
+over $z$ off the joining line is $n^{-1+o(1)}$ as an upper
+bound by the transverse determinant estimate in the second
+window section of \cite{Boundary}. That estimate also gives
+$p^2\sum_{z\in L}m_{xz}\le n^{-1+o(1)}$ for any transverse
+line $L$ not through $x$.
+
+After prescribing boundedly many occupied and vacant sites
+the same bounds hold on omitting those sites from the tests,
+with an outside factor $(1+o(1))p^j$ for $j$ occupied sites.
+For uniform sampling, after the prescriptions, sandwich
+decreasing events on the remaining sites between independent
+models at $p(1\pm n^{-1/4})$ with exponentially small additive
+errors by binomial concentration. The product estimates change
+by a factor $1+o(1)$ since differentiation bounds the change
+in the log product by $O(n^{-1/4}\log n)$. The additive errors
+are negligible against any fixed inverse power. This proves
+the first bound.
+
+If $Z$ contains an isolate while $X\subseteq V(S)$, add that
+isolate as a pencil centre for an upper bound
+$O(p^{|Z|}w_X\max w_x)$. For the other direction suppose
+$X\subseteq V(C)$ and $Z\subseteq C$. In $S\setminus X$ mark
+every isolate of $S$ on a line through some $x\in X$ having
+another sampled site outside $X$. Removing all marks leaves
+the pencils at $X$ legal on the remaining sites outside $X$,
+since a violating pair would have included an isolate.
+Any sampled member of $X$ is itself an isolate. If there are
+no marks and no sampled members of $X$, there is no discrepancy.
+
+Specify $t$ distinct marks with one partner each, for fixed $t$.
+Identify repeated partners and allow partners to be marks or
+in $Z$. For each pattern the sum of the factors $p$ for
+distinct prescribed occupied sites outside $Z$ and $X$ is
+$O_t((1+\log n)^t)$. Indeed form the graph of marked pairs.
+For a component meeting $Z$ grow a spanning tree from a fixed
+vertex. Each new unfixed site costs $O(np)=O(1)$ since the
+centre of its line is prescribed. A component avoiding $Z$
+starts with a pair costing $O(p^2 n^2\log n)$ by the line
+sum at its centre. Ignore all further constraints.
+
+For exactly $t$ marks impose their pencils and those at $X$
+after omitting the prescribed sites. The preceding bounds give
+$p^{|Z|}w_X n^{-t/2+o(1)}$, with an extra $O(p)$ if some
+member of $X$ is present. For at least $t_0$ marks specify
+just $t_0$ and drop the pencils at $X$. This costs at most
+$p^{|Z|}n^{-t_0/2+o(1)}$, sufficient on choosing the fixed
+$t_0$ large compared with the exponent in the lower bound
+on $w_X$.
+\end{proof}
+
+\subsection{The residual pair count}
+For $D=C,S$ put $U_D=|V(D)|$. Join two sites in $V(D)$ if the
+line through them has a site of $D$, necessarily unique.
+Call the graph $G_D$. First,
+\begin{equation}\label{available}
+                       pU_C/\mu\to1
+                 \quad\text{in probability}.
+\end{equation}
+For $S$ a single vacancy with its pencil costs
+$(1+o(1))w_x$. For two vacancies the joint cost is
+$(1+o(1))w_x w_y/g(m_{xy})$ by retaining their common
+block just once and omitting the two vacancies. Here
+$g(m_{xy}-1)/g(m_{xy})=1+O(1/n)$. The same comparison holds
+for $C$ by Lemma~\ref{restore}. Since
+$1/g(m_{xy})=1+O(p m_{xy})$, the weighted error is $o(1)$
+by \eqref{field}, and diagonal terms cost $O(p\mu)$ after
+scaling by $p^2$. This proves \eqref{available} by second moments.
+
+Let $r_{xy}=p m_{xy}$ and $\Phi(r)=r e^r/(1+r)^2$.
+For an edge of $G_S$ choose the occupied site on the line in
+$m_{xy}-1$ ways, clearing the others there. The transverse
+blocks at either centre do not contain that site. The
+pencil calculation and Lemma~\ref{restore} give
+\[
+ \Pr(xy\in G_C)=w_x w_y\left[
+ (1+o(1))\frac{(m_{xy}-1)p(1-p)^{m_{xy}-2}}{g(m_{xy})^2}
+                         +O(r_{xy}n^{-1/2+o(1)})\right].
+\]
+The fraction is $\Phi(r_{xy})+O(p)$ uniformly, taking zero
+for two-site lines. The $O(p)$ costs $O(p\mu^2)=o(1)$.
+Apply \eqref{field} with $\phi(r)=\Phi(c_0r)$, replacing
+$c$ by $c_0$ at cost $O(|c-c_0|r)$ in that kernel. We obtain
+\begin{equation}\label{avg}
+ p^2\E |G_C|=\tfrac12\sum_{x\ne y}\pi_x\pi_y\Phi(r_{xy})+o(1)
+                  \longrightarrow b\Gamma .
+\end{equation}
+
+We next show
+\begin{equation}\label{wedge}
+           p^3\E\sum_x\deg_{G_C}(x)^2=O(1/\mu).
+\end{equation}
+The diagonal costs $O(p)$ by \eqref{avg}. For a wedge
+$xy,xz$ with noncollinear sites the two required occupied
+sites are distinct. Sum Lemma~\ref{restore} over both choices
+to bound the scaled contribution by
+$O(\sum_{x,y,z}\pi_x\pi_y\pi_z r_{xy}r_{xz})$.
+For collinear sites just require the three availabilities.
+Both bounds are $O(\mu^3 F^2/n^2)=O(1/\mu)$ by \eqref{sums}.
+The same three-availability bound gives expected total
+$p^3$-weight of residual triples $O(1/\mu)$.
+
+\paragraph{Disjoint edges.}
+We verify $p^2|G_C|\to b\Gamma$ in probability. In the second
+moment the overlapping terms vanish by \eqref{wedge}.
+For four distinct endpoints $x,y,z,t$, the two joining
+lines may use a common occupied site $v$. By Lemma~\ref{restore}
+its total contribution including $p^4$ is at most a constant times
+\[
+ \sum_v p\left(\sum_{x,y:\,x,y,v\ {\rm distinct\ collinear}}
+                       \pi_x\pi_y\right)^2
+       \le O(n^2p)(O(n^2\log n)\max_x\pi_x^2)^2=o(1).
+\]
+Here $\max\pi_x\le n^{-3/2+o(1)}$.
+
+With distinct occupied sites use the majorant
+$O(B_{xy} B_{zt})$ after scaling, where
+$B_{xy}=\pi_x\pi_y r_{xy}$. Its total mass is bounded by
+\eqref{field} and each endpoint marginal of $B$ is at most
+$n^{-2+o(1)}$ by the line sum. Thus configurations with three
+collinear endpoints have negligible mass by summing the
+marginal along the line of a pair. Also any extra factor
+$r_{xz}$ across the two pairs makes the sum negligible by
+the same marginal and line sum estimates.
+
+For the remaining configurations prescribe the two distinct
+occupied sites and clear the rest of the two joining lines.
+Use Lemma~\ref{restore} to pass to $S$ at total cost $o(1)$.
+For an upper bound omit the prescribed sites from all
+additional tests. The two cleared lines intersect at most
+once, costing a factor $1+O(p)$ in the clearing probability.
+Clearing either line costs $1+o(1)$ on the transverse pencils
+of the other pair as proved in Lemma~\ref{restore}.
+Drop the four cross joining lines, with relative cost at most
+$1+O(\sum_{\rm cross} r_{ij})$ by the bounds on $g$.
+The remaining pencil comparison thus gives the product of
+the two single-edge main terms as an upper bound up to
+relative error $o(1)+O(\sum_{\rm cross} r_{ij})$. The same
+argument on the slice uses the decreasing event comprising
+the clearances and remaining tests after prescribing the
+occupied sites. Summing, the second moment is at most
+$(b\Gamma)^2+o(1)$ by \eqref{avg}. This proves concentration.
+
+In the fixed-size case the actual proposal rate is
+$|I|/U_C=(1+o_{\Pr}(1))p$ by \eqref{available} and the
+isolate count input. In either case $s\sim\mu$ in probability.
+Now \eqref{avg}, concentration, \eqref{wedge} and the triple
+bound verify Corollary~\ref{residual} by Markov's inequality.
+This completes the proof of Theorem~\ref{gridmain}.
+
+
+\section{Scope and checks}
+The matching result optimises over all component probabilities
+but only for a matching in the specified sparse regime.
+For the grid the positive-rate curve is open here. The general
+witness bound controls loss of avoidance under a change of law.
+It does not estimate the initial avoidance probability.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check\_prediction.py} checks finite
+identities with rational probabilities and compares the two
+sampling schemes on small instances. No external dataset is needed.
+The grid result depends on the estimates specified in
+Section~\ref{grid}. The proofs in Sections 1--3 do not use the
+other project manuscripts.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026, available through OpenAI)
+assisted with mathematical exploration, proof development,
+literature searches, drafting, typesetting and verification code.
+Inputs included the cited project drafts and literature.
+This research draft awaits independent mathematical review and
+human author confirmation of attribution and permissions.
+
+\begin{thebibliography}{9}
+\bibitem{Cuff} P. Cuff,
+\href{https://arxiv.org/abs/1208.4415}{Distributed channel synthesis},
+arXiv:1208.4415.
+\bibitem{GW} M. G\"o\"os and T. Watson,
+\href{https://cs.memphis.edu/~twwtson1/papers/sds.pdf}{A lower bound
+for sampling disjoint sets}, author manuscript, 2020.
+\bibitem{Zhao} Y. Zhao,
+\href{https://yufeizhao.com/pm/8.pdf}{Janson inequalities},
+\emph{Probabilistic Methods in Combinatorics}, Chapter 8.
+\bibitem{Cond} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/conditioning-v2/conditioning-v2.pdf}{Conditioning a random subset on its number of isolated points},
+associated research draft, revision 2.
+\bibitem{Boundary} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem},
+associated research draft.
+\end{thebibliography}
+\end{document}

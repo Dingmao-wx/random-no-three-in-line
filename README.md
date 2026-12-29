@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Predicting random independent sets.** [A witness bound](reports/prediction.md) controls what a shared label can buy in approximating a product law conditioned to avoid a hypergraph. It applies at unbounded rank, also at fixed size. The [matching curve](manuscripts/prediction/prediction.pdf#page=2) gives the optimal error at every limiting logarithmic label rate. [The grid application](manuscripts/prediction/prediction.pdf#page=7) allows the predictor to see every sampled point belonging to a sampled triple.
+
 **Finite differences on uniform slices.** [A general bound for hypergraphs](manuscripts/slices/slices.pdf) controls differences of the entire labelled isolation law by one earlier count moment. It yields a binomial inversion formula to each fixed order. In a connected 3-uniform example, the count loses part of the leading distance between sampling schemes. The [Lean proofs](reports/slices.md#lean-verification) cover the first two finite theorems and the [grid specialization](lean/SliceGrid.lean). See the [formal statements](reports/slice-law-statements.txt) and [application guide](reports/slices.md).
 
 **Growing orders and site weights.** [Theorems 9.1 and 10.1](reports/slices.md#growing-orders-and-a-complex-window) give factorial bounds for differences and exponentially accurate inversion from the binomial mixture. In the square grid an [exponential moment](manuscripts/slices/slices.pdf#page=16) yields inversion error $\exp(-\Omega(n/\log^2 n))$. [Theorem 11.3](manuscripts/slices/slices.pdf#page=18) gives a zero-free polydisk for the isolate generating function with separate complex weights at all sites.
@@ -78,6 +80,7 @@ Research drafts for independent review. The collection studies random samples of
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
+| [Approximating random independent sets by mixtures of products](manuscripts/prediction/prediction.pdf) | 10 | [Source](manuscripts/prediction/) |
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 79 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
