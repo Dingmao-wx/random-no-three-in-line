@@ -840,3 +840,6 @@ name = "EdgeMetric"
 
 [[lean_lib]]
 name = "SliceTrade"
+
+[[lean_lib]]
+name = "SliceRare"

@@ -1,0 +1,26 @@
+SliceLaw.Rare.merge_ratio {p a b c d : ℝ} (h : 0 < SliceLaw.Rare.separate p a b c d) :
+  SliceLaw.Rare.shared p a b c d / SliceLaw.Rare.separate p a b c d =
+    1 + p * (1 - p) * d / SliceLaw.Rare.separate p a b c d
+SliceLaw.Rare.merge_upper {p a b c d x y : ℝ} (hp : 0 ≤ p) (hu : p < 1) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+  (h : a + b + c + d = 1) (hd : d ≤ p ^ 2 * x * y) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+  SliceLaw.Rare.shared p a b c d / SliceLaw.Rare.separate p a b c d ≤ 1 + p ^ 3 * x * y / (1 - p)
+SliceLaw.Rare.squeeze.{u_1} {ι : Type u_1} (S : Finset ι) (w f : ι → ℝ) (u : ℝ) (hw : ∀ i ∈ S, 0 ≤ w i)
+  (hs : 0 < ∑ i ∈ S, w i) :
+  ((∀ i ∈ S, f i ≤ u) → (∑ i ∈ S, w i * f i) / ∑ i ∈ S, w i ≤ u) ∧
+    ((∀ i ∈ S, u ≤ f i) → u ≤ (∑ i ∈ S, w i * f i) / ∑ i ∈ S, w i)
+SliceLaw.Rare.correction {c A t m₂ : ℝ} (h : A * c ^ 2 = 1) (hc : 0 < c) :
+  Real.exp (c ^ 3 * t ^ 2 * m₂ / 2) * Real.exp (-2 * t ^ 2 / c) = Real.exp (c ^ 3 * t ^ 2 * (m₂ - (2 * A) ^ 2) / 2)
+SliceLaw.Rare.partial_sum (k j : ℕ) : SliceLaw.Rare.truncation (k + 1) j = (-1) ^ j * ↑(k.choose j)
+SliceLaw.Rare.bonferroni (k j : ℕ) : |SliceLaw.Rare.truncation k j - if k = 0 then 1 else 0| ≤ ↑(k.choose (j + 1))
+SliceLaw.Rare.extract_bound.{u_1} {ι : Type u_1} (S : Finset ι) (w : ι → ℝ) (k : ι → ℕ) (j : ℕ)
+  (hw : ∀ i ∈ S, 0 ≤ w i) :
+  |∑ i ∈ S, w i * SliceLaw.Rare.truncation (k i) j - ∑ i ∈ S, if k i = 0 then w i else 0| ≤
+    ∑ i ∈ S, w i * ↑((k i).choose (j + 1))
+SliceLaw.Rare.tilted_slice {p r : ℝ} (hp : 0 ≤ p) (hp' : p < 1) (hr : 0 < r) (a b : ℕ) :
+  let z := 1 - p + p * r;
+  (p * r / z) ^ a * (1 - p * r / z) ^ b = p ^ a * (1 - p) ^ b * r ^ a / z ^ (a + b)
+SliceLaw.Rare.unblocked_lower.{u_1} {ι : Type u_1} (S : Finset ι) (cost mass : ι → ℝ) (p hit : ℝ)
+  (hi : ∀ i ∈ S, p ^ 2 * (1 - p * cost i) ≤ mass i) (hd : ∑ i ∈ S, mass i ≤ hit) :
+  p ^ 2 * (↑S.card - p * ∑ i ∈ S, cost i) ≤ hit
+SliceLaw.Rare.absolute_error.{u_1} {ι : Type u_1} (S : Finset ι) (w D : ι → ℝ) (t a b : ℝ)
+  (hm : ∑ i ∈ S, w i * (D i - t) ≤ a) (hn : ∑ i ∈ S, w i * max (t - D i) 0 ≤ b) : ∑ i ∈ S, w i * |D i - t| ≤ a + 2 * b

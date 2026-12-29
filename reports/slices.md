@@ -81,6 +81,19 @@ The common spatial function $g$ in Section 12 integrates the chord parameter len
 
 Run `python -B manuscripts/slices/check_rare.py` to reproduce the merge, monotonicity, tilt and exact-count checks. These are finite consistency tests.
 
+### Lean coverage of Section 12
+
+[SliceRare.lean](../lean/SliceRare.lean) · [10 statements](slice-rare-statements.txt) · [Axiom audit](slice-rare-axioms.txt)
+
+The module proves the single-merge ratio (12.9), its upper bound given a joint-hit bound, and summation of lower estimates. It verifies the likelihood identity for shifted odds, the one-sided averaging inequalities for a monotone statistic, the variance correction algebra and the error when truncating inclusion-exclusion. The lower estimates on the graph, geometric and analytic limits, transfer of factorial measures and the full theorem still require mathematical review.
+
+~~~sh
+cd lean
+lake build SliceRare
+lake env lean --trust=0 CheckSliceRare.lean
+lake env lean --trust=0 PrintSliceRare.lean
+~~~
+
 ## Points for independent review
 
 - Check that the tree for a given root is fixed before choosing the small deletion set. Include all edges of that tree. One successful path would not suffice.
