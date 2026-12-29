@@ -1,0 +1,365 @@
+\section{Separating the two sampling laws}\label{sec:ensemble}
+
+The expansions in Sections 3 and 4 agree at every fixed power of
+$1/W$. We now determine the first term at which the two experiments
+differ. The number of isolates alone captures the leading distance.
+After conditioning on this number, the locations separate the laws
+at a smaller scale, with a further cancellation near an integer mean.
+
+Write $\mathsf B_c$ and $P_j$ in this section for the laws of the spread
+process in independent sampling at rate $c/n$ and uniform sampling
+of $j$ sites, respectively. Put $m=\lfloor cn\rfloor$, $\theta=cn-m$,
+$\Pi_c=\PP(\rho_n(c))$ with the exact Bernoulli intensity of
+Section 4, and $M_n=\rho_n(c)(1)$. Derivatives in $c$ keep $n$
+and the cells fixed. All estimates below are uniform on bounded
+$v$-intervals in \eqref{window}.
+
+\begin{theorem}[Effect of fixing the sample size]\label{en:main}
+For every fixed $b>0$, in total absolute mass,
+\begin{equation}\label{en:jet}
+ \mathsf B_c-P_m=\frac1n\left(\theta\Pi'_c+\frac c2\Pi''_c\right)
+                   +o_1(n^{-1}L^{-b}).
+\end{equation}
+Writing $J(\omega)=\omega(1)$ for the point count, we have
+\begin{equation}\label{en:score}
+ \frac{n}{L^2}(\mathsf B_c-P_m)(d\omega)
+   =\frac{2}{c_*}\left((J(\omega)-M)^2-M\right)
+                      \PP(\nu)(d\omega)+o_1(1).
+\end{equation}
+In particular for $Z\sim\operatorname{Poisson}(M)$ the total
+variation distance is
+\begin{equation}\label{en:tv}
+ \TV(\mathsf B_c,P_m)=\frac{L^2}{c_* n}
+        \left(\E\left|(Z-M)^2-M\right|+o(1)\right).
+\end{equation}
+The same formula holds for the distance between the count laws.
+\end{theorem}
+
+The derivative mechanism is related to the classical use of
+derivatives in analytic depoissonization \cite{JS}. Our random
+sample size is binomial. We use real finite differences of
+probability measures, including an estimate on the whole
+configuration. The longer square-grid manuscript
+\cite[Lemma 10.3]{B} bounds the relative error for one or two
+specified anchors by $O(L^2/n)$ using a second difference. We
+give the higher difference bound and the coefficient here.
+
+\subsection{A change in the number of sampled sites}
+
+Write $\Delta P_j=P_{j+1}-P_j$. We will use the following bound
+through order three.
+
+\begin{lemma}\label{en:change}
+For every fixed positive integer $q$,
+\[
+                   \|\Delta^q P_j\|_1=O_q((L/n)^q)
+\]
+whenever $A(j/n)^2L-L+W$ stays bounded.
+\end{lemma}
+\begin{proof}
+Take a uniform $j$-set $S$ and $q$ distinct new sites, uniformly
+ordered from its complement. For each subset of the new sites
+consider the isolates after adding just that subset to $S$.
+Use the same spreading mark for each site throughout the cube.
+In the alternating sum defining the mixed difference the terms
+cancel in pairs if some coordinate never changes the isolated
+set. The expected signed measure is $\Delta^q P_j$ and each
+realization has norm at most $2^q$. We bound the probability
+that every coordinate matters somewhere.
+
+Call a new site an anchor if it is isolated at some corner where
+it is present. Such a site is isolated when added alone. For
+each remaining new site choose a corner at which its addition
+destroys an isolate at another site. This victim is either a new
+anchor or an old site isolated in $S$. Mark the latter victims
+as old anchors, with repetitions removed. Let $D$ be the set
+of new anchors, $O$ the old anchors and $H=D\cup O$.
+Here $|H|\le q$. Each of the other $q-|D|$ sites lies in
+a triple with a member of $H$ and a third site in $S$ or
+among the new sites. We can sum over the bounded number of
+choices of roles and orders of the anchors.
+
+Put $N=n^2$ and use $p=j/N$ in the one-site weights $w_x$.
+For specified distinct anchor positions, condition on $O\subset S$
+and on all the prescribed new sites being outside $S$.
+We need an upper bound on the probability of the necessary
+anchor conditions under this uniform law for the remaining
+base sites. We may also require any $l\le q$ further specified
+distinct base sites, disjoint from the anchors and new sites.
+The bound is
+\begin{equation}\label{en:anchor}
+                        C_q p^l\prod_{x\in H}w_x .
+\end{equation}
+Indeed first include those $l$ sites at cost $O_q(p^l)$ and
+ignore their bits in the remaining tests. At each anchor keep
+only lines containing no other anchor. On their punctured
+blocks the remaining base occupancy must be at most one.
+This holds even if some anchors are collinear, since each new
+anchor was tested alone. Dropping the joining lines costs a
+bounded factor in the product, since each omitted one-site
+factor is bounded away from zero. Removing the other specified
+positions from the blocks also costs a bounded factor.
+For Bernoulli bits on the remaining sites, the successive-block
+upper bound in the proof of \eqref{pencils} applies. The retained
+blocks meet pairwise in at most one site, and the logarithmic
+interaction is $O_q(1)$ by the same sum of cubes estimate.
+To pass to a uniform base size, use the decreasing event with
+rate $p-L/n^{3/2}$ and the ordering comparison of Section 3.
+This changes the product by a bounded factor, and the error
+$\exp(-\Omega(L^2))$ is negligible since $w_x\ge n^{-O(1)}$.
+This proves \eqref{en:anchor} uniformly in the excluded sites.
+
+We detail the summation over the remaining new positions.
+For fixed $H$ form a graph on nonanchors, joining two sites
+when they lie on a line through an anchor. Its maximum degree
+is $O_q(n)$ and its number of edges is $O_q(NL)$ by the row
+bound in Section 4. A site on a line through two anchors
+has at most $O_q(n)$ choices in all. The remaining new sites
+can therefore be covered by witnesses of three kinds.
+\begin{itemize}
+\item a position on a line through two anchors,
+\item adjacency to a base site outside $O$,
+\item an edge between two remaining new sites.
+\end{itemize}
+Choose one witness per site. In the graph of chosen edges
+between new sites retain a spanning tree in each nonsingleton
+component and drop its other requirements. A component of
+size $s\ge2$ has $O_q(NL\,n^{s-2})$ choices, by first choosing
+one edge. Singletons of the first kind cost $O_q(n)$ each.
+Group the other singletons according to equality of their base
+witnesses. A group of size $s\ge1$ with one common base witness
+costs $O_q(pNL\,n^{s-1})$ including the factor $p$ from
+\eqref{en:anchor}. This grouping is needed since a repeated
+witness is paid for only once. There are boundedly many such
+graphs and partitions. Dividing by $N^s$ in each group gives
+$O_q((L/n)^s)$ in all cases.
+
+For clarity, the probability of including $O$ and specifying
+all $q$ new positions is at most $C_q p^{|O|}N^{-q}$ before
+the conditional test. The preceding count uses $N^{-1}$ per
+nonanchor position. Summing the anchor weights with their
+remaining factors now costs at most
+\[
+ C_q\left(\sum_x p w_x\right)^{|O|}
+     \left(N^{-1}\sum_x w_x\right)^{|D|}=O_q(n^{-|D|})
+\]
+by Theorem~\ref{mean}. This proves the lemma.
+\end{proof}
+
+\subsection{Recovering derivatives from a coarse approximation}
+
+The proof of Lemma~\ref{transfer} actually gives
+\begin{equation}\label{en:coarse}
+ \|P_j-\Pi_{j/n}\|_1=o(L^{-b})\qquad(b>0\text{ fixed})
+\end{equation}
+on any bounded enlargement of the window, since
+$r=\lfloor\log L\rfloor$ and $(2C)^r/r!=o(L^{-b})$.
+We also have $\|\Pi_c^{(i)}\|_1=O(L^i)$ for $1\le i\le3$.
+Indeed the first three derivatives of $\log(pw_x)$ in $c$
+are $O(L)$ by \eqref{prod} and $\sum_v m_v^2=O(n^2L)$.
+For the first derivative combine the two terms of each
+logarithmic factor before bounding. Thus the intensity
+derivatives have norm $O(L^i)$, as do the Poisson derivatives
+by the absolutely convergent convolution series \eqref{lift}.
+
+For any fixed $b>0$ choose $k=\lfloor n/L^{b+6}\rfloor$.
+Compare the first and second differences with step $k$,
+divided by $k$ and $k^2$, to the unit differences at $m$.
+For $i=1,2$ the divided difference with step $k$ is the
+average of $\Delta^i P_{m+j_1+\cdots+j_i}$ over
+$0\le j_l<k$. Lemma~\ref{en:change} bounds the cost by
+$O(k(L/n)^{i+1})$. Replace the coarse values using
+\eqref{en:coarse} with exponent $4b+30$, at cost
+$o(k^{-i}L^{-4b-30})$. The integral formula for a smooth
+difference gives the same averaging error for the Poisson
+derivatives, including the shift $|m/n-c|\le1/n$. Hence
+\begin{equation}\label{en:der}
+             \Delta^i P_m=n^{-i}\Pi_c^{(i)}
+                                +o_1(n^{-i}L^{-b}),\quad i=1,2 .
+\end{equation}
+This step avoids differentiating a little-oh remainder.
+
+Let $K\sim\operatorname{Bin}(N,c/n)$ and put $u=K-m$.
+We have $\mathsf B_c=\E P_K$. On $|u|\le\sqrt n L$, summing
+unit differences forward or backward gives
+\[
+ P_K=P_m+u\Delta P_m+\tfrac12u(u-1)\Delta^2P_m+
+                 O_1((1+|u|)^3(L/n)^3).
+\]
+Indeed subtract the quadratic sequence agreeing at $m,m+1,m+2$
+and sum its third-difference error three times. The tail costs
+less than any inverse power of $n$ by binomial concentration,
+even with the polynomial factors. As $\E u=\theta$ and
+$\E u(u-1)=cn(1-c/n)+\theta^2-\theta$, the expected remainder
+on the stated range is $O(n^{-3/2}L^6)$ and
+\eqref{en:der} proves \eqref{en:jet}.
+
+\subsection{The count and the conditional locations}
+
+On each cell define $l=\log(pw_x)$ and
+\[
+ h_{i,n}=\partial_c^i(l+Ac^2 L),\qquad
+ h_i(t,y)=\left.\partial_c^i
+       \{\log c+\log H_c(y)-Ac^2 t\}\right|_{c=c_*},\qquad i=1,2.
+\]
+Use $\gamma_n=\rho_n(c)/M_n$, $\gamma_*=\nu/M$ on the four sides.
+Under $\gamma_n$ the vector $(h_{1,n},h_{2,n})$ converges in
+distribution and in all fixed moments to $(h_1,h_2)$ under
+$\gamma_*$. Here and below the functions on either space are
+evaluated at a random location.
+
+To justify this derivative assertion, use the product expansion
+just after \eqref{prod}. The same-ray and opposite-ray counts
+are multiplied by $-c^2$, and the $O(1/n)$ term there retains
+that bound after two derivatives by the power series for the
+logarithm. In \eqref{rayerr} the functions $z^i g^{(i)}(cz)$
+for $i=1,2$ are $O(z^3)$ with bounded first derivatives on
+$[0,1]$, so the same truncation works. Thus \eqref{logsite}
+with its error holds after either derivative, using $\log c$
+also for the prefactor in $l$. On \eqref{middle} the resulting
+functions are bounded by $C(1+t)$, and tend to $h_i$ on compact
+subrectangles of $t>0$, $0<y<1$. Here $\partial_c^i\log H_c$
+is continuous by the same uniform series estimates as in
+Section 2. The global bound is $O(L)$, so the polynomially
+small mass discarded in Section 3 alone would not suffice for
+high moments. Instead, \eqref{same} and the ray bounds give
+$|h_{i,n}|\le C(1+B_x/n^2)$, whereas the cell density of
+$\gamma_n$ is at most $C\exp(-c^2 B_x/n^2)$.
+On $B_x/n^2\le C_b\log L$ the discarded mass therefore costs
+$o(1)$ in each fixed moment. Above that cutoff integrate the
+exponential bound over total cell area $F$, choosing $C_b$
+large. The claim follows by \eqref{expansion} and the
+exponential bound on the central cells.
+
+For a configuration put $S_1=\omega(l')-\rho_n(l')$. Direct
+differentiation of the Poisson series gives
+\begin{equation}\label{en:dens}
+ \frac{d\Pi'_c}{d\Pi_c}=S_1,\qquad
+ \frac{d\Pi''_c}{d\Pi_c}
+   = S_1^2+\omega(l'')-\rho_n(l''+(l')^2).
+\end{equation}
+Here $l'=-2AcL+h_{1,n}$, $l''=-2AL+h_{2,n}$.
+After dividing the second density by $L^2$, the moment bounds
+give $4A^2c^2((J-M_n)^2-M_n)+o_{L^1(\Pi_c)}(1)$.
+Now $M_n=M+o(1)$ and $\Pi_c$ approaches $\PP(\nu)$
+in total variation, even after weighting by any fixed polynomial
+in the count, by the bounded Poisson means. This proves
+\eqref{en:score} since $Ac_*^2=1$. Taking half the variation
+norm proves \eqref{en:tv}. Pushing forward to the count retains
+the entire leading term since its sign depends only on the count.
+This completes the proof of Theorem~\ref{en:main}.
+
+For a fixed integer $j\ge1$, let $d_{n,j}$ be the total
+variation distance between the two process laws conditional
+on $J=j$. Define
+\[
+ b_n=\gamma_n(l'),\qquad
+ u_n=\theta+c\,b_n(j-M_n).
+\]
+For $j$ independent draws from $\gamma_n$ let $Z_{i,n}$ be
+the sum of the $j$ values of $h_{i,n}-\gamma_n(h_{i,n})$,
+and put $\sigma_n^2=\operatorname{Var}_{\gamma_n}h_{1,n}$.
+Use $Z_i,\sigma^2$ for the corresponding limiting quantities
+under $\gamma_*$.
+
+\begin{corollary}[After observing the count]\label{en:cond}
+For every fixed $b>0$,
+\begin{equation}\label{en:condscore}
+ 2n d_{n,j}=\E\left|u_n Z_{1,n}
+       +\frac c2(Z_{1,n}^2-j\sigma_n^2+Z_{2,n})\right|+o(L^{-b}).
+\end{equation}
+Consequently, uniformly for bounded $v$,
+\begin{equation}\label{en:order}
+ d_{n,j}\asymp_j \frac{1+L|j-M_n|}{n}.
+\end{equation}
+For fixed $v$ with $M\ne j$ this is asymptotic to
+$|j-M|\E|Z_1|L/n$. If $M_n=j$ and $\theta$ tends to
+$\theta_0$, then $2n d_{n,j}$ tends to
+$\E|\theta_0 Z_1+c_*(Z_1^2-j\sigma^2+Z_2)/2|>0$.
+\end{corollary}
+
+\begin{proof}
+Restrict \eqref{en:jet} to $J=j$. To normalize, subtract
+the signed mass difference on that event times the conditional
+fixed-size law, then divide by its Bernoulli event probability.
+Both event probabilities are bounded away from zero.
+In this operation the conditional law and the divisor may
+be replaced by their Poisson counterparts at cost
+$o_1(n^{-1}L^{-b})$ for each $b$, by \eqref{en:coarse},
+the derivative bounds and \eqref{en:jet}. This centers the
+two densities in \eqref{en:dens} conditionally on $J=j$.
+Now $S_1=b_n(j-M_n)+Z_{1,n}$ and the centered second
+derivative of the log density contributes $Z_{2,n}$.
+This gives \eqref{en:condscore}.
+
+We have $b_n=-2AcL+O(1)$. If $|u_n|\to\infty$, the
+expectation divided by $|u_n|$ tends to $\E|Z_1|>0$.
+Along any sequence $u_n\to u$ finite it tends to
+$\E|uZ_1+c_*(Z_1^2-j\sigma^2+Z_2)/2|$. To see positivity, condition on the tangential coordinates and all but the
+first depth. The expression inside the absolute value is
+a quadratic in a standard exponential variable, with nonzero
+quadratic coefficient since $h_1$ has depth slope $-2Ac_*$
+and $h_2$ is affine in depth. These subsequence statements
+give all the assertions, using
+$1+|u_n|\asymp1+L|j-M_n|$.
+\end{proof}
+
+One can tune $M_n=j$ inside a bounded window by continuity
+and $M_n\to K(c_*)e^{-v}$ uniformly there, taking endpoints
+on opposite sides of $j$. Setting only the \emph{limiting}
+mean equal to $j$ need not achieve the cancellation in
+\eqref{en:order}. The exact mean and the rounding term
+in \eqref{en:jet} matter at this precision.
+
+\begin{corollary}[Two ways to center at an integer]\label{en:integer}
+Fix $j\ge1$. At the fixed window coordinate giving $M=j$,
+\[
+ d_{n,j}\sim |\nu(f)|\,\E|Z_1|\frac{L}{nW},
+ \qquad \nu(f)<0.
+\]
+In contrast, at $M_n=j$ the order is $1/n$.
+\end{corollary}
+\begin{proof}
+The expansion in Section 4 gives
+$M_n=M+\nu(f)/W+O(W^{-2})$. We check the sign, since
+without it a further cancellation could change the scale.
+With $Y$ distributed as in Section 1 and $\gamma$ Euler's
+constant, integration in depth gives
+$\nu(f)/M=-1-\gamma+\E[-\psi(Y)]$ by
+$\int_0^\infty t\log t\,e^{-t}\,dt=1-\gamma$.
+
+Write $U=\log H_{c_*}$. For irrational $0<y<1/2$ put
+$x=1-y$. We have
+\begin{equation}\label{en:lower}
+ U'(y)\ge\log(x/y)+(2x-1)
+ -x\left\{\zeta(2)+c_*^3\left(\zeta(2)-\frac{c_*}{2+c_*}\right)\right\}
+ \ge-9/4 .
+\end{equation}
+Indeed the derivative formula in Lemma~\ref{lem:locslope}
+uses $S(1/y)\le\zeta(2)$ and $xS(1/x)\ge 2x-1$
+from the first term. The derivative of $-c_*^2y(1-y)$
+combines with $-y\zeta(2)$ to give $-x\zeta(2)$.
+Drop the positive ray derivatives. At vertical component
+$k\ge1$ there are at most $k/x$ active reflected rays,
+each costing $c_*^3 x^2/(k^3(1+c_* x/k))$.
+Keep the denominator improvement for $k=1$. This gives
+the first inequality. The braces are at most $9/2$ using
+$6/5<c_*<129/100$ and $\zeta(2)<5/3$.
+The resulting lower bound increases in $x\ge1/2$, since
+the logarithm has derivative at least four.
+
+Now $P(y)=y(1-y)\log((1-y)/y)$ has derivative $-\psi(y)-1$
+and satisfies $|P|\le1/4$. For the bound use
+$|\log u|\le |u-1|/\sqrt u$ for $u>0$, followed by
+$|1-2y|\sqrt{y(1-y)}\le1/4$. Integrating by parts gives
+\[
+       \E[-\psi(Y)]-1=-\E[P(Y)U'(Y)]\le 9/16<\gamma
+\]
+by symmetry and \eqref{en:lower}. The integration is justified
+by the absolutely continuous entropy term and the summable
+Lipschitz bounds of Section 2, with $P$ vanishing at both ends.
+For example $\gamma\ge\sum_{k=1}^{50}1/k-\log51>9/16$,
+using $\log51<3.933$ from the exponential series.
+Thus $|u_n|\sim2|\nu(f)|L/W$ at $M=j$, proving the claim by
+\eqref{en:condscore}. The other assertion is \eqref{en:order}.
+\end{proof}

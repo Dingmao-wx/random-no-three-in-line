@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[31-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[35-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -19,6 +19,8 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
 | 1.6, pp. 14–22 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
 | 8.1, 8.5 and 8.6, pp. 22–28 | A second-order limit superior and a test at the threshold. | Check the two block sums and the reflected displacement. |
+| 8.8, pp. 28–30 | Both critical behaviours have parameter sets of Hausdorff dimension one. | Check the uniform slope gap, the midpoint argument and the cost of prescribed digits. |
+| 9.1–9.4, pp. 30–34 | Effect of the sampling law and of conditioning on the count. | Check repeated witnesses and the distinction between the finite and limiting means. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -190,3 +192,30 @@ lake build EdgeDimension
 lake env lean --trust=0 CheckEdgeDimension.lean
 lake env lean --trust=0 PrintEdgeDimension.lean
 ~~~
+
+### How much does fixing the sample size change?
+
+[Theorem 9.1, p. 30](../manuscripts/edge-law/edge-law.pdf#page=30) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
+
+In the bounded extinction window let $L=\log n$ and $M=e^{-v}K(c_*)$. For the process of isolated sites, the total variation distance between independent retention at $c/n$ and sampling exactly $\lfloor cn\rfloor$ sites is asymptotic to
+
+$$
+\frac{L^2}{c_*n}\,\mathbb E |(Z-M)^2-M|,\qquad Z\sim\mathrm{Poisson}(M).
+$$
+
+The count by itself has the same leading distance. This statistic concerns the isolates, with neither process observing the sample size. Independent spreading in disjoint cells is reversible by identifying the cells, so this comparison between the two experiments is unchanged on the original lattice. Comparing either law with a continuous limit on a different spatial scale still requires spreading.
+
+For the distance conditional on exactly $j\ge1$ isolates, keep j fixed. Put $M_n$ equal to the actual Bernoulli mean. The three cases below illustrate (9.8)–(9.10).
+
+| Parameter choice | Order of the conditional distance |
+|---|---|
+| Fixed v and $M\ne j$ | $L/n$ |
+| Fixed v and $M=j$ | $L/(nW)$ |
+| Parameter adjusted to $M_n=j$ | $1/n$ |
+
+1. The [earlier long draft, Lemma 10.3](../manuscripts/boundary/boundary.pdf#page=33) controls the error for one or two specified anchors. Lemma 9.2 here bounds arbitrary fixed differences of the full law. A coordinate must change the isolate set somewhere in the cube of additions for the signed measure to survive. This is a necessary condition only. Sum repeated base witnesses jointly and drop joining lines before the block comparison.
+2. In (9.5) the factorial cutoff makes the error smaller than every inverse power of L. Use comparison at several sample sizes separated by a step of order $n/L^{b+6}$. The third-difference bound controls the interpolation error. A direct second difference of the error in (9.5) would be too large.
+3. In (9.1) the first derivative comes from rounding and the second from binomial variance. The Poisson reference uses the finite Bernoulli intensities. Differentiation holds n and the spreading cells fixed. Compare the general analytic background in [Jacquet and Szpankowski](https://doi.org/10.1016/S0304-3975(97)00167-9). The argument in this paper uses real differences and a binomial mixture.
+4. In (9.8) centering is within the count stratum. At a bounded value of the residual coefficient, a nonzero quadratic in one exponential depth guarantees positive distance at scale $1/n$. For the second row of the table the sign of the mean correction is essential. The derivative estimate in (9.10) and a bound for Euler's constant give it analytically.
+
+Run `python -B manuscripts/edge-law/check_ensemble.py`. The script enumerates additions of orders one to four on the 3 by 3 grid, verifies the signed configuration differences and checks binomial averaging. A separate calculation on three Poisson cells expands the atom probabilities up to degree two, then conditions on each of five counts. It checks the score using exact fractions, including nonzero rounding. These are finite consistency checks.

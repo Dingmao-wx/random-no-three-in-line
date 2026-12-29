@@ -1,0 +1,8 @@
+order 1: cubes=2304, all coordinates active=2117, nonzero mixed signed measures=2117
+order 2: cubes=4608, all coordinates active=4424, nonzero mixed signed measures=4424
+order 3: cubes=5376, all coordinates active=5294, nonzero mixed signed measures=5294
+order 4: cubes=4032, all coordinates active=4023, nonzero mixed signed measures=4015
+binomial averages with signed remainders and step identities=920
+centred scores checked from independent series products=1452
+rational bounds on slope and Euler constant passed
+Finite checks only. No asymptotic estimates are inferred.

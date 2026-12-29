@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. At equality both strict peaks and stationary points that are not extrema occur on parameter sets of Hausdorff dimension one in every open positive interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. At equality both strict peaks and stationary points that are not extrema occur on parameter sets of Hausdorff dimension one in every open positive interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -122,7 +122,7 @@ Both leading coefficients are strictly positive. In a uniform ordering let $J_n$
 \end{equation}
 \end{theorem}
 
-The precise choice of scale matters. With $F_0=L\ell$ in the leading count formula the ratio of the actual mean to $K(c)n^{1-\lambda}/F_0$ is
+Section~\ref{sec:ensemble} compares the two sampling laws directly, including the effect of conditioning on the count. The precise choice of scale matters. With $F_0=L\ell$ in the leading count formula the ratio of the actual mean to $K(c)n^{1-\lambda}/F_0$ is
 $1-(\log\ell)/\ell+O(1/\ell)$ by \eqref{scale} and Theorem~\ref{mean}. Even after correcting this choice, \eqref{dep} rules out an $o(1/W)$ approximation by \emph{any} product of a depth and a tangential law. Indeed the distance of any such product from $Q_n$ is at least a third of the left side, by projection and the triangle inequality.
 
 How well can we approximate the location law if a hidden label with $k$ possible values makes the coordinates independent? Let $\mathcal M_k$ be the mixtures of at most $k$ product probability laws on the two coordinates. Each law and mixing probability may vary with the board and the sampling model. Put $Z=-\psi(Y)$ and denote the leading product law of $(T,Y)$ by $\gamma$. For integrable functions $u_j,v_j$ of one variable write
@@ -825,6 +825,7 @@ claim about the least number of components.
 \input{relative}
 \input{local}
 \input{dimension}
+\input{ensemble}
 
 \paragraph{Scope and reproducibility.}
 The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
@@ -836,12 +837,13 @@ No external dataset is required. The \href{https://github.com/Dingmao-wx/random-
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with mathematical exploration, proof development and checking, drafting, typesetting and computation, including the code for Figure~1. Inputs included project notes, earlier drafts and the cited literature. This research draft awaits independent human verification.
 
 \begin{thebibliography}{99}
-\bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3.
+\bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
 \bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{JS} P. Jacquet and W. Szpankowski, Analytical depoissonization and its applications, \emph{Theoret. Comput. Sci.} \textbf{201} (1998), 1--62. \href{https://doi.org/10.1016/S0304-3975(97)00167-9}{doi:10.1016/S0304-3975(97)00167-9}.
 \bibitem{MP} C. A. Micchelli and A. Pinkus, \href{https://doi.org/10.1016/0021-9045(78)90036-9}{Some problems in the approximation of functions of two variables and $n$-widths of integral operators}, \emph{J. Approx. Theory} \textbf{24} (1978), 51--77.
 \bibitem{MPPN} A. Miranowicz, M. Paprzycka, A. Pathak and F. Nori,
 Phase-space interference of states optically truncated by quantum
