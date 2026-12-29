@@ -156,3 +156,13 @@ print(decimal_bounds(bounds))
 ~~~
 
 For each branch with coordinate y, only positive integers u < j/y coprime to j contribute to the smooth curvature. The count is at most j/y and g″(cy/j) ≤ 2cy/j. Thus truncating at j = n costs at most 2c/n per branch, and each sawtooth tail costs at most 1/n. The calculator uses rational intervals for the logarithms and Machin's identity with alternating series bounds for π. It encloses the threshold value only. The example interval contains √2−1 and tests the arithmetic evaluation without assuming criticality or stationarity.
+
+[EdgeCritical.lean](../lean/EdgeCritical.lean) · [12 statements](edge-critical-statements.txt) · [Axioms](edge-critical-axioms.txt)
+
+The module verifies bounds for exceptional block weights and mesh errors, the normalization of the slope constant, monotonicity and a tail estimate for individual rays, the loss away from reflection, determinant and digit identities for continued fractions, and a length comparison for the dominant ray. It assumes the corresponding inputs from the proof. The series limits, parameter selection, infinite construction and Theorems 8.5 and 8.6 are not fully formalized.
+
+~~~sh
+lake build EdgeCritical
+lake env lean --trust=0 CheckEdgeCritical.lean
+lake env lean --trust=0 PrintEdgeCritical.lean
+~~~

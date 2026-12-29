@@ -1,0 +1,22 @@
+Conditioning.EdgeCritical.exceptional_weight {j l w m : ℝ} (hj : 0 < j) (hl : 0 < l) (hm : 0 < m) (ht : l ≤ 2 * j * w) :
+  1 / (m * j) ^ 2 ≤ 4 * w ^ 2 / (m ^ 2 * l ^ 2)
+Conditioning.EdgeCritical.mesh_tail {m d w N : ℝ} (hm : 0 < m) (hd : 0 < d) (hn : 0 < N) (hw : w = m ^ 2 * d)
+  (h : 1 ≤ N * m * d) : 1 / N ^ 2 + m * d / N ≤ 2 * d * w
+Conditioning.EdgeCritical.reciprocal_log {q y b : ℝ} (hq : 0 < q) (hy : 0 < y) (hb : 0 < b) :
+  1 / (b * q * |1 / y - 1 / q|) = y / (b * |y - q|)
+Conditioning.EdgeCritical.slope_constant {x A L l r S T R : ℝ} (hx : 0 < x) (hu : x < 1) (ha : 0 < A) :
+  A * ((L + 1 + l) / x + (L + 1 + r) / (1 - x) + 1 / (x * (1 - x)) + S + T) - (2 + R) =
+    A / (x * (1 - x)) * (L + 2 + (1 - x) * l + x * r + x * (1 - x) * (S + T - (2 + R) / A))
+Conditioning.EdgeCritical.strictly_increasing_ray {s t : ℝ} (hs : 0 ≤ s) (ht : s < t) :
+  1 - 1 / (1 + s) ^ 2 < 1 - 1 / (1 + t) ^ 2
+Conditioning.EdgeCritical.ray_tail {s : ℝ} (hs : 0 ≤ s) : 1 - 1 / (1 + s) ^ 2 ≤ 2 * s
+Conditioning.EdgeCritical.reflection_loss {e H Y : ℝ} (hh : 0 < H) :
+  Y - 4 * e * (H - e) / H ^ 2 * Y = Y * ((H - 2 * e) / H) ^ 2
+Conditioning.EdgeCritical.absorb_linear {Y : ℝ} (hy : 0 < Y) (a z : ℝ) : a * |z| - Y * z ^ 2 ≤ a ^ 2 / (4 * Y)
+Conditioning.EdgeCritical.cf_error {p b r s t : ℝ} (hb : 0 < b) (ht : 0 < t) (hs : 0 ≤ s) (det : |b * r - p * s| = 1) :
+  1 / (b ^ 2 * |(p * t + r) / (b * t + s) - p / b|) = t + s / b
+Conditioning.EdgeCritical.nonconvergent_distance {q b e : ℝ} (hb : 0 < b) (hq : q ≤ b) (he : 0 ≤ e)
+  (sep : 1 ≤ q * (b * e) + b * (b * e)) : 1 / (2 * b ^ 2) ≤ e
+Conditioning.EdgeCritical.digit_prescription {a b u v target err : ℝ} (ha : 0 < a) (digit : b = 2 * a * target - u - v)
+  (tail : ℝ) (approx : |tail - u| ≤ err) : |(b + tail + v) / (2 * a) - target| ≤ err / (2 * a)
+Conditioning.EdgeCritical.active_ray {x : ℝ} (hx : 0 < x) (hu : x < 1 / 2) : max x (1 / 2) < 1 - x ∧ 1 / (1 - x) < 2

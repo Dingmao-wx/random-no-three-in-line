@@ -762,3 +762,6 @@ name = "LabelSpectrum"
 
 [[lean_lib]]
 name = "EdgeLocal"
+
+[[lean_lib]]
+name = "EdgeCritical"
