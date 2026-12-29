@@ -1,0 +1,33 @@
+import Prediction
+
+#print axioms Conditioning.Prediction.link_pos
+#print axioms Conditioning.Prediction.first
+#print axioms Conditioning.Prediction.second
+#print axioms Conditioning.Prediction.prob_pos
+#print axioms Conditioning.Prediction.marg_left
+#print axioms Conditioning.Prediction.marg_right
+#print axioms Conditioning.Prediction.one_loss
+#print axioms Conditioning.Prediction.change
+#print axioms Conditioning.Prediction.loss_bound
+#print axioms Conditioning.Prediction.near_bound
+#print axioms Conditioning.Prediction.root_pos
+#print axioms Conditioning.Prediction.root_sq
+#print axioms Conditioning.Prediction.bit_bound
+#print axioms Conditioning.Prediction.affinity
+#print axioms Conditioning.Prediction.min_sq
+#print axioms Conditioning.Prediction.overlap_point
+#print axioms Conditioning.Prediction.component
+#print axioms Conditioning.Prediction.min_sum
+#print axioms Conditioning.Prediction.weight_bound
+#print axioms Conditioning.Prediction.mixture_bound
+#print axioms Conditioning.Prediction.prob_total
+#print axioms Conditioning.Prediction.target_total
+#print axioms Conditioning.Prediction.mix_total
+#print axioms Conditioning.Prediction.base_error
+#print axioms Conditioning.Prediction.event_le
+#print axioms Conditioning.Prediction.tv_events
+#print axioms Conditioning.Prediction.binary
+#print axioms Conditioning.Prediction.selector_certificate
+#print axioms Conditioning.Prediction.hypergraph_bound
+#print axioms Conditioning.Prediction.selector_exists
+#print axioms Conditioning.Prediction.optimal_error

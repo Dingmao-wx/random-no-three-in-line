@@ -852,3 +852,6 @@ name = "EdgeSparse"
 
 [[lean_lib]]
 name = "EdgeResponse"
+
+[[lean_lib]]
+name = "Prediction"

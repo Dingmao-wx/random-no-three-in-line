@@ -27,3 +27,22 @@ The [conditional factorisation](../manuscripts/conditioning-v2/conditioning-v2.p
 ### Reproduction
 
 Run `python -B manuscripts/prediction/check_prediction.py` with assertions enabled. The script checks the first witness inequality with uniform choice among present edges in 20,655 comparisons, including forced bits. It averages every orientation of four pairs at four biases and computes all 512 samples of the 3 by 3 grid, checking 87 covered sets and 150 covered-set and size combinations. The convexity diagnostic uses floating point at 66,300 arguments. These are finite checks only. No mixture optimisation or numerical claim of priority is inferred from them.
+
+### Scope of the formal proof
+
+[Lean source](../lean/Prediction.lean) · [31 statements](prediction-statements.txt) · [Axiom report](prediction-axioms.txt)
+
+The final theorem `Conditioning.Prediction.optimal_error` proves both bounds in the **finite independent sampling** part of Theorem 1.1. The type of sites is any finite type. The hypergraph is a finite set of finite subsets. The input probabilities can equal one if avoidance has positive probability. Component probabilities can include both endpoints. Zero weights allow fewer than $K$ labels.
+
+- `selector_exists` constructs a deterministic choice. `selector_certificate` handles any nonnegative weights on the present edges whose sum is one on failure and zero on success.
+- `change` constructs the joint law and uses its marginals and the probability of losing one selected bit. `near_bound` and `affinity` control the two cases for each component.
+- `mixture_bound` works for a general binary event with a fractional certificate. `tv_events` identifies one minus the overlap with the maximum absolute discrepancy over events for laws of mass one. `target_total` and `mix_total` check the two masses.
+- `optimal_error` takes the infimum over all admissible mixtures and uses the original product for the upper bound. Its real parameter $t$ can in particular be chosen positive as in the paper.
+
+No asymptotic assertion, fixed-size comparison, matching rate curve or geometric estimate is included in this module. To check it from the repository, run the following commands in `lean/` with the pinned toolchain and mathlib revision.
+
+```sh
+lake build Prediction
+lake env lean --trust=0 CheckPrediction.lean
+lake env lean --trust=0 PrintPrediction.lean
+```

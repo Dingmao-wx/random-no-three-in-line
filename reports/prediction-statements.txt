@@ -1,0 +1,109 @@
+Conditioning.Prediction.link_pos {p q : ℝ} (hp : p ∈ Set.Icc 0 1) (hq : q ∈ Set.Icc 0 1) (x y : Bool) :
+  0 ≤ Conditioning.Prediction.link p q x y
+Conditioning.Prediction.first (p q : ℝ) (x : Bool) :
+  ∑ y, Conditioning.Prediction.link p q x y = Conditioning.Prediction.bit p x
+Conditioning.Prediction.second (p q : ℝ) (y : Bool) :
+  ∑ x, Conditioning.Prediction.link p q x y = Conditioning.Prediction.bit q y
+Conditioning.Prediction.prob_pos.{u_1} {ι : Type u_1} [Fintype ι] {p : ι → ℝ} (hp : ∀ (i : ι), p i ∈ Set.Icc 0 1)
+  (x : Conditioning.Prediction.Bits ι) : 0 ≤ Conditioning.Prediction.prob p x
+Conditioning.Prediction.marg_left.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ)
+  (x : Conditioning.Prediction.Bits ι) : ∑ y, Conditioning.Prediction.joint p q x y = Conditioning.Prediction.prob p x
+Conditioning.Prediction.marg_right.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ)
+  (y : Conditioning.Prediction.Bits ι) : ∑ x, Conditioning.Prediction.joint p q x y = Conditioning.Prediction.prob q y
+Conditioning.Prediction.one_loss.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ)
+  (x : Conditioning.Prediction.Bits ι) (i : ι) (hi : x i = true) (hp : 0 < p i) :
+  (∑ y, Conditioning.Prediction.joint p q x y * if y i = true then 0 else 1) =
+    Conditioning.Prediction.prob p x * Conditioning.Prediction.loss (p i) (q i)
+Conditioning.Prediction.change.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} {w : Conditioning.Prediction.Bits ι → ι → ℝ}
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (hq : ∀ (i : ι), q i ∈ Set.Icc 0 1)
+  (hw : Conditioning.Prediction.Certificate a w) :
+  Conditioning.Prediction.score q a - Conditioning.Prediction.score p a ≤
+    ∑ i, Conditioning.Prediction.load p w i * Conditioning.Prediction.loss (p i) (q i)
+Conditioning.Prediction.loss_bound {u v l : ℝ} (hu : 0 < u) (hv : 0 ≤ v) (hl : 0 ≤ l) :
+  l * Conditioning.Prediction.loss u v ≤ 2 * (√(l ^ 2 / u) * √((√u - √v) ^ 2))
+Conditioning.Prediction.near_bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} {w : Conditioning.Prediction.Bits ι → ι → ℝ}
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (hq : ∀ (i : ι), q i ∈ Set.Icc 0 1) (hw : Conditioning.Prediction.Certificate a w)
+  {t : ℝ} (ht : Conditioning.Prediction.distSq p q ≤ t) :
+  Conditioning.Prediction.score q a ≤ Conditioning.Prediction.score p a + 2 * √(Conditioning.Prediction.cost p w * t)
+Conditioning.Prediction.root_pos.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → ℝ) (x : Conditioning.Prediction.Bits ι) :
+  0 ≤ Conditioning.Prediction.root p x
+Conditioning.Prediction.root_sq.{u_1} {ι : Type u_1} [Fintype ι] {p : ι → ℝ} (hp : ∀ (i : ι), p i ∈ Set.Icc 0 1)
+  (x : Conditioning.Prediction.Bits ι) : Conditioning.Prediction.root p x ^ 2 = Conditioning.Prediction.prob p x
+Conditioning.Prediction.bit_bound {u v : ℝ} (hu : u ∈ Set.Icc 0 1) (hv : v ∈ Set.Icc 0 1) :
+  ∑ z, √(Conditioning.Prediction.bit u z) * √(Conditioning.Prediction.bit v z) ≤ Real.exp (-(√u - √v) ^ 2 / 2)
+Conditioning.Prediction.affinity.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
+  (hp : ∀ (i : ι), p i ∈ Set.Icc 0 1) (hq : ∀ (i : ι), q i ∈ Set.Icc 0 1) :
+  ∑ x, Conditioning.Prediction.root p x * Conditioning.Prediction.root q x ≤
+    Real.exp (-Conditioning.Prediction.distSq p q / 2)
+Conditioning.Prediction.min_sq {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) : min (u ^ 2) (v ^ 2) ≤ u * v
+Conditioning.Prediction.overlap_point.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} (hp : ∀ (i : ι), p i ∈ Set.Icc 0 1) (hq : ∀ (i : ι), q i ∈ Set.Icc 0 1)
+  (ha : ∀ (x : Conditioning.Prediction.Bits ι), a x = 0 ∨ a x = 1) (hs : 0 < Conditioning.Prediction.score p a) {b : ℝ}
+  (hb : 0 ≤ b) (x : Conditioning.Prediction.Bits ι) :
+  min (Conditioning.Prediction.target p a x) (b * Conditioning.Prediction.prob q x) ≤
+    √b / √(Conditioning.Prediction.score p a) * (Conditioning.Prediction.root p x * Conditioning.Prediction.root q x)
+Conditioning.Prediction.component.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} {w : Conditioning.Prediction.Bits ι → ι → ℝ}
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (hq : ∀ (i : ι), q i ∈ Set.Icc 0 1)
+  (ha : ∀ (x : Conditioning.Prediction.Bits ι), a x = 0 ∨ a x = 1) (hw : Conditioning.Prediction.Certificate a w)
+  (hs : 0 < Conditioning.Prediction.score p a) {b : ℝ} (hb : 0 ≤ b) (t : ℝ) :
+  ∑ x, min (Conditioning.Prediction.target p a x) (b * Conditioning.Prediction.prob q x) ≤
+    b * (Conditioning.Prediction.score p a + 2 * √(Conditioning.Prediction.cost p w * t)) +
+      √b / √(Conditioning.Prediction.score p a) * Real.exp (-t / 2)
+Conditioning.Prediction.min_sum.{u_2} {J : Type u_2} (f : J → ℝ) (hf : ∀ (j : J), 0 ≤ f j) {u : ℝ} (hu : 0 ≤ u)
+  (s : Finset J) : min u (∑ j ∈ s, f j) ≤ ∑ j ∈ s, min u (f j)
+Conditioning.Prediction.weight_bound.{u_2} {J : Type u_2} [Fintype J] {b : J → ℝ} (hb : ∀ (j : J), 0 ≤ b j)
+  (htot : ∑ j, b j = 1) : ∑ j, √(b j) ≤ √↑(Fintype.card J)
+Conditioning.Prediction.mixture_bound.{u_1, u_2} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} {w : Conditioning.Prediction.Bits ι → ι → ℝ} {J : Type u_2} [Fintype J]
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (ha : ∀ (x : Conditioning.Prediction.Bits ι), a x = 0 ∨ a x = 1)
+  (hw : Conditioning.Prediction.Certificate a w) (hs : 0 < Conditioning.Prediction.score p a) {b : J → ℝ}
+  (hb : ∀ (j : J), 0 ≤ b j) (htot : ∑ j, b j = 1) {Q : J → ι → ℝ} (hq : ∀ (j : J) (i : ι), Q j i ∈ Set.Icc 0 1)
+  (t : ℝ) :
+  1 - Conditioning.Prediction.score p a - 2 * √(Conditioning.Prediction.cost p w * t) -
+      √(↑(Fintype.card J) / Conditioning.Prediction.score p a) * Real.exp (-t / 2) ≤
+    Conditioning.Prediction.tv (Conditioning.Prediction.target p a) (Conditioning.Prediction.mix b Q)
+Conditioning.Prediction.prob_total.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) :
+  ∑ x, Conditioning.Prediction.prob p x = 1
+Conditioning.Prediction.target_total.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} (hs : 0 < Conditioning.Prediction.score p a) :
+  ∑ x, Conditioning.Prediction.target p a x = 1
+Conditioning.Prediction.mix_total.{u_1, u_2} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {J : Type u_2} [Fintype J]
+  {b : J → ℝ} (htot : ∑ j, b j = 1) (Q : J → ι → ℝ) : ∑ x, Conditioning.Prediction.mix b Q x = 1
+Conditioning.Prediction.base_error.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
+  {a : Conditioning.Prediction.Bits ι → ℝ} (hp : ∀ (i : ι), p i ∈ Set.Icc 0 1)
+  (ha : ∀ (x : Conditioning.Prediction.Bits ι), a x = 0 ∨ a x = 1) (hs : 0 < Conditioning.Prediction.score p a) :
+  Conditioning.Prediction.tv (Conditioning.Prediction.target p a) (Conditioning.Prediction.prob p) =
+    1 - Conditioning.Prediction.score p a
+Conditioning.Prediction.event_le.{u_3} {X : Type u_3} [Fintype X] {P : X → ℝ} (hp : ∑ x, P x = 1) (Q : X → ℝ)
+  (s : Finset X) : ∑ x ∈ s, P x - ∑ x ∈ s, Q x ≤ Conditioning.Prediction.tv P Q
+Conditioning.Prediction.tv_events.{u_3} {X : Type u_3} [Fintype X] {P Q : X → ℝ} (hp : ∑ x, P x = 1)
+  (hq : ∑ x, Q x = 1) : IsGreatest (Set.range fun s => |∑ x ∈ s, P x - ∑ x ∈ s, Q x|) (Conditioning.Prediction.tv P Q)
+Conditioning.Prediction.binary.{u_1} {ι : Type u_1} (H : Finset (Finset ι)) (x : Conditioning.Prediction.Bits ι) :
+  Conditioning.Prediction.avoid H x = 0 ∨ Conditioning.Prediction.avoid H x = 1
+Conditioning.Prediction.selector_certificate.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {H : Finset (Finset ι)}
+  {r : Conditioning.Prediction.Bits ι → Finset ι → ℝ} (hr : Conditioning.Prediction.Selector H r) :
+  Conditioning.Prediction.Certificate (Conditioning.Prediction.avoid H) (Conditioning.Prediction.incidence H r)
+Conditioning.Prediction.hypergraph_bound.{u_1, u_2} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
+  {J : Type u_2} [Fintype J] {H : Finset (Finset ι)} {r : Conditioning.Prediction.Bits ι → Finset ι → ℝ}
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (hr : Conditioning.Prediction.Selector H r)
+  (hs : 0 < Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) {b : J → ℝ} (hb : ∀ (j : J), 0 ≤ b j)
+  (htot : ∑ j, b j = 1) {Q : J → ι → ℝ} (hq : ∀ (j : J) (i : ι), Q j i ∈ Set.Icc 0 1) (t : ℝ) :
+  1 - Conditioning.Prediction.score p (Conditioning.Prediction.avoid H) -
+        2 * √(Conditioning.Prediction.cost p (Conditioning.Prediction.incidence H r) * t) -
+      √(↑(Fintype.card J) / Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) * Real.exp (-t / 2) ≤
+    Conditioning.Prediction.tv (Conditioning.Prediction.target p (Conditioning.Prediction.avoid H))
+      (Conditioning.Prediction.mix b Q)
+Conditioning.Prediction.selector_exists.{u_1} {ι : Type u_1} (H : Finset (Finset ι)) :
+  ∃ r, Conditioning.Prediction.Selector H r
+Conditioning.Prediction.optimal_error.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ}
+  {H : Finset (Finset ι)} {r : Conditioning.Prediction.Bits ι → Finset ι → ℝ} {K : ℕ} (hK : 0 < K)
+  (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1) (hr : Conditioning.Prediction.Selector H r)
+  (hs : 0 < Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) (t : ℝ) :
+  1 - Conditioning.Prediction.score p (Conditioning.Prediction.avoid H) -
+          2 * √(Conditioning.Prediction.cost p (Conditioning.Prediction.incidence H r) * t) -
+        √(↑K / Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) * Real.exp (-t / 2) ≤
+      sInf (Conditioning.Prediction.errors K p H) ∧
+    sInf (Conditioning.Prediction.errors K p H) ≤ 1 - Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)
