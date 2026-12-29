@@ -1,6 +1,6 @@
 # From one moment to differences of the labelled law
 
-[Ten-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
+[Thirteen-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
 
 ## Applying the results
 
@@ -17,10 +17,20 @@
 - Proposition 6.1 shows that the first moment of the retained sample size below a cutoff controls the cost of transferring each fixed power of a deletion statistic.
 - Theorem 6.2 needs a bounded moment of order $q+1$ one width earlier, and a qualitative marked Poisson limit at every fixed nonnegative displacement. For singleton roots the width only has to diverge and be small relative to both $m$ and $N-m$. Larger roots require the additional growth condition in Section 6.2. The empty-box and occupied-pair example shows what can fail near full occupancy.
 - Equation (6.5) treats samples that escape every compact window. Equation (6.7) controls the loss when comparing unit differences with a larger step on a compact window. Independent thinning takes both signs of a nonzero zero-mass signed count measure to the empty outcome with positive mass. This gives strict contraction and localizes every asymptotic maximizer.
-- Corollary 7.1 takes $m$ to be the first sample size with coordinate at least a fixed $v_0$. All sample sizes from $m$ to $n^2-q$ are included. The leading norm of every fixed-order difference is captured by the count. The result about maximizers is at scale $n/\log n$. Exact monotonicity at finite $n$ and a unique integer maximizer are not asserted.
-- The grid input uses [Sections 1 and 4 of the earlier boundary paper](../manuscripts/edge-law/edge-law.pdf), independently of its Section 9. The shared estimates and the separate conclusions should be disclosed together if the papers are submitted.
+- Corollary 7.1 takes $m$ to be the first sample size with coordinate at least a fixed $v_0$. All sample sizes from $m$ to $n^2-q$ are included. The leading norm of every fixed-order difference is captured by the count. The location in this corollary has precision $o(n/\log n)$.
+- The grid input through Section 7 uses [Sections 1 and 4 of the earlier boundary paper](../manuscripts/edge-law/edge-law.pdf), independently of its Section 9. The shared estimates and the separate conclusions should be disclosed together if the papers are submitted.
 
 The additional Python checks compare 252 finite moment bounds, 400 score coefficients using a separate power-series calculation, 144 strict thinning contractions and 1,134 entries of the multiple-step identity. These checks concern finite examples.
+
+## Exact location for sufficiently large grids
+
+[Theorem 8.1](../manuscripts/slices/slices.pdf#page=10) and its [source](../manuscripts/slices/peak.tex) give the unique integer maximizer $m$ for fixed $v_0$ and fixed $q\ge1$, for the labelled isolate law and its count. The step can range over all integers from 1 to $\epsilon h$ for some fixed $\epsilon>0$, or be $th+O(1)$ for fixed $t>0$. The proof establishes strict decrease near $m$. Beyond that interval it compares each norm with the value at $m$. There is no explicit threshold in $n$.
+
+- The comparison (8.1) works in any real normed space. At a flat endpoint it allows error much larger than a one-step drop. It uses the second difference of the **vector**, including at a kink of the norm.
+- In (8.2) keep the positive independent intensity at $m$. All bounded shifts share its mark kernel to arbitrary inverse powers of $W$. The sign of the mean correction comes from the analytic calculation in the proof of Corollary 9.4 of the [boundary draft](../manuscripts/edge-law/edge-law.pdf). This additional dependence enters in Section 8. The earlier comparison of sampling schemes is not needed.
+- The simplicity argument for the derivative case is classical. See [Durán](https://arxiv.org/abs/2409.11344) for generalized Bell polynomials. Lemma 8.2 also treats positive steps directly. For small steps the cube average keeps the same two signs.
+- At integral limiting mean the first correction to the scaled maximum for $q=w=1$ is quadratic in $1/W$. The one-sided choice of Poisson mode matters.
+- The script checks 3,267 discrete chords, 648 adjacent cancellations and rational brackets for 130 positive roots at retention $1/2$. The exponential change of variables reverses the order and turns doubling of a root into squaring.
 
 ## Points for independent review
 

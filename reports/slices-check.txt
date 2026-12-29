@@ -5,3 +5,4 @@ J=3 conditional coefficient 9/8, gap at least 2/3 times exp(-2), coupled subsets
 One-sided mixture bounds 252
 Poisson score coefficients 400, strict contractions 144
 Coarse differences 1134, last paired-label norm 2
+Chord inequalities 3267, adjacent losses 648, separated roots 130

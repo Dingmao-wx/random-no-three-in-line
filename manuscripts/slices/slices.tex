@@ -45,7 +45,9 @@ For exponential Poisson profiles a single earlier moment and a
 qualitative local limit locate the largest differences on the
 entire right tail. For collinear triples in the square grid we
 obtain sharp constants for every fixed order from extinction to
-full occupancy.
+full occupancy. A quantitative refinement gives the unique
+maximiser for all sufficiently large grids, including parameters
+at which the limiting slope vanishes.
 \end{abstract}
 
 \section{A bound from one smaller sample}
@@ -531,6 +533,7 @@ negative contribution. This yields both assertions.
 \end{proof}
 
 \input{window}
+\input{peak}
 
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
@@ -543,13 +546,17 @@ $O_q((L/n)^q)$ bound for fixed $v_0$. The finite test-function
 estimate \eqref{recover} is verified by \texttt{SliceLaw.recover\_order}.
 The projection remainder,
 the construction in Section~5 and the sharp asymptotics in
-Theorem~\ref{global} and Corollary~\ref{sharpgrid} remain paper
+Theorem~\ref{global} and Corollary~\ref{sharpgrid}, and the exact location in
+Theorem~\ref{peak} remain paper
 proofs for review.
 This draft was developed with generative AI assistance and has not
 been independently refereed.
 
 \small
 \begin{thebibliography}{9}
+\bibitem{Duran} A. J. Dur\'an,
+Generalized Bell polynomials,
+\href{https://arxiv.org/abs/2409.11344}{arXiv:2409.11344}, 2024.
 \bibitem{FPT} M. Cygan et al.,
 \emph{Parameterized Algorithms}, Springer, 2015, Chapter 3.
 \href{https://doi.org/10.1007/978-3-319-21275-3}{DOI}.
@@ -560,6 +567,6 @@ processes, \href{https://arxiv.org/abs/1603.00196}{arXiv:1603.00196}, 2016.
 Analytical depoissonization and its applications,
 \emph{Theoretical Computer Science} \textbf{201} (1998), 1--62.
 \bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c524c44b93dad5e911254e263c474fdee3539042/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points},
-research draft, version \texttt{c524c44}, Sections 4 and 9.
+research draft, version \texttt{c524c44}, Sections 1--4 and 9.
 \end{thebibliography}
 \end{document}

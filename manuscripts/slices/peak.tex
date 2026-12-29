@@ -1,0 +1,200 @@
+\section{The exact maximiser on the grid}\label{sec:peak}
+
+The error in \eqref{sharp} may swamp the difference between the
+first two norms. We resolve this comparison even when the limiting
+profile has zero right derivative at the endpoint.
+
+\begin{theorem}\label{peak}
+Fix $v_0\in\mathbb R$ and $q\ge1$. There is an $\epsilon>0$ such that,
+for all sufficiently large $n$ and every integer $1\le w\le\epsilon h$,
+the unique maximiser of
+\[
+ k\longmapsto\|\Delta_w^q P_k\|_1,\qquad m\le k\le n^2-qw,
+\]
+is $m$. The same holds for $w=th+O(1)$ with any fixed $t>0$.
+Both assertions also hold for $P^J$.
+\end{theorem}
+
+\paragraph{A general comparison.}
+Let $A_k$ be vectors in a real normed space. If
+$\|\Delta^2 A_{k+i}\|\le B$ for $0\le i<z$, then
+\begin{equation}\label{chord}
+ z(\|A_{k+1}\|-\|A_k\|)
+ \le \|A_{k+z}\|-\|A_k\|+\tbinom z2 B .
+\end{equation}
+Indeed $2\|A_{i+1}\|\le\|A_i\|+\|A_{i+2}\|+B$ at each indicated
+starting index. Thus each successive slope of the norms is at
+least the initial slope minus $B$ times its offset. Sum these
+inequalities. In particular, if a comparison function approximates
+the norms at the two ends within $e$, a drop exceeding
+$2e+\binom z2 B$ forces strict decrease at the first step.
+For $B=O(h^{-2})$ and a comparison drop at least $d_n z/h$
+on short intervals, this works whenever $0<d_n=O(1)$,
+$hd_n\to\infty$ and $e=o(d_n^2)$. Take $z=\lfloor c h d_n\rfloor$
+with $c>0$ sufficiently small within the range of the drop bound.
+
+\paragraph{Freezing the distribution of the marks.}
+Write $\rho_{n,k}$ for the spread intensity of isolates under
+independent sampling with mean size $k$. Set $u=(k-m)/h$,
+$x_n=\rho_{n,m}(1)$ and let $\mathcal Q_n(u)$ be the Poisson
+process law of intensity $e^{-\beta u}\rho_{n,m}$. On every compact
+$u$-interval in $[0,\infty)$, for every fixed $D>0$,
+\begin{equation}\label{frozen}
+ P_k=\mathcal Q_n(u)+O_1(W^{-D}),\qquad
+ x_n=\mu(1-\kappa/W+O(W^{-2})),\qquad \kappa>0.
+\end{equation}
+Here $P_k$ uses the cells of Corollary~\ref{sharpgrid}.
+To verify this, put $c=k/n$, $\lambda=Ac^2$. Sections 1--4
+of \cite{grid} approximate the fixed-size law by the Poisson
+process with intensity $\rho_{n,k}$ to error $o_1(W^{-D})$ and give
+for every fixed nonnegative integer $b$
+\[
+ \rho_{n,k}=e^{-v_n(k)}
+ \sum_{a=0}^b\frac{(\lambda f)^a}{a!\,W^a}\nu_c+O_1(W^{-b-1}),
+ \qquad
+ d\nu_c=cH_c(y)e^{-\lambda t}\,dt\,dy
+\]
+on the four sides, with $f=t(\log t-2-\psi(y))$ as there.
+The coefficient measures are locally Lipschitz in $c$ in absolute
+mass by the uniform bounds on $H_c$ and its variation in $c$,
+exponential decay in $t$ and integrability of every fixed power
+of the endpoint logarithms. Now $c-c_*=O(W/L)$ and
+$v_n(k)=v_0+\beta u+O(W/L+1/h)$. These errors are smaller than
+every fixed inverse power of $W$ since $L=e^W/W$. Taking $b>D$
+and coupling the common intensity proves the first assertion.
+
+For the second assertion use $b=1$ at $m$. We need the strict
+sign of the mean correction. The integration by parts in the
+proof of Corollary 9.4 of \cite{grid} gives, for $Y$ of density
+proportional to $H_{c_*}$ and Euler's constant $\gamma$,
+\[
+ -\kappa=\frac{\nu_{c_*}(f)}{K(c_*)}
+ =-1-\gamma+\E[-\psi(Y)]\le 9/16-\gamma<0 .
+\]
+This scalar estimate is independent of $v_0$ and of any result on
+differences. In particular the comparison intensity in \eqref{frozen}
+is positive and its mass lies strictly below $\mu$.
+
+Let $p_j(x)=e^{-x}x^j/j!$ and put
+\[
+ a_j(x,s)=\left.D_{q,s}\big[p_j(xe^{-\beta u})\big]\right|_{u=0},
+ \qquad \mathcal G_s(x)=\sum_{j\ge0}|a_j(x,s)|.
+\]
+For $s=w/h$ in a bounded interval and $u$ as above, write
+$A_k=(h/w)^q\Delta_w^qP_k$. Then
+\begin{equation}\label{comparison}
+ \|A_k\|_1=\mathcal G_s(x_n e^{-\beta u})+O(W^{-D}),
+ \qquad \|\Delta^2 A_k\|_1=O(h^{-2}).
+\end{equation}
+Indeed, first apply \eqref{recover} with $z=\lfloor h/W^{D+1}\rfloor$
+to every test bounded by one. Use \eqref{frozen} with exponent
+$q(D+1)+D+2$ and the order $q+1$ bound in \eqref{envelope}.
+After multiplying by $(h/z)^q$ the error is $O(W^{-D})$.
+The scaled reference difference differs from $\mathcal Q_n^{(q)}(u)$
+by $O_1(z/h)$ by averaging the derivative over a cube.
+Its next derivative is bounded in norm by Poisson moments.
+This gives the derivative approximation for $h^q\Delta^q P_k$.
+Average it by \eqref{tel} for $w$. Replacing this discrete average
+by the cube integral costs $O_1(1/h)$ since the arguments move
+by at most $q/h$. The resulting law difference has the same mark
+kernel on each count layer, giving the asserted norm for either
+observation. The second bound follows from \eqref{tel} applied
+to $\Delta^2 P_k$ and the order $q+2$ estimate. For $w=th+O(1)$
+we can replace $s$ by $t$ in \eqref{comparison} at cost $O(1/h)$
+by the same cube representation.
+\begin{lemma}\label{neighbours}
+For each fixed $s\ge0$ there exist $j\ge0$, $\eta>0$ and $c>0$
+such that for $\mu-\eta<x<\mu$ the two numbers $a_j(x,s)$ and
+$a_{j+1}(x,s)$ have opposite signs and both have magnitude at least
+$c(\mu-x)$. The choice at $s=0$ works, after shrinking $\eta$,
+simultaneously for $0\le s\le\epsilon$ for some $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+We first prove simplicity of all positive roots in $x$ for each
+fixed $j,s$. At $s=0$ the relevant functions, up to constant
+factors, are $H_q=(x\,d/dx)^q(x^j e^{-x})$. This is the
+constant-parameter case of the generalised Bell polynomials
+after factoring out $x^j e^{-x}$ and reflecting $x$,
+cf.\ \cite{Duran}. For completeness, the remaining polynomial
+has degree $q$. When $j>0$, Rolle's theorem between consecutive
+zeros, including the vanishing limits at zero and infinity,
+gives $q$ distinct positive roots by induction. On the last
+interval use an interior extremum. For $j=0$ start at
+$H_1=-xe^{-x}$ and obtain $q-1$ positive roots in the same
+way, the polynomial also vanishing at zero. Degree forces simplicity.
+
+For $s>0$ set $p=e^{-\beta s}$ and $T_p g(x)=g(px)$. Now use
+$H_q=(I-T_p)^q(x^j e^{-x})$. After division by $x^j$ this is
+a sum of $q+1$ exponentials with distinct exponents and nonzero
+coefficients. It has at most $q$ zeros counting multiplicities on
+$[0,\infty)$ by dividing by one exponential, differentiating and
+applying Rolle's theorem inductively. For $j=0$ one zero is at zero.
+We show the upper bound on positive roots is attained, with
+successive roots satisfying $\xi_i/p<\xi_{i+1}$. For $q=1$ this
+follows directly from $e^{-x}-p^j e^{-px}$. In passing to
+$H_{q+1}=H_q-T_pH_q$ the initial sign is unchanged by the leading
+Taylor term of positive degree. The final sign reverses by the
+slowest exponential. At both $\xi_i$ and $\xi_i/p$ the new sign
+is the sign of $H_q$ just after $\xi_i$, by separation. Thus
+there is a root in each of
+\[
+ (0,\xi_1),\qquad (\xi_i/p,\xi_{i+1}),\qquad
+ (\xi_{\rm last}/p,\infty).
+\]
+If the old list is empty use the entire positive axis.
+This attains the bound and proves simplicity and separation.
+
+At $x=\mu$ the coefficients have zero sum and nonzero first moment,
+as is seen by applying $D_{q,s}$ to $\mu e^{-\beta u}$. Choose
+two indices with opposite nonzero signs. On the finite interval
+of indices between them, simplicity gives fixed signs just to
+the left of $\mu$ and the stated lower bound, so some adjacent
+pair works. Finally $a_j(x,s)$ is the average of
+$a_j(x\exp(-\beta s\sum_{i=1}^q y_i),0)$ over the unit $q$-cube.
+For small $s$ and $x$ close enough to $\mu$ from below, every
+argument remains in the original interval and is at most $x$.
+Averaging preserves both signs and the lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{peak}]
+Use $s$ in the small interval of Lemma~\ref{neighbours}, or the
+single value $t$ for rounded steps. For $0\le u\le u_0$ with
+$u_0>0$ small, \eqref{frozen} puts $x=x_n e^{-\beta u}$
+in the lemma's interval with $\mu-x\gg 1/W$. Thinning with
+retention $p=e^{-\beta v}$ transports the signed sequence at $x$
+to that at $px$ since thinning commutes with $D_{q,s}$.
+At output count $j$ two terms of opposite signs meet, so
+\[
+ \mathcal G_s(x)-\mathcal G_s(px)
+ \ge 2p^j\min\{|a_j(x,s)|,(j+1)(1-p)|a_{j+1}(x,s)|\}
+ \gg v/W
+\]
+for small $v>0$. Indeed the loss at each output is twice the
+smaller transported mass of the two signs.
+Take $z=\lfloor h/W^2\rfloor$, $v=z/h$ and $D=5$ in
+\eqref{comparison}, enlarging the compact interval for the probes.
+The drop is at least a constant times $W^{-3}$, whereas the
+error and curvature terms in \eqref{chord} sum to $O(W^{-4})$.
+Thus the norms strictly decrease at every step in this initial
+interval. If a competitor with $u\ge u_0$ remained along a
+subsequence, pass to a further subsequence with $w/h$ convergent.
+Theorem~\ref{global} and strict decrease of the limiting norm
+give a positive gap between $0$ and the entire range $u\ge u_0$,
+a contradiction. All comparisons apply also to the count law.
+\end{proof}
+
+\paragraph{A flat limiting endpoint.}
+Let $M_n=h\max_{m\le k<n^2}\tv(P_{k+1},P_k)$ and
+$M=\beta\mu p_{\lfloor\mu\rfloor}(\mu)$. Then, for either observation,
+\[
+ \frac{M_n}{M}=
+ \begin{cases}
+ 1-(1+\lfloor\mu\rfloor-\mu)\kappa/W+O(W^{-2}),&\mu\notin\mathbb Z,\\
+ 1-\mu\kappa^2/(2W^2)+O(W^{-3}),&\mu\in\mathbb Z.
+ \end{cases}
+\]
+Indeed \eqref{comparison} at $m$ with $s$ replaced by zero gives
+$M_n=\beta x_n p_{\lfloor x_n\rfloor}(x_n)+O(W^{-3})$.
+For integer $\mu$ the relevant branch is proportional to
+$x^\mu e^{-x}$ since $x_n<\mu$, and $p_{\mu-1}(\mu)=p_\mu(\mu)$.
+Taylor expansion on that branch gives the quadratic correction.

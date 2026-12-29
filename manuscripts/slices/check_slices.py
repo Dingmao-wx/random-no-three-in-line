@@ -231,6 +231,48 @@ def test_step():
     print(f"Coarse differences {checked}, last paired-label norm 2")
 
 
+def test_peak():
+    """Exact finite tests of the chord, overlap and root arguments."""
+    from itertools import product
+    chords = merges = roots = 0
+    for z in range(1, 6):
+        for a in product((-1, 0, 1), repeat=z+2):
+            b = max(abs(a[i+2]-2*a[i+1]+a[i]) for i in range(z))
+            assert z*(abs(a[1])-abs(a[0])) <= abs(a[z])-abs(a[0])+comb(z, 2)*b
+            chords += 1
+    for a in product((-1, 0, 1), repeat=5):
+        for p in (F(1, 4), F(1, 2), F(3, 4)):
+            out = [sum(a[i]*comb(i, y)*p**y*(1-p)**(i-y)
+                       for i in range(y, len(a))) for y in range(len(a))]
+            loss = sum(map(abs, a)) - sum(map(abs, out))
+            for j in range(len(a)-1):
+                if a[j]*a[j+1] < 0:
+                    assert loss >= 2*p**j*min(abs(a[j]), (j+1)*(1-p)*abs(a[j+1]))
+                    merges += 1
+    # At retention 1/2 write y=exp(-x/2^q). After removing x^j
+    # the difference is a polynomial in y. Use integer signs on a
+    # geometric mesh of rationals. Check separation via squaring.
+    for q in range(1, 6):
+        for j in range(9):
+            data = [(2**(q-i), (-1)**i*comb(q, i)*2**((q-i)*j))
+                    for i in range(q+1)]
+            signs = []
+            for k in range(0, 2305):
+                d = 2**(12 + k//32)
+                n = 4096 - 64*(k % 32)
+                if k == 0:
+                    n, d = 2**24 - 1, 2**24
+                y = F(n, d)
+                value = sum(c*n**m*d**(2**q-m) for m, c in data)
+                if value:
+                    signs.append((y, value > 0))
+            changes = [(u, v) for (u, s), (v, t) in zip(signs, signs[1:]) if s != t]
+            assert len(changes) == q - (j == 0), (q, j, changes)
+            assert all(v*v > w for (_, v), (w, _) in zip(changes, changes[1:]))
+            roots += len(changes)
+    print(f"Chord inequalities {chords}, adjacent losses {merges}, separated roots {roots}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -241,3 +283,4 @@ if __name__ == "__main__":
     test_thinning()
     test_scores()
     test_step()
+    test_peak()
