@@ -1,0 +1,5 @@
+certified optima, subset enumeration and power duality: 3159
+overlapping triples: {'density': '11/68', 'subset': [0, 1, 2, 3], 'costs': [['11/68', '11/102', '13/204'], ['0', '7/408', '11/680']]}
+rejected modified certificates: 3
+palette rounding checks: 260452
+Finite checks only. The probabilistic estimates use the manuscript proofs.

@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Vertex demands.** [Theorem 2.2](manuscripts/demands/demands.pdf#page=3) transfers ordinary colouring bounds to independent integer demands, with no growth restriction on the demand ceiling. For linear blocks it gives matching integral and fractional bounds with a weighted density. On the random square grid the mean and upper endpoint of i.i.d. marks govern two different terms. See the [proof guide and exact flow certificates](reports/demands.md).
+
 **Critical random grid.** [Section 14 of the main draft](manuscripts/grid/grid.pdf#page=66) gives a single quadratic minimization for fractional moments and the best testing risk at every cost ratio. Under uniform planting it separates the recovery transition from the ordinary maximum and locates the small overlap at the spatial second moment times k²/P. The [proof guide and calculator](reports/grid-critical.md) give the assumptions. [Section 15](reports/grid-decision.md) shows that a typical observation selects one of the overlap ranges. All limiting weights can occur inside the stated centre. [Section 16](reports/grid-window.md) uses a symmetric deletion identity for any prior to give Gaussian quantile lower bounds on both recovery widths, including a square-root lower bound at fixed sample size.
 
 **Common mixing law.** [Section 17](reports/grid-mixture.md) represents the two mean recovery curves by Gaussian mixtures with the same law of shifts. Attaining one width lower bound for a single pair of levels forces Gaussian profiles in both experiments. Whether this happens for the grid remains open. [Section 18](reports/grid-plantcentre.md) identifies the shift as a function of the hidden set alone and reduces equality to a two-observation test at half height.
@@ -67,6 +69,7 @@ Research drafts for independent review. The collection studies random samples of
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 27 | [Source](manuscripts/witness-moments/) |
 | [Random transversals and the Sibuya law at the first moment threshold](manuscripts/transversals/transversals.pdf) | 10 | [Source](manuscripts/transversals/) |
 | [Spatial rates in the random no-three-in-line problem](manuscripts/spatial-rates/spatial-rates.pdf) | 14 | [Source](manuscripts/spatial-rates/) |
+| [Multicolouring random restrictions with vertex demands](manuscripts/demands/demands.pdf) | 8 | [Source](manuscripts/demands/) |
 | [Extremal sets in random restrictions of block systems](manuscripts/blocks/blocks.pdf) | 119 | [Source](manuscripts/blocks/) |
 | [Colouring random restrictions of triple systems with small codegrees](manuscripts/triples/triples.pdf) | 21 | [Source](manuscripts/triples/) |
 

@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Multicolouring random restrictions}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\op}{o_{\Prb}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wt}[1]{\lVert #1\rVert_1}
+\hypersetup{pdftitle={Multicolouring random restrictions with vertex demands}}
+\begin{document}
+\paperheading{Multicolouring random restrictions\\with vertex demands}
+\begin{abstract}
+Each retained vertex asks for a random number of distinct colours.
+Each colour must form an independent set. We give a transfer theorem
+from ordinary colouring to arbitrary independent demands with a
+common upper bound, which may grow without restriction. The key
+parameter is a weighted induced density computed from the mean
+demands before sampling. For linear block systems with polynomial
+block sizes and degrees we obtain matching integral and fractional
+bounds. We also give an upper bound for triple systems of small
+codegree. On the square grid a second term comes from the maximum
+load on a line. For identically distributed bounded marks the two
+terms use the mean and the upper endpoint respectively. The proofs
+use three earlier research drafts, with the precise inputs listed
+below.
+\end{abstract}
+
+\section{The problem and two applications}
+
+Let $\cH$ be a simple $r$-uniform hypergraph on $N$ vertices and
+$h=r-1$. A legal set contains no edge. At vertex $x$ draw an
+integer $W_x$ between zero and $M$, independently over vertices.
+Independently retain each vertex with probability $p$, writing
+$R$ for the sample. Set $a_x=\E W_x/M$, where $M\ge1$ is any
+integer, possibly depending on $N$. A colour is a legal subset
+of $R$. We minimize the number $\chi_W(R)$ of colours needed to
+cover each $x\in R$ at least $W_x$ times. Repeated legal sets
+are allowed as distinct colours. In $\chi_{f,W}(R)$ colours can
+have arbitrary nonnegative real weights and we minimize total
+weight. Local demands in fractional graph colouring are studied
+in \cite{KP}. Here the randomness is in the vertex sample and
+the demands on a fixed host.
+
+For a nonnegative vector $v$ put
+\begin{equation}\label{density}
+ e(v)=\sum_{E\in\cH}\prod_{x\in E}v_x,\qquad
+ \cD(a)=\max_{U\subseteq[N]}\frac{e(a\mathbf1_U)}{\wt{a\mathbf1_U}},
+\end{equation}
+with zero ratios for zero denominators. A linear block system is
+a family of subsets in which two distinct points share at most
+one block. Its forbidden edges are all $r$-sets inside a block.
+
+\begin{theorem}[Linear blocks]\label{blocks}
+Suppose $r\ge3$ is fixed, the block sizes and point degrees are
+at most $B,D$ respectively, $B,D\ge N^\zeta$ for fixed $\zeta>0$
+and $BD\le 2N$. Suppose
+\[
+ d=\log(pBD^{1/h})\to\infty,\quad d=o(\log N),\qquad
+ S=DB^h/r!,\quad b=p(S/d)^{1/h}.
+\]
+For either independent sampling or a uniform sample of integral
+size $Np$, both $X=\chi_W(R)$ and $X=\chi_{f,W}(R)$ satisfy
+\begin{equation}\label{blockclaim}
+ \frac{X}{Mb}=\left(\frac{\cD(a)}S\right)^{1/h}+\op(1).
+\end{equation}
+\end{theorem}
+
+In particular any two demand mechanisms with identical means have
+the same first-order value on this scale. Taking $M=1$ and
+Bernoulli marks gives unequal independent retention rates $pa_x$.
+The error is additive, and gives relative asymptotics if
+$\liminf\cD(a)/S>0$. The conclusion is for every predetermined
+sequence of laws. It allows no choice of the laws after seeing $R$.
+
+For the square $[n]^2$ take all collinear triples as edges. Put
+\[
+ L=\log n,\quad \ell=\log L,\quad \lambda=np,\qquad
+ H=\frac{L}{2\log(L/\min(\lambda,L^{2/3}))}.
+\]
+For $v\in[0,1]^{n^2}$ define $Q(v)\ge1$ by
+\begin{equation}\label{qdef}
+                 Q(v)^2\log Q(v)=p^2\cD(v).
+\end{equation}
+
+\begin{theorem}[Square grid]\label{grid}
+Let $1\le\lambda\le L^C$ for fixed $C>0$. Suppose that for
+each fixed $\epsilon>0$ there is a constant $c_\epsilon>0$
+such that for all sufficiently large $n$,
+\begin{equation}\label{top}
+  \sum_x\Prb(W_x\ge(1-\epsilon)M)\ge c_\epsilon n^2 .
+\end{equation}
+In both sampling models of Theorem~\ref{blocks},
+\[
+ \chi_{f,W}(R)\sim\chi_W(R)\sim M\max\{H,Q(a)\}
+ \qquad\text{in probability}.
+\]
+When $\lambda/\sqrt{L/\ell}\to\infty$, the same conclusion holds
+if \eqref{top} is replaced by $\sum_x a_x\gtrsim n^2$.
+\end{theorem}
+
+Here $H$ represents half the largest line occupancy in the range
+where it matters. The cutoff $L^{2/3}$ merely keeps the formula
+defined when the density term dominates. For i.i.d.\ marks of
+fixed law with maximum $M$ of positive probability and mean $m$,
+$\cD(a)=(m/M)^2(3/\pi^2+o(1))n^2L$ by \cite[Theorem 14.1]{Grid}.
+Consequently, for fixed $\alpha>0$ and $\lambda\sim\alpha\sqrt{L/\ell}$,
+\begin{equation}\label{example}
+       \frac{\ell}{L}\chi_W(R)\ \longrightarrow\
+                 \max\{M,\alpha m\sqrt3/\pi\}
+                     \quad\text{in probability}.
+\end{equation}
+Indeed $H\sim L/\ell$ and $\log Q(a)\sim\ell$.
+With unit demand everywhere and with demand zero or two equally
+likely, the means agree. At $\lambda=1$ the two answers are
+asymptotic to $L/(2\ell)$ and $L/\ell$ respectively. When
+$\lambda/\sqrt{L/\ell}\to\infty$,
+their leading terms coincide.
+
+\paragraph{Inputs from companion drafts.}
+We use the ordinary colouring estimates in \cite[Theorem 23.1]{Blocks},
+\cite[Theorem 1.1]{Triples} and \cite[Theorems 10.1 and 14.1]{Grid}.
+For the converses we use the partition function upper bound
+in \cite[Lemma 13.2]{Blocks} and the entropy inequality for
+arbitrary block weights in \cite[Lemma 8.1]{Grid}. These are
+research manuscripts awaiting independent verification. We give
+the transfer proofs here so that dependence on these inputs
+can be checked separately.
+
+\section{A transfer principle for arbitrary hypergraphs}
+
+Write $\Delta$ for maximum degree and $\Delta_2$ for maximum
+pair degree. For a set $X$ abbreviate $\cD(\mathbf1_X)$ to
+$\cD[X]$. The normalization $S$ in this section can be any
+positive number.
+
+\begin{lemma}[Allocation and thinning]\label{thin}
+Suppose $\Delta=O(S)$ and $\Delta_2\log N=o(S)$ for fixed $r\ge2$.
+For independent inclusions with probabilities $a_x\in[0,1]$,
+let $X$ be the resulting set. Then
+\[
+                    \cD[X]=\cD(a)+\op(S).
+\]
+Moreover $\cD$ is coordinatewise nondecreasing, homogeneous of
+degree $h$, and for $a,b\in[0,1]^N$,
+\begin{equation}\label{lip}
+             |\cD(a)-\cD(b)|\le\Delta\|a-b\|_\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The inequality $e(v)\le t\wt v$ for all $0\le v\le a$ is
+equivalent to the same test at all corners, since the difference
+is affine in each variable separately. This proves monotonicity.
+Homogeneity is immediate. To see \eqref{lip}, compare $v\le a$
+with $u=\min(v,b)$ coordinatewise. Telescope each product.
+For each changed factor retain one other factor, bounded by
+the corresponding $v_y$, and bound the remaining factors by
+one. Choose the retained indices by a cyclic shift within the
+edge. Then
+\[
+ e(v)-e(u)\le\|a-b\|_\infty\sum_E\sum_{y\in E}v_y
+                  \le\Delta\|a-b\|_\infty\wt v.
+\]
+Use $\wt u\le\wt v$ and interchange the vectors.
+
+Allocate the cost $\prod_{y\in E}a_y$ of each edge $E$ among
+its vertices with capacities $a_x\cD(a)$. Such an allocation
+exists by max-flow min-cut. Connect the source to each edge
+node with the stated cost, each edge to its vertices with
+unlimited capacity and each vertex to the sink with its capacity.
+With vertex set $U$ on the source side the best cut saves at
+most $e(a\mathbf1_U)$ in source arcs, covered by the capacities
+of $U$. For edges of positive cost let $s_{Ex}$ be the fraction
+of cost assigned to $x$. Ignore the other edges, which are
+absent almost surely.
+
+Conditional on $x\in X$, the load from giving $s_{Ex}$ of
+each surviving unit edge to $x$ has mean at most $\cD(a)$,
+by dividing its allocated cost by $a_x$. Changing membership
+of $y\ne x$ affects this load by at most the pair degree
+$d_{xy}$. Since $\sum_{y\ne x}d_{xy}^2\le h\Delta_2\Delta$,
+the bounded differences inequality and a union bound show that
+all surviving loads are at most $\cD(a)+\op(S)$ simultaneously.
+Indeed the tail at $\epsilon S$ is at most
+$\exp(-2\epsilon^2 S^2/(h\Delta_2\Delta))$ per vertex if
+$\Delta>0$. Every induced density is bounded by the maximum load.
+
+For the other direction it suffices to work along sequences
+where $\cD(a)\gtrsim S$. Fix a maximizing $U$ and put
+$v=a\mathbf1_U$, $A=\wt v$. Counting ordered pairs gives
+$r h e(v)\le\Delta_2 A^2$, so $A\to\infty$.
+The size of $X\cap U$ concentrates around $A$. The number of
+edges inside it has mean $e(v)$ and variance at most
+$r\Delta e(v)$, by summing over intersecting edge pairs.
+Chebyshev's inequality proves the lower bound.
+\end{proof}
+
+\begin{theorem}[Transfer of an ordinary colouring bound]\label{transfer}
+Under the degree assumptions of Lemma~\ref{thin}, suppose for
+every deterministic $X\subseteq[N]$ the ordinary chromatic
+number satisfies, for some deterministic $b>0$,
+\begin{equation}\label{hyp}
+ \chi(R\cap X)\le b\left((\cD[X]/S)^{1/h}+\op(1)\right)
+\end{equation}
+in independent sampling, uniformly over the choice of $X$.
+Then $\chi_W(R)/(Mb)\le(\cD(a)/S)^{1/h}+\op(1)$.
+\end{theorem}
+\begin{proof}
+Fix an integer $t\ge2$. Set
+\[
+ c=\max(1,\lfloor M/t\rfloor),\quad k=\lceil M/c\rceil,
+ \quad j_x=\lceil W_x/c\rceil,\quad
+ q_x=\E j_x/k,\quad \tau=ck/M .
+\]
+We have $k\le 2t$, $1\le\tau\le1+1/t$ and
+$a_x\le\tau q_x\le a_x+1/t$. For $M<t$, rounding is exact.
+At each vertex choose $j_x$ distinct palettes uniformly from $k$,
+using independent randomness over vertices. Each palette sees
+a set $X_i$ of vertices with independent indicators of means
+$q_x$, independent of $R$. Different palettes may be dependent.
+
+Colour $X_i\cap R$ ordinarily, using disjoint colours for
+different palettes. Make $c$ distinct copies of each colour.
+This meets every demand, so
+\begin{equation}\label{palette}
+                 \chi_W(R)\le c\sum_{i=1}^k\chi(X_i\cap R).
+\end{equation}
+Condition on the palette sets before sampling. Apply
+\eqref{hyp}, Lemma~\ref{thin} and the union bound for at most
+$2t$ sets. The resulting upper bound after division by $Mb$ is
+$\tau(\cD(q)/S)^{1/h}+\op(1)$. Since $\|q-a\|_\infty\le1/t$,
+\eqref{lip} and $\Delta=O(S)$ make this at most
+$(\cD(a)/S)^{1/h}+O(t^{-1/h})+\op(1)$. Existence of a colouring
+depends only on $R,W$, so the extra randomness can be integrated
+out. Take the probability limit first and then let $t$ grow.
+\end{proof}
+
+\begin{corollary}[Small pair degrees]\label{triples}
+For a simple triple system suppose $1\le D\le N^2$,
+$\Delta\le D$, $\max(1,\Delta_2)\le\sqrt D\,N^{-\zeta}$
+for fixed $0<\zeta\le1/8$, and
+$A=Dp^2\to\infty$, $\log A=o(\log N)$. Then
+\[
+ \chi_W(R)\le M\sqrt{2A/(3\log A)}
+              \left(\sqrt{3\cD(a)/D}+\op(1)\right).
+\]
+\end{corollary}
+\begin{proof}
+Use \cite[Theorem 1.1]{Triples} on the host restricted to $X$,
+keeping all other vertices as isolated vertices. This gives
+\eqref{hyp} for $S=D/3$, with any additive one negligible.
+Uniformity follows by taking a worst deterministic sequence.
+Apply Theorem~\ref{transfer}. No matching lower bound holds
+in general, since the triples $(x,y,x+y)$ on three copies of a cyclic group
+have pair degree one and are two-colourable. With group order
+$m$, take $D=m$, $a=\mathbf1$, so $3\cD(a)=D$.
+\end{proof}
+
+\section{Matching fractional bounds for linear blocks}
+
+\begin{proof}[Proof of Theorem~\ref{blocks}]
+Here $\Delta\le DB^h/h!$ and $\Delta_2\le B^{h-1}$.
+For each $X$ intersect the blocks with $X$, discard those
+of size below $r$ and keep the same ground set. Theorem 23.1
+of \cite{Blocks} gives \eqref{hyp}, uniformly by the deterministic
+sequence argument. The upper bound follows from
+Theorem~\ref{transfer}.
+
+It suffices to prove the converse on subsequences where
+$\cD(a)\ge c_0 S$ for fixed $c_0>0$. Fix a small constant
+$\eta>0$. Set entries of $a$ below $\eta$ to zero. This
+costs at most $\eta\Delta$ in density by \eqref{lip}.
+Take a maximizing subset $U$ for the new vector, removing
+its zero entries. Write $v=a\mathbf1_U$, $A=\wt v$,
+$u=|U|$ and $R_0=e(v)/A\gtrsim S$. The pair bound in
+Lemma~\ref{thin} gives $u\ge A\gtrsim BD$ and $A\ge\eta u$.
+
+Restrict the blocks to $U$, retaining those of size at least
+$\delta B$ for small fixed $\delta>0$. Denote the resulting
+family by $\mathcal F$. Each vertex still lies on $\Omega(D)$
+blocks. Indeed removing $x$ from the maximizing set costs at
+least $v_x R_0$ in edge weight. After division by $v_x$, each
+discarded incident block costs at most $(\delta B)^h/h!$,
+and each retained one at most $B^h/h!$. Write $v(F)=\sum_{x\in F}v_x$
+and put
+\[
+ R_1=\frac1{r! A}\sum_{F\in\mathcal F}v(F)^r
+           = R_0+O((\delta^h+B^{-1})S).
+\]
+Indeed the discarded distinct products cost $O(\delta^h S A)$
+and repeated indices in a power cost $O_r(B^{r-2}v(F))$
+per block by fixing a coinciding pair.
+
+Set $b_0=p(R_1/d)^{1/h}$, $d_0=\log b_0\sim d$,
+$\mu=p/b_0$ and $m=u\mu$. Use the normalized pairing
+$\overline{f}=u^{-1}\sum_{x\in U}f_x$ and write
+\[
+ \Phi(y)=\frac{\mu^h}{r!u d_0}\sum_{F\in\mathcal F}y(F)^r,\qquad
+ G_x=u\,\partial_x\Phi(v),\qquad w_x=G_x-1 .
+\]
+Then $\Phi(v)=\bar v d/d_0$, $\overline{vG}=r\Phi(v)$
+and $G_x=O(1)$. The one-type hypotheses of
+\cite[Lemma 13.2]{Blocks} hold on $U$ since $BD=O(u)$,
+$\log u\asymp\log N$, $|\mathcal F|\le Du/(\delta B)$,
+the retained degrees have the above lower bound and
+$D(B\mu)^h\asymp d_0$. Both $m$ and $up$ grow polynomially
+since $u\gtrsim BD$ and $h\ge2$.
+
+Use activities $p\exp(d_0 w_x)=\mu\exp(d_0G_x)$.
+A specified $k$-set is sampled with probability $p^k$.
+The cited upper bound on the partition function therefore gives
+\begin{align*}
+ \log\E\sum_{I\subseteq R\cap U\ {\rm legal\ for}\ \mathcal F}
+          \exp\left(d_0\sum_{x\in I}w_x\right)
+ &\le m\sup_{y\ge0}\left\{\overline{y(1-\log y)}
+             +d_0(\overline{yG}-\Phi(y))\right\}+o(m)\\
+ &\le m(1+h d_0\Phi(v))+o(m).
+\end{align*}
+The second inequality uses the tangent at $v$ and
+$z(1-\log z)\le1$. Thus with high probability each legal
+set has total positive score at most $m(h\Phi(v)+2/d_0)$
+on $U$, by Markov and deletion of negative sites.
+On the other hand the signed total
+$\sum_{x\in R\cap U}W_x w_x/M$ has expectation
+$pu(r\Phi(v)-\bar v)$ and variance $O(pu)$ by independence.
+Summing positive scores over a fractional cover yields
+\[
+ \frac{\chi_{f,W}(R)}{M}
+ \ge b_0\frac{r\Phi(v)-\bar v+\op(1)}
+                   {h\Phi(v)+2/d_0}=(1+\op(1))b_0 .
+\]
+Here $\bar v\ge\eta$ is used before taking limits.
+Send $\delta,\eta$ to zero after the probability limit.
+\end{proof}
+
+\paragraph{Uniform samples.}
+For Theorem~\ref{blocks} and Corollary~\ref{triples}, keep the same
+marks and a uniform ordering, sandwiching the fixed sample
+between independent samples of rates $p(1\pm(Np)^{-1/4})$
+in the sense of nested prefixes. Their two counts have the
+corresponding binomial laws. The sandwich holds with high
+probability by concentration, as $Np\to\infty$ in both cases (for triples use $D\le N^2$).
+All scales change by factors $1+o(1)$, and both covering
+numbers are monotone. The same argument applies to the grid.
+At the lower endpoint $\lambda=1$ the proof below also works
+for $1/2\le\lambda\le L^{C+1}$.
+
+\section{Lines and density on the square}
+
+\begin{proof}[Proof of Theorem~\ref{grid}]
+Use $N=n^2$, $S=n^2 L$ and $b_n=\sqrt{L/\ell}$.
+The block in a primitive direction of maximum coordinate $j$
+has size at most $2n/j$, and there are at most $4j$ such
+directions up to sign. Summing squares through a vertex gives
+$\Delta=O(S)$, and $\Delta_2\le n$. We have $\cD(a)\asymp S$.
+Indeed both hypotheses on marks imply $\sum_x a_x\gtrsim N$,
+so $a$ is bounded below on a positive density subset.
+Apply the deterministic density estimate for arbitrary dense
+subsets in \cite[Theorem 14.1 and proof]{Grid} and monotonicity.
+In particular $Q(a)\asymp_C\lambda b_n$ and
+$\log Q(a)\asymp_C\ell$.
+
+\paragraph{The contribution of a single line.}
+For $1/2\le\lambda\le L^{2/3}$ the largest occupancy of the
+full sample is at most $(2+o_{\Prb}(1))H$. In fact there
+are $O(nj^2)$ lines of height $j$ meeting the square in
+at least two sites, by counting levels of each primitive normal.
+For $k=\lceil(1+\epsilon)2H\rceil$ a union bound gives
+\[
+       O(n)(2e\lambda/k)^k\sum_{j\ge1}j^{2-k}=o(1),
+\]
+since $\log(k/(2e\lambda))=(1+o(1))\log(L/\lambda)$.
+For $\lambda>L^{2/3}$ the maximum is
+$O_{\Prb}(\lambda+L)=\op(Q(a))$ by the binomial tail and
+a union bound over at most $n^4$ lines. Also $H=o(Q(a))$
+if $\lambda/b_n\to\infty$.
+
+Under \eqref{top} there are $\Omega_\epsilon(n)$ rows each
+with $\Omega_\epsilon(n)$ sites where the probability of a
+mark at least $(1-\epsilon)M$ is bounded below by a positive
+constant depending only on $\epsilon$. This follows by
+thresholding the probabilities, then the row counts.
+For $\lambda\le L^{2/3}$ the number of retained such high
+marks in each row dominates a binomial variable with
+$\lfloor c n\rfloor$ trials and success probability $cp$
+for some fixed $c>0$. At $k=\lfloor(1-\epsilon)2H\rfloor$
+its point mass is at least
+\[
+       \exp\{-k\log(k/\lambda)-O_c(k+\lambda)\}
+                      =n^{-1+\epsilon+o(1)}.
+\]
+This follows from $\binom{m}k\ge(m/k)^k$ and $cp=o(1)$.
+Rows are independent, so with high probability one row
+has at least $k$ such sites. Each colour covers at most
+two, proving the fractional lower bound from $H$ as
+$\epsilon\downarrow0$.
+
+\paragraph{The upper bound.}
+Use the palettes of Theorem~\ref{transfer} for fixed $t$.
+We have $q_x\ge a_x/\tau$, so each $X_i$ has size
+$\Omega(N)$ with high probability. By Lemma~\ref{thin},
+$\cD[X_i]=\cD(q)+\op(S)$, with $\cD(q)\asymp S$.
+Condition on $X_i$. For a deterministic dense subset $X$,
+\cite[Theorems 10.1 and 14.1]{Grid} give the ordinary
+chromatic number in a uniform ordering of $X$ up to relative
+$o_{\Prb}(1)$ simultaneously for prefix sizes $n\le m\le nL^{C+2}$.
+It is the larger of half the largest occupancy and the root
+of $Q^2\log Q=(m/|X|)^2\cD[X]$. This input is uniform
+over the deterministic choice of the dense subset.
+
+When $\lambda\to\infty$, the count in $X_i$ is
+$(1+\op(1))p|X_i|$ and falls in this range with high probability.
+The root is $(1+\op(1))Q(q)$ by monotonicity of $Q^2\log Q$,
+and the largest occupancy is bounded by that of $R$.
+If $\lambda=O(1)$, enlarge $R$ using a fixed multiple of $p$
+so that each count exceeds $n$ with high probability.
+The root is then $O(b_n)=o(H)$ and this change of rate
+multiplies $H$ by $1+o(1)$. This covers all sequences by
+subsequences. Thus \eqref{palette} gives the upper bound
+$M\tau(1+\op(1))\max\{H,Q(q)\}$. Now
+$\cD(q)=\cD(a)+O(S/t)$ by \eqref{lip}, so letting $t$
+grow proves the desired estimate.
+
+\paragraph{A score for the density lower bound.}
+Fix a sufficiently small $\eta>0$, truncate $a$ below $\eta$
+to zero and choose $U,v,A,u,R_0$ as in the block proof.
+Again $R_0\ge\cD(a)-O(\eta S)\gtrsim S$, $A\ge\eta u$.
+Keep only lines of height $j$ between $K=\exp(\sqrt L)$
+and $n/K$, restricted to $U$ with at least two sites.
+Other heights cost $O(n^2\sqrt L)$ in degree per vertex
+by the direction count. On the remaining lines
+$\max_x\sum_{F\ni x}|F|=O(n^2/K)$ by summing $O(n)$
+per height. Consequently, allowing repetitions in the cubes,
+\[
+ R_1=\frac1{6A}\sum_F v(F)^3=R_0+o(S).
+\]
+Indeed the cost of repetitions is $O(\sum_F |F|v(F))$.
+The retained distinct triples still have weight $\gtrsim AS$.
+Their maximum pair degree is at most $2n/K$, hence
+$u\ge A\gtrsim nKL$ by the weighted pair count.
+
+Define $Q>1$ by $Q^2\log Q=p^2R_1$. Put
+\[
+ z_F=pv(F)/Q,\quad V_x=\tfrac12\sum_{F\ni x}z_F^2,\quad
+ T=\tfrac16\sum_F z_F^3=(pA/Q)\log Q,\qquad s=pu/Q.
+\]
+Then $\sum_x v_x V_x=3QT/p$, $\max V_x=O(\log Q)$,
+$s\gtrsim K L/b_n$ and $T\ge\eta s\log Q$.
+For clarity we verify the error conditions of
+\cite[Lemma 8.1]{Grid} on these $u$ sites. Take its truncation
+parameter $r_0=\tfrac12\log K$. Then
+\[
+ \frac{\max V_x}{r_0}=o(1),\qquad
+ \frac{e^{r_0}}u\sum_F z_F^2
+ \lesssim \frac{K^{1/2}p^2 n^2}{K Q^2}=o(1),\qquad
+ (\max z_F)\log u\lesssim\frac{pnL}{KQ}=o(1).
+\]
+Choose its tolerance $\xi\downarrow0$ slowly enough that
+the last bound remains $o(1)$ after multiplication by
+$\xi^{-2}$. With $\beta=(1-\xi)^2/(1+C'\max V_x/r_0)$
+for the absolute constant of that lemma, set
+$w_x=\beta V_x-\log Q$. For any random legal $k$-set $I$
+in $U$ the cited inequality gives
+\[
+ H(I)+\E\sum_{x\in I}w_x+k\log p
+ \le 2T+O(\max V_x)+k\log s-\log(k!)+o(1)k ,
+\]
+where $H(I)$ is entropy and the error is uniform in $k$.
+Choose probabilities proportional to the exponential of the
+score sum in each nonempty layer. Exponentiate, use the
+inclusion probability $p^k$, and sum the exponential series.
+The log expected sum of these weights on sampled legal sets
+is at most $2T+O(\max V_x)+s e^{o(1)}=(2+o(1))T$.
+Markov and heredity bound every positive score sum by
+$(2+\op(1))T$. In contrast the signed score
+$\sum_{x\in U\cap R}W_x w_x/M$ has expectation
+$(3\beta-1)QT$ and variance $O(pu\log^2 Q)=o((QT)^2)$.
+The fractional cover therefore costs at least
+$(1-\op(1))MQ$. Finally $R_1=\cD(a)+O(\eta S)+o(S)$.
+Let $\eta$ decrease to zero. The uniform-sample sandwich
+above completes the proof.
+\end{proof}
+
+\section{Computing and combining demand profiles}
+
+Two finite certificates serve different purposes. The allocation
+in Lemma~\ref{thin} certifies an upper bound on $\cD$. To find
+an optimizer for rational input, start at price zero and run
+the same cut with capacities $t a_x$ at the vertices. If the
+source side saves positive cost, replace $t$ by the ratio in
+\eqref{density} on its vertices. The price strictly increases
+among finitely many ratios until the cut certifies optimality.
+A maximizing set and feasible shares then certify the two
+inequalities independently. For large blocks an alternative uses
+block sums alone.
+
+\begin{proposition}[A support formula]\label{dual}
+For nonempty linear block families with blocks of size at least
+$r$ put
+\[
+ P(v)=\frac1{r!}\sum_F v(F)^r,\quad
+ G(a)=\max_{U\subseteq[N]}
+  \left(\frac{P(a\mathbf1_U)}{\wt{a\mathbf1_U}}\right)^{1/h},
+ \qquad J=\max_x\sum_{F\ni x}|F|^{r-2}.
+\]
+With the same zero convention, for $a\ge0$ we have
+\begin{equation}\label{support}
+ G(a)=\sup_{z\ge0,\ z\ne0}
+ \frac{\sum_x a_x\left(r\sum_{F\ni x}z_F^h-r!\right)_+}
+            {h\sum_F z_F^r}.
+\end{equation}
+In particular $G$ is subadditive. On the unit cube,
+\[
+   0\le G(a)^h-\cD(a)\le \binom r2 J/r! .
+\]
+\end{proposition}
+\begin{proof}
+The test $G(a)\le1$ says $r!P(u)\le r!\wt u$ for all
+$0\le u\le a$, since the maximum of the difference occurs
+at a corner by convexity. The identity
+$y^r=\sup_{t\ge0}(r t^h y-h t^r)$ for $y\ge0$ follows
+from the tangent inequality with equality at $t=y$.
+Apply it block by block. For each fixed $z$ the maximum
+linear term over the box is exactly the numerator of
+\eqref{support}. Thus the two sides have the same unit
+sublevel set and both are homogeneous of degree one.
+The right side is a supremum of linear functions.
+To estimate repeated tuples, fix a coinciding pair of
+positions. Their summed product is at most $u(F)$ on
+the unit cube. Bound the other factors by one and sum
+over positions and blocks.
+\end{proof}
+
+For the block model $J\le DB^{r-2}=o(S)$, and for the grid
+$J\le2n^2=o(n^2 L)$ by pair uniqueness. Thus the density
+terms in the two theorems are governed by the same convex
+function up to vanishing errors on the respective scales.
+For instance, any finite list of profiles $a^i$ with
+$G(a^i)\le b$ has $G(\sum_i t_i a^i)\le b$ for nonnegative
+$t_i$ summing to one. This statement about mean demands does
+not control the largest mark on a line. The term $H$ in
+Theorem~\ref{grid} is needed separately. The use of block
+prices extends the unweighted subset test in
+\cite[Section 23]{Blocks}.
+
+\paragraph{Attainment and a check with rational data.}
+If $G(a)>0$, choose a maximizing corner $u=a\mathbf1_U$.
+The choice $z_F=u(F)/G(a)$ attains \eqref{support}. Indeed
+at $a/G(a)$ the corner $u/G(a)$ makes the power test tight,
+and these block prices make all tangent inequalities equalities.
+With $g=G(a)^h$ the identity after clearing denominators reads
+\[
+ \sum_x a_x\left(r\sum_{F\ni x}u(F)^h-r!g\right)_+
+             =h\sum_F u(F)^r .
+\]
+No extraction of roots is needed to check this equality.
+
+For an example of the distinct-edge certificate take edges
+$\{0,1,2\},\{1,2,3\}$ with means $(1,2/3,1/2,1/10)$.
+These edges need not come from linear blocks. The whole set
+has ratio $11/68$. In increasing vertex order within each edge,
+one valid allocation of costs is
+\[
+       (11/68,11/102,13/204),\qquad
+       (0,7/408,11/680).
+\]
+Their row sums are $1/3$ and $1/30$. Each vertex receives
+exactly $11/68$ times its mean, proving optimality.
+The accompanying program computes both certificates for
+\eqref{density} by rational arithmetic. The separate check
+of the support formula uses linear blocks only.
+
+\paragraph{Limits of the argument.}
+The upper bound transfers to other hosts whenever
+\eqref{hyp} holds. For lower bounds our proofs used scores
+specific to each host. When the largest marks are confined to
+a vanishing fraction of grid sites, \eqref{top} may fail and
+the correct local term can depend on how those sites meet lines.
+We make no general claim in that regime near the transition.
+
+\paragraph{Verification and authorship.}
+OpenAI Codex assisted with mathematical exploration, proof
+development, drafting, typesetting and verification code.
+This research draft awaits independent human review.
+
+\begin{thebibliography}{9}
+\bibitem{KP} T. Kelly and L. Postle, Fractional coloring with local
+demands and applications to degree-sequence bounds on the independence
+number, \href{https://arxiv.org/abs/1811.11806}{arXiv:1811.11806}.
+\bibitem{Blocks} Extremal sets in random restrictions of block systems,
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c5eb6c26bac1593b576511054e3ec7c4d3ff6a21/manuscripts/blocks/blocks.pdf}{companion draft}, Sections 13 and 23.
+\bibitem{Triples} Colouring random restrictions of triple systems with
+small codegrees, \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c5eb6c26bac1593b576511054e3ec7c4d3ff6a21/manuscripts/triples/triples.pdf}{companion draft}, Theorem 1.1.
+\bibitem{Grid} Chromatic transitions in random grids and linear block
+systems, \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c5eb6c26bac1593b576511054e3ec7c4d3ff6a21/manuscripts/extremes/extremes.pdf}{companion draft}, Sections 8, 10 and 14.
+\end{thebibliography}
+\end{document}
