@@ -1,0 +1,375 @@
+\subsection{The constant at the threshold}\label{sec:critpeak}
+
+At $\kappa(x)=1/(2A)$ the logarithmically normalized upper
+limit vanishes. We compute the upper limit on the ordinary
+quadratic scale. This requires the constant term of the sawtooth
+increment, including the part beyond the first integer crossing.
+
+\begin{lemma}\label{lem:constant}
+With the notation and endpoint conventions of
+Lemma~\ref{lem:sawblock}, uniformly for $w=m^2|v|\le1/2$,
+\begin{equation}\label{ct:saw}
+ S(r+v)-S(r^{\operatorname{sgn}v})
+ =-v\left(\log\frac1{m|v|}+1\right)+O(|v|w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $d=|v|$, $J=\lceil1/w\rceil$ and $N=mJ$. Up to $N$
+the $O(1)$ crossings in Lemma~\ref{lem:sawblock} cost
+$O(m^2d^2)=O(dw)$. The linear contribution is
+$-v(\log(1/(md))+\gamma)+O(dw)$ by the harmonic sum,
+since $1\le Nmd<1+w$ and $1/N\le w$. Here $\gamma$ is
+Euler's constant.
+
+In a tail block $K<k\le K+m$ with $K=mj$, $j\ge J$, replace
+$k^{-2}$ by $K^{-2}$. The absolute sum estimate in
+Lemma~\ref{lem:sawblock} makes the total error
+$O(N^{-2}+md/N)=O(dw)$. Write $\epsilon=\operatorname{sgn}v$.
+For a common displacement $Kv$ of a complete mesh, the signed
+sum of numerator changes, starting from the $\epsilon$ side,
+is $-\epsilon\{jw\}$, using that side also at the end.
+Indeed the linear change is $-\epsilon jw$ and the signed
+crossing count is $\epsilon\lfloor jw\rfloor$.
+
+Returning to the true displacements $kv$ changes the linear
+sum by $O(w)$. A discrepancy in crossings, including endpoint
+choices, requires $[jw,(j+1)w]$ to meet an integer. Such a
+block costs $O(1)$ extra before weighting, by mesh spacing.
+Each integer $l\ge1$ belongs to at most two such intervals,
+and there $j\ge l/(2w)$. Hence these exceptional costs sum to
+$O(\sum_{l\ge1} w^2/(m^2l^2))=O(dw)$, and the linear errors
+cost $O(w/(m^2J))=O(dw)$.
+
+It remains to sum
+\[
+ -v\,w\sum_{j\ge J}\frac{\{jw\}}{(jw)^2}
+       =-v\int_1^\infty\frac{\{s\}}{s^2}\,ds+O(dw).
+\]
+The integrand has finite total variation on $[1,\infty)$ by
+summing $O(l^{-2})$ over unit intervals, and $Jw-1<w$.
+On $[l,l+1]$ the integral is
+$\log(1+1/l)-1/(l+1)$. This gives $1-\gamma$ for the tail integral,
+so the two constants add to one, proving \eqref{ct:saw}.
+\end{proof}
+
+For irrational $x$ set $p=x(1-x)$ and define
+\begin{align}
+ R_c(x)&=\sum_v g''(c\lambda_v(x))\lambda_v'(x)^2,\notag\\
+ B_c(x)&=2+(1-x)\log x+x\log(1-x)\notag\\
+ &\quad+p\left(S(1/x)+S(1/(1-x))-\frac{2+R_c(x)}A\right).
+ \label{ct:constant}
+\end{align}
+The sum is over the directions in \eqref{weight}. It includes
+only the smooth curvature of the rays and converges by the
+height estimate in Lemma~\ref{lem:locslope}.
+
+\begin{theorem}\label{thm:criticalpeak}
+Suppose $\kappa(x)=1/(2A)$. Write
+\[
+ D_x=\limsup_{\substack{b\to\infty,\ 0<a<b\\(a,b)=1}}
+ \left(\frac{1}{2Ab^2|x-a/b|}-\log b-\log\log b\right).
+\]
+Then, allowing both infinite values,
+\begin{equation}\label{ct:limit}
+ \limsup_{h\to0}\frac{2(U(x+h)-U(x)-hU'(x))}{A C(x) h^2}
+            = D_x-\log(2A)-B_c(x).
+\end{equation}
+At a stationary point a negative right side gives a strict local
+maximum, and a positive one excludes a local maximum. For fixed
+$x$ with $D_x$ finite the right side is continuous and strictly
+increasing in $c>0$, tending to $+\infty$ as $c\to\infty$.
+Thus at most one positive $c$ gives zero. The test leaves that
+case open.
+\end{theorem}
+
+\begin{proof}
+For a reduced $q=a/b$ put $e=|x-q|$. First consider any sequence
+with $b^2 e\log b\to1/(2A)$. Uniformly for $0<|z|\le4e$,
+\begin{equation}\label{ct:slope}
+ U'(q+z)=U'_{\operatorname{sgn}z}(q)
+     -A C(q) z\left(\log\frac1{b|z|}+B_c(x)\right)+o(e).
+\end{equation}
+To verify the constant, take $y=q+z$. In the first reciprocal
+term of $D'$ the new argument differs by $-z/(qy)$ and
+the old denominator is $a=bq$. Thus the logarithm in
+\eqref{ct:saw} is exactly $\log(y/(b|z|))$.
+The reflected term gives $\log((1-y)/(b|z|))$.
+In both applications $w=O_x(b^2 e)=o(1)$.
+With $L_z=\log(1/(b|z|))$, the two series increments in $D'$,
+including their new prefactors and divided by $A$, give
+\[
+ z\left(\frac{L_z+1+\log y}{q}
+       +\frac{L_z+1+\log(1-y)}{1-q}\right)+o(e).
+\]
+The old series multiplied by the changes of prefactors give
+$z(S(1/x)+S(1/(1-x)))+o(e)$ by continuity at the irrational
+arguments. The entropy term adds $z/p+o(e)$ in the same units.
+
+In $U'$ the polynomial $-c^2y(1-y)$ adds $2c^2z$ to the
+increment. The smooth ray terms add $c^2z R_c(x)+o(e)$ by
+summable domination and continuity of each active-piece
+curvature at $x$. Other ray jumps cost $o(e)$, since in the
+spacing bound of Lemma~\ref{lem:locslope} we may take
+$B=1/(4be)$ and $B^{-3}+e/B=o(e)$. Combining these terms
+with $-c^2D'$ gives \eqref{ct:slope}.
+Let $H=|h|$ and suppose that the increment crosses $q$ with
+$H/e\to2$. Integrate \eqref{ct:slope} and subtract the tangent
+at $x$. Split $L_z=\log(1/(be))+\log(e/|z|)$.
+The function $z\log(e/|z|)$ vanishes at $z=\pm e$ and is odd.
+Its integral is $o(e^2)$ because after scaling by $e$ the endpoints
+approach opposite ends of $[-1,1]$, in either order.
+The jump in \eqref{jump} contributes exactly
+$C(q)(H-e)/(b(b+c))$ before normalization. Consequently
+\begin{align}
+ \frac{2(U(x+h)-U(x)-hU'(x))}{A C(x)H^2}
+   &=\frac{4e(H-e)}{H^2}\frac1{2Ab^2e}
+        -\log b-\log\log b \notag\\
+   &\quad-\log(2A)-B_c(x)+o(1).\label{ct:reflection}
+\end{align}
+Here $\log(1/(be))=\log b+\log\log b+\log(2A)+o(1)$.
+Replacing $C(q)/C(x)$ and $b/(b+c)$ by one costs
+$O_{x,c}((e+1/b)\log b)=o(1)$.
+
+If $D_x>-\infty$, take fractions attaining its limit superior.
+They satisfy $b^2e\log b\to1/(2A)$ by the definition of
+$\kappa(x)$ and the lower bound on the bracket along this
+sequence. Taking $h=2(q-x)$ gives the lower bound in
+\eqref{ct:limit}.
+
+For the upper bound consider any sequence on which the quotient
+in \eqref{ct:limit} stays bounded below by a finite constant.
+On division by $\log(1/H)$ it tends to zero by
+Theorem~\ref{thm:local}. Choose the rational from the upper
+bound proof there. In \eqref{loc:cross} the jump must attain
+the limiting upper bound $A/4$ in the normalization of
+\eqref{loc:answer}. Indeed the smooth term tends to $-A/4$
+and the error tends to zero. Therefore a crossing occurs
+eventually and both bounds on the jump must be asymptotic
+equalities, giving $b^2e\log b\to1/(2A)$ and
+$4e(H-e)/H^2\to1$. The latter forces $H/e\to2$.
+Apply \eqref{ct:reflection} with $4e(H-e)/H^2\le1$.
+This proves the upper bound, including the case $D_x=-\infty$
+when no such sequence can exist.
+
+Finally $g''(s)=1-(1+s)^{-2}$ is strictly increasing for
+$s>0$. The sum $R_c(x)$ is continuous by local uniform
+convergence in $c$ and strictly increasing by any active term.
+For $1\le u<j$ coprime the two directions $(u,\pm j)$ are
+both active with squared slope $1/j^2$. As $c$ increases
+their limiting contributions sum to
+$2\sum_{j\ge2}\varphi(j)/j^2=\infty$ by \eqref{tot}.
+This proves the parameter assertion.
+\end{proof}
+\subsection{Both behaviours for the original density}
+
+The last equality case of \eqref{ct:limit} is genuine, even
+when we require the point to be stationary for the unmodified
+density. In the next theorem the parameter may depend on the
+point.
+
+\begin{theorem}\label{thm:tiltpeak}
+In every nonempty open interval of positive parameters there
+are uncountably many $c$ for which $H_c$ has a strict local
+maximum $x\in(0,1/2)$ satisfying
+\begin{equation}\label{ct:equal}
+ \kappa(x)=1/(2A),\qquad D_x=\log(2A)+B_c(x).
+\end{equation}
+In the same parameter interval there are also uncountably
+many $c$ with a stationary $x\in(0,1/2)$ satisfying
+\eqref{ct:equal} that is neither a local maximum nor a local
+minimum. We do not require the two parameters to coincide.
+\end{theorem}
+
+\begin{lemma}\label{lem:select}
+In every nonempty open parameter interval $I\subset(0,\infty)$
+there are a compact subinterval $J\subset I$, an open interval
+$V$ with closure in $(0,1/2)$, and a continuous map
+$c:V\setminus\mathbb Q\to J$ such that $(\log H_{c(x)})'(x)=0$
+for all irrational $x\in V$.
+\end{lemma}
+\begin{proof}
+For irrational $x\in(0,1/2)$ write
+\[
+ G(c,x)=c^{-2}(\log H_c)'(x)
+   =-D'(x)-(1-2x)+
+       \sum_v \frac{c\lambda_v(x)^2\lambda'_v(x)}
+                         {1+c\lambda_v(x)}.
+\]
+For fixed $x$ this is real analytic in $c$ on $(-1,\infty)$.
+On compact parameter intervals there, $G$ and each of its
+parameter derivatives are continuous in the pair $(c,x)$
+on the indicated irrational domain. Indeed the local power
+series for the denominators converge geometrically in a common
+neighbourhood, and $\sum_v \lambda_v^2|\lambda_v'|$ has a
+summable majorant as in Section~2. Each individual ray is
+smooth near an irrational point, and $D'$ is continuous there.
+
+For no such $x$ is $G(\cdot,x)$ identically zero. The coefficient
+of $c^k$, $k\ge1$, at zero is
+$(-1)^{k-1}\sum_v\lambda_v^{k+1}\lambda_v'$.
+Among rays with nonzero slope the unique largest length is
+$1-x$, for the reflected ray with $u=j=1$. Indeed
+$u<1/(1-x)<2$ is necessary on that branch for $j=1$,
+and every other active length is at most $\max(x,1/2)$.
+Dividing the sum by $(1-x)^{k+1}$ gives limit $-1$ by
+dominated convergence.
+
+There must be some irrational $x$ where $G(\cdot,x)$ takes
+both signs in $I$. Otherwise fix $c_1\in I$. On the irrationals
+$G(c_1,\cdot)$ is positive near zero by the formula for $D'$
+in Lemma~\ref{lem:locslope} and the uniform ray bound from
+Section~2. It is negative just left of $1/2$ by symmetry and
+\eqref{jump}. Let $x_*$ be the supremum of its positive
+irrational points in $(0,1/2)$. Positive values approach
+$x_*$ from the left by continuity at irrational points.
+Negative values approach from the right, since vanishing on
+all irrationals of any open interval would contradict the
+nonzero rational jumps. If $x_*$ were rational, its left
+limit would be nonnegative and its right limit nonpositive,
+contrary to the upward jump. Thus $x_*$ is irrational.
+Under the supposition, the same two sequences have respectively
+nonnegative and nonpositive values for every $c\in I$.
+Hence $G(c,x_*)=0$ throughout $I$, a contradiction.
+
+Among all sign-changing parameter zeros in $I$ at irrational
+points of $(0,1/2)$ choose one of least multiplicity $r$.
+It exists by analyticity and the preceding argument.
+Take a small closed parameter interval $J$ around that zero,
+with opposite signs at the ends and nonvanishing $r$th
+parameter derivative throughout. These properties persist for
+all irrational $x$ in a sufficiently small open interval $V$
+by joint continuity and compactness. For each such $x$ the
+interval $J$ contains a sign-changing zero of multiplicity at
+least $r$. There can be no other zero there by repeated Rolle's
+theorem. The unique zero varies continuously on the irrational
+domain, since any subsequential limit in $J$ must be a zero
+at the limiting irrational point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tiltpeak}]
+We first quantify the precision needed near reflection. Work
+on a fixed compact interior interval, uniformly for $c\in J$.
+Put $L_b=\log b$, $Y=1/(2Ab^2e)$ and $F_c(x)=\log(2A)+B_c(x)$.
+Extend $F_c$ to rationals by using the displayed values of $S$
+and omitting the terms at ray kinks in $R_c$. Then
+\begin{equation}\label{ct:mod}
+ F_c(x)=F_c(q)+O_J(1/b)\quad\text{if } |x-q|\le b^{-2},
+ \qquad q=a/b\text{ reduced}.
+\end{equation}
+For the two series this follows from \eqref{loc:saw}, since
+the changes of argument are $O_J(b^{-2})$, and either starting
+value differs from the other by $O_J(b^{-2})$.
+For $R_c$ the sum over heights at least $b$ is $O_J(1/b)$.
+Smaller heights have no kinks between the points, by rational
+spacing, and their smooth derivatives have summable bounds
+by $g'''(s)=2/(1+s)^3$. All constants can be taken uniform on
+the compact interval.
+
+Suppose $Y=L_b+\log L_b+O(1)$ and the segment crosses $q$
+with $|H/e-2|\le1/2$. Write $\mathcal V(h)$ for the quotient on the
+left of \eqref{ct:limit} before taking the upper limit. Then
+\begin{align}
+ \mathcal V(h)&\le Y-L_b-\log L_b-F_c(x)+O_J(\log L_b/L_b),
+                                                   \label{ct:upper}\\
+ \mathcal V(2(q-x))&=Y-L_b-\log L_b-F_c(x)+O_J(\log L_b/L_b).
+                                                   \label{ct:lower}
+\end{align}
+Here the constants also depend on the bound in $O(1)$.
+Indeed the slope error in \eqref{ct:slope} is $O_J(e/L_b)$:
+the two errors from \eqref{ct:saw} have $w=O(1/L_b)$,
+and the replacements of the old series and smooth ray
+curvature cost $O_J(e/b)$ by the estimates for \eqref{ct:mod}
+on this smaller interval. Other ray jumps cost
+$O_J((be)^3+be^2)=O_J(e/b)$.
+The odd integral divided by $H^2$ is $O(|H/e-2|)$ by boundedness
+of the rescaled integrand and exact cancellation at reflection.
+Also $\log(1/(be))=L_b+\log L_b+\log(2A)+O(\log L_b/L_b)$.
+The loss in the jump term away from reflection is exactly
+$Y(H-2e)^2/H^2$ after replacing the two prefactors as in
+\eqref{ct:reflection}. Completing the square absorbs the odd
+integral at cost $O(1/L_b)$. This proves both estimates.
+
+We now prescribe a continued fraction $x=[0;a_1,a_2,\ldots]$.
+Write $p_n/q_n$ for its convergents. The usual two-term
+recursion for their numerators and denominators, with consecutive
+determinant of absolute value one, gives
+\begin{equation}\label{ct:cf}
+ \frac1{q_n^2|x-p_n/q_n|}
+    =a_{n+1}+[0;a_{n+2},a_{n+3},\ldots]+q_{n-1}/q_n .
+\end{equation}
+Indeed substitute the remaining complete quotient into the
+fractional linear expression for $x$. Only convergents can
+matter here. If $q_n\le b<q_{n+1}$ and $a/b\ne p_n/q_n$,
+write $(a,b)$ in the integral basis of convergents $n,n+1$.
+The two coefficients are nonzero and of opposite signs by the
+denominator bounds and reduction. Since the approximation
+errors alternate, $|bx-a|\ge|q_nx-p_n|$. Thus
+$1\le q_n|bx-a|+b|q_nx-p_n|\le2b|bx-a|$.
+
+Apply Lemma~\ref{lem:select}. The function
+$F(x)=F_{c(x)}(x)$ is continuous on the irrationals in $V$
+by uniform convergence on compact sets, and is bounded there
+since $\overline V\subset(0,1/2)$ and $J$ is compact.
+Choose an initial continued fraction interval with closure in $V$. This is possible
+since a prefix with last denominator $b$ has interval length
+at most $b^{-2}$ by the determinant formula. Fix one sign
+$\epsilon\in\{-1,1\}$ for the entire construction. At stage
+$j\ge2$, insert one free digit from $\{1,2\}$ and then ones
+until the current denominator $b=q_n$ has $L_b\ge j^6$
+and the oscillation of $F$ on the irrational points of the
+prefix interval is at most $j^{-2}$. Such a finite extension
+exists by continuity at the irrational continuation consisting
+entirely of ones. Choose this extension deterministically and
+let $\xi$ be that all-ones continuation.
+For $q=p_n/q_n$ set
+\[
+ T=2A\big(L_b+\log L_b+F(\xi)+\epsilon/j\big)-q_{n-1}/q_n.
+\]
+Take the initial prefix sufficiently long that $T>1$ throughout,
+using boundedness of $F$. Choose $a_{n+1}=\lfloor T\rfloor$.
+Force the subsequent fractional tail in \eqref{ct:cf} to within
+$2/j^2$ of $\{T\}$ using only digits at most $j^2$.
+For example, take the finite continued fraction of an interior
+mesh point $i/j^2$ at distance at most $1/j^2$ and append
+the digit $j^2$. The fractional linear map of the finite
+prefix has derivative of absolute value at most one on $[0,1]$,
+so all continuations work. Then move to stage $j+1$.
+
+At the chosen convergents, \eqref{ct:cf} and the oscillation bound
+give
+\[
+ Y-L_b-\log L_b-F(x)=\epsilon/j+O(j^{-2}).
+\]
+At all other sufficiently late convergents the next digit is
+$o(\log q_n)$ by the bound on the forced digits, so
+$Y=o(L_b)$. Together with the nonconvergent estimate this gives
+both required limits. The free choices yield uncountably many
+distinct irrationals.
+
+At the resulting $x$ take $c=c(x)$. The tangent is horizontal
+by construction. For the positive sign, \eqref{ct:lower} gives
+positive increments at the reflections arbitrarily close to $x$.
+At the same distances in the opposite direction there is no
+crossing of the selected rational. Equation~\eqref{loc:cross}
+then gives negative increments, since $E_b(3e)=O(e\log L_b)$.
+For the negative sign, suppose a sequence of nonzero increments
+tending to zero has nonnegative changes of $U$. The upper
+bound proof of Theorem~\ref{thm:criticalpeak} forces $H/e\to2$
+and $Y/L_b\to1$ for its selected fractions, hence these are
+chosen convergents. Now \eqref{ct:upper} is negative eventually,
+since $\log L_b/L_b=o(1/j)$. This contradiction proves strict
+local maximality. For either sign we may avoid any prescribed
+countable list of parameters. At the start of stage $j$ exclude
+the next parameter $c'$ by inserting a finite word of ones
+and twos before the free digit. Indeed all infinite continuations
+using only these two digits have $\kappa=\infty$ by
+\eqref{ct:cf} and the nonconvergent bound. Any one stationary
+for $c'$ would be a strict local maximum by
+Theorem~\ref{thm:local}. There are at most countably many
+such maxima, since each uniquely maximizes on some interval
+with rational endpoints. Thus an irrational continuation exists
+with $G(c',x)\ne0$. By continuity on irrationals a finite
+prefix already ensures this for all irrational continuations.
+These bounded insertions preserve every estimate above.
+No countable list can exhaust the resulting parameters.
+\end{proof}

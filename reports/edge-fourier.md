@@ -55,6 +55,17 @@ If $\kappa>0$, including infinity, choose $Q=\lceil H^{-1/2}T^{1/8}\rceil$ and u
 
 Use $4eP\le H^2$. The normalized remainder for $V$ has upper limit at most $-1/4+\zeta(2)/(8\kappa)$, and tends to $-1/4$ if $\kappa=\infty$ by nonnegativity of $P$. For finite positive $\kappa$ use approximants attaining the lower limit and reflect across each one with $h=2(q-x)$. Now $P=e$, $T\sim2\log b$, and the error is $O_x(e^2\log\log b)$. This attains the bound. If $\kappa=0$, reflect along approximants with $w=b^2e$ satisfying $w\log b\to0$. Then $wT\to0$ and $w|\log w|\to0$. Both the smooth term and the error are $o(e/b^2)$, so the normalized remainder tends to positive infinity on this sequence. Multiplication by $-2\pi^2$ and $\zeta(2)=\pi^2/6$ give the claimed lower limit.
 
+## Critical quadratic remainder
+
+When $\kappa=1/(2A)$, put $D_x$ as in [Theorem 8.5](../manuscripts/edge-law/critical.tex). The same calculation gives
+
+$$
+\liminf_{h\to0}\frac{G_2(x+h)-G_2(x)-hG_2'(x)}{h^2}
+=\pi^2\big(1+\log(2A)-D_x\big).
+$$
+
+Indeed (8.5) gives the increment of $V'$ near $q=a/b$ directly, with logarithm $\log(1/(b|z|))$, constant 1 and error $O(b^2z^2)$. Its jump is $1/(A b^2)$. In (8.8) and (8.9) one therefore takes $C(q)=1/A$ and replaces $B_c(x)$ by 1. The upper bound argument uses only the leading expansion in this note, which forces near reflection on every sequence where the quadratic quotient for $V$ is bounded below. Reflection along the fractions defining $D_x$ gives the reverse bound, including the infinite cases. The change of sign from $V$ to $G_2$ exchanges the two limits.
+
 ## Scope of verification
 
-The [finite block and hinge tests](../manuscripts/edge-law/check_local.py) and [Lean inequalities](../lean/EdgeLocal.lean) concern shared steps only. The Fourier reduction and the asymptotic result in this note have not been formalized. The note is separate from the 25-page submission candidate.
+The [finite block and hinge tests](../manuscripts/edge-law/check_local.py) and [Lean inequalities](../lean/EdgeLocal.lean) concern shared steps only. The Fourier reduction and the asymptotic result in this note have not been formalized. The note is separate from the boundary submission candidate.

@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[25-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[29-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -18,7 +18,7 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.4, pp. 9–11 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
 | 1.6, pp. 14–22 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
-| 8.1 and 8.4, pp. 22–24 | A second-order limit superior and a test at the threshold. | Check the two block sums and the reflected displacement. |
+| 8.1, 8.5 and 8.6, pp. 22–28 | A second-order limit superior and a test at the threshold. | Check the two block sums and the reflected displacement. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -110,23 +110,49 @@ No independent review or journal acceptance is recorded here. The publication da
 
 ### Local test for the peaks
 
-[Section 8, pp. 22–24](../manuscripts/edge-law/edge-law.pdf#page=22) · [Source](../manuscripts/edge-law/local.tex) · [Exact checks](../manuscripts/edge-law/check_local.py) · [Transcript](edge-local-check.txt)
+[Section 8, pp. 22–28](../manuscripts/edge-law/edge-law.pdf#page=22) · [Source](../manuscripts/edge-law/local.tex) · [Exact checks](../manuscripts/edge-law/check_local.py) · [Transcript](edge-local-check.txt)
 
 For irrational x, write κ for the limit inferior of b² log b times the distance to a reduced fraction a/b as b grows. Subtract the tangent of the log density at x and divide by c² h² log(1/|h|) / (x(1−x)). Theorem 8.1 gives the two-sided limit superior −A/4 + 1/(8κ), with A = 6/π². Every interior local maximum has κ ≥ π²/12. For an irrational stationary point strict inequality suffices for a strict local maximum.
 
-1. The sawtooth in Section 8 is evaluated with one-sided values. For small displacement the first block must run out to order 1/(m|v|). Its logarithm produces the refinement in Corollary 8.4. On later full blocks bound the signed sum before replacing the weights, and the absolute sum for the weight error.
+1. The sawtooth in Section 8 is evaluated with one-sided values. For small displacement the first block must run out to order 1/(m|v|). Its logarithm produces the refinement in Section 8.1. On later full blocks bound the signed sum before replacing the weights, and the absolute sum for the weight error.
 2. The reflected argument 1/(1−y) has the opposite sign of displacement from 1/y. Both terms add to the curvature. Bound all other ray jumps by dyadic spacing away from the selected rational.
 3. The nearby rational used for the upper bound depends on the increment. The choice of Q in the proof ensures the uniform error in slope is little-o of |h| log(1/|h|). Reflection across a rational attaining the limit inferior gives equality in the geometric bound on the jump. The cases κ = 0 and κ = infinity require separate arguments.
-4. At equality κ = π²/12, subtract log b + log log b from 1/(2A b² |x−a/b|). A limit superior of positive infinity excludes a peak. Negative infinity suffices for a strict peak at a stationary point. A finite value remains undecided. This result does not locate the global maxima.
+4. At equality κ = π²/12, subtract log b + log log b from 1/(2A b² |x−a/b|). A limit superior of positive infinity excludes a peak. Negative infinity suffices for a strict peak at a stationary point. For finite values see the exact comparison below. This result does not locate the global maxima.
 
 Run `python -B manuscripts/edge-law/check_local.py` from the root. The script checks finite mesh bounds and hinge identities using rational arithmetic. It cannot establish uniform asymptotics. The existing Davenport-series reference concerns the surrounding regularity theory. No priority claim for (8.1) is made here.
 
 [EdgeLocal.lean](../lean/EdgeLocal.lean) · [12 statements](edge-local-statements.txt) · [Axiom report](edge-local-axioms.txt)
 
-The new module checks a weighted finite block inequality, the tail budget, the two reciprocal changes of slope, a ray remainder estimate, the rescaled jump and both hinge directions with the optimal crossing. The final two results take the finite upper-limit identity for the stationary-point quotient as a hypothesis and derive the conclusions on either side of the threshold. The series estimates, the identity itself, infinite limits and the refinement in Corollary 8.4 remain paper proofs. Run the following in lean with the pinned dependencies.
+The new module checks a weighted finite block inequality, the tail budget, the two reciprocal changes of slope, a ray remainder estimate, the rescaled jump and both hinge directions with the optimal crossing. The final two results take the finite upper-limit identity for the stationary-point quotient as a hypothesis and derive the conclusions on either side of the threshold. The series estimates, the identity itself, infinite limits and the refinement in Section 8.1 remain paper proofs. Run the following in lean with the pinned dependencies.
 
 ~~~sh
 lake build EdgeLocal
 lake env lean --trust=0 CheckEdgeLocal.lean
 lake env lean --trust=0 PrintEdgeLocal.lean
 ~~~
+
+### What happens at equality?
+
+[Paper, pp. 24–28](../manuscripts/edge-law/edge-law.pdf#page=24) · [Proofs](../manuscripts/edge-law/critical.tex) · [Calculator](../manuscripts/edge-law/critical.py) · [Checks](../manuscripts/edge-law/check_critical.py) · [Transcript](edge-critical-check.txt)
+
+The case κ = π²/12 admits a second test. Let D be the limit superior over reduced fractions of 1/(2A b² |x−a/b|) − log b − log log b. Write F for log(2A) + B_c(x) with B_c given by (8.6). After subtracting the tangent, the upper limit on the ordinary quadratic scale in (8.7) is exactly D − F. At a stationary point negative values force a strict peak, and positive values exclude one.
+
+**Theorem 8.6 tests sharpness for the original density.** In every open subinterval of the positive parameter axis there are uncountably many parameters admitting a strict peak at equality in both tests. There are also uncountably many parameters admitting a stationary point at equality that is neither a maximum nor a minimum. The two sets of parameters may differ. The construction gives no classification at a prescribed value of c, including the limiting extinction parameter.
+
+1. In (8.5) use the one-sided starting value for the whole translated mesh. Both endpoint conventions are permitted at the end. Bound the exceptional blocks by two per positive integer and compare the tail sum with the integral of the fractional part divided by the squared argument. Omitting the tail changes the constant.
+2. In (8.6) keep the change of both prefactors in the reciprocal series, the smooth entropy term, the polynomial term and the active rays. The odd logarithmic integral cancels at reflection. In (8.12) the quadratic loss in the jump absorbs the error from imperfect reflection.
+3. In Lemma 8.7, positivity near zero and negativity to the left of the midpoint force a sign change as the parameter varies somewhere in the irrational domain. Check the unique longest active ray before using analyticity. The argument with minimum multiplicity gives continuity of the selected parameter only on an interval with the rationals removed.
+4. In the construction, the varying parameter is fixed at the final irrational point when testing increments. The oscillation bound on each continued fraction interval compensates for not knowing that point in advance. To avoid any prescribed countable parameter list, insert only ones and twos at the beginning of each stage. This preserves the estimates on every unselected convergent.
+
+Run `python -B manuscripts/edge-law/check_critical.py`. The translated meshes and continued fraction endpoints use exact fractions. A separate floating-point test compares the constant in (8.5) against direct sums including an analytic bound on the omitted tail.
+
+From manuscripts/edge-law, the following gives an enclosure of F for an irrational point in the indicated interval.
+
+~~~python
+from fractions import Fraction as Q
+from critical import threshold, decimal_bounds
+bounds = threshold(Q(41421356, 10**8), Q(41421357, 10**8), Q(1), n=128)
+print(decimal_bounds(bounds))
+~~~
+
+For each branch with coordinate y, only positive integers u < j/y coprime to j contribute to the smooth curvature. The count is at most j/y and g″(cy/j) ≤ 2cy/j. Thus truncating at j = n costs at most 2c/n per branch, and each sawtooth tail costs at most 1/n. The calculator uses rational intervals for the logarithms and Machin's identity with alternating series bounds for π. It encloses the threshold value only. The example interval contains √2−1 and tests the arithmetic evaluation without assuming criticality or stationarity.

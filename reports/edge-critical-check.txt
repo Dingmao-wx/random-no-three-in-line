@@ -1,0 +1,6 @@
+7626 translated meshes passed for both final limits
+6 slope constants within 0.05 including tail allowance (floating point)
+990 continued fraction endpoints passed
+c = 1/2 threshold enclosed by 0.34219 0.35223
+c = 1 threshold enclosed by -0.11051 -0.09423
+c = 2 threshold enclosed by -0.69903 -0.67028

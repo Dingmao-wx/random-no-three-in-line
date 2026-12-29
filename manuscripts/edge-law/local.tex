@@ -19,7 +19,7 @@ For every irrational $x\in(0,1)$ and $c>0$,
 with $1/\infty=0$ and $1/0=+\infty$. In particular every
 interior local maximum satisfies $\kappa(x)\ge\pi^2/12$.
 At an irrational stationary point, $\kappa(x)>\pi^2/12$
-suffices for a strict local maximum. The equality case is treated further in Corollary~\ref{cor:local2}.
+suffices for a strict local maximum. The equality case is treated further in Theorem~\ref{thm:criticalpeak}.
 \end{theorem}
 
 The issue is uniformity as the denominator of a nearby rational
@@ -171,43 +171,4 @@ from the sign in \eqref{loc:answer}, Corollary~\ref{peaks}
 and $1/(2A)=\pi^2/12$.
 \end{proof}
 
-\begin{corollary}\label{cor:local2}
-Suppose $x$ is an irrational stationary point with
-$\kappa(x)=1/(2A)$. Define, over reduced fractions,
-\[
- D_x=\limsup_{b\to\infty,\ 0<a<b}
- \left(\frac{1}{2Ab^2|x-a/b|}-\log b-\log\log b\right).
-\]
-If $D_x=+\infty$ the point cannot be a local maximum.
-If $D_x=-\infty$ it is a strict local maximum.
-\end{corollary}
-\begin{proof}
-For $m^2|v|\le1$, the proof of Lemma~\ref{lem:sawblock}
-actually gives $-v\log(1/(m|v|))+O(|v|)$, by retaining
-$\log N$ in the linear term. Thus whenever
-$b^2e\log b\to1/(2A)$ and $H/e\to2$, on $0<|z|\le3e+H$
-we can replace $\log b$ in \eqref{loc:der} by
-$\log b+\log\log b$ with error $O_c(e)$ in the slope.
-Indeed the new logarithms are $\log(1/(b|z|))+O_x(1)$,
-and $|z|\,|\log(|z|/e)|=O(e)$ on this interval.
-For a crossing, integrate as before. Since $U'(x)=0$,
-\[
- \frac{2(U(x+h)-U(x))}{A C(q)H^2}
-  =-\log b-\log\log b+
-    \frac{4eP}{H^2}\frac{1}{2Ab^2 e}+O_{x,c}(1).
-\]
-Replacing $b/(b+c)$ by one costs $O_c((\log b)/b)$.
-
-If $D_x=+\infty$, take fractions along which the bracket
-diverges to positive infinity. The definition of $\kappa$
-then forces $b^2e\log b\to1/(2A)$. Reflection makes
-$4eP/H^2=1$, giving a positive increment. Conversely, along
-any sequence of nonzero increments tending to zero with
-$U(x+h)\ge U(x)$, use the rational chosen in the upper
-bound proof of Theorem~\ref{thm:local}. Its jump must attain
-the limiting upper bound $A/4$ in the normalization of
-\eqref{loc:answer}. Hence eventually there is a crossing,
-$b^2e\log b\to1/(2A)$ and $4eP/H^2\to1$, forcing $H/e\to2$.
-The last display rules this out when $D_x=-\infty$.
-No conclusion for finite $D_x$ is needed here.
-\end{proof}
+\input{critical}
