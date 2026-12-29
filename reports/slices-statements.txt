@@ -1,0 +1,28 @@
+SliceTree.hits_mono.{u_1} {α : Type u_1} {W : Finset (Finset α)} {D E : Finset α} (h : SliceTree.Hits W D)
+  (sub : D ⊆ E) : SliceTree.Hits W E
+SliceTree.union_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] (I : Finset β) (U : β → Finset α) (b : ℕ)
+  (h : ∀ i ∈ I, (U i).card ≤ b) : (I.biUnion U).card ≤ I.card * b
+SliceTree.cover.{u_1} {α : Type u_1} [DecidableEq α] (W : Finset (Finset α)) (r : ℕ) (hr : ∀ e ∈ W, e.card ≤ r) (q : ℕ)
+  (D : Finset α) :
+  ∃ U,
+    U.card ≤ SliceTree.nodes r q ∧
+      ∀ (E : Finset α),
+        D ⊆ E → E.card ≤ D.card + q → SliceTree.Hits W E → ∀ y ∈ E, y ∉ D → ¬SliceTree.Hits W (E.erase y) → y ∈ U
+SliceTree.relevant.{u_1} {α : Type u_1} [DecidableEq α] (A : Finset α) (W : Finset (Finset α)) (s r q : ℕ)
+  (hs : A.card ≤ s) (hr : ∀ e ∈ W, e.card ≤ r) :
+  ∃ U, U.card ≤ s + SliceTree.nodes r q ∧ ∀ (Q : Finset α), Q.card ≤ q → ∀ (y : α), SliceTree.Changes A W Q y → y ∈ U
+SliceTree.pool.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] (A : β → Finset α) (W : β → Finset (Finset α))
+  (s r q : ℕ) (hs : ∀ (i : β), (A i).card ≤ s) (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (R : Finset α) (I : Finset β)
+  (complete : ∀ (i : β), ∀ D ⊆ R, D.card ≤ q → SliceTree.Active (A i) (W i) D → i ∈ I) :
+  ∃ U,
+    U.card ≤ I.card * (s + SliceTree.nodes r q) ∧
+      ∀ Q ⊆ R, Q.card ≤ q → (∀ y ∈ Q, ∃ i, SliceTree.Changes (A i) (W i) Q y) → Q ⊆ U
+SliceTree.pool_count.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (s r q : ℕ) (hs : ∀ (i : β), (A i).card ≤ s) (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r)
+  (R : Finset α) (I : Finset β) (complete : ∀ (i : β), ∀ D ⊆ R, D.card ≤ q → SliceTree.Active (A i) (W i) D → i ∈ I)
+  (C : Finset (Finset α)) (cubes : ∀ Q ∈ C, Q ⊆ R ∧ Q.card = q ∧ ∀ y ∈ Q, ∃ i, SliceTree.Changes (A i) (W i) Q y) :
+  C.card ≤ (I.card * (s + SliceTree.nodes r q)) ^ q
+SliceTree.moment.{u_2, u_3} {β : Type u_2} {γ : Type u_3} (I : Finset β) (D : Finset γ) (w : γ → ℝ)
+  (hw : ∀ d ∈ D, 0 ≤ w d) (mass : ∑ d ∈ D, w d = 1) (f : β → γ → ℝ) (total : γ → ℝ)
+  (ht : ∀ d ∈ D, ∑ i ∈ I, f i d ≤ total d) (hn : ∀ d ∈ D, 0 ≤ total d) (ρ : ℝ) (pos : 0 ≤ ρ)
+  (low : ∀ i ∈ I, ρ ≤ ∑ d ∈ D, w d * f i d) (q : ℕ) : (↑I.card * ρ) ^ q ≤ ∑ d ∈ D, w d * total d ^ q

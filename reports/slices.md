@@ -28,3 +28,21 @@ pdflatex -no-shell-escape -halt-on-error slices.tex
 ~~~
 
 The exact checks enumerate all families of witnesses of size at most two on four sites, test the pool argument for overlapping roots and witnesses, compare the projection with independent monomial differentiation, and test the triple construction before adding its connecting edge. They do not verify the limits or establish publication priority.
+
+## Lean verification
+
+[Source](../lean/SliceTree.lean) · [Statements](slices-statements.txt) · [Axiom report](slices-axioms.txt)
+
+Fix the full sample first. Discard labels whose roots are absent and discard witnesses missing a vertex. In the resulting system a deletion set activates a label if it avoids the root and hits every surviving witness.
+
+- `cover` constructs one bounded set containing every indispensable deletion, uniformly over all solutions up to the size budget. It allows empty witness sets.
+- `relevant` adds the root. `pool` takes the union over attainable labels. `pool_count` bounds the number of possible fully relevant cubes by a power of the total cover size.
+- `moment` proves the weighted Jensen step given separate probability bounds for the labels. Use the uniform weights on the deletion sets, their activation indicators for the label functions and the active count as the total.
+- The earlier [cube cancellation](../lean/EdgeEnsemble.lean) applies to a scalar test of the active set when a coordinate is irrelevant. The random pool averaging, padding probability, binomial projection, limiting laws and main theorems as a whole are outside this Lean check.
+
+~~~sh
+cd lean
+lake build SliceTree
+lake env lean --trust=0 CheckSliceTree.lean
+lake env lean --trust=0 PrintSliceTree.lean
+~~~

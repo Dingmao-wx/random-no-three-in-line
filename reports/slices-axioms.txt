@@ -1,0 +1,7 @@
+'SliceTree.hits_mono' depends on axioms: [propext, Quot.sound]
+'SliceTree.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceTree.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceTree.relevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceTree.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceTree.pool_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceTree.moment' depends on axioms: [propext, Classical.choice, Quot.sound]

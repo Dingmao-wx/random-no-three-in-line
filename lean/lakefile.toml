@@ -774,3 +774,6 @@ name = "VertexDemands"
 
 [[lean_lib]]
 name = "EdgeEnsemble"
+
+[[lean_lib]]
+name = "SliceTree"
