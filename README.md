@@ -66,6 +66,8 @@ Research drafts for independent review. The collection studies random samples of
 
 **Regular linear hypergraphs.** [Theorem 1.1](manuscripts/linear-paths/linear-paths.pdf) gives a necessary and sufficient condition in the logarithmic range, including hosts where the earlier cut discrepancy tends to zero. For Steiner triple systems the threshold parameter is $\mu^2/m$. For fixed uniformity at least four it is $\mu^2\log N/m$. In the Steiner critical window Theorem 6.1 gives the optimal errors in terms of the Pasch count and a separate contribution from births. Corollary 9.1 allows finite horizons. See the [profile calculator](manuscripts/linear-paths/steiner_profile.py). The [guide](reports/linear-paths.md) explains the difference, with an [exact calculator](manuscripts/linear-paths/pair_score.py) and [Lean proofs of finite comparisons](lean/PairScore.lean).
 
+[Theorems 8.9–8.11](reports/edge-law.md#typical-parameters-and-the-set-of-peak-locations) describe how the peaks change with the parameter. Almost every positive parameter gives exactly two reflected global peaks, yet parameters giving more are dense. Over any nondegenerate compact positive parameter interval the left peaks sweep out a set of length zero with positive finite Hausdorff measure for the gauge $s\log(1/s)$. The almost-everywhere conclusions do not settle the single extinction parameter.
+
 ## Main drafts
 
 | Working manuscript | Pages | Files |
@@ -88,7 +90,7 @@ These files share results and proofs with the main drafts and with one another. 
 | Working manuscript | Pages | Files |
 |---|---:|---|
 | [When can independent lifetimes predict isolation in a linear hypergraph?](manuscripts/linear-paths/linear-paths.pdf) | 19 | [Source](manuscripts/linear-paths/) |
-| [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 35 | [Source](manuscripts/edge-law/) |
+| [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 40 | [Source](manuscripts/edge-law/) |
 | [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 31 | [Source](manuscripts/clocks/) |
 | [Conditional isolation in mixed hypergraphs and random B_h sets](manuscripts/mixed-edges/mixed-edges.pdf) | 11 | [Source](manuscripts/mixed-edges/) |
 | [Single conflicts and conditional Poisson laws in random restrictions of triple systems](manuscripts/single-conflict/single-conflict.pdf) | 6 | [Source](manuscripts/single-conflict/) |

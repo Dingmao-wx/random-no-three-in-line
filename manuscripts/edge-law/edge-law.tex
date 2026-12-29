@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. At equality both strict peaks and stationary points that are not extrema occur on parameter sets of Hausdorff dimension one in every open positive interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. For almost every sampling parameter there are exactly two global peaks, and all local peaks attain the first Diophantine threshold. Parameters with extra global peaks are dense. The set swept out by the left global peaks on a compact parameter interval of positive length has positive finite Hausdorff measure for the gauge $s\log(1/s)$. At equality in the finer test both strict peaks and stationary nonextrema occur on null sets of full Hausdorff dimension in every open parameter interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. After spreading each point within its cell we determine the Poisson error. The two sampling laws differ in total variation at order $(\log n)^2/n$, detectable from the count alone. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -79,6 +79,12 @@ with $C(x,c)>0$. In particular every such $x$ is irrational of irrationality exp
 Theorem~\ref{thm:local} strengthens \eqref{avoid}. At every such
 peak the limit inferior of $b^2\log b\,|x-a/b|$ as the reduced
 denominator tends to infinity is at least $\pi^2/12$.
+Theorems~\ref{thm:typical} and \ref{thm:globalpeaks} show that
+for almost every $c$ every peak attains this bound and there is
+just one global maximizing pair. Theorem~\ref{thm:gauge}
+determines the Hausdorff gauge of their locations. For a
+prescribed $c$, including
+$c_*$, the metric conclusions alone give no such guarantee.
 
 Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
 \[
@@ -825,6 +831,7 @@ claim about the least number of components.
 \input{relative}
 \input{local}
 \input{dimension}
+\input{metric}
 \input{ensemble}
 
 \paragraph{Scope and reproducibility.}
@@ -842,6 +849,10 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with math
 \bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
 \bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
+\bibitem{GKR} A. Ghosh, M. Kirsebom and P. Roy,
+Continued fractions, the Chen--Stein method and extreme value theory,
+\emph{Ergodic Theory Dynam. Systems} \textbf{41} (2021), 461--470.
+\href{https://doi.org/10.1017/etds.2019.64}{DOI}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
 \bibitem{JS} P. Jacquet and W. Szpankowski, Analytical depoissonization and its applications, \emph{Theoret. Comput. Sci.} \textbf{201} (1998), 1--62. \href{https://doi.org/10.1016/S0304-3975(97)00167-9}{doi:10.1016/S0304-3975(97)00167-9}.
 \bibitem{MP} C. A. Micchelli and A. Pinkus, \href{https://doi.org/10.1016/0021-9045(78)90036-9}{Some problems in the approximation of functions of two variables and $n$-widths of integral operators}, \emph{J. Approx. Theory} \textbf{24} (1978), 51--77.

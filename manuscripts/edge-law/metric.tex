@@ -1,0 +1,367 @@
+\subsection{What happens for almost every sampling parameter?}
+\label{sec:metric}
+
+We take Lebesgue measure on the parameter axis. The exceptional
+sets in Theorem~\ref{thm:dimension} have measure zero, despite
+having full dimension. The first threshold, in contrast, is
+attained at every peak for almost every parameter.
+
+For $x=[0;a_1,a_2,\ldots]$ irrational write
+\[
+ t_n=q_{n-1}/q_n,\quad L_n=\log q_n,\quad
+ Y_n=\frac{1}{2Aq_n^2|x-p_n/q_n|},
+\]
+using the convergents of \eqref{ct:cf}. We omit any initial
+indices with $L_n\le1$. In this subsection $n$ indexes digits.
+
+\begin{theorem}[Typical peaks]\label{thm:typical}
+For Lebesgue almost every $c>0$, simultaneously at every
+interior local maximum $x$ of $H_c$,
+\begin{equation}\label{met:peak}
+ \kappa(x)=\frac1{2A},\qquad D_x=-\infty,\qquad
+ \lim_{h\to0}\frac{\log H_c(x+h)-\log H_c(x)}{h^2}=-\infty .
+\end{equation}
+Each peak is strict. For every $0<z<1$,
+\begin{equation}\label{met:count}
+ \lim_{N\to\infty}\frac{\#\{n\le N:Y_n\ge zL_n\}}{\log N}
+       =z^{-1}-1 .
+\end{equation}
+For any prescribed positive sequence $w_n\to\infty$ with
+$w_n=o(n)$, for almost every $c$ at every such peak,
+\begin{equation}\label{met:test}
+ L_n-Y_n\le w_n\ \text{infinitely often}
+ \quad\Longleftrightarrow\quad \sum_n w_n/n^2=\infty .
+\end{equation}
+Moreover for almost every $c$ no irrational stationary point has
+$\kappa(x)=1/(2A)$ and finite $D_x$.
+\end{theorem}
+
+\begin{theorem}[Global peaks]\label{thm:globalpeaks}
+For Lebesgue almost every $c>0$ the density $H_c$ has exactly
+two global maximizers, interchanged by reflection. The set of
+parameters with more than two is dense in $(0,\infty)$.
+Any choice of a left-half global maximizer as a function of
+$c$ has derivative zero almost everywhere.
+\end{theorem}
+
+In particular \eqref{met:test} distinguishes $w_n=n/\log n$
+from $n/(\log n)^{1+\epsilon}$ for every fixed $\epsilon>0$.
+The null set in that test may depend on the chosen sequence.
+These conclusions do not decide the peak locations at $c_*$.
+For background on extreme digits of ordinary continued fractions
+see Ghosh, Kirsebom and Roy \cite{GKR}. The measure below has
+a digit cutoff determined by the preceding digits. We give the
+transfer argument in detail.
+
+\paragraph{The cost of projecting a cylinder.}
+Use $G(c,x)$ from Lemma~\ref{lem:select}. On the right half
+use reflection to get the same analyticity and nonidentity.
+At every irrational stationary point $x$, the parameter zero
+has some finite multiplicity $r\ge1$. Cover pairs of multiplicity
+$r$ by countably many compact interior rectangles on which
+$|\partial_c^r G|\ge d>0$ at irrational spatial coordinates.
+This is possible by relative joint continuity and a rational
+basis. Within one rectangle restrict attention to these pairs.
+On a continued fraction cylinder $I_u$ of depth $n$ and last
+denominator $q_n$, their parameters have diameter at most
+\begin{equation}\label{met:cost}
+ C(1+L_n)|I_u|.
+\end{equation}
+Indeed at every such pair $\partial_c^{r-1}G=0$. For $r=1$
+its oscillation at fixed parameter is bounded as in
+\eqref{dim:slope}. For $r>1$ only the ray terms survive.
+Their smooth spatial derivatives have a summable majorant,
+and at a reduced rational of denominator $b$ their total jump
+is $O_r(b^{-3})$, by differentiating the ray formula on the
+compact parameter interval. More explicitly, on an active
+piece of height $H$ both the length and its spatial slope
+are $O(1/H)$, and differentiating $c\lambda^2/(1+c\lambda)$
+in $c$ retains the factor $\lambda^2$. There are at most two
+switching rays at a reduced fraction, of its denominator height.
+Rationals inside the cylinder have denominator at least $q_n$.
+Spacing in each dyadic range as in Lemma~\ref{lem:locslope}
+therefore bounds the jump sum by $O_r(q_n^{-3})$.
+The mean value theorem in the parameter and
+$|I_u|\asymp q_n^{-2}$ now give \eqref{met:cost}.
+This argument does not assume simple zeros on the full stationary
+set.
+
+\paragraph{Two estimates for the ordinary digits.}
+Under uniform measure on $(0,1)$, given a prefix with $t_n=t$,
+the probability of digit $k$ is the ratio of cylinder lengths
+\begin{equation}\label{met:kernel}
+ p_k(t)=\frac{1+t}{(k+t)(k+1+t)},\qquad
+ t_{n+1}=\frac1{k+t},\qquad L_{n+1}-L_n=\log(k+t).
+\end{equation}
+Start with $t_0=L_0=0$. Let $P$ be the averaging operator for
+$t_{n+1}$. It preserves $dt/((1+t)\log2)$, by the substitution
+$s=1/(k+t)$ on each branch. It contracts the Lipschitz seminorm
+by a factor at most $7/8$. Indeed varying the branch argument
+costs at most $5/8$ times this seminorm per unit distance, since
+$p_1\le1/2$ and the remaining branches have Lipschitz constant
+at most $1/4$. To vary the probabilities, sum by parts using
+$\sum_{k>j}p_k(t)=(1+t)/(j+1+t)$. Its derivative is at most
+$j/(j+1)^2$ and the adjacent branch gap is at most
+$1/(j(j+1))$. The resulting sum is at most
+$\sum_{j\ge1}(j+1)^{-3}\le1/4$.
+
+Put $\alpha=\pi^2/(12\log2)$ and $\xi=1/\log2=2A\alpha$.
+Except on a set of ordinary digit probability $O(e^{-c_1\sqrt n})$
+we have
+\begin{equation}\label{met:good}
+ |L_n-\alpha n|\le n^{3/4},\qquad
+ \left|\sum_{i=0}^{n-1}(1+t_i)-\xi n\right|\le n^{3/4}.
+\end{equation}
+To see this, both $1+t$ and $g(t)=\sum_k p_k(t)\log(k+t)$
+are Lipschitz by direct summation. Their invariant averages
+are $\xi$ and $\alpha$, the latter by integrating
+$-\log s$ against the invariant density and using
+$\sum_{k\ge1}(-1)^{k-1}/k^2=\pi^2/12$.
+For either centred function $f$, $v=\sum_{j\ge0}P^j f$
+converges uniformly by contraction and zero invariant mean.
+Thus $\sum_{i<n}f(t_i)$ is $v(t_0)-v(t_n)$ plus a sum of
+bounded martingale differences $v(t_{i+1})-Pv(t_i)$.
+For $L_n$ add the differences $\log(a_{i+1}+t_i)-g(t_i)$.
+They have uniformly bounded conditional exponential moments
+of absolute value at exponent $1/2$ by \eqref{met:kernel}.
+For the resulting centred increments the conditional moment
+generating functions are at most $\exp(C s^2)$ for small
+$|s|$, by Taylor's inequality. Iterating and choosing
+$s=\pm c_2 n^{-1/4}$ with $c_2>0$ small proves
+\eqref{met:good}. Also $\E(1+L_n)^2=O((n+1)^2)$ by the same
+one-step bound.
+
+By \eqref{met:cost} and Cauchy--Schwarz the total length needed
+to cover all parameters in one rectangle arising from failing
+depth-$n$ cylinders is $O((n+1)e^{-c_1\sqrt n/2})$. This is
+summable. Thus off a null set of parameters every stationary
+irrational satisfies \eqref{met:good} eventually.
+\paragraph{A transfer principle for restricted digits.}
+Consider any map from a subset of irrational points to the
+parameter line satisfying \eqref{met:cost}. Fix a prefix,
+and from some depth onward impose
+\begin{equation}\label{met:cut}
+ a_{n+1}\le m_n=\lfloor 2A(L_n+\log L_n+D)\rfloor
+\end{equation}
+for a fixed positive integer $D$, starting sufficiently late
+that $m_n\ge1$. Take the prefix up to the start of these
+restrictions. On continuations let $\mathbb Q_D$ choose the
+next digit with probabilities \eqref{met:kernel} restricted
+to $k\le m_n$ and renormalised at each step. On the set where
+\eqref{met:good} holds from the start of the restrictions, the
+image of any $\mathbb Q_D$-null set of allowed paths has
+Lebesgue outer measure zero.
+
+Indeed the one-step discarded probability is
+\[
+ r_i=\frac{1+t_i}{m_i+1+t_i}
+     =\frac{1+t_i}{2A\alpha i}+O_D(i^{-5/4})
+\]
+at good prefixes. Summation by parts using the second estimate
+of \eqref{met:good} gives, from the fixed start $n_0$,
+\begin{equation}\label{met:balance}
+ \sum_{i=n_0}^{n-1}r_i=\frac{\xi}{2A\alpha}\log n+O(1)
+             =\log n+O(1),\qquad
+ \prod_{i=n_0}^{n-1}(1-r_i)\asymp n^{-1}.
+\end{equation}
+The errors are uniform on the specified prefixes since
+$\sum i^{3/4}/i^2$ converges and $\sum r_i^2<\infty$ uniformly.
+The ordinary length of an allowed cylinder equals the length
+of the fixed prefix times its $\mathbb Q_D$-mass times this
+product. Thus the factor $1+L_n$ in \eqref{met:cost} is absorbed.
+Cover a null set by an open set of arbitrarily small probability
+in path space and decompose it into disjoint prefix cylinders.
+Keep only those meeting the specified good paths. Their image
+diameters sum to at most a constant times the open-set mass.
+This proves the assertion. For stationary pairs of a given
+multiplicity the map is single valued within each rectangle
+by the parameter derivative bound. We may take a countable
+union over rectangles, multiplicities, initial prefixes and $D$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+Every peak is irrational by Corollary~\ref{peaks}. By
+Theorems~\ref{thm:local} and \ref{thm:criticalpeak}, either
+$\kappa(x)>1/(2A)$ or equality holds and $D_x<+\infty$.
+In both cases \eqref{ct:cf} implies \eqref{met:cut} eventually
+for some $D$. The same restriction holds at any stationary
+irrational with $\kappa(x)=1/(2A)$ and finite $D_x$.
+
+We use the elementary conditional counting rule. For next-digit
+events with conditional probabilities $p_i$ given the first
+$i$ digits, their count is finite if $\sum p_i<\infty$ and
+asymptotic to $\sum_{i<N}p_i$ if the sum diverges, almost surely.
+Indeed divide the centred indicators by $1+\sum_{j\le i}p_j$.
+The martingale series converges almost surely by the second
+moment bound $\sum p_i/(1+\sum_{j\le i}p_j)^2\le1$.
+Summation by parts gives both claims.
+
+Under $\mathbb Q_D$ on eventually good paths, the conditional
+probability of $a_{i+1}\ge 2AzL_i+O(1)$, with any fixed bounded
+rounding or shift, is
+\[
+ (z^{-1}-1)\frac{1+t_i}{2A\alpha i}+O_{z,D}(i^{-5/4}).
+\]
+This follows by subtracting the two tails of \eqref{met:kernel}
+and dividing by $1-r_i$. Sandwich the event in
+\eqref{met:count} between the thresholds with shifts zero and
+$-2$ by \eqref{ct:cf}. The counting rule and \eqref{met:balance}
+give \eqref{met:count} first for rational $z$, then for all $z$
+by monotonicity. Together with the cutoff this forces
+$\limsup Y_n/L_n=1$, hence $\kappa(x)=1/(2A)$ since
+nonconvergents have bounded inverse approximation coefficient
+as shown after \eqref{ct:cf}.
+
+For \eqref{met:test} use thresholds $2A(L_i-w_i)$ and
+$2A(L_i-w_i)-2$. At good prefixes the allowed digits above
+either threshold number $\asymp w_i+\log i$ and each costs
+$\asymp i^{-2}$. Since $\sum i^{-2}\log i<\infty$ the counting
+rule gives the claimed equivalence. In particular take
+$w_i=\sqrt i$ to obtain $Y_i-L_i\to-\infty$ and thus
+$D_x=-\infty$. All the almost sure implications on good paths
+transfer by the preceding covering argument. This rules out
+finite $D_x$ at the stated stationary points, and
+\eqref{ct:limit} gives the last limit in \eqref{met:peak}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:globalpeaks}]
+Write $U(c,x)=\log H_c(x)$. We show that ties between two
+distinct global maxima in the left half, both satisfying the
+last limit in \eqref{met:peak}, occur for at most countably
+many parameters. Choose disjoint compact intervals with rational
+endpoints inside $(0,1/2)$ isolating the two strict maxima.
+On the parameter set with such a pair, denote their unique
+maximizers in the two intervals by $x(c),y(c)$. They are
+continuous relative to that set by compactness and uniqueness.
+
+For each fixed $c$ in this set and any $K>0$, write $x=x(c)$,
+$x'=x(c')$ for nearby parameters in the set. Then
+\[
+ K|x'-x|^2\le U(c,x)-U(c,x')
+ \le [U(c',x')-U(c,x')]-[U(c',x)-U(c,x)]
+ \le C|c'-c|\,|x'-x|.
+\]
+The last step uses the locally uniform spatial Lipschitz
+bound for $\partial_c U$, from \eqref{saw} and the ray series.
+The same bound holds for every fixed higher parameter derivative
+by the summable height estimates. Hence $x'-x=o(|c'-c|)$,
+and likewise for $y$.
+
+For distinct fixed $0<x<y<1/2$ the analytic function
+$d\mapsto U(d,x)-U(d,y)$ cannot vanish identically.
+For powers $k\ge3$ its Taylor coefficient at zero is
+$(-1)^{k-1}/k$ times the difference of the sums of $k$th
+powers of ray lengths. Cancel the two axes. The unique longest
+remaining ray among the two lists is the reflected diagonal
+of length $1-x$ at $x$. All others have length at most
+$\max(1-y,1/2)$, and the cubes are summable. Thus the coefficient
+is nonzero for large $k$.
+
+Partition the tie set further by the finite order $r\ge1$ of
+this parameter zero with the two positions held fixed. Along
+each part the difference of the $(r-1)$st parameter derivatives
+at the two moving positions vanishes. At any relative accumulation
+point belonging to this part, division by $c'-c$ and the
+little-oh displacement bounds would force equality also of the
+$r$th derivatives there. This contradicts the choice of $r$.
+Each part is discrete and hence countable. Theorem~\ref{thm:typical},
+symmetry and Corollary~\ref{peaks} give the almost sure conclusion.
+
+At a parameter with a unique left-half maximizer satisfying
+\eqref{met:peak}, every selection of left-half maximizers is
+continuous there by compactness. The same quadratic comparison,
+now against arbitrary nearby parameters, gives derivative zero.
+
+Finally, if some open interval of parameters had no ties in the
+left half, its unique maximizer on $[0,1/2]$ would vary
+continuously. It takes only irrational values, hence would be
+constant on that interval. This contradicts the nonidentity
+of $G(\cdot,x)$ proved in Lemma~\ref{lem:select}.
+\end{proof}
+\begin{theorem}[Size of the set of peak locations]\label{thm:gauge}
+Let $J\subset(0,\infty)$ be any nondegenerate compact interval.
+Let $E_J$ consist of the points of $(0,1/2)$ that globally
+maximize $H_c$ for at least one $c\in J$. With gauge
+$\varphi(s)=s\log(1/s)$ for small $s>0$,
+\[
+                 0<\mathcal H^\varphi(E_J)<\infty .
+\]
+In particular this compact set has length zero and Hausdorff
+dimension one.
+\end{theorem}
+\begin{proof}
+The set of maximizing pairs in $J\times[0,1/2]$ is compact
+by joint continuity and avoids both spatial endpoints by
+Corollary~\ref{peaks}. All spatial estimates below are on a
+fixed compact interior neighbourhood.
+
+\paragraph{Uniform restriction.}
+For any maximizing pair and nearby reduced rational $q=a/b$,
+write $e=|x-q|$, $Y=1/(2Ab^2e)$ and $L=\log b$.
+For large $b$ with $Y>L$, apply \eqref{loc:cross} to the
+reflection about $q$, so $H=2e$, $P=e$ and $Z=3e$.
+All constants are uniform on $J$ by the series estimates.
+Optimality and zero slope give
+\[
+ 0\ge -2AC(q)e^2 L+\frac{C(q)e}{b(b+c)}
+                      +O_J(e^2(1+\log Y)).
+\]
+Thus $Y b/(b+c)\le L+O_J(1+\log Y)$. First this gives
+$Y=O_J(L)$ and then $Y\le L+C_J\log L$. In particular
+\eqref{avoid} holds uniformly on $E_J$, using compactness to
+handle the finitely many small denominators. Also all these
+points satisfy the digit restriction \eqref{met:cut} with
+$\log L_n+D$ replaced by $C_J\log L_n$ from the same fixed
+depth $n_0$ onwards. Indeed $q_n$ grows at least geometrically
+up to a constant.
+
+\paragraph{Upper bound.}
+Call a prefix allowed if it obeys this new restriction, and
+bad at depth $i$ if \eqref{met:good} fails at that depth.
+The proof of \eqref{met:balance} is unchanged on a run of good
+prefixes from $j$ to $n$, giving
+$\prod_{i=j}^{n-1}(1-r_i)\le C j/n$ uniformly for
+$n_0\le j\le n$. In summation by parts the new lower endpoint
+error is $O(j^{-1/4})$. Thus conditional on any good prefix
+at $j$ the ordinary probability of obeying the restrictions
+and remaining good through $n$ is at most $Cj/n$, by summing
+the renormalised continuation probabilities.
+
+The sum of $\varphi(|I_u|)$ over allowed depth-$n$ cylinders
+is bounded by a constant times the ordinary expectation of
+$1+L_n$ on the allowed event. Bad final prefixes contribute
+$O(n e^{-c_1\sqrt n/2})$ by Cauchy--Schwarz. On the others
+$1+L_n=O(n)$. Split according to the last bad depth
+$i\in[n_0,n-1]$, starting the good run at $i+1$, or start at
+$n_0$ if there was none. Summing first over all possible
+prefixes at the start of the run gives total cost at most
+\[
+ C\left(n_0+\sum_{i\ge n_0}(i+1)e^{-c_1\sqrt i}\right).
+\]
+The diameters tend uniformly to zero. This proves finiteness.
+
+\paragraph{Lower bound.}
+In each multiplicity rectangle used for \eqref{met:cost}, the
+parameter map on global peaks has modulus $O(\varphi(s))$
+for arbitrary pairs at distance $s$. To check this, first
+compare $G$ at the two spatial arguments at fixed parameter.
+Truncate \eqref{saw} and the ray series as in the proof of
+Corollary~\ref{peaks} at $N=\lceil1/s\rceil$. The discarded
+slope is $O(\log(2N)/N)$ and the smooth variation costs
+$O(s\log(2N))$. At a rational of denominator $b$ the absolute
+jump is $O(b^{-2})$ even before cancellation, by summing the
+multiples in \eqref{saw}. All denominators are at most $C N$
+on the compact interval. In a dyadic group $[R,2R)$ the
+total is $O(s+R^{-2})$ by spacing. The first nonempty group
+satisfies $R^{-2}=O(s\log(1/s))$ by uniform avoidance at a
+peak. Summing the geometric part and the $O(\log N)$ copies
+of $O(s)$ proves the modulus. It holds as well for each
+fixed parameter derivative by the ray bounds.
+
+Now use the parameter mean value theorem on
+$\partial_c^{r-1}G$ as for \eqref{met:cost}. If $E_J$ had zero
+gauge measure, covering its part in each rectangle by sets of
+small total gauge would give a null parameter image there.
+The countably many images cover $J$, a contradiction. Comparison
+of gauges with $s$ and $s^\alpha$ for $0<\alpha<1$ proves the
+remaining assertions.
+\end{proof}
