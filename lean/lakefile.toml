@@ -834,3 +834,6 @@ name = "ModalRank"
 
 [[lean_lib]]
 name = "ModalStrip"
+
+[[lean_lib]]
+name = "EdgeMetric"

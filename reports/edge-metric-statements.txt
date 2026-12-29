@@ -1,0 +1,37 @@
+Conditioning.EdgeMetric.digit_tail (j : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+  Conditioning.EdgeMetric.digit t j = Conditioning.EdgeMetric.tail t j - Conditioning.EdgeMetric.tail t (j + 1)
+Conditioning.EdgeMetric.allowed (m : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+  ∑ j ∈ Finset.range m, Conditioning.EdgeMetric.digit t j = 1 - Conditioning.EdgeMetric.tail t m
+Conditioning.EdgeMetric.length_ratio (j : ℕ) {q v : ℝ} (hq : 0 < q) (hv : 0 ≤ v) :
+  let q' := (↑j + 1) * q + v;
+  1 / (q' * (q' + q)) = 1 / (q * (q + v)) * Conditioning.EdgeMetric.digit (v / q) j
+Conditioning.EdgeMetric.renormalize (p r : ℕ → ℝ) (n : ℕ) (hr : ∀ i < n, r i < 1) :
+  ∏ i ∈ Finset.range n, p i = (∏ i ∈ Finset.range n, p i / (1 - r i)) * ∏ i ∈ Finset.range n, (1 - r i)
+Conditioning.EdgeMetric.survival (r : ℕ → ℝ) (n : ℕ) {scale C : ℝ} (hs : 0 < scale) (hr : ∀ i < n, r i ≤ 1)
+  (hh : Real.log scale - C ≤ ∑ i ∈ Finset.range n, r i) : scale * ∏ i ∈ Finset.range n, (1 - r i) ≤ Real.exp C
+Conditioning.EdgeMetric.cylinder_cost {width K Q scale C : ℝ} (r : ℕ → ℝ) (n : ℕ) (hk : 0 ≤ K) (hq : 0 ≤ Q)
+  (hs : 0 < scale) (hr : ∀ i < n, r i ≤ 1) (hh : Real.log scale - C ≤ ∑ i ∈ Finset.range n, r i)
+  (hw : width ≤ K * scale * (Q * ∏ i ∈ Finset.range n, (1 - r i))) : width ≤ K * Real.exp C * Q
+Conditioning.EdgeMetric.null_transfer {E : Set ℝ} {K : ℝ} (hk : 0 < K)
+  (cover :
+    ∀ (ε : ENNReal),
+      0 < ε →
+        ∃ a b Q,
+          E ⊆ ⋃ i, Set.Icc (a i) (b i) ∧ (∀ (i : ℕ), b i - a i ≤ K * Q i) ∧ ∑' (i : ℕ), ENNReal.ofReal (Q i) ≤ ε) :
+  MeasureTheory.volume E = 0
+Conditioning.EdgeMetric.motion {K C d h : ℝ} (hd : 0 ≤ d) (hh : 0 ≤ h) (hc : 0 ≤ C) (lower : K * d ^ 2 ≤ C * h * d) :
+  K * d ≤ C * h
+Conditioning.EdgeMetric.sparse_countable {S : Set ℝ} (h : ∀ x ∈ S, ∃ r, 0 < r ∧ ∀ y ∈ S, |y - x| < r → y = x) :
+  S.Countable
+Conditioning.EdgeMetric.countable_ties {S : Set ℝ} (d : ℝ → ℝ → ℝ)
+  (hs : ∀ x ∈ S, ∃ C r, 0 ≤ C ∧ 0 < r ∧ ∀ y ∈ S, |y - x| < r → |y - x| ≤ C * d x y)
+  (hm : ∀ x ∈ S, ∀ (K : ℝ), 0 < K → ∃ r, 0 < r ∧ ∀ y ∈ S, |y - x| < r → K * d x y ≤ |y - x|) : S.Countable
+Conditioning.EdgeMetric.last_bad_sum.{u_1} {ι : Type u_1} (S : Finset ι) (w mass : ι → ℝ) (n C : ℝ) (run : ι → ℝ)
+  (h : ∀ i ∈ S, n * w i ≤ C * run i * mass i) : n * ∑ i ∈ S, w i ≤ C * ∑ i ∈ S, run i * mass i
+Conditioning.EdgeMetric.reflection_ceiling {L Y A C e b c M : ℝ} (ha : 0 < A) (hC : 0 < C) (he : 0 < e) (hb : 0 < b)
+  (hc : 0 ≤ c) (hY : Y = 1 / (2 * A * b ^ 2 * e)) (hcross : C * e / (b * (b + c)) ≤ 2 * A * C * e ^ 2 * (L + M)) :
+  Y * b / (b + c) ≤ L + M
+Conditioning.EdgeMetric.probability_change (j : ℕ) {t u : ℝ} (ht : 0 ≤ t) (hu : 0 ≤ u) :
+  |Conditioning.EdgeMetric.tail t j - Conditioning.EdgeMetric.tail u j| ≤ ↑j / (↑j + 1) ^ 2 * |t - u|
+Conditioning.EdgeMetric.contraction {x y h motion change : ℝ} (hstep : |x - y| ≤ motion + change)
+  (hm : motion ≤ (1 / 2 + 1 / 2 * (1 / 4)) * h) (hp : change ≤ (1 / 8 + 1 / 8) * h) : |x - y| ≤ 7 / 8 * h

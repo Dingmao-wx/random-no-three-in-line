@@ -207,6 +207,18 @@ The key cancellation is between the projection cost of a continued fraction cyli
 
 Run `python -B manuscripts/edge-law/check_metric.py` for finite rational checks of the digit probabilities, contraction estimates and separation of rays. The asymptotic arguments are in the paper.
 
+[EdgeMetric.lean](../lean/EdgeMetric.lean) · [14 statements](edge-metric-statements.txt) · [Axiom report](edge-metric-axioms.txt)
+
+From the lean directory run
+
+```sh
+lake build EdgeMetric
+lake env lean --trust=0 CheckEdgeMetric.lean
+lake env lean --trust=0 PrintEdgeMetric.lean
+```
+
+The formal proofs include the cylinder length ratio (digit j + 1), the allowed mass, the tail probability difference bound, finite renormalization and a survival bound given the accumulated loss. The null transfer lemma assumes countable interval covers of arbitrarily small total weight. The tie lemma deduces countability from local separation and displacement inequalities. The remaining algebra includes a reflected crossing estimate and sums of bounds for good runs. The probabilistic estimates, analytic multiplicity argument, construction of the covers and the full Hausdorff measure theorem remain paper proofs.
+
 ### How much does fixing the sample size change?
 
 [Theorem 9.1, p. 35](../manuscripts/edge-law/edge-law.pdf#page=35) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
