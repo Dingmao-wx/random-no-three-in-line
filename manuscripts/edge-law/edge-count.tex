@@ -1,0 +1,905 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{graphicx,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Counting and locating isolated lattice points}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\PP}{\operatorname{PPP}}
+\newcommand{\G}{\mathcal G_n}
+\newcommand{\ind}{\mathbf 1}
+
+\hypersetup{pdftitle={What does the count of isolated lattice points miss?}}
+\begin{document}
+\paperheading{What does the count of isolated\\lattice points miss?}
+\begin{abstract}
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$.
+A sampled point is isolated if it lies in no sampled collinear triple.
+Near extinction the count of isolates captures the leading total variation distance between the two experiments observed through the isolates.
+We determine when their positions improve discrimination.
+At every fixed window coordinate the improvement is smaller than $1/(n\log^b n)$ for every fixed $b>0$.
+Tuning the actual mean within order $1/\log n$ of a root of $(j-x)^2=x$ can increase it to order $(\log n)/n$.
+The rescaled improvement converges as a measure to explicit atoms.
+Their masses depend on the variance of a spatial score and survive rounding the sample size.
+We derive the boundary intensity and its first correction from the lattice lines through each site.
+\end{abstract}
+
+\noindent\small\textit{2020 Mathematics Subject Classification.}
+60C05, 60G55, 05D40.\normalsize
+
+\section{Counting or locating the last isolates?}
+An observer is given the locations of all the isolates and asked which sampling rule was used.
+A second observer receives only their number.
+With equal prior probabilities the gain in optimal success probability is half the difference of the two total variation distances. We study this difference through the transition where the last isolates disappear.
+
+Let $\G=\{0,\ldots,n-1\}^2$. In either sampling model in the abstract write $I$ for the number of isolated points. A point counted by $I$ belongs to every largest subset in general position, since adjoining it cannot create a collinear triple. Here we study the geometry of the isolated points themselves. Write
+\[
+ A=6/\pi^2,\quad c_*=A^{-1/2},\quad L=\log n,\quad \ell=\log L .
+\]
+For large $n$ let $W>1$ be the unique solution of
+\begin{equation}\label{scale}
+ W=\log(LW),\qquad F=LW,\qquad W=\ell+\log\ell+o(1).
+\end{equation}
+The last estimate follows by substitution and monotonicity of $u-\log u$ above one. The choice $\log F=W$ absorbs a slowly varying term that would otherwise enter the first correction.
+
+Label a site by its nearest side with deterministic tie breaking. Rotate that side to the left, and write $(a,b)$ for the resulting integer coordinates. Replace the site by a uniform point of its cell
+\[
+ [aF/n,(a+1)F/n)\times[b/n,(b+1)/n)
+\]
+on that side, independently for each isolated site. Denote the resulting process on four copies of $[0,\infty)\times[0,1]$ by $\mathcal X_n$. The side and cell determine the original site. This convention makes comparison in total variation with a continuous law meaningful. The coordinates are depth $t$ and position $y$ along the side.
+
+Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
+\[
+ \psi(y)=(1-2y)\log\frac{y}{1-y},\qquad
+ f(t,y)=t(\log t-2-\psi(y)),\qquad
+ d\nu_c=cH_c(y)e^{-\lambda t}\,dt\,dy
+\]
+on each side, with the positive weight $H_c$ defined by \eqref{weight} below. The mass is $K(c)=4(Ac)^{-1}\int_0^1 H_c(y)\,dy$. Use $\|\cdot\|_1$ for total absolute mass of a signed measure, and $\TV$ for the supremum over events.
+
+Take $v$ in a fixed bounded interval and choose $c=c_n(v)$ by
+\begin{equation}\label{window}
+ Ac^2L=L-W+v .
+\end{equation}
+Set $\nu=e^{-v}\nu_{c_*}$, $M=\nu(1)=e^{-v}K(c_*)$, where $\nu(g)=\int g\,d\nu$. Let $\mathcal P$ have Poisson process law $\PP(\nu)$. Under $\nu/M$, the side is uniform and $T,Y$ are independent with $T$ standard exponential and $Y$ of density proportional to $H_{c_*}$.
+
+For the same $c=c_n(v)$ let $D_n(v)$ be the total variation distance between the two laws of $\mathcal X_n$, and $D_n^I(v)$ that between the laws of $I$.
+Spreading preserves both distances since the original sites can be recovered.
+Write $G_n(v)=D_n(v)-D_n^I(v)\ge0$ for the value of the locations in distance units.
+Let $M_n=M_n(v)$ be the \emph{actual} independent-sampling mean of $I$.
+For $j\ge1$ put
+\[
+ p_j(x)=e^{-x}x^j/j!,\qquad
+ \mathcal R_j=\left\{j+\tfrac12\pm\tfrac12\sqrt{4j+1}\right\},\qquad
+ v_x=\log(K(c_*)/x).
+\]
+The elements of $\mathcal R_j$ are the two positive roots of $(j-x)^2=x$. We also set $p_0(x)=e^{-x}$.
+Define the variance
+\[
+ \sigma^2=\operatorname{Var}\left(
+ \left.\partial_c\log H_c(Y)\right|_{c=c_*}-2Ac_* T\right).
+\]
+The derivative is bounded in $Y$ by Section 2, so $0<\sigma^2<\infty$ by independence.
+
+\begin{theorem}[Value of the locations]\label{value}
+Uniformly for $v$ in compact intervals, with $Z\sim\operatorname{Poisson}(M)$,
+\[
+ D_n(v),\ D_n^I(v)
+   \ \sim\ \frac{L^2}{c_* n}\E|(Z-M)^2-M|,
+ \qquad 0\le G_n(v)=O(L/n).
+\]
+For each \emph{fixed} $v$ and every fixed $b>0$ we have
+$G_n(v)=o(1/(nL^b))$.
+For $x\in\mathcal R_j$ there are $v_n\to v_x$ with $M_n(v_n)=x$,
+and on every such sequence $G_n(v_n)\asymp L/n$.
+As locally finite measures on the window coordinate,
+\begin{equation}\label{atoms}
+ nG_n(v)\,dv\ \xrightarrow{\ \mathrm{vague}\ }\
+ c_*\sigma^2\sum_{j\ge1}\frac{j}{\sqrt{4j+1}}
+       \sum_{x\in\mathcal R_j} p_j(x)\,\delta_{v_x}.
+\end{equation}
+\end{theorem}
+
+For example, the two means associated with one isolate are $(3\pm\sqrt5)/2$.
+At mean $4$ the counts $2$ and $6$ both contribute and their masses add.
+The zero count can never contribute since its configuration is unique.
+The distinction between $M$ and $M_n$ is essential even when $M$ is a root.
+Their difference is of order $1/W$, larger than the width $1/L$ on which the gain is concentrated.
+
+The proof has three parts. The one-site calculation below identifies the drift of $M_n$.
+A comparison of finite differences with derivatives of Poisson laws gives the signed difference of the two experiments to precision $o(1/(nL^b))$.
+Finally we condition this signed density on the count. A change of sign within a count class is the only way projection can lose variation. Section~\ref{gain} gives the local profile, including the oscillation due to rounding, and integrates it to obtain \eqref{atoms}.
+
+\subsection{The spatial estimates}
+
+\begin{theorem}[Arithmetic of the tangential density]\label{arith}
+For $c>0$ the positive edge weight $H_c$ defined in \eqref{weight} is symmetric, continuous on $[0,1]$ and locally Lipschitz in its interior. Its logarithm has both one-sided derivatives inside the interval. They agree exactly at irrational points. At a reduced fraction $0<a/b<1$ the right derivative minus the left derivative is
+\begin{equation}\label{jump}
+          \frac{c^2 b}{(b+c)a(b-a)} .
+\end{equation}
+On any compact subinterval of $(0,1)$ of positive length the right derivative of $\log H_c$ has infinite total variation and finite $p$-variation for every $p>1$.
+\end{theorem}
+
+\begin{theorem}[Spatial expansion]\label{mean}
+Let $c$ vary in a compact subinterval of $(0,\infty)$. Write $\Lambda=n^{1-\lambda}/F$. For each fixed integer $k\ge0$, in either model,
+\begin{equation}\label{expansion}
+ \left\|\frac{\E\mathcal X_n}{\Lambda}
+       -\sum_{j=0}^k\frac{(\lambda f)^j}{j!\,W^j}\nu_c\right\|_1
+       =O_k(W^{-k-1}).
+\end{equation}
+Here $\E\mathcal X_n$ is the intensity measure. In particular $\E I\sim K(c)\Lambda$. All constants may depend on the compact interval.
+\end{theorem}
+
+\begin{theorem}[Error in the Poisson law]\label{law}
+For both models, uniformly for bounded $v$,
+\begin{equation}\label{tv}
+ \TV(\mathcal L(\mathcal X_n),\mathcal L(\mathcal P))
+  =\frac{1}{2W}\E\left|\mathcal P(f)-\nu(f)\right|+O(W^{-2}).
+\end{equation}
+Given $I=1$, let $Q_n$ be the joint law of the two coordinates, with marginals $Q_n^t,Q_n^y$. Then
+\begin{equation}\label{dep}
+ \TV(Q_n,Q_n^t\otimes Q_n^y)
+  =\frac{\E|T-1|\,\E|\psi(Y)-\E\psi(Y)|}{2W}+O(W^{-2}).
+\end{equation}
+Both leading coefficients are strictly positive. In a uniform ordering let $J_n$ be the last rank with at least one isolate. Then
+\begin{equation}\label{last}
+ \Pr\{A(J_n/n)^2L-L+W\le v\}
+ =e^{-M}\big(1-\nu(f)/W\big)+O(W^{-2}).
+\end{equation}
+\end{theorem}
+
+Section~\ref{sec:ensemble} compares the two sampling laws directly, including the effect of conditioning on the count. The precise choice of scale matters. With $F_0=L\ell$ in the leading count formula the ratio of the actual mean to $K(c)n^{1-\lambda}/F_0$ is
+$1-(\log\ell)/\ell+O(1/\ell)$ by \eqref{scale} and Theorem~\ref{mean}. Even after correcting this choice, \eqref{dep} rules out an $o(1/W)$ approximation by \emph{any} product of a depth and a tangential law. Indeed the distance of any such product from $Q_n$ is at least a third of the left side, by projection and the triangle inequality.
+
+\paragraph{Context and overlap.}
+Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
+
+This is an alternative version of the project manuscript \cite{E}.
+Sections 2--5 retain its boundary calculation and comparison of sampling rules from Sections 2--4 and 9.
+The leading spatial and last-rank laws also appear in \cite{B}.
+The convex-domain draft \cite{C} treats different shapes, and \cite{S} develops general finite difference estimates for hypergraphs.
+The question addressed here in Section~\ref{gain} is how much variation projection loses beyond the common leading term. All proofs needed here are included. The results concern isolates and do not determine the largest size of a set in general position.
+
+\section{The edge weight and its derivatives}
+
+Write $\varphi$ for Euler's totient. Define $C_\varphi$ by
+\begin{equation}\label{tot}
+ \sum_{d\le m}\frac{\varphi(d)}{d^2}= A\log m+C_\varphi+O(\log(2m)/m),
+ \qquad
+ \sum_{d\le m}\varphi(d)=Am^2/2+O(m\log(2m)).
+\end{equation}
+Both follow by inserting $\varphi(d)/d=\sum_{j\mid d}\mu(j)/j$, with $\mu$ the M\"obius function, using $\sum_j\mu(j)/j^2=A$ and the harmonic sum estimate with error $O(1/m)$. For $0\le y\le1$ put
+\begin{align}
+ D(y)&=C_\varphi-1+A\int_0^1 s\left[
+ (1+\lfloor1/s\rfloor)(1+\lfloor y/s\rfloor+\lfloor(1-y)/s\rfloor)-1-s^{-2}
+ \right]ds ,\label{ddef}\\
+ g(z)&=\log(1+z)-z+z^2/2,\qquad
+ \log H_c(y)=-c^2[D(y)+y(1-y)]+\sum_v g(c\lambda_v(y)).\label{weight}
+\end{align}
+Here $v$ runs over primitive integer directions up to sign, and $\lambda_v(y)$ is the length in the parameter $s$ of the interval on which $(0,y)+sv$ lies in the closed unit square. In particular the two axial lengths are one. The integrand in \eqref{ddef} is uniformly bounded. There are at most $4h$ directions of height $h=\|v\|_\infty$, each with $\lambda_v\le1/h$. Since $0\le g(z)\le z^3/3$ for $z\ge0$, the series converges uniformly. These bounds also imply positivity and boundedness of $H_c$ away from zero and infinity and Lipschitz dependence on $c$ on compact positive intervals, using $g'(z)=z^2/(1+z)$.
+
+\subsection{Two sources of slope jumps}
+Let $R(s)=s(1+\lfloor 1/s\rfloor)-1$ for $s>0$, and $B(u)=\int_0^u R(s)\,ds$. Thus $0\le R(s)\le s$. The following series avoids differentiating a divergent sum:
+\begin{equation}\label{saw}
+ D(y)-D(0)=A E(y)+A\sum_{k\ge1}\big[B(y/k)+B((1-y)/k)-B(1/k)\big].
+\end{equation}
+Here $E(y)=y\log y+(1-y)\log(1-y)$. To see why this term is needed, put
+$C_y(s)=\lfloor y/s\rfloor+\lfloor(1-y)/s\rfloor-\lfloor1/s\rfloor$,
+so $\int_0^1 C_y(s)\,ds=y\log y+(1-y)\log(1-y)$, with $0\log0=0$.
+
+For this integral cut off at $\epsilon>0$ and use
+$\int_\epsilon^1\lfloor u/s\rfloor ds=
+ u\sum_{k\le u/\epsilon}1/k-\epsilon\lfloor u/\epsilon\rfloor$ for $0\le u\le1$.
+The remaining integral against $R(s)$ gives the series by integrating each floor as a sum of indicators. Each of these series is absolutely convergent. Dropping $E(y)$ by cancelling harmonic sums term by term would give the wrong endpoint behaviour.
+
+The $k$th bracket has Lipschitz constant at most $2/k^2$. Its one-sided derivatives therefore sum to those of the series by dominated convergence. For $y=a/b$ in lowest terms, the derivative of $B(y/k)$ has a downward jump of size $y/k^2$ precisely when $a$ divides $k$. Reflection gives the analogous downward jump $(1-y)/k^2$ when $b-a$ divides $k$. Since $A\sum k^{-2}=1$, the jump of $D'$ is
+\[
+ -\frac{y}{a^2}-\frac{1-y}{(b-a)^2}=-\frac1{a(b-a)} .
+\]
+All these terms are differentiable at every irrational $y$.
+
+For a nonaxial direction $(u,\pm j)$ with $u,j>0$ the lengths are $\min(1/u,y/j)$ and $\min(1/u,(1-y)/j)$ in some order. The derivative magnitudes of the corresponding $g$ terms are bounded by $C/(h^2j)$ with $h=\max(u,j)$. The sum of these bounds over a height is $O(\log(2h)/h^2)$. At $a/b$ only the two primitive directions with $(u,j)=(b,a)$ and $(b,b-a)$, one for each sign, give jumps. Together they contribute
+\[
+ -c g'(c/b)\left(\frac1a+\frac1{b-a}\right)
+ =-\frac{c^3}{(b+c)a(b-a)}.
+\]
+Adding the contribution from $-c^2D$ proves \eqref{jump}. The estimates also show that
+\begin{equation}\label{corner}
+ \log H_c(y)-\log H_c(0)=-Ac^2 y\log y+O(y)\qquad(y\downarrow0).
+\end{equation}
+In particular the weight is uniformly H\"older of exponent $1/2$ on the closed edge, since $E$ has this property. Reflection gives symmetry.
+
+\subsection{Variation on interior intervals}
+Use the $p$-variation seminorm $\sup(\sum_i|u(y_i)-u(y_{i-1})|^p)^{1/p}$ over increasing finite partitions. The right derivative in Theorem~\ref{arith} has left limits equal to the respective left derivatives by uniform convergence on compact interior intervals. In any such interval of positive length, the jumps of denominator $b$ have size at least $C_c/b^2$ each. The number of reduced fractions in the interval is its length times $\varphi(b)$ up to $O(\tau(b))$ by inclusion-exclusion, where $\tau$ counts divisors. By \eqref{tot} and $\sum_b\tau(b)/b^2<\infty$ the absolute jumps have divergent sum. This gives infinite variation by testing finite lists of jumps.
+
+On a fixed compact interior interval, each $k$th derivative term in \eqref{saw} has supremum $O(k^{-2})$ and total variation $O(k^{-1})$. Indeed it has $O(k)$ jumps of size $O(k^{-2})$ and slope $O(k^{-1})$ between jumps. Its $p$-variation seminorm is $O(k^{-2+1/p})$ by bounding $p-1$ powers of each increment by the oscillation. The seminorms sum for $p>1$. Each ray derivative is monotone on either side of its single possible jump and has variation bounded by a constant times the summable derivative majorant above. This completes Theorem~\ref{arith}.
+
+\section{Counting at one site}
+Consider Bernoulli retention at $p=c/n$. For a site $x$ let $w_x$ denote its isolation probability given inclusion. Write $a_v,b_v$ for the two open ray counts at $x$, $m_v=a_v+b_v$,
+\[
+ D_x=\sum_v\binom{m_v}{2},\qquad B_x=\sum_v a_v b_v .
+\]
+The punctured lines are disjoint, so
+\begin{equation}\label{prod}
+ w_x=\prod_{v:m_v>0}(1-p)^{m_v-1}(1+(m_v-1)p).
+\end{equation}
+The log of each factor plus $p^2\binom{m_v}{2}$ equals
+$g((m_v-1)p)+(m_v-1)(\log(1-p)+p+p^2/2)$.
+The second terms sum to $O(1/n)$ since $\sum_v m_v=n^2-1$. Also $m_v\le n/\|v\|_\infty$, giving a bounded sum of $g$ terms.
+
+\subsection{Same-ray pairs}
+For a fixed farther endpoint $z\ne x$, the number of intermediate sites is the greatest common divisor of the absolute coordinate differences minus one. Hence
+\begin{equation}\label{same}
+ D_x-B_x=\sum_{d=2}^n\varphi(d)\big(\#\{z\in\G:z\equiv x\bmod d\}-1\big)
+          =An^2 L+O(n^2)
+\end{equation}
+with coordinatewise congruences, using \eqref{tot} and the estimate $n^2/d^2+O(n/d)$ in parentheses. It follows that $n^{Ac^2}w_x\le C\exp(-c^2 B_x/n^2)$ everywhere. We give quantitative versions near a side.
+
+Write $\alpha=a/n$, $y=b/n$ and assume $\alpha\le L^{-4/5}$. Uniformly in this strip,
+\begin{align}
+ (D_x-B_x)/n^2&=AL+D(y)+O(L^{-1/5}),\label{sameerr}\\
+ \log w_x+p^2D_x&=\sum_v g(c\lambda_v(y))+O(L^{-1/5}).\label{rayerr}
+\end{align}
+For \eqref{sameerr}, subtract $n^2/d^2$ in \eqref{same}. Its sum gives $AL+C_\varphi-1+O(L/n)$ after normalisation. For $s=d/n<\epsilon=L^{-1/5}$ the remaining normalised sum is $O(\epsilon)$, as is the small-$s$ integral in \eqref{ddef}. For $s\ge\epsilon$, the remaining integrand against the totient measure $n^{-2}\sum_d\varphi(d)\delta_{d/n}$ is
+\[
+ (1+\lfloor\alpha/s\rfloor+\lfloor(1-1/n-\alpha)/s\rfloor)
+ (1+\lfloor y/s\rfloor+\lfloor(1-1/n-y)/s\rfloor)-1-s^{-2}.
+\]
+Its supremum and variation are $O(\epsilon^{-2})$ by monotonicity of the product. The second estimate of \eqref{tot} and partial summation replace the measure by $As\,ds$ at cost $O(\epsilon^{-2}L/n)$, including endpoint atoms. Replacing the four numerators by $0,1,y,1-y$ changes that integral by $O((\alpha+1/n)\log(2/\epsilon))$. Indeed each floor is a sum of at most $1/\epsilon$ indicators with endpoints displaced by at most $(\alpha+1/n)/j$ for index $j$, and the other factor times $s$ stays bounded. This proves \eqref{sameerr}.
+
+For \eqref{rayerr} truncate at height $L^{1/5}$. Both tails are $O(L^{-1/5})$. For each remaining direction, the difference between $(m_v-1)_+/n$ and $\lambda_v(y)$ is $O(\alpha+1/n)$ by taking minima of the distances to the sides divided by the nonzero components, and rounding the two ray lengths. The derivative of $g$ is bounded on the required compact interval. Summing over $O(L^{2/5})$ directions proves the estimate.
+
+\subsection{Opposite rays and a slope integral}
+In the same strip suppose $0<\alpha\le\min(y,1-y)$. We claim
+\begin{align}
+ B_x/n^2 &= y(1-y)+AL\,\alpha
+ \left[2+\log\frac{1-\alpha}{\alpha}+\psi(y)\right]
+ +O\left(\alpha\log^2(e/\alpha)+1/n+L/n\right).\label{cross}
+\end{align}
+The vertical line gives $y(1-y)+O(1/n)$ and the horizontal line contributes $O(\alpha)$. For direction $(u,h)$ with $u,h>0$, $(u,h)=1$, the exact product is
+\[
+ \lfloor\min(a/u,b/h)\rfloor\,
+ \lfloor\min((n-1-a)/u,(n-1-b)/h)\rfloor .
+\]
+Restrict to $u\le a,h\le n$ and replace floors by real values and $n-1$ by $n$. This costs $O(\alpha\log(e/\alpha))$ after normalisation by summing $O(n/\max(u,h))$ before division. The terms $h>n$ of the resulting homogeneous sum cost $O(\alpha)$ since each normalised term is at most $1/h^2$.
+
+Put $J(z)=\min(\alpha,y/z)\min(1-\alpha,(1-y)/z)$ for $z>0$. The normalised contribution is now
+$\sum_{u\le a}u^{-2}\sum_{h\ge1,\ (h,u)=1}J(h/u)$.
+By monotonicity and M\"obius inversion the inner sum differs from $\varphi(u)\int_0^\infty J(z)\,dz$ by $O(\alpha\tau(u))$. This follows by using mesh $d/u$ for each divisor $d$ of $u$, with error at most $J(0+)$ in the unscaled sum. The integral, split at $(1-y)/(1-\alpha)$ and $y/\alpha$, equals
+\[
+ \alpha(1-y)\left[2+\log\frac{y(1-\alpha)}{\alpha(1-y)}\right].
+\]
+The opposite sign uses $1-y$ in place of $y$, with the same one-unit rounding estimate. Their sum is the expression multiplying $AL$ in \eqref{cross}, bounded by $C\alpha\log(e/\alpha)$. By \eqref{tot} replacing $\sum_{u\le a}\varphi(u)/u^2$ by $AL$ costs $O(\alpha\log^2(e/\alpha))$ in the result. This proves \eqref{cross}.
+
+\subsection{Integrating the expansion}
+We control discarded sites before expanding. If $a\ge n L^{-4/5}$, then $B_x\gg naL$. For each dyadic $R$ between $\sqrt n$ and $a/8$, take primitive directions with both positive components in $[R,2R)$. There are $\gg R^2$ of them by M\"obius inversion with error $O(R\log R)$. Reflect the tangential coordinate towards the nearer end if necessary. Both coordinates are now at most $(n-1)/2$ and at least $a$. The two open rays have at least constant multiples of $n/R$ and $a/R$ points. Summing gives the assertion. These sites contribute $O(F\exp(-c_1 L^{1/5}))$ to the normalised intensity, for some $c_1>0$.
+
+Among the remaining sites the part with $\min(y,1-y)\le L^{-2/5}$ has normalised mass $O(FL^{-6/5})$ by \eqref{same}. On the rest with $a>0$, the bracket in \eqref{cross} is at least $\ell/3$ for large $n$. Hence $n^{Ac^2}w_x\le C\exp(-c_2 t)$ with $t=aF/n$ and $c_2>0$. The mass per cell after dividing by $\Lambda$ is exactly $c n^{Ac^2}w_x$ times its area $F/n^2$. Consequently the cells outside the range
+\begin{equation}\label{middle}
+ L^{-1/20}\le t\le L^{1/20},\qquad L^{-1/20}\le y\le 1-L^{-1/20}
+\end{equation}
+have total normalised mass $O(L^{-\eta})$ for some $\eta>0$, including $a=0$. The same is true for the absolute integrals of every fixed polynomial term in \eqref{expansion}, by exponential decay and integrability of powers of logarithms. Cells selected by their lower endpoints in \eqref{middle} all belong to the appropriate nearest side and cover the indicated rectangle up to a mesh width on each edge.
+
+At these lower endpoints insert $\alpha=t/F$ in \eqref{cross}. Since $\log F=W$,
+\[
+ L\alpha[2+\log((1-\alpha)/\alpha)+\psi(y)]
+   =t-f(t,y)/W+O(L\alpha^2).
+\]
+Equations \eqref{sameerr}--\eqref{rayerr} give
+\begin{equation}\label{logsite}
+ \log(n^{Ac^2}w_x)=\log H_c(y)-\lambda t+\lambda f(t,y)/W+O(L^{-\eta})
+\end{equation}
+after decreasing $\eta$ if needed. This holds throughout each selected cell by the H\"older estimate and the explicit derivatives of $f$ on the slightly enlarged rectangle. There $|f|/W\le t/3$ eventually. The integral of the absolute Taylor remainder in \eqref{expansion} is bounded by
+\[
+ C_k W^{-k-1}\int_0^\infty\int_0^1
+    e^{-2\lambda t/3}|f(t,y)|^{k+1}\,dy\,dt
+ = O_k(W^{-k-1}).
+\]
+This proves the Bernoulli expansion. Only the truncated region was exponentiated. The unrestricted exponential of the correction need not be integrable.
+
+For a uniform sample condition on the presence of $x$. Isolation decreases as other sites are added. Bracket the remaining uniform sample by independent samples of rates $p_\pm=p\pm L/n^{3/2}$ using a common ordering and binomial counts. The failure probability is $\exp(-\Omega(L^2))$. By \eqref{prod},
+$|(\log w_x)'(p)|\le C p\sum_v m_v^2=O(nL)$
+throughout this range. Thus the relative error in the one-site probabilities is $O(L^2/\sqrt n)$ including the effect of rounding the sample size, since the probabilities are at least $n^{-O(1)}$ by \eqref{prod}. This finishes Theorem~\ref{mean}.
+
+\section{From intensity to the law of the entire process}
+We include the quantitative transfer because convergence of fixed factorial moments alone does not give the error term in \eqref{tv}. Suppose \eqref{window} holds. Write $\pi_x=p w_x$, $\rho_n=\sum_x\pi_x U_x$, where $U_x$ is uniform probability on the cell of $x$. In particular $\sum_x\pi_x=O(1)$.
+
+\begin{lemma}\label{transfer}
+In either sampling model, for every fixed $B>0$,
+\[
+ \TV(\mathcal L(\mathcal X_n),\PP(\rho_n))=o(L^{-B}).
+\]
+\end{lemma}
+\begin{proof}
+Before spreading, compare the isolate indicators with independent Bernoulli variables of means $\pi_x$. For a set $S$ of $s\le r=\lfloor\ell\rfloor$ anchors let $P(S)$ be the probability that all are isolated, including selection. We first prove uniformly in $1\le s\le r$,
+\begin{equation}\label{fac}
+ \sum_{|S|=s}\left|P(S)-\prod_{x\in S}\pi_x\right|\le n^{-1/2+o(1)} .
+\end{equation}
+
+In the Bernoulli model write $m_x(z)$ for the number of sites other than $x$ on the line $xz$, and set $m_x(x)=0$. For sets without collinear triples let
+\[
+ R_S=\sum_{\{x,y\}\subset S}
+      \left(p m_x(y)+p^3\sum_z m_x(z)m_y(z)\right).
+\]
+Then
+\begin{equation}\label{pencils}
+ \left|\log\left(P(S)/\prod_{x\in S}\pi_x\right)\right|
+       \le C s R_S,\qquad R_S\le C s^2
+\end{equation}
+with constants independent of $s$. Indeed first require the anchors and clear all other sites on the lines joining them. The clearing costs at most $2p\sum_{\{x,y\}\subset S}m_x(y)$ in the logarithm. For each anchor keep its other punctured lines with the cleared sites removed. Each such block must have occupancy at most one. The product lower bound for these decreasing events follows from Harris's inequality \cite{Harris}, and shortening or omitting blocks can only increase this product. Write $b(k)=\Pr(\operatorname{Bin}(k,p)\le1)$. Since $b(k)\gg1$ for $k\le n$ and $b(k-1)-b(k)\le kp^2$, the full change of the log product from shortening and omission is at most $Csp\sum_{\{x,y\}\subset S}m_x(y)$.
+
+For the remaining upper bound expose the block constraints one by one. Earlier blocks meet the current block in at most one site each. Conditional on earlier success and on the outside bits, bits inside the block are independent, with some forced absent and the rest unrestricted. For $z$ in a current block at $x$ the probability of being forced, given earlier success, is at most $p\sum_{y\in S\setminus\{x\}}m_y(z)$ by a union bound, since any required outside occupant has conditional probability at most $p$ by Harris's inequality. The increase in success probability per forced bit is at most $p^2m_x(z)$. Summing the logarithmic costs proves the first bound in \eqref{pencils}. The second follows by Cauchy--Schwarz since $\sum_z m_x(z)^2=\sum_v m_v^3=O(n^3)$.
+
+Under independent draws of anchors with probabilities proportional to $\pi_x$, the maximum single-site weight is $O(F/n^2)$ by \eqref{same} and Theorem~\ref{mean}. For two such draws, the mean pair contribution to $R_S$ is $O(F^2L^2/n)$ by the symmetric row bound $\sum_z m_x(z)=O(n^2L)$, applied twice for the second term. For $s$ draws the chance of a collinear triple of distinct sites is $O(s^3F/n)$ by conditioning on two. Such sets have $P(S)=0$. On all other distinct tuples use $|e^z-1|\le |z|e^{|z|}$ in \eqref{pencils}. Multiplication by $(\sum_x\pi_x)^s e^{O(s^3)}=n^{o(1)}$ gives even $n^{-1+o(1)}$ in \eqref{fac}.
+
+For fixed size $m=\lfloor cn\rfloor$, the inclusion probability of $S$ is $(m)_s/(n^2)_s=p^s(1+O(s^2/n))$ using falling factorials. Bracket conditional on inclusion as before. The additive error, even summed over all sets, is $n^{2r}\exp(-\Omega(L^2))$. The Bernoulli calculation applies at both perturbed rates since the change of window coordinate is $O(L^2/\sqrt n)$. The corresponding one-site products change relatively by $O(sL^2/\sqrt n)$ by the derivative estimate. This proves \eqref{fac}.
+
+For a prescribed exact pattern $S$ of size $j<r$, use inclusion-exclusion on its complement through order $r-j-1$. Its absolute remainder is bounded by the sum of inclusion probabilities over $r$-sets containing $S$, by the Bonferroni inequalities. Summing the two models' differences over exact patterns gives an error at most
+\[
+ \sum_{s<r}2^s n^{-1/2+o(1)}
+ +2^{r+1}\left(C^r/r!+n^{-1/2+o(1)}\right).
+\]
+Here we used \eqref{fac} at $r$ and also bounded the probabilities of at least $r$ points by the corresponding sums. The bound is $o(L^{-B})$ for every fixed $B$ by Stirling's formula since $r\sim\log L$. Replacing independent Bernoulli counts by Poisson counts costs at most $C\sum_x\pi_x^2=O(F/n^2)$ by summing the one-site distances. Spreading the points independently does not increase the distance and yields $\PP(\rho_n)$.
+\end{proof}
+
+\subsection{A signed first correction}
+For finite measures on configurations use convolution $*$ under addition of point measures. Given a signed intensity $\xi$, let $\xi^{[1]}$ be its image on singleton configurations and put
+$D_\xi=\xi^{[1]}-\xi(1)\delta_{\varnothing}$. For nonnegative finite $\rho,\nu$,
+\begin{equation}\label{lift}
+ \PP(\rho)=\PP(\nu)*\sum_{j\ge0}\frac{D_{\rho-\nu}^{*j}}{j!}.
+\end{equation}
+The zeroth power is unit mass on the empty configuration. To verify the identity, expand the exponential of $D_\rho$ by the binomial theorem. It gives the Poisson weights and independent locations. The series multiply by addition of exponents since convolution is commutative and submultiplicative for total absolute mass, and $\|D_\xi\|_1\le2\|\xi\|_1$.
+
+In \eqref{window}, $\Lambda=e^{-v}$ and $|c-c_*|=O(W/L)$. By Lipschitz dependence in $c$ and the integrable exponential tails, Theorem~\ref{mean} gives
+\[
+ \rho_n=\nu+W^{-1}f\nu+O_1(W^{-2}),
+\]
+where $O_1$ denotes an error in total absolute mass. Applying \eqref{lift} and Lemma~\ref{transfer} gives
+\begin{equation}\label{score}
+ \mathcal L(\mathcal X_n)(d\omega)=
+ \left[1+W^{-1}\{\omega(f)-\nu(f)\}\right]\PP(\nu)(d\omega)
+ +O_1(W^{-2}).
+\end{equation}
+Indeed convolving with the singleton term of $D_{f\nu}$ weights a configuration by the sum of $f$ over its points, by singling out each possible point in the Poisson series. This proves \eqref{tv}, with positive coefficient since the score has variance $\nu(f^2)>0$. The same series gives all fixed orders by substituting \eqref{expansion}, retaining powers through the desired degree. It only needs absolute integrability of the individual coefficients.
+
+Restrict \eqref{score} to singleton configurations and divide by their probability, bounded away from zero on bounded $v$-ranges. The joint law is the leading product law times $1+W^{-1}(f-\E f(T,Y))$ up to $O_1(W^{-2})$. Removing the product of its marginals subtracts the two one-coordinate projections of the centered correction. The residual is exactly
+\[
+ f(T,Y)-\E[f(T,Y)\mid T]-\E[f(T,Y)\mid Y]+\E f(T,Y)
+   =-(T-1)(\psi(Y)-\E\psi(Y)).
+\]
+Taking half the absolute integral proves \eqref{dep}, strictly positive since $\psi$ is nonconstant and $H_{c_*}$ is positive.
+
+\subsection{The last rank}
+Applying \eqref{score} to the empty configuration gives $e^{-M}(1-\nu(f)/W)+O(W^{-2})$. In the uniform ordering let $S_i$ be the first $i$ points and $m=\lfloor nc_n(v)\rfloor$. By exchangeability the probability of an isolated birth at rank $i$ is $\E I(S_i)/i$. It decreases with $i$, by fixing the arriving point and enlarging its set of predecessors. For $m\le i\le i_0=\lceil2c_*n\rceil$, Theorem~\ref{mean} gives
+\[
+ \E I(S_i)/i\le C n^{-1}e^{-\gamma L(i-m)/n}
+\]
+for some $\gamma>0$. Summing gives $O(1/L)$. At $i_0$ the probability is $O(n^{-4}/F)$, so all subsequent ranks contribute $O(n^{-2}/F)$. A point already present cannot regain isolation. Thus $\Pr(J_n\le m)$ differs from $\Pr(I(S_{m+1})=0)$ by $O(1/L)$. The increment to $m+1$ changes the window coordinate by $O(L/n)$, and both errors are smaller than every fixed power of $1/W$. This proves \eqref{last} and completes Theorem~\ref{law}.
+
+\section{Separating the two sampling laws}\label{sec:ensemble}
+
+The expansions in Sections 3 and 4 agree at every fixed power of
+$1/W$. We now determine the first term at which the two experiments
+differ. The number of isolates alone captures the leading distance.
+After conditioning on this number, the locations separate the laws
+at a smaller scale, with a further cancellation near an integer mean.
+
+Write $\mathsf B_c$ and $P_j$ in this section for the laws of the spread
+process in independent sampling at rate $c/n$ and uniform sampling
+of $j$ sites, respectively. Put $m=\lfloor cn\rfloor$, $\theta=cn-m$,
+$\Pi_c=\PP(\rho_n(c))$ with the exact Bernoulli intensity of
+Section 4, and $M_n=\rho_n(c)(1)$. Derivatives in $c$ keep $n$
+and the cells fixed. All estimates below are uniform on bounded
+$v$-intervals in \eqref{window}.
+
+\begin{theorem}[Effect of fixing the sample size]\label{en:main}
+For every fixed $b>0$, in total absolute mass,
+\begin{equation}\label{en:jet}
+ \mathsf B_c-P_m=\frac1n\left(\theta\Pi'_c+\frac c2\Pi''_c\right)
+                   +o_1(n^{-1}L^{-b}).
+\end{equation}
+Writing $J(\omega)=\omega(1)$ for the point count, we have
+\begin{equation}\label{en:score}
+ \frac{n}{L^2}(\mathsf B_c-P_m)(d\omega)
+   =\frac{2}{c_*}\left((J(\omega)-M)^2-M\right)
+                      \PP(\nu)(d\omega)+o_1(1).
+\end{equation}
+In particular for $Z\sim\operatorname{Poisson}(M)$ the total
+variation distance is
+\begin{equation}\label{en:tv}
+ \TV(\mathsf B_c,P_m)=\frac{L^2}{c_* n}
+        \left(\E\left|(Z-M)^2-M\right|+o(1)\right).
+\end{equation}
+The same formula holds for the distance between the count laws.
+\end{theorem}
+
+The derivative mechanism is related to the classical use of
+derivatives in analytic depoissonization \cite{JS}. Our random
+sample size is binomial. We use real finite differences of
+probability measures, including an estimate on the whole
+configuration. The longer square-grid manuscript
+\cite[Lemma 10.3]{B} bounds the relative error for one or two
+specified anchors by $O(L^2/n)$ using a second difference. We
+give the higher difference bound and the coefficient here.
+
+\subsection{A change in the number of sampled sites}
+
+Write $\Delta P_j=P_{j+1}-P_j$. We will use the following bound
+through order three.
+
+\begin{lemma}\label{en:change}
+For every fixed positive integer $q$,
+\[
+                   \|\Delta^q P_j\|_1=O_q((L/n)^q)
+\]
+whenever $A(j/n)^2L-L+W$ stays bounded.
+\end{lemma}
+\begin{proof}
+Take a uniform $j$-set $S$ and $q$ distinct new sites, uniformly
+ordered from its complement. For each subset of the new sites
+consider the isolates after adding just that subset to $S$.
+Use the same spreading mark for each site throughout the cube.
+In the alternating sum defining the mixed difference the terms
+cancel in pairs if some coordinate never changes the isolated
+set. The expected signed measure is $\Delta^q P_j$ and each
+realization has norm at most $2^q$. We bound the probability
+that every coordinate matters somewhere.
+
+Call a new site an anchor if it is isolated at some corner where
+it is present. Such a site is isolated when added alone. For
+each remaining new site choose a corner at which its addition
+destroys an isolate at another site. This victim is either a new
+anchor or an old site isolated in $S$. Mark the latter victims
+as old anchors, with repetitions removed. Let $D$ be the set
+of new anchors, $O$ the old anchors and $H=D\cup O$.
+Here $|H|\le q$. Each of the other $q-|D|$ sites lies in
+a triple with a member of $H$ and a third site in $S$ or
+among the new sites. We can sum over the bounded number of
+choices of roles and orders of the anchors.
+
+Put $N=n^2$ and use $p=j/N$ in the one-site weights $w_x$.
+For specified distinct anchor positions, condition on $O\subset S$
+and on all the prescribed new sites being outside $S$.
+We need an upper bound on the probability of the necessary
+anchor conditions under this uniform law for the remaining
+base sites. We may also require any $l\le q$ further specified
+distinct base sites, disjoint from the anchors and new sites.
+The bound is
+\begin{equation}\label{en:anchor}
+                        C_q p^l\prod_{x\in H}w_x .
+\end{equation}
+Indeed first include those $l$ sites at cost $O_q(p^l)$ and
+ignore their bits in the remaining tests. At each anchor keep
+only lines containing no other anchor. On their punctured
+blocks the remaining base occupancy must be at most one.
+This holds even if some anchors are collinear, since each new
+anchor was tested alone. Dropping the joining lines costs a
+bounded factor in the product, since each omitted one-site
+factor is bounded away from zero. Removing the other specified
+positions from the blocks also costs a bounded factor.
+For Bernoulli bits on the remaining sites, the successive-block
+upper bound in the proof of \eqref{pencils} applies. The retained
+blocks meet pairwise in at most one site, and the logarithmic
+interaction is $O_q(1)$ by the same sum of cubes estimate.
+To pass to a uniform base size, use the decreasing event with
+rate $p-L/n^{3/2}$ and the ordering comparison of Section 3.
+This changes the product by a bounded factor, and the error
+$\exp(-\Omega(L^2))$ is negligible since $w_x\ge n^{-O(1)}$.
+This proves \eqref{en:anchor} uniformly in the excluded sites.
+
+We detail the summation over the remaining new positions.
+For fixed $H$ form a graph on nonanchors, joining two sites
+when they lie on a line through an anchor. Its maximum degree
+is $O_q(n)$ and its number of edges is $O_q(NL)$ by the row
+bound in Section 4. A site on a line through two anchors
+has at most $O_q(n)$ choices in all. The remaining new sites
+can therefore be covered by witnesses of three kinds.
+\begin{itemize}
+\item a position on a line through two anchors,
+\item adjacency to a base site outside $O$,
+\item an edge between two remaining new sites.
+\end{itemize}
+Choose one witness per site. In the graph of chosen edges
+between new sites retain a spanning tree in each nonsingleton
+component and drop its other requirements. A component of
+size $s\ge2$ has $O_q(NL\,n^{s-2})$ choices, by first choosing
+one edge. Singletons of the first kind cost $O_q(n)$ each.
+Group the other singletons according to equality of their base
+witnesses. A group of size $s\ge1$ with one common base witness
+costs $O_q(pNL\,n^{s-1})$ including the factor $p$ from
+\eqref{en:anchor}. This grouping is needed since a repeated
+witness is paid for only once. There are boundedly many such
+graphs and partitions. Dividing by $N^s$ in each group gives
+$O_q((L/n)^s)$ in all cases.
+
+For clarity, the probability of including $O$ and specifying
+all $q$ new positions is at most $C_q p^{|O|}N^{-q}$ before
+the conditional test. The preceding count uses $N^{-1}$ per
+nonanchor position. Summing the anchor weights with their
+remaining factors now costs at most
+\[
+ C_q\left(\sum_x p w_x\right)^{|O|}
+     \left(N^{-1}\sum_x w_x\right)^{|D|}=O_q(n^{-|D|})
+\]
+by Theorem~\ref{mean}. This proves the lemma.
+\end{proof}
+
+\subsection{Recovering derivatives from a coarse approximation}
+
+The proof of Lemma~\ref{transfer} actually gives
+\begin{equation}\label{en:coarse}
+ \|P_j-\Pi_{j/n}\|_1=o(L^{-b})\qquad(b>0\text{ fixed})
+\end{equation}
+on any bounded enlargement of the window, since
+$r=\lfloor\log L\rfloor$ and $(2C)^r/r!=o(L^{-b})$.
+We also have $\|\Pi_c^{(i)}\|_1=O(L^i)$ for $1\le i\le3$.
+Indeed the first three derivatives of $\log(pw_x)$ in $c$
+are $O(L)$ by \eqref{prod} and $\sum_v m_v^2=O(n^2L)$.
+For the first derivative combine the two terms of each
+logarithmic factor before bounding. Thus the intensity
+derivatives have norm $O(L^i)$, as do the Poisson derivatives
+by the absolutely convergent convolution series \eqref{lift}.
+
+For any fixed $b>0$ choose $k=\lfloor n/L^{b+6}\rfloor$.
+Compare the first and second differences with step $k$,
+divided by $k$ and $k^2$, to the unit differences at $m$.
+For $i=1,2$ the divided difference with step $k$ is the
+average of $\Delta^i P_{m+j_1+\cdots+j_i}$ over
+$0\le j_l<k$. Lemma~\ref{en:change} bounds the cost by
+$O(k(L/n)^{i+1})$. Replace the coarse values using
+\eqref{en:coarse} with exponent $4b+30$, at cost
+$o(k^{-i}L^{-4b-30})$. The integral formula for a smooth
+difference gives the same averaging error for the Poisson
+derivatives, including the shift $|m/n-c|\le1/n$. Hence
+\begin{equation}\label{en:der}
+             \Delta^i P_m=n^{-i}\Pi_c^{(i)}
+                                +o_1(n^{-i}L^{-b}),\quad i=1,2 .
+\end{equation}
+This step avoids differentiating a little-oh remainder.
+
+Let $K\sim\operatorname{Bin}(N,c/n)$ and put $u=K-m$.
+We have $\mathsf B_c=\E P_K$. On $|u|\le\sqrt n L$, summing
+unit differences forward or backward gives
+\[
+ P_K=P_m+u\Delta P_m+\tfrac12u(u-1)\Delta^2P_m+
+                 O_1((1+|u|)^3(L/n)^3).
+\]
+Indeed subtract the quadratic sequence agreeing at $m,m+1,m+2$
+and sum its third-difference error three times. The tail costs
+less than any inverse power of $n$ by binomial concentration,
+even with the polynomial factors. As $\E u=\theta$ and
+$\E u(u-1)=cn(1-c/n)+\theta^2-\theta$, the expected remainder
+on the stated range is $O(n^{-3/2}L^6)$ and
+\eqref{en:der} proves \eqref{en:jet}.
+
+\subsection{The count and the conditional locations}
+
+On each cell define $l=\log(pw_x)$ and
+\[
+ h_{i,n}=\partial_c^i(l+Ac^2 L),\qquad
+ h_i(t,y)=\left.\partial_c^i
+       \{\log c+\log H_c(y)-Ac^2 t\}\right|_{c=c_*},\qquad i=1,2.
+\]
+Use $\gamma_n=\rho_n(c)/M_n$, $\gamma_*=\nu/M$ on the four sides.
+Under $\gamma_n$ the vector $(h_{1,n},h_{2,n})$ converges in
+distribution and in all fixed moments to $(h_1,h_2)$ under
+$\gamma_*$. Here and below the functions on either space are
+evaluated at a random location.
+
+To justify this derivative assertion, use the product expansion
+just after \eqref{prod}. The same-ray and opposite-ray counts
+are multiplied by $-c^2$, and the $O(1/n)$ term there retains
+that bound after two derivatives by the power series for the
+logarithm. In \eqref{rayerr} the functions $z^i g^{(i)}(cz)$
+for $i=1,2$ are $O(z^3)$ with bounded first derivatives on
+$[0,1]$, so the same truncation works. Thus \eqref{logsite}
+with its error holds after either derivative, using $\log c$
+also for the prefactor in $l$. On \eqref{middle} the resulting
+functions are bounded by $C(1+t)$, and tend to $h_i$ on compact
+subrectangles of $t>0$, $0<y<1$. Here $\partial_c^i\log H_c$
+is continuous by the same uniform series estimates as in
+Section 2. The global bound is $O(L)$, so the polynomially
+small mass discarded in Section 3 alone would not suffice for
+high moments. Instead, \eqref{same} and the ray bounds give
+$|h_{i,n}|\le C(1+B_x/n^2)$, whereas the cell density of
+$\gamma_n$ is at most $C\exp(-c^2 B_x/n^2)$.
+On $B_x/n^2\le C_b\log L$ the discarded mass therefore costs
+$o(1)$ in each fixed moment. Above that cutoff integrate the
+exponential bound over total cell area $F$, choosing $C_b$
+large. The claim follows by \eqref{expansion} and the
+exponential bound on the central cells.
+
+For a configuration put $S_1=\omega(l')-\rho_n(l')$. Direct
+differentiation of the Poisson series gives
+\begin{equation}\label{en:dens}
+ \frac{d\Pi'_c}{d\Pi_c}=S_1,\qquad
+ \frac{d\Pi''_c}{d\Pi_c}
+   = S_1^2+\omega(l'')-\rho_n(l''+(l')^2).
+\end{equation}
+Here $l'=-2AcL+h_{1,n}$, $l''=-2AL+h_{2,n}$.
+After dividing the second density by $L^2$, the moment bounds
+give $4A^2c^2((J-M_n)^2-M_n)+o_{L^1(\Pi_c)}(1)$.
+Now $M_n=M+o(1)$ and $\Pi_c$ approaches $\PP(\nu)$
+in total variation, even after weighting by any fixed polynomial
+in the count, by the bounded Poisson means. This proves
+\eqref{en:score} since $Ac_*^2=1$. Taking half the variation
+norm proves \eqref{en:tv}. Pushing forward to the count retains
+the entire leading term since its sign depends only on the count.
+This completes the proof of Theorem~\ref{en:main}.
+
+For a fixed integer $j\ge1$, let $d_{n,j}$ be the total
+variation distance between the two process laws conditional
+on $J=j$. Define
+\[
+ b_n=\gamma_n(l'),\qquad
+ u_n=\theta+c\,b_n(j-M_n).
+\]
+For $j$ independent draws from $\gamma_n$ let $Z_{i,n}$ be
+the sum of the $j$ values of $h_{i,n}-\gamma_n(h_{i,n})$,
+and put $\sigma_n^2=\operatorname{Var}_{\gamma_n}h_{1,n}$.
+Use $Z_i,\sigma^2$ for the corresponding limiting quantities
+under $\gamma_*$.
+
+\begin{corollary}[After observing the count]\label{en:cond}
+For every fixed $b>0$,
+\begin{equation}\label{en:condscore}
+ 2n d_{n,j}=\E\left|u_n Z_{1,n}
+       +\frac c2(Z_{1,n}^2-j\sigma_n^2+Z_{2,n})\right|+o(L^{-b}).
+\end{equation}
+Consequently, uniformly for bounded $v$,
+\begin{equation}\label{en:order}
+ d_{n,j}\asymp_j \frac{1+L|j-M_n|}{n}.
+\end{equation}
+For fixed $v$ with $M\ne j$ this is asymptotic to
+$|j-M|\E|Z_1|L/n$. If $M_n=j$ and $\theta$ tends to
+$\theta_0$, then $2n d_{n,j}$ tends to
+$\E|\theta_0 Z_1+c_*(Z_1^2-j\sigma^2+Z_2)/2|>0$.
+\end{corollary}
+
+\begin{proof}
+Restrict \eqref{en:jet} to $J=j$. To normalize, subtract
+the signed mass difference on that event times the conditional
+fixed-size law, then divide by its Bernoulli event probability.
+Both event probabilities are bounded away from zero.
+In this operation the conditional law and the divisor may
+be replaced by their Poisson counterparts at cost
+$o_1(n^{-1}L^{-b})$ for each $b$, by \eqref{en:coarse},
+the derivative bounds and \eqref{en:jet}. This centers the
+two densities in \eqref{en:dens} conditionally on $J=j$.
+Now $S_1=b_n(j-M_n)+Z_{1,n}$ and the centered second
+derivative of the log density contributes $Z_{2,n}$.
+This gives \eqref{en:condscore}.
+
+We have $b_n=-2AcL+O(1)$. If $|u_n|\to\infty$, the
+expectation divided by $|u_n|$ tends to $\E|Z_1|>0$.
+Along any sequence $u_n\to u$ finite it tends to
+$\E|uZ_1+c_*(Z_1^2-j\sigma^2+Z_2)/2|$. To see positivity, condition on the tangential coordinates and all but the
+first depth. The expression inside the absolute value is
+a quadratic in a standard exponential variable, with nonzero
+quadratic coefficient since $h_1$ has depth slope $-2Ac_*$
+and $h_2$ is affine in depth. These subsequence statements
+give all the assertions, using
+$1+|u_n|\asymp1+L|j-M_n|$.
+\end{proof}
+
+One can tune $M_n=j$ inside a bounded window by continuity
+and $M_n\to K(c_*)e^{-v}$ uniformly there, taking endpoints
+on opposite sides of $j$. Setting only the \emph{limiting}
+mean equal to $j$ need not achieve the cancellation in
+\eqref{en:order}. The exact mean and the rounding term
+in \eqref{en:jet} matter at this precision.
+
+\begin{corollary}[Two ways to center at an integer]\label{en:integer}
+Fix $j\ge1$. At the fixed window coordinate giving $M=j$,
+\[
+ d_{n,j}\sim |\nu(f)|\,\E|Z_1|\frac{L}{nW},
+ \qquad \nu(f)<0.
+\]
+In contrast, at $M_n=j$ the order is $1/n$.
+\end{corollary}
+\begin{proof}
+The expansion in Section 4 gives
+$M_n=M+\nu(f)/W+O(W^{-2})$. We check the sign, since
+without it a further cancellation could change the scale.
+With $Y$ distributed as in Section 1 and $\gamma$ Euler's
+constant, integration in depth gives
+$\nu(f)/M=-1-\gamma+\E[-\psi(Y)]$ by
+$\int_0^\infty t\log t\,e^{-t}\,dt=1-\gamma$.
+
+Write $U=\log H_{c_*}$. For irrational $0<y<1/2$ put
+$x=1-y$. We have
+\begin{equation}\label{en:lower}
+ U'(y)\ge\log(x/y)+(2x-1)
+ -x\left\{\zeta(2)+c_*^3\left(\zeta(2)-\frac{c_*}{2+c_*}\right)\right\}
+ \ge-9/4 .
+\end{equation}
+Indeed put $S(t)=\sum_{k\ge1}(1-\{kt\})/k^2$, where braces denote fractional part.
+Differentiating \eqref{saw} at irrational $y$ gives
+$D'(y)=A\{E'(y)+yS(1/y)-xS(1/x)\}$.
+Use $S(1/y)\le\zeta(2)$ and $xS(1/x)\ge 2x-1$
+from the first term. The derivative of $-c_*^2y(1-y)$
+combines with $-y\zeta(2)$ to give $-x\zeta(2)$.
+Drop the positive ray derivatives. At vertical component
+$k\ge1$ there are at most $k/x$ active reflected rays,
+each costing $c_*^3 x^2/(k^3(1+c_* x/k))$.
+Keep the denominator improvement for $k=1$. This gives
+the first inequality. The braces are at most $9/2$ using
+$6/5<c_*<129/100$ and $\zeta(2)<5/3$.
+The resulting lower bound increases in $x\ge1/2$, since
+the logarithm has derivative at least four.
+
+Now $P(y)=y(1-y)\log((1-y)/y)$ has derivative $-\psi(y)-1$
+and satisfies $|P|\le1/4$. For the bound use
+$|\log u|\le |u-1|/\sqrt u$ for $u>0$, followed by
+$|1-2y|\sqrt{y(1-y)}\le1/4$. Integrating by parts gives
+\[
+       \E[-\psi(Y)]-1=-\E[P(Y)U'(Y)]\le 9/16<\gamma
+\]
+by symmetry and \eqref{en:lower}. The integration is justified
+by the absolutely continuous entropy term and the summable
+Lipschitz bounds of Section 2, with $P$ vanishing at both ends.
+For example $\gamma\ge\sum_{k=1}^{50}1/k-\log51>9/16$,
+using $\log51<3.933$ from the exponential series.
+Thus $|u_n|\sim2|\nu(f)|L/W$ at $M=j$, proving the claim by
+\eqref{en:condscore}. The other assertion is \eqref{en:order}.
+\end{proof}
+
+\section{When positions change the decision}\label{gain}
+
+\subsection{Loss of variation under projection}
+For an integrable centered real random variable $X$ define
+\[
+ {\cal D}(a,X)=\E|a+X|-|a|.
+\]
+This quantity is nonnegative, is $2$-Lipschitz in $a$, and is bounded by $\E|X|$.
+For $a\ge0$ it equals $2\E(-a-X)_+$, and for $a\le0$ it equals $2\E(a+X)_+$.
+In particular for $r>1$ and $a\ne0$,
+\begin{equation}\label{triangle}
+ {\cal D}(a,X)\le 2\E|X|^r/|a|^{r-1},
+ \qquad \int_{\mathbb R}{\cal D}(a,X)\,da=\E X^2 .
+\end{equation}
+Indeed the two half-line integrals are the second moments of the negative and positive parts by Tonelli. This identity explains the variance in Theorem~\ref{value}.
+
+In the notation of Section~\ref{sec:ensemble} write $b_n'=\partial_c b_n$.
+Then $b_n=M_n'/M_n$ and $b_n'=\gamma_n(l'')+\sigma_n^2=-2AL+O(1)$.
+For each $j\ge0$ put $d_n=j-M_n$ and
+\begin{align*}
+ a_{n,j}&=\theta b_n d_n+
+    \frac c2\big\{ b_n^2(d_n^2-M_n)+ b_n'd_n\big\},\\
+ X_{n,j}&=(\theta+c b_nd_n) Z_{1,n}
+    +\frac c2(Z_{1,n}^2-j\sigma_n^2+Z_{2,n}).
+\end{align*}
+Here the sums defining $Z_{i,n}$ are empty for $j=0$.
+The first expression is $(\theta\partial_c+\frac c2\partial_c^2)p_j(M_n)$ divided by $p_j(M_n)$, with the coefficients outside the derivatives. The second is the centered part of the same operator applied to the process density relative to its current law, by \eqref{en:dens}.
+Taking norms before and after projection in \eqref{en:jet} gives, for every fixed $b>0$,
+\begin{equation}\label{projection}
+ 2nG_n(v)=\sum_{j\ge1}p_j(M_n){\cal D}(a_{n,j},X_{n,j})+o(L^{-b}).
+\end{equation}
+The error bound applies to the entire sum because projection contracts total absolute mass. The centered terms in this formula are evaluated under the conditional Poisson law.
+
+Uniformly on compact windows the moment estimates of Section~\ref{sec:ensemble} imply
+$\|X_{n,j}\|_r\le C_r L(1+j)^2$ for every fixed $r\ge1$, by the triangle inequality in $L^{2r}$.
+This proves the uniform $O(L/n)$ bound.
+For $j$ above a sufficiently large fixed cutoff we have
+$|a_{n,j}|\ge c_0 L^2(1+j)^2$ since $M_n$ is bounded,
+$b_n/L\to-2/c_*$ and $b_n'=O(L)$.
+By \eqref{triangle} these terms together cost $O_r(L^{2-r})$ in \eqref{projection}, using the bounded second moment of the Poisson count. The same bound holds for each remaining $j$ away from fixed neighbourhoods of its two roots in the $M_n$ coordinate.
+
+For fixed $v$ with $M=x\in\mathcal R_j$, the expansion of Section 4 gives $M_n-x\sim\nu(f)/W$ with $\nu(f)<0$. Indeed the proof of Corollary~\ref{en:integer} bounds $\nu(f)/M$ independently of $v$.
+The polynomial $(j-z)^2-z$ has simple roots, so $|a_{n,j}|\gg L^2/W$.
+Its term is $O_r(L^{2-r}W^{r-1})$.
+Taking $r$ arbitrarily large proves the fixed-parameter assertion, including shared roots.
+
+\subsection{Local profile and the effect of rounding}
+Fix $j\ge1$, $x\in\mathcal R_j$ and set $d=j-x$.
+Use the coordinate $s=L(M_n(v)-x)$ and let $\theta=\{nc_n(v)\}$.
+For bounded $s$, uniformly,
+\begin{align}
+ \frac{1}{L}{\cal D}(a_{n,j},X_{n,j})
+    &= {\cal D}\big(q_{j,x}(s,\theta),-2d Z_1\big)+o(1),\label{profile}\\
+ q_{j,x}(s,\theta)&=-\frac{2(2d+1)s+(2\theta+1)d}{c_*}.\notag
+\end{align}
+Indeed $d_n^2-M_n=-(2d+1)s/L+s^2/L^2$, so
+$a_{n,j}/L=q_{j,x}(s,\theta)+o(1)$.
+The centered variable divided by $L$ tends in distribution to $-2dZ_1$ with bounded second moments, along every such sequence. This proves \eqref{profile} by uniform integrability and compactness of the scalar arguments.
+Choosing a small fixed neighbourhood $|M_n-x|\le\epsilon$ that excludes the other root for $j$, we also have
+\begin{equation}\label{envelope}
+ L^{-1}{\cal D}(a_{n,j},X_{n,j})
+ \le C_r(1+|s|)^{1-r}.
+\end{equation}
+For large $|s|$ here $|a_{n,j}|\gg L|s|$ by simplicity of the root and the $O_j(L)$ bound on the other terms. Apply \eqref{triangle}, using the first moment on bounded sets.
+
+At $s=0$ the absolute-value argument on the right of \eqref{profile} is
+$-d\{(2\theta+1)/c_*+2Z_1\}$.
+The expression in braces has positive mean and is negative with positive probability since $Z_1$ has unbounded negative support from the depth of a single point.
+The gain is therefore positive uniformly for $0\le\theta\le1$ by continuity.
+On every compact window,
+\begin{equation}\label{jac}
+ \frac{dM_n}{dv}=\frac{M_n b_n}{2AcL}=-M_n(1+O(1/L)).
+\end{equation}
+Uniform convergence to $M=K(c_*)e^{-v}$ and \eqref{jac} give existence and local uniqueness of the required $v_n$ for large $n$.
+Together with \eqref{projection} this proves the tuned assertion.
+
+\subsection{Integrating the profile}
+Test $nG_n(v)\,dv$ against a continuous compactly supported function $\phi$.
+Enlarge the compact window slightly so that its endpoints avoid the locally finite set of $v_x$.
+By \eqref{projection} and the tail estimates, only finitely many pairs $(j,x)$ need be considered.
+For one such pair use \eqref{jac} to change variables, with inverse $v_n(s)$ on the neighbourhood above.
+For bounded $s$, $v_n(s)\to v_x$ uniformly and
+$L|dv_n/ds|\to 1/x$. By \eqref{envelope} with $r>2$, discarding $|s|>R$ costs $O(R^{2-r})$ uniformly.
+It remains to average the fractional part of $t_n(s)=nc_n(v_n(s))$.
+Its derivative on bounded intervals satisfies
+\[
+ t_n'(s)=\frac{n}{L M_n b_n}
+      =-\frac{c_* n}{2x L^2}(1+o(1))
+\]
+uniformly. Hence for any continuous $g$ on $[-R,R]\times[0,1]$,
+\[
+ \int_{-R}^R g(s,\{t_n(s)\})\,ds
+ \longrightarrow \int_{-R}^R\int_0^1 g(s,z)\,dz\,ds .
+\]
+To verify this, partition by successive integer values of $t_n$.
+The two incomplete intervals have vanishing total length. On each complete interval freeze the first argument by uniform continuity and change to $t_n$, whose inverse derivative in absolute value is uniformly a constant times $1+o(1)$.
+This also handles different values at $z=0$ and $z=1$.
+
+Applying this averaging to \eqref{profile} and then sending $R$ to infinity, the contribution of the pair tends to
+\[
+ \frac{\phi(v_x)p_j(x)}{2x}
+ \int_0^1\int_{\mathbb R}{\cal D}(q_{j,x}(s,z),-2d Z_1)\,ds\,dz.
+\]
+For each $z$ the inner integral equals
+$c_*\,4d^2 j\sigma^2/(2|2d+1|)$ by \eqref{triangle}.
+Since $d^2=x$ and $|2d+1|=\sqrt{4j+1}$ this is exactly the weight in \eqref{atoms} after multiplication by the prefactor.
+Terms at coincident roots are summed after taking absolute values within each count class. This completes the proof of Theorem~\ref{value}.
+
+\paragraph{Data availability.}
+The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and an exact arithmetic check of the projection calculation.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proof development, drafting, revision, typesetting and verification code. Inputs included project notes, earlier drafts and the cited literature. This draft awaits independent human verification.
+
+\paragraph{Competing interests.}
+\textit{To be completed by the authors before submission.}
+
+\begin{thebibliography}{99}
+\bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
+\bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
+\bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
+\bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
+\bibitem{HM} P. Haukkanen and J. K. Merikoski, Some formulas for numbers of line segments and lines in a rectangular grid, \href{https://arxiv.org/abs/1108.1041}{arXiv:1108.1041}.
+
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{JS} P. Jacquet and W. Szpankowski, Analytical depoissonization and its applications, \emph{Theoret. Comput. Sci.} \textbf{201} (1998), 1--62. \href{https://doi.org/10.1016/S0304-3975(97)00167-9}{doi:10.1016/S0304-3975(97)00167-9}.
+
+\bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.
+
+\bibitem{E} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points}. Extended project draft, Sections 2--4 and 9.
+\bibitem{S} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/0549c4900c76118aa63487c6a0b4c6e59c74edc3/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Companion project draft.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,20 @@
 
 [50-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
+### What does the count miss?
+
+[16-page version](../manuscripts/edge-law/edge-count.pdf) · [Self-contained source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py)
+
+This is an alternative version of the same paper for review, with a new Section 6. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
+
+Let $G_n$ be the distance in total variation between the two isolate processes minus the distance between the two count laws. Under equal priors $G_n/2$ is the improvement in optimal classification probability. This differs from the distance between two laws conditioned on having exactly $j$ isolates.
+
+* Both distances have order $(\log n)^2/n$. For each fixed window coordinate, $nG_n$ decays faster than every inverse power of $\log n$.
+* At actual Bernoulli mean $x$ with $(j-x)^2=x$ for a positive count $j$, the gain is of order $(\log n)/n$. The limiting mean differs from the actual mean by more than the width of the effect.
+* Formula (1.3) gives the vague limit of $nG_n(v)\,dv$. The fractional part of the expected sample size moves the local profile. Its integrated contribution is independent of the phase. At $x=4$ two count classes contribute separately.
+
+Run `python -B manuscripts/edge-law/check_count.py` from the repository root. It compares direct differentiation of finite marked Poisson likelihoods with the projected and centered scores on 7,320 ordered configurations. It integrates 28 piecewise linear profiles by exact rational trapezoids for a two-valued mark. The grid limits, averaging of rounding phases and nonvanishing drift require the analytic arguments. All are research claims awaiting independent review.
+
 ### Scope and relationship to other drafts
 
 In the model of this note a point must be sampled and lie in no sampled collinear triple to be counted. The law concerns locations of these points, with no optimization or conditioning on the maximum. In particular the peaks describe a limiting density, not exact maximizers on a finite board.
