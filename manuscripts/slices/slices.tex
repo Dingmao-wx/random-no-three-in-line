@@ -179,13 +179,23 @@ size $f-a$. This proves \eqref{bound}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Use $s=1$ and $l=\min(2a,f)$. Since $a\ge q$, one has
-$\binom lq\gg_q a^q$ and
+Use $s=1$, $f=k+q$ and $l=\min(2a,f)$. An explicit admissible
+constant is
 \[
- \rho=\frac{(a)_q}{(l)_q}\frac{l-a}{l-q}
- \gg_q \frac{d}{f}.
+ C_{q,r}=\left[4q(2q)^q\left(1+\sum_{j=1}^q r^j\right)\right]^q .
 \]
-Indeed $l\le2a$ and $(l-a)/l$ is either $1/2$ or $d/f$.
+Indeed for $b\ge q$ the product for $\binom bq$ gives
+$(b/q)^q\le\binom bq\le b^q$, since
+$(b-i)/(q-i)\ge b/q$ for $0\le i<q$. Thus
+\[
+ \binom lq\ge(a/q)^q,\qquad
+ \rho=\frac{\binom aq}{\binom lq}\frac{l-a}{l-q}
+       \ge (2q)^{-q}\frac{d}{2f}.
+\]
+Here $l\le 2a$ and $(l-a)/l$ is either $1/2$ or $d/f$.
+Substitution in \eqref{bound} gives the claim. The displayed
+constant is deliberately crude. For finite parameters one can use
+\eqref{bound} directly with any admissible pool size.
 \end{proof}
 
 \paragraph{Different ranks.}
@@ -544,9 +554,11 @@ from qualitative convergence alone.
 
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
-identities and the two-type score. The Lean module verifies the
-simultaneous cover in Lemma~\ref{cover}. The moment argument, projection
-error and limiting statements remain mathematical proofs for review.
+identities and the two-type score. The Lean proofs in \texttt{SliceTheorems.lean}
+verify Theorems~\ref{main} and~\ref{pool} for the full labelled law,
+including the explicit constant, uniform averaging and passage to
+the absolute mass norm. The projection remainder, limiting statements
+and construction in Section~5 remain paper proofs for review.
 This draft was developed with generative AI assistance and has not
 been independently refereed.
 
