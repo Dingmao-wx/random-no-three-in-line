@@ -1,0 +1,37 @@
+VertexDemands.allocation_bound.{u_1, u_2} {V : Type u_1} {E : Type u_2} (edges : Finset E) (support : E → Finset V)
+  (cost : E → ℝ) (a : V → ℝ) (price : ℝ) (pay : E → V → ℝ) (hn : ∀ e ∈ edges, ∀ (x : V), 0 ≤ pay e x)
+  (hrow : ∀ e ∈ edges, cost e = ∑ x ∈ support e, pay e x) (hcol : ∀ (x : V), ∑ e ∈ edges, pay e x ≤ price * a x)
+  (U : Finset V) (inside : Finset E) (hi : inside ⊆ edges) (hs : ∀ e ∈ inside, support e ⊆ U) :
+  ∑ e ∈ inside, cost e ≤ price * ∑ x ∈ U, a x
+VertexDemands.certified_optimum.{u_3} {ι : Type u_3} (cost mass : ι → ℝ) (p : ℝ) (positive : ∀ (i : ι), 0 < mass i)
+  (bound : ∀ (i : ι), cost i ≤ p * mass i) (w : ι) (tight : cost w = p * mass w) :
+  IsGreatest (Set.range fun i => cost i / mass i) p
+VertexDemands.conditional_load.{u_2} {E : Type u_2} (edges : Finset E) (cost : E → ℝ) {a price : ℝ} (ha : 0 < a)
+  (budget : ∑ e ∈ edges, cost e ≤ price * a) : ∑ e ∈ edges, cost e / a ≤ price
+VertexDemands.influence_squares.{u_1} {V : Type u_1} (neighbors : Finset V) (d : V → ℝ) (pair h deg : ℝ)
+  (hn : ∀ y ∈ neighbors, 0 ≤ d y) (hu : ∀ y ∈ neighbors, d y ≤ pair) (hp : 0 ≤ pair)
+  (hs : ∑ y ∈ neighbors, d y ≤ h * deg) : ∑ y ∈ neighbors, d y ^ 2 ≤ h * pair * deg
+VertexDemands.palette_cover.{u_1, u_3, u_4} {V : Type u_1} {ι : Type u_3} {κ : Type u_4} [DecidableEq V]
+  (pal : Finset ι) (classes : ι → Finset κ) (verts : ι → κ → Finset V) (legal : Finset V → Prop) (assigned : V → ι → ℕ)
+  (W : V → ℕ) (c : ℕ) (hl : ∀ i ∈ pal, ∀ j ∈ classes i, legal (verts i j))
+  (hc : ∀ (x : V), ∀ i ∈ pal, assigned x i ≤ ∑ j ∈ classes i, if x ∈ verts i j then 1 else 0)
+  (hw : ∀ (x : V), W x ≤ c * ∑ i ∈ pal, assigned x i) :
+  (∀ ij ∈ pal.sigma classes, legal (verts ij.fst ij.snd)) ∧
+    (∀ (x : V), W x ≤ ∑ ij ∈ pal.sigma classes, if x ∈ verts ij.fst ij.snd then c else 0) ∧
+      ∑ _ij ∈ pal.sigma classes, c = c * ∑ i ∈ pal, (classes i).card
+VertexDemands.fractional_lower.{u_1, u_2} {V : Type u_1} {E : Type u_2} (vertices : Finset V) (colors : Finset E)
+  (weight : E → ℝ) (inc : E → V → ℝ) (score demand : V → ℝ) (limit : ℝ) (hw : ∀ i ∈ colors, 0 ≤ weight i)
+  (hs : ∀ x ∈ vertices, 0 ≤ score x) (hc : ∀ x ∈ vertices, demand x ≤ ∑ i ∈ colors, weight i * inc i x)
+  (hb : ∀ i ∈ colors, ∑ x ∈ vertices, inc i x * score x ≤ limit) :
+  ∑ x ∈ vertices, demand x * score x ≤ (∑ i ∈ colors, weight i) * limit
+VertexDemands.power_tangent {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (h : ℕ) :
+  (↑h + 1) * z ^ h * y ≤ y ^ (h + 1) + ↑h * z ^ (h + 1)
+VertexDemands.price_sum.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (A : E → V → ℝ) (h : ℕ) (b : ℝ)
+  (z : E → ℝ) (u : V → ℝ) :
+  ∑ x, u x * VertexDemands.priceScore A h b z x = ∑ e, (↑h + 1) * z e ^ h * VertexDemands.load A u e - b * ∑ x, u x
+VertexDemands.support_iff.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (A : E → V → ℝ) (h : ℕ)
+  (b : ℝ) (a : V → ℝ) (ha : ∀ (x : V), 0 ≤ a x) (hA : ∀ (e : E) (x : V), 0 ≤ A e x) :
+  (∀ (u : V → ℝ),
+      (∀ (x : V), 0 ≤ u x) → (∀ (x : V), u x ≤ a x) → ∑ e, VertexDemands.load A u e ^ (h + 1) ≤ b * ∑ x, u x) ↔
+    ∀ (z : E → ℝ),
+      (∀ (e : E), 0 ≤ z e) → ∑ x, a x * max (VertexDemands.priceScore A h b z x) 0 ≤ ↑h * ∑ e, z e ^ (h + 1)

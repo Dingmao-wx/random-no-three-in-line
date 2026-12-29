@@ -37,3 +37,19 @@ From manuscripts/demands run `python -B check_demands.py`. For another input, pu
 The answer is 11/68. Each row of costs follows increasing vertex order within the input edge. The function `verify(means, edges, cert)` independently checks the maximizing subset and the allocated edge costs. These are costs before dividing by the product of the means. The calculator accepts explicit simple uniform hypergraphs and uses rational capacities. Expanding all collinear triples in a large grid can be expensive.
 
 The test compares the cut output to all subsets on three small hosts, evaluates the dual at a maximizing corner after clearing roots, rejects three corrupted certificates and checks palette rounding. It does not simulate the asymptotic probability limits.
+
+## Lean verification
+
+[VertexDemands.lean](../lean/VertexDemands.lean) · [Nine statements](demands-statements.txt) · [Axiom report](demands-axioms.txt)
+
+* `allocation_bound` gives an upper bound for every inside edge set from feasible rows and vertex capacities. `certified_optimum` uses a tight witness on a family with positive masses. Zero-mass subsets of a nonnegative product instance have zero cost.
+* `conditional_load` and `influence_squares` check the two scalar estimates used before concentration. `palette_cover` proves the deterministic covering and colour-count implication in (2.3) using class multiplicities. `fractional_lower` proves the weighted score bound for an arbitrary finite cover.
+* `power_tangent`, `price_sum` and `support_iff` prove the unit-sublevel equivalence behind (5.1) for any nonnegative real incidence matrix. Set h = r − 1 and b = r! for the manuscript. The test ranges over the whole box. The reduction to corners and passage by homogeneity are in the paper.
+
+The Lean module does not formalize the Python solver, concentration inequalities, the entropy estimates in the earlier drafts or the asymptotic applications. In lean with the pinned dependencies run
+
+~~~sh
+lake build VertexDemands
+lake env lean --trust=0 CheckVertexDemands.lean
+lake env lean --trust=0 PrintVertexDemands.lean
+~~~
