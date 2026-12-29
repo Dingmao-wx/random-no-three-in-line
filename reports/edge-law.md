@@ -4,7 +4,7 @@
 
 ### What does the count miss?
 
-[16-page version](../manuscripts/edge-law/edge-count.pdf) · [Self-contained source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py)
+[16-page version](../manuscripts/edge-law/edge-count.pdf) · [Self-contained source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
 
 This is an alternative version of the same paper for review, with a new Section 6. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
 

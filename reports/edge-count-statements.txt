@@ -1,0 +1,22 @@
+EdgeCount.abs_across_zero (a b : ℝ) (ha : a ≤ 0) (hb : 0 ≤ b) : ∫ (t : ℝ) in a..b, |t| = (a ^ 2 + b ^ 2) / 2
+EdgeCount.shifted_abs (R y : ℝ) (h : |y| ≤ R) : ∫ (t : ℝ) in -R..R, |t + y| = R ^ 2 + y ^ 2
+EdgeCount.mean_score.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (a : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hc : ∑ i ∈ s, p i * X i = 0) : ∑ i ∈ s, p i * (a + X i) = a
+EdgeCount.gain_nonneg.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (a : ℝ) (h : ∀ i ∈ s, 0 ≤ p i)
+  (hp : ∑ i ∈ s, p i = 1) (hc : ∑ i ∈ s, p i * X i = 0) : 0 ≤ EdgeCount.gain s p X a
+EdgeCount.integrated_gain.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (R b : ℝ) (hb : |b| ≤ R)
+  (h : ∀ i ∈ s, |b + X i| ≤ R) (hp : ∑ i ∈ s, p i = 1) (hc : ∑ i ∈ s, p i * X i = 0) :
+  ∫ (t : ℝ) in -R..R, EdgeCount.gain s p X (t + b) = ∑ i ∈ s, p i * X i ^ 2
+EdgeCount.finite_projection.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (a : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hc : ∑ i ∈ s, p i * X i = 0) (h : ∀ i ∈ s, 0 ≤ p i) :
+  ∑ i ∈ s, |p i * (a + X i)| - |∑ i ∈ s, p i * (a + X i)| = EdgeCount.gain s p X a
+EdgeCount.outside_support.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (a : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hc : ∑ i ∈ s, p i * X i = 0) (h : ∀ i ∈ s, |X i| ≤ |a|) : EdgeCount.gain s p X a = 0
+EdgeCount.root_slope (j x : ℝ) (h : (j - x) ^ 2 = x) : (2 * (j - x) + 1) ^ 2 = 4 * j + 1
+EdgeCount.root_expansion (j x t : ℝ) (h : (j - x) ^ 2 = x) :
+  (j - (x + t)) ^ 2 - (x + t) = -(2 * (j - x) + 1) * t + t ^ 2
+EdgeCount.projected_score (θ c b b' d m j v z w : ℝ) (hd : d = j - m) :
+  θ * (b * d + z) + c / 2 * ((b * d + z) ^ 2 - m * (b ^ 2 + v) + d * (b' - v) + w) =
+    θ * b * d + c / 2 * (b ^ 2 * (d ^ 2 - m) + d * b') + ((θ + c * b * d) * z + c / 2 * (z ^ 2 - j * v + w))
+EdgeCount.atom_mass (c d x j v r : ℝ) (hd : d ^ 2 = x) (hx : x ≠ 0) (hr : r ≠ 0) :
+  c * (4 * d ^ 2 * j * v) / (2 * r) / (2 * x) = c * j * v / r

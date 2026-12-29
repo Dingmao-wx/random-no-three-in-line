@@ -864,3 +864,6 @@ name = "GridLabels"
 
 [[lean_lib]]
 name = "GridCurve"
+
+[[lean_lib]]
+name = "EdgeCount"
