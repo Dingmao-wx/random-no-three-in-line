@@ -30,16 +30,18 @@ Run `python -B manuscripts/prediction/check_prediction.py` with assertions enabl
 
 ### Scope of the formal proof
 
-[Lean source](../lean/Prediction.lean) · [31 statements](prediction-statements.txt) · [Axiom report](prediction-axioms.txt)
+[Lean source](../lean/Prediction.lean) · [34 statements](prediction-statements.txt) · [Axiom report](prediction-axioms.txt)
 
-The final theorem `Conditioning.Prediction.optimal_error` proves both bounds in the **finite independent sampling** part of Theorem 1.1. The type of sites is any finite type. The hypergraph is a finite set of finite subsets. The input probabilities can equal one if avoidance has positive probability. Component probabilities can include both endpoints. Zero weights allow fewer than $K$ labels.
+The theorem `Conditioning.Prediction.optimal_error` proves both bounds in the **finite independent sampling** part of Theorem 1.1. The type of sites is any finite type. The hypergraph is a finite set of finite subsets. The input probabilities can equal one if avoidance has positive probability. Component probabilities can include both endpoints. Zero weights allow fewer than $K$ labels.
 
 - `selector_exists` constructs a deterministic choice. `selector_certificate` handles any nonnegative weights on the present edges whose sum is one on failure and zero on success.
 - `change` constructs the joint law and uses its marginals and the probability of losing one selected bit. `near_bound` and `affinity` control the two cases for each component.
 - `mixture_bound` works for a general binary event with a fractional certificate. `tv_events` identifies one minus the overlap with the maximum absolute discrepancy over events for laws of mass one. `target_total` and `mix_total` check the two masses.
 - `optimal_error` takes the infimum over all admissible mixtures and uses the original product for the upper bound. Its real parameter $t$ can in particular be chosen positive as in the paper.
+- For $a\ge\delta>0$ and $s>0$, `small_gain` uses $t=\log K+2/s$. If $D(1+\log K)\le s^2/(1+2/s)$, the gain over the base law is at most $(2+1/\sqrt\delta)s$. This gives an explicit finite criterion.
+- `optimal_limit` proves the asymptotic independent sampling conclusion for changing finite site sets and hypergraphs. It needs only an eventual positive lower bound on success, without assuming that the success probabilities converge.
 
-No asymptotic assertion, fixed-size comparison, matching rate curve or geometric estimate is included in this module. To check it from the repository, run the following commands in `lean/` with the pinned toolchain and mathlib revision.
+The fixed-size comparison, matching rate curve and geometric estimates remain outside this module. To check it from the repository, run the following commands in `lean/` with the pinned toolchain and mathlib revision.
 
 ```sh
 lake build Prediction

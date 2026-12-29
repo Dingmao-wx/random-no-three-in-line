@@ -31,3 +31,6 @@ import Prediction
 #check Conditioning.Prediction.hypergraph_bound
 #check Conditioning.Prediction.selector_exists
 #check Conditioning.Prediction.optimal_error
+#check Conditioning.Prediction.tail_bound
+#check Conditioning.Prediction.small_gain
+#check Conditioning.Prediction.optimal_limit

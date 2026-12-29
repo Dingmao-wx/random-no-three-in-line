@@ -31,3 +31,6 @@ import Prediction
 #print axioms Conditioning.Prediction.hypergraph_bound
 #print axioms Conditioning.Prediction.selector_exists
 #print axioms Conditioning.Prediction.optimal_error
+#print axioms Conditioning.Prediction.tail_bound
+#print axioms Conditioning.Prediction.small_gain
+#print axioms Conditioning.Prediction.optimal_limit

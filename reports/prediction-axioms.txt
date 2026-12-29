@@ -29,3 +29,6 @@
 'Conditioning.Prediction.hypergraph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conditioning.Prediction.selector_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conditioning.Prediction.optimal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Prediction.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Prediction.small_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditioning.Prediction.optimal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

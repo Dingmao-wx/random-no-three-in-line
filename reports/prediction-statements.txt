@@ -107,3 +107,30 @@ Conditioning.Prediction.optimal_error.{u_1} {ι : Type u_1} [Fintype ι] [Decida
         √(↑K / Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) * Real.exp (-t / 2) ≤
       sInf (Conditioning.Prediction.errors K p H) ∧
     sInf (Conditioning.Prediction.errors K p H) ≤ 1 - Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)
+Conditioning.Prediction.tail_bound {u v δ s : ℝ} (hu : 0 < u) (hd : 0 < δ) (hv : δ ≤ v) (hs : 0 < s) :
+  √(u / v) * Real.exp (-(Real.log u + 2 / s) / 2) ≤ s / √δ
+Conditioning.Prediction.small_gain.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {p : ι → ℝ} {H : Finset (Finset ι)}
+  {r : Conditioning.Prediction.Bits ι → Finset ι → ℝ} {K : ℕ} (hK : 0 < K) (hp : ∀ (i : ι), p i ∈ Set.Ioc 0 1)
+  (hr : Conditioning.Prediction.Selector H r) {δ s : ℝ} (hd : 0 < δ)
+  (ha : δ ≤ Conditioning.Prediction.score p (Conditioning.Prediction.avoid H)) (hs : 0 < s)
+  (hc :
+    Conditioning.Prediction.cost p (Conditioning.Prediction.incidence H r) * (1 + Real.log ↑K) ≤ s ^ 2 / (1 + 2 / s)) :
+  |1 - Conditioning.Prediction.score p (Conditioning.Prediction.avoid H) -
+        sInf (Conditioning.Prediction.errors K p H)| ≤
+    (2 + 1 / √δ) * s
+Conditioning.Prediction.optimal_limit.{u_3} {V : ℕ → Type u_3} [(n : ℕ) → Fintype (V n)] [(n : ℕ) → DecidableEq (V n)]
+  (p : (n : ℕ) → V n → ℝ) (H : (n : ℕ) → Finset (Finset (V n)))
+  (r : (n : ℕ) → Conditioning.Prediction.Bits (V n) → Finset (V n) → ℝ) (K : ℕ → ℕ) (hK : ∀ (n : ℕ), 0 < K n)
+  (hp : ∀ (n : ℕ) (i : V n), p n i ∈ Set.Ioc 0 1) (hr : ∀ (n : ℕ), Conditioning.Prediction.Selector (H n) (r n)) {δ : ℝ}
+  (hd : 0 < δ)
+  (ha : ∀ᶠ (n : ℕ) in Filter.atTop, δ ≤ Conditioning.Prediction.score (p n) (Conditioning.Prediction.avoid (H n)))
+  (hc :
+    Filter.Tendsto
+      (fun n =>
+        Conditioning.Prediction.cost (p n) (Conditioning.Prediction.incidence (H n) (r n)) * (1 + Real.log ↑(K n)))
+      Filter.atTop (nhds 0)) :
+  Filter.Tendsto
+    (fun n =>
+      1 - Conditioning.Prediction.score (p n) (Conditioning.Prediction.avoid (H n)) -
+        sInf (Conditioning.Prediction.errors (K n) (p n) (H n)))
+    Filter.atTop (nhds 0)

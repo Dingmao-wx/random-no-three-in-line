@@ -1,11 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! Finite witness and product-mixture inequalities for Theorem 1.1. -/
+/-! Witness and product-mixture inequalities for Theorem 1.1. -/
 open Finset
 namespace Conditioning.Prediction
 noncomputable section
@@ -490,6 +490,64 @@ theorem optimal_error {K : ℕ} (hK : 0 < K) (hp : ∀ i, p i ∈ Set.Ioc (0:ℝ
     rintro _ ⟨b,Q,hb,htot,hq,rfl⟩
     simpa only [Fintype.card_fin] using hypergraph_bound hp hr hs hb htot hq t
   exact ⟨le_csInf ⟨_,hbase⟩ hl,csInf_le ⟨_,hl⟩ hbase⟩
+
+theorem tail_bound {u v δ s : ℝ} (hu : 0 < u) (hd : 0 < δ) (hv : δ ≤ v) (hs : 0 < s) :
+    Real.sqrt (u/v) * Real.exp (-(Real.log u + 2/s)/2) ≤ s / Real.sqrt δ := by
+  have he : Real.sqrt u = Real.exp (Real.log u / 2) := by
+    rw [← Real.sqrt_sq (Real.exp_pos _).le, sq, ← Real.exp_add, add_halves, Real.exp_log hu]
+  have ht : Real.exp (-(1/s)) ≤ s := by
+    rw [Real.exp_neg, inv_eq_one_div, div_le_iff₀ (Real.exp_pos _)]
+    apply le_trans _ (mul_le_mul_of_nonneg_left (Real.add_one_le_exp (1/s)) hs.le)
+    rw [mul_add, mul_one_div_cancel hs.ne', mul_one]
+    linarith
+  rw [Real.sqrt_div hu.le, he, div_mul_eq_mul_div, ← Real.exp_add,
+    show Real.log u / 2 + -(Real.log u + 2/s)/2 = -(1/s) by ring]
+  exact (div_le_div_of_nonneg_right ht (Real.sqrt_nonneg v)).trans
+    (div_le_div_of_nonneg_left hs.le (Real.sqrt_pos.mpr hd) (Real.sqrt_le_sqrt hv))
+
+theorem small_gain {K : ℕ} (hK : 0 < K) (hp : ∀ i, p i ∈ Set.Ioc (0:ℝ) 1)
+    (hr : Selector H r) {δ s : ℝ} (hd : 0 < δ) (ha : δ ≤ score p (avoid H)) (hs : 0 < s)
+    (hc : cost p (incidence H r) * (1 + Real.log K) ≤ s^2 / (1 + 2/s)) :
+    |1 - score p (avoid H) - sInf (errors K p H)| ≤ (2 + 1/Real.sqrt δ) * s := by
+  have hk : (1:ℝ) ≤ K := by exact_mod_cast hK
+  have ht := tail_bound (zero_lt_one.trans_le hk) hd ha hs
+  have hn : 0 ≤ cost p (incidence H r) :=
+    sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (hp i).1.le
+  have hsq : cost p (incidence H r) * (Real.log K + 2/s) ≤ s^2 := by
+    apply le_trans _ ((le_div_iff₀ (by positivity : (0:ℝ) < 1 + 2/s)).mp hc)
+    rw [mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ hn
+    nlinarith [mul_nonneg (Real.log_nonneg hk) (by positivity : (0:ℝ) ≤ 2/s)]
+  have hh := Real.sqrt_le_sqrt hsq
+  rw [Real.sqrt_sq hs.le] at hh
+  obtain ⟨hl,hu⟩ := optimal_error hK hp hr (hd.trans_le ha) (Real.log K + 2/s)
+  rw [abs_of_nonneg (sub_nonneg.mpr hu), add_mul, one_div_mul_eq_div]
+  linarith
+
+open Filter in
+/-- The product conclusion for varying finite site sets, edges and label counts. -/
+theorem optimal_limit {V : ℕ → Type*} [∀ n, Fintype (V n)] [∀ n, DecidableEq (V n)]
+    (p : ∀ n, V n → ℝ) (H : ∀ n, Finset (Finset (V n)))
+    (r : ∀ n, Bits (V n) → Finset (V n) → ℝ) (K : ℕ → ℕ)
+    (hK : ∀ n, 0 < K n) (hp : ∀ n i, p n i ∈ Set.Ioc (0:ℝ) 1)
+    (hr : ∀ n, Selector (H n) (r n)) {δ : ℝ} (hd : 0 < δ)
+    (ha : ∀ᶠ n in atTop, δ ≤ score (p n) (avoid (H n)))
+    (hc : Tendsto (fun n => cost (p n) (incidence (H n) (r n)) * (1 + Real.log (K n)))
+      atTop (nhds 0)) :
+    Tendsto (fun n => 1 - score (p n) (avoid (H n)) - sInf (errors (K n) (p n) (H n)))
+      atTop (nhds 0) := by
+  refine Metric.tendsto_nhds.mpr ?_
+  intro ε hε
+  let s := ε / 2 / (2 + 1/Real.sqrt δ)
+  have hs : 0 < s := by unfold s; positivity
+  have hh : (2 + 1/Real.sqrt δ) * s < ε := by
+    unfold s
+    rw [mul_div_cancel₀ _ (by positivity : (2:ℝ) + 1/Real.sqrt δ ≠ 0)]
+    linarith
+  filter_upwards [ha, Metric.tendsto_nhds.mp hc (s^2 / (1 + 2/s)) (by positivity)] with n hn h
+  rw [Real.dist_eq, sub_zero] at h ⊢
+  exact (small_gain (hK n) (hp n) (hr n) hd hn hs
+    ((le_abs_self _).trans h.le)).trans_lt hh
 
 end
 end Conditioning.Prediction
