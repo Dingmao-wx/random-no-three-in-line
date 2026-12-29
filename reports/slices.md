@@ -94,3 +94,17 @@ lake env lean --trust=0 PrintGridSliceTail.lean
 ~~~
 
 Verification used Lean 4.19.0. The six new modules were compiled with `--trust=0`, using cached dependencies for the existing grid and slice results.
+## Exact maximum and Lean coverage
+
+[SlicePeak](../lean/SlicePeak.lean) proves the chord inequality (8.1) and the strict one-step comparison. The theorem `unique_peak` accepts the curvature bound, approximation error, chord drop and a separate gap on the rest of the interval. The finite overlap inequality tracks cancellation at a specified output.
+
+[SliceOverlap](../lean/SliceOverlap.lean) proves the loss bound for a stochastic kernel on arbitrary index types and a summable real input. It verifies the row sums of the binomial kernel and the adjacent-pair inequality used on page 12, with the full infinite series. See the [nine statements](slice-peak-statements.txt) and [axiom audit](slice-peak-axioms.txt).
+
+~~~sh
+cd lean
+lake build SliceOverlap
+lake env lean --trust=0 CheckSlicePeak.lean
+lake env lean --trust=0 PrintSlicePeak.lean
+~~~
+
+Both modules were rebuilt with Lean 4.19.0 and `--trust=0` using the earlier dependencies. The frozen intensity, simplicity and separation of the roots, the asymptotic comparisons and the application to the grid in Theorem 8.1 still require mathematical review.

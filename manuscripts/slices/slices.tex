@@ -535,6 +535,7 @@ negative contribution. This yields both assertions.
 \input{window}
 \input{peak}
 
+\newpage
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
 identities, finite thinning and the Poisson scores. The Lean proofs in \texttt{SliceTheorems.lean}
@@ -544,6 +545,11 @@ the absolute mass norm. The Lean theorem
 \texttt{SliceLaw.grid\_tail} gives the uniform
 $O_q((L/n)^q)$ bound for fixed $v_0$. The finite test-function
 estimate \eqref{recover} is verified by \texttt{SliceLaw.recover\_order}.
+For Section~\ref{sec:peak},
+\texttt{SliceLaw.norm\_chord} and \texttt{SliceLaw.unique\_peak}
+verify the deterministic comparison and its use with a separate
+tail bound. The theorem \texttt{SliceLaw.thinning\_loss} verifies
+the quantitative cancellation for summable real sequences.
 The projection remainder,
 the construction in Section~5 and the sharp asymptotics in
 Theorem~\ref{global} and Corollary~\ref{sharpgrid}, and the exact location in

@@ -822,3 +822,9 @@ name = "GridSliceTail"
 
 [[lean_lib]]
 name = "SliceCoarse"
+
+[[lean_lib]]
+name = "SlicePeak"
+
+[[lean_lib]]
+name = "SliceOverlap"

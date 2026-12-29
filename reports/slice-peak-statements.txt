@@ -1,0 +1,29 @@
+SliceLaw.norm_bend.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a b c : E) {B : ℝ}
+  (h : ‖c - b - (b - a)‖ ≤ B) : ‖b‖ - ‖a‖ ≤ ‖c‖ - ‖b‖ + B
+SliceLaw.chord_sum (f : ℕ → ℝ) (k z : ℕ) (B : ℝ)
+  (hb : ∀ i < z, f (k + i + 1) - f (k + i) ≤ f (k + i + 2) - f (k + i + 1) + B) :
+  f (k + 1) - f k ≤ f (k + z + 1) - f (k + z) + ↑z * B ∧
+    ↑z * (f (k + 1) - f k) ≤ f (k + z) - f k + ↑z * (↑z - 1) * B / 2
+SliceLaw.norm_chord.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (A : ℕ → E) (k z : ℕ) (B : ℝ)
+  (hb : ∀ i < z, ‖A (k + i + 2) - A (k + i + 1) - (A (k + i + 1) - A (k + i))‖ ≤ B) :
+  ↑z * (‖A (k + 1)‖ - ‖A k‖) ≤ ‖A (k + z)‖ - ‖A k‖ + ↑z * (↑z - 1) * B / 2
+SliceLaw.strict_step.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (A : ℕ → E) (G : ℕ → ℝ) (k z : ℕ)
+  (B e : ℝ) (hb : ∀ i < z, ‖A (k + i + 2) - A (k + i + 1) - (A (k + i + 1) - A (k + i))‖ ≤ B) (h0 : |‖A k‖ - G k| ≤ e)
+  (hz : |‖A (k + z)‖ - G (k + z)| ≤ e) (hg : 2 * e + ↑z * (↑z - 1) * B / 2 < G k - G (k + z)) : ‖A (k + 1)‖ < ‖A k‖
+SliceLaw.unique_peak.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (A : ℕ → E) (G : ℕ → ℝ)
+  (m r N z : ℕ) (B e : ℝ)
+  (hb : ∀ (k : ℕ), m ≤ k → k < r → ∀ i < z, ‖A (k + i + 2) - A (k + i + 1) - (A (k + i + 1) - A (k + i))‖ ≤ B)
+  (he : ∀ (k : ℕ), m ≤ k → k < r + z → |‖A k‖ - G k| ≤ e)
+  (hg : ∀ (k : ℕ), m ≤ k → k < r → 2 * e + ↑z * (↑z - 1) * B / 2 < G k - G (k + z))
+  (ht : ∀ (k : ℕ), m < k → r < k → k ≤ N → ‖A k‖ < ‖A m‖) (k : ℕ) : m < k → k ≤ N → ‖A k‖ < ‖A m‖
+SliceLaw.overlap_loss.{u_2} {ι : Type u_2} (S : Finset ι) (j : ι) (hj : j ∈ S) (P Q : ι → ℝ) (hp : ∀ i ∈ S, 0 ≤ P i)
+  (hq : ∀ i ∈ S, 0 ≤ Q i) {a b : ℝ} (ha : a ≤ P j) (hb : b ≤ Q j) :
+  ∑ i ∈ S, |P i - Q i| + 2 * min a b ≤ ∑ i ∈ S, (P i + Q i)
+SliceLaw.kernel_loss.{u_1, u_2} {ι : Type u_1} {τ : Type u_2} (a : ι → ℝ) (K : ι → τ → ℝ) (ha : Summable a)
+  (hk : ∀ (i : ι) (j : τ), 0 ≤ K i j) (hs : ∀ (i : ι), HasSum (K i) 1) (l r : ι) (j : τ) (hl : 0 ≤ a l) (hr : a r ≤ 0) :
+  2 * min (|a l| * K l j) (|a r| * K r j) ≤ ∑' (i : ι), |a i| - ∑' (y : τ), |∑' (i : ι), a i * K i y|
+SliceLaw.retain_sum (p : ℝ) (i : ℕ) : HasSum (SliceLaw.retain p i) 1
+SliceLaw.thinning_loss (a : ℕ → ℝ) (ha : Summable a) (j : ℕ) {p : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1)
+  (hop : 0 ≤ a j ∧ a (j + 1) ≤ 0 ∨ a j ≤ 0 ∧ 0 ≤ a (j + 1)) :
+  2 * p ^ j * min |a j| ((↑j + 1) * (1 - p) * |a (j + 1)|) ≤
+    ∑' (i : ℕ), |a i| - ∑' (y : ℕ), |∑' (i : ℕ), a i * SliceLaw.retain p i y|
