@@ -24,3 +24,19 @@ These are asymptotic statements about the conditional law, not exact recovery of
 * [Pages 8–11](../manuscripts/grid-labels/grid-labels.pdf#page=8) treat the full error at zero rate. Audit the independent colour split before compression, the offset integral normalisation, the truncated totient sum and the order of the rectangle, exponent and probability tolerances.
 
 Run `python -B manuscripts/grid-labels/check_labels.py` with assertions enabled. The checks are finite. Rebuild with three passes of `pdflatex -no-shell-escape -halt-on-error grid-labels.tex` in the manuscript folder. The draft is for independent verification. It does not claim priority or solve the deterministic grid problem.
+
+### Lean scope
+
+[Lean source](../lean/GridLabels.lean) · [16 statements](grid-labels-statements.txt) · [Axiom report](grid-labels-axioms.txt)
+
+- `permission` proves the finite unnormalised weight in (2.3) by summing over independent flags. The term for repeated requirements is a power of the reciprocal vacancy probability. Flags on sites outside the marked set are unused. `enabled_iff` identifies the conflict condition on a symmetric neighbourhood system. `repeated_neighbours` bounds the surplus by the count of pairs with a common required vacancy.
+- `clique_test` proves the finite weighted inequality in Proposition 3.3 using ordered pairs. For distinct sites it requires the number of common cliques to be bounded by the adjacency entry. Its diagonal correction uses a uniform cap on the site probabilities and on the number of cliques incident at a site.
+- `gram_cs` and `gram_tangent` give the finite Gram inequalities used in Proposition 3.4.
+
+The module does not establish the analytic estimates, label reduction, geometric comparisons or asymptotic threshold. In the pinned environment, run from `lean/` as follows.
+
+```sh
+lake build GridLabels
+lake env lean --trust=0 CheckGridLabels.lean
+lake env lean --trust=0 PrintGridLabels.lean
+```

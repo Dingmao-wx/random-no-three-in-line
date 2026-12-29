@@ -858,3 +858,6 @@ name = "Prediction"
 
 [[lean_lib]]
 name = "MotifRates"
+
+[[lean_lib]]
+name = "GridLabels"

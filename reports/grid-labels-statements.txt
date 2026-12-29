@@ -1,0 +1,55 @@
+Conditioning.GridLabels.gram_sq.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] (C : L → V → ℝ)
+  (x : V → ℝ) :
+  Conditioning.GridLabels.quad (Conditioning.GridLabels.gram C) x = ∑ l, Conditioning.GridLabels.row C x l ^ 2
+Conditioning.GridLabels.transpose.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] (C : L → V → ℝ)
+  (w : L → ℝ) (x : V → ℝ) : ∑ l, w l * Conditioning.GridLabels.row C x l = ∑ i, (∑ l, w l * C l i) * x i
+Conditioning.GridLabels.diagonal_bound.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] [DecidableEq V]
+  {A : V → V → ℝ} {C : L → V → ℝ} {x : V → ℝ} (hx : ∀ (i : V), 0 ≤ x i) {D : ℝ}
+  (hp : ∀ (i j : V), Conditioning.GridLabels.gram C i j ≤ A i j + if i = j then D else 0) :
+  ∑ l, Conditioning.GridLabels.row C x l ^ 2 ≤ Conditioning.GridLabels.quad A x + D * ∑ i, x i ^ 2
+Conditioning.GridLabels.weighted_cliques.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L]
+  [DecidableEq V] {A : V → V → ℝ} {C : L → V → ℝ} {x : V → ℝ} (hx : ∀ (i : V), 0 ≤ x i) {D η b : ℝ} (hD : 0 ≤ D)
+  (he : 0 ≤ η) (hu : ∀ (i : V), x i ≤ b)
+  (hp : ∀ (i j : V), Conditioning.GridLabels.gram C i j ≤ A i j + if i = j then D else 0) (w : L → ℝ)
+  (hw : 0 < ∑ l, w l ^ 2) (hc : ∀ (i : V), 0 < x i → η ≤ ∑ l, w l * C l i) :
+  (η * ∑ i, x i) ^ 2 / ∑ l, w l ^ 2 - D * b * ∑ i, x i ≤ Conditioning.GridLabels.quad A x
+Conditioning.GridLabels.gram_cs.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] (C : L → V → ℝ)
+  (x y : V → ℝ) :
+  Conditioning.GridLabels.inner C x y ^ 2 ≤
+    Conditioning.GridLabels.quad (Conditioning.GridLabels.gram C) x *
+      Conditioning.GridLabels.quad (Conditioning.GridLabels.gram C) y
+Conditioning.GridLabels.gram_tangent.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] (C : L → V → ℝ)
+  (x y : V → ℝ) :
+  2 * Conditioning.GridLabels.inner C x y - Conditioning.GridLabels.quad (Conditioning.GridLabels.gram C) y ≤
+    Conditioning.GridLabels.quad (Conditioning.GridLabels.gram C) x
+Conditioning.GridLabels.codegree.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype L] [DecidableEq V] (H : L → Finset V)
+  (i j : V) : Conditioning.GridLabels.gram (Conditioning.GridLabels.incidence H) i j = ↑{l | i ∈ H l ∧ j ∈ H l}.card
+Conditioning.GridLabels.clique_test.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [Fintype L] [DecidableEq V]
+  (H : L → Finset V) (A : V → V → ℝ) (ha : ∀ (i : V), A i i = 0)
+  (hp : ∀ (i j : V), i ≠ j → ↑{l | i ∈ H l ∧ j ∈ H l}.card ≤ A i j) {x : V → ℝ} (hx : ∀ (i : V), 0 ≤ x i) {D η b : ℝ}
+  (hD : 0 ≤ D) (he : 0 ≤ η) (hu : ∀ (i : V), x i ≤ b) (hd : ∀ (i : V), ↑{l | i ∈ H l}.card ≤ D) (w : L → ℝ)
+  (hw : 0 < ∑ l, w l ^ 2) (hc : ∀ (i : V), 0 < x i → η ≤ ∑ l ∈ {l | i ∈ H l}, w l) :
+  (η * ∑ i, x i) ^ 2 / ∑ l, w l ^ 2 - D * b * ∑ i, x i ≤ Conditioning.GridLabels.quad A x
+Conditioning.GridLabels.flags_site.{u_1} {V : Type u_1} [DecidableEq V] (h : ℝ) (P N : Finset V) (i : V) :
+  ∑ b, Conditioning.GridLabels.bit h b * Conditioning.GridLabels.accept P N i b =
+    ((if i ∈ P then h else 1) * if i ∈ N then 1 - h else 1) * if i ∈ P ∩ N then 0 else 1
+Conditioning.GridLabels.mask_prod.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (v : ℝ) (S : Finset V) :
+  (∏ i, if i ∈ S then v else 1) = v ^ S.card
+Conditioning.GridLabels.flag_probability.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (h : ℝ) (P N : Finset V) :
+  ∑ f, (∏ i, Conditioning.GridLabels.bit h (f i)) * ∏ i, Conditioning.GridLabels.accept P N i (f i) =
+    if Disjoint P N then h ^ P.card * (1 - h) ^ N.card else 0
+Conditioning.GridLabels.odds_prod.{u_1} {V : Type u_1} [DecidableEq V] (a h : ℝ) (U X : Finset V) (D : V → Finset V) :
+  ∏ i ∈ X, Conditioning.GridLabels.odds a h U D i = a ^ X.card * h⁻¹ ^ (X ∩ U).card * (1 - h)⁻¹ ^ ∑ i ∈ X, (D i).card
+Conditioning.GridLabels.cancel_surplus {a : ℝ} (ha : a ≠ 0) {m n : ℕ} (hm : m ≤ n) : a ^ m * a⁻¹ ^ n = a⁻¹ ^ (n - m)
+Conditioning.GridLabels.permission.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (a : ℝ) {h : ℝ} (hh : 0 < h)
+  (hu : h < 1) (U X : Finset V) (D : V → Finset V) :
+  ∑ f,
+      ((∏ i, Conditioning.GridLabels.bit h (f i)) * ∏ i, Conditioning.GridLabels.accept (X ∩ U) (X.biUnion D) i (f i)) *
+        ∏ i ∈ X, Conditioning.GridLabels.odds a h U D i =
+    if Disjoint (X ∩ U) (X.biUnion D) then a ^ X.card * (1 - h)⁻¹ ^ (∑ i ∈ X, (D i).card - (X.biUnion D).card) else 0
+Conditioning.GridLabels.enabled_iff.{u_1} {V : Type u_1} [DecidableEq V] (U X : Finset V) (N : V → Finset V)
+  (hs : ∀ (i j : V), i ∈ N j → j ∈ N i) :
+  Disjoint (X ∩ U) (X.biUnion fun i => N i ∩ U) ↔ ∀ i ∈ X, ∀ j ∈ X, j ∈ N i → i ∉ U ∧ j ∉ U
+Conditioning.GridLabels.repeated_neighbours.{u_1} {V : Type u_1} [DecidableEq V] (X : Finset V) (D : V → Finset V) :
+  2 * (∑ i ∈ X, (D i).card - (X.biUnion D).card) ≤
+    ∑ z ∈ X.biUnion D, {i ∈ X | z ∈ D i}.card * ({i ∈ X | z ∈ D i}.card - 1)
