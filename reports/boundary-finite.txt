@@ -1,3 +1,4 @@
+Local flux cases=300 stopped paths=3360 interval tests=2304
 Layer bias: 39480 edges, 11648 centred identities
 Field arithmetic: 16 signed intervals
 Window divisors=81336 centred increments=82944 changed labels=2937 mixed coefficients=128 overlap states=512

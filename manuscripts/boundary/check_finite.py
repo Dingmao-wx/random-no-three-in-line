@@ -1199,7 +1199,59 @@ def verify_field_arithmetic():
     print('Field arithmetic: %d signed intervals' % tested)
 
 
+def verify_modal():
+    """Crossings with different source/target labels, and interval-local energy."""
+    from fractions import Fraction as F
+    crossings = stops = trials = 0
+    for k, r, step, a, b in product(range(5), range(5), (-1, 0, 1), range(2), range(2)):
+        s = r + step
+        err = b*(s > k) - a*(r > k) - a*(r == k)
+        require(abs(err) <= (a != b) + (step != 1 and r in (k, k+1)), k, r, s, a, b)
+        crossings += 1
+    # Enumerate all tests on the cube. Actual bits have dependent weights.
+    # Ranks and tests may use the same bits. Tiny cutoffs exercise stopping.
+    states = list(product(range(2), repeat=3))
+    p = [F(1, 3), F(1, 4), F(1, 2)]
+    for mask in range(256):
+        avg = [dict(zip(states, ((mask >> i) & 1 for i in range(8))))]
+        for i, pi in enumerate(p):
+            last = avg[-1]
+            avg.append({x: pi*last[(1,)+x]+(1-pi)*last[(0,)+x]
+                        for x in product(range(2), repeat=2-i)})
+        for limit in (F(1, 18), F(1, 5), F(3, 2)):
+            paths = []
+            for x in states:
+                energy = drift = first = second = F(0)
+                for i in reversed(range(3)):
+                    tail = x[i+1:]
+                    v, w = avg[i][(1,)+tail], avg[i][(0,)+tail]
+                    d = v-w
+                    if energy+p[i]*d*d > limit:
+                        stops += 1
+                        break
+                    energy += p[i]*d*d
+                    drift += p[i]*(1-p[i])*d*d
+                    first += (x[i]-p[i])*d
+                    second += (x[i]-p[i])*d*(v+w)
+                start = avg[-1][()]
+                finish = start + first
+                residual = avg[0][x]-finish
+                require(finish**2-start**2 == drift+second, mask, limit, x)
+                require(energy <= 2*drift and (limit-1)*abs(residual) <= energy)
+                paths.append((sum(x), 1+x[0]+3*x[1]*x[2], first, second, residual, energy))
+            for k in range(3):
+                band = [row for row in paths if k <= row[0] <= k+1]
+                mass = sum(row[1] for row in band)
+                a, b, r, e = (sum(row[1]*row[i] for row in band) for i in range(2, 6))
+                require(e <= 2*(mass+abs(b)), mask, k)
+                if limit > 1:
+                    require(abs(a+r) <= abs(a)+2*(mass+abs(b))/(limit-1))
+                trials += 1
+    print(f"Local flux cases={crossings} stopped paths={stops} interval tests={trials}")
+
+
 if __name__ == '__main__':
+    verify_modal()
     verify_layer_bias()
     verify_field_arithmetic()
     verify_second_window()

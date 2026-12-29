@@ -1,0 +1,404 @@
+\section{Conditioning at a single value of the optimum}\label{sec:modal}
+
+The mean error in Theorem~\ref{thm:joint} does not control even
+the most likely value of the optimum if its probability tends to
+zero. We give a local comparison on the scale of that probability.
+Let $p_j=\Pr(M=j)$ and $p_*=\max_j p_j$. As in
+Section~\ref{sec:sites}, $\mathcal Z$ has independent Poisson
+coordinates of means $\pi_x=pw_x$, and $\mu=\sum_x\pi_x$.
+
+\begin{theorem}\label{thm:modal}
+In the setting of Theorem~\ref{thm:iso}, suppose that for a fixed
+$\delta>0$ we have $\mu\le n^{1/2-\delta}$. In either model,
+\begin{equation}\label{modal:local}
+ \sup_{j,C}\left|\Pr(\mathcal I\in C,M=j)
+                  -p_j\Pr(\mathcal Z\in C)\right|=o(p_*),
+\end{equation}
+where $C$ ranges over all events on counting vectors. Consequently
+for each fixed $a>0$, uniformly over $j$ with $p_j\ge a p_*$,
+\[
+ d_{\rm TV}\big(\mathcal L(\mathcal I\mid M=j),
+                    \mathcal L(\mathcal Z)\big)=o(1).
+\]
+\end{theorem}
+
+This includes every mode, every fixed $c>\pi/\sqrt{12}$ and in
+particular a uniform sample of exactly $n$ points. The proof uses
+no local limit for $M$. It gives no relative estimate when
+$p_j/p_*\to0$. Throughout, $p_*\gg n^{-1/2}$, since
+$\Var M=O(n)$ by the exposure martingale. A site in independent
+sampling contributes at most $p$ to the variance, and in sampling
+without replacement the conditional means for two choices differ
+by at most one by a transposition. Apply Chebyshev's inequality.
+
+\subsection{From intervals to atoms}
+
+Here is a general form of the argument. Let $B$ be any label on
+the sample space of \eqref{eq:movebalance}, with integer statistic
+$M$ changing by at most one per move. Write $C_B$ for the outgoing
+weight changing the label and $H$ for that failing to increase
+$M$ by one. Use $J,D$ for incoming and outgoing weights and
+$b_j(C)=\Pr(B\in C,M=j)$. Let $T$ be a positive integer.
+
+\begin{lemma}\label{lem:modalflow}
+Suppose for some $\lambda_0>0$ that $\E C_B=o(\lambda_0p_*)$ and
+\begin{align}
+ \sup_j\E[(|D-\lambda_0|+H)\mathbf1_{\{M=j\}}]
+     &=o(\lambda_0p_*),\label{modal:end}\\
+ \sup_j\E[|J-D|\mathbf1_{\{j<M\le j+T\}}]
+     &=o(\lambda_0p_*).\label{modal:strip}
+\end{align}
+Then $\sup_{C,j,0\le i\le T}|b_{j+i}(C)-b_j(C)|=o(p_*)$.
+Consequently a comparison with a law $Q$ on the label space on
+each interval of $T$ consecutive integers with error $o(Tp_*)$
+uniformly in the event and interval implies \eqref{modal:local}
+with $B,Q$ in place of $\mathcal I,\mathcal L(\mathcal Z)$.
+\end{lemma}
+\begin{proof}
+Put $F_j(C)=\E[(J-D)\mathbf1_{\{B\in C,M>j\}}]$. By balance it
+counts net crossings with the label tested at the source, up to
+error $\E C_B$ from replacing the target label. Thus
+\[
+ |F_j(C)-\lambda_0 b_j(C)|
+ \le \E C_B+\E[|D-\lambda_0|\mathbf1_{\{M=j\}}]
+         +\E[H\mathbf1_{\{M\in\{j,j+1\}\}}],
+\]
+Compare the
+two endpoint fluxes by \eqref{modal:strip}. Averaging over the
+interval, also for the sure label event, proves the last assertion.
+In particular failed moves are charged only at the two ends.
+\end{proof}
+
+In what follows $L^{-20}\le\mu\le n^{1/2-\delta}$, with the
+smaller means treated at the end. Take
+\[
+ t=L^{1/4},\qquad T=\left\lceil(1+\sqrt\mu)L^{20}\right\rceil .
+\]
+Use the relaxed marks in Section~\ref{sec:relax}. By
+\eqref{eq:marksize}, $\lambda/(T^2 L^b)\to\infty$ for every fixed
+$b$, while $\lambda\le n^{1/2-\delta+o(1)}$.
+
+\subsection{Two tail estimates for the relaxed marks}
+
+We need bounds on events as small as a single atom. We say an
+event holds with overwhelming probability if its complement has
+probability $O_b(n^{-b})$ for every fixed $b>0$.
+
+\begin{lemma}\label{lem:modaltails}
+With overwhelming probability in either model,
+\[
+ |J-\lambda|+\big||\mathcal I\cap\mathcal X|-\mu_{\mathcal X}\big|
+       \le \sqrt\lambda L^{30},
+ \qquad \max_{y\in S\cap\mathcal Y}H_y\le C\lambda t,
+ \qquad \mu_{\mathcal X}=\sum_{x\in\mathcal X}\pi_x .
+\]
+Here $H_y$ is the number of marked vacant anchors with an
+exceptional pair through $y$ as in Section~\ref{sec:relax}.
+\end{lemma}
+\begin{proof}
+It suffices to work in independent sampling since the binomial
+size takes the prescribed value with probability $\gg n^{-1/2}$
+by Stirling's formula. Let $Z$ count occupied marks in $\mathcal X$
+for either test and $\theta=\E Z\le\lambda$. Choose $x$ with
+probability proportional to its occupied mark probability, and
+couple to a sample conditioned to have this mark at $x$. Denote
+its count by $Z^s$. Then $\E[Z f(Z)]=\theta\E f(Z^s)$.
+
+On each punctured line through $x$ independently keep its bits
+if they pass the test there, and otherwise redraw from the
+conditional law on that line. Set $x$ present. This gives the
+required law. Except with probability at most $\exp(-L^4)$, every
+pencil of the original sample has at most $L^5$ occupants in
+groups of size at least two, and the same holds in the conditioned
+sample. Indeed $k$ such occupants give $\lfloor k/3\rfloor$
+disjoint occupied pairs. The counting bound
+$(CL)^r/r!$ of Lemma~\ref{lem:sitecouple} applies at
+$r=\lfloor L^5/3\rfloor$, and conditioning costs at most a fixed
+power of $n$ by the one-site estimates on $\mathcal X$.
+Consequently at most $3L^5$ sites change. An unchanged occupied
+site losing or gaining a mark must belong to a triple in one of
+the two samples containing a changed site. Each such site has at
+most $L^5$ possible partners per sample by the same pencil bound.
+Thus $|Z^s-Z|\le L^{12}$ on this event.
+
+For $r=\lceil L\rceil$, put $u=\|Z-\theta\|_{2r}$. The size bias
+identity with $f(z)=(z-\theta)^{2r-1}$ and the mean value theorem
+give
+\[
+ u^{2r}\le 2r\lambda L^{12}(u+L^{12})^{2r-2}+o(1).
+\]
+The exceptional event costs at most $\exp(-L^4)n^{O(r)}$.
+If $u\ge 2rL^{12}$, division by $u^{2r-2}$ gives
+$u^2=O(r\lambda L^{12})$. In either case Markov's inequality
+at $\sqrt\lambda L^{30}/2$ suffices.
+For the load, condition on $y$ present. We give the details of
+a packing argument since a second moment bound for one load need
+not survive conditioning on an atom of $M$. For $r=\lceil L^2\rceil$
+distinct anchors $x_i\in\mathcal X$, their tests hold jointly
+with probability at most
+\begin{equation}\label{modal:pack}
+ C^r\prod_i v_{x_i}
+\end{equation}
+if the anchors are collinear, or if all joining directions have
+height greater than $L^3$. This upper bound still holds after
+prescribing at most $r+1$ occupied sites. Indeed set the prescribed
+bits to zero in the tests at cost $(1-p)^{-r-1}$ in the unconditioned
+comparison, by monotonicity. Discard all lines joining centres.
+For collinear centres this costs a constant per test, and in the
+second case the log cost is $O(r^2/L^3)=O(L)$ by the empty-line
+bound. Expose the remaining constraints as in \eqref{eq:twomarks}.
+Only transverse intersections remain. Each earlier line forces
+a bit absent only through a present partner. Harris's inequality
+bounds its conditional probability by $p$ per partner, and a
+forced bit increases the line success probability by at most
+$p^2$ times its length. Thus the extra log cost is at most
+\[
+ C p^3\sum_{i<j}\sum_{z\notin x_ix_j}m_{x_i}(z)m_{x_j}(z)
+       \le r^2 n^{-1+o(1)}
+\]
+by \eqref{win:det}.
+
+With overwhelming probability no grid line contains $r$ anchors
+counted by $H_y$. A line through $y$ contributing even one such
+anchor has at most $C\sqrt n$ sites. Use \eqref{modal:pack}
+and drop the partner requirement. On a line missing $y$, the
+$r$ lines to $y$ are distinct, so require a separate partner in
+$\mathcal Y$ on each, at cost at most $(Cp\sqrt n)^r$ by summing
+over the prescribed partners. In both cases the bound for a
+given line is $(C\sqrt n\max_{x\in\mathcal X} v_x)^r$, which
+is $n^{(-\delta+o(1))r}$ by \eqref{eq:marksize}. There are at
+most $n^4$ lines to consider.
+
+If $H_y>C_1\lambda t$ and this line cap holds, greedily select
+$r$ ordered anchors on distinct lines through $y$, avoiding
+joining directions of height at most $L^3$ with all previous
+choices. At each stage the exclusions cost $O(r^2(1+L^6))$
+anchors. Hence there are at least $(C_1\lambda t/2)^r$ tuples.
+Their expected number is at most
+\[
+ \left(C\sum_v\sum_{x\in X_v}v_x p l_v\right)^r
+       =(C b_y)^r\le(C'\lambda t)^r
+\]
+by \eqref{modal:pack} with separate partners and the bound for
+$b_y$ in Section~\ref{sec:relax}. Choose $C_1>4C'$. Markov's
+inequality gives $2^{-r}$, sufficient even after summing over $y$.
+\end{proof}
+
+\subsection{Flatness of the joint atoms}
+
+Keep the moves of Section~\ref{sec:sites} that do not create
+an isolated arriving anchor. Use primes for the restricted
+weights and put $\lambda_0=\lambda-\mu_{\mathcal X}\sim\lambda$.
+Then $J'=J-|\mathcal I\cap\mathcal X|$. In either model,
+\begin{equation}\label{modal:var}
+ \E(D'-\lambda_0)^2+\E(D-\lambda)^2+\E(B_g-\lambda)^2
+                  \le \lambda^2 n^{-1+o(1)}
+\end{equation}
+with $B_g=D$ in independent sampling. Indeed apply
+\eqref{eq:markvar} to each of the relaxed and ordinary tests on
+$\mathcal X$. The same row sum applies to the ordinary tests
+since their probabilities there are comparable to one another.
+Use Lemma~\ref{lem:transfer} for the decreasing vacancy counts
+at sizes $m,m-1$, and Jensen for the average over deletions,
+as after \eqref{eq:markvar}. The subtracted diagonal is $O(1/n)$.
+
+Apply Lemma~\ref{lem:modalflow} with $B=\mathcal I$. For any
+interval of length $T$ the contribution of $|D'-\lambda_0|$
+is at most $\lambda n^{-1/2+o(1)}\sqrt{Tp_*}=o(\lambda p_*)$
+by \eqref{modal:var}. The incoming error is at most
+$T p_*\sqrt\lambda L^{30}$ up to negligible tails by
+Lemma~\ref{lem:modaltails}. This proves \eqref{modal:strip}.
+For \eqref{modal:end}, except on an event of superpolynomially small probability,
+\[
+ H'\le H\le C\lambda t\ell/\sqrt L
+             +(D-B_g)+C(\ell/\sqrt L)|B_g-\lambda|.
+\]
+Indeed apply \eqref{eq:rough} and the uniform load bound to the
+points of a chosen optimum, including deletions from that optimum
+as in Section~\ref{sec:relax}. The last two terms on one atom
+are controlled by \eqref{modal:var}.
+
+Finally $\E C_B/\lambda\le (1+\mu)n^{-1+o(1)}=o(p_*)$
+for the restricted moves. The insertion calculation in
+Section~\ref{sec:sites} gives $\mu n^{-1+o(1)}$ for lost
+isolates. In the uniform model a deletion changes the set with
+probability $O(\mu L/n)$ as there. Weight by the subsequent
+outgoing insertion weight $W_g$ and use
+$\E(W_g/\lambda-1)^2\le n^{-1+o(1)}$ from the same transfer.
+Cauchy--Schwarz on the deletion event costs at most
+$n^{-1/2+o(1)}\sqrt{\mu L/n}$. This verifies all flow hypotheses.
+\subsection{A local replacement of the labels}
+
+We detail why the error for an interval carries its probability
+scale. In the restricted samples used below, take at most two
+centres, $O(L^2)$ excluded lines and sites as in
+Lemma~\ref{lem:background}, and sample size $m+O(L^2)$ in fixed
+size. The couplings there satisfy the stronger size estimate
+\begin{equation}\label{modal:near}
+             |V\triangle S|\le L^8
+                 \quad\text{with overwhelming probability}.
+\end{equation}
+This estimate and the inclusion bounds in part (1) of that lemma
+do not require the lower bound on $\mu$ in \eqref{int:range}.
+For clarity, in the proof of part (1) the excluded lines not
+through a new centre cost $n^{-1+o(1)}$ each by \eqref{win:det};
+through it, only a bounded number of joining lines can occur
+when the new centre is outside the old set. The remaining
+single-site, product and size comparisons there use only the
+compact range of $c$.
+
+Here are details for \eqref{modal:near}. Write $d(z)$ as in
+Lemma~\ref{lem:background}. For the independent source sample
+$\sum_{z\in S}(1+d(z))\le nL^3$ with overwhelming probability,
+by the exponential moment at $1/(C n)$, since $d(z)=O(n)$ and
+$\sum_z d(z)=O(n^2 L)$. The same is true for the first $2m$
+uniform proposals with multiplicities in the fixed-size construction.
+In sequential independent exposure, until this budget is exceeded,
+the sum of conditional rejection probabilities for occupied bits
+(counting the joint event of occupation and rejection) is at most
+\[
+ p(|D|+nL^3)+p^2\sum_z d(z)=O(L^3).
+\]
+Indeed earlier accepted points block at most their total degree.
+In fixed size, until the same stopping rule, each proposal is
+rejected with probability at most
+\[
+ \frac{|D|+2m+nL^3}{N}
+      +\frac{C\sum_z(1+d(z))}{nN}=O(L^3/n)
+\]
+by the completion bound in that construction. The estimates
+hold also if the budget is exceeded on the current step, since
+only the past is used. In both cases the exponential moment of
+the stopped rejection count at one is at most $\exp(O(L^3))$,
+by multiplying the conditional bounds with their predictable
+compensators. Thus at most $L^5$ rejections occur with overwhelming
+probability. Repeated proposals before the first $m$ distinct
+sites of the unrestricted stream obey the same bound by the
+birthday estimate, stopping at $2m$. Comparing the two prefixes
+gives \eqref{modal:near}.
+
+Let $I_0$ be any interval of $T$ integers. Write $B^x$ for the
+isolation pattern conditional on $x$ being isolated, and $M^x$
+for its paired optimum. There are couplings such that, with
+$K=\lceil L^8\rceil$ and $B=\mathcal I$,
+\begin{align}
+ \sum_x\rho_x\Pr\bigl(&\{M\in I_0\ \text{or}\ M^x\in I_0\}
+ \cap\{ B^x\setminus\{x\}\ne B\setminus\{x\}
+              \ \text{or}\ |M^x-M|>K\}\bigr)=o(Tp_*).
+ \label{modal:palm}
+\end{align}
+Indeed use the common ordinary part construction in
+Section~\ref{sec:inter}. Conditioning the source on absence of
+$x$, the large rich-occupancy tail and failed proposal corrections
+together cost at most $\mu n^{-1+o(1)}=o(p_*)$ after summation.
+In fixed size when $k=0$ (no rich group), couple the capacity-one
+layer at size $m$ to the one at size $m-1$ by deleting uniformly
+and correcting as in Lemma~\ref{lem:sitecouple}. The correction
+cost is $O(L/n)$ per $x$. The probability of this case is $O(w_x)$
+and both ranks before correction are within two of the ordinary
+rank. Conditional on this case use \eqref{modal:near} with one
+centre. Its total local cost is therefore
+\[
+ O(Tp_*)\sum_x\rho_x w_x+O(n^{-3})=o(Tp_*)
+\]
+by $\max w_x\le\mu n^{-1+o(1)}$. In independent sampling the
+same estimate covers $k=0$ by inserting $x$ directly.
+
+For the remaining cases, condition on the rich data and the two
+external sets before correcting the ideal target. The witnesses
+following \eqref{int:occ} have total weight for each $x,y$
+bounded by $\rho_y a_{xy}$ after averaging these data, exactly
+as there. These estimates use only part (1) of
+Lemma~\ref{lem:background}. Given each such witness, the residual
+ordinary sample has at most two centres and $O(L^2)$ excluded
+lines and sites, with at most $O(L^2)$ points to restore to
+either sample. By \eqref{modal:near} the conditional cost of
+requiring either rank in $I_0$ is at most $O(Tp_*)+O(n^{-5})$.
+This argument drops the success indicator before conditioning.
+By \eqref{int:kernel}, the row sums for $m_x$ and
+$\max_x\rho_x\le\mu n^{-2+o(1)}$,
+\[
+ \sum_{x\ne y}\rho_x\rho_y a_{xy}\le\mu^2 n^{-1+o(1)}=o(1).
+\]
+Outside the exceptions the rank displacement is $O(L^2)$.
+This proves \eqref{modal:palm}.
+
+The following finite estimate separates the probabilistic input
+from the grid. It uses only the local cost of a bad coupling and
+the probability near the ends of the interval.
+
+\begin{lemma}\label{lem:localreplace}
+Let $B$ be a finite bit vector, $M$ integer valued,
+$\rho_i=\Pr(B_i=1)\le1/2$, $\rho=\sum_i\rho_i$, and $B_0$ have
+independent bits of means $\rho_i$. Couple $(B,M)$ separately
+for each $i$ to its law conditional on $B_i=1$, omitting zero
+terms. For any integer interval $I_0$ let $R_K$ be the left side
+of \eqref{modal:palm}, and let $\partial_K I_0$ be the integers
+within distance $K$ of either endpoint. For $u>1$, put
+$\eta=4R_K+2\sqrt{\rho u}\Pr(M\in\partial_K I_0)$.
+Then for every label event $C$,
+\[
+ \left|\Pr(B\in C,M\in I_0)-\Pr(B_0\in C)\Pr(M\in I_0)\right|
+ \le \eta+\frac{2}{u-1}\big(\Pr(M\in I_0)+\eta\big).
+\]
+\end{lemma}
+\begin{proof}
+For an event $C$ use the
+product averaging in \eqref{sites:mart} for its indicator alone.
+Write $f_i$ for the conditional averages on suffixes,
+$d_i=f_{i-1}(1,\cdot)-f_{i-1}(0,\cdot)$ and
+$s_i=f_{i-1}(1,\cdot)+f_{i-1}(0,\cdot)$. In order from the last
+bit to the first, stop before the sum of $\rho_i d_i^2$ would
+exceed $u$. Let $A_i$ indicate inclusion before stopping.
+For either $g_i=A_i d_i$ or $g_i=A_i d_i s_i$ we have
+\begin{equation}\label{modal:stopped}
+ \left|\sum_i\E[(B_i-\rho_i)g_i(B_{>i})
+                       \mathbf1_{\{M\in I_0\}}]\right|\le\eta.
+\end{equation}
+Indeed the $i$th term is $\rho_i$ times the difference between
+two expectations of the suffix test times the rank indicator,
+one conditional on $B_i=1$. Mismatches or large
+displacements with either rank inside cost at most $4R_K$ since
+$|g_i|\le2$. Otherwise a difference requires the original
+rank to be within $K$ of an endpoint. Sum on the common original
+law and use $\sum_i\rho_i |g_i|\le2\sqrt{\rho u}$ pathwise,
+giving the remaining term of $\eta$.
+
+The stopping probability must be controlled on the interval itself.
+For each realised suffix the exact identity
+\[
+ f_{i-1}^2-f_i^2
+  =\rho_i(1-\rho_i)d_i^2+(B_i-\rho_i)d_i s_i
+\]
+follows by expanding the two possible values. Multiply by
+$A_i\mathbf1_{\{M\in I_0\}}$, sum, and use \eqref{modal:stopped}.
+The left side telescopes up to stopping and has expectation at
+most $\Pr(M\in I_0)$. Since $\max\rho_i\le1/2$, the expected included
+energy on the interval is at most $2(\Pr(M\in I_0)+\eta)$. If stopping
+occurs this energy exceeds $u-1$ pathwise. Markov's inequality
+bounds the probability of stopping on $I_0$ by the second term
+in the lemma. Apply \eqref{modal:stopped} to the first
+test and telescope $f_{i-1}-f_i$. The omitted terms telescope
+to at most one in absolute value, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modal}]
+First suppose $\mu\ge L^{-20}$. In Lemma~\ref{lem:localreplace}
+take $u=L^2$. Then $\Pr(M\in I_0)\le Tp_*$ and
+$\eta=o(Tp_*)$ by \eqref{modal:palm} and
+$K\sqrt{\rho u}=o(T)$. This gives the interval comparison with
+error $o(Tp_*)$ for the product Bernoulli law. By \eqref{sites:means}
+its distance to $\mathcal L(\mathcal Z)$ is at most
+$\sum_x(\rho_x^2+|\rho_x-\pi_x|)=o(1)$. Multiply by
+$\Pr(M\in I_0)\le Tp_*$ and apply Lemma~\ref{lem:modalflow}.
+
+Finally if $\mu<L^{-20}$, given isolation at one site the
+remainder is exactly the one-centre restricted sample. By
+\eqref{modal:near}, uniformly in $j$,
+\[
+ \Pr(\mathcal I\ne\varnothing,M=j)
+ \le \sum_x\rho_x\big((2L^8+5)p_*+O(n^{-3})\big)=o(p_*).
+\]
+The empty configuration also has probability $1-o(1)$ under the
+reference law. This completes the proof.
+\end{proof}
