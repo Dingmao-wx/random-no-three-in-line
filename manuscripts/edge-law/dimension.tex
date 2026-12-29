@@ -1,0 +1,146 @@
+\subsection{Dimension of the parameter sets}\label{sec:dimension}
+
+The oscillation of the slope on a continued fraction interval
+allows us to measure the size of the sets in Theorem~\ref{thm:tiltpeak}
+on the parameter axis itself.
+
+\begin{theorem}\label{thm:dimension}
+In every nonempty open interval $I\subset(0,\infty)$ each of
+the two sets of parameters in Theorem~\ref{thm:tiltpeak} has
+Hausdorff dimension one. More generally, for each $t\in\mathbb R$
+the parameters $c\in I$ admitting an irrational stationary
+$x\in(0,1/2)$ with $\kappa(x)=1/(2A)$ and
+$D_x-\log(2A)-B_c(x)=t$ have Hausdorff dimension one.
+\end{theorem}
+
+\begin{proof}
+Use the intervals and the function $c(x)$ constructed in
+Lemma~\ref{lem:select}. For a finite word $u$ of positive
+digits write $I_u=\phi_u([0,1])$, where $\phi_u$ is the
+composition, in digit order, of $z\mapsto1/(a+z)$.
+If the last convergent is $q=a/b$ and the preceding denominator
+is $b'$, the determinant identity gives
+\[
+ |\phi_u(z)-\phi_u(w)|=\frac{|z-w|}{(b+b'z)(b+b'w)},
+ \qquad |I_u|=\frac1{b(b+b')}.
+\]
+For irrational $x,y$ in $I_u\subset V$ the two displacements
+from $q$ have the same sign and size at most $b^{-2}$.
+Subtracting \eqref{loc:der} and using boundedness of
+$v|\log v|$ on $(0,1]$ gives, uniformly in $d\in J$,
+\begin{equation}\label{dim:slope}
+ G(d,y)-G(d,x)=-\frac{A(y-x)\log b}{q(1-q)}+O_J(b^{-2}).
+\end{equation}
+In particular, for each fixed $\eta>0$, if $|y-x|\ge\eta/b^2$
+and $b$ is sufficiently large, then
+\begin{equation}\label{dim:gap}
+ |c(y)-c(x)|\gg_{\eta,J,V} b^{-2}\log b.
+\end{equation}
+Indeed take $d=c(x)$ and use the uniform upper bound on
+$|\partial_d G(d,y)|$ from the ray series.
+
+In fact the minimum multiplicity $r$ used in
+Lemma~\ref{lem:select} is one. Fix an irrational $x$ in $V$
+with an eventually constant tail of ones. In successive long
+prefixes replace the remaining tail by all threes to obtain
+$y\to x$. The two fixed tails give $|y-x|\gg b^{-2}$.
+Write $\alpha=c(x)$, $\beta=c(y)$ and $m=(\alpha+\beta)/2$.
+By continuity $\beta\to\alpha$, with $\beta\ne\alpha$ by
+\eqref{dim:gap}. For $\Delta(d)=G(d,y)-G(d,x)$,
+\eqref{dim:slope} gives $\Delta(m)/\Delta(\alpha)\to1$.
+But $r$ is odd and both zeros have order exactly $r$.
+Taylor expansion at the respective zeros gives
+\[
+ \Delta(\alpha)=(K+o(1))(\alpha-\beta)^r,\qquad
+ \Delta(m)=(2^{1-r}K+o(1))(\alpha-\beta)^r,
+\]
+where $K=\partial_d^rG(\alpha,x)/r!\ne0$, by joint continuity
+of that derivative. This forces $r=1$. Shrinking the intervals
+if necessary, $|\partial_d G|$ is bounded below by a positive
+constant there. Thus \eqref{dim:slope} also gives
+$|c(y)-c(x)|=O_J(b^{-2}\log b)$ throughout any such cylinder.
+For $F(x)=\log(2A)+B_{c(x)}(x)$ it follows that
+\begin{equation}\label{dim:osc}
+ \operatorname{osc}_{I_u\setminus\mathbb Q} F=O_J(1/b).
+\end{equation}
+Indeed apply \eqref{ct:mod} twice at the same parameter.
+The parameter derivative of $R_d$ is uniformly bounded since
+$|g'''|\le2$ on the positive axis and the sum of
+$\lambda_v(\lambda'_v)^2$ converges uniformly by height.
+
+Fix $0<s<1$. We need a finite collection $\mathcal W$ of
+words of the same length with pairwise separated closed
+intervals, and
+\[
+ d_w=\min_{[0,1]}|\phi'_w|,\qquad
+ Z=\sum_{w\in\mathcal W}d_w^s>1.
+\]
+At level $l$ the intervals have disjoint interiors and cover
+the irrationals in $(0,1)$ by the continued fraction algorithm.
+Their maximum length $\delta_l$ tends to zero since denominators
+at least double every two digits. Take a finite subcollection
+of total length at least $1/2$, order it from left to right
+and retain the odd or even positions of larger total length.
+The retained intervals have positive gaps and total length
+at least $1/4$. Since $d_w\ge |I_w|/2$, the sum is at least
+$2^{-s}\delta_l^{s-1}/4$, as required for large $l$.
+Let $g>0$ be the smallest gap. Two paths first choosing
+different words after $u$ differ by at least $g/(4b^2)$
+in position. By \eqref{dim:gap} they differ by at least
+$\gamma |I_u|$ in parameter for a fixed $\gamma>0$.
+Start with a common prefix inside $V$ long enough for this
+estimate at every split.
+
+Choose words freely from $\mathcal W$. Just after the $j^8$th
+free word, for each sufficiently large integer $j$, perform
+the forced insertion in the proof of Theorem~\ref{thm:tiltpeak},
+replacing $F(\xi)$ by $F(\xi)+t$ and settling all ties
+deterministically. Here $\xi$ continues the current prefix by
+ones. We have $L_b=\log b\gg j^8$ and \eqref{dim:osc} gives
+the required oscillation bound. Consequently the selected
+convergents satisfy
+\[
+ Y-L_b-\log L_b-F(x)=t+\epsilon/j+O(j^{-2}).
+\]
+All other late convergents have $Y=o(L_b)$, as the free digits
+are bounded and the auxiliary digits at stage $j$ are at most
+$j^2$. Thus \eqref{ct:cf} and the nonconvergent estimate give
+the required $\kappa$ and $D_x$. For $t=0$ the sign argument
+using \eqref{ct:upper} and \eqref{ct:lower} applies unchanged.
+
+We give the dimension estimate including the cost of the
+insertions. A digit $a$ increases the log denominator by at
+most $\log(a+1)$ and has minimum absolute derivative
+$(a+1)^{-2}$. At stage $j$ the first prescribed digit is
+$O(1+L_b)$ and at most $j^2+1$ auxiliary digits are needed,
+by the Euclidean algorithm on the mesh denominator $j^2$.
+Hence the sum of $\log(a+1)$ over that insertion is
+$O(\log(2+L_b)+j^2\log j)$. Uniformly $L_b=O(j^8)$ before
+insertion. Indeed from one stage to the next the free words
+add $O(j^7)$, and the recursion
+$L_{j+1}\le L_j+C(j^7+\log(2+L_j))$ for the successive
+pre-insertion values gives $L_j\le Mj^8$ by induction for
+large fixed $M$. Up to $k$ free words the total cost of
+forced digits is therefore $O(k^{3/8}\log(2+k))=o(k)$.
+
+Give each free choice independent probability $d_w^s/Z$.
+For a prefix $u$ immediately before a split after $k$ free
+choices, its probability is $Z^{-k}\prod_w d_w^s$, with
+multiplicities along the path. The chain rule gives
+$|I_u|\ge C_0\exp(-o(k))\prod_w d_w$ with $C_0>0$ from the
+initial prefix. Hence the probability is at most $C_1|I_u|^s$
+uniformly, since $Z>1$. Push this probability to the parameter
+axis. The map from paths is continuous by shrinking cylinders
+and continuity on the irrationals, so its image is compact.
+For a ball of radius $\rho$ about an image point, follow its
+path to the first pre-split prefix with $|I_u|\le\rho/\gamma$.
+A path separating earlier lies outside the ball by the gap
+estimate, even across a long forced insertion. Thus the ball
+has mass at most $C_1(\rho/\gamma)^s$. Summing over any
+cover by intervals meeting the image gives positive
+$s$-dimensional Hausdorff measure. Letting $s$ increase to one
+proves the theorem.
+\end{proof}
+
+The dimension conclusion gives neither a positive Lebesgue
+measure bound nor a classification at a prescribed $c$.

@@ -1,0 +1,5 @@
+free words=32, s=2/3, Z >= 1055972641/1000000000, tail gap=1/3906
+projected position gaps checked=124
+mesh insertions checked=2451
+derivative product bounds checked=1024
+Finite checks only. No parameter roots or dimensions are estimated.

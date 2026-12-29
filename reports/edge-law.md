@@ -166,3 +166,15 @@ lake build EdgeCritical
 lake env lean --trust=0 CheckEdgeCritical.lean
 lake env lean --trust=0 PrintEdgeCritical.lean
 ~~~
+
+### Dimension on the sampling parameter axis
+
+[Theorem 8.8, pp. 28–30](../manuscripts/edge-law/edge-law.pdf#page=28) · [Proof](../manuscripts/edge-law/dimension.tex) · [Exact checks](../manuscripts/edge-law/check_dimension.py) · [Transcript](edge-dimension-check.txt)
+
+For every fixed real t, in every open positive parameter interval, the set of c admitting an irrational stationary x with κ = π²/12 and D − F = t has Hausdorff dimension one. At t = 0 this holds separately for strict peaks and stationary points that are neither maxima nor minima. The result leaves the Lebesgue measures and membership of any specified c open.
+
+1. At a split, tails lie in separated intervals on the same side of the last convergent. In (8.15) the leading difference of normalized slopes is of order (log b)/b², uniformly in the parameter. This dominates both endpoint errors. Bounded parameter derivative then gives the separation (8.16) of the selected zeros.
+2. For the minimum sign-changing order r, the midpoint comparison gives both 1 and 2 to the power 1 − r as limits of the same ratio. Thus the selected parameter zeros are simple. The resulting upper bound gives (8.17) even though the selected function is defined only at irrationals.
+3. The countable exclusion words used for Theorem 8.6 are omitted. Free blocks form a finite separated family. Insertion after j⁸ free blocks costs sublinearly in the logarithm of the derivative product. The probability estimate uses prefixes just before splits, so it requires no uniform lower bound on the size of a forced child relative to its parent.
+
+Run `python -B manuscripts/edge-law/check_dimension.py`. A finite example uses 32 one-digit branches and an integer lower bound on the sum of the minimum derivatives raised to the power 2/3. The script also checks endpoint gaps, mesh prescriptions and derivative products with exact fractions. It does not perform the infinite construction.

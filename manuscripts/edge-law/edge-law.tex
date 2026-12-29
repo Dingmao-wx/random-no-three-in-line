@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. At equality we construct both strict local maxima and stationary points that are not extrema, with sampling parameters in any prescribed open interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Sample an $n$ by $n$ grid independently at rate $c/n$ or uniformly at size $\lfloor cn\rfloor$. An isolate is a sampled point that lies in no sampled collinear triple. Near extinction its scaled depth is asymptotically exponential. The limiting density along the edge has slope jumps precisely at interior rationals. A second-order limit superior gives a Diophantine test for local maxima. At equality both strict peaks and stationary points that are not extrema occur on parameter sets of Hausdorff dimension one in every open positive interval. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given one isolate, the best mixture of $k$ product laws has error asymptotic to $C_k W^{-k}$ for fixed $k$, with $C_k\asymp k\,k!/4^k$. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -824,6 +824,7 @@ claim about the least number of components.
 
 \input{relative}
 \input{local}
+\input{dimension}
 
 \paragraph{Scope and reproducibility.}
 The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.
