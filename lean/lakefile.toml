@@ -849,3 +849,6 @@ name = "EdgeTies"
 
 [[lean_lib]]
 name = "EdgeSparse"
+
+[[lean_lib]]
+name = "EdgeResponse"

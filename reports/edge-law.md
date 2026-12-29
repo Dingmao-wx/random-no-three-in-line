@@ -285,6 +285,26 @@ For reproduction run `python -B manuscripts/edge-law/check_response.py`. It uses
 
 For independent review compare [Ghosh, Kirsebom and Roy](https://arxiv.org/abs/1904.07582) on ordinary continued fractions. Here the cutoff depends on the preceding digits. Verify the two parity averages separately and check that the conditional product argument allows a change of path density. In (8.42) the mass deficit is the gauge of the largest gap. Condition (8.43) excludes both a convergent assigned to a different, larger gap and a nearer parameter hidden behind a larger jump. The displacement tail uses (8.27) and the loss from overlapping observation intervals. It does not follow by taking a shrinking window in the Poisson limit.
 
+[EdgeResponse.lean](../lean/EdgeResponse.lean) · [14 statements](edge-response-statements.txt) · [Axiom report](edge-response-axioms.txt)
+
+**Using the conditional Laplace bound elsewhere.** Work on a finite probability space and reveal observations in order. For a nonnegative test function use the factor $B_i=\exp(-f_i)$, and let $p_i$ be its positive conditional mean given the current prefix, before observation $i$. A label for the prefix must determine the previous product of ratios. Write $U=\prod_i(B_i/p_i)$ and $s_i=1-p_i$. The Lean theorems `unit_mean` and `laplace` give $\mathbb E U=1$ and for $a\ge0$,
+
+$
+\left|\mathbb E\prod_i B_i-e^{-a}\right|
+\le \mathbb E\left[U\left(\sum_i s_i^2+
+\left|\sum_i s_i-a\right|\right)\right].
+$
+
+The theorem `laplace_limit` permits the underlying finite spaces and labels to vary between rows. It assumes convergence of this weighted error to zero. A sufficient check is a uniform bound on $U$ and unweighted convergence of the error in mean. In Section 8.7 the probability of each relevant mark is $O(1/n)$ in a block spanning a bounded ratio of indices. This bounds $U$ uniformly and the parity averages identify $a$. For labelled hypergraph isolates one can reveal the indicators in vertex order, taking $s_i$ equal to the conditional isolation probability times $1-e^{-f_i}$. Verifying the conditional error for a specific hypergraph is an additional requirement. Marginal rarity alone does not establish it.
+
+The module also checks the separation implication for hidden jumps, a clipped length inequality and the displacement sandwich. The digit estimates, transfer to actual peak coordinates, point process convergence, empirical law and asymptotic tail still require mathematical review.
+
+```sh
+lake build EdgeResponse
+lake env lean --trust=0 CheckEdgeResponse.lean
+lake env lean --trust=0 PrintEdgeResponse.lean
+```
+
 ### How much does fixing the sample size change?
 
 [Theorem 9.1, p. 45](../manuscripts/edge-law/edge-law.pdf#page=45) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)

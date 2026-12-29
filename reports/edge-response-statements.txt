@@ -1,0 +1,53 @@
+Conditioning.EdgeResponse.exp_error {s : ℝ} (hs : 0 ≤ s) : |1 - s - Real.exp (-s)| ≤ s ^ 2
+Conditioning.EdgeResponse.exp_lipschitz {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : |Real.exp (-a) - Real.exp (-b)| ≤ |a - b|
+Conditioning.EdgeResponse.deficit_product.{u_1} {ι : Type u_1} (s : Finset ι) (p : ι → ℝ)
+  (hp : ∀ i ∈ s, p i ∈ Set.Icc 0 1) : |∏ i ∈ s, p i - Real.exp (-∑ i ∈ s, (1 - p i))| ≤ ∑ i ∈ s, (1 - p i) ^ 2
+Conditioning.EdgeResponse.divide_prefix.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} [Fintype Ω] [Fintype Λ] [DecidableEq Λ]
+  {μ B : Ω → ℝ} {label : Ω → Λ} {p : Λ → ℝ} (hm : Conditioning.EdgeResponse.Averaged μ B label p)
+  (hp : ∀ (l : Λ), 0 < p l) (a : Λ → ℝ) : ∑ x, μ x * (a (label x) * (B x / p (label x))) = ∑ x, μ x * a (label x)
+Conditioning.EdgeResponse.unit_mean.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} [Fintype Ω] [Fintype Λ] [DecidableEq Λ]
+  (μ : Ω → ℝ) (B : ℕ → Ω → ℝ) (label : ℕ → Ω → Λ) (p : ℕ → Λ → ℝ) (n : ℕ) (hμ : ∑ x, μ x = 1)
+  (hm : ∀ i < n, Conditioning.EdgeResponse.Averaged μ (B i) (label i) (p i)) (hp : ∀ i < n, ∀ (l : Λ), 0 < p i l)
+  (ha : Conditioning.EdgeResponse.Past B label p n) : ∑ x, μ x * Conditioning.EdgeResponse.ratio B label p n x = 1
+Conditioning.EdgeResponse.undo_ratio.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} (B : ℕ → Ω → ℝ) (label : ℕ → Ω → Λ)
+  (p : ℕ → Λ → ℝ) (n : ℕ) (x : Ω) (hp : ∀ i < n, ∀ (l : Λ), 0 < p i l) :
+  ∏ i ∈ Finset.range n, B i x = Conditioning.EdgeResponse.ratio B label p n x * ∏ i ∈ Finset.range n, p i (label i x)
+Conditioning.EdgeResponse.ratio_nonneg.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} (B : ℕ → Ω → ℝ) (label : ℕ → Ω → Λ)
+  (p : ℕ → Λ → ℝ) (n : ℕ) (x : Ω) (hp : ∀ i < n, ∀ (l : Λ), 0 < p i l) (hb : ∀ i < n, ∀ (y : Ω), 0 ≤ B i y) :
+  0 ≤ Conditioning.EdgeResponse.ratio B label p n x
+Conditioning.EdgeResponse.path_bound.{u_3} {ι : Type u_3} (s : Finset ι) (p : ι → ℝ) (hp : ∀ i ∈ s, p i ∈ Set.Icc 0 1)
+  (a : ℝ) (ha : 0 ≤ a) : |∏ i ∈ s, p i - Real.exp (-a)| ≤ ∑ i ∈ s, (1 - p i) ^ 2 + |∑ i ∈ s, (1 - p i) - a|
+Conditioning.EdgeResponse.laplace.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} [Fintype Ω] [Fintype Λ] [DecidableEq Λ]
+  (μ : Ω → ℝ) (B : ℕ → Ω → ℝ) (label : ℕ → Ω → Λ) (p : ℕ → Λ → ℝ) (n : ℕ) (a : ℝ) (ha : 0 ≤ a) (hμ : ∑ x, μ x = 1)
+  (hpos : ∀ (x : Ω), 0 ≤ μ x) (hm : ∀ i < n, Conditioning.EdgeResponse.Averaged μ (B i) (label i) (p i))
+  (hp : ∀ i < n, ∀ (l : Λ), 0 < p i l) (hu : ∀ i < n, ∀ (l : Λ), p i l ≤ 1) (hb : ∀ i < n, ∀ (y : Ω), 0 ≤ B i y)
+  (hprev : Conditioning.EdgeResponse.Past B label p n) :
+  |∑ x, μ x * ∏ i ∈ Finset.range n, B i x - Real.exp (-a)| ≤
+    ∑ x,
+      μ x * Conditioning.EdgeResponse.ratio B label p n x *
+        (∑ i ∈ Finset.range n, (1 - p i (label i x)) ^ 2 + |∑ i ∈ Finset.range n, (1 - p i (label i x)) - a|)
+Conditioning.EdgeResponse.hidden {b d g L C : ℝ} (hb : 0 < b) (hd : 0 < d) (hl : 0 < L) (space : 1 ≤ b * d * g)
+  (size : g * d ^ 2 * L ≤ C) : d * L ≤ b * C
+Conditioning.EdgeResponse.missed_mass {b d L C R e : ℝ} (hb : 0 < b) (hd : 0 < d) (hl : 0 < L) (hr : 0 ≤ R)
+  (h : d * L ≤ b * C) (he : e ≤ R / b ^ 2) : e ≤ R * C ^ 2 / (d ^ 2 * L ^ 2)
+Conditioning.EdgeResponse.union_loss {u δ k b m : ℝ} (hδ : 0 ≤ δ) (h : δ * k - δ * m - 2 * δ ≤ u) (hm : m ≤ b) :
+  δ * (k - b - 2) ≤ u
+Conditioning.EdgeResponse.displacement {H g ε z : ℝ} (he : |H - (1 + g)| ≤ ε) :
+  (z - 1 + ε < g → z < H) ∧ (z < H → z - 1 - ε < g)
+Conditioning.EdgeResponse.laplace_limit.{u_3, u_4} {X : ℕ → Type u_3} {Y : ℕ → Type u_4} [(j : ℕ) → Fintype (X j)]
+  [(j : ℕ) → Fintype (Y j)] [(j : ℕ) → DecidableEq (Y j)] (m : ℕ → ℕ) (w : (j : ℕ) → X j → ℝ)
+  (f : (j : ℕ) → ℕ → X j → ℝ) (l : (j : ℕ) → ℕ → X j → Y j) (q : (j : ℕ) → ℕ → Y j → ℝ) (a : ℝ) (ha : 0 ≤ a)
+  (hw : ∀ (j : ℕ), ∑ x, w j x = 1) (hn : ∀ (j : ℕ) (x : X j), 0 ≤ w j x)
+  (hm : ∀ (j i : ℕ), i < m j → Conditioning.EdgeResponse.Averaged (w j) (f j i) (l j i) (q j i))
+  (hq : ∀ (j i : ℕ), i < m j → ∀ (y : Y j), 0 < q j i y) (hu : ∀ (j i : ℕ), i < m j → ∀ (y : Y j), q j i y ≤ 1)
+  (hf : ∀ (j i : ℕ), i < m j → ∀ (x : X j), 0 ≤ f j i x)
+  (hpast : ∀ (j : ℕ), Conditioning.EdgeResponse.Past (f j) (l j) (q j) (m j))
+  (herr :
+    Filter.Tendsto
+      (fun j =>
+        ∑ x,
+          w j x * Conditioning.EdgeResponse.ratio (f j) (l j) (q j) (m j) x *
+            (∑ i ∈ Finset.range (m j), (1 - q j i (l j i x)) ^ 2 +
+              |∑ i ∈ Finset.range (m j), (1 - q j i (l j i x)) - a|))
+      Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun j => ∑ x, w j x * ∏ i ∈ Finset.range (m j), f j i x) Filter.atTop (nhds (Real.exp (-a)))
