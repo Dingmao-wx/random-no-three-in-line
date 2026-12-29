@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Shared randomness on the square grid.** [Prediction after seeing the covered points](reports/grid-labels.md) has a threshold of one half in units of the expected isolate count times the logarithm of the side length. [Theorem 1.1](manuscripts/grid-labels/grid-labels.pdf) covers both sampling models. The graph upper bound is sharp for growing disjoint cliques. The exact intermediate error on the grid remains open.
+
 **Repeated hypergraphs.** [The full error curve](reports/motif-rates.md) for simulating sparse independent sets is determined by translated Poisson laws in both sampling schemes. [Theorems 1.1–1.3](manuscripts/motif-rates/motif-rates.pdf#page=2) give a moment criterion for equality with uniform hypergraph entropy, an explicit four-cycle gap and an unbounded gap on balanced complete bipartite graphs.
 
 **Predicting random independent sets.** [A witness bound](reports/prediction.md) controls what a shared label can buy in approximating a product law conditioned to avoid a hypergraph. It applies at unbounded rank, also at fixed size. The [matching curve](manuscripts/prediction/prediction.pdf#page=2) gives the optimal error at every limiting logarithmic label rate. [The grid application](manuscripts/prediction/prediction.pdf#page=7) allows the predictor to see every sampled point belonging to a sampled triple.

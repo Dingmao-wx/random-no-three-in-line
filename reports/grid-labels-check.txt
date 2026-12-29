@@ -1,0 +1,4 @@
+Graphs 1099 parent weights 13224 size restrictions 4020
+Permission weights 16384 forbidden patterns 6159
+Grid samples 512 centered pivot entries 1828
+Chord and congruence comparisons 30030
