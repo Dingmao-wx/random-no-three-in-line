@@ -1,0 +1,90 @@
+SliceLaw.avg_slice_eq.{u_1} {α : Type u_1} (S : Finset α) (j : ℕ) (f : Finset α → ℝ) :
+  SliceLaw.avg S j f = Conditioning.Slices.slice S j f
+SliceLaw.uniform_jensen.{u_1} {α : Type u_1} {f : Finset α → ℝ} {j : ℕ} (V : Finset α) (hj : j ≤ V.card)
+  (hf : ∀ (S : Finset α), 0 ≤ f S) (q : ℕ) : SliceLaw.avg V j f ^ q ≤ SliceLaw.avg V j fun S => f S ^ q
+SliceLaw.thin_power.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {f : Finset α → ℝ} {m j : ℕ}
+  (hf : Conditioning.Slices.Deletion f) (hp : 0 < m) (hm : m ≤ V.card) (hj : j ≤ m) (q : ℕ) :
+  ((↑j / ↑m) ^ q * SliceLaw.avg V m fun S => f S ^ q) ≤ SliceLaw.avg V j fun S => f S ^ q
+SliceLaw.truncated_deletion.{u_1} {α : Type u_1} [DecidableEq α] (m : ℕ) :
+  Conditioning.Slices.Deletion (SliceLaw.truncatedSize m)
+SliceLaw.truncated_lower.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {m : ℕ} {p : ℝ} (hm : m ≤ V.card)
+  (hp : 0 ≤ p) (hu : p ≤ 1) {δ : ℝ} (hd : 0 < δ) (hs : ↑V.card * p + δ ≤ ↑m) :
+  ↑V.card * p - Conditioning.Slices.penalty m δ (↑V.card * p) ≤ Conditioning.Decouple.avg p V (SliceLaw.truncatedSize m)
+SliceLaw.mixture_power.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {f : Finset α → ℝ} {m : ℕ} {p : ℝ}
+  (hf : Conditioning.Slices.Deletion f) (hm : m ≤ V.card) (pm : 0 < m) (hp : 0 ≤ p) (hu : p ≤ 1) (q : ℕ) (hq : 0 < q) :
+  ((Conditioning.Decouple.avg p V (SliceLaw.truncatedSize m) / ↑m) ^ q * SliceLaw.avg V m fun S => f S ^ q) ≤
+    Conditioning.Decouple.avg p V fun S => f S ^ q
+SliceLaw.half_transfer.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {m : ℕ} {p δ : ℝ} {f : Finset α → ℝ}
+  (hf : Conditioning.Slices.Deletion f) (hm : m ≤ V.card) (pm : 0 < m) (hp : 0 ≤ p) (hu : p ≤ 1) (hd : 0 < δ)
+  (hs : ↑V.card * p + δ ≤ ↑m) (ratio : 3 / 4 ≤ ↑V.card * p / ↑m)
+  (err : Conditioning.Slices.penalty m δ (↑V.card * p) ≤ 1 / 4) {q : ℕ} (hq : 0 < q) :
+  (SliceLaw.avg V m fun S => f S ^ q) ≤ 2 ^ q * Conditioning.Decouple.avg p V fun S => f S ^ q
+SliceLaw.bracket_transfer.{u_1} {β : ℕ → Type u_1} [(i : ℕ) → DecidableEq (β i)] {V : (i : ℕ) → Finset (β i)}
+  {M : ℕ → ℕ} {lo hi δ : ℕ → ℝ} (h : Conditioning.Slices.Bracket V M lo hi δ) {F : (i : ℕ) → Finset (β i) → ℝ}
+  (hf : ∀ (i : ℕ), Conditioning.Slices.Deletion (F i)) {q : ℕ} (hq : 0 < q) :
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    (SliceLaw.avg (V i) (M i) fun S => F i S ^ q) ≤ 2 ^ q * Conditioning.Decouple.avg (lo i) (V i) fun S => F i S ^ q
+SliceLaw.power_factorial (j : ℕ) {q : ℕ} (hq : 0 < q) : ↑j ^ q ≤ ↑q ^ q * (1 + ↑(j.descFactorial q))
+SliceLaw.isolate_deletion (n : ℕ) :
+  Conditioning.Slices.Deletion fun S => ↑(Conditioning.iso (Conditioning.Square.triples n) S).card
+SliceLaw.bernoulli_power {n q : ℕ} {p : ℝ} (hq : 0 < q) (hp : 0 ≤ p) (hu : p ≤ 1) :
+  (Conditioning.Decouple.avg p Finset.univ fun S => ↑(Conditioning.iso (Conditioning.Square.triples n) S).card ^ q) ≤
+    ↑q ^ q * (1 + Conditioning.Square.regionMoment Finset.univ p q)
+SliceLaw.grid_power_bound {d : ℕ → ℝ} {v : ℝ} (hd : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ d n)
+  (hv : Filter.Tendsto (fun n => Conditioning.Square.windowCoord n (d n)) Filter.atTop (nhds v)) {q : ℕ} (hq : 0 < q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, SliceLaw.gridPower q n (Conditioning.Square.sample d n) ≤ SliceLaw.momentCap q v
+SliceLaw.centre_nonneg (u : ℝ) : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ SliceLaw.centre u n
+SliceLaw.centre_exact (u : ℝ) : ∀ᶠ (n : ℕ) in Filter.atTop, Conditioning.Square.windowCoord n (SliceLaw.centre u n) = u
+SliceLaw.centre_limit (u : ℝ) :
+  Filter.Tendsto (fun n => Conditioning.Square.windowCoord n (SliceLaw.centre u n)) Filter.atTop (nhds u)
+SliceLaw.centre_size (u : ℝ) :
+  Filter.Tendsto (fun n => ↑(Conditioning.Square.sample (SliceLaw.centre u) n) / ↑n) Filter.atTop
+    (nhds Conditioning.Square.criticalC)
+SliceLaw.centre_move (u : ℝ) :
+  Filter.Tendsto (fun n => Conditioning.Square.windowCoord n (SliceLaw.centre u n + 1 / Real.log ↑n)) Filter.atTop
+    (nhds (u + 6 / Real.pi ^ 2 * (2 * Conditioning.Square.criticalC)))
+SliceLaw.gap_above (v : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (k : ℕ),
+      v ≤ Conditioning.Square.windowCoord n (↑k / ↑n) →
+        ↑(Conditioning.Square.sample (SliceLaw.centre (SliceLaw.earlier v)) n) + ↑n / Real.log ↑n ≤ ↑k
+SliceLaw.coord_from_W {n : ℕ} (hg : Conditioning.Square.DeepGrid n) {W : ℝ} (hw : 0 < W)
+  (eq : W = Real.log (Real.log ↑n * W)) (x : ℝ) :
+  6 / Real.pi ^ 2 * x ^ 2 * Real.log ↑n - Real.log ↑n + W - 1 ≤ Conditioning.Square.windowCoord n x
+SliceLaw.reciprocal_gap {n k d q : ℕ} (hn : 0 < ↑n) (hl : 0 < Real.log ↑n) (hd : ↑n / Real.log ↑n ≤ ↑d)
+  (hg : ↑d + ↑n / Real.log ↑n ≤ ↑k) : ↑(k + q) / (↑d * ↑(k + q - d)) ≤ 2 * (Real.log ↑n / ↑n)
+SliceLaw.tail_constant_pos {q : ℕ} (hq : 0 < q) (v : ℝ) : 0 < SliceLaw.tailConstant q v
+SliceLaw.above_window (v : ℝ) {q : ℕ} (hq : 0 < q) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (k : ℕ),
+      k + q ≤ n ^ 2 →
+        v ≤ Conditioning.Square.windowCoord n (↑k / ↑n) →
+          SliceLaw.variation Finset.univ (Conditioning.iso (Conditioning.Square.triples n)) q k ≤
+            SliceLaw.tailConstant q v * (Real.log ↑n / ↑n) ^ q
+SliceLaw.grid_tail (v : ℝ) {q : ℕ} (hq : 0 < q) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (W : ℝ),
+          0 < W →
+            W = Real.log (Real.log ↑n * W) →
+              ∀ (k : ℕ),
+                k + q ≤ n ^ 2 →
+                  v ≤ 6 / Real.pi ^ 2 * (↑k / ↑n) ^ 2 * Real.log ↑n - Real.log ↑n + W →
+                    ∑ T,
+                        |(fwdDiff 1)^[q]
+                            (SliceLaw.atom Finset.univ (Conditioning.iso (Conditioning.Square.triples n)) T) k| ≤
+                      C * (Real.log ↑n / ↑n) ^ q
+SliceLaw.commute_steps (z : ℕ) : Function.Commute (fwdDiff 1) (fwdDiff z)
+SliceLaw.coarse_step (f : ℕ → ℝ) (k z q : ℕ) :
+  (fwdDiff z)^[q + 1] f k = ∑ i ∈ Finset.range z, (fwdDiff z)^[q] (fwdDiff 1 f) (k + i)
+SliceLaw.coarse_envelope (f : ℕ → ℝ) (k z q : ℕ) (c e : ℝ) (h : ∀ i ≤ q * z, |(fwdDiff 1)^[q] f (k + i) - c| ≤ e) :
+  |(fwdDiff z)^[q] f k - ↑z ^ q * c| ≤ ↑z ^ q * e
+SliceLaw.coarse_error (f : ℕ → ℝ) (k z q : ℕ) (b : ℝ) (hb : 0 ≤ b)
+  (h : ∀ i < q * z, |(fwdDiff 1)^[q + 1] f (k + i)| ≤ b) :
+  |(fwdDiff z)^[q] f k - ↑z ^ q * (fwdDiff 1)^[q] f k| ≤ ↑z ^ q * (↑(q * z) * b)
+SliceLaw.coarse_probe (f g : ℕ → ℝ) (k z q : ℕ) (e : ℝ) (h : ∀ i ≤ q, |f (k + i * z) - g (k + i * z)| ≤ e) :
+  |(fwdDiff z)^[q] f k - (fwdDiff z)^[q] g k| ≤ 2 ^ q * e
+SliceLaw.recover_order (f g : ℕ → ℝ) (k z q : ℕ) (b e : ℝ) (hb : 0 ≤ b)
+  (h : ∀ i < q * z, |(fwdDiff 1)^[q + 1] f (k + i)| ≤ b) (h0 : ∀ i ≤ q, |f (k + i * z) - g (k + i * z)| ≤ e) :
+  |↑z ^ q * (fwdDiff 1)^[q] f k - (fwdDiff z)^[q] g k| ≤ ↑z ^ q * (↑(q * z) * b) + 2 ^ q * e

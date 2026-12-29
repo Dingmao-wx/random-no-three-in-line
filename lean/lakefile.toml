@@ -804,3 +804,21 @@ name = "SliceTheorems"
 
 [[lean_lib]]
 name = "SliceGrid"
+
+[[lean_lib]]
+name = "SliceThinning"
+
+[[lean_lib]]
+name = "SlicePowerTransfer"
+
+[[lean_lib]]
+name = "GridSlicePowers"
+
+[[lean_lib]]
+name = "GridSliceCentre"
+
+[[lean_lib]]
+name = "GridSliceTail"
+
+[[lean_lib]]
+name = "SliceCoarse"

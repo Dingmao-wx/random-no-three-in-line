@@ -64,3 +64,23 @@ lake env lean --trust=0 PrintSliceTheorems.lean
 For an independent check, inspect `avg`, `atom`, `observe` and `isolates`. The averages divide by the number of subsets of the specified size. In `theorem_one_two` the bounds $k+q-d+s\le l\le k+q$ imply $s\le d$. The theorem also allows order zero. In `theorem_one_one` the order and the earlier sample size are positive. The host may be a proper subset of the ambient finite vertex type.
 
 The finite proof of grid_window retains the earlier moment. The signed limit and the location of the maximum in Sections 6 and 7 are paper proofs.
+
+## Uniform grid estimate in Lean
+
+[Final theorem](../lean/GridSliceTail.lean) · [29 new statements](slice-window-statements.txt) · [Axioms](slice-window-axioms.txt)
+
+For every fixed positive integer $q$ and every real lower endpoint $v$, `SliceLaw.grid_tail` gives a single positive constant for the whole range. For all sufficiently large $n$, every positive solution of $W=\log(W\log n)$ and every integer $k$ with $k+q\le n^2$ and $v_n(k)\ge v$, the sum of absolute $q$th forward differences over all isolate patterns is at most $C(\log n/n)^q$.
+
+1. [SliceThinning](../lean/SliceThinning.lean) proves the binomial version of Proposition 6.1. It averages the deletion comparison on each slice before applying Jensen to the random sample size. The retained-size statistic also satisfies the deletion inequality.
+2. [SlicePowerTransfer](../lean/SlicePowerTransfer.lean) gives the power bound under the earlier bracket hypotheses. [GridSlicePowers](../lean/GridSlicePowers.lean) uses the independently established [critical mean](../lean/IsolateWindow.lean) and [factorial moments](../lean/RegionalMoments.lean), allowing a fixed order without a moment assumption on the uniform samples.
+3. [GridSliceCentre](../lean/GridSliceCentre.lean) selects an earlier size and converts the implicit coordinate to the iterated-logarithm one. [GridSliceTail](../lean/GridSliceTail.lean) combines the moment and gap bounds with the original collinear triples.
+4. [SliceCoarse](../lean/SliceCoarse.lean) proves the finite scalar inequality (6.7) for arbitrary order. The sharp constants, the limiting signed measures in Theorem 6.2 and Corollary 7.1, the projection error and the connected example remain outside the formalization.
+
+~~~sh
+cd lean
+lake build GridSliceTail SliceCoarse
+lake env lean --trust=0 CheckGridSliceTail.lean
+lake env lean --trust=0 PrintGridSliceTail.lean
+~~~
+
+Verification used Lean 4.19.0. The six new modules were compiled with `--trust=0`, using cached dependencies for the existing grid and slice results.
