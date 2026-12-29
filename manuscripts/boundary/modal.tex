@@ -8,28 +8,51 @@ Section~\ref{sec:sites}, $\mathcal Z$ has independent Poisson
 coordinates of means $\pi_x=pw_x$, and $\mu=\sum_x\pi_x$.
 
 \begin{theorem}\label{thm:modal}
-In the setting of Theorem~\ref{thm:iso}, suppose that for a fixed
-$\delta>0$ we have $\mu\le n^{1/2-\delta}$. In either model,
+In the setting of Theorem~\ref{thm:iso}, in either model, put
+$B_n=\mu^2 L\ell/n$, $\eta_0=e^{c_0}/(1+c_0)^2$ with
+$c_0=\pi/\sqrt{12}$, and define
+\[
+ D(b)=d_{\rm TV}\big(\Poi(\eta_0 b/32),\Poi(b/32)\big).
+\]
+Uniformly over all integers $j$,
 \begin{equation}\label{modal:local}
- \sup_{j,C}\left|\Pr(\mathcal I\in C,M=j)
-                  -p_j\Pr(\mathcal Z\in C)\right|=o(p_*),
+ \sup_C\left|\Pr(\mathcal I\in C,M=j)-p_j\Pr(\mathcal Z\in C)\right|
+       =p_j D(B_n)+o(p_*),
 \end{equation}
-where $C$ ranges over all events on counting vectors. Consequently
-for each fixed $a>0$, uniformly over $j$ with $p_j\ge a p_*$,
+where $C$ ranges over all events on counting vectors. In particular
+for each fixed $0<a\le1$, uniformly over $j$ with $p_j\ge a p_*$,
 \[
  d_{\rm TV}\big(\mathcal L(\mathcal I\mid M=j),
-                    \mathcal L(\mathcal Z)\big)=o(1).
+                    \mathcal L(\mathcal Z)\big)=D(B_n)+o(1).
 \]
+If $B_n=O(1)$, replacing $\mathcal Z$ by the tilted law
+$\mathcal Z^\dagger$ of Section~\ref{sec:transition} gives error
+$o(p_*)$ in the joint masses and $o(1)$ in the conditional law.
 \end{theorem}
 
-This includes every mode, every fixed $c>\pi/\sqrt{12}$ and in
-particular a uniform sample of exactly $n$ points. The proof uses
+Thus even conditional on any mode the product approximation holds
+if and only if $B_n\to0$. This includes every fixed $c\ge c_0$,
+in particular a uniform sample of exactly $n$ points. Indeed
+$D$ is continuous, positive off zero and tends to one at infinity
+by separation of the two Poisson means. The proof uses
 no local limit for $M$. It gives no relative estimate when
 $p_j/p_*\to0$. Throughout, $p_*\gg n^{-1/2}$, since
 $\Var M=O(n)$ by the exposure martingale. A site in independent
 sampling contributes at most $p$ to the variance, and in sampling
 without replacement the conditional means for two choices differ
 by at most one by a transposition. Apply Chebyshev's inequality.
+
+\paragraph{A test using just one count.}
+If $B_n\to b\in(0,\infty)$ put $q=b/32$ and
+$d=\lfloor(1-\eta_0)q/\log(1/\eta_0)\rfloor$. The event of
+at most $d$ pairs sharing a row or a column attains the limiting
+distance even at the specified atoms. Indeed by the theorem and
+\eqref{tr:scale} the conditional pair count tends to
+$\Poi(\eta_0 q)$, whereas the product count tends to $\Poi(q)$.
+The likelihood ratio at count $j$ is
+$e^{(1-\eta_0)q}\eta_0^j$, at least one exactly up to $d$.
+For instance if $b=32$, the absence of such pairs alone gives
+limiting difference $e^{-\eta_0}-e^{-1}\simeq0.1382$.
 
 \subsection{From intervals to atoms}
 
@@ -41,42 +64,54 @@ $M$ by one. Use $J,D$ for incoming and outgoing weights and
 $b_j(C)=\Pr(B\in C,M=j)$. Let $T$ be a positive integer.
 
 \begin{lemma}\label{lem:modalflow}
-Suppose for some $\lambda_0>0$ that $\E C_B=o(\lambda_0p_*)$ and
+For some $\lambda_0>0$ suppose
 \begin{align}
  \sup_j\E[(|D-\lambda_0|+H)\mathbf1_{\{M=j\}}]
      &=o(\lambda_0p_*),\label{modal:end}\\
- \sup_j\E[|J-D|\mathbf1_{\{j<M\le j+T\}}]
+ \sup_j\E[(|J-D|+C_B)\mathbf1_{\{j-1<M\le j+T+1\}}]
      &=o(\lambda_0p_*).\label{modal:strip}
 \end{align}
 Then $\sup_{C,j,0\le i\le T}|b_{j+i}(C)-b_j(C)|=o(p_*)$.
 Consequently a comparison with a law $Q$ on the label space on
-each interval of $T$ consecutive integers with error $o(Tp_*)$
-uniformly in the event and interval implies \eqref{modal:local}
-with $B,Q$ in place of $\mathcal I,\mathcal L(\mathcal Z)$.
+each interval of $T$ consecutive integers with joint error
+$o(Tp_*)$ uniformly in the event and interval gives
+$\sup_{C,j}|b_j(C)-p_j Q(C)|=o(p_*)$.
 \end{lemma}
 \begin{proof}
-Put $F_j(C)=\E[(J-D)\mathbf1_{\{B\in C,M>j\}}]$. By balance it
-counts net crossings with the label tested at the source, up to
-error $\E C_B$ from replacing the target label. Thus
+Let $F_j(C)$ be the expected weighted sum over moves of
+$\mathbf1_{\{B\in C\}}(\mathbf1_{\{M'>j\}}-\mathbf1_{\{M>j\}})$,
+where the label is tested at the source and $M'$ is the target rank.
+Counting crossings,
 \[
  |F_j(C)-\lambda_0 b_j(C)|
- \le \E C_B+\E[|D-\lambda_0|\mathbf1_{\{M=j\}}]
-         +\E[H\mathbf1_{\{M\in\{j,j+1\}\}}],
+ \le \E[|D-\lambda_0|\mathbf1_{\{M=j\}}]
+         +\E[H\mathbf1_{\{M\in\{j,j+1\}\}}].
 \]
-Compare the
-two endpoint fluxes by \eqref{modal:strip}. Averaging over the
-interval, also for the sure label event, proves the last assertion.
-In particular failed moves are charged only at the two ends.
+In $F_j(C)-F_{j+i}(C)$ the target term tests $j<M'\le j+i$.
+Replacing its label by the target label costs at most
+$\E[C_B\mathbf1_{\{j-1<M\le j+T+1\}}]$. Balance now gives
+$\E[(J-D)\mathbf1_{\{B\in C,\,j<M\le j+i\}}]$.
+Apply \eqref{modal:strip} and then average over the interval,
+also for the sure label event. This charges failed moves only at
+the ends and label changes only near the interval.
 \end{proof}
 
-In what follows $L^{-20}\le\mu\le n^{1/2-\delta}$, with the
-smaller means treated at the end. Take
+We work along subsequences with $B_n$ bounded or tending to
+infinity. For $\mu\ge L^{-20}$ choose
 \[
- t=L^{1/4},\qquad T=\left\lceil(1+\sqrt\mu)L^{20}\right\rceil .
+ t=L^{1/4},\qquad
+ T=\begin{cases}
+ \lceil(1+\sqrt\mu)L^{20}\rceil,&B_n=O(1),\\
+ \lceil L^{20}\rceil,&B_n\to\infty.
+ \end{cases}
 \]
+In both cases $T\le n^{1/4+o(1)}$ and $T\mu/n\le n^{-\epsilon}$
+for some fixed $\epsilon>0$ by Theorem~\ref{thm:iso} and compactness
+of the parameter range. We treat smaller means separately.
+
 Use the relaxed marks in Section~\ref{sec:relax}. By
 \eqref{eq:marksize}, $\lambda/(T^2 L^b)\to\infty$ for every fixed
-$b$, while $\lambda\le n^{1/2-\delta+o(1)}$.
+$b$, while $\lambda\le n^{1-\epsilon}$ after reducing $\epsilon$.
 
 \subsection{Two tail estimates for the relaxed marks}
 
@@ -158,21 +193,26 @@ $p^2$ times its length. Thus the extra log cost is at most
 \]
 by \eqref{win:det}.
 
-With overwhelming probability no grid line contains $r$ anchors
-counted by $H_y$. A line through $y$ contributing even one such
-anchor has at most $C\sqrt n$ sites. Use \eqref{modal:pack}
+With overwhelming probability every grid line contains fewer than
+\[
+ s=\lceil 2r(1+\lambda n^{-1/3})\rceil
+\]
+anchors counted by $H_y$. A line through $y$ contributing even
+one such anchor has at most $C\sqrt n$ sites. Use \eqref{modal:pack}
 and drop the partner requirement. On a line missing $y$, the
-$r$ lines to $y$ are distinct, so require a separate partner in
-$\mathcal Y$ on each, at cost at most $(Cp\sqrt n)^r$ by summing
-over the prescribed partners. In both cases the bound for a
-given line is $(C\sqrt n\max_{x\in\mathcal X} v_x)^r$, which
-is $n^{(-\delta+o(1))r}$ by \eqref{eq:marksize}. There are at
-most $n^4$ lines to consider.
+$r$ lines to $y$ are distinct for distinct anchors, so require
+a separate partner in $\mathcal Y$ on each, at cost at most
+$(Cp\sqrt n)^r$ by summing over the prescribed partners.
+In both cases the expected number of ordered $r$-tuples on
+a given line is at most $(C\sqrt n\max_{x\in\mathcal X} v_x)^r$.
+Since $\max v_x=O(\lambda L\ell/n)$, dividing by
+$(s)_r\ge(s/2)^r$ gives at most $n^{(-1/6+o(1))r}$.
+There are at most $n^4$ lines.
 
 If $H_y>C_1\lambda t$ and this line cap holds, greedily select
 $r$ ordered anchors on distinct lines through $y$, avoiding
 joining directions of height at most $L^3$ with all previous
-choices. At each stage the exclusions cost $O(r^2(1+L^6))$
+choices. At each stage the exclusions cost $O(rs(1+L^6))$
 anchors. Hence there are at least $(C_1\lambda t/2)^r$ tuples.
 Their expected number is at most
 \[
@@ -207,7 +247,8 @@ interval of length $T$ the contribution of $|D'-\lambda_0|$
 is at most $\lambda n^{-1/2+o(1)}\sqrt{Tp_*}=o(\lambda p_*)$
 by \eqref{modal:var}. The incoming error is at most
 $T p_*\sqrt\lambda L^{30}$ up to negligible tails by
-Lemma~\ref{lem:modaltails}. This proves \eqref{modal:strip}.
+Lemma~\ref{lem:modaltails}. This controls the drift term in \eqref{modal:strip}, also for
+intervals enlarged by two sites.
 For \eqref{modal:end}, except on an event of superpolynomially small probability,
 \[
  H'\le H\le C\lambda t\ell/\sqrt L
@@ -218,27 +259,19 @@ points of a chosen optimum, including deletions from that optimum
 as in Section~\ref{sec:relax}. The last two terms on one atom
 are controlled by \eqref{modal:var}.
 
-Finally $\E C_B/\lambda\le (1+\mu)n^{-1+o(1)}=o(p_*)$
-for the restricted moves. The insertion calculation in
-Section~\ref{sec:sites} gives $\mu n^{-1+o(1)}$ for lost
-isolates. In the uniform model a deletion changes the set with
-probability $O(\mu L/n)$ as there. Weight by the subsequent
-outgoing insertion weight $W_g$ and use
-$\E(W_g/\lambda-1)^2\le n^{-1+o(1)}$ from the same transfer.
-Cauchy--Schwarz on the deletion event costs at most
-$n^{-1/2+o(1)}\sqrt{\mu L/n}$. This verifies all flow hypotheses.
-\subsection{A local replacement of the labels}
+\subsection{Localising the cost of a change of label}
 
-We detail why the error for an interval carries its probability
-scale. In the restricted samples used below, take at most two
-centres, $O(L^2)$ excluded lines and sites as in
-Lemma~\ref{lem:background}, and sample size $m+O(L^2)$ in fixed
-size. The couplings there satisfy the stronger size estimate
+Take a bounded number of centres, $O(L^3)$ excluded lines and
+sites as in Lemma~\ref{lem:background}, and size $m+O(L^3)$
+in fixed size. Allow any specified subset of forbidden pairs
+on each punctured line. The couplings there satisfy the stronger
+size estimate
 \begin{equation}\label{modal:near}
              |V\triangle S|\le L^8
                  \quad\text{with overwhelming probability}.
 \end{equation}
-This estimate and the inclusion bounds in part (1) of that lemma
+This estimate and, for the original full pencils, the inclusion
+bounds in part (1) of that lemma
 do not require the lower bound on $\mu$ in \eqref{int:range}.
 For clarity, in the proof of part (1) the excluded lines not
 through a new centre cost $n^{-1+o(1)}$ each by \eqref{win:det};
@@ -247,7 +280,13 @@ when the new centre is outside the old set. The remaining
 single-site, product and size comparisons there use only the
 compact range of $c$.
 
-Here are details for \eqref{modal:near}. Write $d(z)$ as in
+Here are details for \eqref{modal:near}. The fixed-size proposal
+construction still applies to partial tests. For any prefix or
+legal completion of size $O(n)$, charge each occupied line of
+a pencil just once. The sum of their lengths is $O(n^{3/2}\sqrt L)$
+by Cauchy--Schwarz and the sum of squared lengths. Thus at least
+$N/2$ additions remain available, and the completion bound by
+deleting an occupant outside the prefix still applies. Write $d(z)$ as in
 Lemma~\ref{lem:background}. For the independent source sample
 $\sum_{z\in S}(1+d(z))\le nL^3$ with overwhelming probability,
 by the exponential moment at $1/(C n)$, since $d(z)=O(n)$ and
@@ -277,6 +316,54 @@ sites of the unrestricted stream obey the same bound by the
 birthday estimate, stopping at $2m$. Comparing the two prefixes
 gives \eqref{modal:near}.
 
+In particular, an event prescribing a bounded number of occupied
+or vacant sites together with the above tests admits the same
+rank comparison whenever feasible. Remove prescribed occupants,
+excluding their forbidden partners and their own sites, then
+restore them. The excluded partners are contained in a bounded
+number of lines, so the same size bound on the excluded set
+suffices. The edit distance controls the rank distance. Thus
+requiring in addition that the rank lie in any interval of
+$T+O(1)$ consecutive integers costs a factor $O(Tp_*)$ in
+probability. Indeed the unrestricted rank must lie within
+$O(L^8)$ of that interval except on a superpolynomially small
+event. This works also for a sample of size $m-1$, always
+comparing with $p_*$ for the original sample size.
+
+We verify the remaining label term in \eqref{modal:strip}.
+For the restricted moves, inserting an anchor $x$ can only
+destroy isolates. Use the insertion calculation of
+Section~\ref{sec:sites}. Each term requires the relaxed test
+at $x$, vacancy there, an isolate $y$ and a second occupied
+site on their line in the pre-insertion sample. These are
+two pencils with prescribed bits. In fixed size first delete
+uniformly to give a uniform $(m-1)$-sample, enlarging the
+rank interval by one on each side. By the preceding comparison
+the total insertion cost on the strip divided by $\lambda$ is
+at most $O(Tp_*)\mu n^{-1+o(1)}=o(p_*)$.
+
+For deletion in fixed size the unweighted probability of any
+change on the strip is at most $O(Tp_*)\mu n^{-1+o(1)}$ as well.
+Indeed the deleted point is isolated with probability $O(\mu/n)$,
+and each such event has the one-pencil comparison. In reverse,
+from a uniform $(m-1)$-sample insert a uniform missing point.
+The loss of an isolate $y$ requires an old partner $z$ and an
+arrival on $yz$. The sum of the bounds is
+\[
+ C\sum_{y\ne z}\pi_y p\, m_y(z)/N=O(\mu L/n).
+\]
+The event of isolation at $y$ and presence of $z$ has the same
+local comparison, and the arrival costs at most $C m_y(z)/N$.
+Weight the deletion by the subsequent insertion weight $W_g$
+as in Section~\ref{sec:sites}. Since
+$\E(W_g/\lambda-1)^2\le n^{-1+o(1)}$, replacing $W_g/\lambda$
+by one costs at most $n^{-1/2+o(1)}\sqrt{\mu L/n}=o(p_*)$
+by Cauchy--Schwarz even without localisation. This proves
+\eqref{modal:strip} and hence flatness.
+
+\subsection{A local replacement of the labels}
+
+First work with $L^{-20}\le\mu<n^{0.49}$.
 Let $I_0$ be any interval of $T$ integers. Write $B^x$ for the
 isolation pattern conditional on $x$ being isolated, and $M^x$
 for its paired optimum. There are couplings such that, with
@@ -382,8 +469,7 @@ test and telescope $f_{i-1}-f_i$. The omitted terms telescope
 to at most one in absolute value, proving the claim.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:modal}]
-First suppose $\mu\ge L^{-20}$. In Lemma~\ref{lem:localreplace}
+In this smaller-mean range, in Lemma~\ref{lem:localreplace}
 take $u=L^2$. Then $\Pr(M\in I_0)\le Tp_*$ and
 $\eta=o(Tp_*)$ by \eqref{modal:palm} and
 $K\sqrt{\rho u}=o(T)$. This gives the interval comparison with
@@ -400,5 +486,157 @@ remainder is exactly the one-centre restricted sample. By
  \le \sum_x\rho_x\big((2L^8+5)p_*+O(n^{-3})\big)=o(p_*).
 \]
 The empty configuration also has probability $1-o(1)$ under the
-reference law. This completes the proof.
+reference law. These arguments give \eqref{modal:local} since
+$B_n=o(1)$ here. The tilt also costs $o(1)$ since the expected
+number of axis pairs under the product law is $O(B_n)$ by
+the maximum line mass.
+
+\subsection{Retaining the sign in the transition window}
+
+Assume $n^{0.49}\le\mu$ and $B_n=O(1)$. Put $h_0=Tp_*$ and
+let $I_0$ be any interval of $T$ consecutive integers. We work
+with unnormalised measures so that intervals of probability
+$o(h_0)$ require no lower bound. Write $Z_s$ for independent
+Poisson immigration with means $s\rho_x$. With the thinning
+parameter now denoted by $u$, set
+\[
+ P_u f=\E[\mathbf1_{\{M\in I_0\}}
+             f(u\circ\mathcal I+Z_{1-u})],\qquad
+ \mathcal D=(\eta_0-1)\sum_x\sum_{y\sim x}\rho_x\rho_y
+                           \Delta_x\Delta_y .
+\]
+The sum is ordered. This operator is bounded uniformly in
+supremum norm by the maximum line mass and $B_n=O(1)$.
+We claim the local analogue of \eqref{tr:path},
+\begin{equation}\label{modal:ode}
+ \int_0^1\sup_{0\le f\le1}
+  \left|\frac{d}{du}P_u f-uP_u\mathcal D f\right|du=o(h_0).
+\end{equation}
+
+\paragraph{Where the error has to be reduced.}
+Use the derivative identity of Lemma~\ref{lem:interpolate} on
+$f(b)\mathbf1_{\{w\in I_0\}}$ without any rank shift, and the
+two-axis coupling of Section~\ref{sec:transition}. We list the
+costs to make explicit the extra accuracy needed near a single
+atom. Here $h_0\ge n^{-0.255+o(1)}$. The initial changes of
+source law, the correction failures and the large occupancy
+tails, including the polylogarithmic charges for the axis lists,
+cost at most $\rho n^{-1+o(1)}=o(h_0)$. On success the rank
+moves by $O(L^3)$. In the rank term the first differences
+are all evaluated on the common original configuration, and
+the original rank must be within $O(L^3)$ of an endpoint.
+By the first difference bound of Section~\ref{sec:inter}
+the integrated cost is at most
+\[
+ C L^3 p_*\sqrt\rho \int_0^1(1-u)^{-1/2}\,du=o(h_0).
+\]
+
+For the label term, telescope through the ordinary sample at
+the ideal target rank. For each off-axis witness and each exact
+axis event, use the common unrestricted sample $S_*$ of
+Sections~\ref{sec:inter} and \ref{sec:transition}. Perform this
+comparison before conditioning on successful corrections, dropping
+that condition for the absolute off-axis bounds. The following
+two errors are uniform given the external lists and the specified
+event of positive probability.
+\begin{itemize}
+\item In the coupling of Lemma~\ref{lem:background}, the proof
+after \eqref{int:mean} gives expected size of the symmetric
+difference of the two isolation patterns at most
+$\mu n^{-1+o(1)}$. Its part (3) bounds the effect away from the
+centres of restoring each external list by $n^{-1/2+o(1)}$.
+The two reference coordinates cost at most $2\max_x\rho_x$.
+Thus the other coordinates in the telescoping step disagree
+with the reference with probability at most $n^{-1/2+o(1)}$.
+\item In that same coupling \eqref{modal:near} bounds the
+displacement of the ideal rank from $M(S_*)$ by $O(L^8)$
+with overwhelming probability, including the restored sites.
+The indicator of $I_0$ therefore costs $O(L^8p_*)+O(n^{-3})$.
+\end{itemize}
+The total weight of the witnesses and exact events is $n^{o(1)}$
+by \eqref{int:kernel} and the additional axis term in
+Section~\ref{sec:transition}. Both errors after summation are
+$o(h_0)$. It is essential here to use the expected label loss
+proved in Lemma~\ref{lem:background}, since the weaker simultaneous
+tail printed in \eqref{int:stable} would not suffice.
+
+\paragraph{Summation on the reference law.}
+Every remaining absolute second-difference estimate on the
+common law now gains the factor $\Pr(M\in I_0)\le h_0$,
+since the noise bounds are pointwise in that sample. In detail,
+a matrix with masses $A_j,D_j$ as in
+Lemma~\ref{lem:interpolate} costs at most
+\[
+ h_0\min\{2A_j,\sqrt2 D_j/(1-u)\}.
+\]
+The polynomially small transverse terms and the summable
+dyadic majorant $O(B_n^{3/4}H^{-1/4})$ for the integrated costs
+divided by $h_0$ apply as in Section~\ref{sec:transition}.
+Each fixed non-axis direction has vanishing weighted mass there.
+This last argument needs only $B_n=O(1)$, since
+$\mu^2/n=O(1/(L\ell))$.
+
+On the axes the two signs give exactly the coefficients
+$\Pr(x,y\in\mathcal I)-\rho_x\rho_y$ after the charged corrections.
+The common second difference is now $P_u\Delta_x\Delta_y f$.
+Along any subsequence with $B_n\to b>0$ use the uniform
+two-point comparison of Section~\ref{sec:transition} to obtain
+\eqref{modal:ode}. When $B_n\to0$ both the true and proposed
+axis terms are $O(h_0 B_n)$ by the bounded two-pencil ratio
+and the maximum line mass. Subsequences prove the claim.
+
+\paragraph{Identifying the local law.}
+For $Y=Z_1^\dagger$ independent of $M$, let $Q_u$ replace
+$\mathcal I$ by $Y$ in $P_u$. The calculation following
+\eqref{tr:path} gives \eqref{modal:ode} for $Q_u$ simply by
+multiplying the error by $\Pr(M\in I_0)$. Indeed
+$\sum_x\rho_x d_x^2=o(1)$ for $d_x=\sum_{y\sim x}\rho_y$
+and the normalizer is bounded below by Jensen's inequality
+since the mean pair count is bounded. As $P_0=Q_0$, the
+bounded operator comparison and Gronwall's inequality give
+$\sup_C|P_1(C)-Q_1(C)|=o(h_0)$. Changing the means to $\pi_x$
+before tilting costs $o(h_0)$ by \eqref{sites:means}.
+Lemma~\ref{lem:modalflow} yields the asserted atom comparison
+with $\mathcal Z^\dagger$. The distance between the tilted and
+original products is $D(B_n)+o(1)$ by \eqref{tr:scale} and
+the pair-count tilt along every positive finite subsequential
+limit, and by the first moment bound at zero. The reverse
+triangle inequality proves \eqref{modal:local}.
+
+\subsection{Separation at a single rank}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:modal}]
+It remains to consider $B_n\to\infty$. Here $T=\lceil L^{20}\rceil$.
+Use the column count $C$ and $Q_n\asymp B_n$ in
+Theorem~\ref{thm:columns}. For $r=1,2$ and every interval $I_0$
+of length $T$,
+\begin{equation}\label{modal:col}
+ \E[(C(\mathcal I))_r\mathbf1_{\{M\in I_0\}}]
+ =\big(\Pr(M\in I_0)+o(Tp_*)\big)\E(C(\mathcal I))_r .
+\end{equation}
+Indeed expand into tuples of $2r$ isolated anchors as in
+\eqref{cols:fact}. This is an exact positive sum since three
+isolates on a column are impossible. Conditional on any feasible
+tuple, the other sites satisfy the pencil restrictions with
+the joining lines cleared. By \eqref{modal:near}, after restoring
+the anchors the conditional interval probability differs from
+the original by $O(L^8 p_*)+O(n^{-3})$ uniformly. Sum with
+the actual tuple probabilities. This step needs no relative
+error bound for rare tuples.
+
+By \eqref{cols:fact}, \eqref{modal:col} gives
+\[
+ \E\!\left[\left(C(\mathcal I)/Q_n-\eta(c)\right)^2
+                     \mathbf1_{\{M\in I_0\}}\right]=o(Tp_*).
+\]
+Here $\eta(c)=e^c/(1+c)^2$ stays uniformly below one, since
+$c\le c_0+o(1)$ and is bounded away from zero. The event
+$C/Q_n<(1+\eta(c))/2$ thus has joint mass
+$\Pr(M\in I_0)+o(Tp_*)$ for the true pattern, and probability
+$o(1)$ under the product by Theorem~\ref{thm:columns}. Apply
+flatness from Lemma~\ref{lem:modalflow} to its complement and
+average over the next $T$ integers. Its true joint mass at
+any individual rank is $o(p_*)$. Consequently the left side of
+\eqref{modal:local} lies between $p_j-o(p_*)$ and $p_j$.
+As $D(B_n)\to1$, this proves the last case.
 \end{proof}

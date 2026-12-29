@@ -50,7 +50,7 @@ Research drafts for independent review. The collection studies random samples of
 
 **Given the exact optimum.** A [second argument](reports/scores.md) proves convergence in mean conditional total variation under Bernoulli sampling. It allows arbitrary disjoint regions with no comparability assumption, including growing lists under the stated rate condition. The [Lean theorem](lean/ConditionalOptimum.lean) combines a [general insertion criterion](lean/RankLoss.lean) with a fixed cutoff on line lengths. The fixed-size version in the boundary draft is outside this verification.
 
-**Conditioning on one value of the optimum.** [Theorem 16.1](manuscripts/boundary/boundary.pdf#page=70) gives a uniform Poisson approximation for the entire isolation pattern conditional on any value of the optimum having at least a fixed fraction of the largest point probability, when the expected number of isolates is at most $n^{1/2-\delta}$ for fixed $\delta>0$. This covers uniform samples of exactly $n$ points. The [proof guide](reports/modal-rank.md) separates the two general comparison lemmas from the lattice estimates.
+**Conditioning on one value of the optimum.** [Theorem 16.1](manuscripts/boundary/boundary.pdf#page=70) gives the sharp Poisson criterion and the transition curve for the entire isolation pattern conditional on any value of the optimum having at least a fixed fraction of the largest point probability. For fixed $c$ the Poisson approximation holds at every mode exactly when $c\ge\pi/\sqrt{12}$. The [proof guide](reports/modal-rank.md) separates the two general comparison lemmas from the lattice estimates.
 
 **Fixed-size conditioning.** [Theorem 1.5 and Section 9](manuscripts/boundary/boundary.pdf) allow a fixed number of arbitrary disjoint regions in both sampling models. The finite bound in Theorem 9.2 also yields a [block-system application](manuscripts/boundary/joint.tex). A separate [discrete proof](reports/uniform-optimum.md) now gives [Lean-verified convergence](lean/UniformOptimum.lean) conditional on the original optimum, uniformly over densities and regions at the exact sample size. Lean also gives an unspecified diverging list length. The [residual label and Lipschitz corrections](reports/grid-residual.md) now have Lean proofs. The [explicit logarithmic rate](reports/fixed-optimum.md) remains on paper.
 
@@ -71,7 +71,7 @@ Research drafts for independent review. The collection studies random samples of
 | Working manuscript | Pages | Files |
 |---|---:|---|
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
-| [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 76 | [Source](manuscripts/boundary/) |
+| [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 79 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |
 | [Extremal size and limiting shapes in the random no-three-in-line problem](manuscripts/grid/grid.pdf) | 119 | [Source](manuscripts/grid/) |
 | [One fractional packing for weighted hypergraph counts](manuscripts/witness-moments/witness-moments.pdf) | 27 | [Source](manuscripts/witness-moments/) |

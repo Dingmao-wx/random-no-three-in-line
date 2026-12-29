@@ -1250,7 +1250,45 @@ def verify_modal():
     print(f"Local flux cases={crossings} stopped paths={stops} interval tests={trials}")
 
 
+def verify_modal_strip():
+    """Exact local balance, with failed moves and unequal marginals."""
+    rank = (0, 1, 1, 2, 3, 4)
+    n = len(rank)
+    ii = range(n)
+    moves = [(i, j, (11*i+7*j+i*j+3) % 13)
+             for i, j in product(ii, repeat=2) if abs(rank[i]-rank[j]) <= 1]
+    out = [sum(w for i, j, w in moves if i == v) for v in ii]
+    inc = [sum(w for i, j, w in moves if j == v) for v in ii]
+    require(inc != out and sum(inc) == sum(out))
+    trials = saved = boundaries = 0
+    for k, l in combinations(range(-1, 6), 2):
+        for a in product((0, 1), repeat=n):
+            def mass(x):
+                return sum(out[i]*a[i] for i in ii if rank[i] == x)
+            def fails(x):
+                return sum(w for i, j, w in moves if rank[j] != rank[i]+1
+                           and rank[i] in (x, x+1))
+            def inside(x):
+                return int(k < x <= l)
+            drift = sum((inc[i]-out[i])*inside(rank[i])*a[i] for i in ii)
+            incoming = sum(w*(inside(rank[j])*a[j]-inside(rank[i])*a[i])
+                           for i, j, w in moves)
+            require(incoming == drift)
+            local = sum(w*abs(a[i]-a[j]) for i, j, w in moves
+                        if k-1 < rank[i] <= l+1)
+            global_cost = sum(w*abs(a[i]-a[j]) for i, j, w in moves)
+            saved += local < global_cost
+            require(abs(drift - (mass(k)-mass(l))) <= local + fails(k)+fails(l))
+            trials += 1
+        for r, s, K in product(range(-4, 9), range(-4, 9), range(4)):
+            if abs(s-r) <= K and min(abs(r-k), abs(r-l)) > K:
+                require((k < r <= l) == (k < s <= l))
+                boundaries += 1
+    print(f"Local strip identities={trials} smaller charges={saved} endpoint checks={boundaries}")
+
+
 if __name__ == '__main__':
+    verify_modal_strip()
     verify_modal()
     verify_layer_bias()
     verify_field_arithmetic()

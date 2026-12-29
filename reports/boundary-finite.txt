@@ -1,3 +1,4 @@
+Local strip identities=1344 smaller charges=770 endpoint checks=1480
 Local flux cases=300 stopped paths=3360 interval tests=2304
 Layer bias: 39480 edges, 11648 centred identities
 Field arithmetic: 16 signed intervals
