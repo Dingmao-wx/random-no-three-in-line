@@ -1,6 +1,6 @@
 # From one moment to differences of the labelled law
 
-[Thirteen-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
+[Eighteen-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
 
 ## Applying the results
 
@@ -31,6 +31,22 @@ The additional Python checks compare 252 finite moment bounds, 400 score coeffic
 - The simplicity argument for the derivative case is classical. See [Durán](https://arxiv.org/abs/2409.11344) for generalized Bell polynomials. Lemma 8.2 also treats positive steps directly. For small steps the cube average keeps the same two signs.
 - At integral limiting mean the first correction to the scaled maximum for $q=w=1$ is quadratic in $1/W$. The one-sided choice of Poisson mode matters.
 - The script checks 3,267 discrete chords, 648 adjacent cancellations and rational brackets for 130 positive roots at retention $1/2$. The exponential change of variables reverses the order and turns doubling of a root into squaring.
+
+## Growing orders and a complex window
+
+[Sections 9–11](../manuscripts/slices/slices.pdf#page=13) · [Proofs](../manuscripts/slices/analytic.tex) · [Finite checks](../manuscripts/slices/check_analytic.py) · [Transcript](slice-analytic-check.txt)
+
+Theorem 9.1 controls the order dependence for bounded roots and witnesses. At comparable sample sizes an exponential moment at one earlier size gives $q!(C/h)^q$ for a gap of order $h$. For singleton roots the bound extends through the remaining upper tail. A rank-two example with at most one isolate forces the factorial up to constants to the power $q$.
+
+- A nonzero integer alternating table is detected by the joint presence of at most $q$ labels. This is the minimum-volume argument for trades with repeated blocks, see [Ghorbani, Kamali, Khosrovshahi and Krotov](https://arxiv.org/abs/1810.02296). The application needs the table before averaging over deletion sets. An arbitrary real signed table need not have this property.
+- Test the conjunction by one decision tree. A path querying all $q$ varying bits can be replayed from their query times and answers. Its depth is at most $sq+r(q+1)$. Counting such records and transferring joint activation to the earlier sample avoids raising the size of a tree to the power $q$.
+- Theorem 10.1 needs only the resulting local difference estimates. With $\sigma^2=m(1-m/N)$ and $8h\le\min(m,N-m)$, use $q$ of order $h^2/\sigma^2$ with a small constant when $\sigma=o(h)$. The remainder is exponentially small in that ratio. The input is the genuine binomial mixture and its derivatives. The proof bounds the complex mixture itself on a disk of radius proportional to $h$.
+
+**Grid application.** Theorem 11.1 keeps only primitive directions of height at least $b$ when estimating the joint isolation of $b$ sites. The sum of cubes of retained line sizes at each anchor drops to $O(n^3/b)$. The summed one-site cost increases to $O(b)$, which the factorial denominator absorbs. Check the treatment of lines through multiple anchors, spacing of primitive directions, and the summation near corners.
+
+Corollary 11.2 gives error $\exp(-\Omega(n/\log^2 n))$ for inversion in the bounded grid window. Theorem 11.3 separately gives a relative Poisson approximation to the generating polynomial with one complex weight per site in a common disk of radius strictly greater than one. The complex perturbation of the expected sample size has radius proportional to $n/\log n$. The zero-free conclusion uses all weights in the closed polydisk simultaneously. The approximation error here is smaller than every fixed inverse power of $W$, with the actual centre intensity retained. No explicit numerical radius is claimed.
+
+Run `python -B manuscripts/slices/check_analytic.py` for exact multiset comparisons, replay on 3 by 3 grids, examples attaining the factorial order and complex polynomial identities. These tests do not establish the asymptotic results. Independent proof review and further literature comparison remain necessary.
 
 ## Points for independent review
 

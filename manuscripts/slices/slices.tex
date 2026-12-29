@@ -38,7 +38,10 @@ sample size. At comparable sizes the bound decays as the inverse $q$th power of 
 It requires no regularity or codegree condition. A random pool of
 possible deletions and a bounded search tree give the estimate also
 for families of rooted events. We use it to invert binomial sampling
-to any fixed order in total variation. A local Poisson limit without
+to any fixed order in total variation. An exponential moment gives
+factorial bounds at all orders and exponentially accurate inversion.
+The proof uses the minimum volume of a trade and a decision tree
+for simultaneous activation. A local Poisson limit without
 a rate determines the first signed correction. A connected triple system shows that observing only the number of isolates
 can lose a positive fraction of the leading distance.
 For exponential Poisson profiles a single earlier moment and a
@@ -47,7 +50,11 @@ entire right tail. For collinear triples in the square grid we
 obtain sharp constants for every fixed order from extinction to
 full occupancy. A quantitative refinement gives the unique
 maximiser for all sufficiently large grids, including parameters
-at which the limiting slope vanishes.
+at which the limiting slope vanishes. Truncating primitive directions
+according to the number of prescribed isolates gives a uniform
+exponential moment, a zero-free polydisk for separate site weights
+and inversion error
+$\exp(-\Omega(n/\log^2 n))$ for the labelled grid law.
 \end{abstract}
 
 \section{A bound from one smaller sample}
@@ -120,7 +127,8 @@ random set on which they can change the output. The orthogonal
 polynomials used below are the classical Krawtchouk polynomials
 \cite{Griffiths}. For analytic inversion of Poisson sampling see
 \cite{JS}. Our estimate for the remainder uses a real-variable
-argument with a binomial sample size.
+argument with a binomial sample size. Sections~\ref{sec:orders}--\ref{sec:gridexp}
+treat growing orders, complex sample sizes and a zero-free region.
 
 \section{Proof by random deletions}
 
@@ -534,8 +542,8 @@ negative contribution. This yields both assertions.
 
 \input{window}
 \input{peak}
+\input{analytic}
 
-\newpage
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
 identities, finite thinning and the Poisson scores. The Lean proofs in \texttt{SliceTheorems.lean}
@@ -554,7 +562,9 @@ The projection remainder,
 the construction in Section~5 and the sharp asymptotics in
 Theorem~\ref{global} and Corollary~\ref{sharpgrid}, and the exact location in
 Theorem~\ref{peak} remain paper
-proofs for review.
+proofs for review. Sections~\ref{sec:orders}--\ref{sec:gridexp} also require
+independent mathematical review. The finite tests in
+\texttt{check\_analytic.py} include path replay and complex weights.
 This draft was developed with generative AI assistance and has not
 been independently refereed.
 
@@ -566,6 +576,9 @@ Generalized Bell polynomials,
 \bibitem{FPT} M. Cygan et al.,
 \emph{Parameterized Algorithms}, Springer, 2015, Chapter 3.
 \href{https://doi.org/10.1007/978-3-319-21275-3}{DOI}.
+\bibitem{trade} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov,
+On the volumes and affine types of trades,
+\href{https://arxiv.org/abs/1810.02296}{arXiv:1810.02296}, 2020.
 \bibitem{Griffiths} R. C. Griffiths,
 Multivariate Krawtchouk polynomials and composition birth and death
 processes, \href{https://arxiv.org/abs/1603.00196}{arXiv:1603.00196}, 2016.

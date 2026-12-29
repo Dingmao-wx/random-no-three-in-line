@@ -1,0 +1,451 @@
+\section{Factorial bounds at growing orders}\label{sec:orders}
+
+The constant in Theorem~\ref{main} is too large for inversion at
+orders comparable with a power of the window width. We count
+conjunctions of labels and encode a deletion set by the positions
+of queries along a single path.
+
+\begin{theorem}\label{orders}
+Use \eqref{active} with $s,r\ge1$. Write $f=k+q\le N$, $a=f-d$
+and $l=\min(2a,f)$. Assume $q\ge1$ and
+$2sq\le\min(a,d)$. Put $D=sq+r(q+1)$. Then
+\begin{equation}\label{finiteorder}
+ \|\Delta^qP_k\|_1\le
+ \frac{16^q\binom Dq}{\binom lq}
+ \sum_{b=1}^q(4f/d)^{sb}\E\binom{J_d}{b}.
+\end{equation}
+If $\E\binom{J_d}{b}\le M R^b$ for $1\le b\le q$, where
+$R,M\ge1$, then
+\begin{equation}\label{factororder}
+ \|\Delta^qP_k\|_1
+ \le M q!\left[\frac{C_s(r+1)R}{a}
+                   \left(\frac fd\right)^s\right]^q .
+\end{equation}
+The constant $C_s$ is independent of the order and the number of labels.
+\end{theorem}
+
+\begin{proof}
+Fix $F,R_0$ of sizes $f,l$ as in Section~2, using $R_0$ for the
+pool. For $Q\subseteq R_0$ of size $q$ let $\nu$ be the signed sum
+of the $2^q$ point masses in that proof. Suppose $\nu\ne0$.
+There is a nonempty set $B$ of labels of size at most $q$ such that
+\begin{equation}\label{trade}
+ \sum_{E\subseteq Q}(-1)^{|E|}
+       \mathbf1_{\{B\subseteq I(F\setminus E)\}}\ne0.
+\end{equation}
+This is the minimum-volume argument for trades with repetitions
+\cite{trade}. Choose a smallest $B$ with nonzero sum $t$,
+which exists by subset inversion and is nonempty since $\nu$ has
+mass zero. On projecting onto $B$, the mass at each $C\subseteq B$
+is $(-1)^{|B|-|C|}t$ by inclusion-exclusion. Thus
+$2^{|B|}\le2^{|B|}|t|\le\|\nu\|_1\le2^q$ by integrality.
+
+Fix $B$ of size $b\le q$. Its conjunction has one root, the union
+of its roots, and one family of witnesses, the union of its
+families, with witness size still at most $r$. The following
+deterministic tree depends on $F,B$ but not on $Q$. It tests the
+conjunction on deletion inputs of size at most $q$. Reject if
+a root vertex is missing from $F$. Query the root vertices for
+deletion, rejecting if any is deleted. Repeatedly take the first
+witness contained in $F$ with no known deletion. Query its
+unqueried vertices until finding a deletion or exhausting the
+witness. In the latter case reject. Accept when no such witness
+remains. Each successful round finds a fresh deletion, so the
+depth is at most $D$, including a possible failed round.
+An empty witness causes immediate rejection.
+
+On restricting inputs to subsets of $Q$, some path must query
+all of $Q$. Otherwise the signed sum on each leaf cancels in
+a free coordinate, contrary to \eqref{trade}. Encode $Q$ by
+the $q$ query times on such a path when members of $Q$ are probed,
+and their $q$ answers. Every other answer indicates retention.
+Replay of the tree therefore recovers the queried vertices in $Q$.
+There are at most $2^q\binom Dq$ such sets for each $B$.
+
+Only jointly attainable $B$ can contribute. For each, choose a
+successful input of at most $q$ deletions in the pool. A uniform
+$a$-deletion there contains this input and retains the union of
+the roots with probability at least
+\[
+ \frac{(a)_q(l-a)_{sb}}{(l)_{q+sb}}
+       \ge 4^{-q}(d/(4f))^{sb}.
+\]
+Indeed pad to $q$ deletions and $sb$ retentions in the pool.
+Here $a/l\ge1/2$, $(l-a)/l\ge d/(2f)$ and both prescriptions
+use at most half their respective capacities. For fixed $b$ the
+expected number of jointly attainable $B$ is thus at most
+$4^q(4f/d)^{sb}\E\binom{J_d}b$. This requires no compatibility
+between different conjunctions. Average the path count over
+$F,R_0$, divide by $\binom lq$ and use $\|\nu\|_1\le2^q$.
+This gives \eqref{finiteorder}. Finally use
+$\binom Dq\le[e(s+2r)]^q$, $\binom lq\ge(a/q)^q$ and
+$q^q\le e^q q!$.
+\end{proof}
+
+\paragraph{Order of the factorial.}
+Let $N=2k$, $d=\lfloor k/2\rfloor$ and $1\le q\le k/8$.
+Give every vertex except a specified $x$ a singleton edge and
+join $x$ by pairs to $q-1$ specified vertices. The only possible
+isolate is $x$. Its probability at size $j$ is
+$j(N-j)_{q-1}/(N)_q$, a polynomial with leading coefficient
+$(-1)^{q-1}/(N)_q$. Hence the norm is $2q!/(N)_q$.
+Even a count bounded by one permits factorial growth after scaling
+by $a^q$, up to factors exponential in $q$.
+
+\begin{corollary}\label{localorder}
+Let $h$ be an integer tending to infinity with $8h\le m$.
+Suppose $\E e^{\theta J_{m-2h}}\le M$ for fixed $\theta>0,M<\infty$.
+For fixed $s,r$, some constant $C$ gives
+\begin{equation}\label{allorder}
+  \|\Delta^iP_k\|_1\le i!(C/h)^i
+ \quad (|k-m|\le h,\ i\ge1,\ k+i\le N).
+\end{equation}
+For $s=1$ this holds for every $k\ge m-h$ with $k+i\le N$.
+The same results hold given the exponential moment bound in
+independent sampling at mean $m-3h$ when $\sqrt{m(1-m/N)}=o(h)$.
+\end{corollary}
+\begin{proof}
+The generating function at $e^\theta-1$ supplies the binomial
+moments for Theorem~\ref{orders}. For $i\le h/(2s)$ use that
+the gap is at least $h$ and $f/d$ is bounded locally.
+For $s=1$ use $f/(ad)=1/a+1/d$ throughout the tail.
+For larger $i$ use $2^i\le i!(4es/h)^i$.
+For the independent alternative the binomial variance at $m-3h$
+is at most $m(1-m/N)+3h=o(h^2)$. Its size lies in
+$[m-4h,m-2h]$ with probability tending to one. As in Section~3,
+thinning the $(m-2h)$-sample to each such size preserves at least
+a fixed fraction of its labels in conditional expectation. Apply
+Jensen to the exponential, decreasing $\theta$ by that fraction.
+\end{proof}
+
+\section{Exponential accuracy and complex sample sizes}\label{sec:analytic}
+
+Keep the binomial mixture $B$ and polynomials $H_j$ of Section~3.
+Extend $B$ polynomially to complex arguments, using total absolute
+mass for complex measures. Write $\sigma^2=m(1-m/N)$.
+We need only the local bound \eqref{allorder}, so the result applies
+also to other families of laws.
+
+\begin{theorem}\label{analytic}
+Assume \eqref{allorder} on $|k-m|\le h$ with
+$8h\le\min(m,N-m)$ and $\sigma=o(h)$. There are constants
+$C_1,\delta>0$ depending only on $C$ such that, for
+$1\le q\le h^2/\sigma^2$,
+\begin{equation}\label{expinv}
+ \left\|P_m-\sum_{j<q}\frac{N^j}{(N)_j} H_j(m)B^{(j)}(m)\right\|_1
+       \le (C_1\sigma\sqrt q/h)^q .
+\end{equation}
+In particular some $q\asymp h^2/\sigma^2$ gives error
+$\exp(-\Omega(h^2/\sigma^2))$. Moreover
+\begin{equation}\label{complex}
+ \sup_{|u|\le\delta h}\|B(m+u)\|_1=O_C(1),\qquad
+ \|B^{(i)}(m)\|_1\le O_C(1)i!(\delta h)^{-i}\quad(i\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We have $\sigma^2\ge\min(m,N-m)/2\ge4h$, so $q\le h/4$.
+For the Newton polynomial $T$ of Section~3 put $R_k=P_k-T(k)$.
+Repeated summation now gives
+\begin{equation}\label{strongrem}
+ \|R_k\|_1\le(C_2(|k-m|+q)/h)^q\qquad(0\le k\le N).
+\end{equation}
+Indeed at distance $v\le h$ the sum of the absolute remainder
+weights is at most $\binom{v+q}q$. More precisely it is
+$\binom vq$ in the forward direction and $\binom{v+q-1}q$ in
+the backward direction, by iterating the first difference identity.
+This absorbs the $q!$ in \eqref{allorder}. Outside the interval
+use the same estimate on each term of $T$ separately, bounding
+the term of index $j$ by $(C(v+q)/h)^j$ and enlarging $C_2$.
+
+For $K\sim\operatorname{Bin}(N,m/N)$ the $2q$-norm of $K-m$
+is at most $C_3(\sigma\sqrt q+q)$. Indeed the moment generating
+function is bounded by $\exp(C_4\sigma^2 t^2)$ for $|t|\le1$
+by multiplication of the centred one-bit bounds. Apply this at
+both signs of $\sqrt q/\sigma$ and bound the even term in the
+hyperbolic cosine series. Thus
+\[
+ (\E\|R_K\|_1^2)^{1/2}\le(C_5\sigma\sqrt q/h)^q .
+\]
+For $1\le j<q$, $D_j\ge(\sigma^2/j)^j$. On $|z|=\sqrt j/\sigma$
+the generating polynomial of $H_j(m)$ has modulus at most
+$\exp(C_6\sigma^2|z|^2)$ by cancellation of linear terms and
+$m(1-p)^2+(N-m)p^2=\sigma^2$. Hence
+$|H_j(m)|/\sqrt{D_j}\le e^{C_6j}$ by Cauchy's estimate.
+Apply the exact projection of Section~3 to $T$ and Cauchy--Schwarz
+to each residual term to obtain \eqref{expinv}.
+
+Take $q=\lfloor c_1 h^2/\sigma^2\rfloor$ with $c_1$ sufficiently
+small for both error bounds above to be at most $e^{-2q}$.
+The complex likelihood ratio at $m+u$ has absolute
+second moment
+\[
+ \left(1+\frac{|u|^2}{N\sigma^2}\right)^N
+        \le e^{|u|^2/\sigma^2}
+\]
+under the real law at $m$, by the product formula in Section~3.
+Consequently the contribution of $R_K$ to $B(m+u)$ is
+$O(e^{-q})$ for $|u|\le\delta h$ with $\delta$ small.
+
+It remains to bound the contribution of $T$. The complex binomial
+average of $\binom{K-m}j$ is the coefficient of $z^j$ in
+\[
+ (1+z)^{-m}\big(1+(m+u)z/N\big)^N .
+\]
+On $|z|\le1/2$ the logarithm has absolute value at most
+$C_7(\sigma^2|z|^2+|u||z|)$ for $|u|\le h$. At $u=0$ use
+$m(1-p^{i-1})\le(i-1)\sigma^2$ for the terms of order $i\ge2$,
+then integrate the $u$ derivative. Choose a fixed $A_0>4(C+1)$.
+For $1\le j<q$ take radius $A_0j/h$, reducing $c_1$ and then
+$\delta$ if necessary. We may ensure the radius is at most $1/2$
+and $C_7(A_0^2 c_1+A_0\delta)\le\log 2$.
+After multiplication by $\|\Delta^jP_m\|_1$, the coefficient
+costs at most $(2C/A_0)^j$ by Cauchy's estimate and $j!\le j^j$.
+This proves the first bound of \eqref{complex}. The second follows
+by integrating around the circle.
+\end{proof}
+
+The inversion uses the derivatives of the actual mixture. A qualitative
+Poisson approximation alone does not yield an exponentially small
+error after substitution in that formula. The complex bound allows
+a separate use of qualitative convergence, as we show next.
+
+\section{An exponential moment and a zero-free region for the grid}
+\label{sec:gridexp}
+
+Use the notation of Section~\ref{gridtail}. We prove a uniform
+bound at all factorial orders by keeping fewer directions as the
+number of prescribed isolates increases. Here $h=\lfloor n/L\rfloor$.
+
+\begin{theorem}\label{gridexp}
+Sample the square grid independently with probability $p=c/n$,
+where $|Ac^2L-L+W|\le C_0$, and let $J$ count the isolates.
+There are constants $C,\theta>0$ depending only on $C_0$ such that
+\[
+             \E\binom{J}{b}\le C^b\quad(b\ge1),\qquad
+             \E e^{\theta J}\le2 .
+\]
+The bounds, with possibly different constants, hold also for
+uniform samples of size $cn$ when this is an integer.
+\end{theorem}
+
+\begin{proof}
+For $b>n$ the first assertion in the independent model follows by
+counting all sampled $b$-sets and using $b!\ge(b/e)^b$. Take
+$1\le b\le n$. At $x$, keep lines of primitive direction $v$ up
+to sign with height $H=\|v\|_\infty\ge b$. Write $m_v(x)$ for
+the number of other sites on the line through $x$, and put
+\[
+ D_b(x)=\sum_{H\ge b}\binom{m_v(x)}2,\qquad
+ M_b(x)=\sum_{H\ge b}m_v(x)^3\le C n^3/b .
+\]
+The last bound uses $m_v(x)\le n/H$ and at most $4H$ directions
+of height $H$.
+
+\paragraph{Joint cost.}
+For every set $S$ of $b$ sites,
+\begin{equation}\label{jointcost}
+ \Prb(S\text{ consists of isolates})\le
+      e^{Cb}\prod_{x\in S}p\exp(-p^2D_b(x)).
+\end{equation}
+Condition on selecting $S$. Drop all lines through two or more
+anchors and impose only that each remaining punctured line
+contains at most one sampled site. The lost contribution to
+$p^2\sum_{x\in S}D_b(x)$ is $O(p^2b^2(n/b)^2)=O(1)$.
+For the retained blocks, treating them as independent would give
+a log probability of $-p^2\sum_{x\in S}D_b(x)+O(b)$, since
+\[
+ \log\Prb(\operatorname{Bin}(j,p)\le1)
+        =-\tbinom j2p^2+O((jp)^3)\qquad(0\le j\le n).
+\]
+This estimate follows by Taylor expansion near zero and the
+uniform positive lower bound for the probability.
+
+To bound the increase due to overlap, expose the block constraints
+in a fixed order as in \cite[Section 4]{grid}. Given earlier
+success and the outside bits, the current block has independent
+bits except for sites forced absent, since any earlier block meets
+it in at most one site. For each anchor $x$, set $m_x(z)$ equal to the size of the
+retained punctured block through $z$ at $x$, or zero if none.
+The conditional probability that $z$ is forced absent given earlier
+success is at most $p\sum_{y\ne x}m_y(z)$, summing over other
+anchors. Indeed an earlier intersecting block must have an outside
+occupant, and conditioning on a decreasing event only lowers each
+individual occupancy probability. Forcing one site absent increases
+the current success probability by at most $p^2 m_x(z)$.
+Since the unconditioned probability is bounded below, the total
+increase in the log probability is at most
+\[
+ C p^3\sum_{x\ne y\in S}\sum_z m_x(z)m_y(z)
+ \le C p^3 b^2\max_x M_b(x)=O(b).
+\]
+Here $\sum_z m_x(z)^2\le M_b(x)$ since the punctured lines at a
+single anchor are disjoint. This proves \eqref{jointcost}.
+
+\paragraph{The cost of one pencil.}
+Scale sites to the unit square by dividing by $n-1$, starting at
+zero. For $u$ on the boundary of $[-1,1]^2$ let $a_x(u)$ be the
+distance in parameter $t\ge0$ that the ray $x+tu$ remains in the
+unit square. Integrals below use ordinary length along the four sides.
+Define
+\[
+ G_x=\tfrac12\int a_x(u)a_x(-u)\,\dd u,\qquad T=\log(n/b).
+\]
+Uniformly in $b$ and $x$,
+\begin{equation}\label{pencilcost}
+             D_b(x)/n^2=A(1+G_x)T+O(1).
+\end{equation}
+Indeed $m_v(x)=(n-1)(a_x(u)+a_x(-u))/H+O(1)$ for $u=v/H$.
+The floor errors in the quadratic sum cost $O(n^2)$ by summing
+$O(n/H+1)$ per direction up to height $n$. The function
+$g(u)=(a_x(u)+a_x(-u))^2$ has uniformly bounded variation on
+each side. On each half-side the individual ray length is the
+minimum of a constant and a side distance divided by the varying
+absolute coordinate, allowing a jump at zero. For $H\ge2$ the
+sum of $g$ over oriented primitive directions at height $H$ is
+\[
+ \phi(H)\int g(u)\,\dd u+O(\tau(H)),
+\]
+where $\phi$ is Euler's totient and $\tau$ counts divisors.
+Use M\"obius inversion in the varying coordinate on each side.
+The mesh for a divisor $d\mid H$ has step $d/H$, with bounded
+error in the unnormalised Riemann sum. Corners and height one
+cost $O(1)$ after normalisation. Now
+$\sum_{H=b}^n\phi(H)/H^2=A T+O(1)$ by
+$\phi(H)/H=\sum_{d\mid H}\mu_{\rm ar}(d)/d$ with the arithmetic
+M\"obius function $\mu_{\rm ar}$, and $\sum_H\tau(H)/H^2<\infty$.
+The factor for unoriented directions and unordered pairs is $1/4$.
+Finally $\int a_x^2=2$ by radial integration of the square
+(the Jacobian on each side is $t$). Thus $\int g/4=1+G_x$,
+as claimed.
+
+\paragraph{Summing to the boundary.}
+For every fixed $\gamma>0$,
+\begin{equation}\label{pencilsum}
+ n^{-2}\sum_x e^{-\gamma T G_x}
+ \le \frac{C_\gamma}{(1+T)\log(e+T)}
+       \qquad(0\le T\le L).
+\end{equation}
+By symmetry take scaled coordinates $(z,y)$ with
+$0\le z\le y\le1/2$. On $u=(t,1)$, $0<t\le1$, we have
+$a_x(u)\ge1/2$ and $a_x(-u)=\min(z/t,y)$. Thus
+$G_x\ge c_2 z(1+\log(y/z))$ for $z>0$.
+For large $T$ the region $z>T^{-1/2}$ contributes
+$O(e^{-c_3\sqrt T})$. In $y<T^{-1/4}$ use just the bound
+$G_x\ge c_2z$ for a cost $O((T^{-1/4}+1/n)(T^{-1}+1/n))$
+by summing a geometric series. Elsewhere with $0<z\le T^{-1/2}$
+one has $\log(y/z)\ge(\log T)/4$. Another geometric series
+costs $O(1/(T\log T)+1/n)$, including the edge itself.
+This proves \eqref{pencilsum}, the bounded range being trivial.
+
+By \eqref{pencilcost} and \eqref{pencilsum},
+\[
+ \sum_x p e^{-p^2D_b(x)}
+ \le C b\,\frac{\exp(WT/L)}{(1+T)\log(e+T)}\le C' b .
+\]
+For the last inequality $\log((1+T)\log(e+T))$ is concave,
+vanishes at zero and at $L$ equals $W+O(1)$ since $e^W=LW$
+and $W\sim\log L$. Summing \eqref{jointcost} over $S$ now
+gives $e^{Cb}(C'b)^b/b!\le C''{}^b$.
+The binomial generating function gives the exponential bound by
+taking $C''(e^\theta-1)\le1/2$ and increasing $C''$ if needed.
+For the fixed size use independent sampling at mean $cn-h$,
+still in a bounded window. With probability tending to one
+its size lies in $[cn-2h,cn]$. Thinning and Jensen as in
+Corollary~\ref{localorder} give a bounded exponential moment.
+Decrease the exponent once more to get the bound two and use
+the generating function for the factorial estimates.
+\end{proof}
+
+\begin{corollary}\label{gridcomplex}
+With $m$ as in Section~\ref{gridtail}, the entire labelled isolate
+law satisfies
+\[
+ \|\Delta^qP_k\|_1\le q!(CL/n)^q
+ \qquad(q\ge1,\ m\le k\le n^2-q).
+\]
+At $m$ the projection in \eqref{expinv} with a suitable
+$q\asymp n/L^2$ has total absolute error $\exp(-\Omega(n/L^2))$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{gridexp} at $m-2h$, then
+Corollary~\ref{localorder} and Theorem~\ref{analytic}.
+\end{proof}
+
+\paragraph{Separate complex weights at every site.}
+Let $\pi_x$ be the probability that $x$ is selected and isolated
+in independent sampling of mean $m$. For $z\in\mathbb C$ put
+$p_z=(m+hz)/n^2$. With $I(S)$ the set of isolates define
+\[
+ Z_n(z,w)=\sum_{S\subseteq V} p_z^{|S|}(1-p_z)^{n^2-|S|}
+                                  \prod_{x\in I(S)} w_x .
+\]
+For a complex law $P$ on multisets of grid sites use
+$\|P\|_a=\sum_\omega a^{|\omega|}|P(\omega)|$ for $a\ge1$,
+with multiplicities counted. Put $Q(z)$ equal to the product
+of complex Poisson laws with means $e^{-\beta z}\pi_x$.
+This includes repeated sites. Regard sets as simple multisets.
+
+\begin{theorem}\label{field}
+There are $\delta,\eta>0$ independent of $n$ and $D$ such that
+for every fixed $D>0$,
+\begin{equation}\label{weighted}
+ \sup_{|z|\le\delta}\|B(m+hz)-Q(z)\|_{1+\eta}=O_D(W^{-D}).
+\end{equation}
+Uniformly for $|z|\le\delta$ and all $|w_x|\le1+\eta$,
+\begin{equation}\label{fieldpoly}
+ Z_n(z,w)=\exp\left(e^{-\beta z}\sum_x\pi_x(w_x-1)\right)
+                   \big(1+O_D(W^{-D})\big).
+\end{equation}
+In particular the polynomial is zero-free on this entire closed
+polydisk for all sufficiently large $n$. Taking $w_x=0$ for every
+$x$ tests the event of no isolates.
+\end{theorem}
+
+\begin{proof}
+By \eqref{complex}, on some disk $|z|\le d$ the unweighted norm
+of $B(m+hz)$ is bounded independently of $n$. This also holds for
+$Q(z)$, even with any fixed weight, since $\sum_x\pi_x=O(1)$.
+For real $|z|\le d$ the exponential moment in
+Theorem~\ref{gridexp} supplies a uniform bound on both laws
+with weight $e^\theta$. Moreover
+\[
+ \sup_{z\in[-d,d]}\|B(m+hz)-Q(z)\|_1=O_b(W^{-b})
+                         \qquad\text{for every fixed } b>0 .
+\]
+Indeed the proof of the first estimate in \eqref{frozen} works
+for independent samples and bounded shifts of either sign.
+The independent version of the approximation in \cite[Sections 1--4]{grid}
+is uniform on bounded windows, and $v_n(m+hz)=v_0+\beta z+O(W/L)$
+for real bounded $z$. Project the spread process back onto cell
+labels, retaining multiplicities. The intensity at the centre
+then gives exactly the weights $\pi_x$.
+
+We detail the extension because the number of variables grows.
+For an analytic function bounded in modulus by $M$ on the unit
+disk and by $\epsilon\in(0,M]$ on its real diameter, the bound on
+$|\zeta|\le1/4$ is $\sqrt{M\epsilon}$. Indeed in the upper half
+use the harmonic function
+$g(\zeta)=\Re(1-\zeta^2+2\mathrm i\zeta)$.
+It is at most zero on the semicircle, at most one on the
+diameter and at least $1/2$ on the smaller half-disk.
+Apply the maximum principle to $\log|f|-\log M+g\log(M/\epsilon)$
+and reflect the argument for the lower half. The same estimate
+holds for the absolute mass norm by testing against all bounded
+functions of modulus at most one.
+
+Apply this with $\zeta=z/d$ to the difference of laws restricted
+to multisets of size $j$. The diameter bound there is at most
+$\min(C_bW^{-b},C e^{-\theta j})\le C'_b W^{-b/2}e^{-\theta j/2}$.
+Thus on $|z|\le d/4$ the absolute mass at level $j$ of the
+difference is at most $C''_b W^{-b/4}e^{-\theta j/4}$.
+Sum with $1+\eta=e^{\theta/8}$ and take $b=4D$.
+This proves \eqref{weighted}. Testing with the product of the
+weights gives \eqref{fieldpoly} since the exponent there is
+uniformly bounded in modulus.
+\end{proof}
+
+In particular the complex count law converges in total absolute
+mass on the smaller disk to the Poisson law of parameter
+$\mu e^{-\beta z}$ by $\sum_x\pi_x\to\mu$. Keeping the actual
+centre intensities in \eqref{weighted} is essential for its rate.

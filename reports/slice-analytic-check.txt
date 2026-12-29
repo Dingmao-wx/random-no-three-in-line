@@ -1,0 +1,4 @@
+Distinct pairs of equal-size output multisets 63961
+Grid cubes, nonzero laws, recovered deletion sets 16320 15850 15850
+Sharp factorial examples 32
+Complex site-weight identities 15
