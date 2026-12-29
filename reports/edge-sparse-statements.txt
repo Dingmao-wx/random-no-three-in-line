@@ -1,0 +1,52 @@
+Conditioning.EdgeSparse.split_tag.{u_1} {ι : Type u_1} {S : Set (ι → ℝ)} {D : ℝ} {Q : ι → Set ℝ}
+  (sep : ∀ (i : ι), ∀ q ∈ Q i, ∀ r ∈ Q i, q < r → D < r - q) (hs : Conditioning.EdgeSparse.Narrow S D) {x y : ι → ℝ}
+  (hx : x ∈ S) (hy : y ∈ S) {i : ι} {q : ℝ} (hq : q ∈ Q i) (h₁ : x i < q) (h₂ : q < y i) :
+  Conditioning.EdgeSparse.tag S Q x ≠ Conditioning.EdgeSparse.tag S Q y
+Conditioning.EdgeSparse.partition.{u_1} {ι : Type u_1} {S F : Set (ι → ℝ)} {K D : ℝ}
+  (hc : Conditioning.EdgeSparse.Cuts F K D) (sub : S ⊆ F) (hs : Conditioning.EdgeSparse.Narrow S D) :
+  ∃ f, ∀ (b : ι → Bool), Conditioning.EdgeSparse.Narrow {x | x ∈ S ∧ f x = b} (D / K)
+Conditioning.EdgeSparse.cover.{u_1} {ι : Type u_1} {S F : Set (ι → ℝ)} {K D : ℝ} (n : ℕ)
+  (hc : ∀ j < n, Conditioning.EdgeSparse.Cuts F K (D / K ^ j)) (sub : S ⊆ F) (hs : Conditioning.EdgeSparse.Narrow S D) :
+  ∃ f, ∀ (b : Fin n → ι → Bool), Conditioning.EdgeSparse.Narrow {x | x ∈ S ∧ f x = b} (D / K ^ n)
+Conditioning.EdgeSparse.number_codes.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] (n : ℕ) :
+  Fintype.card (Fin n → ι → Bool) = (2 ^ Fintype.card ι) ^ n
+Conditioning.EdgeSparse.packing.{u_1, u_2} {ι : Type u_1} {S F : Set (ι → ℝ)} {K D : ℝ} [Fintype ι] (n : ℕ)
+  (hc : ∀ j < n, Conditioning.EdgeSparse.Cuts F K (D / K ^ j)) (sub : S ⊆ F) (hs : Conditioning.EdgeSparse.Narrow S D)
+  {α : Type u_2} [Fintype α] (p : α → ι → ℝ) (hp : ∀ (a : α), p a ∈ S)
+  (sep : ∀ (a b : α), a ≠ b → ∃ i, D / K ^ n < p a i - p b i ∨ D / K ^ n < p b i - p a i) :
+  Fintype.card α ≤ (2 ^ Fintype.card ι) ^ n
+Conditioning.EdgeSparse.determinant (p q : ℤ) (b d : ℕ) (hb : 0 < ↑b) (hd : 0 < ↑d) (hlt : ↑p / ↑b < ↑q / ↑d) :
+  1 ≤ (↑q / ↑d - ↑p / ↑b) * ↑b * ↑d
+Conditioning.EdgeSparse.separated {D : ℝ} (hD : 0 < D) {x y : ℝ} (hx : x ∈ Conditioning.EdgeSparse.SmallDen D)
+  (hy : y ∈ Conditioning.EdgeSparse.SmallDen D) (hlt : x < y) : D < y - x
+Conditioning.EdgeSparse.retain {K D h L b : ℝ} (hK : 0 < K) (hD : 0 < D) (hs : D / K < h) (hk : K < L) (hb : 0 < b)
+  (bound : h * L * b ^ 2 ≤ 1) : D * b ^ 2 < 1
+Conditioning.EdgeSparse.reuse {a D h t L : ℝ} (hD : 0 < D) (ha : 0 < a) (hl : 0 < L) (ht : 0 ≤ t) (hh : D / 2 ≤ h)
+  (hdet : a ^ 2 * h * t * L ^ 2 ≤ D ^ 2) : t ≤ 2 * D / (a ^ 2 * L ^ 2)
+Conditioning.EdgeSparse.witness_cut.{u_1} {ι : Type u_1} {F : Set (ι → ℝ)} {K D L R : ℝ}
+  (h : Conditioning.EdgeSparse.Witnesses F L R) (hk : 0 < K) (hL : K < L) (hD : 0 < D) (hR : D ≤ R) :
+  Conditioning.EdgeSparse.Cuts F K D
+Conditioning.EdgeSparse.witness_scales.{u_1} {ι : Type u_1} {F : Set (ι → ℝ)} {K D L R : ℝ}
+  (h : Conditioning.EdgeSparse.Witnesses F L R) (hk : 1 < K) (hL : K < L) (hD : 0 < D) (hR : D ≤ R) (j : ℕ) :
+  Conditioning.EdgeSparse.Cuts F K (D / K ^ j)
+Conditioning.EdgeSparse.rational_packing.{u_1, u_2} {ι : Type u_1} {S F : Set (ι → ℝ)} {K D : ℝ} [Fintype ι] {L R : ℝ}
+  (h : Conditioning.EdgeSparse.Witnesses F L R) (hk : 1 < K) (hL : K < L) (hD : 0 < D) (hR : D ≤ R) (n : ℕ)
+  (sub : S ⊆ F) (hs : Conditioning.EdgeSparse.Narrow S D) {α : Type u_2} [Fintype α] (p : α → ι → ℝ)
+  (hp : ∀ (a : α), p a ∈ S) (sep : ∀ (a b : α), a ≠ b → ∃ i, D / K ^ n < p a i - p b i ∨ D / K ^ n < p b i - p a i) :
+  Fintype.card α ≤ (2 ^ Fintype.card ι) ^ n
+Conditioning.EdgeSparse.power_bound {B K R r η : ℝ} (hk : 1 < K) (hb : 0 ≤ B) (hη : 0 ≤ η) (he : B ≤ K ^ η) (hr : 0 < r)
+  (n : ℕ) (hprev : r ≤ R / K ^ n) : B ^ (n + 1) ≤ B * (R / r) ^ η
+Conditioning.EdgeSparse.local_packing.{u_1} {ι : Type u_1} {F : Set (ι → ℝ)} [Fintype ι]
+  (h : ∀ (L : ℝ), 0 < L → ∃ R, 0 < R ∧ Conditioning.EdgeSparse.Witnesses F L R) (η : ℝ) (hη : 0 < η) :
+  ∃ R,
+    0 < R ∧
+      ∀ (D r : ℝ),
+        0 < r →
+          r ≤ D →
+            D ≤ R →
+              ∀ S ⊆ F,
+                Conditioning.EdgeSparse.Narrow S D →
+                  ∀ (α : Type) [inst : Fintype α] (p : α → ι → ℝ),
+                    (∀ (a : α), p a ∈ S) →
+                      (∀ (a b : α), a ≠ b → ∃ i, r < p a i - p b i ∨ r < p b i - p a i) →
+                        ↑(Fintype.card α) ≤ 2 ^ Fintype.card ι * (D / r) ^ η

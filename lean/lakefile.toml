@@ -846,3 +846,6 @@ name = "SliceRare"
 
 [[lean_lib]]
 name = "EdgeTies"
+
+[[lean_lib]]
+name = "EdgeSparse"

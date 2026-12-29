@@ -262,6 +262,16 @@ For a direct check follow four steps.
 
 Run `python -B manuscripts/edge-law/check_sparse.py` with assertions enabled. Rational enclosures check the two children and all adjacent subtree gaps through depth ten. The product packing size follows by taking a Cartesian square. This does not test stationarity or prove the asymptotic rate.
 
+[EdgeSparse.lean](../lean/EdgeSparse.lean) · [14 statements](edge-sparse-statements.txt) · [Axiom report](edge-sparse-axioms.txt)
+
+The theorem `local_packing` takes a set in a finite real coordinate space. For each $L>0$ suppose there is a starting scale below which every positive coordinate difference $h$ of a pair admits a rational cut, in some coordinate, of denominator $b$ with $hLb^2\le1$. Then for every $\eta>0$ and all sufficiently small $D$, the number of points at pairwise maximum-norm distances greater than $r$ in any subset of diameter at most $D$ is bounded by $2^m(D/r)^\eta$ for $0<r\le D$. Here $m$ is the number of coordinates. A witness for the largest difference works for every smaller difference. The code proves the determinant inequality, constructs the finite covers by induction, proves the scale estimate and checks the inequality for reusing a coordinate. It assumes the crossing hypothesis. The analytic reduction for the peaks, the visit formula and sharp asymptotic covering rate are paper proofs.
+
+```sh
+lake build EdgeSparse
+lake env lean --trust=0 CheckEdgeSparse.lean
+lake env lean --trust=0 PrintEdgeSparse.lean
+```
+
 ### How much does fixing the sample size change?
 
 [Theorem 9.1, p. 41](../manuscripts/edge-law/edge-law.pdf#page=41) · [Proofs](../manuscripts/edge-law/ensemble.tex) · [Finite checks](../manuscripts/edge-law/check_ensemble.py) · [Transcript](edge-ensemble-check.txt)
