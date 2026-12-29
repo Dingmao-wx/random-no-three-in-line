@@ -107,6 +107,7 @@ The search on 27 December 2026 covered arXiv titles, abstracts and available ful
 - [Mhaskar and Saff](https://www.math.vanderbilt.edu/saffeb/texts/59.pdf) study extremal polynomial problems with Laguerre weights. Our claim concerns the use of two monic norms for the constrained mixture coefficient. The discrete checker verifies six brackets using independent one-variable fits. Finite laws can have atoms at polynomial zeros, where the LP dual allows fractional signs.
 
 No independent review or journal acceptance is recorded here. The publication date of any external version and its precise theorem scope must be assessed separately from repository timestamps.
+
 ### Local test for the peaks
 
 [Section 8, pp. 22–24](../manuscripts/edge-law/edge-law.pdf#page=22) · [Source](../manuscripts/edge-law/local.tex) · [Exact checks](../manuscripts/edge-law/check_local.py) · [Transcript](edge-local-check.txt)
@@ -119,3 +120,13 @@ For irrational x, write κ for the limit inferior of b² log b times the distanc
 4. At equality κ = π²/12, subtract log b + log log b from 1/(2A b² |x−a/b|). A limit superior of positive infinity excludes a peak. Negative infinity suffices for a strict peak at a stationary point. A finite value remains undecided. This result does not locate the global maxima.
 
 Run `python -B manuscripts/edge-law/check_local.py` from the root. The script checks finite mesh bounds and hinge identities using rational arithmetic. It cannot establish uniform asymptotics. The existing Davenport-series reference concerns the surrounding regularity theory. No priority claim for (8.1) is made here.
+
+[EdgeLocal.lean](../lean/EdgeLocal.lean) · [12 statements](edge-local-statements.txt) · [Axiom report](edge-local-axioms.txt)
+
+The new module checks a weighted finite block inequality, the tail budget, the two reciprocal changes of slope, a ray remainder estimate, the rescaled jump and both hinge directions with the optimal crossing. The final two results take the finite upper-limit identity for the stationary-point quotient as a hypothesis and derive the conclusions on either side of the threshold. The series estimates, the identity itself, infinite limits and the refinement in Corollary 8.4 remain paper proofs. Run the following in lean with the pinned dependencies.
+
+~~~sh
+lake build EdgeLocal
+lake env lean --trust=0 CheckEdgeLocal.lean
+lake env lean --trust=0 PrintEdgeLocal.lean
+~~~

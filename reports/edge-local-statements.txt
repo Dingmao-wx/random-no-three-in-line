@@ -1,0 +1,25 @@
+Conditioning.EdgeLocal.weighted_block.{u_1} {ι : Type u_1} (s : Finset ι) (d w : ι → ℝ) {u a b c : ℝ} (hu : 0 ≤ u)
+  (hc : 0 ≤ c) (net : |∑ i ∈ s, d i| ≤ a) (mass : ∑ i ∈ s, |d i| ≤ b) (err : ∀ i ∈ s, |w i - u| ≤ c) :
+  |∑ i ∈ s, w i * d i| ≤ u * a + c * b
+Conditioning.EdgeLocal.tail_budget {m N d : ℝ} (hm : 0 < m) (hn : m ≤ N) (hd : 1 ≤ m * N * d) :
+  (1 + m ^ 2 * d) / (m * N) + 1 / N ^ 2 + m * d / N ≤ 4 * d
+Conditioning.EdgeLocal.reciprocal_slopes {q y : ℝ} (hq : 0 < q) (hq' : q < 1) (hy : 0 < y) (hy' : y < 1) :
+  -y * (1 / y - 1 / q) + (1 - y) * (1 / (1 - y) - 1 / (1 - q)) = (y - q) / (q * (1 - q))
+Conditioning.EdgeLocal.ray_remainder {b z : ℝ} (h : b ^ 3 * z ^ 2 ≤ 1) (hz : 0 ≤ z) : (b * z) ^ 3 ≤ z
+Conditioning.EdgeLocal.jump_scale {a b c : ℝ} (ha : 0 < a) (hb : a < b) (hc : 0 < c) :
+  c ^ 2 * b / ((b + c) * a * (b - a)) = c ^ 2 / (a / b * (1 - a / b)) / (b * (b + c))
+Conditioning.EdgeLocal.hinge_right {x q h : ℝ} (hx : x < q) : max (x + h - q) 0 - max (x - q) 0 = max (h - |x - q|) 0
+Conditioning.EdgeLocal.hinge_left {x q h : ℝ} (hx : q < x) :
+  max (x + h - q) 0 - max (x - q) 0 - h = max (-h - |x - q|) 0
+Conditioning.EdgeLocal.crossing_optimum {e H : ℝ} (he : 0 < e) (hH : 0 < H) :
+  4 * e * max (H - e) 0 ≤ H ^ 2 ∧ (4 * e * max (H - e) 0 = H ^ 2 ↔ H = 2 * e)
+Conditioning.EdgeLocal.threshold {k : ℝ} (hk : 0 < k) :
+  Conditioning.EdgeLocal.coefficient k = (Real.pi ^ 2 - 12 * k) / (8 * k * Real.pi ^ 2)
+Conditioning.EdgeLocal.scale_pos {C h : ℝ} (hc : 0 < C) (ha : 0 < |h|) (hb : |h| < 1) :
+  0 < C * h ^ 2 * Real.log (1 / |h|)
+Conditioning.EdgeLocal.strict_peak {U : ℝ → ℝ} {x C k : ℝ} (hc : 0 < C) (ht : Real.pi ^ 2 / 12 < k)
+  (hs : Conditioning.EdgeLocal.UpperLimit (Conditioning.EdgeLocal.ratio U x C) (Conditioning.EdgeLocal.coefficient k)) :
+  ∃ r > 0, ∀ (h : ℝ), 0 < |h| → |h| < r → U (x + h) < U x
+Conditioning.EdgeLocal.no_peak {U : ℝ → ℝ} {x C k : ℝ} (hc : 0 < C) (hk : 0 < k) (ht : k < Real.pi ^ 2 / 12)
+  (hs : Conditioning.EdgeLocal.UpperLimit (Conditioning.EdgeLocal.ratio U x C) (Conditioning.EdgeLocal.coefficient k))
+  (r : ℝ) : r > 0 → ∃ h, 0 < |h| ∧ |h| < r ∧ U x < U (x + h)
