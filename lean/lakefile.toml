@@ -777,3 +777,30 @@ name = "EdgeEnsemble"
 
 [[lean_lib]]
 name = "SliceTree"
+
+[[lean_lib]]
+name = "SliceAverage"
+
+[[lean_lib]]
+name = "SliceCube"
+
+[[lean_lib]]
+name = "SlicePadding"
+
+[[lean_lib]]
+name = "SliceRoots"
+
+[[lean_lib]]
+name = "SlicePool"
+
+[[lean_lib]]
+name = "SliceLaw"
+
+[[lean_lib]]
+name = "SliceConstant"
+
+[[lean_lib]]
+name = "SliceTheorems"
+
+[[lean_lib]]
+name = "SliceGrid"

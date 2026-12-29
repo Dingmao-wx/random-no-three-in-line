@@ -2,7 +2,7 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
-**Finite differences on uniform slices.** [A general bound for hypergraphs](manuscripts/slices/slices.pdf) controls differences of the entire labelled isolation law by one earlier count moment. It yields a binomial inversion formula to each fixed order. In a connected 3-uniform example, the count loses part of the leading distance between sampling schemes. See the [application guide and checks](reports/slices.md).
+**Finite differences on uniform slices.** [A general bound for hypergraphs](manuscripts/slices/slices.pdf) controls differences of the entire labelled isolation law by one earlier count moment. It yields a binomial inversion formula to each fixed order. In a connected 3-uniform example, the count loses part of the leading distance between sampling schemes. The [Lean proofs](reports/slices.md#lean-verification) cover both finite theorems and the [grid specialization](lean/SliceGrid.lean). See the [formal statements](reports/slice-law-statements.txt) and [application guide](reports/slices.md).
 
 **Vertex demands.** [Theorem 2.2](manuscripts/demands/demands.pdf#page=3) transfers ordinary colouring bounds to independent integer demands, with no growth restriction on the demand ceiling. For linear blocks it gives matching integral and fractional bounds with a weighted density. On the random square grid the mean and upper endpoint of i.i.d. marks govern two different terms. See the [proof guide and exact flow certificates](reports/demands.md).
 

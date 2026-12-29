@@ -31,18 +31,24 @@ The exact checks enumerate all families of witnesses of size at most two on four
 
 ## Lean verification
 
-[Source](../lean/SliceTree.lean) · [Statements](slices-statements.txt) · [Axiom report](slices-axioms.txt)
+**Theorems 1.1 and 1.2.** The [final statements](../lean/SliceTheorems.lean) use mathlib's iterated `fwdDiff`. Their left sides sum absolute differences over all labelled configurations, with no factor of one half. The only inputs beyond finite sets are size and rank inequalities. The proofs require neither a moment bound as a hypothesis nor a regularity or codegree estimate. See the [43 statements](slice-law-statements.txt), [axiom report](slice-law-axioms.txt) and [seven earlier tree results](slices-statements.txt).
 
-Fix the full sample first. Discard labels whose roots are absent and discard witnesses missing a vertex. In the resulting system a deletion set activates a label if it avoids the root and hits every surviving witness.
-
-- `cover` constructs one bounded set containing every indispensable deletion, uniformly over all solutions up to the size budget. It allows empty witness sets.
-- `relevant` adds the root. `pool` takes the union over attainable labels. `pool_count` bounds the number of possible fully relevant cubes by a power of the total cover size.
-- `moment` proves the weighted Jensen step given separate probability bounds for the labels. Use the uniform weights on the deletion sets, their activation indicators for the label functions and the active count as the total.
-- The earlier [cube cancellation](../lean/EdgeEnsemble.lean) applies to a scalar test of the active set when a coordinate is irrelevant. The random pool averaging, padding probability, binomial projection, limiting laws and main theorems as a whole are outside this Lean check.
+| Step | Source and scope |
+| --- | --- |
+| Simultaneous search tree | [SliceTree](../lean/SliceTree.lean) covers every relevant coordinate across a pool, allowing an empty witness. The moment lemma works for arbitrary deletion probabilities. |
+| Uniform sampling | [SliceAverage](../lean/SliceAverage.lean) counts upper intervals and proves the law of nested samples. [SliceCube](../lean/SliceCube.lean) averages the signed measure using an explicit binomial sum. |
+| Activation | [SlicePadding](../lean/SlicePadding.lean) pads the individual prescriptions and proves the hypergeometric lower bound and Jensen estimate. [SliceRoots](../lean/SliceRoots.lean) handles absent roots, restricts witnesses and identifies the link model with isolation. |
+| From a pool to the law | [SlicePool](../lean/SlicePool.lean) uses [pair cancellation](../lean/EdgeEnsemble.lean). [SliceLaw](../lean/SliceLaw.lean) integrates over the random pool and full sample and chooses the sign of each atom to recover the total absolute mass. |
+| Explicit constants | [SliceConstant](../lean/SliceConstant.lean) proves the earlier-sample bound with the pool size in the paper. [SliceTheorems](../lean/SliceTheorems.lean) identifies the two expressions for the padding probability, the geometric sum and the standard difference operator. |
+| Collinear triples | [SliceGrid](../lean/SliceGrid.lean) identifies the isolate map with the project's original [core complement](../lean/Conditioning.lean). It uses the existing [determinant-based grid model](../lean/GridConditioning.lean). For $k+q\le 2d$ and $0<h\le k+q-d$ the bound is $C_{q,2}(2/h)^q\mathbb E J_d^q$. |
 
 ~~~sh
 cd lean
-lake build SliceTree
-lake env lean --trust=0 CheckSliceTree.lean
-lake env lean --trust=0 PrintSliceTree.lean
+lake build SliceTheorems SliceGrid
+lake env lean --trust=0 CheckSliceTheorems.lean
+lake env lean --trust=0 PrintSliceTheorems.lean
 ~~~
+
+For an independent check, inspect `avg`, `atom`, `observe` and `isolates`. The averages divide by the number of subsets of the specified size. In `theorem_one_two` the bounds $k+q-d+s\le l\le k+q$ imply $s\le d$. The theorem also allows order zero. In `theorem_one_one` the order and the earlier sample size are positive. The host may be a proper subset of the ambient finite vertex type.
+
+The finite results do not formalize the projection remainder, the example or the limiting statements. In particular `grid_window` retains the actual earlier moment. Section 6 needs an independent uniform bound on this moment to deduce the asymptotic estimate.

@@ -1,0 +1,129 @@
+SliceLaw.pos_choose {k n : ℕ} (h : k ≤ n) : 0 < ↑(n.choose k)
+SliceLaw.avg_eq.{u_1} {α : Type u_1} {V : Finset α} {k : ℕ} {g h : Finset α → ℝ}
+  (he : ∀ S ∈ Finset.powersetCard k V, g S = h S) : SliceLaw.avg V k g = SliceLaw.avg V k h
+SliceLaw.avg_le.{u_1} {α : Type u_1} {V : Finset α} {k : ℕ} {g h : Finset α → ℝ}
+  (he : ∀ S ∈ Finset.powersetCard k V, g S ≤ h S) : SliceLaw.avg V k g ≤ SliceLaw.avg V k h
+SliceLaw.abs_avg.{u_1} {α : Type u_1} (V : Finset α) (k : ℕ) (g : Finset α → ℝ) :
+  |SliceLaw.avg V k g| ≤ SliceLaw.avg V k fun S => |g S|
+SliceLaw.avg_mul.{u_1} {α : Type u_1} (V : Finset α) (k : ℕ) (b : ℝ) (g : Finset α → ℝ) :
+  (SliceLaw.avg V k fun S => b * g S) = b * SliceLaw.avg V k g
+SliceLaw.avg_sum.{u_1, u_2} {α : Type u_1} {β : Type u_2} (V : Finset α) (k : ℕ) (B : Finset β) (g : β → Finset α → ℝ) :
+  (SliceLaw.avg V k fun S => ∑ i ∈ B, g i S) = ∑ i ∈ B, SliceLaw.avg V k (g i)
+SliceLaw.interval_card.{u_1} {α : Type u_1} [DecidableEq α] {V D : Finset α} (hD : D ⊆ V) {k : ℕ} (hk : D.card ≤ k) :
+  {x ∈ Finset.powersetCard k V | D ⊆ x}.card = (V.card - D.card).choose (k - D.card)
+SliceLaw.avg_inside.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) {k j : ℕ} (hk : k ≤ V.card) (hj : j ≤ k)
+  (g : Finset α → ℝ) : (SliceLaw.avg V k fun S => SliceLaw.avg S j g) = SliceLaw.avg V j g
+SliceLaw.avg_compl.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) {j : ℕ} (hj : j ≤ V.card) (g : Finset α → ℝ) :
+  (SliceLaw.avg V j fun D => g (V \ D)) = SliceLaw.avg V (V.card - j) g
+SliceLaw.cube_group.{u_1} {α : Type u_1} {Q : Finset α} {q : ℕ} (c : Q.card = q) (g : Finset α → ℝ) :
+  SliceLaw.cube g Q = ∑ i ∈ Finset.range (q + 1), (-1) ^ i * ↑(q.choose i) * SliceLaw.avg Q i g
+SliceLaw.avg_cube.{u_1} {α : Type u_1} [DecidableEq α] (R : Finset α) {q : ℕ} (hq : q ≤ R.card) (g : Finset α → ℝ) :
+  SliceLaw.avg R q (SliceLaw.cube g) = ∑ i ∈ Finset.range (q + 1), (-1) ^ i * ↑(q.choose i) * SliceLaw.avg R i g
+SliceLaw.sample_delete.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) {k l i : ℕ} (hk : k ≤ V.card) (hl : l ≤ k)
+  (hi : i ≤ l) (g : Finset α → ℝ) :
+  (SliceLaw.avg V k fun F => SliceLaw.avg F l fun R => SliceLaw.avg R i fun D => g (F \ D)) = SliceLaw.avg V (k - i) g
+SliceLaw.sample_cube.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) {k l q : ℕ} (hk : k + q ≤ V.card)
+  (hl : l ≤ k + q) (hq : q ≤ l) (g : Finset α → ℝ) :
+  (SliceLaw.avg V (k + q) fun F => SliceLaw.avg F l fun R => SliceLaw.avg R q (SliceLaw.cube fun D => g (F \ D))) =
+    SliceLaw.delta q k fun j => SliceLaw.avg V j g
+SliceLaw.rho_pos {l a q s : ℕ} (h : a + s ≤ l) (hq : q ≤ a) : 0 < SliceLaw.rho l a q s
+SliceLaw.pad.{u_1} {α : Type u_1} [DecidableEq α] {A R E : Finset α} {s a q : ℕ} (hs : A.card ≤ s) (hER : E ⊆ R)
+  (he : E.card ≤ q) (dis : Disjoint A E) (hq : q ≤ a) (h : a + s ≤ R.card) :
+  ∃ B T, A ∩ R ⊆ B ∧ B ⊆ R ∧ B.card = s ∧ E ⊆ T ∧ T ⊆ R \ B ∧ T.card = q
+SliceLaw.activation.{u_1} {α : Type u_1} [DecidableEq α] {A R E : Finset α} {W : Finset (Finset α)} {s a q : ℕ}
+  (hs : A.card ≤ s) (hER : E ⊆ R) (he : E.card ≤ q) (act : SliceTree.Active A W E) (hq : q ≤ a) (h : a + s ≤ R.card) :
+  SliceLaw.rho R.card a q s ≤ SliceLaw.avg R a fun D => if SliceTree.Active A W D then 1 else 0
+SliceLaw.mem_labels.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype β] {A : β → Finset α} {W : β → Finset (Finset α)}
+  {D : Finset α} {i : β} : i ∈ SliceLaw.labels A W D ↔ SliceTree.Active (A i) (W i) D
+SliceLaw.pool_moment.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (R : Finset α) {s a q : ℕ} (hs : ∀ (i : β), (A i).card ≤ s) (hq : q ≤ a)
+  (h : a + s ≤ R.card) :
+  (↑(SliceLaw.possible A W R q).card * SliceLaw.rho R.card a q s) ^ q ≤
+    SliceLaw.avg R a fun D => ↑(SliceLaw.labels A W D).card ^ q
+SliceLaw.local_rank.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (F : Finset α) {r : ℕ} (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (i : β) (e : Finset α) :
+  e ∈ SliceLaw.localW A W F i → e.card ≤ r
+SliceLaw.restrict_labels.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (F D : Finset α) :
+  SliceLaw.labels A (SliceLaw.localW A W F) D = SliceLaw.observe A W (F \ D)
+SliceLaw.link_rank.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) {r : ℕ} (hr : ∀ e ∈ H, e.card ≤ r + 1)
+  (x : α) (e : Finset α) : e ∈ SliceLaw.link H x → e.card ≤ r
+SliceLaw.observe_link.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (H : Finset (Finset α)) (S : Finset α) :
+  SliceLaw.observe (fun x => {x}) (SliceLaw.link H) S = SliceLaw.isolates H S
+SliceLaw.nonzero_cube.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (g : Finset β → ℝ) (Q : Finset α)
+  (nz : SliceLaw.cube (fun D => g (SliceLaw.labels A W D)) Q ≠ 0) (y : α) :
+  y ∈ Q → ∃ i, SliceTree.Changes (A i) (W i) Q y
+SliceLaw.abs_cube.{u_1} {α : Type u_1} (Q : Finset α) (f : Finset α → ℝ) (b : ∀ (D : Finset α), |f D| ≤ 1) :
+  |SliceLaw.cube f Q| ≤ 2 ^ Q.card
+SliceLaw.pool_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (A : β → Finset α)
+  (W : β → Finset (Finset α)) (R : Finset α) {s r q a : ℕ} (hs : ∀ (i : β), (A i).card ≤ s)
+  (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (hq : q ≤ a) (h : a + s ≤ R.card) (g : Finset β → ℝ)
+  (b : ∀ (I : Finset β), |g I| ≤ 1) :
+  |SliceLaw.avg R q (SliceLaw.cube fun D => g (SliceLaw.labels A W D))| ≤
+    SliceLaw.factor R.card a s r q * SliceLaw.avg R a fun D => ↑(SliceLaw.labels A W D).card ^ q
+SliceLaw.test_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (V : Finset α)
+  (A : β → Finset α) (W : β → Finset (Finset α)) {s r k d q l : ℕ} (hs : ∀ (i : β), (A i).card ≤ s)
+  (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (hd : d ≤ k) (hk : k + q ≤ V.card) (ha : k + q - d + s ≤ l) (hl : l ≤ k + q)
+  (g : Finset β → ℝ) (b : ∀ (I : Finset β), |g I| ≤ 1) :
+  |SliceLaw.delta q k fun j => SliceLaw.avg V j fun S => g (SliceLaw.observe A W S)| ≤
+    SliceLaw.factor l (k + q - d) s r q * SliceLaw.avg V d fun S => ↑(SliceLaw.observe A W S).card ^ q
+SliceLaw.evaluate.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype β] (V : Finset α) (X : Finset α → Finset β)
+  (q k : ℕ) (g : Finset β → ℝ) :
+  (SliceLaw.delta q k fun j => SliceLaw.avg V j fun S => g (X S)) = ∑ T, g T * SliceLaw.delta q k (SliceLaw.atom V X T)
+SliceLaw.dual.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype β] (V : Finset α) (X : Finset α → Finset β) (q k : ℕ)
+  (c : ℝ)
+  (h :
+    ∀ (g : Finset β → ℝ),
+      (∀ (T : Finset β), |g T| ≤ 1) → |SliceLaw.delta q k fun j => SliceLaw.avg V j fun S => g (X S)| ≤ c) :
+  SliceLaw.variation V X q k ≤ c
+SliceLaw.rooted_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (V : Finset α)
+  (A : β → Finset α) (W : β → Finset (Finset α)) {s r k d q l : ℕ} (hs : ∀ (i : β), (A i).card ≤ s)
+  (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (hd : d ≤ k) (hk : k + q ≤ V.card) (ha : k + q - d + s ≤ l) (hl : l ≤ k + q) :
+  SliceLaw.variation V (SliceLaw.observe A W) q k ≤
+    SliceLaw.factor l (k + q - d) s r q * SliceLaw.avg V d fun S => ↑(SliceLaw.observe A W S).card ^ q
+SliceLaw.isolation_bound.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (V : Finset α) (H : Finset (Finset α))
+  {r k d q l : ℕ} (hr : ∀ e ∈ H, e.card ≤ r + 1) (hd : d ≤ k) (hk : k + q ≤ V.card) (ha : k + q - d + 1 ≤ l)
+  (hl : l ≤ k + q) :
+  SliceLaw.variation V (SliceLaw.isolates H) q k ≤
+    SliceLaw.factor l (k + q - d) 1 r q * SliceLaw.avg V d fun S => ↑(SliceLaw.isolates H S).card ^ q
+SliceLaw.power_lower {n q : ℕ} (h : q ≤ n) : (↑n / ↑q) ^ q ≤ ↑(n.choose q)
+SliceLaw.rho_one {l a q : ℕ} (h : a + 1 ≤ l) (hq : q ≤ a) :
+  SliceLaw.rho l a q 1 = ↑(a.choose q) / ↑(l.choose q) * (↑(l - a) / ↑(l - q))
+SliceLaw.pool_ratio {a d q : ℕ} (hp : 0 < q) (hq : q ≤ a) (hd : 0 < d) :
+  1 / (2 * (2 * ↑q) ^ q) * (↑d / ↑(a + d)) ≤ SliceLaw.rho (min (2 * a) (a + d)) a q 1
+SliceLaw.factor_le {a d q : ℕ} (hp : 0 < q) (hq : q ≤ a) (hd : 0 < d) (r : ℕ) :
+  SliceLaw.factor (min (2 * a) (a + d)) a 1 r q ≤ SliceLaw.constant r q * (↑(a + d) / (↑d * ↑a)) ^ q
+SliceLaw.earlier_moment.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (V : Finset α) (H : Finset (Finset α))
+  {r k d q : ℕ} (hr : ∀ e ∈ H, e.card ≤ r + 1) (hp : 0 < q) (hd : 0 < d) (hdk : d ≤ k) (hk : k + q ≤ V.card) :
+  SliceLaw.variation V (SliceLaw.isolates H) q k ≤
+    SliceLaw.constant r q * (↑(k + q) / (↑d * ↑(k + q - d))) ^ q *
+      SliceLaw.avg V d fun S => ↑(SliceLaw.isolates H S).card ^ q
+SliceLaw.delta_eq (q k : ℕ) (g : ℕ → ℝ) : SliceLaw.delta q k g = (fwdDiff 1)^[q] g k
+SliceLaw.nodes_eq (r q : ℕ) : SliceTree.nodes r q = ∑ i ∈ Finset.range q, r ^ (i + 1)
+SliceLaw.rho_eq {l a q s : ℕ} (h : a + s ≤ l) (hq : q ≤ a) :
+  SliceLaw.rho l a q s = ↑(a.descFactorial q) * ↑((l - a).descFactorial s) / ↑(l.descFactorial (q + s))
+SliceLaw.theorem_one_two.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype β] (V : Finset α)
+  (A : β → Finset α) (W : β → Finset (Finset α)) {s r k d q l : ℕ} (hs : ∀ (i : β), (A i).card ≤ s)
+  (hr : ∀ (i : β), ∀ e ∈ W i, e.card ≤ r) (hd : d ≤ k) (hk : k + q ≤ V.card) (ha : k + q - d + s ≤ l) (hl : l ≤ k + q) :
+  let a := k + q - d;
+  let p := ↑(a.descFactorial q) * ↑((l - a).descFactorial s) / ↑(l.descFactorial (q + s));
+  ∑ T, |(fwdDiff 1)^[q] (SliceLaw.atom V (SliceLaw.observe A W) T) k| ≤
+    2 ^ q / ↑(l.choose q) * (↑(s + ∑ i ∈ Finset.range q, r ^ (i + 1)) / p) ^ q *
+      SliceLaw.avg V d fun S => ↑(SliceLaw.observe A W S).card ^ q
+SliceLaw.theorem_one_one.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (V : Finset α) (H : Finset (Finset α))
+  {r k d q : ℕ} (hr : ∀ e ∈ H, e.card ≤ r + 1) (hp : 0 < q) (hd : 0 < d) (hdk : d ≤ k) (hk : k + q ≤ V.card) :
+  ∑ T, |(fwdDiff 1)^[q] (SliceLaw.atom V (SliceLaw.isolates H) T) k| ≤
+    (4 * ↑q * ↑(1 + ∑ i ∈ Finset.range q, r ^ (i + 1)) * (2 * ↑q) ^ q) ^ q * (↑(k + q) / (↑d * ↑(k + q - d))) ^ q *
+      SliceLaw.avg V d fun S => ↑(SliceLaw.isolates H S).card ^ q
+SliceLaw.same_isolates.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (H : Finset (Finset α)) :
+  SliceLaw.isolates H = Conditioning.iso H
+SliceLaw.grid_bound (n : ℕ) {k d q : ℕ} (hp : 0 < q) (hd : 0 < d) (hdk : d ≤ k) (hk : k + q ≤ n ^ 2) :
+  SliceLaw.variation Finset.univ (Conditioning.iso (Conditioning.Square.triples n)) q k ≤
+    SliceLaw.constant 2 q * (↑(k + q) / (↑d * ↑(k + q - d))) ^ q *
+      SliceLaw.avg Finset.univ d fun S => ↑(Conditioning.iso (Conditioning.Square.triples n) S).card ^ q
+SliceLaw.grid_window (n : ℕ) {k d q h : ℕ} (hp : 0 < q) (hd : 0 < d) (hdk : d ≤ k) (hk : k + q ≤ n ^ 2)
+  (half : k + q ≤ 2 * d) (gap : h ≤ k + q - d) (pos : 0 < h) :
+  SliceLaw.variation Finset.univ (Conditioning.iso (Conditioning.Square.triples n)) q k ≤
+    SliceLaw.constant 2 q * (2 / ↑h) ^ q *
+      SliceLaw.avg Finset.univ d fun S => ↑(Conditioning.iso (Conditioning.Square.triples n) S).card ^ q
