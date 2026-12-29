@@ -48,6 +48,23 @@ Corollary 11.2 gives error $\exp(-\Omega(n/\log^2 n))$ for inversion in the boun
 
 Run `python -B manuscripts/slices/check_analytic.py` for exact multiset comparisons, replay on 3 by 3 grids, examples attaining the factorial order and complex polynomial identities. These tests do not establish the asymptotic results. Independent proof review and further literature comparison remain necessary.
 
+For comparison, [Bencs and Buys](https://arxiv.org/abs/2306.00122) study zero-free regions for the independence polynomial in terms of maximum degree. Equation (11.5) sums over all samples, with the site variables applied only to selected vertices that lie in no selected edge. Setting all variables to zero tests for the absence of isolates. The two polynomials encode different events.
+
+### Formal coverage of the growing-order argument
+
+[SliceTrade.lean](../lean/SliceTrade.lean) · [12 statements](slice-trade-statements.txt) · [Axiom audit](slice-trade-axioms.txt)
+
+The theorem `cube_detection` detects a nonzero atom in the alternating table by a nonempty conjunction of at most q labels. It takes the signs with unit absolute value and zero sum. The theorem `decision_bound` proves the path count for a deterministic query transcript. The record is the set of times when an affirmative answer was given. A probe at every time is recovered from this record. The assumptions require stability on toggling unqueried bits, distinct queries on changing coordinates, and affirmative answers only on deleted vertices. Short traces can use a dummy symbol outside every changing set. The proof derives both a covering path and the bound on how many changing sets a single test can detect.
+
+Applying these hypotheses to the specific tree, averaging over pools for (9.1), and Sections 10–11 remain paper arguments. The earlier end-to-end Lean bounds in Section 1 have different constants.
+
+~~~sh
+cd lean
+lake build SliceTrade
+lake env lean --trust=0 CheckSliceTrade.lean
+lake env lean --trust=0 PrintSliceTrade.lean
+~~~
+
 ## Points for independent review
 
 - Check that the tree for a given root is fixed before choosing the small deletion set. Include all edges of that tree. One successful path would not suffice.

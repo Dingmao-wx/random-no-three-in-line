@@ -837,3 +837,6 @@ name = "ModalStrip"
 
 [[lean_lib]]
 name = "EdgeMetric"
+
+[[lean_lib]]
+name = "SliceTrade"

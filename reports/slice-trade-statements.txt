@@ -1,0 +1,54 @@
+SliceLaw.Trade.split.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι) (I : ι → Finset α)
+  (w : ι → ℤ) (A D : Finset α) (x : α) :
+  SliceLaw.Trade.mass U I w A D = SliceLaw.Trade.mass U I w (insert x A) D + SliceLaw.Trade.mass U I w A (insert x D)
+SliceLaw.Trade.positive_test.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι) (I : ι → Finset α)
+  (w : ι → ℤ) {A D : Finset α} (h : SliceLaw.Trade.mass U I w A D ≠ 0) : ∃ B, SliceLaw.Trade.mass U I w B ∅ ≠ 0
+SliceLaw.Trade.full_pattern.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι) (I : ι → Finset α)
+  (w : ι → ℤ) {B : Finset α} (hmin : ∀ (S : Finset α), S.card < B.card → SliceLaw.Trade.mass U I w S ∅ = 0)
+  (A D : Finset α) (hd : Disjoint A D) (he : A ∪ D = B) :
+  |SliceLaw.Trade.mass U I w A D| = |SliceLaw.Trade.mass U I w B ∅|
+SliceLaw.Trade.pattern_iff.{u_2} {α : Type u_2} [DecidableEq α] (B S T : Finset α) (hs : S ⊆ B) :
+  S ⊆ T ∧ Disjoint (B \ S) T ↔ S = B ∩ T
+SliceLaw.Trade.projection_bound.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι)
+  (I : ι → Finset α) (w : ι → ℤ) (B : Finset α) :
+  ∑ S ∈ B.powerset, |SliceLaw.Trade.mass U I w S (B \ S)| ≤ ∑ i ∈ U, |w i|
+SliceLaw.Trade.minimum_volume.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι) (I : ι → Finset α)
+  (w : ι → ℤ) {B : Finset α} (h : SliceLaw.Trade.mass U I w B ∅ ≠ 0)
+  (hmin : ∀ (S : Finset α), S.card < B.card → SliceLaw.Trade.mass U I w S ∅ = 0) : 2 ^ B.card ≤ ∑ i ∈ U, |w i|
+SliceLaw.Trade.small_conjunction.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [DecidableEq α] (U : Finset ι)
+  (I : ι → Finset α) (w : ι → ℤ) {q : ℕ} (hq : ∑ i ∈ U, |w i| ≤ 2 ^ q) (hzero : SliceLaw.Trade.mass U I w ∅ ∅ = 0)
+  {A D : Finset α} (h : SliceLaw.Trade.mass U I w A D ≠ 0) :
+  ∃ B, B.Nonempty ∧ B.card ≤ q ∧ SliceLaw.Trade.mass U I w B ∅ ≠ 0
+SliceLaw.Trade.cube_detection.{u_2, u_3} {α : Type u_2} [DecidableEq α] {β : Type u_3} [DecidableEq β] (Q : Finset β)
+  (F : Finset β → Finset α) (sign : Finset β → ℤ) (hu : ∀ E ∈ Q.powerset, |sign E| = 1)
+  (ht : ∑ E ∈ Q.powerset, sign E = 0) (L A : Finset α) (hl : ∀ E ∈ Q.powerset, F E ⊆ L) (ha : A ⊆ L)
+  (h : (∑ E ∈ Q.powerset, if F E = A then sign E else 0) ≠ 0) :
+  ∃ B, B.Nonempty ∧ B.card ≤ Q.card ∧ (∑ E ∈ Q.powerset, if B ⊆ F E then sign E else 0) ≠ 0
+SliceLaw.Trade.replay_bound.{u_2} {α : Type u_2} [DecidableEq α] {D q : ℕ} (T : Finset (Finset α))
+  (ask : Finset (Fin D) → Fin D → α) (trace : Finset α → Finset (Fin D)) (hc : ∀ Q ∈ T, Q.card = q)
+  (hf : ∀ Q ∈ T, Q ⊆ Finset.image (ask (trace Q)) Finset.univ)
+  (hu : ∀ Q ∈ T, Set.InjOn (ask (trace Q)) {i | ask (trace Q) i ∈ Q})
+  (hy : ∀ Q ∈ T, ∀ i ∈ trace Q, ask (trace Q) i ∈ Q) : T.card ≤ 2 ^ q * D.choose q
+SliceLaw.Trade.parity_cancel.{u_3} {α : Type u_3} [DecidableEq α] (s : Finset α) (x : α) (hx : x ∉ s) (f : Finset α → ℤ)
+  (h : ∀ t ⊆ s, f (insert x t) = f t) : ∑ t ∈ (insert x s).powerset, (-1) ^ t.card * f t = 0
+SliceLaw.Trade.covering_path.{u_2} {α : Type u_2} [DecidableEq α] {D : ℕ} (Q : Finset α)
+  (ask : Finset (Fin D) → Fin D → α) (logbook : Finset α → Finset (Fin D)) (score : Finset (Fin D) → ℤ)
+  (stable :
+    ∀ E ⊆ Q,
+      ∀ x ∈ Q,
+        x ∉ Finset.image (ask (logbook E)) Finset.univ →
+          logbook (insert x E) = logbook E ∧ logbook (E.erase x) = logbook E)
+  (hn : ∑ E ∈ Q.powerset, (-1) ^ E.card * score (logbook E) ≠ 0) :
+  ∃ E ⊆ Q, Q ⊆ Finset.image (ask (logbook E)) Finset.univ
+SliceLaw.Trade.decision_bound.{u_2} {α : Type u_2} [DecidableEq α] {D q : ℕ} (T : Finset (Finset α))
+  (ask : Finset (Fin D) → Fin D → α) (logbook : Finset α → Finset (Fin D)) (score : Finset (Fin D) → ℤ)
+  (hc : ∀ Q ∈ T, Q.card = q)
+  (stable :
+    ∀ Q ∈ T,
+      ∀ E ⊆ Q,
+        ∀ x ∈ Q,
+          x ∉ Finset.image (ask (logbook E)) Finset.univ →
+            logbook (insert x E) = logbook E ∧ logbook (E.erase x) = logbook E)
+  (hu : ∀ Q ∈ T, ∀ E ⊆ Q, Set.InjOn (ask (logbook E)) {i | ask (logbook E) i ∈ Q})
+  (hy : ∀ Q ∈ T, ∀ E ⊆ Q, ∀ i ∈ logbook E, ask (logbook E) i ∈ E)
+  (hn : ∀ Q ∈ T, ∑ E ∈ Q.powerset, (-1) ^ E.card * score (logbook E) ≠ 0) : T.card ≤ 2 ^ q * D.choose q
