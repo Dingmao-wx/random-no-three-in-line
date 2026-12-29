@@ -1,6 +1,6 @@
 # From one moment to differences of the labelled law
 
-[Seven-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
+[Ten-page research draft](../manuscripts/slices/slices.pdf) · [Source](../manuscripts/slices/slices.tex) · [Finite checks](../manuscripts/slices/check_slices.py) · [Expected output](slices-check.txt)
 
 ## Applying the results
 
@@ -9,6 +9,18 @@
 3. Theorem 1.2 gives the $q$th difference in total absolute mass. For a fixed-size expansion with error $O((\sqrt m/h)^q)$, evaluate (3.2) using derivatives in the **expected sample size**. These derivatives are those of the actual binomial mixture.
 4. For the first correction, a qualitative local limit at fixed scaled shifts is enough under Corollary 4.1. In a Poisson model with several types, test whether the quadratic score changes sign on a count level. The sign controls loss of distance on projection. Constancy of its value controls the conditional law.
 5. For the square grid, the earlier [Section 4](../manuscripts/edge-law/edge-law.pdf) supplies the moment bounds. With $h=\lfloor n/\log n\rfloor$ this gives a second proof of Lemma 9.2. The smaller conditional location scales still use the finer estimates in that paper.
+
+## Sharp differences above a fixed lower endpoint
+
+[Section 6](../manuscripts/slices/slices.pdf#page=7) and [the grid application](../manuscripts/slices/slices.pdf#page=9) use the same observation rule at all sample sizes. The theorem compares signed measures before taking norms.
+
+- Proposition 6.1 shows that the first moment of the retained sample size below a cutoff controls the cost of transferring each fixed power of a deletion statistic.
+- Theorem 6.2 needs a bounded moment of order $q+1$ one width earlier, and a qualitative marked Poisson limit at every fixed nonnegative displacement. For singleton roots the width only has to diverge and be small relative to both $m$ and $N-m$. Larger roots require the additional growth condition in Section 6.2. The empty-box and occupied-pair example shows what can fail near full occupancy.
+- Equation (6.5) treats samples that escape every compact window. Equation (6.7) controls the loss when comparing unit differences with a larger step on a compact window. Independent thinning takes both signs of a nonzero zero-mass signed count measure to the empty outcome with positive mass. This gives strict contraction and localizes every asymptotic maximizer.
+- Corollary 7.1 takes $m$ to be the first sample size with coordinate at least a fixed $v_0$. All sample sizes from $m$ to $n^2-q$ are included. The leading norm of every fixed-order difference is captured by the count. The result about maximizers is at scale $n/\log n$. Exact monotonicity at finite $n$ and a unique integer maximizer are not asserted.
+- The grid input uses [Sections 1 and 4 of the earlier boundary paper](../manuscripts/edge-law/edge-law.pdf), independently of its Section 9. The shared estimates and the separate conclusions should be disclosed together if the papers are submitted.
+
+The additional Python checks compare 252 finite moment bounds, 400 score coefficients using a separate power-series calculation, 144 strict thinning contractions and 1,134 entries of the multiple-step identity. These checks concern finite examples.
 
 ## Points for independent review
 
@@ -51,4 +63,4 @@ lake env lean --trust=0 PrintSliceTheorems.lean
 
 For an independent check, inspect `avg`, `atom`, `observe` and `isolates`. The averages divide by the number of subsets of the specified size. In `theorem_one_two` the bounds $k+q-d+s\le l\le k+q$ imply $s\le d$. The theorem also allows order zero. In `theorem_one_one` the order and the earlier sample size are positive. The host may be a proper subset of the ambient finite vertex type.
 
-The finite results do not formalize the projection remainder, the example or the limiting statements. In particular `grid_window` retains the actual earlier moment. Section 6 needs an independent uniform bound on this moment to deduce the asymptotic estimate.
+The finite proof of grid_window retains the earlier moment. The signed limit and the location of the maximum in Sections 6 and 7 are paper proofs.

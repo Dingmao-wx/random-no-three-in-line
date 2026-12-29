@@ -138,6 +138,99 @@ def test_example():
     print(f"J=3 conditional coefficient 9/8, gap at least {gap} times exp(-2), coupled subsets {coupled}")
 
 
+def test_thinning():
+    # Check the one-sided inequality for actual isolate counts and several
+    # choices of the mixing distribution, including an endpoint atom.
+    v = frozenset(range(7))
+    edges = [frozenset(e) for e in [(0,1,3),(0,2,4),(1,2),(4,5,6),(1,5,6),(0,3,6)]]
+    def j(s):
+        return len(s.difference(*(e for e in edges if e <= s)))
+    layers = [subsets(v,k) for k in range(8)]
+    mixtures = [[F(1,8)]*8, [F(i,28) for i in range(8)], [F(int(i==7)) for i in range(8)]]
+    for p in (F(1,3),F(1,2),F(3,4)):
+        mixtures.append([comb(7,k)*p**k*(1-p)**(7-k) for k in range(8)])
+    checks = 0
+    for q in range(1,7):
+        a = [F(sum(j(s)**q for s in level), len(level)) for level in layers]
+        for m in range(1,8):
+            for i in range(m+1):
+                assert F(i,m)**q*a[m] <= a[i]
+            for law in mixtures:
+                assert sum(law)==1
+                factor = sum(law[i]*F(i,m) for i in range(m+1))
+                assert factor**q*a[m] <= sum(x*y for x,y in zip(a,law))
+                checks += 1
+    print(f"One-sided mixture bounds {checks}")
+
+
+def test_scores():
+    # Compare the recurrence to the exponential generating function
+    # exp(-j*z + x*(1-exp(-z))) by truncated formal series.
+    Q = 8
+    checks = 0
+    for j in range(10):
+        for x in [F(1,5), F(1), F(7,3), F(4), F(11,2)]:
+            log_ratio = [F(0)] + [x*(-1)**(i+1)/factorial(i) - (j if i==1 else 0)
+                                   for i in range(1,Q+1)]
+            term = [F(1)] + [F(0)]*Q
+            series = term.copy()
+            for i in range(1,Q+1):
+                term = [sum(term[k]*log_ratio[t-k] for k in range(t+1))/i
+                        for t in range(Q+1)]
+                series = [a+b for a,b in zip(series,term)]
+            coeff = [1]
+            for q in range(1,Q+1):
+                coeff = [a-(j+i)*b for i,(a,b) in
+                         enumerate(zip([0]+coeff,coeff+[0]))]
+                assert sum(c*x**i for i,c in enumerate(coeff)) == factorial(q)*series[q]
+                checks += 1
+    # A strict decrease of the signed norm requires cancellation in at
+    # least one atom. Thinning to zero captures both signs for every
+    # nonzero, finitely supported signed vector of mass zero.
+    vecs = 0
+    for a in range(-3,4):
+        for b in range(-3,4):
+            if a==b==0:
+                continue
+            vec = [a,b,-a-b]
+            for p in (F(1,5), F(2,3), F(9,10)):
+                out = [sum(vec[k]*comb(k,i)*p**i*(1-p)**(k-i)
+                           for k in range(i,3)) for i in range(3)]
+                assert sum(out)==0 and sum(map(abs,out)) < sum(map(abs,vec))
+                vecs += 1
+    print(f"Poisson score coefficients {checks}, strict contractions {vecs}")
+
+
+def test_step():
+    # The telescoping identity for every admissible origin, with signed
+    # vector entries obtained from the paired-label terminal example.
+    n = 12
+    v = frozenset(range(n))
+    pairs = [frozenset((i,i+1)) for i in range(0,n,2)]
+    law = []
+    for k in range(n+1):
+        counts = Counter(sum(a<=s for a in pairs) for s in subsets(v,k))
+        law.append([F(counts[i],comb(n,k)) for i in range(n//2+1)])
+    def diff(k,q,w,i):
+        return sum((-1)**(q-z)*comb(q,z)*law[k+w*z][i] for z in range(q+1))
+    assert sum(abs(diff(n-1,1,1,i)) for i in range(n//2+1)) == 2
+    checked = 0
+    for q in range(1,6):
+        for w in range(1,n//q+1):
+            shifts = Counter({0:1})
+            for _ in range(q):
+                step = Counter()
+                for u,c in shifts.items():
+                    for v0 in range(w):
+                        step[u+v0] += c
+                shifts = step
+            for k in range(n-q*w+1):
+                for i in range(n//2+1):
+                    assert diff(k,q,w,i)==sum(c*diff(k+u,q,1,i) for u,c in shifts.items())
+                    checked += 1
+    print(f"Coarse differences {checked}, last paired-label norm 2")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -145,3 +238,6 @@ if __name__ == "__main__":
     test_pool()
     test_projection()
     test_example()
+    test_thinning()
+    test_scores()
+    test_step()

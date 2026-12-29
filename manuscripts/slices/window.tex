@@ -1,0 +1,267 @@
+\section{From a local limit to sharp differences on a half-line}\label{sec:profile}
+
+We now locate the largest difference over all sample sizes from a
+specified point in a transition window up to the end of the sample.
+The only moment input will be at one size before the window. We
+first explain how to obtain this input from independent sampling.
+
+\subsection{A one-sided comparison of moments}
+
+Let $f$ be a nonnegative statistic on subsets of $V$ satisfying
+\begin{equation}\label{del}
+ \sum_{x\in S}f(S\setminus\{x\})\ge (|S|-1)f(S).
+\end{equation}
+For instance, each isolate survives every deletion except its own,
+even when counting only the isolates in a prescribed region.
+Write $A_j=\E f(S_j)^q$.
+
+\begin{proposition}\label{mixpower}
+For every integer $q\ge1$, every $1\le m\le N$ and every random
+size $K$ on $\{0,\ldots,N\}$, with $S_K$ uniform given its size,
+\[
+ \left(\frac{\E[K\mathbf1_{\{K\le m\}}]}{m}\right)^q A_m
+       \le \E f(S_K)^q .
+\]
+\end{proposition}
+\begin{proof}
+Thin $S_m$ to a uniform $j$-subset for $j\le m$ by successive
+uniform deletions. Iterating \eqref{del} shows that the conditional
+mean given $S_m$ is at least $(j/m)f(S_m)$. Jensen's inequality
+gives $A_j\ge(j/m)^q A_m$. Average over $K$, drop the terms above
+$m$ and apply Jensen a second time.
+\end{proof}
+
+In particular, if $K$ is binomial of mean $m-\delta$ with
+$\sqrt m=o(\delta)$ and $\delta=o(m)$, the coefficient tends to one
+for fixed $q$. Indeed $\Prb(K>m)=o(1)$ by Chebyshev and
+$\E K^2=O(m^2)$, so the discarded first moment is $o(m)$ by
+Cauchy--Schwarz. This requires no estimate of the upper tail of
+$f(S_K)$ beyond its $q$th moment.
+
+\subsection{The full right tail from a single moment}
+
+Return to the rooted events of \eqref{active}, with fixed bounds
+$r,s$, where $s\ge1$. Write $m=m_N$ for an integer and $h=h_N$ for a positive
+real scale satisfying
+\[
+ h\longrightarrow\infty,\qquad h=o(m),\qquad h=o(N-m),\qquad (h/m)(N/m)^{s-1}=o(1).
+\]
+The last condition is automatic for isolates. Use the same observation kernel for all sizes at each $N$.
+Suppose the reference law $\Pi_N(u)$ is obtained by taking independent
+Poisson counts with means $\lambda_i e^{-b_i u}$ for a fixed nonempty
+finite list of types with fixed $\lambda_i,b_i>0$, then applying
+a kernel independent of $u$ from whose output the counts can be
+recovered. For example one may add independent locations given each
+type. Write $\Delta_t g(u)=g(u+t)-g(u)$ for functions and use
+the same notation with integer steps for sequences.
+
+\begin{theorem}\label{global}
+Fix $q\ge1$. Suppose for $d=\lfloor m-h\rfloor$ that
+\begin{equation}\label{input}
+ \E J_d^{q+1}=O(1),\qquad
+ \|P_{m+\lfloor uh\rfloor}-\Pi_N(u)\|_1\longrightarrow0
+                    \quad\text{for every fixed }u\ge0 .
+\end{equation}
+Let $w=w_N\ge1$ be any integer step with $w/h\to t\in[0,\infty)$.
+Define the signed measures
+\[
+ D_{q,t}\Pi_N(u)=
+ \begin{cases}
+ \Pi_N^{(q)}(u), & t=0,\\
+ t^{-q}\Delta_t^q\Pi_N(u), & t>0.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{tailuniform}
+ \sup_{m\le k\le N-qw}
+ \left\|(h/w)^q\Delta_w^q P_k-
+     D_{q,t}\Pi_N((k-m)/h)\right\|_1\longrightarrow0 .
+\end{equation}
+The function $G_{q,t}(u)=\|D_{q,t}\Pi_N(u)\|_1$ is independent
+of $N$, positive and strictly decreasing on $[0,\infty)$.
+In particular,
+\begin{equation}\label{maxnorm}
+ \max_{m\le k\le N-qw}(h/w)^q\|\Delta_w^q P_k\|_1
+      \longrightarrow G_{q,t}(0).
+\end{equation}
+Any sequence attaining this limit satisfies $k=m+o(h)$, and
+conversely every such admissible sequence attains it.
+\end{theorem}
+
+\begin{proof}
+For $1\le j\le q+1$ and $k\ge m$, $k+j\le N$, put $a=k+j-d$.
+Choose the pool size $l=\min(2a,k+j)$. For large $N$, $a,d$
+both tend to infinity uniformly in $k$. In Theorem~\ref{pool}
+the probability $\rho$ is bounded below by a constant times
+$(d/(k+j))^s$, because $a/l\ge1/2$ and
+$(l-a)/l\ge d/(2(k+j))$. Using the lower moments from \eqref{input}, we obtain
+\begin{equation}\label{envelope}
+ \|\Delta^jP_k\|_1
+ \ll \left(\frac{(k+j)^s}{a d^s}\right)^j
+ \ll_s \left(\frac1a+\frac1d(N/d)^{s-1}\right)^j .
+\end{equation}
+The second inequality follows by expanding $k+j=d+a$ or bounding
+its $s$th power by $2^{s-1}(d^s+a^s)$. Consequently the estimate
+is $O(h^{-j})$ uniformly, and $h^j$ times the bound tends to
+zero whenever $(k-m)/h\to\infty$.
+
+For any positive integer $z$, repeated telescoping gives
+\begin{equation}\label{tel}
+ z^{-q}\Delta_z^qP_k=z^{-q}\sum_{0\le i_1,\ldots,i_q<z}
+                  \Delta^qP_{k+i_1+\cdots+i_q}.
+\end{equation}
+For a scalar test $f$ on the sample sizes, if $|\Delta^{q+1} f(k+i)|
+\le B$ for $0\le i<qz$ and $|f(k+iz)-g(k+iz)|\le e$ for $0\le i\le q$,
+then
+\begin{equation}\label{recover}
+ \big|z^q\Delta^q f(k)-\Delta_z^qg(k)\big|
+          \le z^q qz B+2^qe .
+\end{equation}
+Indeed every summand in \eqref{tel} differs from the first by at
+most $qzB$, and the absolute binomial coefficients sum to $2^q$.
+
+For $z=w$, \eqref{tel} and \eqref{envelope} give the tail estimate
+for the first term of \eqref{tailuniform}. The right member tends to
+zero there as well. Indeed the reference converges to the law at
+zero counts and each positive derivative tends to zero in norm.
+These statements follow by differentiating the Poisson probabilities,
+whose derivatives of each fixed order are bounded by a polynomial
+in the total count times a summable product of exponential series,
+uniformly on $u\ge0$.
+
+On each compact interval the second assumption in \eqref{input}
+holds uniformly by a finite mesh. The first difference estimate
+in \eqref{envelope} gives an $O(|u-u'|+1/h)$ modulus and the
+reference has a uniformly bounded first derivative. For $t>0$
+the result on compact intervals follows by taking the finite
+linear combination at the $q+1$ points. For $t=0$ use
+\eqref{tel} with $z=w$ and with $z=\lfloor\epsilon h\rfloor$,
+where $\epsilon>0$ is fixed. After multiplying by $h^q$, both
+averages differ from $h^q\Delta^qP_k$ by $O_q(z/h)$, using
+\eqref{envelope} at order $q+1$ along the intervening indices.
+All these indices exist on a compact interval since $h=o(N-m)$.
+For the second average the positive-step result gives
+$D_{q,\epsilon}\Pi_N$ up to $o_1(1)$. By averaging the
+$q$th derivative over a cube of side $\epsilon$, this differs
+from $\Pi_N^{(q)}$ by $O_1(\epsilon)$ uniformly. Send $\epsilon$
+to zero. The compact and escaping cases prove \eqref{tailuniform}.
+
+It remains to justify strictness. Work with the type counts, since
+adding the marks and then recovering the counts preserves the norm
+of every signed combination. The signed count measure has zero
+mass and is nonzero. Testing against the first type count gives
+$D_{q,t}(\lambda_1 e^{-b_1 u})\ne0$ by absolute summability.
+For $z>0$, independently retaining each point of type $i$ with
+probability $e^{-b_i z}$ translates every reference law from $u$
+to $u+z$. The same kernel transports the signed measure since it
+commutes with both operations defining $D_{q,t}$. Every finite
+configuration has positive probability of thinning to the empty
+one. Hence both nonzero parts of the Jordan decomposition put
+positive mass at the same output atom, giving strict contraction.
+Continuity and strict decrease now imply \eqref{maxnorm} and the
+assertion about maximisers.
+\end{proof}
+
+\paragraph{A terminal obstruction for larger roots.}
+The growth restriction for $s>1$ cannot simply be dropped.
+Let $L$ tend to infinity through even integers and partition $N=L^4$
+vertices into $L$ equal boxes. Use one label per empty box, with
+empty root and singleton witnesses for its members. Also partition
+the vertices into pairs and record every fully occupied pair by
+a two-element root with no witnesses. Observe the number of empty
+boxes and the number of occupied pairs. Set $m=\lfloor L\log L\rfloor$,
+$h=L$ and take $q=1$. At $k=m+\lfloor uh\rfloor$ for fixed real $u$,
+the $j$th factorial moment of the first count is
+\[
+ (L)_j\prod_{i=0}^{k-1}\left(1-\frac{j L^3}{N-i}\right)
+     \longrightarrow e^{-ju}\qquad(j\ \text{fixed}),
+\]
+by expanding logarithms. Thus the count converges in total variation
+to $\Pois(e^{-u})$ by the factorial moment criterion and tightness.
+The first two factorial moments of the second count are
+$(N/2)_j(k)_{2j}/(N)_{2j}=o(1)$ for $j=1,2$. The local reference
+can append a deterministic zero, and the earlier second moment
+is bounded by taking $u=-1$. Yet the second count equals $N/2$
+at size $N$ and $N/2-1$ at size $N-1$, so the last difference
+has norm two. Here even the local law and the moment input together
+miss a terminal change.
+
+\section{The square grid from extinction to full occupancy}\label{gridtail}
+
+Let $N=n^2$, $L=\log n$, $A=6/\pi^2$, $c_*=A^{-1/2}$ and take
+the larger solution of $W=\log(LW)$. Put
+\[
+ v_n(k)=A(k/n)^2L-L+W,\qquad h=n/L,\qquad
+ m=\min\{k\ge0:v_n(k)\ge v_0\}
+\]
+for a fixed real $v_0$ and sufficiently large $n$. We use the
+uniform sample of size $k$ from the square grid with all collinear
+triples as edges. Write $P_k$ for the labelled isolate law and
+$P_k^J$ for its image under counting. Let $K(c_*)$ be the mass
+of the limiting boundary intensity in \cite{grid} and set
+$\mu=K(c_*)e^{-v_0}$, $\beta=2/c_*$. Define
+\[
+ R_0(j,x)=1,\qquad
+ R_{i+1}(j,x)=(x-j)R_i(j,x)-x\,\partial_x R_i(j,x).
+\]
+
+\begin{corollary}\label{sharpgrid}
+For every fixed $q\ge1$, uniformly for $m\le k\le n^2-q$,
+with $x=\mu\exp(-\beta(k-m)/h)$ and $Z_x\sim\Pois(x)$,
+\begin{equation}\label{sharp}
+ h^q\|\Delta^qP_k\|_1
+   =\beta^q\E|R_q(Z_x,x)|+o(1)
+   =h^q\|\Delta^qP_k^J\|_1+o(1).
+\end{equation}
+For either law the maximum of the scaled norm tends to
+$\beta^q\E|R_q(Z_\mu,\mu)|$, and asymptotic maximisers are precisely
+the indices $m+o(h)$ in the range. For $q=1$ this gives
+\[
+ \max_{m\le k<n^2}\tv(P_{k+1},P_k)
+    =\frac{\log n}{n}\left(
+       \beta\mu\Prb\{Z_\mu=\lfloor\mu\rfloor\}+o(1)\right).
+\]
+\end{corollary}
+\begin{proof}
+We have $m/n\to c_*$ and $v_n(m)=v_0+o(1)$ by rounding.
+For fixed $u$ the coordinate at $m+\lfloor uh\rfloor$ therefore
+tends to $v_0+\beta u$. Spread each isolate uniformly in its own
+cell using the same cells for every sample size as in \cite{grid}.
+The site can be recovered from its cell, so every signed norm is
+preserved. The local Poisson approximation of \cite[Sections 1 and 4]{grid}
+gives \eqref{input} with a single type of mean $\mu e^{-\beta u}$
+and locations drawn from the normalised boundary intensity,
+independently given the count. The factorial moment estimates of
+its Section 4 at $u=-1$ give the moment input by the expansion of
+ordinary powers in falling factorials. Alternatively,
+Proposition~\ref{mixpower} transfers the independent moments at
+a mean smaller by $n^{7/8}$, which changes the coordinate by $o(1)$.
+These inputs precede the difference argument of \cite[Section 9]{grid}.
+
+Use Theorem~\ref{global} with $w=1$. Differentiating the Poisson
+probabilities $q$ times in $u$ multiplies them by
+$\beta^q R_q(j,x)$. Since the multiplier depends only on the count,
+projection onto the count preserves the leading norm. Finally
+$\E|Z_x-x|=2x\Prb\{Z_x=\lfloor x\rfloor\}$ by the Poisson recurrence.
+\end{proof}
+
+\paragraph{What the grid formalisation uses.}
+The formal proof of the uniform upper bound in \eqref{sharp}
+uses the independent factorial moments and the transfer of
+Proposition~\ref{mixpower} for binomial sizes. With
+$\ell=\log L$ the existing formal grid estimates use
+$\widetilde v_n(k)=v_n(k)-W+\ell+\log\ell$.
+For large $n$, $W=\ell+\log W\le 2\ell$, so
+$\widetilde v_n(k)\ge v_n(k)-1$.
+Choose an earlier size $d$ by rounding down the solution at
+$\widetilde v=v_0-2-2Ac_*$. Moving forward by $n/L$ changes
+this coordinate by $2Ac_*+o(1)$, so $k-d\ge n/L$ throughout
+the desired range. Since $d\sim c_* n$,
+\[
+ \frac{k+q}{d(k+q-d)}=\frac1d+\frac1{k+q-d}\le 2L/n
+\]
+eventually. This explains why the finite bound in Theorem~\ref{main}
+extends to the final admissible index. In the bounded window
+Theorem~\ref{invert} also gives an expansion in derivatives of
+the actual independent law with remainder $O_1((L/\sqrt n)^q)$
+for any fixed $q$, using $\lfloor h\rfloor$ as the integer scale.

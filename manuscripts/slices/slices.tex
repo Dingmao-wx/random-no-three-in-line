@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[margin=30mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
 \usepackage{microtype,xcolor,fancyhdr,booktabs}
@@ -34,13 +34,18 @@ on uniform slices\par}
 In a hypergraph of bounded rank, the $q$th moment of the number
 of isolated vertices at one sample size controls the $q$th difference
 of the distribution of their entire labelled set at every larger
-sample size. The bound decays as the inverse $q$th power of the gap.
+sample size. At comparable sizes the bound decays as the inverse $q$th power of the gap.
 It requires no regularity or codegree condition. A random pool of
 possible deletions and a bounded search tree give the estimate also
 for families of rooted events. We use it to invert binomial sampling
 to any fixed order in total variation. A local Poisson limit without
 a rate determines the first signed correction. A connected triple system shows that observing only the number of isolates
 can lose a positive fraction of the leading distance.
+For exponential Poisson profiles a single earlier moment and a
+qualitative local limit locate the largest differences on the
+entire right tail. For collinear triples in the square grid we
+obtain sharp constants for every fixed order from extinction to
+full occupancy.
 \end{abstract}
 
 \section{A bound from one smaller sample}
@@ -66,7 +71,7 @@ the prefactor is $a^{-q}$ up to constants.
 \end{theorem}
 
 For example, if the third moment stays bounded one window width
-$h$ earlier, the third difference is $O(h^{-3})$. The size of
+$h=o(k)$ earlier, the third difference is $O(h^{-3})$. The size of
 the ambient vertex set does not enter. The case $q=1$ controls the
 variation of the law, including changes that preserve its count.
 The exponent is sharp. Take singleton edges at all but $q$
@@ -525,43 +530,25 @@ unconditional mass $4e^{-2}/6$ and is smaller than the absolute
 negative contribution. This yields both assertions.
 \end{proof}
 
-\section{Return to the square grid}
-
-Let $N=n^2$, $m$ be in the bounded extinction window of
-\cite[Section 9]{grid}, and $h=\lfloor n/\log n\rfloor$.
-In the notation of that paper the window coordinate is
-\[
- v=(6/\pi^2)(m/n)^2\log n-\log n+W,\qquad
- W=\log(W\log n)
-\]
-with the larger solution for $W$. Moving the sample size by $O(h)$
-changes $v$ by $O(1)$. The summed factorial estimates in
-\cite[Section 4]{grid} at each fixed order therefore give
-$\E J_{m-2h}^q=O_q(1)$ for every fixed $q$. Applying
-Theorem~\ref{pool} with $s=1,r=2$ proves
-$\|\Delta^qP_m\|_1=O_q((\log n/n)^q)$ directly.
-This replaces the geometric witness enumeration in
-\cite[Lemma 9.2]{grid}. The geometry is still needed for the moments
-and the spatial limit.
-
-Theorem~\ref{invert} also gives an expansion to any fixed order in
-derivatives of the \emph{actual} independent-sampling law on this
-grid, with remainder $O_1((\log n/\sqrt n)^q)$. Identifying all
-these derivatives with derivatives of a Poisson reference at that
-precision would require extra estimates. In particular the smaller
-conditional location scales in \cite[Section 9]{grid} do not follow
-from qualitative convergence alone.
+\input{window}
 
 \paragraph{Verification and scope.}
 The accompanying exact checks cover finite changes, projection
-identities and the two-type score. The Lean proofs in \texttt{SliceTheorems.lean}
+identities, finite thinning and the Poisson scores. The Lean proofs in \texttt{SliceTheorems.lean}
 verify Theorems~\ref{main} and~\ref{pool} for the full labelled law,
 including the explicit constant, uniform averaging and passage to
-the absolute mass norm. The projection remainder, limiting statements
-and construction in Section~5 remain paper proofs for review.
+the absolute mass norm. The Lean theorem
+\texttt{SliceLaw.grid\_tail} gives the uniform
+$O_q((L/n)^q)$ bound for fixed $v_0$. The finite test-function
+estimate \eqref{recover} is verified by \texttt{SliceLaw.recover\_order}.
+The projection remainder,
+the construction in Section~5 and the sharp asymptotics in
+Theorem~\ref{global} and Corollary~\ref{sharpgrid} remain paper
+proofs for review.
 This draft was developed with generative AI assistance and has not
 been independently refereed.
 
+\small
 \begin{thebibliography}{9}
 \bibitem{FPT} M. Cygan et al.,
 \emph{Parameterized Algorithms}, Springer, 2015, Chapter 3.
