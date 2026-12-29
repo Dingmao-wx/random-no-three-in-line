@@ -855,3 +855,6 @@ name = "EdgeResponse"
 
 [[lean_lib]]
 name = "Prediction"
+
+[[lean_lib]]
+name = "MotifRates"

@@ -1,0 +1,46 @@
+Conditioning.MotifRates.tangent {x v : ℝ} (hx : 0 ≤ x) (hv : 0 < v) : x * (1 + Real.log v) - v ≤ x * Real.log x
+Conditioning.MotifRates.remainder_sq.{u_1} {V : Type u_1} [Fintype V] {x : V → ℝ} (hx : ∀ (i : V), 0 ≤ x i) (j : V)
+  (hj : ∀ (i : V), x i ≤ x j) : (Conditioning.MotifRates.mass x - x j) ^ 2 ≤ Conditioning.MotifRates.pairs x
+Conditioning.MotifRates.row_energy.{u_1} {V : Type u_1} [Fintype V] {x : V → ℝ} (hx : ∀ (i : V), 0 ≤ x i) {d a : ℝ}
+  (hd : 0 < d) (ha : 0 < a) (hc : ↑(Conditioning.MotifRates.positive x).card ≤ a) (j : V) :
+  Conditioning.MotifRates.mass x * (1 + Real.log (d / 2)) - (Conditioning.MotifRates.mass x - x j) * Real.log a - d ≤
+    Conditioning.MotifRates.energy x
+Conditioning.MotifRates.weighted_square.{u_2} {Ω : Type u_2} [Fintype Ω] {w : Ω → ℝ} (hw : ∀ (u : Ω), 0 ≤ w u)
+  (ht : ∑ u, w u = 1) (y : Ω → ℝ) : (∑ u, w u * y u) ^ 2 ≤ ∑ u, w u * y u ^ 2
+Conditioning.MotifRates.mean_mass.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} (hm : ∀ (i : V), ∑ u, w u * X u i = 1) :
+  ∑ u, w u * Conditioning.MotifRates.mass (X u) = ↑(Fintype.card V)
+Conditioning.MotifRates.mean_pairs.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} [DecidableEq V] :
+  ∑ u, w u * Conditioning.MotifRates.pairs (X u) = ∑ i, ∑ j, if i = j then 0 else ∑ u, w u * (X u i * X u j)
+Conditioning.MotifRates.pair_budget.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} [DecidableEq V] (B : V → V → ℝ) (hb : ∀ (i j : V), i ≠ j → ∑ u, w u * (X u i * X u j) ≤ B i j) :
+  ∑ u, w u * Conditioning.MotifRates.pairs (X u) ≤ ∑ i, ∑ j, if i = j then 0 else B i j
+Conditioning.MotifRates.largest_remainder.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} (hw : ∀ (u : Ω), 0 ≤ w u) (ht : ∑ u, w u = 1) (hx : ∀ (u : Ω) (i : V), 0 ≤ X u i) (j : Ω → V)
+  (hj : ∀ (u : Ω) (i : V), X u i ≤ X u (j u)) {D : ℝ} (hd : ∑ u, w u * Conditioning.MotifRates.pairs (X u) ≤ D) :
+  ∑ u, w u * (Conditioning.MotifRates.mass (X u) - X u (j u)) ≤ √D
+Conditioning.MotifRates.finite_bound.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} [Nonempty V] (hw : ∀ (u : Ω), 0 ≤ w u) (ht : ∑ u, w u = 1) (hx : ∀ (u : Ω) (i : V), 0 ≤ X u i)
+  (hm : ∀ (i : V), ∑ u, w u * X u i = 1) {a D : ℝ} (ha : 1 ≤ a)
+  (hc : ∀ (u : Ω), ↑(Conditioning.MotifRates.positive (X u)).card ≤ a)
+  (hb : ∑ u, w u * Conditioning.MotifRates.pairs (X u) ≤ D) :
+  Real.log (↑(Fintype.card V) / 2) - √D / ↑(Fintype.card V) * Real.log a ≤
+    (∑ u, w u * Conditioning.MotifRates.energy (X u)) / ↑(Fintype.card V)
+Conditioning.MotifRates.independent_subset.{u_1} {V : Type u_1} {H : Finset (Finset V)} {s t : Finset V}
+  (ht : Conditioning.MotifRates.independent H t) (h : s ⊆ t) : Conditioning.MotifRates.independent H s
+Conditioning.MotifRates.count_pairs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (H : Finset (Finset V)) :
+  ↑(Conditioning.MotifRates.orderedPairs H) = ∑ i, ∑ j, if i = j then 0 else Conditioning.MotifRates.cap H i j
+Conditioning.MotifRates.cap_bound.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} [DecidableEq V] {H : Finset (Finset V)} (hx : ∀ (u : Ω) (i : V), 0 ≤ X u i)
+  (hi : ∀ (u : Ω), Conditioning.MotifRates.independent H (Conditioning.MotifRates.positive (X u)))
+  (hb : ∀ (i j : V), i ≠ j → ∑ u, w u * (X u i * X u j) ≤ 1) :
+  ∑ u, w u * Conditioning.MotifRates.pairs (X u) ≤ ↑(Conditioning.MotifRates.orderedPairs H)
+Conditioning.MotifRates.hypergraph.{u_1, u_2} {V : Type u_1} {Ω : Type u_2} [Fintype V] [Fintype Ω] {w : Ω → ℝ}
+  {X : Ω → V → ℝ} [DecidableEq V] [Nonempty V] {H : Finset (Finset V)} (hw : ∀ (u : Ω), 0 ≤ w u) (ht : ∑ u, w u = 1)
+  (hx : ∀ (u : Ω) (i : V), 0 ≤ X u i) (hm : ∀ (i : V), ∑ u, w u * X u i = 1)
+  (hi : ∀ (u : Ω), Conditioning.MotifRates.independent H (Conditioning.MotifRates.positive (X u)))
+  (hb : ∀ (i j : V), i ≠ j → ∑ u, w u * (X u i * X u j) ≤ 1) {a : ℝ} (ha : 1 ≤ a)
+  (hc : ∀ (s : Finset V), Conditioning.MotifRates.independent H s → ↑s.card ≤ a) :
+  Real.log (↑(Fintype.card V) / 2) - √↑(Conditioning.MotifRates.orderedPairs H) / ↑(Fintype.card V) * Real.log a ≤
+    (∑ u, w u * Conditioning.MotifRates.energy (X u)) / ↑(Fintype.card V)
