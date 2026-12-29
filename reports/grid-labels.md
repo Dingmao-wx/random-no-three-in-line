@@ -14,7 +14,7 @@ In the first pair window of [Theorem 1.1](../manuscripts/grid-labels/grid-labels
 | $0<R<1/2$ | Bounded away from zero with high probability, asymptotically at most $1-e^{-\theta(1-2R)^2}$ |
 | $R\ge 1/2$ | Zero in probability and in mean |
 
-These are asymptotic statements about the conditional law, not exact recovery of a realised set. The exact curve inside the middle interval is open.
+These are asymptotic statements about the conditional law, not exact recovery of a realised set. The [subsequent curve draft](grid-curve.md) addresses the intermediate interval.
 
 ### Independent review
 

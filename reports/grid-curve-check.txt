@@ -1,0 +1,19 @@
+Primitive-row Fourier coefficients 7608
+Folded kernel pairs 2459 weighted laws 9837
+Discrete primal-dual checks 15552 equalities 6
+Numerical illustration only, b=1. No rigorous error enclosure.
+cutoff 64 cells 128 min f 0.882003 second moment 1.001588
+cutoff 128 cells 256 min f 0.878116 second moment 1.001581
+cutoff 256 cells 512 min f 0.875884 second moment 1.001577
+R   scalar lower   scalar upper   uniform upper (TV units)
+0.00  0.0844394      0.0845388      0.0845388
+0.05  0.0632235      0.0633059      0.0690458
+0.10  0.0471859      0.0472522      0.0549614
+0.15  0.0345660      0.0346174      0.0423572
+0.20  0.0247002      0.0247383      0.0312976
+0.25  0.0170815      0.0171082      0.0218398
+0.30  0.0109660      0.0109832      0.0140330
+0.35  0.0061833      0.0061930      0.0079179
+0.40  0.0027528      0.0027572      0.0035269
+0.45  0.0006889      0.0006900      0.0008829
+0.50  0.0000000      0.0000000      0.0000000

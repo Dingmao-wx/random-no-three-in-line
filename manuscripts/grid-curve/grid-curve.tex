@@ -1,0 +1,1150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{The error curve for a partially observed grid}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{A_0}
+\newcommand{\dmu}{\,d\mu}
+\newcommand{\dist}{\operatorname{dist}}
+\hypersetup{pdftitle={The error curve for simulating a partially observed random grid}}
+\begin{document}
+\paperheading{The error curve for simulating a\\partially observed random grid}
+\begin{abstract}
+Reveal the sampled sites belonging to sampled collinear triples
+in a square grid. We study the conditional distribution of the
+other sampled sites. In the first pair window we derive a convex
+variational formula for the error of simulation by a mixture of
+products at every limiting logarithmic label rate. It gives the
+same answer at fixed total size. Selective allocation strictly
+improves the homogeneous construction throughout the intermediate
+interval. The proof compares long and short lines on common
+partitions by boundary position and residue. A one-sided
+sampling lemma permits the partitions of a realised sample to
+be chosen after observation.
+\end{abstract}
+
+\section{An allocation problem on the boundary}
+Let $S$ be sampled from $\{0,\ldots,n-1\}^2$ at independent
+probability $p_0=c/n$, or uniformly at size $\lfloor cn\rfloor$.
+Observe $C$, the union of the collinear triples in $S$. Write
+$I=S\setminus C$. Let $\mu$ be the independent expectation
+of $|I|$. Throughout, with natural logarithms, suppose
+\begin{equation}\label{window}
+ c\to c_0=\pi/\sqrt{12},\quad F=\log n\log\log n,\quad
+ \mu^2 F/n\to b\in(0,\infty),\quad \log K/(\mu\log n)\to R.
+\end{equation}
+Given $C$ a predictor chooses one of at most $K$ labels with
+arbitrary weights. Given that label it samples independently on
+$V(C)$, the sites outside $C$ on no line through two points
+of $C$. At fixed size each component is separately conditioned
+on size $|S|-|C|$ whenever defined. All parameters can depend
+on $C$. Let $E_K(C)$ be the infimum total variation distance
+to the conditional law of $I$.
+
+In four charts indexed by the nearest side use normal distance
+in units $W=n/F$ and tangential position in units $n$, denoted
+by $(t,y)$. Break ties deterministically. On each copy of
+$(0,\infty)\times(0,1)$ use density
+\[
+ h(t,y)=\tfrac18 e^{-t/2} f(y),\qquad
+ f(y)=H_{c_0}(y)/\int_0^1 H_{c_0}(z)\,dz
+\]
+from the boundary profile of \cite[Section 2]{Boundary}.
+Each chart has mass $1/4$. There are two marks $j=0,1$
+according as the axis line parallel to this side through
+the site contains zero or one point of $C$. Put
+\[
+ \pi_1=\frac{c_0}{1+c_0},\quad \pi_0=1-\pi_1,\quad
+ d_1=c_0 e^{-c_0},\quad \A=6/\pi^2 .
+\]
+For each chart choose two measurable densities
+$0\le u_j(t,y)\le\pi_j h(t,y)$. Define
+\begin{align}
+ m(u)&=\sum_{\rm charts}\int (u_0+u_1)\,dt\,dy,\nonumber\\
+ Q(u)&=\frac b2\sum_{\rm charts}\left[
+ \frac1{d_1}\int_0^\infty\left(\int_0^1 u_1(t,y)\,dy\right)^2dt
+ +c_0\A\int_0^1\left(\int_0^\infty(u_0+u_1)(t,y)\,dt\right)^2dy
+ \right],\label{functional}\\
+ q(m)&=\min\{Q(u):m(u)=m,\ 0\le u_j\le\pi_j h\}.\nonumber
+\end{align}
+The densities describe the part left with the original
+independent sampling rule in the construction. The first
+term charges only sites on active axis lines. Oblique lines
+charge both marks.
+
+\begin{theorem}\label{main}
+For $R\in[0,\infty]$ and $m=(1-2R)_+$, in both models
+\[
+             E_K(C)\longrightarrow 1-e^{-q(m)}
+\]
+in probability and in mean. With $\theta=q(1)$,
+\[
+ \theta=b\left[\frac{c_0 e^{c_0}}{32(1+c_0)^2}
+       +\frac{c_0\A}{8}\int_0^1 f^2\right],
+ \qquad 0<q(m)<m^2\theta\quad(0<m<1).
+\]
+\end{theorem}
+
+The minimum exists by weak compactness of the fractions
+$u_j/(\pi_j h)$ in the unit interval of $L^\infty(h\,dt\,dy)$
+with its weak star topology. The bounds on $h$ in \cite{Boundary}
+give integrable squared marginals. Lower semicontinuity follows
+by testing the squared norms against compactly supported step
+functions. Equivalently use increasing finite interval partitions
+and truncation. The function $q$ is increasing weakly by scaling,
+convex by mixing and continuous on the closed interval by lower
+semicontinuity and convexity. It is at least $bc_0\A m^2/8$
+by Cauchy--Schwarz. The full density gives the stated $\theta$.
+For a strict improvement on $m^2\theta$, keep total density
+$mh$ and take
+\[
+          u_0=\min(m,\pi_0)h,\qquad u_1=(m-\pi_0)_+h .
+\]
+The oblique cost stays fixed and the active cost strictly
+decreases for $0<m<1$. This also gives an explicit upper bound
+without solving the minimisation. We return to its computation
+in Section~\ref{dual}, including a closed segment of the curve.
+
+\paragraph{Relation to the previous drafts.}
+The earlier grid label paper \cite{Labels} proves the endpoint
+results and the homogeneous upper bound, sharp on a different
+family of graphs. We use its graph reductions and the grid
+estimates of \cite{Pred,Boundary}. The new issue is that
+components can concentrate at different powers of $n$ on
+different sites. The long lines detect pairs of light sites
+up to a common cap. On short lines a spectral argument works
+when the \emph{sum} of two concentration exponents is small.
+Their simultaneous use requires the same local averages,
+including congruence effects. Sections~\ref{sample}--\ref{match}
+derive this comparison. All references to the project drafts
+are to the revisions listed at the end.
+
+\section{Inputs, marks and the upper bound}\label{inputs}
+Join two available vertices when their line contains a point
+of $C$. Call the graph $G_C$. Write $N=|V(C)|$, $p=p_0$
+or $(|S|-|C|)/N$ respectively, and $s=pN$. We recall the
+following inputs from \cite[Section 4]{Pred} and
+\cite[Sections 2--4]{Labels}.
+\begin{enumerate}
+\item The target is the base product on $V(C)$, or the uniform
+size-$s$ law, conditioned to avoid the edges and all residual
+triples. We have $s/\mu,p/p_0\to1$ in probability,
+$p^2|G_C|\to\theta$, $sp^3\sum_i d(i)^2=O_{\Pr}(1)$ and
+the total $p^3$-weight of remaining triples tends to zero.
+Avoidance has limiting probability $e^{-\theta}$. For an
+arbitrary subgraph the probability is $\exp(-p^2|G'|)+o(1)$
+uniformly, by the same Janson and permutation estimates.
+\item Given a set $U$ of available vertices with $|U|/N\to a$
+and $a<2R$, the random permissions construction of
+\cite[Theorem 2.2]{Labels} permits conditioning on all edges
+meeting $U$ up to $o(1)$ in total variation. Indeed its proof
+after choosing $U$ uses only its size and the weight of the
+edges met. The high-degree pruning loses $o(1)$ in weight
+uniformly. Thus if $G_C[V(C)\setminus U]$ has scaled weight
+$z+o(1)$ the error is at most $1-e^{-z}+o(1)$.
+\item In the converse, write $q_i$ for the unconditioned
+component probabilities, calibrated to mean $s$ on the slice.
+At $R<1/2$, after negligible overlap is discarded, we may impose
+\begin{equation}\label{entropy}
+ \sum_i q_i\sim s,\qquad
+ \sum_i q_i\log(q_i/p)\le(R+o(1))s\log n,\qquad
+ \sum_i q_i(1-q_i)\gg s .
+\end{equation}
+These are Lemma 3.1 of \cite{Labels}. A common event typical
+under the target can be imposed when bounding overlap. A retained
+component giving that event probability bounded below admits
+a realisation in it satisfying any further tests of component
+probability $1-o(1)$. To bound its success probability above
+we may use the product with probabilities $(1-s^{-1/4})q_i$
+at an additive $o(1)$ cost on the slice. This follows from the
+monotone coupling by size there. The same coupling sandwiches
+the slice between products changing the odds by factors
+$1\pm s^{-1/4}$ with probability $1-o(1)$.
+\end{enumerate}
+
+\paragraph{Geometric inputs.}
+Write $w_x$ for the probability that $x$, if inserted, would
+be isolated in independent sampling of the other sites.
+Set $\nu_x=p_0w_x/\mu$. We use $\max\nu_x=O(F/n^2)$,
+$w_x=n^{-O(1)}$, $\max w_x\le n^{-1/2+o(1)}$ and local uniform
+convergence $n^2\nu_x/F\to h(t,y)$ from \cite{Boundary}.
+Let $\D$ be the four disjoint rectangles
+$[\kappa,T]\times[\kappa,1-\kappa]$ in chart coordinates.
+Mass outside them tends to zero as they are exhausted after
+$n\to\infty$. For $m_{xy}$ the number of grid points on the
+line minus one, put $r_{xy}=p_0m_{xy}$ and
+$\Phi(r)=r e^r/(1+r)^2$. We use the weighted field calculation
+in \cite{Boundary,Pred}. On a compact chart, scaled unordered
+pair weights
+$\mu^2\nu_x\nu_y\Phi(r_{xy})$ on axis lines parallel to the
+side give the first term of \eqref{functional} at full density,
+and oblique pairs give the second. Multiplying each endpoint
+by a bounded nonnegative step function of chart coordinates
+multiplies the corresponding density by that function. To see
+the weighted version, restrict the proof of the field formula
+to the indicated rectangles and insert the factor in both
+Riemann sums. In the logarithmic range the normal coordinate
+is integrated and the tangential displacement is $o(n)$, so
+this gives precisely the two marginals. Step boundaries can
+also be approximated by continuous cutoffs by the weighted
+second moment bound in \cite[Section 4]{Pred}. In particular
+the sum with $r_{xy}$ in place of $\Phi$ is bounded.
+
+\begin{lemma}[Marked site and edge laws]\label{marks}
+In probability the uniform measure on $V(C)$ in the charts
+with its marks tends to $\pi_j h\,dt\,dy$. The same holds
+for the empirical measure of the isolates divided by $s$.
+If $l_j$ are step functions in $[0,1]$ on compact chart
+rectangles, zero elsewhere, then
+\begin{equation}\label{weight}
+ p^2\sum_{xy\in G_C}l(x)l(y)\longrightarrow Q((\pi_j h l_j)_j)
+\end{equation}
+in probability, with each edge counted once.
+\end{lemma}
+\begin{proof}
+We give the local details because the axis mark is biased by
+availability. We may calculate on $V(S)$ with pivots in $S$,
+using the notation $V(S)$ for vacant sites with legal pencils.
+Section 4 of \cite{Labels} gives $o_{\Pr}(N)$ deleted vertices
+and extra edges of scaled expected weight $n^{-1/2+o(1)}$
+(using $p_0$). Changing marks back from $S$ to $C$ affects
+only axes through isolates. There are $O_{\Pr}(\mu)$ such
+axes, each having at most $n^{1/2+o(1)}$ available vertices
+on $V(S)$ by the moment estimate (6.2) there. This also
+costs $o_{\Pr}(N)$ sites, hence negligible edge weight by
+the degree bound.
+
+On a designated axis through a vacant centre the pencil
+permits zero or one hit. Their probabilities divided by the
+success probability tend to $\pi_0,\pi_1$. For an upper
+bound for several prescribed marks, impose their axis tests
+once each, omit their sites from transverse tests and use the
+pencil comparison in \cite[Lemma 4.3]{Pred}. More explicitly,
+for one or two centres in a common chart, clear the designated
+axes except for any chosen singleton and clear a joining line
+when prescribed. Deleting each cleared line from transverse
+tests changes the log product by $n^{-1+o(1)}$ by the transverse
+line estimate there. Dropping tests involving a prescribed
+occupied site only increases the bound. On distinct axes a
+joining line meets them only at the centres. The probabilities
+on the designated lines therefore multiply up to $1+o(1)$
+for this upper bound. On the slice first prescribe the bounded
+number of occupied sites and sandwich the remaining decreasing
+tests by independent models at relative changes $O(n^{-1/4})$,
+as in the same lemma. With two vacant centres but no joining
+pivot prescribed the common block contributes a relative
+$1+O(r_{xy})$ at most, negligible after averaging. Pairs on
+the same axis are negligible for site second moments since
+the maximum axis $\nu$-mass is $O(F/n)$.
+The one-site law and these upper second moments give the
+claim for available sites. The conditional base concentrates
+on each marked cell, also after avoidance of probability
+bounded below, proving the claim for isolates.
+
+For an edge within a chart on distinct axes the same upper
+bound in the single-edge calculation of \cite{Pred} gives
+\[
+ w_xw_y\,\pi_i\pi_j\big(\Phi(r_{xy})+O(p_0)\big)(1+o(1))
+\]
+for marks $i,j$. The joining pivot is prescribed once. On
+the same axis the mark must be one at both ends and there
+is no $\pi_i\pi_j$ factor. This gives exactly the two terms
+claimed since $\pi_1^2/d_1=\Phi(c_0)$. The $O(p_0)$ error
+costs $O(p_0\mu^2)=o(1)$. For concentration of each of the
+finitely many edge categories use the disjoint-edge second
+moment proof in \cite[Section 4]{Pred}. We spell out the extra
+discard. In that proof the majorant for scaled pairs is
+$B_{xy}=\mu^2\nu_x\nu_y r_{xy}$ with bounded total mass and
+each endpoint marginal at most $n^{-2+o(1)}$. Thus any coincidence
+of designated axes across the two pairs in one chart is negligible.
+Use categories within one chart at a time. Shared pivots,
+overlapping pairs, three collinear endpoints and cross factors
+$r_{xz}$ are negligible by that proof, without using marks.
+Among the remaining prescribed lines two transverse lines
+intersect at most once. A shared singleton between two such
+lines can be discarded at negligible total cost as follows.
+For two joining lines this is the shared pivot estimate of
+\cite{Pred}. An extra designated axis with singleton demand
+has order $n$ choices, but when it is hit by a joining pivot
+its cost may instead be bounded by a constant. The fraction
+of joining-pivot choices hitting any other fixed axis is
+$O(1/(m_{xy}-1))$ on nonparallel lines with $m_{xy}\ge2$.
+After summation against $B_{xy}$ this costs $O(p_0\mu^2)=o(1)$.
+Designated axes are parallel. With separate singletons the
+same clearance argument gives the product upper bound for
+the second moment. Finally the upper first moments are sharp
+by summing categories, using the unmarked limits and exhausting
+the charts. More formally the unmarked total converges in
+probability to $\theta$, and the upper bounds for the omitted
+categories tend to zero by the field estimate. Thus no fixed
+category can have a first moment deficit. One may use the
+$S$-graph throughout since its scaled total also converges
+to $\theta$ in probability. This proves \eqref{weight}.
+\end{proof}
+
+Approximate a minimiser of mass $m<1$ by step fractions on the
+charts at slightly larger mass below one, with compact support.
+This is possible by truncation, mixing first with the full
+profile, and approximation in the weighted integral, using
+the bounded marginals for continuity of $Q$. Retain each site
+outside $U$ with probability $l_j$ independently according to
+its mark. The variance of the scaled induced edge count is
+$O(p^4\sum d(i)^2)=o_{\Pr}(1)$ on typical graphs, so suitable
+sets exist by Lemma~\ref{marks}. Apply the second graph input
+and pass to the infimum. This proves the upper bound, including
+$m=0$ by approximation. At $m=1$ use the base.
+
+\section{Sampling a one-sided cut bound}\label{sample}
+The proof will compare a sparse arithmetic kernel with a smoother
+kernel on \emph{every} colouring of the realised isolates. In
+contrast to two-sided sampling estimates for unbounded kernels
+such as \cite{FK}, we need an exponential probability for a
+one-sided inequality with a growing negative bound. We include
+the details.
+
+For a deterministic kernel $D$ on grid sites let
+$\mathcal C(D)=\max_{U,V}\sum_{x\in U,y\in V}\nu_x\nu_y D(x,y)$.
+Here and below a polylogarithmic bound means a fixed power of
+$\log n$ up to a constant.
+\begin{lemma}\label{cuts}
+Fix $\delta>0$. Suppose $D\le P$, $|D|\le B=n^{1/2-\delta}$
+and both absolute row and column integrals under $\nu$ are at
+most $P$, where $1\le P$ is polylogarithmic. Then, with
+probability tending to one, simultaneously for all $U,V\subset I$,
+\begin{equation}\label{samplecut}
+     |I|^{-2}\sum_{x\in U,y\in V,\ x\ne y}D(x,y)
+                   \le\mathcal C(D)+o(1).
+\end{equation}
+The assertion also holds for a fixed finite list of kernels.
+\end{lemma}
+\begin{proof}
+We may decrease $\delta$ below $1/4$. Let
+$k=\lfloor n^{1/2-\delta/2}\rfloor$. First take two independent
+lists $X_i,Y_j$ of $k$ independent sites of law $\nu$.
+For fixed $\eta>0$, except with probability
+$\exp(-k/(\log n)^{O(1)})$, all rectangular subsums of
+$D(X_i,Y_j)/k^2$ are at most $\mathcal C(D)+\eta$.
+
+Indeed, given a column subset, the best row indicator takes
+the positive part of the row mean (unselected columns count
+as zero). Approximate its sign by sampling
+$r=\lceil n^{1/2-3\delta/4}\rceil$ columns with replacement
+including the selection bits. If a row mean is $u$, the variance
+of this estimate is at most $B(2P+|u|)/r$, since the positive
+part is bounded by $P$. The expected loss from the wrong sign
+is at most
+$\min(|u|,B(2P+|u|)/(r|u|))=o(1)$ uniformly, interpreting
+zero separately. Thus some row selector is a deterministic
+function $a$ of the site from a class of at most $(2n^2)^r$
+functions, independently of the actual lists, losing $o(1)$
+in the normalised sum. For fixed such $a$, define
+\[
+       H_X(y)=\Big(k^{-1}\sum_i a(X_i)D(X_i,y)\Big)_+ .
+\]
+It lies in $[0,P]$. Conditional on $X$ its average over the
+second list concentrates about $\int H_X\,d\nu$ by Hoeffding.
+The latter changes by at most $2P/k$ on replacing one $X_i$,
+and its expectation is at most
+$\mathcal C(D)+\sqrt{BP/k}$ by the column second moment and
+the Lipschitz property of the positive part. The bounded
+differences inequality and a union bound over selectors give
+the stated probability.
+
+To transfer this estimate we use two facts. First, with
+probability tending to one,
+\begin{equation}\label{typical}
+ |I|\sim\mu,\qquad \sum_{\{x,y\}\subset I}r_{xy}\le\log n .
+\end{equation}
+The second assertion follows by the two-centre upper bound
+$O(p_0^2w_xw_y)$ for joint isolation and the bounded weighted
+line sum. Second, for any $2k$ distinct sites $Z$ satisfying
+the same pair bound,
+\begin{equation}\label{factorial}
+ \Pr(Z\subset I)\le\prod_{x\in Z}p_0w_x\,
+       \exp\{O(\log n)+k^2 n^{-1+o(1)}\}.
+\end{equation}
+It suffices to prove this in the independent model since
+conditioning on total size costs $O(\sqrt n)$. Prescribe all
+sites in $Z$. For each centre drop every block through another
+centre. The cost in the product of single-centre pencil
+probabilities is $\exp(O(\sum_{\{x,y\}\subset Z}r_{xy}))$
+because a block of size $j$ has success probability at least
+$(1-p_0)^j$. The remaining blocks meet pairwise in at most
+one site and contain no prescribed sites. Impose them successively.
+Given the exterior of the next block and earlier successes,
+the free sites are independent and the remaining sites are
+forced vacant by occupied exterior partners. For a block of
+length $j$ the relative gain from $a$ deletions is
+$O(a j p_0^2)$ above one, by a union bound on lost pairs
+and the uniform positive success probability. Given earlier
+successes, each exterior site has occupation probability at
+most $p_0$ by Harris. Hence the sum of the relative gains
+is bounded by the sum over pairs of centres $x,y$ of
+\[
+ C p_0^3\sum_{z\ {\rm off}\ xy}m_{xz}m_{yz}\le n^{-1+o(1)}
+                       \quad\text{per pair},
+\]
+the transverse determinant bound used in \cite[Lemma 4.3]{Pred}.
+There is no constant raised to the number of centres in this
+estimate. This proves \eqref{factorial}.
+
+Sample two disjoint ordered lists of size $k$ uniformly from
+$I$. On \eqref{typical}, the denominator $(|I|)_{2k}$, a
+falling factorial, must be controlled more precisely than by
+a relative $o(1)$ in $|I|$. We may restrict further to
+$||I|/\mu-1|\le(\log n)^{-A}$ for any fixed $A$. Indeed the
+pair comparison for isolation in \cite{Boundary} gives
+relative variance $O(1/\mu+n^{-1+o(1)})$ in the independent
+case. On the slice the same one- and two-centre comparison
+has additional relative error $O(n^{-1/4}\log n)$ by the
+binomial sandwich of \cite[Lemma 4.3]{Pred}, prescribing
+the centres and retaining the joining block, so Chebyshev
+suffices in both cases. Thus the probability of any bad pair
+of lists on this event is at most its independent-list
+probability times
+\[
+ \exp\{O(k(\log n)^{-A}+k^2/\mu+\log n)+k^2 n^{-1+o(1)}\}
+\]
+by summing \eqref{factorial}. Choose $A$ larger than the
+polylogarithmic exponent in the independent failure bound.
+If a cut in $I$ violates \eqref{samplecut} by $2\eta$,
+restrict its colours to the lists. Their expected rectangular
+sum after normalisation exceeds $\mathcal C(D)+2\eta$ by
+sampling without replacement, and is bounded above by $P$.
+Thus the conditional probability of a violation by $\eta$
+is at least $\eta/P$. This proves the lemma for fixed
+tolerances and hence by diagonalisation.
+\end{proof}
+
+\paragraph{A recurrence of the same sample bounds.}
+On a compact chart split sites by both coordinates at a mesh
+of $W/F^4$ lattice units and by residues modulo any fixed $M$.
+There are polylogarithmically many cells. Uniformly their
+isolate counts divided by $s$ are at most $C_{\kappa,T,M}$
+times their rescaled cell areas with high probability, using
+equal-width subdivisions rounded to the nearest integer.
+Indeed the centre estimates just used apply to restricted
+sums: the diagonal is at most $O(\mu)$ and the error from
+joining lines is $O(\mu^2\sum\nu_x\nu_y r_{xy})=O(1)$.
+All other relative errors are polynomially small. This gives
+any required inverse polylogarithmic absolute accuracy by
+a union bound. The same argument applies to intervals on the
+tangential axis of polylogarithmically small widths by summing
+cells. In particular a subcolour of the sample can be replaced
+on this mesh by a density bounded by a fixed constant, retaining
+its residue as a separate coordinate. No smoothness of the
+subcolour is needed.
+
+\section{Arithmetic on a short line}\label{short}
+Work in one rectangle and use lattice coordinates $(a,b')$
+normal and tangential to its side, increasing inwards and
+along a chosen orientation. Thus $y=b'/n$. Fix small
+$0<\tau,\epsilon<1/20$. Set
+\[
+ J_0=W F^{\tau/2},\quad H_0=W F^\tau,\quad
+ H_1=n/F^\tau,\quad D_0=n^{1/2-3\epsilon}.
+\]
+Here and below ranges of lattice quantities are rounded.
+We use pairs with tangential difference $j$ satisfying
+$J_0\le |j|\le H_1$, calling this the band. Write $i$ for
+normal difference, and
+\[
+ L(x,x')=\begin{cases}1-y & ij>0,\\ y&ij<0,\\0&i=0.\end{cases}
+\]
+The coefficient is evaluated at the first point. On going
+inwards the ray reaches the tangential end of the grid first
+since $|i/j|=o(1)$ on the band. Thus
+$m_{xx'}\ge n L(x,x')g/|j|-O(1)$ for
+$g=\gcd(|i|,|j|)$. Also $m_{xx'}\le 2n g/|j|$.
+
+For a fixed integer $M$ let $\mathcal P_M$ be the primitive
+rows in $(\mathbb Z/M)^2$, meaning their two coordinates
+together with $M$ have gcd one. Define
+\[
+ P_M(x,x')=\frac{M}{|\mathcal P_M|}\sum_{v\in\mathcal P_M}
+              \1_{\{v\cdot x=v\cdot x'\bmod M\}} .
+\]
+We use the kernels, zero outside the band or rectangle,
+\begin{align*}
+ A(x,x')&=\mu^2 p_0(m_{xx'}-1)\1_{\{m_{xx'}\le n^{1/2-\epsilon}\}},\\
+ B_M(x,x')&=\frac{\mu^2 c}{|j|} L(x,x')\,
+                   \A\log D_0\,P_M(x,x').
+\end{align*}
+For every $\eta>0$ there is a fixed $M$ such that
+\begin{equation}\label{cutarith}
+                \limsup_n\mathcal C(B_M-A)<\eta .
+\end{equation}
+We prove this estimate before using it on the sample.
+
+Use the truncated divisor kernel
+$T_D(x,x')=\sum_{d\le D,\ x\equiv x'\bmod d}\varphi(d)$.
+It is at most $g$. Replacing $\A\log D_0\,P_M$ in $B_M$
+by $T_{D_0}$ gives a lower bound for $A$ up to a positive
+error of vanishing $\nu\otimes\nu$ integral. Indeed the rounding
+error is $O(\mu^2/n)=o(1)$, and on omitted long pairs
+$g\ge n^{1/2-2\epsilon}$ eventually by the band cutoff.
+Then $T_{D_0}\le D_0 n^{o(1)}\le g n^{-\epsilon+o(1)}$
+by the divisor bound. The integral of $\mu^2 g/|j|$
+on the band with $i\ne0$ is bounded, by the lower chord
+bound and the weighted line sum on this rectangle.
+
+For the Fourier comparison write $e(t)=e^{2\pi\mathrm i t}$.
+Expansion of the two residue indicators gives
+\[
+ T_D(x,x')=\sum_{\alpha}a_{\operatorname{den}(\alpha)}
+                  e(\alpha\cdot(x-x')),\qquad
+ a_q=\sum_{\substack{d\le D\\q\mid d}}\varphi(d)/d^2
+\]
+over rational frequencies on the two-dimensional torus of
+least denominator at most $D$. We have
+$a_q\le(1+\log D)/q$ and, for fixed $q$,
+\begin{equation}\label{freq}
+ a_q=\A\log D\ \frac1q\prod_{l\mid q,\ l\ {\rm prime}}
+                  \frac{l}{l+1}+O_q(1).
+\end{equation}
+This follows by expanding $\varphi(d)/d$ by M\"obius inversion
+and summing $1/d$ over multiples of the least common multiple.
+The coefficient of $\log D$ is
+$\sum_k\mu_{\rm Mob}(k)/(k\operatorname{lcm}(k,q))$.
+The logarithmically weighted error series converges absolutely.
+The Euler product gives \eqref{freq}.
+
+The coefficient of a frequency of order $q\mid M$ in $P_M$
+is exactly the factor after $\A\log D$ in \eqref{freq}.
+Indeed $M$ times the congruence indicator sums the characters
+on the cyclic group generated by the primitive row. This group
+has $\varphi(q)$ elements of order $q$. All order-$q$
+frequencies occur equally often by invertible changes of
+basis modulo $M$ (extend primitive rows to bases over each
+prime power, then use the Chinese remainder theorem). There
+are $q^2\prod_{l\mid q}(1-l^{-2})$ such frequencies with the
+product over prime divisors. This proves the coefficient claim.
+
+Here are details permitting the use of this calculation for
+arbitrary cuts. On a lattice rectangle of side lengths $A_1,A_2
+\ge n/(\log n)^{O(1)}$, the squared operator norm of synthesis
+from the above frequencies with $D=D_0$ is $O(A_1 A_2)$.
+Indeed distinct frequencies differ in at least one coordinate
+by torus distance at least $D_0^{-2}$. Majorise the rectangle
+by a product of translated discrete tents, each twice the
+convolution of a symmetric interval indicator with itself
+divided by the interval cardinality, using radius $\lceil A_i\rceil$.
+The absolute Fourier bounds are $C A_i(1+A_i\|\alpha_i\|)^{-2}$
+by geometric summation. The row sum of the majorised Gram
+matrix is $O(A_1 A_2)$ by partition into boxes of side lengths
+$1/A_i$, each containing boundedly many frequencies. This
+proves the assertion by the absolute row sum bound.
+
+Take $M=\operatorname{lcm}(1,\ldots,Q)$ with fixed large $Q$.
+Thus on any two such rectangles of areas $V_1,V_2$ the operator
+norm of the difference between $T_{D_0}$ and
+$\A\log D_0 P_M$ is at most
+\[
+ C\sqrt{V_1V_2}\big((1+\log D_0)/Q+O_M(1)\big).
+\]
+For clarity, first split $|j|$ into dyadic ranges $[J,2J)$
+intersected with the band. Partition the two site rectangles
+into cells of widths comparable to $\gamma W,\gamma J$
+with fixed small $\gamma$. For each source cell only
+$O_{\kappa,T}(\gamma^{-2})$ destination cells matter.
+Approximate the multiplier $L/|j|$ by constants on cell pairs,
+with error $O(\gamma/J)$ except within $O(\gamma W)$ of
+$i=0$ or $O(\gamma J)$ of interval endpoints. The latter
+strips have relative volume $O_{\kappa,T}(\gamma)$.
+For either positive kernel the sum over a destination cell
+for any fixed source is $O(\gamma^2 WJ\log n)$, with constant
+independent of $Q$ for large $n$. Count each residue lattice
+in the cell, using $D_0\ll\gamma W,\gamma J$, or use period
+$M$ and mean one of $P_M$. These bounds give total approximation
+cost $O_{\kappa,T}(\gamma)$ after summing scales, since
+$\mu^2 W\log n\log F/n^2=O(1)$.
+For the constant multipliers use the operator bound with
+the two cut vectors weighted by $\nu$, each of norm at most
+$C\sqrt{V_i}/(nW)$. The summed error is
+$O_{\kappa,T,\gamma}(1/Q)+o(1)$ since each range costs
+$O_{\kappa,T,\gamma}(\mu^2\log n/(nQ))+o(1/\log F)$.
+Choosing $\gamma$ and then $Q$ proves \eqref{cutarith}.
+
+\subsection{A common local average}
+For a finite measure $\sigma$ in a rectangle with a residue
+$x\bmod M$ attached to every point, put
+$D_{v,r}(z)=\{v\cdot x=r\bmod M,\ y\in[z,z+H/n]\}$ and define
+\[
+ \mathcal B_H(\sigma,\sigma')=
+ \frac{M}{|\mathcal P_M|}\sum_{v\in\mathcal P_M}
+ \sum_{r\bmod M}\int_{\R}
+ \frac{\sigma(D_{v,r}(z))\,\sigma'(D_{v,r}(z))}
+ {(H/n)^2}\,dz .
+\]
+Define $\mathcal B$ by averaging over $H_0\le H\le H_1$
+with measure $dH/(H\log(H_1/H_0))$, and summing over the
+four rectangles. Residues are taken in the local chart.
+It is a positive mixture of products of nonnegative linear
+functionals. In particular it can be used on any colouring.
+
+For any two subsets of $I$ with counting measures $\sigma,\sigma'$
+divided by $s$, on the high probability events of
+Section~\ref{sample} we have simultaneously
+\begin{equation}\label{shortenergy}
+ \frac1{s^2}\sum_{x,x'}\! A(x,x')
+ \ \ge\ bc_0\A (1/2-3\epsilon)(1-2\tau)
+               \mathcal B(\sigma,\sigma')-O(\eta)-o(1).
+\end{equation}
+Here the sum uses the two subsets and $A$ is summed over the
+four charts. Indeed $A$ is at most $n^{1/2-\epsilon+o(1)}$
+and has polylogarithmic row integrals by the line sum. $B_M$
+is polylogarithmically bounded. Apply Lemma~\ref{cuts} to
+$B_M-A$. It remains to justify replacing the sign and distance
+in $B_M$ by the positive interval average.
+
+Spread the two subcolours on the fine mesh of Section~\ref{sample},
+uniformly within each cell with each residue retained.
+The resulting densities are bounded for fixed $M$. This changes
+the integrals against $B_M$ by $o(1)$ uniformly. In fact the
+tangential displacement is $O(W/F^4)$, giving a relative
+$O(W/(F^4J_0))$ distance error away from cutoff strips of
+this same relative width. Normal order changes only in a
+strip of width $O(F^{-4})$ in scaled normal coordinates.
+The bounded cell masses give the same estimates on the original
+measures by summing cells, with at most an extra $O(\log F)$
+factor. For $\mathcal B$ the triangular kernel has height
+$n/H$ and slopes $(n/H)^2$, giving $o(1)$ error by the same
+bounds, including the diagonal.
+
+For these densities replace $L$ by $1/2$ with error $o(1)$.
+After subtracting $1/2$ the multiplier is
+$(1/2-y)\operatorname{sgn}(i)\operatorname{sgn}(j)$ off the
+null set $i=0$. For fixed normal positions and residues,
+the tangential convolution with
+$\1_{\{J_0/n\le|u|\le H_1/n\}}/u$ has bounded $L^2$ norm
+as an operator on the real line. Its multiplier is a constant
+times an integral of $\sin v/v$ over an interval, bounded
+uniformly by integration by parts away from zero. Use Plancherel,
+the bounded densities and the prefactor
+$\mu^2\log D_0/n=O(1/\log F)$. Finally
+\[
+ \frac{1}{2|u|}=\int_{|u|}^\infty
+                \frac{(1-|u|/a)_+}{a}\,\frac{da}{a}.
+\]
+Restrict the integral to $a\in[H_0/n,H_1/n]$ for a lower
+bound. Its contribution at $|u|<J_0/n$ is $O_M(J_0/H_0)$
+before the prefactor, by bounded densities. The triangular
+kernel is exactly the interval average in $\mathcal B_H$.
+Since $\log F\sim\log\log n$, this proves \eqref{shortenergy}.
+
+\section{Long lines and short lines for one component}\label{match}
+We apply the preceding estimates to the same subcolours of one
+typical sample. Fix a mesh $1/J$ of charges in $[0,1]$, with
+$J$ a large fixed integer. The charge of site $i$ is obtained
+by rounding
+\[
+  \left(1-2\frac{\log_+(q_i/p)}{\log n}\right)_+
+\]
+down to this mesh, with value one when $q_i=0$. Write
+$x$ for a charge when no ambiguity with a site arises.
+At positive charge $x$ we have $q_i\le pn^{(1-x)/2}$.
+By \eqref{entropy}, with $m=1-2R$ for $R<1/2$,
+the $q$-weighted charge sum divided by $s$ is at least
+$m-1/J-o(1)$, since negative entropy summands cost at most
+$s/e$. We only need the converse when $R<1/2$.
+
+\paragraph{Choice of typical sets.}
+Take a typical observation $C$ and a compatible original
+sample $S_*$ for the geometric estimates of \cite{Labels}
+and below. Conditions on $S_*$ need only hold with probability
+tending to one. Their projection onto $C$ then has this property.
+The letter $Y$ will denote an output of a component, with
+the target law being that of $I$ given $C$. Require $Y$ to
+satisfy the typical sample conclusions of Lemmas~\ref{marks}
+and \ref{cuts}, the mesh bounds, and $|Y|\sim s$. These
+conditions have conditional target probability $1-o(1)$
+for typical $C$ by Markov. Include any fixed finite number
+of rectangle tests of the marked empirical law. They can
+increase sufficiently slowly to give weak convergence.
+
+Work inside $\D$. Discard from the available sites the following:
+those outside $V(S_*)$, those with changed axis mark, those
+with degree above $n^{1/2+1/(4J)}$, and those meeting an
+isolated pivot in any long direction used below. The first
+three exceptions have size $o(N)$ by the inputs. We verify
+the last one below. These exceptions inside $\D$ have
+$o(s)$ component mass after applying the indicator test
+of \cite[Lemma 3.1]{Labels}. Mass outside the rectangles
+is bounded similarly by the base fraction plus $o(1)$.
+Use finitely many fixed rectangles at a time. Let $v_x$
+be $q$ retained only on undiscarded sites with positive
+charge $x$, and write $v=\sum_{x>0}v_x$. The maximum neighbour
+mass in the induced support is $o(1)$ by the degree and charge
+cutoffs. Therefore the component's avoidance probability is
+at most
+\begin{equation}\label{avoid}
+        \exp\big(-(1-o(1))v^\top G_C v/2\big)+o(1)
+\end{equation}
+by the slice reduction and Janson, using $G_C$ also for its
+zero-diagonal adjacency matrix.
+
+Suppose a component assigns probability bounded below to
+the typical target event. Choose a realisation $Y$ therein
+satisfying also the following component tests. For each
+positive charge, on the retained sites, the mass of
+$\sigma_x$, its counting measure in $Y$ divided by $s$,
+agrees with $v_x/s$ up to any required inverse polylogarithmic
+accuracy in all fine cells with residue and axis mark.
+Include the total charge counts and discard categories as
+well. This follows by Chebyshev and the count-mass bound
+$\Omega(s^{-1/2})$ from \cite{Labels}. For any two charges
+also impose
+\begin{equation}\label{sampleA}
+ s^{-2}\sum_{i\in Y_x,j\in Y_{x'}} A(i,j)
+                  =s^{-2}v_x^\top A v_{x'}+o(1)
+\end{equation}
+when the expectation on the right is bounded, and a relative
+$o(1)$ error if it diverges, using $Y_x$ for the retained
+sites of that charge in $Y$. Indeed each summand after scaling
+is at most $n^{-1/2-\epsilon+o(1)}$ and has zero diagonal.
+In the product model the variance is at most the expectation
+times $O(n^{-1/2-\epsilon+o(1)}(1+s))$ by expanding overlapping
+pairs. On the slice use the monotone sandwich of the graph
+inputs, since these sums are increasing on the fixed colour
+classes and the tilted expectations change by relative $o(1)$.
+Equivalently the error is $o(1)$ times one plus the expectation.
+All component tests can thus be imposed simultaneously.
+We may take the occupied cells to have uniformly bounded
+rescaled density for the total sample, and $O_{\kappa,T}(M^{-2})$
+for each residue by the same restricted estimates, taking
+$n$ first for fixed $M$.
+
+\subsection{Short pairs with two different caps}
+For the short pairs in $A$ we claim, for $x+x'>1$,
+\begin{equation}\label{shortlower}
+ v_x^\top G_{\rm short}v_{x'}
+ \ge bc_0\A(1/2-3\epsilon)(1-2\tau)
+                  \mathcal B(\sigma_x,\sigma_{x'})-O(\eta)-o(1),
+\end{equation}
+where $G_{\rm short}$ is the restriction of $G_C$ to these
+pairs. The stronger operator estimate needed here follows
+from the proof of \cite[Section 6.1]{Labels} by using the
+available count on each line. We give the details.
+
+First consider independent sampling of $S_*$. Colour the grid
+independently with $\lceil\log^2 n\rceil$ colours. For one
+colour remove its sampled sites and compute availability
+$U'$ from the other colours. This contains $V(S_*)$.
+For any polynomial list of sets $D$, simultaneously
+$|U'\cap D|\le n^{o(1)}(1+n^{-1/2}|D|)$, also for weights
+in $[0,1]$ with cardinality replaced by mass. This is (6.2)
+of \cite{Labels}, by fixed high moments under the slightly
+reduced marginal sampling probability. Arbitrarily small
+fixed power losses permit arbitrarily high polynomial tails.
+In particular on all short lines there are at most $n^{o(1)}$
+sites of $U'$. Given the colouring and other sample bits,
+a potential pivot $z$ of this colour contributes the symmetric
+matrix $D_z$ of the indicated pairs through $z$ on $U'$,
+excluding $z$ as endpoint. Its row sums are $n^{o(1)}$
+since at any row only a single line is possible. The row
+sums of $\sum_z p_0 D_z$ are bounded by $n^{1/2+o(1)}$ from
+the weighted count with $m_{ij}/n$ and $\sum_j m_{ij}=O(n^2\log n)$.
+The variance matrix of the centred independent sum has norm
+at most $n^{1/2+o(1)}$ by row sums of $\sum_z p_0 D_z^2$.
+Matrix Bernstein \cite[Theorem 1.6.2]{Tropp}, then compression
+to the actual available sites and summation over colours,
+gives centred norm at most $n^{1/4+o(1)}$. The failure
+probability can be taken $o(n^{-1/2})$, sufficient for
+conditioning on total size. The resulting comparison matrix on
+these sites is $A/\mu^2$ because only one pivot is possible.
+
+Since $\|v_x\|_2^2\le O(sp n^{(1-x)/2})=n^{-x/2+o(1)}$,
+the bilinear error is $n^{(1-x-x')/4+o(1)}=o(1)$.
+Extra edges from isolated pivots cost at most
+$n^{1-(x+x')/2}$ times their scaled number up to a bounded
+factor. This is $o(1)$ with high probability by the
+$n^{-1/2+o(1)}$ expectation estimate of \cite[Section 4]{Labels}
+and fixed charge mesh. Now \eqref{sampleA} and
+\eqref{shortenergy} give \eqref{shortlower}. If the mean
+diverges the right side is still bounded by the cell estimates.
+For $x+x'\le1$ just use nonnegativity.
+
+\subsection{Long lines on the identical partitions}
+Use a fixed partition into intervals $[u,u']$ of
+$[\epsilon,1/2-\epsilon]$ of lengths at most $\epsilon$.
+Use half-open intervals at common boundaries throughout.
+In this band take primitive directions $(v',\pm h')$
+in chart coordinates with $v',h'>0$,
+$n^u\le h'<n^{u'}$, and slope $z=v'/h'$ between
+$WF^{\tau/2}/H_1$ and $WF^{\tau/2}/H_0$. Partition the log
+slope range into intervals of length between $1/2$ and one.
+The corresponding lengths $H=WF^{\tau/2}/z$ cover exactly
+the log range in $\mathcal B$. On each interval and for every
+such $H$,
+\[
+       TW/z=O_T(H F^{-\tau/2})=o(H)
+\]
+uniformly for every slope in the interval.
+Use only vertices with charge $x>2u'$ in this height band.
+Let $\sigma_{>2u'}=\sum_{x>2u'}\sigma_x$.
+Write $G_{u,u'}$ for the ordered adjacency on pairs within
+the same rectangle in these directions. Endpoints lie at
+normal distance at least $\kappa W$, so the inward ray has
+order $n/h'$ steps. These lines are longer than the short
+cutoff. We show
+\begin{equation}\label{longlower}
+ v^\top G_{u,u'}v\ \ge\
+ bc_0\A (u'-u)(1-2\tau)
+    \mathcal B(\sigma_{>2u'},\sigma_{>2u'})-o(1).
+\end{equation}
+
+Fix a sign and a primitive residue of the intercept row
+$w=(\mp h',v')$ modulo $M$, and one slope interval of log
+width $\ell$. Then
+\begin{equation}\label{primitive}
+ P=\sum_{\rm directions}\frac1{v'h'}
+   =(1+o(1))\frac{\A}{|\mathcal P_M|}
+                      (u'-u)\log n\,\ell .
+\end{equation}
+For example subdivide log height and log slope into boxes
+of small fixed width. In any resulting sector with height
+of order $L$, the number with a fixed primitive residue is
+its area times
+$M^{-2}\prod_{l\nmid M,\ l\ {\rm prime}}(1-l^{-2})
+=\A/|\mathcal P_M|$ up to $O_M(L\log L)$ by ordinary
+M\"obius inversion. For a common divisor $k$ coprime to $M$
+count the scaled sector on one residue lattice with error
+$O_M(L/k+1)$, and bound the reciprocal squares tail.
+The area is at least a fixed multiple of $L^2/F$ on full
+boxes, so the error is negligible. Riemann comparison for
+$1/(v'h')$ and then shrinking the box width proves
+\eqref{primitive}, with endpoint boxes handled by equal
+subdivision.
+
+For a point in the rectangle the full line length in lattice
+steps is
+\[
+      (1+o(1))\,n\,l_\pm(y)/h',\qquad
+              l_+(y)=1-y,\quad l_-(y)=y .
+\]
+Indeed the displacement to the boundary on the outward ray
+is $O(TW/z)=o(n)$ in tangential units, and the inward ray
+reaches the tangential end. Thus the chance of an occupied
+pivot away from the point is $(1+o(1))c_0 l_\pm(y)/h'$.
+The total incident weight with line weights $1/v'$ is
+$(1+o(1))c_0 l_\pm(y)P$ uniformly over rectangle points for
+$S_*$ with high probability. For independent sampling use
+independence off the centre and the maximum weight
+$O(F/n^u)$ to obtain superpolynomial tails by Bernstein.
+This also suffices for the slice.
+
+To pass from $S_*$ to $C$ in this assertion we need a sharper
+discard than the crude incidence bound for arbitrary directions.
+For one direction there are at most $O(n/h')$ possible pivots
+per site. Availability and an isolated pivot have joint
+probability at most $p_0 n^{-1+o(1)}$ by the two-centre
+calculation of \cite[Section 4]{Labels}. The expected total
+number of such incidences in all bands is thus at most
+\[
+ n^{2}p_0 n^{-1+o(1)}
+                \sum_{h'\le n^{1/2-\epsilon}}O(h')O(n/h')
+          \le n^{3/2-\epsilon+o(1)} .
+\]
+This proves the promised $o(N)$ exception. Also, the
+unweighted number of hit lines per retained site in one
+height band is at most $n^{u'+o(1)}$ uniformly by the same
+independent tail bound, summing $O(1/h')$ per direction.
+Hence the diagonal loss for the retained charges is $o(1)$:
+the sum of their squared probabilities is at most
+$n^{-x_{\min}/2+o(1)}$ with $x_{\min}>2u'$ when nonempty.
+
+Fix an intercept residue $r$ and an interval $[a,a+H/n]$
+in the rescaled tangential coordinate. The line through
+$(a_0,b')$ has integer intercept $v'b'\mp h'a_0$ and
+rescaled intercept $(v'b'\mp h'a_0)/(nv')$.
+Use the lines meeting the rectangle with this residue and
+rescaled intercept in the interval. The sum of squared weights
+over those with a sampled pivot is at most
+\begin{equation}\label{den}
+          (1+o(1)) c_0 l_\pm(a)P H/M .
+\end{equation}
+Indeed there are at most $Hv'/M+O(1)$ choices per direction.
+Bound the hit indicator by the number sampled on the full
+line and use its length estimate. This gives the expectation
+bound. The upper count is a sum over independent site indicators
+with coefficients at most
+$\sum 1/(v')^2=O(F\log n)$, so the additive error is $o(PH/M)$
+uniformly by Bernstein. There are polynomially many possible
+sets of lines as the interval varies, by ordering its endpoints
+among the intercepts, and the estimate holds also on the slice.
+The length approximation applies at all relevant starts as
+$H/n=o(1)$ and $\kappa$ is fixed. In \eqref{den} it suffices
+to count lines with a point of $C$.
+
+Let $m_r(a)$ be the mass of $\sigma_{>2u'}$ with row residue
+$r$ in this interval. The sum of the line weights times the
+mass of the retained component on those lines is at least
+\[
+             c_0 l_\pm(a)P s\,(m_r(a)-o(H/n)).
+\]
+Indeed sites in the interval except strips of width
+$O_T((H/n) F^{-\tau/2})$ at the ends contribute all their
+incident weight in this direction group. The fine mesh bounds
+control the strips and permit replacing component masses by
+empirical masses uniformly, with both masses $O(H/n)$.
+Cauchy--Schwarz using \eqref{den} bounds the sum of squared
+line masses below by
+\[
+             c_0 l_\pm(a)P s^2 (M/H)
+                  \big(m_r(a)^2-o((H/n)^2)\big).
+\]
+Integrate over starts $a$ and divide by $H/n$, so each
+line is counted once. Sum over residues and signs.
+For either sign the primitive rows run over the same set,
+and $l_++l_-=1$. Average in log $H$ within this slope
+interval, then sum intervals. Their widths add to
+$(1-2\tau)\log F$. Using \eqref{primitive} and
+$s^2\log n\log F/n\to b$, and subtracting the diagonal loss,
+proves \eqref{longlower}. All pairs in this calculation have
+distinct lines except those grouped on the same line, and
+the quadratic form counts ordered pairs.
+
+\section{Combining the scales}\label{combine}
+\begin{lemma}[Two cutoffs]\label{fold}
+For nonnegative masses $a_x$ on finitely many $x\in[0,1]$,
+\[
+ \frac12\sum_{x,y}a_x a_y
+       \left(\min(x,y)+\1_{\{x+y>1\}}\right)
+                \ \ge\ \left(\sum_x x a_x\right)^2.
+\]
+The indicator contributes zero at $x+y=1$.
+\end{lemma}
+\begin{proof}
+Put $r_x=\min(x,1-x)$ and $s_x=1$ for $x\le1/2$, $-1$
+otherwise. Then
+\[
+ \min(x,y)+\1_{\{x+y>1\}}-2xy
+ \ge s_xs_y\big(\min(r_x,r_y)-2r_xr_y\big).
+\]
+There is equality for two lower-half points and for opposite
+halves with sum at most one. For opposite halves with sum
+above one the right side is nonpositive and the left side
+nonnegative. For two upper-half points with $x\le y$ the
+difference is $2-x-y\ge0$. The right side is the Gram kernel
+of $s_x(\1_{[0,r_x]}-2r_x)$ on $[0,1/2]$ with Lebesgue
+measure. Its weighted sum is nonnegative.
+\end{proof}
+
+Apply this lemma inside the common interval and residue
+averages to the masses of each charge. Let
+$\sigma=\sum_{x>0}x\sigma_x$.
+The sum of $u'-u$ over the eligible height bands for charges
+$x,x'$ differs from $\min(x,x')/2$ by $O(\epsilon)$,
+including a possible endpoint equality. By the cell bounds
+$\mathcal B(\sum\sigma_x,\sum\sigma_x)=O_{\kappa,T}(1)$
+with constant independent of $M$ for fixed $M$ followed by
+large $n$, since each primitive row has $M$ residues in
+each fibre among the $M^2$ possible site residues. Therefore
+\eqref{shortlower} and \eqref{longlower} give
+\begin{equation}\label{oblique}
+ v^\top G_{\rm oblique}v
+ \ge bc_0\A\,\mathcal B(\sigma,\sigma)
+      -O_{\kappa,T}(\epsilon+\tau)-O_J(\eta)-o(1).
+\end{equation}
+All discarded pairs are nonnegative. For clarity about
+quantifiers, at fixed rectangles and $J$ choose $\epsilon,\tau$
+small, then $\eta$ small and $M$ as in \eqref{cutarith}, then
+take $n$ large. The residue parameter need not vary with $n$.
+
+Pass to a subsequence on which the charged measures restricted
+to each mark converge weakly in the rectangles. By
+Lemma~\ref{marks} the limits have densities $0\le u_j\le\pi_j h$.
+Their total mass is at least $m-1/J$ minus the limiting
+outside mass by the component tests. Forgetting residues in
+$\mathcal B_H$ is a lower bound by Cauchy--Schwarz. The
+normalised moving averages in $y$ of the remaining measure
+converge weakly against continuous functions to its tangential
+marginal, uniformly in $H$, since $H_1/n\to0$. Thus
+\[
+ \liminf\mathcal B(\sigma,\sigma)\ge
+       \sum_{\rm charts}\int_0^1
+         \left(\int(u_0+u_1)\,dt\right)^2dy .
+\]
+For example test each average $g$ with
+$\int g^2\ge2\int g\psi-\int\psi^2$ and take the supremum over
+continuous compactly supported $\psi$ after the limit.
+
+On axes parallel to the side use the same charged measure
+with mark one. In a normal interval $D$ the number of axis
+lines with one point of $C$ is at most
+$(d_1+o(1))W|D|$ with high probability for each fixed interval.
+Each such line has one point of $S_*$ or contains a deleted
+isolate. The latter case adds at most $|I_*|$ lines, where $I_*=S_*\setminus C$ and
+$|I_*|=O_{\Pr}(\mu)=o_{\Pr}(W)$.
+The single-hit count for $S_*$ concentrates by independent
+columns or rows with exponential tails before conditioning on
+size. Each line carrying mark one gives a clique. Cauchy--Schwarz
+on these lines and the convergence of the marked masses give
+for any fixed partition into intervals
+\[
+ \liminf v^\top G_{\rm axis}v\ge
+ \frac{b}{d_1}\sum_{\rm charts}\sum_D
+      \frac{(\int_{D\times(0,1)}u_1\,dt\,dy)^2}{|D|}.
+\]
+Here we used the lighter weights $xv_x\le v_x$,
+$s^2/W\to b$ and the $o(1)$ diagonal bound from the positive
+charge cutoff. Refine the partitions to obtain the first
+term of twice \eqref{functional}.
+
+Together these estimates imply that the liminf of the ordered
+energy divided by two is at least $q(m)$ after removal of
+tolerances. Indeed extend $u$ by zero outside the rectangles
+and use monotonicity and continuity of $q$, then exhaust the
+rectangles and let $J$ grow. The argument may equivalently be
+run by contradiction at a fixed error gap, selecting all
+cutoffs before $n$. If a mixture had overlap above
+$e^{-q(m)}$ by a fixed amount, discard the negligible terms of
+the graph reduction and restrict to the common typical target
+event. Its complement costs $o(1)$ in overlap. On the event,
+overlap is bounded by the weighted probability of meeting
+both the event and avoidance. Some component would therefore
+meet both with probability above $e^{-q(m)}$ by a fixed
+amount. Its typical realisation permits all the comparisons
+above, contradicting \eqref{avoid}. The deterministic
+subsequence argument for typical observations uses only
+high probability inputs and a tight degree second moment,
+whose bound can first be fixed large compared with the
+reciprocal failure probability as in \cite{Labels}.
+For $R\ge1/2$ the converse is immediate. Boundedness yields
+convergence in mean. This proves Theorem~\ref{main}.
+
+\section{Certificates for the optimisation}\label{dual}
+The formula can be bracketed without a large grid simulation.
+For arbitrary bounded compactly supported test fields $P(t)$
+and $Z(y)$ on each chart and a shared scalar $\lambda$ put
+\[
+ g_0=Z(y),\qquad g_1=P(t)+Z(y).
+\]
+Then for all $m\in[0,1]$,
+\begin{align}
+ q(m)\ge{}&\lambda m-
+ \sum_{\rm charts}\left[
+   \frac{d_1}{2b}\int P^2+
+   \frac1{2bc_0\A}\int Z^2+
+   \sum_{j=0}^1\int\pi_j h\,(\lambda-g_j)_+\,dt\,dy\right].
+ \label{dualbound}
+\end{align}
+Indeed apply the scalar supporting inequality for a square
+to each marginal and then minimise the linear terms within
+the density bounds. Every feasible allocation gives an upper
+bound. For $0<m<1$ the supremum in \eqref{dualbound} equals
+$q(m)$. Choose a minimiser and a supporting slope $\lambda$
+of the convex function $q$ at $m$. Then this allocation
+minimises $Q-\lambda m(\cdot)$ over the whole box. Its
+directional derivatives show that it minimises the linear
+functional with coefficients $g_j-\lambda$, taking
+$P=(b/d_1)\int u_1\,dy$ and
+$Z=bc_0\A\int(u_0+u_1)\,dt$. Thus both inequalities are
+equalities. Truncate and approximate the fields in $L^2$,
+using the squared integrability of the two marginal bounds
+to control the last term. In particular step fields suffice
+in the supremum.
+
+\subsection{A closed segment and scalar bounds}
+Set $B=bc_0\A/8$, $D=b\pi_1^2/(32d_1)$ and $V_f=\int f^2-1$.
+For $m\in[0,1]$ choose $r\in[0,1]$ uniquely by
+\[
+    \pi_1 r(1+\log(1/r))=(m-\pi_0)_+,\qquad
+    \Psi=r^2(1+2\log(1/r)),
+\]
+using the continuous values at zero. Then
+\begin{equation}\label{scalar}
+ Bm^2+D\Psi\le q(m)\le Bm^2(1+V_f)+D\Psi .
+\end{equation}
+Indeed the active mass is at least $(m-\pi_0)_+$.
+Among four normal marginals with caps $\pi_1 e^{-t/2}/8$
+the least square integral at this mass is attained by
+$g(t)=(\pi_1/8)\min(r,e^{-t/2})$. The integral constraint
+is precisely the equation for $r$. For any competitor $a$
+the integral of $g(a-g)$ summed across charts is nonnegative:
+on the saturated part $a-g\le0$ and $g$ is at most the common
+level, and elsewhere $g$ equals that level. Square expansion
+proves optimality and integration gives $D\Psi$.
+The tangential term costs at least $Bm^2$. For the upper
+bound use $u_1=g(t)f(y)$ and $u_0=\min(m,\pi_0)h$.
+Then the tangential density per chart is $mf/4$.
+
+In addition,
+\begin{equation}\label{closed}
+  q(m)=Bm^2\quad\Longleftrightarrow\quad
+               m\le\pi_0\,\mathop{\rm ess\,inf}_{y} f(y).
+\end{equation}
+Equality forces zero active mass and constant tangential
+density $m/4$ on every chart. This requires the displayed
+inequality. Conversely use $u_0=m e^{-t/2}/8$ and $u_1=0$.
+The interval has positive length by the bounded positive
+profile in \cite{Boundary}.
+
+\paragraph{Scope and checks.}
+The result is a statement about conditional distributional
+approximation in the window \eqref{window}. The fixed graph
+bounds, pencil estimates and boundary profile in the cited
+drafts are substantive dependencies. The companion script
+\texttt{check\_curve.py} checks finite arithmetic identities,
+the two-cutoff inequality and discrete allocation certificates.
+The asymptotic proof requires independent review.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026, available through OpenAI)
+assisted with mathematical exploration, proof development,
+literature searches, drafting, typesetting and verification code.
+Inputs included the cited project drafts and literature.
+This research draft awaits independent mathematical review and
+human author confirmation of attribution and permissions.
+
+\begin{thebibliography}{9}
+\bibitem{FK} P. T. Fekete and D. Kunszenti-Kov\'acs,
+\href{https://arxiv.org/abs/2203.07581}{The cut norm and sampling
+lemmas for unbounded kernels}, arXiv:2203.07581.
+\bibitem{Tropp} J. A. Tropp,
+\href{https://users.cms.caltech.edu/~jtropp/books/Tro14-Introduction-Matrix-FnTML-rev.pdf}{An introduction to matrix concentration inequalities},
+\emph{Foundations and Trends in Machine Learning} 8 (2015).
+\bibitem{Labels}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5cf81fd88faca4cff6b4273591be28176c61236b/manuscripts/grid-labels/grid-labels.pdf}{Predicting the uncovered part of a random grid},
+associated research draft.
+\bibitem{Pred}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/4bbcc7f49803c8b1de95687a558e97dab9e4baa1/manuscripts/prediction/prediction.pdf}{Approximating random independent sets by mixtures of products},
+associated research draft.
+\bibitem{Boundary} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem},
+associated research draft.
+\end{thebibliography}
+\end{document}
