@@ -1,0 +1,213 @@
+\section{A local test for the peaks}\label{sec:local}
+
+Write $U=\log H_c$. For irrational $x\in(0,1)$ put
+\[
+ \kappa(x)=\liminf_{\substack{b\to\infty,\ 0<a<b\\(a,b)=1}}
+     b^2\log b\,|x-a/b|,\qquad C(x)=\frac{c^2}{x(1-x)}.
+\]
+The logarithm is natural. The following formula distinguishes
+points of the same irrationality exponent. The two signs of the
+increment are both allowed in the limit superior.
+
+\begin{theorem}\label{thm:local}
+For every irrational $x\in(0,1)$ and $c>0$,
+\begin{equation}\label{loc:answer}
+ \limsup_{h\to0}
+ \frac{U(x+h)-U(x)-hU'(x)}{C(x)h^2\log(1/|h|)}
+       =-\frac A4+\frac{1}{8\kappa(x)} ,
+\end{equation}
+with $1/\infty=0$ and $1/0=+\infty$. In particular every
+interior local maximum satisfies $\kappa(x)\ge\pi^2/12$.
+At an irrational stationary point, $\kappa(x)>\pi^2/12$
+suffices for a strict local maximum. The equality case is treated further in Corollary~\ref{cor:local2}.
+\end{theorem}
+
+The issue is uniformity as the denominator of a nearby rational
+grows. We first isolate the estimate for a sawtooth series.
+For $\alpha\in\mathbb R$ let
+\[
+ S(\alpha)=\sum_{k\ge1}\frac{1-\{k\alpha\}}{k^2},
+ \qquad \{v\}=v-\lfloor v\rfloor .
+\]
+At a discontinuity we use the indicated one-sided limit.
+
+\begin{lemma}\label{lem:sawblock}
+Let $r$ be rational with reduced denominator $m$. For $0<|v|<1/2$
+and $w=m^2|v|$,
+\begin{equation}\label{loc:saw}
+ S(r+v)-S(r^{\operatorname{sgn}v})
+   =-v\log m+O\big(|v|(1+w^2+|\log w|)\big).
+\end{equation}
+Either limit may be taken at $r+v$.
+\end{lemma}
+\begin{proof}
+Write $d=|v|$, and take $N=m\lceil\max(1,1/w)\rceil$.
+For $1\le k\le N$ the unweighted difference in the numerator
+is $-kv$ plus the signed number of integer crossings, omitting
+the initial jump and allowing either endpoint convention.
+The linear part sums with weights $k^{-2}$ to
+$-v\log m+O(d(1+|\log w|))$.
+A crossing requires $k\ge1/(md)$ since the next integer in
+the direction of travel is at distance at least $1/m$.
+
+If $w\le1$, only a final block of at most $m+1$ indices can
+contribute crossings, and $Nd\le2/m$. Their initial residues
+have bounded multiplicity on the $1/m$ mesh. There are $O(1)$
+crossings in all, costing $O(m^2d^2)=O(d)$. If $w>1$, then
+$N=m$ and the number of crossings is $O(1+w)$. Indeed for
+$md<1$ count the mesh points within $md$ of the next integer,
+and otherwise use $m(1+md)$. Their weighted cost is $O(dw^2)$.
+
+For the tail take consecutive blocks $K<k\le K+m$ starting
+at $K=N$. The signed sum of the unweighted differences on
+one block is $O(1+w)$. To see this, first translate all initial
+residues by $Kv$. The sum of the sawtooth on a translated full
+mesh varies by at most a constant. The remaining changes are
+of size at most $md$ in the arguments, contributing $O(w)$
+apart from $O(1+w)$ crossings as above. The sum of absolute
+differences is $O(1+mKd)$ by the same counting with displacement
+at most $2Kd$, or by the trivial bound $m$ when $2Kd\ge1$.
+Using $k^{-2}=K^{-2}+O(m/K^3)$, the total tail is
+\[
+ O\left(\frac{1+w}{mN}+\frac1{N^2}+\frac{md}{N}\right)=O(d).
+\]
+This proves the uniform estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:locslope}
+On compact interior intervals, for $q=a/b$ reduced and
+$0<|z|\le b^{-3/2}$ with both points in the interval,
+\begin{equation}\label{loc:der}
+ U'(q+z)= U'_{\operatorname{sgn}z}(q)-A C(q) z\log b
+       +O_c\big(|z|(1+(b^2|z|)^2+|\log(b^2|z|)|)\big).
+\end{equation}
+Either derivative at the new point is allowed. Constants may
+depend on the interval.
+\end{lemma}
+\begin{proof}
+Away from the jumps, \eqref{saw} gives
+\[
+ D'(y)=A\big(E'(y)+yS(1/y)-(1-y)S(1/(1-y))\big).
+\]
+The same identity holds by corresponding one-sided limits.
+Apply Lemma~\ref{lem:sawblock} at $1/q$ and $1/(1-q)$,
+of denominators $a$ and $b-a$, both comparable to $b$.
+The changes of argument are $-z/(q(q+z))$ and
+$z/((1-q)(1-q-z))$. After multiplication by the new prefactors
+the main terms give $Az\log b/(q(1-q))$. Changes in the
+prefactors against the old series and the smooth terms cost
+$O_c(|z|)$. We may restrict to large $b$ since for bounded $b$
+the estimate near zero displacement follows directly from the
+same lemma, and away from zero the slopes are bounded.
+
+For the ray terms of \eqref{weight}, the sum of the smooth
+second derivative bounds is finite. On an active piece at height
+$H$, the denominator $j$ in $y/j$ or $(1-y)/j$ is comparable
+to $H$ on the compact interval, and $g''(s)=O(s)$ near zero.
+Thus each bound is $O_c(H^{-3})$, with $O(H)$ terms.
+The jump at $q$ is already included in its one-sided derivative.
+Any other reduced fraction crossed has denominator at least
+$B=1/(b|z|)$. Denominators in $[R,2R)$ contribute
+$O_c((1+R^2|z|)/R^3)$ by spacing and the ray jump formula
+of Section~2. Summing dyadically from $B$ costs
+$O_c(B^{-3}+|z|/B)=O_c(|z|)$ under the stated restriction.
+This gives \eqref{loc:der} after multiplying the $D'$ term by
+$-c^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let $H=|h|$, $T=\log(1/H)$, $q=a/b$ a nearby reduced rational,
+$e=|x-q|$ and $Z=e+H$. Suppose first that $Z\le b^{-3/2}$.
+By local Lipschitz continuity we may integrate \eqref{loc:der}
+from $x$ to $x+h$ and subtract the slope at $x$. This gives
+\begin{align}
+ U(x+h)-U(x)-hU'(x)
+ &= -\tfrac12 A C(q)H^2\log b
+       +\frac{C(q)}{b(b+c)}\,P +O_c(H E_b(Z)),\label{loc:cross}\\
+ E_b(Z)&=Z(1+(b^2Z)^2+|\log(b^2Z)|),\notag
+\end{align}
+where $P=H-e$ if $q$ lies between the endpoints and zero
+otherwise. The jump term is positive for either direction by
+\eqref{jump}. For the error use $|z|\le Z$ and boundedness of
+$u|\log u|$ on $0<u\le1$.
+
+Assume $\kappa(x)>0$, possibly infinite. For each small $H$,
+take $Q=\lceil H^{-1/2}T^{1/8}\rceil$. By the pigeonhole
+principle applied to the first $Q+1$ multiples of $x$ modulo one
+we may choose $q$ with $b\le Q$ and $e\le1/(bQ)$.
+After reduction $b\to\infty$ by irrationality. Since
+$e\gg_x 1/(b^2\log b)$, we have $b\gg_x Q/T$ and
+$\log b=T/2+O_x(\log T)$. Consequently
+\[
+ Z\ll_x H T^{3/4},\qquad
+ T^{-7/4}\ll_x b^2H\le b^2Z\le b^2H+1\ll T^{1/4}.
+\]
+These imply $Z\le b^{-3/2}$ and $E_b(Z)=o(HT)$.
+Indeed the logarithm costs $O_x(\log T)$, and for the cubic
+term split at $b^2H=1$. Below this threshold $b^2Z\le2$,
+while above it $Z\le2H$.
+
+Divide \eqref{loc:cross} by $C(x)H^2T$. The smooth contribution
+tends to $-A/4$. The jump contribution is bounded by
+\[
+ \frac{1+o(1)}{4b^2eT}
+\]
+since $4eP\le H^2$ by $(H-2e)^2\ge0$. Its limit superior
+is at most $1/(8\kappa(x))$. This also proves equality when
+$\kappa(x)=\infty$, by nonnegativity of the jump term.
+
+If $0<\kappa(x)<\infty$, choose a sequence with
+$b^2 e\log b\to\kappa(x)$ and reflect $x$ across $q$, taking
+$h=2(q-x)$. Now $P=e$, $T\sim2\log b$ and
+$E_b(3e)=O_x(e\log\log b)=o(eT)$. Thus the upper bound
+is attained in the limit. Finally, for $\kappa(x)=0$ make
+the same choice with $w=b^2e$ satisfying $w\log b\to0$.
+Then $wT\to0$ since $T=2\log b-\log(2w)$.
+In \eqref{loc:cross} the curvature and error terms are
+$o(e/b^2)$ by $w|\log w|\to0$, whereas the jump contribution
+is asymptotic to $C(x)e/b^2$. The normalized quotient therefore
+tends to positive infinity. The assertions about peaks follow
+from the sign in \eqref{loc:answer}, Corollary~\ref{peaks}
+and $1/(2A)=\pi^2/12$.
+\end{proof}
+
+\begin{corollary}\label{cor:local2}
+Suppose $x$ is an irrational stationary point with
+$\kappa(x)=1/(2A)$. Define, over reduced fractions,
+\[
+ D_x=\limsup_{b\to\infty,\ 0<a<b}
+ \left(\frac{1}{2Ab^2|x-a/b|}-\log b-\log\log b\right).
+\]
+If $D_x=+\infty$ the point cannot be a local maximum.
+If $D_x=-\infty$ it is a strict local maximum.
+\end{corollary}
+\begin{proof}
+For $m^2|v|\le1$, the proof of Lemma~\ref{lem:sawblock}
+actually gives $-v\log(1/(m|v|))+O(|v|)$, by retaining
+$\log N$ in the linear term. Thus whenever
+$b^2e\log b\to1/(2A)$ and $H/e\to2$, on $0<|z|\le3e+H$
+we can replace $\log b$ in \eqref{loc:der} by
+$\log b+\log\log b$ with error $O_c(e)$ in the slope.
+Indeed the new logarithms are $\log(1/(b|z|))+O_x(1)$,
+and $|z|\,|\log(|z|/e)|=O(e)$ on this interval.
+For a crossing, integrate as before. Since $U'(x)=0$,
+\[
+ \frac{2(U(x+h)-U(x))}{A C(q)H^2}
+  =-\log b-\log\log b+
+    \frac{4eP}{H^2}\frac{1}{2Ab^2 e}+O_{x,c}(1).
+\]
+Replacing $b/(b+c)$ by one costs $O_c((\log b)/b)$.
+
+If $D_x=+\infty$, take fractions along which the bracket
+diverges to positive infinity. The definition of $\kappa$
+then forces $b^2e\log b\to1/(2A)$. Reflection makes
+$4eP/H^2=1$, giving a positive increment. Conversely, along
+any sequence of nonzero increments tending to zero with
+$U(x+h)\ge U(x)$, use the rational chosen in the upper
+bound proof of Theorem~\ref{thm:local}. Its jump must attain
+the limiting upper bound $A/4$ in the normalization of
+\eqref{loc:answer}. Hence eventually there is a crossing,
+$b^2e\log b\to1/(2A)$ and $4eP/H^2\to1$, forcing $H/e\to2$.
+The last display rules this out when $D_x=-\infty$.
+No conclusion for finite $D_x$ is needed here.
+\end{proof}

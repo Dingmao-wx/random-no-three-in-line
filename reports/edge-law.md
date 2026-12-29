@@ -1,6 +1,6 @@
 # Derivative jumps in the boundary law for isolated lattice points
 
-[23-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
+[25-page draft](../manuscripts/edge-law/edge-law.pdf) · [Proofs](../manuscripts/edge-law/edge-law.tex) · [Edge plot](../manuscripts/edge-law/profile.pdf) · [Lean](../lean/EdgeJump.lean)
 
 ### Scope and relationship to other drafts
 
@@ -18,6 +18,7 @@ The [earlier long manuscript](https://github.com/Dingmao-wx/random-no-three-in-l
 | 1.4, pp. 9–11 | First-order total variation, loss of independence and last occurrence. | Check the growth in the number of anchors in (4.2), the exact-pattern inclusion-exclusion remainder, and the signed convolution identity (4.3). The total variation comparison with a continuous process uses uniform spreading inside cells. |
 | 1.5, pp. 11–14 | Sharp coefficient for each fixed mixture size. | Check the singular component reduction, block inverse bound, positivity after perturbation and the mean constraint. |
 | 1.6, pp. 14–22 | Logarithmic and relative estimates for a growing number of products. | Check the inverse cost, the positive rotation and the cutoff before transferring to the grid. |
+| 8.1 and 8.4, pp. 22–24 | A second-order limit superior and a test at the threshold. | Check the two block sums and the reflected displacement. |
 
 The large solution of $W=\log((\log n)W)$ satisfies $W=\log\log n+\log\log\log n+o(1)$. The depth multiplier in this note is $(\log n)W$. The existing [Lean mean theorem](grid-mean.md) uses the asymptotically equivalent $(\log n)\log\log n$. Interchanging those normalizations in the correction terms changes their values.
 
@@ -106,3 +107,15 @@ The search on 27 December 2026 covered arXiv titles, abstracts and available ful
 - [Mhaskar and Saff](https://www.math.vanderbilt.edu/saffeb/texts/59.pdf) study extremal polynomial problems with Laguerre weights. Our claim concerns the use of two monic norms for the constrained mixture coefficient. The discrete checker verifies six brackets using independent one-variable fits. Finite laws can have atoms at polynomial zeros, where the LP dual allows fractional signs.
 
 No independent review or journal acceptance is recorded here. The publication date of any external version and its precise theorem scope must be assessed separately from repository timestamps.
+### Local test for the peaks
+
+[Section 8, pp. 22–24](../manuscripts/edge-law/edge-law.pdf#page=22) · [Source](../manuscripts/edge-law/local.tex) · [Exact checks](../manuscripts/edge-law/check_local.py) · [Transcript](edge-local-check.txt)
+
+For irrational x, write κ for the limit inferior of b² log b times the distance to a reduced fraction a/b as b grows. Subtract the tangent of the log density at x and divide by c² h² log(1/|h|) / (x(1−x)). Theorem 8.1 gives the two-sided limit superior −A/4 + 1/(8κ), with A = 6/π². Every interior local maximum has κ ≥ π²/12. For an irrational stationary point strict inequality suffices for a strict local maximum.
+
+1. The sawtooth in Section 8 is evaluated with one-sided values. For small displacement the first block must run out to order 1/(m|v|). Its logarithm produces the refinement in Corollary 8.4. On later full blocks bound the signed sum before replacing the weights, and the absolute sum for the weight error.
+2. The reflected argument 1/(1−y) has the opposite sign of displacement from 1/y. Both terms add to the curvature. Bound all other ray jumps by dyadic spacing away from the selected rational.
+3. The nearby rational used for the upper bound depends on the increment. The choice of Q in the proof ensures the uniform error in slope is little-o of |h| log(1/|h|). Reflection across a rational attaining the limit inferior gives equality in the geometric bound on the jump. The cases κ = 0 and κ = infinity require separate arguments.
+4. At equality κ = π²/12, subtract log b + log log b from 1/(2A b² |x−a/b|). A limit superior of positive infinity excludes a peak. Negative infinity suffices for a strict peak at a stationary point. A finite value remains undecided. This result does not locate the global maxima.
+
+Run `python -B manuscripts/edge-law/check_local.py` from the root. The script checks finite mesh bounds and hinge identities using rational arithmetic. It cannot establish uniform asymptotics. The existing Davenport-series reference concerns the surrounding regularity theory. No priority claim for (8.1) is made here.

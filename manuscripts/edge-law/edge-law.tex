@@ -39,7 +39,7 @@
 \begin{document}
 \paperheading{Derivative jumps in the boundary law\\for isolated lattice points}
 \begin{abstract}
-Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. Every interior local maximizer has irrationality exponent two, with a logarithmic bound on rational approximation. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
+Choose points of an $n$ by $n$ square grid with probability $c/n$ or take exactly $\lfloor cn\rfloor$ points uniformly. A chosen point is isolated if it belongs to no chosen collinear triple. Near the last occurrence of isolation the normal depth is asymptotically exponential. The limiting density along an edge has a derivative at every irrational point and unequal one-sided derivatives at every rational point. At irrational points an exact second-order limit superior gives a Diophantine test for local maxima. A change in the depth scale gives an expansion of the spatial intensity to every fixed order in an inverse iterated logarithm. We determine the leading total variation error of the continuous Poisson approximation after spreading each point uniformly in its cell. Given exactly one isolate, the best mixture of $k$ independent depth and position laws has error asymptotic to a positive constant times the $k$th power of the inverse iterated logarithm. The leading constants grow on the scale $k\,k!/4^k$ as $k$ increases. If $k$ grows and $k=o(W)$, where $W$ is the depth parameter asymptotic to $\log\log n$, the optimal error is $k!(4W)^{-k}\exp(o(k))$. For $k^2=o(W)$ we obtain relative error tending to zero with the same leading coefficient as for fixed rank.
 \end{abstract}
 
 \section{What does the last layer of points look like?}
@@ -75,6 +75,10 @@ The midpoint is a strict local minimum of $H_c$. Every global maximum is attaine
 \end{equation}
 with $C(x,c)>0$. In particular every such $x$ is irrational of irrationality exponent two. There are at least two distinct global maximizers.
 \end{corollary}
+
+Theorem~\ref{thm:local} strengthens \eqref{avoid}. At every such
+peak the limit inferior of $b^2\log b\,|x-a/b|$ as the reduced
+denominator tends to infinity is at least $\pi^2/12$.
 
 Define $\lambda=Ac^2$ and, for $t>0$, $0<y<1$, set
 \[
@@ -819,6 +823,7 @@ claim about the least number of components.
 \end{proof}
 
 \input{relative}
+\input{local}
 
 \paragraph{Scope and reproducibility.}
 The expansion concerns the intensity and the bounded extinction window. It gives no limiting distribution for the largest admissible subset. Finite checks and the scope of formal verification are documented in the \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/main/reports/edge-law.md}{project guide}.

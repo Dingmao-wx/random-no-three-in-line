@@ -1,0 +1,3 @@
+1248 rational displacements with endpoint conventions
+6240 exact tail blocks passed signed and absolute bounds
+1464 hinge remainders passed, including both reflection directions
