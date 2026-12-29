@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{24,61,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}Finite differences on uniform slices}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft for independent review}\par}
+\vspace{1.3em}
+{\noindent\LARGE\bfseries\color{ink}Finite differences of isolation laws\\
+on uniform slices\par}
+\vspace{1em}
+\begin{abstract}
+In a hypergraph of bounded rank, the $q$th moment of the number
+of isolated vertices at one sample size controls the $q$th difference
+of the distribution of their entire labelled set at every larger
+sample size. The bound decays as the inverse $q$th power of the gap.
+It requires no regularity or codegree condition. A random pool of
+possible deletions and a bounded search tree give the estimate also
+for families of rooted events. We use it to invert binomial sampling
+to any fixed order in total variation. A local Poisson limit without
+a rate determines the first signed correction. A connected triple system shows that observing only the number of isolates
+can lose a positive fraction of the leading distance.
+\end{abstract}
+
+\section{A bound from one smaller sample}
+
+Let $S_k$ be a uniform $k$-subset of an $N$-element set $V$. Given
+a hypergraph on $V$, a vertex of $S_k$ is isolated if no edge
+contained in $S_k$ contains it. Write $P_k$ for the distribution of
+the set of such vertices, $J_k$ for its size and
+$\Delta P_k=P_{k+1}-P_k$. We use the total absolute mass norm
+$\|\cdot\|_1$, twice the total variation distance for a difference of
+probability measures. The following estimate applies to the full
+labelled configuration and hence to every fixed observation of it.
+
+\begin{theorem}\label{main}
+Suppose all edges have size at most $r+1$. Fix $q\ge1$.
+For $1\le d\le k$, $k+q\le N$, put $a=k+q-d$. Then
+\[
+ \|\Delta^q P_k\|_1\le C_{q,r}\,a^{-q}
+ \left(\frac{k+q}{d}\right)^q\E J_d^q .
+\]
+In particular, for $d\ge(k+q)/2$ the only size dependence in
+the prefactor is $a^{-q}$ up to constants.
+\end{theorem}
+
+For example, if the third moment stays bounded one window width
+$h$ earlier, the third difference is $O(h^{-3})$. The size of
+the ambient vertex set does not enter. The case $q=1$ controls the
+variation of the law, including changes that preserve its count.
+The exponent is sharp. Take singleton edges at all but $q$
+prescribed vertices. The probability that the $q$ vertices are all
+isolated is $(k)_q/(N)_q$, with $q$th difference $q!/(N)_q$.
+Here $(x)_j=x(x-1)\cdots(x-j+1)$. Take $k,d$ and $a$ proportional
+to $N$. Then $\E J_d^q$ is bounded above and away from zero.
+
+\paragraph{Rooted events.}
+Index the observations by a finite label set. Label $i$ is active on
+$S$ if
+\begin{equation}\label{active}
+ A_i\subseteq S,\qquad W\not\subseteq S\quad(W\in\mathcal W_i).
+\end{equation}
+Here $|A_i|\le s$ and $|W|\le r$. The families, their sizes and
+their intersections are arbitrary. Isolation takes $A_i=\{i\}$ and
+$\mathcal W_i$ the link at $i$. Taking unions of $b$ distinct
+link edges as witnesses records degree less than $b$.
+From now on $P_k$ and $J_k$ refer to the active labels. One can
+also apply the same probability kernel to each $P_k$, for example
+to randomize positions within cells. Moment assumptions always refer
+to the labels before applying the kernel.
+
+\begin{theorem}\label{pool}
+For $s\le d\le k$, $f=k+q\le N$, set $a=f-d$. Choose any
+integer $a+s\le l\le f$ and put
+$\rho=(a)_q(l-a)_s/(l)_{q+s}$. Then
+\begin{equation}\label{bound}
+ \|\Delta^q P_k\|_1
+ \le \frac{2^q}{\binom{l}{q}}
+ \left[\frac{s+\sum_{j=1}^q r^j}{\rho}\right]^q
+ \E J_d^q .
+\end{equation}
+\end{theorem}
+
+\paragraph{Scope and background.}
+The earlier square-grid draft \cite[Section 9]{grid} proved a
+difference estimate by summing geometric witnesses. We give an
+independent combinatorial proof of the estimate needed there, using
+the moment bound from its Section 4. The search tree for a bounded
+hitting set is classical \cite{FPT}. Here we keep all coordinates
+queried by a tree simultaneously and count subsets of a larger
+random set on which they can change the output. The orthogonal
+polynomials used below are the classical Krawtchouk polynomials
+\cite{Griffiths}. For analytic inversion of Poisson sampling see
+\cite{JS}. Our estimate for the remainder uses a real-variable
+argument with a binomial sample size.
+
+\section{Proof by random deletions}
+
+Fix an $f$-set $F$ and an $l$-subset $R$ of it. Call a label
+attainable if it is active on $F\setminus D$ for some
+$D\subseteq R$ with $|D|\le q$. Let $T$ count these labels.
+For a $q$-set $Q\subseteq R$ call $y\in Q$ relevant if some two
+subsets of $Q$ differing just at $y$, used as deletion sets from
+$F$, give different active label sets.
+
+\begin{lemma}\label{cover}
+There is a single set $U$ of at most
+$T(s+r+\cdots+r^q)$ vertices containing every relevant coordinate
+for every such $Q$.
+\end{lemma}
+\begin{proof}
+For each attainable label take its root $A_i$. Retain only witnesses
+contained in $F$. To activate the label we must hit all retained
+witnesses by deletions and avoid deleting any root vertex.
+Start with no deletions. At a node with fewer than $q$ deletions,
+stop if every witness has been hit. Otherwise choose one unhit
+witness and branch on deleting each of its elements. An empty
+witness gives no children. Include in $U$ all root vertices and
+all edge labels of the tree. The number of tree edges per label
+is at most $\sum_{j=1}^q r^j$.
+
+If deletion of a nonroot $y$ changes the label, the larger deletion
+set $E$ activates it and $E\setminus\{y\}$ misses a witness. Follow
+the tree choosing elements of $E$ until all witnesses are hit.
+This is possible since $E$ hits every witness, and each choice is
+new. The path has length at most $|E|\le q$. It must use $y$, since
+otherwise $E\setminus\{y\}$ hits everything. A label that changes
+is attainable. This proves the simultaneous assertion.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{pool}]
+Delete a uniform $a$-subset $D$ of $R$. For each attainable label
+fix a successful deletion set $E$ of size at most $q$.
+Any $D$ containing $E$ and avoiding $A_i$ also works.
+Pad the prescriptions in $R$ to exactly $q$ deletions and $s$
+retentions, ignoring root elements outside $R$. This is possible
+since $l\ge q+s$. The probability of satisfying the padded
+prescriptions is $\binom{l-q-s}{a-q}/\binom la=\rho$. Hence,
+writing $J(S)$ for the active count,
+\begin{equation}\label{jensen}
+ T^q\le \rho^{-q}
+ \E[J(F\setminus D)^q\mid F,R]
+\end{equation}
+by linearity and Jensen's inequality. Different labels need not
+be simultaneously attainable.
+
+Now take $F$ uniform, then $R$ uniform inside $F$ and $Q$ uniform
+of size $q$ inside $R$. Denote the active set by $I(S)$. The signed
+measure
+\[
+ \sum_{E\subseteq Q}(-1)^{|E|}\delta_{I(F\setminus E)}
+\]
+has expectation $\Delta^q P_k$ by symmetry. Its norm is at most $2^q$,
+and it vanishes by pairing if any coordinate is irrelevant. Thus
+a nonzero measure requires $Q\subseteq U$, with conditional
+probability at most $|U|^q/\binom{l}{q}$. Apply Lemma~\ref{cover}
+and \eqref{jensen}. The remaining set $F\setminus D$ is uniform of
+size $f-a$. This proves \eqref{bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $s=1$ and $l=\min(2a,f)$. Since $a\ge q$, one has
+$\binom lq\gg_q a^q$ and
+\[
+ \rho=\frac{(a)_q}{(l)_q}\frac{l-a}{l-q}
+ \gg_q \frac{d}{f}.
+\]
+Indeed $l\le2a$ and $(l-a)/l$ is either $1/2$ or $d/f$.
+\end{proof}
+
+\paragraph{Different ranks.}
+If the witness size bound varies with $i$, put
+$w_i=s+\sum_{j=1}^q r_i^j$. In \eqref{bound} replace
+$(s+\sum r^j)^q\E J_d^q$ by
+$\E(\sum_{i\in I(S_d)} w_i)^q$. In Lemma~\ref{cover} sum
+the individual tree bounds, then use the weighted count in
+\eqref{jensen}. More generally one can use any deterministic
+bounds on the numbers of coordinates queried for the individual
+labels, including their roots.
+
+\paragraph{Why restrict the witnesses?}
+Track one prescribed vertex with a witness for every $m$-subset
+of the remaining vertices, on $N=2m$ sites. The label is active
+precisely when the vertex occurs and the size is at most $m$.
+Its probability drops from $1/2$ to zero in one step, although
+all moments are at most one. Thus rank cannot simply be removed
+from the constant.
+
+\section{Inverting the binomial mixture}
+
+Write $B(t)=\E P_K$ for $K\sim\operatorname{Bin}(N,t/N)$.
+Derivatives below are with respect to expected sample size $t$.
+Let $m$ be an integer tending to infinity, $p=m/N\le 1-\epsilon$
+for fixed $\epsilon>0$, and let $h$ be an integer such that
+\begin{equation}\label{scale}
+ \sqrt m=o(h),\qquad h\le m/8,\qquad
+ \E J_{m-2h}^q=O(1).
+\end{equation}
+Keep $r,s,q$ fixed. Define $H_j$ by
+\[
+ \sum_{j=0}^N H_j(k)z^j
+   =(1+(1-p)z)^k(1-pz)^{N-k}.
+\]
+
+\begin{theorem}\label{invert}
+Under \eqref{scale}, in total absolute mass,
+\begin{equation}\label{proj}
+ P_m=\sum_{j=0}^{q-1}\frac{N^j}{(N)_j}H_j(m)B^{(j)}(m)
+         + O_1\big((\sqrt m/h)^q\big).
+\end{equation}
+In particular, at $q=3$,
+\begin{equation}\label{first}
+ B(m)-P_m=\frac{N}{N-1}\frac{m(1-p)}2 B''(m)
+            + O_1\big((\sqrt m/h)^3\big).
+\end{equation}
+One may replace the moment in \eqref{scale} by the corresponding
+independent-sampling moment at mean $m-3h$.
+\end{theorem}
+
+\begin{proof}
+First, thinning a uniform $d$-set to size $l\ge s$ retains every
+active label with probability at least $(l)_s/(d)_s$. Jensen
+therefore gives
+\[
+ \E J_l^q\ge ((l)_s/(d)_s)^q \E J_d^q .
+\]
+Taking $d=m-2h$ and averaging over a binomial size of mean $m-3h$
+in $[m-4h,m-2h]$, which has probability tending to one, proves
+the assertion about moments. By Theorem~\ref{pool}, for $1\le i\le q$,
+\begin{equation}\label{diff}
+ \|\Delta^iP_k\|_1=O(h^{-i})
+ \quad (|k-m|\le h,\ k+i\le N).
+\end{equation}
+Indeed take $l=2a$ with $a=k+i-(m-2h)$, between $h$ and $3h+q$,
+at most $(k+i)/2$ for large $m$. Thus $\rho$ is bounded below. Lower moments follow by Jensen.
+
+Let $T(k)=\sum_{i<q}\binom{k-m}{i}\Delta^iP_m$, using polynomial
+binomial coefficients. We claim
+\begin{equation}\label{approx}
+ \|P_k-T(k)\|_1\le C_q ((|k-m|+q)/h)^q
+ \qquad(0\le k\le N),
+\end{equation}
+where constants may also depend on the fixed bounds in the hypotheses.
+For $|k-m|\le h$, the difference has zero forward differences
+of orders $0,\ldots,q-1$ at $m$. Sum its $q$th difference $q$ times
+towards $k$, using backward sums when $k<m$. Each sum has at most
+$|k-m|+q$ terms. Outside the interval, bound $P_k$ by one and
+each term of $T$ by \eqref{diff}. In particular the expected square
+of the left side at $K$ is $O((\sqrt m/h)^{2q})$. Indeed, in a
+centred binomial moment of order $2q$ only index patterns with
+multiplicities at least two survive, each distinct index costing
+$O(p)$.
+
+For clarity we give the orthogonal projection argument. For independent
+Bernoulli bits $X_i$ with mean $p$ and sum $K$, the variable $H_j(K)$
+is the elementary symmetric sum of degree $j$ in $X_i-p$. Thus
+\[
+ \E H_i(K)H_j(K)=\mathbf1_{\{i=j\}}D_j,\qquad
+ D_j=\binom Nj[p(1-p)]^j.
+\]
+The likelihood ratio on changing the mean from $m$ to $m+u$ is
+$\prod_i(1+u(X_i-p)/(Np(1-p)))$. Comparing coefficients gives
+\[
+ \frac{\E[P_K H_j(K)]}{D_j}=\frac{N^j}{(N)_j}B^{(j)}(m).
+\]
+Each $H_j(k)$ has degree at most $j$ in $k$ by the generating
+function. Orthogonality shows that the first $q$ span the polynomials
+of degree less than $q$. Consequently the right side of
+\eqref{proj} without its error evaluates $T$ exactly at $m$ when
+$P$ is replaced throughout by $T$.
+
+For fixed $j$, $D_j\asymp m^j$ and $H_j(m)=O_j(m^{\lfloor j/2\rfloor})$.
+Indeed the logarithm of the generating function at $m$ has zero
+linear coefficient and coefficients $O_j(m)$ in degrees $2$ through
+$j$. Hence $|H_j(m)|/\sqrt{D_j}=O_j(1)$. Cauchy--Schwarz applied
+to the residual in \eqref{approx} proves \eqref{proj}, since
+$T(m)=P_m$. Finally $H_1(m)=0$ and $H_2(m)=-m(1-p)/2$.
+\end{proof}
+\section{How much of the correction is visible in a count?}
+
+A qualitative limit suffices to identify the leading signed measure.
+Allow the observation space to depend on $N$. In the next statement
+$B$ and $P$ may include the same fixed observation kernel, with
+no dependence on sample size.
+
+\begin{corollary}\label{jet}
+Assume \eqref{scale} at $q=3$. Suppose probability measures
+$\Pi_N(u)$ for $|u|\le\eta$ satisfy
+\[
+ \|B(m+uh)-\Pi_N(u)\|_1=o(1)
+\]
+at each fixed $u$ there, with $\sup_{N,|u|\le\eta}
+\|\Pi_N^{(3)}(u)\|_1<\infty$. Assume the means are in $[0,N]$.
+Then with $\tau=m(1-p)/(2h^2)$,
+\begin{equation}\label{jet2}
+ B(m)-P_m=\tau\Pi_N''(0)+o_1(\tau).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $|t-m|\le \min(h/2,(N-m)/2)$ we have
+$\|B^{(3)}(t)\|_1=O(h^{-3})$. To see this, in \eqref{approx} centre
+the quadratic at $\lfloor t\rfloor$ and use radius $h/3$.
+For $K$ of mean $t$ the resulting residual has root mean square
+norm $O((\sqrt m/h)^3)$. Apply the coefficient identity from the
+proof with $p=t/N$, $j=3$. The quadratic is orthogonal to $H_3$,
+and $D_3\asymp m^3$. This proves the derivative bound.
+For fixed small $u>0$ take the centred second difference at
+$-u,0,u$ divided by $u^2$. The two divided differences differ
+by $o(1)$, and each derivative approximation costs $O(u)$.
+Let $u$ decrease to zero after taking the upper limit in $N$.
+Thus $h^2B''(m)=\Pi_N''(0)+o_1(1)$. The derivatives here are
+bounded by taking a fixed step. Apply \eqref{first}.
+\end{proof}
+
+Consider finitely many types of labels with independent Poisson
+counts of means $\lambda_i e^{-b_i u}$ under $\Pi_N(u)$, with
+fixed $\lambda_i>0$ and $b_i\in\mathbb R$. Given the counts let
+the locations be distributed by any fixed kernel independent of $u$
+which retains the types and counts. The third norm derivative is
+bounded on compact intervals by exponential tails. At $u=0$ put
+\[
+ X_i\sim\Pois(\lambda_i),\quad J=\sum_i X_i,\quad
+ S=\left(\sum_i b_i(X_i-\lambda_i)\right)^2-\sum_i b_i^2\lambda_i .
+\]
+The $X_i$ are independent. Differentiating twice gives
+$\Pi_N''(0)=S\Pi_N(0)$.
+
+\begin{proposition}\label{info}
+In this setting the full distance and the distance after observing
+only the total count are respectively
+\[
+ \tfrac{\tau}{2}\E|S|+o(\tau),\qquad
+ \tfrac{\tau}{2}\E|\E[S\mid J]|+o(\tau).
+\]
+Their leading coefficients coincide exactly when $S$ has a constant
+weak sign on each count level. Given a fixed count $J=j$, the
+distance between conditional laws is
+\begin{equation}\label{cond}
+ \tfrac{\tau}{2}\E[|S-\E[S\mid J]|\mid J=j]+o(\tau).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taking the image of \eqref{jet2} replaces the score by its conditional
+mean. Equality in the triangle inequality on each fibre gives the
+sign test. For conditioning let $p_j$ and $b_j$ be the respective
+count probabilities under $P_m$ and $B(m)$, and $C_j$ the conditional
+law under $P_m$. Restrict the signed difference to $J=j$, subtract
+$(b_j-p_j)C_j$ and divide by $b_j$. Both count probabilities tend
+to the positive Poisson mass and $C_j$ is within $o_1(1)$ of the
+reference conditional law. This yields \eqref{cond}.
+\end{proof}
+
+For equal $b_i$ the count retains the full leading distance.
+For unequal $b_i$ it can be useful to compute the projected score
+explicitly. With $\lambda=\sum_i\lambda_i$, let $\bar b$ and
+$\sigma_b^2$ be the mean and variance of a draw with probabilities
+$\lambda_i/\lambda$ on the values $b_i$. The multinomial conditional
+law gives
+\[
+ \E[S\mid J=j]=\bar b^2((j-\lambda)^2-\lambda)
+                      +\sigma_b^2(j-\lambda).
+\]
+Equality of the two distances to leading order only requires
+constancy of sign. Vanishing of \eqref{cond} to that order requires
+constancy of value on the specified level.
+
+\section{A graph and a Steiner triple system}
+
+We first realise two slopes using edges of sizes two and three,
+then retain both in a connected $3$-uniform hypergraph. The configuration analysis below
+keeps all vertex labels. No auxiliary randomisation of the final
+hypergraph is needed.
+
+\begin{theorem}\label{example}
+There are connected $3$-uniform hypergraphs with $N\to\infty$ and
+$m\asymp\sqrt{N\log N}$ for which Corollary~\ref{jet} holds with
+$h=\lfloor m/\log(m/2)\rfloor$, two unit intensities and slopes
+$1,2$. If $d_{\rm full}$ and $d_{\rm count}$ are the distances
+before and after retaining only the count, then
+\[
+ \liminf\frac{d_{\rm full}-d_{\rm count}}{\tau}\ge
+          \frac{4e^{-2}}{6}>0.
+\]
+Given exactly three isolates the conditional distance is
+$(9/8+o(1))\tau$.
+\end{theorem}
+
+\begin{proof}
+Let $n=2^l$, $w=\lceil n^{2/3}\rceil$, $N=2n-1+w$, and $D=(n-2)/2$. Choose the larger
+positive solution $p_0$ of $D p_0^2=\log(np_0)$ and put
+$m=\lfloor Np_0\rfloor$, $p=m/N$, $L=\log(m/2)$. The function
+$Dx^2-\log(nx)$ is strictly convex and changes sign between
+$\frac12\sqrt{\log n/n}$ and $2\sqrt{\log n/n}$ for large $n$,
+being increasing there. Thus $p\asymp\sqrt{\log n/n}$,
+$Dp^2=L+o(1)$ and $np=e^L(1+o(1))$.
+
+On the $n$ points of $\mathbb F_2^l$ take a Cayley graph with
+degree $d$ such that $pd=L+o(1)$ and all distinct pairs have
+$O(\log n)$ common neighbours. For existence, include each nonzero
+generator independently with probability $\alpha=L/(p(n-1))$.
+The degree is within $\sqrt{(n-1)\alpha}\log n$ of its mean with
+probability tending to one by Chebyshev, which suffices after
+multiplying by $p$. For each nonzero displacement the group
+splits into pairs. Twice the number of pairs with both generators
+present is the common-neighbour count, dominated by twice a
+binomial of mean $n\alpha^2/2=O(\log n)$. A Chernoff bound and
+a union bound over displacements give the assertion. Fix any
+successful graph.
+
+On a disjoint copy of the $n-1$ nonzero vectors take all triples
+$\{x,y,x+y\}$ for distinct nonzero $x,y$. Each pair is in exactly
+one triple and each vertex has degree $D$. For the moment track only isolates in this disjoint union, ignoring
+$w$ extra vertices. All $N$ vertices take part in sampling. At $p_u=(m+uh)/N$ for bounded $u$,
+\begin{equation}\label{slopes}
+ dp_u=L+u+o(1),\qquad Dp_u^2=L+2u+o(1).
+\end{equation}
+
+Prescribe $a$ distinct graph vertices and $b$ distinct vertices of the
+triple system, for fixed nonnegative integers $a,b$. If they
+contain an edge they cannot all be isolated. Otherwise, condition
+on their presence. In the graph the neighbourhood union has size
+$ad+O_a(\log n)$. Its avoidance probability is
+$\exp(-adp_u+o(1))$ since $dp_u^2+p_u\log n=o(1)$.
+
+In the triple system exclude the at most $\binom b2$ other points
+completing two prescribed points. This costs a factor $1+o(1)$.
+After removing the prescribed and excluded points, the link pairs
+form a graph of maximum degree at most $b$ with $bD+O_b(1)$ edges.
+Indeed each link is a matching and two links have no common edge.
+The probability of avoiding all occupied pairs is
+$\exp(-bDp_u^2+o(1))$. Here is a direct verification. Expose the
+avoidance tests in any order. Conditional on earlier success, each
+outside vertex has occupancy probability at most $p_u$ by the
+decreasing nature of success. For the next pair, condition also on
+all other bits. Its endpoints are independently free or forced
+absent, and the probability that either is forced is at most
+$2bp_u$ before the outside bits are fixed. Thus the conditional
+failure probability is between $p_u^2(1-2bp_u)$ and $p_u^2$.
+Sum the logarithms and use $np_u^3=o(1)$.
+Multiplying by $p_u^{a+b}$, the joint inclusion probability in
+the isolate set is consequently
+\[
+ (1+o(1))\,(e^{-u}/n)^a(e^{-2u}/(n-1))^b
+\]
+uniformly over all compatible tuples. The incompatible fraction
+is $O_{a,b}(d/n+1/n)=o(1)$ by counting pairs and triples.
+Hence for each fixed order the inclusion probabilities differ
+from the independent site model with the displayed marginal
+probabilities by $o(1)$ in summed absolute value. In particular
+the independent-sampling moments at $u=-3$ are bounded to every
+fixed order, as required by Theorem~\ref{invert}.
+
+For completeness, this implies total variation convergence for the
+entire labelled law. For a fixed size $j$ and a specified $j$-set
+$A$, expand the probability that $A$ is the exact isolate set by
+inclusion--exclusion over additional sites. Truncate before $t$
+additional sites. The summed error over $A$ is at most
+$\binom{j+t}{j}\E\binom{J}{j+t}$ by the Bonferroni inequalities.
+Here $J$ denotes the actual count in the model being estimated.
+For either model the limit of this bound is
+$(e^{-u}+e^{-2u})^{j+t}/(j!t!)$. For each retained order the
+summed difference is $o(1)$ by the preceding estimate, with
+multiplicity $\binom{j+i}{j}$ for $i$ additional sites. Send $t$
+to infinity and then truncate $j$ using the bounded first moments.
+Independent Poisson site counts with the same means change this
+law by $O(1/n)$ by summing the single-site errors. Their locations
+given the type counts are independent uniform draws in the respective
+parts. All configurations can be treated as counting measures,
+allowing repeated sites in the reference law.
+
+It remains to realise these limits with triples alone. On the $w$
+extra vertices put all triples. Replace every graph edge $\{x,y\}$
+by the $w$ triples $\{x,y,z\}$ with $z$ extra. Finally add one
+triple consisting of two fixed extra vertices and one fixed vertex
+of the Steiner system. The resulting hypergraph is connected in
+its two-section since the graph has positive degree and the Steiner
+system covers all pairs. If at least three extra vertices are sampled,
+none of them is isolated, and on the graph vertices isolation is
+exactly the original graph condition. The connecting triple can
+only remove isolates. Under independent sampling it is present
+with probability $p_u^3=o(1)$. The probability of fewer than three
+extra vertices is $\exp(-\Omega(wp_u))$ with $wp_u\gg n^{1/6}$,
+so even multiplication by $N^q$ is harmless for any fixed $q$.
+This transfers both the full labelled approximation (zero reference
+mass on extra sites) and the required independent-sampling moment
+bound. No comparison of the two models to error $o(\tau)$ was
+needed for this modification.
+
+Thus Proposition~\ref{info} applies with the claimed parameters.
+At $J=3$, for $X_2=0,1,2,3$, the scores
+$(X_1+2X_2-3)^2-5$ are $-5,-4,-1,4$ with conditional weights
+$(1,3,3,1)/8$. The mean is $-2$ and the mean absolute deviation
+from it is $9/4$. The positive contribution on this fibre has
+unconditional mass $4e^{-2}/6$ and is smaller than the absolute
+negative contribution. This yields both assertions.
+\end{proof}
+
+\section{Return to the square grid}
+
+Let $N=n^2$, $m$ be in the bounded extinction window of
+\cite[Section 9]{grid}, and $h=\lfloor n/\log n\rfloor$.
+In the notation of that paper the window coordinate is
+\[
+ v=(6/\pi^2)(m/n)^2\log n-\log n+W,\qquad
+ W=\log(W\log n)
+\]
+with the larger solution for $W$. Moving the sample size by $O(h)$
+changes $v$ by $O(1)$. The summed factorial estimates in
+\cite[Section 4]{grid} at each fixed order therefore give
+$\E J_{m-2h}^q=O_q(1)$ for every fixed $q$. Applying
+Theorem~\ref{pool} with $s=1,r=2$ proves
+$\|\Delta^qP_m\|_1=O_q((\log n/n)^q)$ directly.
+This replaces the geometric witness enumeration in
+\cite[Lemma 9.2]{grid}. The geometry is still needed for the moments
+and the spatial limit.
+
+Theorem~\ref{invert} also gives an expansion to any fixed order in
+derivatives of the \emph{actual} independent-sampling law on this
+grid, with remainder $O_1((\log n/\sqrt n)^q)$. Identifying all
+these derivatives with derivatives of a Poisson reference at that
+precision would require extra estimates. In particular the smaller
+conditional location scales in \cite[Section 9]{grid} do not follow
+from qualitative convergence alone.
+
+\paragraph{Verification and scope.}
+The accompanying exact checks cover finite changes, projection
+identities and the two-type score. The Lean module verifies the
+simultaneous cover in Lemma~\ref{cover}. The moment argument, projection
+error and limiting statements remain mathematical proofs for review.
+This draft was developed with generative AI assistance and has not
+been independently refereed.
+
+\begin{thebibliography}{9}
+\bibitem{FPT} M. Cygan et al.,
+\emph{Parameterized Algorithms}, Springer, 2015, Chapter 3.
+\href{https://doi.org/10.1007/978-3-319-21275-3}{DOI}.
+\bibitem{Griffiths} R. C. Griffiths,
+Multivariate Krawtchouk polynomials and composition birth and death
+processes, \href{https://arxiv.org/abs/1603.00196}{arXiv:1603.00196}, 2016.
+\bibitem{JS} P. Jacquet and W. Szpankowski,
+Analytical depoissonization and its applications,
+\emph{Theoretical Computer Science} \textbf{201} (1998), 1--62.
+\bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/c524c44b93dad5e911254e263c474fdee3539042/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points},
+research draft, version \texttt{c524c44}, Sections 4 and 9.
+\end{thebibliography}
+\end{document}

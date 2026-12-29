@@ -1,0 +1,4 @@
+Hitting families 2048, indispensable deletions 15536
+Pools 350, cubes 2702, forced cancellations 993
+Projection coefficients 4785, polynomial reproductions 2640
+J=3 conditional coefficient 9/8, gap at least 2/3 times exp(-2), coupled subsets 2048
