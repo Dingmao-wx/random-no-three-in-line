@@ -1,0 +1,286 @@
+\section{When one void probability determines the process}\label{entrance}
+
+In this section the initial spectrum need not be concentrated at a single speed.
+Give each vertex a deterministic mark $z_i$ in a fixed compact metric space $E$. This may include its location, type and initial cost (compactified if necessary).
+At coordinate $v$ write
+\[
+ \mathcal Z_N(v)=\sum_{i\in\calI_{t_v}}\delta_{(z_i,b_i(v))},
+ \qquad b_i(v)=t|D_i(v)|/L.
+\]
+Keep the multiplier $t/L$ fixed when varying $v$.
+Suppose \eqref{sparse} holds and
+\begin{equation}\label{positive}
+ \E\mathcal Z_N(0)\ \Rightarrow\ \eta,\qquad
+ \eta(E\times\{0\})=0.
+\end{equation}
+By Theorem~\ref{spectrum}, $\eta$ has mass $\lambda$ and is carried by $E\times(0,r]$.
+The second condition means that the limiting mean profile tends to zero on the right, by dominated convergence. It imposes no uniform positive lower bound on rates.
+
+A trajectory on $[v,w]$ records the marked isolates at $v$, each with its death coordinate in $(v,w]$ or a separate symbol for survival beyond $w$.
+We use weak convergence of these finite point measures, keeping multiplicities and using $[v,w]$ with the survival symbol isolated. Isolates born inside the window have probability $o(1)$.
+For uniform ranks use $k(v)=\lfloor m+vm/L\rfloor$, rates $m|D_i|/((N-k(0))L)$ and the coordinate $(d-m)L/m$ for a death at rank $d$. At a possible endpoint use the actual rank convention above.
+
+\begin{theorem}[Rigidity of the void probability]\label{rigidity}
+For $0\le y<1$, writing $0^0=1$, in either sampling model,
+\begin{equation}\label{voidineq}
+ \liminf \E y^{J(0)}\ \ge\ e^{-(1-y)\lambda}.
+\end{equation}
+Equality in the sense of convergence for one such $y$ is equivalent to convergence on every bounded window to the following process.
+At $v$ take a Poisson random measure of intensity $e^{-vb}\eta(dz,db)$.
+Give its points independent exponential lifetimes of rates $b$ from $v$ onwards, keeping their marks.
+The conclusion holds for both sampling models if the equality holds in either.
+Moreover, the independent conditional prediction of Theorem~\ref{criterion} holds from every fixed starting coordinate.
+\end{theorem}
+
+Thus the single scalar condition $\Prb(J(0)=0)\to e^{-\lambda}$ suffices.
+It also suffices to have $\limsup\E[J(0)(J(0)-1)]\le\lambda^2$, as shown below.
+A related project theorem \cite{convex} uses a void probability and local edge hypotheses to obtain total variation control of detailed completion records. Here we dispense with those local conditions for weak convergence of the marked trajectories. We do not specify the completing edges or assert total variation convergence on a growing label space.
+
+\begin{theorem}[Limits under independent prediction]\label{cox}
+Assume \eqref{sparse}, \eqref{positive} and the equivalent conditions of Theorem~\ref{criterion} at zero.
+Every subsequence has a further subsequence with the same trajectory limit in both models on every bounded window. It has the description in Theorem~\ref{rigidity} with $\eta$ replaced by a random measure $\Lambda$ drawn once for the entire process. Thus it is conditionally Poisson, also called a Cox process. We have
+\[
+ \E\Lambda\le\eta,\qquad
+ \operatorname{Cov}\big(H(\Lambda),K(\Lambda)\big)\ge0
+\]
+for bounded increasing Lipschitz functions $H,K$ of finitely many integrals of nonnegative continuous test functions on $E\times[0,r]$.
+The mean inequality allows escape of mass. The covariance conclusion will exclude random changes of spatial or rate composition at fixed total mass.
+\end{theorem}
+
+Thinning limits leading to random Poisson intensities are classical, see Kallenberg \cite{Kal}. The issue here is that an isolate is created by selecting its own vertex and can be destroyed by selecting other vertices. The integrals used below are not monotone in all the underlying bits.
+
+\subsection{Comparing snapshots}
+
+All limits below first send $N$ to infinity for \emph{fixed} window coordinates.
+The earlier estimates apply from any fixed starting coordinate by recentering. Indeed $Np(t_v)/m=1+O_v(1/L)$, its logarithm is $L+o(1)$ and the ratio of the two time multipliers is $1+o(1)$. Recentering changes a bounded time increment by $o(1)$, which costs $o(1)$ in the clock model by the expected sum of rates.
+For each fixed $v$ the intensity of $\mathcal Z_N(v)$ converges to
+\begin{equation}\label{transport}
+                    \eta_v(dz,db)=e^{-vb}\eta(dz,db).
+\end{equation}
+To see this, for $s<v$ condition on the full later sample.
+For an isolate at $v$ its probability of having been absent at $s$ is $O_{s,v}(1/L)$.
+If already present it was isolated throughout, and its dangerous set could only grow.
+For each dangerous vertex at $v$ choose a completing link member.
+The chance of losing any required predecessor under thinning is $O_{r,s,v}(1/L)$ by \eqref{lasttwo}.
+Consequently the expected sum of the absolute changes of rate over the persistent isolates is $O_{r,s,v}(1/L)$ by the first moment bound on the sum of rates.
+By \eqref{forward}, summing the marginal errors over initial isolates costs $O_{r,s,v}(1/L)$. Hence for bounded Lipschitz $f$,
+\begin{equation}\label{transporttest}
+ \E\mathcal Z_N(v)(f)=
+ \E\mathcal Z_N(s)(e^{-(v-s)b} f)+o(1).
+\end{equation}
+This gives \eqref{transport} directly for $v>0$. For $s<0$ use $v=0$ and tightness at $s$ from Section~\ref{meanproof}. Multiplication by $e^{sb}$ identifies every subsequential limit uniquely.
+
+Couple both sampling rules by ordering the exponential times. The mark comparison of Theorem~\ref{order} applies at every fixed coordinate.
+For a given $v$ the two central sizes can differ by more than the fluctuation of the binomial size. Their deterministic difference is $o(m/L)$ since $p\to0$.
+Use a deterministic bracket containing both centres and an additional $\lceil2\sqrt m L\rceil$ ranks on either side. The same thinning proof works since the bracket width is $o(m/L)$, both endpoint means tend to the mass of $\eta_v$, and the expected number of births in it is $o(1)$.
+This also transfers small pair intersections: on persistent isolates the change in an intersection size is bounded by the sum of the two changes in set size, before adjusting the asymptotically equivalent multipliers.
+
+The two trajectory laws have the same subsequential limits.
+Indeed their endpoint sets agree with high probability in the coupling, their marks at the start differ by $o_{\Prb}(1)$ uniformly over these isolates, and births inside either window are negligible.
+For the exposed ranks in a bounded coordinate interval the difference of the two time coordinates tends uniformly to zero in probability. To check this, at each point of a fixed mesh the binomial count differs from the corresponding deterministic rank by $o_{\Prb}(m/L)$ by concentration. Use monotonicity between mesh points and then refine the mesh, starting on a slightly enlarged interval.
+Together with tightness of the initial count this proves the assertion.
+We may therefore work with exponential arrivals.
+
+
+\subsection{A monotone comparison of generating functions}
+
+Fix $h=1-y\in(0,1]$. For $s\le0$ put
+\[
+ V_N(s)=\E\prod_{i\in\calI_{t_s}}\big(1-h e^{s b_i(s)}\big).
+\]
+Then $V_N(0)=\E y^{J(0)}$. For fixed $s<v\le0$,
+\begin{equation}\label{ascending}
+                  V_N(v)\ge V_N(s)-o(1).
+\end{equation}
+Indeed replace each later mark by its earlier value, at expected cost $o(1)$ by the argument of \eqref{transporttest}. Ignore births and apply Theorem~\ref{clock}.
+Conditional on the starting sample, the later product is now
+$\prod_i (1-h e^{v b_i(s)} Y_i)$ for the common-clock survival indicators $Y_i$.
+Positive association as in Theorem~\ref{criterion} bounds its expectation below by the product of expectations. This gives \eqref{ascending} since the marginal survival probabilities are $e^{-(v-s)b_i(s)}$.
+
+At $s=-T$ define a random finite measure
+\[
+ R_{N,T}=e^{-Tb}\mathcal Z_N(-T).
+\]
+For fixed $T>0$, $\E R_{N,T}\Rightarrow\eta$ and
+\begin{equation}\label{rare}
+ \E\mathcal Z_N(-T)(e^{-2Tb})\longrightarrow
+ \epsilon_T:=\int e^{-Tb}\,d\eta\longrightarrow0\qquad (T\to\infty).
+\end{equation}
+For $x_i\in[0,1]$ the product of $1-x_i$ differs from $\exp(-\sum_i x_i)$ by at most $\sum_i x_i^2/2$ by telescoping.
+Therefore $\liminf_N V_N(-T)\ge e^{-h\lambda}-\epsilon_T/2$ by Jensen. This proves \eqref{voidineq}.
+
+Assume now convergence to equality. For each fixed $s<0$, by first comparing with $-T<s$ and then sending $T$ to infinity, $V_N(s)\to e^{-h\lambda}$.
+In the comparison from $s$ to zero the association gap must vanish in expectation.
+For any pair its conditional lower bound is
+\[
+ h^2 e^{s(b_i(s)+b_j(s))}
+      \left(e^{-s t |D_i(s)\cap D_j(s)|/L}-1\right)
+       \prod_{\ell\ne i,j}(1-h e^{s b_\ell(s)}).
+\]
+This follows by grouping the pair first.
+With probability arbitrarily close to one the count is bounded by a fixed $K$ and all rates lie in $[\delta,K]$ for some $\delta>0$, by \eqref{transport} and \eqref{positive}.
+There the displayed bound dominates a positive constant times the scaled intersection. This works also for $h=1$ because $s<0$.
+Thus Theorem~\ref{criterion} applies from every fixed negative time. The same is true at all later times by the negligible growth of dangerous sets along persistent isolates and the negligible birth probability.
+
+\subsection{A random directing measure}
+
+For the proof of Theorem~\ref{cox}, the small-intersection condition at zero alone suffices.
+It propagates forwards as just explained. It also propagates backwards to any fixed $s<0$.
+If a large intersection is present at $s$, choose a witnessing pair measurably.
+On the event of maximum rate at most $K$, the conditional clock probability of both surviving to zero is at least $e^{2sK}$. The expected coupling error tends to zero and intersections cannot shrink while both survive. Let $K$ increase, using tightness at $s$. This proves propagation.
+
+Use the compact mark space $E\times[0,\infty]$ with the usual one-point compactification of the half-line.
+Starting from any subsequence, extract further so that $R_{N,T}$ converges in distribution to a random measure $R_T$ for each positive integer $T$.
+This is possible by its bounded expected mass. For every nonnegative continuous $f$, truncation gives $\E R_T(f)\le\eta(f)$, so these measures are supported on $E\times[0,r]$ almost surely. Take integers $T\to\infty$ along which $R_T\Rightarrow\Lambda$. Again $\E\Lambda\le\eta$.
+
+Fix a bounded window $[v,w]$ and take $T>|v|+1$.
+From $-T$ the independent approximation is valid up to $w$.
+Keep the initial marks of the survivors to $v$ by the rate comparison in \eqref{transporttest}.
+Conditional on the starting sample at $-T$, each point survives independently to $v$ with probability $e^{-(T+v)b}$. After that it has an independent exponential lifetime of rate $b$.
+Replacing these independent indicators by Poisson variables of the same means costs at most the sum of squared probabilities in total variation, by coupling each coordinate. Its expected value tends to
+\[
+ \int e^{-(T+2v)b}\,d\eta,
+\]
+which vanishes as $T$ increases.
+The resulting Poisson intensity at $v$ is $e^{-vb}R_{N,T}$.
+For fixed $T$ it converges in law to $e^{-vb}R_T$.
+If $v<0$, truncate at $b>K>r$ first: the discarded expected mass tends to zero by \eqref{transport} since $e^{-(T+v)b}$ is bounded and the limiting intensity is supported on $[0,r]$.
+Marking by a censored exponential lifetime is continuous in the rate, also at zero, by the explicit survival function. Poisson laws depend continuously on finite intensities under weak convergence, as follows by conditioning on the count.
+Sending $T$ along the chosen integers gives the claimed Cox limit for this window.
+The same extraction works for every fixed window because only the laws of $R_{N,T}$ entered it. Consistency also follows by drawing, given $\Lambda$, a Poisson process of death records with intensity
+\[
+                   \Lambda(dz,db)\, b e^{-ub}\,du,\qquad u\in\mathbb R.
+\]
+There is no mass at $b=0$. Records with death coordinate greater than $v$ are exactly those present at $v$.
+
+
+\subsection{Positive association after a long thinning}
+
+We prove the covariance assertion. For a bounded function $F$ of independent Bernoulli bits of parameter $\rho$ let $\Delta_i F$ denote its value at bit $i$ set to one minus its value at zero.
+Set
+\[
+ \mathcal E_+(F)=\sum_i \rho(1-\rho)\E[(\Delta_i F)_+^2].
+\]
+Then for bounded $F,G$,
+\begin{equation}\label{almost}
+ \operatorname{Cov}(F,G)\ge
+ -\sqrt{\mathcal E_+(F)\Var(G)}-\sqrt{\mathcal E_+(G)\Var(F)} .
+\end{equation}
+Indeed expose the bits in any order. The martingale difference of $F$ is $(X_i-\rho)d_iF$, where $d_iF$ is the conditional mean of $\Delta_iF$ given the preceding bits.
+Orthogonality gives the covariance as $\sum_i\rho(1-\rho)\E[d_iF\,d_iG]$ and the analogous variance identities.
+Use $xy\ge-x_+|y|-y_+|x|$, Cauchy--Schwarz and conditional Jensen for the squared positive parts. This proves \eqref{almost}.
+
+Take $F=H(R_{N,T})$ at the earlier time $-T$, where $H$ is bounded, Lipschitz and increasing in finitely many integrals of nonnegative functions $f_j$ of the marks. Similarly take $G=K(R_{N,T})$.
+First take the $f_j$ Lipschitz in $b$, strictly positive, and extend them constantly above $r$. For all sufficiently large $T$ each $e^{-Tb} f_j(z,b)$ is nonincreasing in $b$ uniformly in $z$, since a Lipschitz bound for $\log f_j$ suffices.
+Changing a bit from zero to one may eliminate old isolates. For each surviving old isolate its dangerous set can only grow: the newly added vertex was not dangerous, and the old witnesses persist.
+Thus only the new vertex itself can increase any of the integrals.
+Writing $\rho=p(t_{-T})$, we get
+\[
+ \mathcal E_+(F)\le C_H \sum_i \Prb(i\in\calI_{t_{-T}})
+        \E[e^{-2Tb_i(-T)}\mid i\in\calI_{t_{-T}}]
+ = C_H \E\mathcal Z_N(-T)(e^{-2Tb}),
+\]
+omitting impossible isolates. The constant depends on the suprema and Lipschitz data but not on $T$.
+Indeed the factor $\rho$ pays for setting the new bit to one.
+By \eqref{rare} and \eqref{almost}, first taking $N$ and then $T$ to infinity proves the desired covariance inequality. Approximate arbitrary nonnegative continuous tests uniformly on the compact support by strictly positive Lipschitz functions, and use bounded convergence for the outer functions. This completes Theorem~\ref{cox}.
+
+\subsection{Equality determines all marks}
+
+Under the equality hypothesis of Theorem~\ref{rigidity} we may now apply Theorem~\ref{cox}.
+For $X=\Lambda(1)$, bounded convergence in law of the generating function gives
+\[
+         e^{-h\lambda}=\E e^{-hX}\ge e^{-h\E X}\ge e^{-h\lambda}.
+\]
+Strict convexity forces $X=\lambda$ almost surely and the measure inequality gives $\E\Lambda=\eta$.
+For any continuous $0\le f\le1$, the two integrals $\Lambda(f)$ and $\Lambda(1-f)$ have nonnegative covariance by Theorem~\ref{cox}, using outer truncation at $\lambda$.
+Their sum is constant, so this covariance is $-\Var(\Lambda(f))$.
+A countable determining family gives $\Lambda=\eta$ almost surely.
+This holds along every extracted subsequence, proving convergence. The converse is immediate from the Poisson count at zero.
+
+For the factorial moment assertion use $y=1-h$ with $0<h<1$.
+The first three terms of inclusion-exclusion bound
+$\E(1-h)^{J(0)}\le1-h\E J(0)+\tfrac12 h^2\E[J(0)(J(0)-1)]$.
+In \eqref{ascending} compare any fixed $s<0$ to zero.
+The upper limit of the expected association gap is at most
+$1-h\lambda+h^2\lambda^2/2-e^{-h\lambda}=O(h^3)$.
+On bounded counts and bounded rates its pair lower bound is at least a fixed positive constant times $h^2$ times the scaled intersection, uniformly for $0<h\le1/2$.
+Letting $h\downarrow0$ therefore forces small intersections, as before.
+Theorem~\ref{cox} now applies. Bounded second moments imply $\E X=\lambda$ by uniform integrability of the counts, and truncation gives $\E X^2\le\lambda^2$ from the factorial moment hypothesis. Thus $X$ is constant and the same covariance argument concludes the proof.
+
+
+\subsection{A finite bound for the fluctuations of a marked part}
+
+Here is a quantitative version of the argument for independent sampling. Take $0<T<L$ and abbreviate $R=R_{N,T}$, $X=R(1)$, $a=\E X$,
+$Q=\E\mathcal Z_N(-T)(e^{-2Tb})$.
+For any deterministic test $0\le f(z,b)\le1$ such that both $e^{-Tb}f$ and $e^{-Tb}(1-f)$ are nonincreasing in $b$, put
+\[
+ F=\min(R(f),a),\qquad G=\min(R(1-f),a).
+\]
+In particular one may use the indicator of any fixed region of the mark space $E$, regardless of its boundary. Define
+\[
+ D=\Prb(J(0)=0)-e^{-a}+Q/2+
+       \frac{rT}{L-T}\E J_{t_{-T}},\qquad B=e^aD .
+\]
+
+\begin{proposition}\label{finitepart}
+We have $D\ge0$ and
+\[
+ \E|X-a|\le\sqrt{2eB}+eB,\qquad
+ \Var(F)+\Var(G)\le 2a\,\E|X-a|+4Q.
+\]
+The mean loss due to clipping either part is at most $\E|X-a|$.
+\end{proposition}
+\begin{proof}
+From $-T$ to zero apply \eqref{cost} with scale $L-T$ and horizon $T$.
+In the clock model the conditional void probability dominates the product of marginal death probabilities.
+The product comparison following \eqref{rare} therefore gives
+$0\le \E e^{-X}-e^{-a}\le D$.
+For $d=X-a$, the mean of $e^{-d}-1+d$ is at most $B$.
+For $|d|\le1$ this function is at least $d^2/(2e)$ by Taylor's formula.
+For $|d|\ge1$ it is at least $|d|/e$ by convexity along either ray and the values at $\pm1$. Splitting and using Cauchy--Schwarz proves the first assertion.
+
+Only the new vertex can contribute a positive increase to either part. Since $f^2+(1-f)^2\le1$, the argument for \eqref{almost} yields
+$\mathcal E_+(F)+\mathcal E_+(G)\le Q$.
+Write $S=\Var(F)+\Var(G)$.
+Equation \eqref{almost} and Cauchy--Schwarz imply
+$-2\operatorname{Cov}(F,G)\le2\sqrt{QS}\le S/2+2Q$.
+Pointwise $|F+G-a|\le\min(a,|X-a|)$, so
+$\Var(F+G)\le a\E|X-a|$.
+Combining these bounds proves the variance estimate.
+Each clipping loss is bounded by $(X-a)_+$.
+\end{proof}
+
+\subsection{Three examples on connected graphs}
+
+\paragraph{A zero rate can hide a non-Poisson law.}
+Let $N=m^3$, $p=m^{-2}$ with integer $m\to\infty$.
+Make a clique of $\lfloor1/p\rfloor$ vertices. Put $\theta=e^{-1}$,
+$\delta=-\log(1-\theta)-\theta>0$.
+Use the remaining vertices for a complete bipartite graph with smaller side of size $\lfloor\log(m/\delta)/t\rfloor$ and join the two components by one edge.
+The joining edge changes the expected count by at most $2p^2$.
+The clique gives a Bernoulli count tending in law to $\operatorname{Bernoulli}(\theta)$ since it contributes exactly when it has one selected vertex.
+On the bipartite graph the large side contributes mean tending to $\delta$ because the smaller side is empty with probability asymptotic to $\delta/m$. The smaller side contributes $o(1)$.
+Both contributions vanish in probability.
+The limiting mean is $\lambda=\theta+\delta$ and the limiting void probability is $1-\theta=e^{-\lambda}$, yet the limiting count is Bernoulli. The clique accounts for positive intensity at rate zero.
+
+\paragraph{Positive rates need not give independent deaths.}
+With the same $N,p$ fix $0<a<1$, $\beta>0$ and make $\lfloor m^a\rfloor$ disjoint groups of $\lfloor\beta/p\rfloor$ roots.
+All remaining vertices form a clique.
+Assign each group a disjoint block of $\lfloor aL/t\rfloor$ clique vertices and join each root to every vertex of its block.
+There is room since $m^a L/p=o(N)$.
+The clique contributes negligible mean, and each group contributes its selected roots precisely when its block is empty, with probability asymptotic to $m^{-a}$.
+Each contributing isolate has rate tending to $a$.
+The count generating function tends to
+$\exp(\exp(\beta(y-1))-1)$ by independence across groups.
+The mean tends to $\beta$ and the void limit strictly exceeds $e^{-\beta}$.
+With probability bounded away from zero some empty block has at least two selected roots, and its first arrival kills them together. Thus even a single positive rate can support a non-Poisson limit.
+
+
+\paragraph{Independent lifetimes with a random intensity.}
+For an explicit intermediate case let $N=n^5$, $p=1/n$, so $m=n^4$.
+Use $\lfloor\beta n^2\rfloor$ roots and a clique on the remainder.
+Each root is adjacent to a private block of $\lfloor(\log n)/t\rfloor$ clique vertices and also to a single common block of $\lfloor\gamma/t\rfloor$ clique vertices, $\gamma>0$. All blocks are disjoint except for the deliberate sharing of the common block, and they use $O(n^3\log n)$ vertices.
+If the common block is occupied there are no isolated roots. Otherwise the root indicators are independent with probabilities asymptotic to $n^{-2}$.
+The mean tends to $\beta e^{-\gamma}$, with rate $1/4$ and pair intersection rate tending to zero.
+The count law tends to the mixture of a Poisson law of mean $\beta$ with weight $e^{-\gamma}$ and zero otherwise.
+The limiting directing mass is therefore random even though the independent prediction criterion holds.

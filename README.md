@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**One void probability determines the marked process.** Under the [positive-rate condition](reports/spectrum.md#a-single-void-probability), convergence to the Poisson void probability at one time forces a Poisson process on every bounded window. [Theorems 6.1–6.2](manuscripts/spectrum/spectrum.pdf#page=10) explain how positive association prevents a random composition of rates at fixed total mass.
+
 **Which extinction profiles occur?** The [classification and prediction paper](manuscripts/spectrum/spectrum.pdf) identifies all local isolate mean profiles in arbitrary bounded-rank hosts and realises them in connected uniform hypergraphs. A [single bounded observation](reports/spectrum.md) tests whether independent lifetimes predict the entire forward path on a bounded window.
 
 **The intermediate grid curve.** [An allocation formula](reports/grid-curve.md) uses different costs for sites on active and vacant coordinate lines. [Theorem 1.1](manuscripts/grid-curve/grid-curve.pdf#page=2) derives the limiting error for both experiments. [Section 7](manuscripts/grid-curve/grid-curve.pdf#page=13) gives a dual formula and an explicit segment. This is a research draft for independent review.

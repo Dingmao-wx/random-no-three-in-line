@@ -11,11 +11,21 @@ Fix a sequence of finite host hypergraphs of rank at most $r+1$. Sample vertices
 * For independent predictions, Theorem 4.3 compares the probability of retaining no later isolates after fair thinning with the initial independent-clock formula. Asymptotic agreement at one fixed positive time is necessary and sufficient. A Poisson limit for the initial rates and one compatible Poisson count limit suffice by Corollary 4.4.
 * The classification concerns means. The complete bipartite example on page 8 has a positive limiting mean but the count converges in probability to zero.
 
+## A single void probability
+
+[Section 6](../manuscripts/spectrum/entrance.tex) goes beyond the classification of the mean. Work along a sequence with a convergent intensity of the initial location and rate marks. Assume its rate marginal has no atom at zero. Equivalently, the limiting mean curve tends to zero as the window coordinate tends to positive infinity.
+
+* Theorem 6.1 gives a lower bound of $e^{-\lambda}$ on the limiting probability of seeing no isolate, in the sense of a lower limit. Convergence to this value at one time forces the marked Poisson limit on every bounded window. The upper bound $\lambda^2+o(1)$ on the second factorial moment at that time also suffices.
+* Theorem 6.2 allows random directing measures if the conditional independent prediction test holds. The proof uses rare thinning from an earlier time, related to [Kallenberg's thinning limits](https://doi.org/10.2307/3212440). Positive association of the random mixing measure is needed to rule out random compositions at fixed mass. It follows here by bounding the increases due to one newly sampled vertex. The proof does not assume that the isolate count is monotone.
+* Proposition 6.3 bounds the variance of a clipped part of the early intensity at finite size. [Three examples](../manuscripts/spectrum/spectrum.pdf#page=15) show what fails with a zero rate, with shared deaths and with a random directing mass. The Poisson conclusion concerns weak convergence of marked records. The clock approximation concerns expected conditional total variation on the actual labelled path.
+
+The [exact test](../manuscripts/spectrum/check_entrance.py) uses independent fair bits at the earlier time and a second fair inclusion round. It checks the old-isolate void bound and the birth correction, the squared covariance inequality and the variance bound on every simple graph on five vertices. Run `python -B manuscripts/spectrum/check_entrance.py` and compare the [transcript](spectrum-entrance-check.txt).
+
 ## Proof dependencies
 
-Sections 1–5 contain the proofs of the classification and prediction results. The proof of Lemma 2.1 adapts the [PPZ coding argument](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/PaturiPudlakZane_1997_focs.pdf) to biased bits. Its comparison with the [small-minterm threshold bound](https://arxiv.org/abs/1312.2432) is on page 3. The lower entropy bound is the monotone biased edge-isoperimetric inequality. The clock model uses classical multivariate exponential shocks. The manuscript cites these separately. No priority claim is made for the general results pending independent literature review.
+Sections 1–6 contain the proofs of the classification and prediction results. The proof of Lemma 2.1 adapts the [PPZ coding argument](https://courses.cs.washington.edu/courses/cse599i/24sp/papers/PaturiPudlakZane_1997_focs.pdf) to biased bits. Its comparison with the [small-minterm threshold bound](https://arxiv.org/abs/1312.2432) is on page 3. The lower entropy bound is the monotone biased edge-isoperimetric inequality. The clock model uses classical multivariate exponential shocks. The manuscript cites these separately. No priority claim is made for the general results pending independent literature review.
 
-Section 6.1 uses the signed inversion from [uniform slices](../manuscripts/slices/slices.pdf). Section 6.2 uses the static estimates of [the boundary paper](../manuscripts/edge-law/edge-count.pdf), without using its Section 6. The conclusion there applies in a bounded extinction window. It does not establish the longer prediction range studied in [the grid path paper](../manuscripts/clocks/clocks.pdf).
+Section 7.1 uses the signed inversion from [uniform slices](../manuscripts/slices/slices.pdf). Section 7.2 uses the static estimates of [the boundary paper](../manuscripts/edge-law/edge-count.pdf), without using its Section 6. The conclusion there applies in a bounded extinction window. It does not establish the longer prediction range studied in [the grid path paper](../manuscripts/clocks/clocks.pdf).
 
 ## Reproduction
 

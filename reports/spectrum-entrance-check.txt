@@ -1,0 +1,3 @@
+graphs: 1024
+early samples: 32768
+marked variance checks: 3072
