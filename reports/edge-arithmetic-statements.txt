@@ -1,0 +1,24 @@
+EdgeVisibility.center_additive.{u_1} {ι : Type u_1} (s : Finset ι) (u : ι → ℝ) (hu : ∑ a ∈ s, u a = 1) (K : ι → ι → ℝ)
+  (f g : ι → ℝ) (c : ℝ) (x y : ι) :
+  EdgeVisibility.center s u (fun i j => K i j + f i + g j + c) x y = EdgeVisibility.center s u K x y
+EdgeVisibility.center_row_zero.{u_1} {ι : Type u_1} (s : Finset ι) (u : ι → ℝ) (hu : ∑ a ∈ s, u a = 1) (K : ι → ι → ℝ)
+  (x : ι) : ∑ y ∈ s, u y * EdgeVisibility.center s u K x y = 0
+EdgeVisibility.product_marginals (a b l r t : ℝ) :
+  (a + t * l) * (b + t * r) = a * b + t * (l * b + a * r) + t ^ 2 * l * r
+EdgeVisibility.merge_identity (a b c d p : ℝ) :
+  a + (b + c + d) * (1 - p) - (a + (b + c) * (1 - p) + d * (1 - p) ^ 2) = d * p * (1 - p)
+EdgeVisibility.count_recenter (k c j m : ℝ) :
+  k / 2 * ((j - m) ^ 2 - j) - c * ((j - m) ^ 2 - m) + c * (j - m) = (k - 2 * c) / 2 * ((j - m) ^ 2 - j)
+EdgeVisibility.residue_pair (d e h : ℕ) (hh : h ≠ 0) (hd : d ≠ 0) (he : e ≠ 0) :
+  ↑h ^ 2 / ↑(d.lcm e) ^ 2 * (↑d ^ 2 / ↑h ^ 2) * (↑e ^ 2 / ↑h ^ 2) = ↑(d.gcd e) ^ 2 / ↑h ^ 2
+EdgeVisibility.parity_excess : (1 - 1 / 2 ^ 2) / (2 + 1) ^ 2 = 1 / 12
+EdgeVisibility.prime_term (r : ℝ) (hr : 2 ≤ r) : 3 / 8 ≤ (r ^ 2 - 1) / (r * (r + 2))
+EdgeVisibility.gain_away_from_one (w : ℕ → ℝ) (hw : ∀ (i : ℕ), 0 ≤ w i) (ha : 8 / 11 < w 1)
+  (hp : ∀ (r : ℕ), Nat.Prime r → ↑r ^ 2 * w r = w 1 * ((↑r ^ 2 - 1) / (↑r * (↑r + 2)))) (k : ℕ) (hk : k ≠ 0)
+  (hk' : k ≠ 1) : 1 < EdgeVisibility.ratio w k
+EdgeVisibility.one_deficit_tv (f : ℕ → ℝ) (hf : HasSum f 0) (h1 : f 1 ≤ 0) (ho : ∀ (k : ℕ), k ≠ 1 → 0 ≤ f k) :
+  HasSum (fun k => |f k|) (-2 * f 1)
+EdgeVisibility.visibility (w base f : ℕ → ℝ) (hw : ∀ (i : ℕ), 0 ≤ w i) (ha : 8 / 11 < w 1) (hb : w 1 ≤ 1)
+  (hp : ∀ (r : ℕ), Nat.Prime r → ↑r ^ 2 * w r = w 1 * ((↑r ^ 2 - 1) / (↑r * (↑r + 2)))) (hn : ∀ (k : ℕ), 0 ≤ base k)
+  (hf : HasSum f 0) (hz : f 0 = 0) (hratio : ∀ (k : ℕ), k ≠ 0 → f k = base k * (EdgeVisibility.ratio w k - 1)) :
+  HasSum (fun k => |f k|) (2 * base 1 * (1 - w 1))

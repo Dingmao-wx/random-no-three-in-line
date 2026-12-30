@@ -873,3 +873,6 @@ name = "IsolationSpectrum"
 
 [[lean_lib]]
 name = "IsolationEntrance"
+
+[[lean_lib]]
+name = "EdgeVisibility"

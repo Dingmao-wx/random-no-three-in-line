@@ -13,3 +13,19 @@ lake build EdgeCount
 lake env lean --trust=0 CheckEdgeCount.lean
 lake env lean --trust=0 PrintEdgeCount.lean
 ~~~
+
+### The pair correction and visibility
+
+[Section 7](../manuscripts/edge-law/arithmetic.tex) · [Lean proofs](../lean/EdgeVisibility.lean) · [Statements](edge-arithmetic-statements.txt) · [Axiom report](edge-arithmetic-axioms.txt) · [Finite checks](edge-arithmetic-check.txt)
+
+The second module has 11 theorems. The double centring operation on a finite space kills any sum of separate one-site functions and a constant. Each centred row has weighted sum zero. Other lemmas give the product expansion, the numerator identity in the merge, the count recentering identity, the gcd/lcm factor in a residue collision and the coefficient for parity.
+
+The last theorem, `visibility`, takes as inputs a signed mass function on the natural numbers with zero sum and zero value at zero, its divisor-ratio representation on positive integers, nonnegative weights, the stated bounds on the weight at one and the prime weights. It proves that the infinite sum of absolute values equals twice the deficit at one. Its proof obtains the positive sign at each larger integer using just one prime divisor. This does not formalise the construction of the limiting probability law, convergence of the grid potentials, uniform factorial estimates, tightness, the prime product bound or convergence of the signed error. These inputs still need independent mathematical review.
+
+Run `python -B manuscripts/edge-law/check_arithmetic.py` from the repository root. In `lean/` run the following commands.
+
+~~~sh
+lake build EdgeVisibility
+lake env lean --trust=0 CheckEdgeVisibility.lean
+lake env lean --trust=0 PrintEdgeVisibility.lean
+~~~
