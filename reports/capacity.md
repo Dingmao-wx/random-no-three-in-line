@@ -57,3 +57,19 @@ Run `python -B manuscripts/capacity/check_projection.py` at the repository root 
 * [Dual verification](../manuscripts/capacity/projection_dual.py) uses the four polynomial tests. The flat test bounds the minimum from below. The outer and inner tests bound the radial moment and two weighted optima. The spread test controls the collision integral by its mean and variance under the uniform law. Section 6 describes the integer scales and rounding directions.
 * Theorem 4.1 applies to positive transforms under the hypotheses of Section 2. The existence of arbitrarily precise certificates for polynomial weights also uses the deterministic allocation lemma of the grid draft. The program verifies the particular witnesses in Theorem 5.1. It does not implement the general search.
 * Theorem 5.1 concerns a variational problem. For the sample interpretation see the [grid draft](../manuscripts/grid/grid.pdf#page=3), Theorems 1.2, 10.1 and 11.1. In particular the almost-sure bound in Corollary 5.2 uses the displacement inequality for independent retention with probability 1/n or sampling exactly n sites uniformly. The [deterministic marginal problem](https://rstation.ai/problems/no_three_in_line/papers/132) involves additional constraints. These constants do not solve the full-grid problem.
+
+### Lean checks for the projection bounds
+
+[Module](../lean/ProjectionBounds.lean) · [Eleven statements](capacity-projection-statements.txt) · [Axiom report](capacity-projection-axioms.txt)
+
+* `signed_cubic` and `projection_bound` prove the tangent inequality for signed tests and its finite weighted sum. `submeasure_envelope` proves the equivalence between testing all fractional restrictions and testing a positive part. `cover` gives the finite weak duality inequality.
+* `gram_one` obtains the variance bound from all linear combinations of two tests. `spline_cubic` checks the endpoint identity after termwise integration.
+* `energy_bounds`, `mass_bounds`, `radius_bounds`, `collision` and `displacement` check the implications of the indicated real inequalities, using the rounded constants in the report and Mathlib bounds on pi. The last two use finite real quantities. Infinite values are handled separately in the manuscript.
+
+The proofs take the witness enclosures as hypotheses. The Python verifier, measure arguments, strong duality, weighted profile calculations and random-grid limit theorems are outside this module. From the `lean` directory run
+
+~~~sh
+lake build ProjectionBounds
+lake env lean --trust=0 CheckProjectionBounds.lean
+lake env lean --trust=0 PrintProjectionBounds.lean
+~~~

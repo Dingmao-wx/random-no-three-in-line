@@ -1,0 +1,24 @@
+ProjectionBounds.signed_cubic (x p y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : p ≤ y ^ 2) : 3 * p * x - 2 * y ^ 3 ≤ x ^ 3
+ProjectionBounds.projection_bound.{u_1} {ι : Type u_1} (s : Finset ι) (w x p y : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
+  (hx : ∀ i ∈ s, 0 ≤ x i) (hy : ∀ i ∈ s, 0 ≤ y i) (hp : ∀ i ∈ s, p i ≤ y i ^ 2) :
+  3 * ∑ i ∈ s, w i * p i * x i - 2 * ∑ i ∈ s, w i * y i ^ 3 ≤ ∑ i ∈ s, w i * x i ^ 3
+ProjectionBounds.submeasure_envelope.{u_1} {ι : Type u_1} (s : Finset ι) (w h : ι → ℝ) (c : ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
+  (∀ (f : ι → ℝ), (∀ i ∈ s, 0 ≤ f i ∧ f i ≤ 1) → ∑ i ∈ s, w i * f i * h i ≤ c) ↔ ∑ i ∈ s, w i * max (h i) 0 ≤ c
+ProjectionBounds.cover.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (s : Finset ι) (t : Finset κ) (w b : ι → ℝ)
+  (a cost : κ → ℝ) (g : κ → ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) (ha : ∀ j ∈ t, 0 ≤ a j)
+  (hc : ∀ i ∈ s, b i ≤ ∑ j ∈ t, a j * g j i) (hg : ∀ j ∈ t, ∑ i ∈ s, w i * g j i ≤ cost j) :
+  ∑ i ∈ s, w i * b i ≤ ∑ j ∈ t, a j * cost j
+ProjectionBounds.gram_one (d v χ : ℝ) (hv : 0 < v) (H : ∀ (a b : ℝ), (a + b * d) ^ 2 ≤ χ * (a ^ 2 + b ^ 2 * v)) :
+  d ^ 2 ≤ (χ - 1) * v
+ProjectionBounds.spline_cubic (x y : ℝ) :
+  4 * (x ^ 3 + 3 * x ^ 2 * (y - x) / 2 + x * (y - x) ^ 2 + (y - x) ^ 3 / 4) = (x + y) * (x ^ 2 + y ^ 2)
+ProjectionBounds.energy_bounds (J z B : ℝ) (hz : 1.2910400007 ≤ z) (hb : B ≤ 1.2910360718) (h : 3 * z - 2 * B ≤ J)
+  (hj : J ≤ 1.2914456525) : 1.291047 < J ∧ J < 1.291446
+ProjectionBounds.mass_bounds (J s : ℝ) (hl : 1.291047 ≤ J) (hu : J ≤ 1.291446) (hs : 0 ≤ s)
+  (h : 2 * J * s ^ 2 = Real.pi ^ 2) : 1.95477 < s ∧ s < 1.95508
+ProjectionBounds.radius_bounds (z : ℝ) (outer : (1.2567140609 + z / 25) ^ 3 ≤ 1.291446 * 1.2914904798 ^ 2)
+  (inner : (1.3252642869 - z / 25) ^ 3 ≤ 1.291446 * 1.2914738586 ^ 2) : 0.8449 < z ∧ z < 0.8691
+ProjectionBounds.collision (m B J v χ z : ℝ) (hm : 1.2945281048 ≤ m) (hb : B ≤ 1.2915527168) (hj : J ≤ 1.291446)
+  (hv : 0 < v) (hu : v ≤ 208308e-10) (h : 3 * z - 2 * B ≤ J)
+  (H : ∀ (a b : ℝ), (a + b * (m - z)) ^ 2 ≤ χ * (a ^ 2 + b ^ 2 * v)) : 1.435 < χ
+ProjectionBounds.displacement (s χ D : ℝ) (hs : 1.95477 ≤ s) (hc : 1.435 ≤ χ) (hd : s ^ 2 / 4 * χ ≤ D) : 1.370 < D

@@ -897,3 +897,6 @@ name = "Reconstruction"
 
 [[lean_lib]]
 name = "Capacity"
+
+[[lean_lib]]
+name = "ProjectionBounds"
