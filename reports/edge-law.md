@@ -4,9 +4,9 @@
 
 ### What does the count miss?
 
-[22-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
+[28-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
 
-This is an alternative version of the same paper for review, with Sections 6 and 7 on count projection and visibility. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
+This is an alternative version of the same paper for review, with Sections 6–8 on count projection, shifted gcd weights and dependence. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
 
 Let $G_n$ be the distance in total variation between the two isolate processes minus the distance between the two count laws. Under equal priors $G_n/2$ is the improvement in optimal classification probability. This differs from the distance between two laws conditioned on having exactly $j$ isolates.
 
@@ -18,15 +18,25 @@ Run `python -B manuscripts/edge-law/check_count.py` from the repository root. It
 
 ### Visibility of two isolates
 
-[Theorem 1.2 and Section 7](../manuscripts/edge-law/edge-count.pdf) · [Section source](../manuscripts/edge-law/arithmetic.tex) · [Exact checks](../manuscripts/edge-law/check_arithmetic.py) · [Check output](edge-arithmetic-check.txt)
+[Theorems 1.2 and 1.3](../manuscripts/edge-law/edge-count.pdf) · [Spatial expansion](../manuscripts/edge-law/arithmetic.tex) · [Pair and list](../manuscripts/edge-law/locations.tex) · [Exact checks](../manuscripts/edge-law/check_arithmetic.py) · [Check output](edge-arithmetic-check.txt)
 
 Given a fixed count of at least two, order the isolates uniformly. Compare the first two sites with independent draws from the same conditional one-site law, in either sampling model. The segment statistic is the gcd of the two coordinate differences, with value zero on equality. A primitive segment has gcd one.
 
-After multiplication by $n/(\log n)^2$, the signed difference of these gcd laws tends in absolute mass to $\kappa$ times the difference between the laws of $D_0 H$ and $D_0$. Here $D_0$ has probabilities $6/(\pi^2 k^2)$, and the independent multiplier $H$ has independent prime exponents with divisibility probabilities specified in the paper. Only the probability at one decreases to first order. Thus testing visibility attains the leading total variation **for this statistic**. This does not assert optimality among all tests of locations. The coefficient of the excess probability of agreeing modulo two in both coordinates is $\kappa/12$.
+After multiplication by $n/(\log n)^2$, the signed difference of these gcd laws tends in absolute mass to $\kappa$ times the difference between the laws of $D_0 H$ and $D_0$. Here $D_0$ has probabilities $6/(\pi^2 k^2)$, and the independent multiplier $H$ has independent prime exponents with divisibility probabilities specified in the paper. Only the probability at one decreases to first order. Thus testing visibility attains the leading total variation **for this statistic**. Theorem 1.3 proves a strict gain from adding the two boundary projections. The coefficient of the excess probability of agreeing modulo two in both coordinates is $\kappa/12$.
 
-To check the proof, separate the approximation in total mass in Section 7.2, the cancellation of the true conditional marginals in Section 7.3 and the positive-integer tail bound in Section 7.4. Fixed-modulus calculations alone cannot establish the limit. The intrinsic count approximation at the exact mean also uses Section 5 to handle fixed sample size. The unfiltered potential and merging argument overlap with the [rare-count draft](../manuscripts/slices/rare.tex). The signed spatial correction, residue filters and tightness argument are given here.
+### What survives when every pair is measured?
 
-Compile from `manuscripts/edge-law/` with three runs of `pdflatex -no-shell-escape edge-count.tex`. Keep `arithmetic.tex` beside it. From the repository root run `python -B manuscripts/edge-law/check_arithmetic.py`. This uses exact fractions for finite identities. It does not estimate the asymptotic constant or verify convergence.
+[Shifted gcd estimate](../manuscripts/edge-law/shifts.tex) · [Exact checks](../manuscripts/edge-law/check_shifts.py) · [Output](edge-shifts-check.txt)
+
+For each fixed $j\ge2$, compare the conditional list with $j$ independent draws from the true conditional marginal. Corollary 8.3 gives a signed approximation in total absolute mass. At scale $(\log n)^2/n$ its density relative to the product of the normalized Bernoulli intensities is a sum of pair scores. The sign of this sum uses only the boundary projections and the labelled segment counts. It attains the leading total variation. Even with every segment count, omitting the projections incurs a strict loss.
+
+The limiting array uses one random residue vector per point at each modulus, shared by all incident pairs. Some array has negative mean score, yet two sufficiently close points along one side can give a positive score on that same array. This sign change proves the strict loss. The claim concerns an integrated error. It does not assert a uniform pointwise expansion at prescribed sites.
+
+* Section 4 proves the one-site potential bound and the expansion before conditioning. Section 8.1 handles the actual marginals. The merging argument overlaps with the [rare-count draft](../manuscripts/slices/rare.tex).
+* Theorem 7.1 is a deterministic mean absolute estimate for shifted products of two gcd weights. Lemma 7.2 handles the nonuniform shifts needed for the grid with transverse supports and a smooth cutoff. Check the joint volume bound (7.7) and the two nested balls in the proof of (7.6).
+* Proposition 8.2 uses the total mass in (4.4) to recover the part outside the cutoffs. Fixed-modulus tests on their own would not justify taking absolute values. Sections 8.3 and 8.4 then take the projections.
+
+Compile from `manuscripts/edge-law/` with three runs of `pdflatex -no-shell-escape edge-count.tex`. Keep `arithmetic.tex`, `shifts.tex` and `locations.tex` beside it. From the repository root run `python -B manuscripts/edge-law/check_arithmetic.py` and `python -B manuscripts/edge-law/check_shifts.py`. The latter checks finite periodic correlations, congruence counts and a finite list model with shared residues. Neither script checks the analytic estimates or the limiting constants.
 
 ### Scope and relationship to other drafts
 

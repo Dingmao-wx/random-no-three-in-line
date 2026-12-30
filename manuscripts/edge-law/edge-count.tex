@@ -48,7 +48,7 @@ At every fixed window coordinate the improvement is smaller than $1/(n\log^b n)$
 Tuning the actual mean within order $1/\log n$ of a root of $(j-x)^2=x$ can increase it to order $(\log n)/n$.
 The rescaled improvement converges as a measure to explicit atoms.
 Their masses depend on the variance of a spatial score and survive rounding the sample size.
-For either rule, conditional on any fixed count of at least two, we also determine the signed correction to independence for the number of lattice sites between two isolates. Its entire leading variation is attained by testing whether the segment is primitive. The coefficient also determines the first Poisson error at the exact mean.
+For either rule, conditional on any fixed count of at least two, we also determine the signed correction to independence for the number of lattice sites between two isolates. Testing whether the segment is primitive attains the entire leading variation of this integer statistic. We prove a shifted gcd estimate to show that the two boundary positions reveal strictly more. For every fixed list size, even recording all labelled segment counts loses a positive part of the leading variation.
 \end{abstract}
 
 \noindent\small\textit{2020 Mathematics Subject Classification.}
@@ -166,6 +166,36 @@ Visibility alone captures the full leading variation of the segment statistic. W
 For example, the excess probability of matching in both coordinates modulo two is asymptotic to $d_n\kappa/12$.
 \end{theorem}
 
+
+The segment statistic still misses some dependence. We give a formula for the \emph{entire pair law}. It separates the effect of the two locations on the boundary from the arithmetic of the displacement.
+
+For a site $x$, let $\widehat x$ be its projection onto the assigned side of the unit square, at the midpoint of its tangential cell. Let $\xi$ be the boundary law with uniform side and conditional density proportional to $H_{c_*}$. For a boundary point $U$ and interior point $Z$ write $R(U,Z)$ for the length in the real parameter $s$ over which $U+s(Z-U)$ belongs to the square. Put
+\begin{align}
+ B(U,V)&=c_*^3 A^2\int_{[0,1]^2}R(U,Z)R(V,Z)\,dZ,\quad U\ne V,\label{Bkernel}\\
+ b(U)&=\int B(U,V)\,\xi(dV),\qquad \kappa=\int b(U)\,\xi(dU),\nonumber\\
+ \chi(k)&=\sum_{a\mid k}a^2\Pr(H=a),\qquad k\ge1,\nonumber\\
+ S(U,V,k)&=B(U,V)\chi(k)-b(U)-b(V)+\kappa .\label{Sdef}
+\end{align}
+Set $B(U,U)=\chi(0)=0$. The choice on the diagonal does not affect the limiting constants.
+
+\begin{theorem}[Dependence of the two locations]\label{full}
+Let $P_{12}$ be the law of the ordered pair given $I=j$, $P_1$ its first marginal, and $Q=P_1^{\otimes2}$. Write $u_x$ for the independent-sampling isolation probability at $x$ divided by $M_n$. Under the assumptions of Theorem~\ref{vis}, in either experiment,
+\begin{equation}\label{fullmass}
+ \sum_{x,y}\left|
+ \frac{P_{12}(x,y)-Q(x,y)}{d_n}-
+    u_xu_y S(\widehat x,\widehat y,D(x,y))\right|\longrightarrow 0 .
+\end{equation}
+For independent $U,V\sim\xi$, also independent of $D_0$,
+\begin{equation}\label{strictgain}
+ \lim_{n\to\infty}\frac{\TV(P_{12},Q)}{d_n}
+ =\tfrac12\E|S(U,V,D_0)|
+ >\kappa A(1-\Pr(H=1)).
+\end{equation}
+Thus the two boundary projections and the number of intervening sites attain the full leading variation of the pair, by testing $S>0$. Even exact knowledge of the number of intervening sites alone incurs a strict loss.
+\end{theorem}
+
+In particular the sign of the contribution from primitive displacements can reverse near the diagonal on a side. To prove \eqref{fullmass} one needs an averaged \emph{absolute} error over displacements. Congruence tests alone would not justify taking the absolute value. Theorem~\ref{avgshift} below gives a shifted gcd estimate independent of the sampling problem. Corollary~\ref{allpairs} extends the strict loss to the array of all segment counts for a fixed number of isolates.
+
 The same constant gives the intrinsic count error. Let $\mu_n=\E I$ under the rule in use, and $\kappa_s=\kappa$ for independent sampling, $\kappa_s=\kappa-4/c_*$ for fixed size. Section~\ref{arithmetic} proves
 \begin{equation}\label{charlier}
  \sum_{i\ge0}\left|\Pr(I=i)-p_i(\mu_n)
@@ -220,8 +250,8 @@ Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids.
 This is an alternative version of the project manuscript \cite{E}.
 Sections 2--5 retain its boundary calculation and comparison of sampling rules from Sections 2--4 and 9.
 The leading spatial and last-rank laws also appear in \cite{B}.
-The convex-domain draft \cite{C} treats different shapes, and \cite{S} develops general finite difference estimates for hypergraphs and studies rare counts. We adapt its deletion proof in Section 5 and its line estimates in Section 7.
-The question addressed here in Section~\ref{gain} is how much variation projection loses beyond the common leading term. All proofs needed here are included. The results concern isolates and do not determine the largest size of a set in general position.
+The convex-domain draft \cite{C} treats different shapes, and \cite{S} develops general finite difference estimates for hypergraphs and studies rare counts. We adapt its deletion proof in Section 5 and its line estimates in Section 4. The related expansion for long lines in \cite{LL} gives a finer absolute error for the finite kernel and pointwise ratios for prescribed sites. Here we resolve its leading transverse part in mean absolute error over sites. Section~\ref{shiftsec} concerns unbounded gcd weights and shifts on the scale of the box. Compare the diffraction calculation for the indicator of visibility in \cite{BMP}.
+The question addressed here in Section~\ref{gain} is how much variation projection loses beyond the common leading term. Theorems~\ref{vis} and~\ref{full} use the pair expansion in Section 4 and the shift estimate in Section~\ref{shiftsec}. All proofs needed here are included. The results concern isolates and do not determine the largest size of a set in general position.
 
 \section{The edge weight and its derivatives}
 
@@ -367,6 +397,10 @@ throughout this range. Thus the relative error in the one-site probabilities is 
 \section{From intensity to the law of the entire process}
 We include the quantitative transfer because convergence of fixed factorial moments alone does not give the error term in \eqref{tv}. Suppose \eqref{window} holds. Write $\pi_x=p w_x$, $\rho_n=\sum_x\pi_x U_x$, where $U_x$ is uniform probability on the cell of $x$. In particular $\sum_x\pi_x=O(1)$.
 
+\input{arithmetic}
+
+\subsection{Transfer to the two sampling rules}
+
 \begin{lemma}\label{transfer}
 In either sampling model, for every fixed $B>0$,
 \[
@@ -374,27 +408,11 @@ In either sampling model, for every fixed $B>0$,
 \]
 \end{lemma}
 \begin{proof}
-Before spreading, compare the isolate indicators with independent Bernoulli variables of means $\pi_x$. For a set $S$ of $s\le r=\lfloor\ell\rfloor$ anchors let $P(S)$ be the probability that all are isolated, including selection. We first prove uniformly in $1\le s\le r$,
+Let $P(S)$ be the probability of isolation of all sites of a set $S$ including their selection. For $r=\lfloor\ell\rfloor$, uniformly in $1\le s\le r$,
 \begin{equation}\label{fac}
  \sum_{|S|=s}\left|P(S)-\prod_{x\in S}\pi_x\right|\le n^{-1/2+o(1)} .
 \end{equation}
-
-In the Bernoulli model write $m_x(z)$ for the number of sites other than $x$ on the line $xz$, and set $m_x(x)=0$. For sets without collinear triples let
-\[
- R_S=\sum_{\{x,y\}\subset S}
-      \left(p m_x(y)+p^3\sum_z m_x(z)m_y(z)\right).
-\]
-Then
-\begin{equation}\label{pencils}
- \left|\log\left(P(S)/\prod_{x\in S}\pi_x\right)\right|
-       \le C s R_S,\qquad R_S\le C s^2
-\end{equation}
-with constants independent of $s$. Indeed first require the anchors and clear all other sites on the lines joining them. The clearing costs at most $2p\sum_{\{x,y\}\subset S}m_x(y)$ in the logarithm. For each anchor keep its other punctured lines with the cleared sites removed. Each such block must have occupancy at most one. The product lower bound for these decreasing events follows from Harris's inequality \cite{Harris}, and shortening or omitting blocks can only increase this product. Write $b(k)=\Pr(\operatorname{Bin}(k,p)\le1)$. Since $b(k)\gg1$ for $k\le n$ and $b(k-1)-b(k)\le kp^2$, the full change of the log product from shortening and omission is at most $Csp\sum_{\{x,y\}\subset S}m_x(y)$.
-
-For the remaining upper bound expose the block constraints one by one. Earlier blocks meet the current block in at most one site each. Conditional on earlier success and on the outside bits, bits inside the block are independent, with some forced absent and the rest unrestricted. For $z$ in a current block at $x$ the probability of being forced, given earlier success, is at most $p\sum_{y\in S\setminus\{x\}}m_y(z)$ by a union bound, since any required outside occupant has conditional probability at most $p$ by Harris's inequality. The increase in success probability per forced bit is at most $p^2m_x(z)$. Summing the logarithmic costs proves the first bound in \eqref{pencils}. The second follows by Cauchy--Schwarz since $\sum_z m_x(z)^2=\sum_v m_v^3=O(n^3)$.
-
-Under independent draws of anchors with probabilities proportional to $\pi_x$, the maximum single-site weight is $O(F/n^2)$ by \eqref{same} and Theorem~\ref{mean}. For two such draws, the mean pair contribution to $R_S$ is $O(F^2L^2/n)$ by the symmetric row bound $\sum_z m_x(z)=O(n^2L)$, applied twice for the second term. For $s$ draws the chance of a collinear triple of distinct sites is $O(s^3F/n)$ by conditioning on two. Such sets have $P(S)=0$. On all other distinct tuples use $|e^z-1|\le |z|e^{|z|}$ in \eqref{pencils}. Multiplication by $(\sum_x\pi_x)^s e^{O(s^3)}=n^{o(1)}$ gives even $n^{-1+o(1)}$ in \eqref{fac}.
-
+Indeed in independent sampling the left side is bounded by $M_n^s/s!$ times the mean absolute factorial likelihood error from one. By \eqref{factor} and $\bar K=O(d_n)$ in \eqref{second} this gives $n^{-1+o(1)}$.
 For fixed size $m=\lfloor cn\rfloor$, the inclusion probability of $S$ is $(m)_s/(n^2)_s=p^s(1+O(s^2/n))$ using falling factorials. Bracket conditional on inclusion as before. The additive error, even summed over all sets, is $n^{2r}\exp(-\Omega(L^2))$. The Bernoulli calculation applies at both perturbed rates since the change of window coordinate is $O(L^2/\sqrt n)$. The corresponding one-site products change relatively by $O(sL^2/\sqrt n)$ by the derivative estimate. This proves \eqref{fac}.
 
 For a prescribed exact pattern $S$ of size $j<r$, use inclusion-exclusion on its complement through order $r-j-1$. Its absolute remainder is bounded by the sum of inclusion probabilities over $r$-sets containing $S$, by the Bonferroni inequalities. Summing the two models' differences over exact patterns gives an error at most
@@ -838,10 +856,11 @@ $c_*\,4d^2 j\sigma^2/(2|2d+1|)$ by \eqref{triangle}.
 Since $d^2=x$ and $|2d+1|=\sqrt{4j+1}$ this is exactly the weight in \eqref{atoms} after multiplication by the prefactor.
 Terms at coincident roots are summed after taking absolute values within each count class. This completes the proof of Theorem~\ref{value}.
 
-\input{arithmetic}
+\input{shifts}
+\input{locations}
 
 \paragraph{Data availability.}
-The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and exact arithmetic checks of projection and divisor identities.
+The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and exact arithmetic checks of projection, divisor and lattice identities.
 
 \paragraph{Use of AI tools.}
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proof development, drafting, revision, typesetting and verification code. Inputs included project notes, earlier drafts and the cited literature. This draft awaits independent human verification.
@@ -853,6 +872,7 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
+\bibitem{BMP} M. Baake, R. V. Moody and P. A. B. Pleasants, Diffraction from visible lattice points and $k$-th power free integers, \href{https://arxiv.org/abs/math/9906132}{arXiv:math/9906132}.
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
 \bibitem{Ci} J. Cilleruelo, Visible lattice points and the chromatic zeta function of a graph, \href{https://arxiv.org/abs/1507.06967}{arXiv:1507.06967}.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
@@ -866,6 +886,7 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.
 
 \bibitem{E} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points}. Extended project draft, Sections 2--4 and 9.
+\bibitem{LL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/9aedcb52eaca507e1c063fffc7cd329f1d2bce26/manuscripts/isolate-expansion/expansion.pdf}{Beyond the Poisson limit for isolates in induced hypergraphs}. Companion project draft, Sections 7--9.
 \bibitem{S} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/3f7cc7ddf932d16352643b79da2baa1bf4e6035c/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Companion project draft.
 \end{thebibliography}
 \end{document}

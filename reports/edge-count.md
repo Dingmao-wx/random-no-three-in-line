@@ -16,7 +16,7 @@ lake env lean --trust=0 PrintEdgeCount.lean
 
 ### The pair correction and visibility
 
-[Section 7](../manuscripts/edge-law/arithmetic.tex) · [Lean proofs](../lean/EdgeVisibility.lean) · [Statements](edge-arithmetic-statements.txt) · [Axiom report](edge-arithmetic-axioms.txt) · [Finite checks](edge-arithmetic-check.txt)
+[Section 4](../manuscripts/edge-law/arithmetic.tex) · [Section 8](../manuscripts/edge-law/locations.tex) · [Lean proofs](../lean/EdgeVisibility.lean) · [Statements](edge-arithmetic-statements.txt) · [Axiom report](edge-arithmetic-axioms.txt) · [Finite checks](edge-arithmetic-check.txt)
 
 The second module has 11 theorems. The double centring operation on a finite space kills any sum of separate one-site functions and a constant. Each centred row has weighted sum zero. Other lemmas give the product expansion, the numerator identity in the merge, the count recentering identity, the gcd/lcm factor in a residue collision and the coefficient for parity.
 

@@ -1,0 +1,147 @@
+\section{A shifted gcd estimate}\label{shiftsec}
+
+For $a\in\mathbb Z^2$ write $g(a)=\gcd(|a_1|,|a_2|)$ with $g(0)=0$. We establish a deterministic statement used to recover the full interaction kernel. Throughout this section $L=\log n$. Define
+\[
+ C_{U,V}(s)=\int_{\mathbb R^2} U(t)V(t-s)\,dt
+\]
+for continuous compactly supported real functions. We use $\chi$ from \eqref{Sdef}. Equivalently
+$\chi(k)=\sum_{h\mid k}h^2\sum_{l\ge1}\mu(l)\beta(hl)^2$ for $k>0$, by inversion of the divisibility probabilities. The inner series converges absolutely.
+
+\begin{theorem}[Average over shifts]\label{avgshift}
+For any such $U,V$,
+\begin{equation}\label{avcorr}
+ \frac1{n^2}\sum_{r\in\mathbb Z^2}
+ \left|\frac1{n^2L^2}\sum_{a\in\mathbb Z^2}
+     U(a/n)V((a-r)/n)g(a)g(a-r)
+ - A^2\chi(g(r))\, C_{U,V}(r/n)\right|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The coefficient is a two-dimensional Ramanujan series. The problem is the size of the weights. Dropping all divisors above $\sqrt n$ can discard a positive fraction of the first moment of a single gcd. We first retain every fixed compact subinterval of the logarithmic range of divisors. For this step we keep the directions of $a$ and $a-r$ separated, including separation from opposite directions. A plane lattice estimate will control the frequencies for which many multiples are nearly resonant.
+
+\subsection{Smooth cutoffs and nonuniform shifts}
+
+Take $0<\epsilon<1/4$, $0\le\psi_0\le1$ smooth supported in $(\epsilon,1-\epsilon)$ and $I_0=\int\psi_0$. Define, for $a\ne0$,
+\[
+ f_n(a)=\frac1L\sum_{d\mid g(a)}\varphi(d)\psi_0(\log d/L),\qquad f_n(0)=0 .
+\]
+In particular $0\le f_n(a)\le g(a)/L$.
+
+\begin{lemma}\label{transverseavg}
+Suppose the random shift $r$ has law supported on $|r|\le Cn$ and
+\begin{equation}\label{shiftlaw}
+ \max_r\Pr(r)\le C L^3/n^2,\qquad
+ \Pr(r\ne0,\ h\mid g(r))\le C/h^2\quad (h\le n^{1/4}).
+\end{equation}
+For smooth $U,V$ of compact support with $|\det(t,s)|$ bounded away from zero for $t\in\operatorname{supp}U$, $s\in\operatorname{supp}V$, we have
+\begin{equation}\label{cutcorr}
+ \E\left|\frac1{n^2}\sum_a U(a/n)V((a-r)/n)f_n(a)f_n(a-r)
+          - A^2 I_0^2\chi(g(r)) C_{U,V}(r/n)\right|\to0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $e(t)=\exp(2\pi i t)$ and $\widehat U(\alpha)=\int U(t)e(-t\cdot\alpha)\,dt$. First replace $\varphi(d)$ in the cutoff by
+$d\sum_{l\mid d,\,l\le L^{10}}\mu(l)/l$ and denote the resulting function by $\widetilde f_n$. On any fixed dilate of the $n$-box, the sum of absolute errors divided by $n^2$ is
+\[
+ \ll\frac1L\sum_{l>L^{10}}\frac1l\sum_{\substack{d\le n\\ l\mid d}}\frac1d
+       \ll L^{-10}.
+\]
+Here there are $O((n/d)^2)$ nonzero vectors divisible by $d$. Both functions have bounded normalised absolute sums by the same calculation starting at $l=1$. Summing the convolution errors over all shifts and using the largest atom in \eqref{shiftlaw} justifies the replacement.
+
+For $\alpha\in\mathbb R^2/\mathbb Z^2$ put
+\[
+ P_U(\alpha)=n^{-2}\sum_a U(a/n)\widetilde f_n(a)e(-a\cdot\alpha).
+\]
+The truncated shifted sum in \eqref{cutcorr} is
+$n^2\int P_U(\alpha)\overline{P_V(\alpha)}e(r\cdot\alpha)\,d\alpha$.
+Set $\gamma=\epsilon/1000$ and $H_n=n^{\epsilon/5}$. Let $\mathcal M$ be the union of the disks of radius $H_n/n$ about all reduced fractions $b/h$ on the torus with $h\le H_n$, where reduced means $\gcd(b_1,b_2,h)=1$. The disks are disjoint for large $n$.
+
+\paragraph{The disks.}
+Poisson summation on $d\mathbb Z^2$ gives
+\begin{equation}\label{rational}
+ P_U(\alpha)=\sum_{d\le n^{1-\epsilon}}\frac{w_d}{Ld}
+                     \sum_{b\in\mathbb Z^2}\widehat U(n(\alpha-b/d)),
+ \qquad w_d=\psi_0(\log d/L)\sum_{\substack{l\mid d\\ l\le L^{10}}}\mu(l)/l .
+\end{equation}
+On the disk about $b/h$, only that exact rational matters, since distinct denominators $d,h$ give separation at least $1/(dh)$ for unequal fractions. Rapid decay makes the remaining terms $O(n^{-K})$ for every fixed $K$, also for unequal numerators of the same denominator. Thus
+\[
+ P_U(\alpha)=a_h\widehat U(n(\alpha-b/h))+O(n^{-K}),\qquad
+ a_h=\frac1L\sum_{h\mid d}w_d/d .
+\]
+For fixed $h$, harmonic summation over multiples of $\operatorname{lcm}(h,l)$ yields
+\begin{equation}\label{coeffs}
+ a_h\to I_0\sum_{l\ge1}\frac{\mu(l)}{l\,\operatorname{lcm}(h,l)}
+       =I_0 A\beta(h),\qquad |a_h|\ll\tau(h)/h .
+\end{equation}
+Indeed the absolute majorant $\sum_l\gcd(h,l)/(hl^2)$ is $O(\tau(h)/h)$ by the divisor expansion of the gcd. At a prime power $p^a\Vert h$ the local factor is $p^{-a}(1-1/p)$ in place of $1-p^{-2}$.
+
+Extending the integrals of the two rapidly decreasing transforms to the plane and using Fourier inversion gives the disk contribution, with uniform $o(1)$ error,
+\[
+ C_{U,V}(r/n)\sum_{h\le H_n}a_h^2 c_h(r),\qquad
+ c_h(r)=\sum_{b\bmod h}^{*}e(r\cdot b/h)
+       =\sum_{k\mid h,\,k\mid g(r)} k^2\mu(h/k).
+\]
+The star denotes reduced numerators, and the last identity follows by inclusion-exclusion. On nonzero shifts $\E[\ind_{\{r\ne0\}}|c_h(r)|]\ll\tau(h)$ for $h\le H_n$ by \eqref{shiftlaw}. At zero the expected cost of the finite sum is $O(L^3 H_n^{1+o(1)}/n^2)$. Hence \eqref{coeffs} and summability of $\tau(h)^3/h^2$ justify replacing the coefficients by their limits within the cutoff. For $r\ne0$ the infinite series $\sum_{h\ge1}\beta(h)^2 c_h(r)$ equals $\chi(g(r))$ by the divisor formula. Its tail beyond $H_n$ is bounded by
+\[
+ \sum_{k\mid g(r)}\sum_{l>H_n/k}l^{-2}\ll
+                 \sum_{k\mid g(r)}\min(1,k/H_n).
+\]
+The expected contribution for $k\le n^{1/4}$ tends to zero by \eqref{shiftlaw}. For larger $k$ use $\Pr(r\ne0,k\mid g(r))\ll L^3/k^2$ by the pointwise bound and the support. This handles the disks.
+
+
+\paragraph{Away from the disks.}
+We show for some $\eta>0$ that
+\begin{equation}\label{minor}
+        n^2\int_{\mathcal M^c}|P_U P_V|^2\,d\alpha\ll n^{-\eta}.
+\end{equation}
+By Parseval the inverse coefficients with the factor $n^2$ then have sum of squares $O(n^{2-\eta})$, sufficient by Cauchy--Schwarz and \eqref{shiftlaw}.
+
+Use smooth dyadic pieces of $d$ with $d\asymp D$, $Q=n/D$, so $n^\epsilon\ll Q,D\ll n^{1-\epsilon}$. We bound products of two pieces, allowing different scales. For a given frequency define
+\[
+ \Lambda_\alpha=\{(v,n(v\cdot\alpha-j)):v\in\mathbb Z^2,\ j\in\mathbb Z\},
+ \quad s=\min_{0\ne w\in\Lambda_\alpha}|w|,
+ \quad t=\min_{\substack{h\ge1\\ b\in\mathbb Z^2}}
+           \max(h,n|h\alpha-b|).
+\]
+The lattice has covolume $n$. The disk complement implies $t>H_n$. We need the two volume bounds for $1\le S,T\ll n$,
+\begin{equation}\label{volumes}
+ n^2|\{t\le T\}|\ll T^3,\qquad
+ n^2|\{s\le S,t\le T\}|\ll S^2T^2 n^{o(1)} .
+\end{equation}
+The first follows by covering with disks of radius $T/(nh)$ at the $h^2$ fractions of each denominator $h\le T$. For the second we may assume $ST<n/4$ since otherwise it is trivial. A witness $0<|v|\le S$ for the first minimum then requires $v\cdot b\equiv0\bmod h$, because $|v\cdot b-hj|\le 2ST/n$. For each $v$ there are $h\gcd(h,g(v))$ such numerators. Their disks have scaled area in total at most
+\[
+ C T^2\sum_{h\le T}\gcd(h,g(v))/h
+       \ll T^2\tau(g(v))\log(2T)
+\]
+by expanding over divisors. Sum over $O(S^2)$ vectors and use the elementary divisor bound.
+
+Consider a dyadic piece of $P_U$. By \eqref{rational} we may discard it up to $O(n^{-K})$ if $t>C n^\gamma D$. There is a second bound, now in the original lattice. Write $a=d v$ in the defining sum for $P_U$, then $d=l j$ for a term of the truncated M\"obius sum. For fixed $l,v$, summation over $j$ is negligible unless
+\[
+ |v|\asymp_U Q,\quad v/|v|\text{ is a direction in }\operatorname{supp} U,
+ \qquad \|l v\cdot\alpha\|_{\mathbb R/\mathbb Z}\le n^\gamma l/D .
+\]
+Indeed the smooth weight in $j$ has scale $D/l$ and $k$th derivative bounded by $C_k(D/l)^{1-k}$ before normalisation, since the factor $d/l$ is $j$. Repeated summation by parts gives arbitrary inverse powers of $n$ outside the displayed range, even after summing over $v,l$. Inside, the trivial bound per $l,v$, after normalisation, is $O(Q^{-2})$.
+Each contributing term therefore yields a lattice vector with first two coordinates $lv$, norm at most $R=n^{2\gamma}Q$ for large $n$, and multiplicity at most $L^{10}$. Thus up to rapidly decreasing errors the piece is bounded by $C L^{10}Q^{-2}$ times the number of nonzero lattice points in the ball of radius $R$ in the prescribed directions.
+
+If the points in the full ball span a line, their number is $O(R/s)$. If they span a plane, their number is $O(R^2/t)$. Indeed the area of the parallelogram of two independent lattice vectors is at least $t$ for large $n$ in the range $t\le Cn^\gamma D<n$. Its cross product has last coordinate an integer $h$ and first coordinates of the form $\pm n(h\alpha-b)$ up to an overall choice of sign on the first two coordinates. If $h=0$ the length is at least $n$. Lines of points parallel to a shortest vector in the plane are consequently spaced by at least $t/s$. As $Rs\ge t$, the count is $O((1+Rs/t)R/s)$. If the ball spans three dimensions, the count is $O(R^3/n)$. Take three independent vectors in the ball. In each coset of their span over the integers, disjoint fundamental cells based at points in the ball fit inside a ball of radius $4R$. Multiplying by the lattice index gives the assertion.
+
+In the plane and three-dimensional cases the resulting bound for the piece is $O(n^{8\gamma}/t)$, using $t\le Cn^\gamma n/Q$ in the latter. In the line case it is $O(n^{3\gamma}/(sQ))$. In a product of two pieces with nonempty contributing sets the two balls cannot both have rank one. They are nested, and the horizontal projections of the two witnesses are nonparallel by the support condition. Thus \eqref{volumes}, summed over dyadic ranges of $s,t$, bounds the scaled integral of the squared product by
+\[
+ O\left(n^{32\gamma}/H_n+
+            n^{22\gamma-2\epsilon+o(1)}\right).
+\]
+For the first term sum $T^3/T^4$ for $T\gg H_n$. For the second use the joint volume bound divided by $S^2T^2$. This proves \eqref{minor} after summing the logarithmically many scales and proves the lemma.
+\end{proof}
+
+\subsection{Removing the cutoffs in the unweighted average}
+
+\begin{proof}[Proof of Theorem~\ref{avgshift}]
+By linearity and the triangle inequality take $U,V\ge0$. The first term inside the absolute value has total mass, with the outer normalisation, tending to $A^2\int U\int V$. Indeed
+\[
+ \frac1{n^2L}\sum_a U(a/n)g(a)\ \to\ A\int U .
+\]
+Expand the gcd into totients and apply Riemann summation uniformly through $d\le n/L$, omitting zero. The remaining $n/L<d\ll n$ cost $O(\log L/L)$ by counting nonzero multiples. The second term has the same limiting mass. Use $\chi(g(r))=\sum_{k\mid g(r)}k^2\Pr(H=k)$ off zero, apply Riemann summation for each fixed $k$ and dominate by $C\Pr(H=k)$ after summation over shifts.
+
+Approximate $U(t)V(s)$ from below by finite sums of nonnegative smooth products on pairs of small boxes where the directions are separated. For example use smooth partitions of unity on a fixed compact box, taking the infimum on each pair of supports and dropping supports meeting the determinant-zero set. The integrals approach $\int U\int V$ since that set has measure zero. For each finite sum use Lemma~\ref{transverseavg} with uniform shifts in a sufficiently large box, and then take $I_0$ as close to one as desired. These are lower approximations to both nonnegative terms, with the second multiplied by $I_0^2$. The two omitted masses tend to zero in this order of limits. This proves \eqref{avcorr}.
+\end{proof}

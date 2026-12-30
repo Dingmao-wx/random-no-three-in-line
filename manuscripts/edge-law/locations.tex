@@ -1,0 +1,131 @@
+\section{What two locations reveal}\label{arithmetic}
+\subsection{Projection and conditioning}
+
+On projecting \eqref{second} to the count the two differences give the second backward difference of the Poisson probabilities. Its density relative to $p_i(M_n)$ is $((i-M_n)^2-i)/M_n^2$. This proves \eqref{charlier} in independent sampling. For fixed size, \eqref{en:jet} and \eqref{en:dens} give
+\begin{equation}\label{recenter}
+ \mathsf B_c-P_m=\frac{2d_n}{c_*}\big((J-M_n)^2-M_n\big)\Pi_c+o_1(d_n)
+\end{equation}
+also with error weighted by $1+J$. Indeed in the density calculation all fixed Poisson moments and the moments of the centred site scores in Section 5 are bounded. For the jet remainder restrict first to $J\le r=\lfloor L\rfloor$ and use $b=2$. The independent tail beyond $r$ is $o(n^{-a})$ for every fixed $a$ by the factorial bound above, even after multiplying by $1+n^2$. Conditioning the sampled size to be $m$ costs only $O(\sqrt n)$ by Stirling. The differentiated Poisson tails obey the same bounds by \eqref{en:dens} and $|l'|+|l''|=O(L)$. Thus the fixed-size mean is $M_n-2d_nM_n/c_*+o(d_n)$ by the third central Poisson moment. Expanding $p_i$ at this shifted mean accounts for the linear term $i-M_n$ in $(i-M_n)^2-M_n$. Derivatives of the Poisson series with any fixed polynomial weight are absolutely summable uniformly on compact mean intervals. This proves \eqref{charlier}.
+
+Consider now a uniformly ordered list given count $j$. Relative to the product of $j$ copies of $u$, before normalising the count probability and after dividing out $p_j(M_n)$, the density from \eqref{second} is
+\[
+ 1+\sum_{i<k} K(x_i,x_k)-M_n\sum_i K_{x_i}+\tfrac12 M_n^2\bar K
+\]
+up to $o(d_n)$ in $L^1$. The three terms come from inserting two points, one point or none, allowing repeated cells. By \eqref{recenter} fixed sampling adds only a constant at this order. All corrections have norm $O_j(d_n)$, and $p_j(M_n)$ stays bounded below. After normalisation and integration over all but two entries, the correction is $K(x,y)$ plus a sum of one-variable terms and a constant. Subtracting the product of the two resulting marginals subtracts both conditional averages of the normalised correction, with product error $O_j(d_n^2)$ in total mass. Thus the difference of pair laws is
+\begin{equation}\label{projectpair}
+ u_xu_y\big(K(x,y)-K_x-K_y+\bar K\big)+o_1(d_n).
+\end{equation}
+
+\subsection{Averaging the actual two-site kernel}
+
+In this subsection $x,y$ are independent sites drawn with law $u$. Write $U_n=\widehat x$, $V_n=\widehat y$ and $D_n^*=D(x,y)$ (not the distance $D_n(v)$). We give the estimates that allow multiplication of an arithmetic factor by an unbounded geometric kernel.
+
+\begin{lemma}\label{jointconv}
+We have joint convergence
+\[
+           (U_n,V_n,D_n^*)\ \Rightarrow\ (U,V,D_0)
+\]
+with the three limits independent as in Theorem~\ref{full}. The variables $\chi(D_n^*)$ and $B(U_n,V_n)$ have bounded moments of every fixed positive order. The law of $y-x$ satisfies \eqref{shiftlaw}.
+\end{lemma}
+\begin{proof}
+For any fixed modulus the site residue is asymptotically uniform independently of the boundary projection, by the smooth chart approximation in Lemma~\ref{res} and Riemann summation. To control growing moduli, use its two envelopes. For $h\le n^{1/4}$ the part with the stronger envelope has mass at most $C/h^2$ in any residue class. On each side sum over the allowed depths and the allowed tangential positions. The exceptional part has mass $O(L^{-\eta})$ in total and at most $CW/h^2$ in any class by the weaker envelope. Squaring the class masses and summing gives the claimed divisibility bound. The atom bound follows from $\max u_x\le CF/n^2$. Consequently $\Pr(D_n^*=k)\ll k^{-2}$ for $1\le k\le n^{1/4}$ and $\ll L^3/k^2$ above this cutoff. Equality of the sites has negligible probability. These bounds give tightness and all the asserted arithmetic moments since $\chi(k)\le\tau(k)=k^{o(1)}$. For each $h$ the limiting probability of divisibility by $h$ is $h^{-2}$, also against continuous tests of the boundary pair with the corresponding factor $\xi\otimes\xi$. These values determine the positive integer law. For exact $k$, impose $k$-divisibility and exclude $kp$-divisibility over increasing finite sets of primes $p$. This gives $D_0$ and independence.
+
+By $R(U,Z)\le\sqrt2/|U-Z|$ we have
+\begin{equation}\label{logsing}
+ B(U,V)\le C\big(1+\log^+(1/|U-V|)\big)\qquad(U\ne V).
+\end{equation}
+Indeed first integrate on disks of radius $|U-V|/2$ about the two points, then use dyadic annuli. The same truncation and continuity of chords through interior points give continuity off the diagonal. In particular $b$ is bounded and continuous since $\xi$ has bounded side densities. For the discrete boundary projections, the sum of squares of their masses is $O(1/n)$. The stronger envelope gives $O(1/n)$ at each site of the boundary mesh, while the exceptional part has maximum $O(W/n)$ and mass $O(L^{-\eta})$. By Cauchy--Schwarz, summing over pairs of boundary mesh points at distance at most $t$ costs $O(t+1/n)$ since each has $O(1+nt)$ neighbours. Distinct mesh points have separation $\gg1/n$. This proves the geometric moment assertion by \eqref{logsing}, with our diagonal convention.
+\end{proof}
+
+\begin{proposition}\label{recover}
+For independent sites as above,
+\begin{align}
+ \E\left|K(x,y)/d_n-B(U_n,V_n)\chi(D_n^*)\right|&\to0,\label{kernelLone}\\
+ \E\left|K_x/d_n-b(U_n)\right|&\to0 .\label{rowLone}
+\end{align}
+\end{proposition}
+\begin{proof}
+The total masses of the two nonnegative quantities in \eqref{kernelLone} both tend to $\kappa$. For the first this is \eqref{second}. For the second apply Lemma~\ref{jointconv}, H\"older's inequality and $\E\chi(D_0)=1$, obtained by summing over divisors. Thus it suffices to approximate matching parts from below, with arbitrarily small loss of limiting mass.
+
+For clarity use the scaled sites $X=x/n$, $Y=y/n$, $Z=z/n$. The chord parameter $R(X,Z)$ is defined by the same formula for a starting point in the closed square distinct from the interior point $Z$. Restrict to compact regions with $Z$ in the open square and $\det(Z-X,Z-Y)\ne0$. The factor $R(X,Z)R(Y,Z)$ there is continuous. It can be approximated from below in a finite sum of the form
+\begin{equation}\label{tensorcut}
+ G(X,Y,Z)=\sum_i g_i(X,Y)\,U_i(Z-X)V_i(Z-Y).
+\end{equation}
+Here the $g_i$ are nonnegative and continuous, and the $U_i,V_i$ are nonnegative smooth test functions as in Lemma~\ref{transverseavg}. More precisely we can take $0\le G\le R(X,Z)R(Y,Z)$, zero outside the stated open conditions, with integral against $\xi(dX)\xi(dY)\,dZ$ arbitrarily close to that of the product. Use a continuous cutoff supported inside the conditions and product partitions of unity in $X,Y,Z-X,Z-Y$. On each product box use the infimum of the cut-off function times the chord product on the consistent tuples, taking zero on boxes meeting the excluded set or with no consistent tuple. Refining the boxes gives the claim by continuity and then integrability from \eqref{kg}. For almost all distinct boundary points the excluded collinear set has area zero.
+
+For each such fixed $G$ form the lower approximation
+\[
+ T_n(x,y)=\frac{c^3}{n^2}\sum_{z\in\mathbb Z^2}
+           G(X,Y,z/n) f_n(z-x)f_n(z-y).
+\]
+On its support the original line counts satisfy
+$m_x(z)=g(z-x)R(X,Z)+O(1)$ uniformly, and likewise at $y$. Indeed the grid segment is counted in primitive steps. Changing the upper faces of the scaled square from $1-1/n$ to one costs $O(1)$ steps, since every nonzero primitive coordinate has modulus at least one. The support avoids the joining line and lies in the grid for large $n$. Hence
+$\E(T_n-K/d_n)_+=o(1)$ by $f_n(a)\le g(a)/L$ and the row sum bound used in Lemma~\ref{res}. The two linear rounding terms cost $O_G(1/L)$.
+
+Apply Lemma~\ref{transverseavg} with $r=y-x$ to each term in \eqref{tensorcut}. The bounded factors $g_i(X,Y)$ are harmless even though they depend on the endpoints, since the errors are absolute. We obtain in mean absolute error $o(1)$
+\[
+ T_n(x,y)=c_*^3 A^2 I_0^2\,\chi(D_n^*)
+                \int_{\mathbb R^2} G(U_n,V_n,Z)\,dZ+o_{L^1}(1).
+\]
+Indeed $X-U_n,Y-V_n$ tend to zero in probability by the boundary concentration, so we can substitute the boundary points using uniform continuity and the moment bounds. The displayed leading term is dominated by $B(U_n,V_n)\chi(D_n^*)$, including on the diagonal by separation of the directions. Its limiting mean can be made arbitrarily close to $\kappa$ by choosing $G$ and $I_0$. This proves \eqref{kernelLone}.
+
+For \eqref{rowLone} first take conditional expectations in \eqref{kernelLone}. In the second term approximate $B$ by a continuous bounded function vanishing near the diagonal and truncate $\chi(k)$ to divisors $a\le R$ in its defining sum. The costs in mean are arbitrarily small by Lemma~\ref{jointconv} and tightness, ignoring equality of sites at a cost tending to zero for fixed $R$. For each retained divisor the average in $y$ against $u_y\ind_{\{y\equiv x\bmod a\}}$ converges to the integral against $\xi/a^2$, uniformly in the first boundary argument and the residue of $x$. This follows by the fixed-modulus convergence and compactness of the family of continuous sections. The weights $a^2\Pr(H=a)$ then give \eqref{rowLone} on letting $R$ increase.
+\end{proof}
+
+\subsection{The strict loss from seeing only the segment statistic}
+
+\begin{proof}[Proof of Theorems~\ref{vis} and \ref{full}]
+Substitute Proposition~\ref{recover} into \eqref{projectpair} to obtain \eqref{fullmass}. Lemma~\ref{jointconv} gives the limit of the absolute masses by uniform integrability. Testing the sign of the approximating density changes the optimal difference of probabilities by at most the absolute error in \eqref{fullmass}. Projecting to $D$ gives signed mass at $k\ge1$ tending, after scaling, to
+\[
+            \kappa\,\Pr(D_0=k)\big(\chi(k)-1\big).
+\]
+The convergence holds in $\ell^1$ since tightness and uniform integrability bound the projected absolute tails, including the vanishing mass at zero. The identity $\Pr(D_0=k)\chi(k)=\Pr(D_0H=k)$ proves \eqref{gcdlimit}. For a prime $r$ the excess coefficient divided by $\kappa$ is $(1-r^{-2})/(r+1)^2$, giving $1/12$ for two.
+
+Finally put $a_0=\Pr(H=1)$. The ratio of the limiting probabilities of $D_0H$ and $D_0$ at $k$ equals $\sum_{h\mid k}h^2\Pr(H=h)$. At one this is $a_0<1$. For any prime $r\mid k$ the term $h=r$ alone adds
+\[
+ a_0\frac{r^2-1}{r(r+2)}\ge 3a_0/8 .
+\]
+Moreover $a_0\ge(8/9)(1-\sum_{i\ge2}(2i)^{-2})>8/11$, by bounding the odd primes with all odd integers from three onward and using $\pi^2<10$. The ratio therefore exceeds one at every $k>1$. This gives the assertion about total variation for the segment statistic.
+
+To see strictness in \eqref{strictgain}, the mean of $S(U,V,1)$ is $\kappa(a_0-1)<0$. Yet $B(U,V)$ grows without bound for nearby distinct points in the middle third of a common side. From $U$ integrate over an inward cone about the perpendicular, with radius between $4|U-V|$ and a small constant. From either starting point the ray through $Z$ extends a fixed distance inside the square, so both chord parameters are bounded below by a constant over the radius. The integral grows logarithmically. Since $b$ is bounded and $\chi(1)>0$, the score is positive on a set of positive $\xi^{\otimes2}$-measure even at $D_0=1$. Conditional Jensen for the absolute value is therefore strict on that atom.
+\end{proof}
+
+
+\subsection{All segment counts together}
+
+One might hope to reconstruct the lost information by recording the segment statistic for every pair of isolates. Even this incurs a strict loss for each fixed list size.
+
+Let $P^{(j)}$ be the law of all $j$ isolates in random order given $I=j$, and let $Q^{(j)}=P_1^{\otimes j}$ use the true conditional marginal. For a list $\mathbf x$ let $\mathcal D(\mathbf x)$ record $D(x_i,x_k)$ for every $i<k$, retaining the labels. Use $\mathcal D_*P$ for the law of this array under $P$. Put
+\[
+ S_n^{(j)}(\mathbf x)=\sum_{i<k}S(\widehat x_i,\widehat x_k,D(x_i,x_k)).
+\]
+
+For each point index and each prime take two independent sequences of uniform base-$p$ digits, independently across indices and primes. For a pair $i,k$ let $E_{ik,p}$ be the number of initial digit positions at which the two coordinates agree between the indices, stopping just before the first mismatch. Define
+\[
+ D_{ik}^\infty=\prod_p p^{E_{ik,p}},\qquad
+ \mathbf D=(D_{ik}^\infty)_{i<k},\qquad
+ Z_j=\sum_{i<k}S(U_i,U_k,D_{ik}^\infty),
+\]
+with the $U_i$ independent of all digits and independently drawn from $\xi$. Each product is finite almost surely since $\Pr(E_{ik,p}\ge a)=p^{-2a}$ for $a\ge1$. Each entry has law $D_0$, but the array does not have product law for $j\ge3$.
+
+\begin{corollary}\label{allpairs}
+For either sampling rule, uniformly for bounded $v$ and each fixed $j\ge2$,
+\[
+ \left\|d_n^{-1}(P^{(j)}-Q^{(j)})-S_n^{(j)}\,u^{\otimes j}\right\|_1\to0 .
+\]
+Moreover
+\begin{align*}
+ \lim_n d_n^{-1}\TV(P^{(j)},Q^{(j)})
+  &=\tfrac12\E|Z_j|\\
+  &>\frac{\kappa}{2}\E\left|\sum_{i<k}(\chi(D_{ik}^\infty)-1)\right|\\
+  &=\lim_n d_n^{-1}\TV(\mathcal D_* P^{(j)},\mathcal D_* Q^{(j)}).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+In the normalised list expansion of Section 8.1 subtract the sum of the $j$ one-coordinate projections of the correction. This is precisely the first-order correction from expanding $Q^{(j)}$, with higher products costing $O_j(d_n^2)$ by independence under the reference law $u^{\otimes j}$. The normalised correction has mean zero. Thus every centred one-site term cancels and each pair gives $K(x_i,x_k)-K_{x_i}-K_{x_k}+\bar K$. Proposition~\ref{recover} now gives the first claim.
+
+Under $u^{\otimes j}$ the boundary projections and the labelled array converge jointly to $(U_1,\ldots,U_j,\mathbf D)$. Indeed every fixed finite set of prime powers is handled by residue convergence and the Chinese remainder theorem. The tails for any entry are uniformly small by Lemma~\ref{jointconv} and a union bound. In particular simultaneous tests of equality to prescribed positive integers follow by checking valuations up to a finite cutoff and then increasing it. The scores are uniformly integrable by the same lemma. Taking absolute masses gives the first limit, and projecting gives convergence of signed masses on arrays in $\ell^1$ by truncation. Given $\mathbf D$ the limiting conditional mean is $\kappa\sum_{i<k}(\chi(D_{ik}^\infty)-1)$.
+
+This mean is strictly positive when all first binary digit pairs agree, an event of probability $4^{1-j}$, since every entry is then even. Its expectation is zero, so it is strictly negative on some array of positive probability. Fix such an array. Each $\chi$ is positive and $b$ is bounded, so taking $U_1,U_2$ close together inside the middle third of a side forces $Z_j>0$ regardless of the other positions, by the same cone estimate. This has positive conditional probability. The absolute value inequality is strict on that array, proving the claim.
+\end{proof}
