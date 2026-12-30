@@ -58,7 +58,8 @@ the contribution of oblique pairs decreases with independent
 repetitions and show that the total axial count suffices at the
 scale of nontrivial limiting power.
 We also give a quantitative reduction for general binary processes
-from site dependence to independent Poisson counts indexed by pairs.
+from site dependence to independent Poisson counts indexed by pairs. We prove an order-sharp comparison of the two sampling rules
+for bounded-rank hypergraphs under moment bounds on a smaller sample.
 \end{abstract}
 
 \section{Which pairs reveal dependence?}
@@ -230,7 +231,10 @@ Poisson law (also jointly with an optimum), and a reduced Palm
 expansion. We include the needed proofs. The relative error
 as $B\to0$, the optimality over all product laws, and the
 general pair comparison are developed here together with information
-bounds for arbitrary subsets and an analysis of repeated observations. This is a focused
+bounds for arbitrary subsets and an analysis of repeated observations.
+Theorem~\ref{flow} transfers the full report between sampling rules
+at cost $O(H\log^2(m)/m)$ under moment bounds at scale $H$.
+Proposition~\ref{sharpness} gives matching examples even for graphs. This is a focused
 revision with shared material, intended for review together
 with those drafts.
 
@@ -489,8 +493,7 @@ further occupant. Write $\pi_x=\pi_x(1)$, $h=\sum_x\pi_x$ and suppose
 \subsection{Stability under conditioning on pencils}
 
 All estimates in this section are uniform for $|u-1|\le 10/\log m$.
-Write $P(u)$ for the pattern law and $\Pi(u)$ for independent
-Poisson counts of means $\pi_x(u)$. Derivatives of $l_x=\log\pi_x(u)$ of every
+Write $P(u)$ for the pattern law at rate $pu$. Derivatives of $l_x=\log\pi_x(u)$ of every
 fixed positive order are $O(\log m)$ by the product formula.
 Indeed the linear terms on a line cancel and the remaining bound
 is $O(p^2 a(a+1))$ for $a=|\ell|-2$. Thus $\pi_x(u)\asymp\pi_x$.
@@ -598,8 +601,7 @@ at the empty pattern. Write $D_y$ for unit mass at one point $y$
 minus $\mathbf 1$, and $P_x^!$ for the law given isolation at $x$
 with that label erased. Set
 \[
- b_{xy}=P_x^!(y\text{ reported})-\rho_y,\qquad
- A_2(u)=\tfrac12\sum_{x,y}\rho_x b_{xy}D_x*D_y .
+ b_{xy}=P_x^!(y\text{ reported})-\rho_y .
 \]
 This includes $b_{xx}=-\rho_x$. We show that
 \begin{align}
@@ -1148,278 +1150,308 @@ The diagonal is $O(h)$.
 
 \section{Changing the sample size}\label{transfer}
 
-Write $Q_j$ for the law of the isolation pattern at uniform size
-$j$, and $P(u)$ for Bernoulli sampling at rate $pu$. We prove
+We give a single comparison for the whole range of $B$. The
+comparison concerns two sampling rules directly, even for strongly
+dependent reports. For a related Poisson approximation problem on
+random connection graphs with bounded mean isolate count see
+\cite{Penrose}. For each vertex $x$ in an $N$-set choose a family of
+subsets of the other vertices, each of size at most a fixed $r$.
+Report $x$ in a sample $S$ if $x\in S$ and no member of its family
+is contained in $S$. Write $Y(S)$ for the set of reports. This
+includes isolates in every hypergraph of rank at most $r+1$, by
+taking the links. The lists need not come from a hypergraph.
+
+Let $Q_j$ be the law of $Y$ on a uniform $j$-set, and $P_B$ its
+law on independent bits of rate $p=m/N$. In this section
+$\E_j$ denotes expectation on the uniform slice of size $j$.
+A negligible quantity is $O_A(m^{-A})$ for every fixed $A>0$.
+
+\begin{theorem}[Fixed size from a smaller sample]\label{flow}
+Let $m\to\infty$ be integral, $2m\le N\le m^C$, and put
+$j_*=m-\lfloor 2m/\log m\rfloor$. Suppose that for some
+$1\le H\le m^{1-\gamma}$ with fixed $\gamma>0$,
+\[
+ \E_{j_*}|Y|\ll H,\qquad
+ \E_{j_*}|Y|^s\le H^s m^{o(1)}\quad(s=2,3,\ldots\text{ fixed}).
+\]
+Then
+\begin{equation}\label{sharptransfer}
+             \TV(Q_m,P_B)\ll H(\log m)^2/m.
+\end{equation}
+For each fixed $\epsilon>0$, uniformly over report events $E$,
+\begin{equation}\label{dominate}
+ Q_m(E)\le (1+O_\epsilon(Hm^{-1+\epsilon}))P_B(E)
+                  +\text{negligible error}.
+\end{equation}
+Both conclusions hold after any common postprocessing.
+\end{theorem}
+
+On the grid take $H=h$, since Section~\ref{separation} gives
+the moment bounds at size $j_*$ by summing over distinct sites.
+Indeed changing the rate by a relative $O(1/\log n)$ costs a
+bounded factor in each site probability by the logarithmic derivative
+bound. As $h=n^{1-\alpha_0+o(1)}$, the theorem gives
 \begin{equation}\label{transferbound}
-                \TV(Q_m,P(1))=o(B)\qquad(B=O(1)).
+             \TV(Q_m,P_B)\ll h L^2/n=o(B).
 \end{equation}
-This will transfer the test as well as the distance. We give
-two arguments, one using polynomial interpolation when $B$ is
-polynomially small, the other using moves that leave the entire
-pattern unchanged near the transition.
+In Section~\ref{info:proof} we use the one-sided bound \eqref{dominate} as well.
+We prove the general theorem in three steps. Proposition~\ref{sharpness}
+shows that the order in \eqref{sharptransfer} is sharp at every fixed
+power scale $H\asymp m^\beta$, $0\le\beta<1$.
 
-\subsection{A deletion estimate}
+\subsection{A comparison for arbitrary reports}
 
-For $|j-m|\le 2\sqrt n\log^2 n$, take a uniform $j$-set and
-an ordered uniform list of $i$ of its members, $1\le i\le3$.
-Form the cube of samples obtained by deleting sublists.
-The following bounds hold:
-\begin{enumerate}
-\item The probability that all $i$ directions affect the pattern
-somewhere on the cube is at most $h^i n^{-i+o(1)}$.
-\item The probability that some single label depends on all
-$i$ directions on the cube is at most $h n^{-i+o(1)}$.
-\end{enumerate}
-Here a direction affects a label if the label differs across at
-least one edge of the cube parallel to that direction.
+For any report map let $d(S)$ and $a(S)$ be the fractions of
+deletions and additions that change the report. Use zero when
+there are no available moves. Write $D(S)=|S|d(S)$ and
+$A(S)=(N-|S|)a(S)$. Let $g_b(S)$ for $b=d,a$ be the mean
+of $|b(S)-b(S-v)|$ over $v\in S$, with $S-v=S\setminus\{v\}$.
+For $1\le j<N$ and $f(S)=\ind_{\{Y(S)\in E\}}$ put $q_j=\E_j f$,
+including the endpoint values $q_0,q_N$. Then
+\begin{align}
+ 2q_j-q_{j+1}-q_{j-1}
+ &\le 4\E_{j+1}(f g_d)+4\E_j(f g_a)
+        +2\Pr_j(\max(a,d)>1/2).                    \label{curv}
+\end{align}
 
-To prove these assertions, first choose a uniform pool of
-$2d$ sample members, $d=\lfloor n/\log n\rfloor$, then select
-the list from that pool. Let $U$ count sites attainable as
-isolates by deleting at most $i$ pool members. Deleting a random
-$d$-subset of the pool realizes each attainable site with probability
-bounded below by a constant, by prescribing at most $i$ deletions
-and one retention. Hence $\E U^i=O(h^i)$ by conditional Jensen
-and the joint isolation bound in Section~\ref{separation}:
-at size $j-d$ the same bound holds up to constants, since the
-logarithmic derivatives are $O(\log n)$.
+To see this, couple nested uniform samples $S_-,S,S_+$ of sizes
+$j-1,j,j+1$ by a random ordering. Let $b^\circ=1/\max(1-b,1/2)$,
+a 4-Lipschitz function of $b$. Weight the step from $S$ to $S_+$
+by $d^\circ(S_+)$ on edges with unchanged report, and by zero
+otherwise. Its expectation times $f(S_+)$ is at most $q_{j+1}$
+by conditioning on $S_+$. Replace the weight on unchanged edges
+by $d^\circ(S)$ at cost at most $4\E_{j+1}(f g_d)$, since the two
+indicators then coincide. Conditioning on $S$ gives
+$\E_j[f(1-a)d^\circ]$. The down step likewise gives
+$q_{j-1}\ge\E_j[f(1-d)a^\circ]-4\E_j(f g_a)$.
+When $a,d\le1/2$ the two multipliers sum to
+\[
+          \frac{1-a}{1-d}+\frac{1-d}{1-a}
+                =2+\frac{(a-d)^2}{(1-a)(1-d)} .
+\]
+Elsewhere both are nonnegative. This proves \eqref{curv} without
+estimating the variance of either move count.
 
-For each attainable label form a tree. While a triple survives
-through the label, choose such a triple and branch on deleting
-either of its other members if in the pool. Stop after $i$ deletions.
-The label itself and all queried sites form a bounded list.
-Every direction affecting that label must be on this list.
-Indeed for a toggle by deleting a different site, follow a path
-using the larger deletion set that isolates the label. Each
-surviving triple must be hit and the toggling site is indispensable.
-Thus there are $O(U^i)$ possible lists in the first assertion and
-$O(U)$ in the second. Divide by the number of lists from the pool.
-
-\subsection{Below the square root by a power}
-
-Suppose $\alpha_0>1/2$. Then $h/\sqrt n$ saves a power of $n$.
-On the Bernoulli side we claim, uniformly for $|u-1|\le2/\sqrt m$,
-\begin{equation}\label{affine}
- P(u)=P(1)+(u-1)\Pi'(1)+o_1(B),
+For $K\sim{\rm Bin}(N,p)$ let $w_j=\Pr(K=j)$ and
+$u_j=\E(K-j)_+-(m-j)_+$. For any sequence $(q_j)_{j=0}^N$,
+\begin{equation}\label{kernel}
+ q_m-\E q_K=\sum_{j=1}^{N-1}u_j(2q_j-q_{j-1}-q_{j+1}),\quad
+ 0\le u_j\le p(N-j)w_j=(1-p)(j+1)w_{j+1}.
 \end{equation}
-where $\Pi(u)$ is the independent Poisson law of means $\pi_x(u)$
-and $o_1$ bounds total absolute mass.
+Expand the sequence in its initial affine part and the functions
+$(k-j)_+$, whose coefficients are the second differences.
+Jensen gives positivity. For $j\ge m$ bound $u_j$ by
+$\E[(K-m)\ind_{\{K>j\}}]$. For $j<m$ use $u_j=\E(j-K)_+$
+and the complementary lower tail. The upper bound is the same
+in both cases by the mean identity, and telescopes by the binomial
+recursion. In particular $\sum_j u_j=\Var(K)/2$ by taking $q_j=j^2$.
+Outside $|j-m|\le\sqrt m\log m$ the weights have negligible sum
+by binomial tails. Inside, either endpoint probability $w_j$ or
+$w_{j+1}$ controls $u_j$ up to a factor $O(m)$.
 
-For completeness use the signed term $A_2(u)$ in Section~\ref{lines}.
-Thin the reported points with retention $t$ and add independent
-Poisson counts of intensities $(1-t)\pi_x(u)$, denoting this
-operator by $M_t$. For $F_t=M_tP(u)$ differentiation and
-\eqref{palmexp} give
-\[
- F'_t=\sum_x\pi_x(u)D_x*M_t(P_x^!-P(u))
-      =2t A_2(u)*F_t+O_1(h^3n^{-2+o(1)}).
-\]
-Indeed differentiating a retention factor marks an occupied label
-and leaves its reduced law. Differentiating the immigration series
-gives the negative term, and $M_t(D_y*P(u))=tD_y*F_t$.
-Since $\|A_2(u)\|_1\le h^2n^{-1+o(1)}$, integrating first with
-the trivial probability bound and then replacing $F_t$ by $F_0$
-gives
-\[
- P(u)=\Pi(u)+A_2(u)*\Pi(u)+O_1(h^4n^{-2+o(1)}).
-\]
-The error is $o_1(B)$.
+\subsection{Mean changes in the move fractions}
 
-We give details on smoothness to allow for small $B$.
-Joint probabilities of a prescribed pair have derivatives through
-order four bounded by $\pi_x\pi_y n^{o(1)}$ on
-$|u-1|\le 3/\log n$. After prescribing the two sites there is
-a decreasing event forbidding singletons and pairs.
-For its probability the derivative of order $i$ times $u^i$
-is the expected sum of alternating deletion differences over
-ordered distinct occupied $i$-tuples, by differentiating thinning
-at one. Mark each occupant independently at rate $1/\log n$
-and restrict the tuples to marked sites, paying $(\log n)^i$.
-Only $O_i(1)$ tuples contribute by the same tree argument,
-branching on a surviving forbidden subset. If any contributes,
-deleting at most $i$ marked sites suffices. Deleting each marked site independently
-with probability $1/2$ then succeeds with chance
-at least $2^{-i}$. Averaging gives the desired bound by the
-pair estimate at rate $pu(1-1/(2\log n))$, including the two
-prescribed factors by the product rule.
-
-Thus $\|A_2^{(4)}(u)\|_1\le h^2 n^{o(1)}$. Interpolate its
-cubic Taylor polynomial at $u+j n^{-1/4}$, $0\le j\le3$.
-The values and remainders are bounded by $h^2 n^{-1+o(1)}$,
-giving $\|A_2'(u)\|_1\le h^2 n^{-3/4+o(1)}$ on the desired interval.
-Also $\|\Pi'(u)\|_1\ll\sqrt h L$ and
-$\|\Pi''(u)\|_1\ll h L^2$: the first log derivative is a centered
-Poisson sum of variance $O(h L^2)$ and the second has first
-absolute moment $O(h L^2)$ by the one-site bounds.
-Consequently the correction changes by $o_1(B)$ and the second
-Taylor remainder of $\Pi$ is $O_1(h L^2/n)=o_1(B)$.
-This proves \eqref{affine}.
-
-Let $\nabla Q_j=Q_{j+1}-Q_j$ and define
-$f(t)=Q_m+t\nabla Q_m+\binom t2\nabla^2Q_m$.
-The first deletion estimate gives
-$\|\nabla^3 Q_j\|_1\le h^3 n^{-3+o(1)}$ near $m$ by cancellation
-if any direction has no effect. Hence at $t=0,\pm\sqrt m$,
-\[
- P(1+t/m)=\E f(K-m)+o_1(B),\qquad K\sim{\rm Bin}(N,(m+t)/N).
-\]
-Indeed sum third differences three times on
-$|K-m|\le\sqrt n\log^2 n$, forward or backward. The error
-$h^3 n^{-3/2+o(1)}$ is $o(B)$ and the tails are negligible.
-The expectation is quadratic in $t$, with quadratic coefficient
-$(1-1/N)\nabla^2 Q_m/2$. By \eqref{affine} its second difference
-at the three nodes is $o_1(B)$, so $m\nabla^2 Q_m=o_1(B)$.
-At $t=0$ the expectation equals
-$Q_m+m(1-p)\nabla^2 Q_m/2$, proving \eqref{transferbound}.
-
-\subsection{A multiplicative comparison on typical reports}\label{flowsection}
-
-We prove a stronger form of the size comparison, needed for entropy
-even when $B$ diverges. Write $P_B=P(1)$ and choose any fixed
-$0<\epsilon<\min(\alpha_0,1-\alpha_0)/4$. Put
-$\delta_n=n^\epsilon\sqrt{h/n}$. In this subsection a negligible
-error is $O_A(n^{-A})$ for every fixed $A>0$, uniformly over events.
-
-\begin{proposition}\label{flow}
-For some negligible $r_n\ge0$ and every event $E$ of the report,
-\[
- Q_m(E)\le (1+O(\delta_n))P_B(E)+r_n,
- \qquad
- P_B(E)\le (1+O(\delta_n))Q_m(E)+r_n.
-\]
-In particular $\delta_n=o(1)$ and $\delta_n^2=o(B)$.
-\end{proposition}
-
-\begin{proof}
-Throughout take $|j-m|\le2\sqrt n\log n$ and a uniform $j$-set $S$.
-Let $D(S)$ count deletions changing the report in at least
-one position and $A(S)$ count such additions from the complement.
-For $F(S)=D(S)$ or $A(S)/n$ we show that for all fixed powers
-$r=2,4,8,\ldots$,
-\begin{equation}\label{move}
-                  \E|F-\E F|^r\le h^{r/2}n^{o(1)}.
-\end{equation}
-The centring is at size $j$. We first give the local estimates
-needed for this assertion.
-
-Except with negligible probability, uniformly in $z$, the number
-of pairs of other sampled points collinear with $z$ is polylogarithmic
-and $\sum_{y\in S}m_z(y)\le n L^3$. Indeed work first with the
-binomial model of mean $j$. Every line has bounded mean occupancy
-and at most $L^2$ occupants outside a negligible event. The number
-of lines through $z$ with two or more other occupants is a sum of
-independent indicators of total mean $O(L)$, so is at most $L^3$
-with the required tail. For the second assertion use exponential
-moments of the sum divided by $n$, whose independent summands are
-bounded by one with total mean $O(L)$. Conditioning on size costs
-only a polynomial factor. The bounds pass to all subsets of $S$.
-
-Let $U$ count sampled sites that can be made isolated by deleting
-at most two other members. Let $V$ count outside sites that could
-be added as isolates after at most one deletion. For every fixed
-positive integer $s$,
+We now use the bounded lists, meaning the bound on the size of
+each forbidden set, with no restriction on the number of sets.
+Work uniformly on $|j-m|\le2\sqrt m\log m$, allowing a bounded
+number of extra steps. Let $U(S)$ count sampled vertices that
+can be reported after deleting at most two other members. Then
 \begin{equation}\label{attain}
-                  \E U^s+\E(V/n)^s\le h^s n^{o(1)} .
+ \E_j U\ll H(\log m)^2,\qquad \E_j U^s\le H^s m^{o(1)}
+                    \quad(s\ge2\text{ fixed}).
 \end{equation}
-Delete $d=\lfloor n/\log n\rfloor$ uniform members. Given $S$,
-each attainable site counted by $U$ is realized with probability
-$\gg L^{-2}$ by deleting a witness set and retaining the site.
-For $V$ the analogous probability of having a clear pencil
-(no pair through the site) is $\gg L^{-1}$. Apply conditional
-Jensen to the counts at size $j-d$. The isolate count there has
-$s$th moment $O_s(h^s)$ by Section~\ref{separation}. For the count
-of clear pencils use the same argument without requiring occupation
-of their centres. In detail, for distinct centres $x_1,\ldots,x_b$,
-$b\le s$, omit their joining lines and merge the remaining tests
-as in Section~\ref{lines}. This bounds the joint probability by
-$O_s(\prod_i(\pi_{x_i}/p))$. To transfer this upper bound to size $j-d$
-use monotonicity at Bernoulli rate $(j-d)/N$ and the probability,
-bounded below, of at most $j-d$ successes. The rate change is
-absorbed by the logarithmic derivative estimate. Summing over
-distinct centres and allowing repetitions gives $O_s((nh)^s)$.
-This proves \eqref{attain}.
+Indeed a uniform $j_*$-subset of $S$ retains the vertex and
+deletes a prescribed witness of at most two members with probability
+$\gg(\log m)^{-2}$. Use conditional expectation and Jensen.
 
-Write $\Delta_v F=F(S)-F(S\setminus\{v\})$. On the good event
-above we have
-\begin{equation}\label{localmoves}
- \max_{v\in S}|\Delta_v F|\le n^{o(1)},\qquad
- \sum_{v\in S}|\Delta_v F|\le n^{o(1)}(1+U+V/n).
+Each such label depends on only $O_r(1)$ possible deletion directions
+on all squares of two deletions from $S$. Include the label itself.
+While a forbidden set remains, choose one and branch on removing
+each of its members, to depth two. Every direction that changes
+the label on a square is queried in this tree. For a direction
+other than the label, follow a branch using the deletion set that
+makes the label present. That direction is indispensable since
+restoring it kills the report, so it is queried before stopping.
+
+It follows that $D(S)\ll_r U(S)$ and
+\[
+ \sum_{v\in S}|D(S)-D(S-v)|\ll_r U(S).
+\]
+Indeed a change in the status of another deletion $w$ requires
+a label changing on one $w$-edge of the square and constant on the
+other. Such a label depends on both directions. Each label accounts
+for boundedly many ordered pairs. The missing candidate $v$ itself
+costs at most $D(S)$ in total.
+
+For additions, sum over $v\in S$ and $w\notin S$. A change in
+the status of adding $w$ again needs a label depending on both
+directions, now on the deletion square from $S+w=S\cup\{w\}$.
+On summing over all samples at size $j$, each upper sample occurs
+with all ordered pairs $w,v$ of its members. The extra candidate $v$
+in $A(S-v)$ counts exactly when deleting $v$ changes the report.
+Consequently
+\[
+ \E_j\sum_{v\in S}|A(S)-A(S-v)|
+ \le \E_j D+O_r\left(\frac{N-j}{j+1}\E_{j+1} U\right).
+\]
+Also $\E_j a=\E_{j+1}d$ by counting changed edges. Normalizing
+gives
+\begin{equation}\label{meanmoves}
+              \E_j(g_d+g_a)\ll H(\log m)^2/m^2.
 \end{equation}
-Here are the details of the two counts.
-\begin{itemize}
-\item For $D$, a changed deletion status at $w\ne v$ requires a
-single label depending on both $v,w$ on the deletion square.
-Indeed on one parallel edge some label changes and on the other
-none does. Such labels are counted by $U$, and each permits
-$O(1)$ ordered pairs by the depth-two tree of Section 7.1 using
-the whole sample as pool. The deleted edge at $v$ itself costs
-one only if a label changes, so the depth-one bound applies.
-For fixed $v$ only $v$ or a partner in a sampled triple through
-$v$ can depend on its deletion. There are polylogarithmically
-many such labels.
-\item For $A$, the extra candidate $v$ itself costs at most one
-per deletion. For $w$ already outside $S$, an addition changes
-the report if $w$ is an isolate on entry or destroys an existing
-isolate. A change of the first condition requires $w$ counted by
-$V$. For each such $w$ at most two deletions can clear a nonempty
-family of obstructing pairs, by considering any one pair.
-For fixed $v$, the possible $w$ lie on lines through $v$ and
-another sampled point, at most $n L^3$ candidates.
-For the second condition, count first the isolates whose status
-changes upon deleting $v$. There are polylogarithmically many for
-fixed $v$ and $O(U)$ summed over $v$, by the depth-one bound.
-For each, the line sum bounds the possible $w$ by $n L^3$.
-For an unchanged isolate a lost obstruction must use $v$.
-At fixed $v$ the same $n L^3$ bound applies, and summed over $v$
-each original isolate contributes at most $n L^3$ by its own
-line sum. Divide these estimates by $n$.
-\end{itemize}
-Consequently $Z(S)=\sum_{v\in S}|\Delta_v F|^2$ satisfies
-$\|Z\|_s\le h n^{o(1)}$ for every fixed integer $s\ge1$.
-Use \eqref{attain} on the good event and polynomial bounds elsewhere.
+For example the denominator changes contribute at most
+$d/(j-1)$ and $a/(N-j+1)$, respectively.
 
-For any function $g$ on the two adjacent slices we have
+\subsection{Exceptional samples and the relative bound}
+
+Fix a sufficiently small $\xi>0$. We prove, outside a negligible
+event at each central size, that
+\begin{equation}\label{typical}
+      d+a\ll Hm^{-1+2\xi},\qquad g_d+g_a\ll Hm^{-2+2\xi}.
+\end{equation}
+For deletions this follows already from \eqref{attain}, since
+$U\le Hm^{\xi/2}$ except with negligible probability by arbitrarily
+high fixed moments. We detail the argument for additions.
+
+Call a label clear when its forbidden sets are absent, regardless
+of its own presence. Except on a negligible event, every clear
+label at $S$ or any $S-v$ can be blocked by at most
+$T=(N/m)(\log m)^2$ distinct single additions. To prove this,
+first sample independently at rate $j/N$. Generate this sample
+by two independent rounds with equal rate $b$ satisfying
+$1-(1-b)^2=j/N$. Given the union, each member belongs independently
+to the first round with probability at least $1/2$. If a label is
+clear and has more than $T$ blocking additions, select one witness
+per addition. All the other members of the witness survive in
+the first round with probability at least $2^{-r}$. Thus with
+probability bounded below, at least a fraction $2^{-r-1}$ of
+the additions still block, by the first moment and the trivial
+upper bound on the fraction. But given such a first round,
+the second must avoid all these additions for the label to remain
+clear. This costs at most $\exp(-b2^{-r-1}T)$.
+Conditioning on size costs only a polynomial factor. Apply this
+also at size $j-1$ and take a union bound over vertices and
+deletions.
+
+Let $V(S)$ count outside labels clear after at most one deletion.
+We claim $V\le (N/m)Hm^\xi$ outside a negligible event.
+Fix one clearing deletion set for each of the $V$ labels.
+Over all insertions $w$ of these labels, at most $V(T+1)$ ordered
+pairs $(w,y)$ lose the chosen certificate for $y$, including $w=y$.
+Thus for at least half the choices,
 \[
- \Var_j(g)\le4\E_j\sum_{v\in S}|g(S)-g(S\setminus\{v\})|^2 .
+       w\text{ is counted in }U(S+w),\qquad
+       V(S+w)\ge V(S)-2(T+1).
 \]
-Indeed expose the $j$ members in random order and couple two next
-choices by transposition in the remaining ordering. Conditional
-Jensen bounds each martingale variance by the expected squared
-difference of coupled terminal values. After averaging, a nontrivial
-swap is uniform by symmetry. Compare both ends through their
-intersection and sum over the $j$ steps. This proves the inequality.
-
-For $r=2$ apply it to $F$. For larger dyadic $r$ apply it to
-$g=(F-\E_j F)^{r/2}$, using the same constant on both slices.
-With $X=F-\E_j F$, the power difference bound gives
+Write $z=(N/m)Hm^\xi$. For $z/2\le t\le z$, double counting these
+edges and discarding upper samples with $U>Hm^{\xi/2}$ gives
 \[
- \E|X|^r\le (\E|X|^{r/2})^2+
- C_r\E\left[|X|^{r-2} Z+\sum_v|\Delta_v F|^r\right].
+ \Pr_j(V\ge t)\le O(m^{-\xi/2})
+       \Pr_{j+1}(V\ge t-2(T+1))+\text{negligible error}.
 \]
-The last sum has expectation at most $h n^{o(1)}$ by
-\eqref{localmoves}. The mixed term is at most
-$\|X\|_r^{r-2}\|Z\|_{r/2}$ by H\"older. Induction now gives
-\eqref{move}, by absorbing half the left side with Young's inequality.
+Indeed the ratio of slice sizes is $(N-j)/(j+1)$, and an upper
+sample admits at most $U$ reverse choices. Iterating from $z$ any
+fixed number of times is allowed since $T+1=o(z)$. This proves
+the claim for every desired inverse power.
 
-Couple $S$ to the set obtained by deleting a uniform member.
-Unchanged edges induce the same subprobability law of the report at
-both ends, with weights $1-D(S)/j$ and $1-A(S')/(N-j+1)$ at the
-two endpoints $S,S'$. Their common mean is
-$1-O(h n^{-1+o(1)})$ by Section 7.1. By \eqref{move} and Markov
-with arbitrarily large fixed powers, both weights differ from this
-mean by at most $n^{\epsilon/2}\sqrt h/n$ outside negligible events.
-Thus each event probability at one size is at most the other
-times $1+O(n^{\epsilon/2}\sqrt h/n)$ plus negligible error, in
-either direction. Iterate over $\sqrt n\log n$ adjacent sizes.
-The multiplicative error is $1+O(\delta_n)$, so the additive errors
-remain negligible. Average against the binomial size law, whose
-tail beyond this interval is negligible. Finally
-$h=n^{1-\alpha_0+o(1)}$ gives both assertions on $\delta_n$.
+Now $A\le V+TU$. In the sum of changes of $A$ under deletions,
+the new candidate costs $D$ in total. For the incoming label
+$w$ itself, at most $r$ deletions can clear a blocked label,
+by hitting any one forbidden set, for a cost at most $rV$.
+A previously sampled label whose report changes on deleting $v$
+accounts for at most $T$ blocking additions at the end where it
+is reported. There are $O_r(U)$ such label-deletion pairs.
+For a label reported at both ends, at most $T$ additions block it
+before deletion, and each can cease to block after at most $r$
+choices of $v$, again by a single witness. A label absent from
+the report at both ends cannot enter on adding a different vertex.
+These bounds give $O_r(D+V+TU)$ for the sum, proving \eqref{typical}
+after normalization.
+
+Take $2\xi<\min(\epsilon,\gamma)$. Insert \eqref{curv} in
+\eqref{kernel}. The last probability in \eqref{curv} is negligible.
+Using \eqref{meanmoves} and $\sum u_j\le m/2$ gives
+\eqref{sharptransfer}, since we can take the supremum of
+$Q_m(E)-P_B(E)$. Using \eqref{typical} instead, the first two
+terms are bounded by $O(Hm^{-2+2\xi})(q_{j+1}+q_j)$ plus negligible
+error. Now $\sum u_j(q_{j+1}+q_j)\ll m P_B(E)$ on the central
+range, by the two endpoint bounds. This proves \eqref{dominate}.
+Integration over level sets proves the postprocessing assertion
+and completes the proof of Theorem~\ref{flow}.
+
+\subsection{Sharpness from bounded to growing means}
+
+The order in \eqref{sharptransfer} is needed even for graphs.
+Fix $0\le\beta<1$. Let $l$ tend to infinity and choose
+$m=l\lceil 2^{l/(1-\beta)-2}/l\rceil$, $N=2m$.
+Partition the vertices into $k=N/l$ cliques of size $l$.
+A clique gives one report exactly when it contains one sampled
+vertex. Under independent sampling the count $J$ therefore has law
+$U(q)={\rm Bin}(k,q)$, where $q=l2^{-l}$ and
+$\lambda=kq\asymp m^\beta$. At $j_*$ the probability that $t$
+specified cliques each give one report is
+\[
+ l^t\frac{(j_*)_t(N-j_*)_{t(l-1)}}{(N)_{tl}}=O_t(q^t)
+\]
+for every fixed $t$, by falling factorial expansion and $l=O(\log m)$.
+Thus the hypotheses hold with $H=\max(1,\lambda)$.
+Conditional on $J$, both rules give the same report law by symmetry.
+
+\begin{proposition}\label{sharpness}
+For these graphs,
+\[
+ \TV(Q_m,P_B)\sim \frac{\lambda l^2}{8m}\,
+      \E\left|1-\frac{(J-\lambda)^2}{\lambda}\right|,
+                   \qquad J\sim U(q).
+\]
+The expectation has a strictly positive limit.
+\end{proposition}
+\begin{proof}
+Use Fourier inversion for the event that the total size equals $m$.
+Set $c(t)=\cos(t/2)$, $b=1-l/2$ and
+$z(t)=q e^{ibt}c(t)^{-l}$. Regard $U(z)$ as a polynomial vector
+with entries $\binom kj z^j(1-z)^{k-j}$. The count law under
+$Q_m$ is the average of $U(z(t))$ with weight $c(t)^{2m}$ on
+$[-\pi,\pi]$, normalized to integral one. Indeed each clique has
+centered characteristic function $c(t)^l$, of which $qe^{ibt}$
+comes from single occupancy. At the endpoints interpret the
+weighted expression by continuity.
+
+Here are details to justify Taylor expansion in total absolute
+mass. For complex $t$ with $|t|\le c_1/l$ and $c_1$ sufficiently
+small, $|z-q|\le Cql|t|$ and
+\[
+ \|U(z(t))\|_1=(|z|+|1-z|)^k\le \exp(C\lambda l^2|t|^2).
+\]
+Indeed the sum of the two moduli is at most $1+C|z-q|^2/q$
+by expansion about the positive reals $q,1-q$. On the complex
+circle of radius $c_2/(l\sqrt\lambda)$ this gives a constant bound
+for sufficiently small $c_2$. Thus for $|t|\le m^{-1/2}\log m$
+Cauchy's formula bounds the remainder after degree two by
+$O((l\sqrt\lambda |t|)^3)$ in this norm. For real $t$ up to $c_1/l$
+the weight absorbs the exponential bound since $\lambda l^2=o(m)$.
+Farther out the weighted norm is at most
+$(c(t)^l+2q)^k\le\exp(-\Omega(k/l))$. Thus the tails outside the
+Taylor interval cost less than any inverse power, including after
+normalization. The even normalized weight has second moment
+$(2+o(1))/m$ and third absolute moment $O(m^{-3/2})$, by scaling
+$t$ by $1/\sqrt m$ and using Gaussian domination.
+
+Put $W=(J-\lambda)/(1-q)$. Entrywise, the second derivative at
+zero of $U(z(t))$, divided by $U(q)$, equals
+\[
+       -b^2\left(W^2-\frac{q(k-J)}{(1-q)^2}\right)+\frac l4 W .
+\]
+Indeed $q\partial_q\log U(q)=W$ and $(\log z)''(0)=l/4$.
+Since $\E W^2=O(\lambda)$ and $q\to0$, this expression differs
+from $(l^2/4)(\lambda-(J-\lambda)^2)$ in first absolute moment
+by $o(\lambda l^2)$. Averaging the Taylor expansion proves the
+formula, including the factor one half for total variation.
+For $\beta=0$, $J$ tends to a Poisson variable of mean $1/2$.
+Otherwise $(J-\lambda)/\sqrt\lambda$ tends to a standard normal.
+The standardized fourth moments stay bounded in both cases,
+giving the asserted limits by uniform integrability.
 \end{proof}
-
-For $\alpha_0=1/2$ we have $B=n^{o(1)}$, so the proposition
-gives \eqref{transferbound} immediately. This completes the size
-transfer for bounded $B$.
 
 \section{Optimizing the independent model}
 
@@ -1472,7 +1504,7 @@ which is also $o(1)$ since $h=o(n/\sqrt F)$.
 Together with \eqref{transferbound} this proves
 Theorems~\ref{main} and \ref{test}.
 
-\section{Information carried by axial pairs}
+\section{Information carried by axial pairs}\label{info:proof}
 
 \begin{proof}[Proof of Theorem~\ref{information}]
 First use Bernoulli sampling. Proposition~\ref{binaryentropy},
@@ -1498,37 +1530,33 @@ Set $Q=(Q_m)_U$, $P'=(P_B)_U$, $R'=R_U$. All positive masses
 of $P'$ are at least $\exp(-O(n^2\log n))$, by considering a single
 sample realizing the pattern. The same lower bound holds for $R'$
 by the one-site bounds. Also $Q/P'\le O(\sqrt n)$ on the support,
-by conditioning on size. Proposition~\ref{flow} applies after projection.
-Outside an event of negligible mass under both laws, the ratio
-$u=Q/P'$ satisfies $|u-1|\le C\delta_n$. Indeed use the two
-event inequalities on the tails of this ratio, taking $C$ more
-than twice the implied constants and dividing the additive errors
-by a constant times $\delta_n$. Consequently
+by conditioning on size.
+Let $t=\TV(Q,P')\ll hL^2/n$ by \eqref{transferbound}.
+From $Q/P'\le O(\sqrt n)$,
 \[
- D(Q\|P')=\E_{P'}\psi(u)=O(\delta_n^2)+\text{negligible error}=o(B),
+ D(Q\|P')\ll t\log n=o(B),
 \]
-where $\psi(0)=1$. To transfer the cross term note that
+by keeping only positive terms and using
+$u\log u\le (u-1)(1+\log u)$ for $u\ge1$.
+For the cross term put $l=\log(P'/R')$ on the support of $P'$.
+Then
 \[
- \E_{P'}|\log(P'/R')|
- \le D(P'\|R')+2\TV(P',R')=O(B).
+ \E_{P'} l_+\le D(P'\|R')+\TV(P',R')=O(B)
 \]
-For the inequality use $t\log(1/t)\le1-t$ for $0<t<1$.
-The bound follows from \eqref{projected} and Theorem~\ref{main}
-by projection. Thus replacing $P'$ by $Q$ in the expectation of
-$\log(P'/R')$ costs $O(\delta_n B)$ plus negligible error by
-the pointwise log bound on the exceptional event.
-Adding $D(Q\|P')$ proves the formula for $D(Q\|R')$.
-
-At fixed size the true marginal at $x$ is
-$\pi_x(1+O(n^{-1/2} L^2))$ uniformly. Indeed condition on the
-presence of $x$ and sandwich its decreasing pencil test at rates
-$p(1\pm L/\sqrt m)$, using negligible binomial tails, the polynomial
-lower bound and the logarithmic derivative estimate. The sum of
-one-bit divergences to the Bernoulli-sampling marginals is therefore
-$O(h L^4/n)=o(B)$ by the chi-squared upper bound. Subtracting these
-terms gives total correlation under either rule. The mutual
-information formula follows by subtracting the two individual
-total correlations from that of the union.
+by $u\log(1/u)\le1-u$ on $0<u\le1$, \eqref{projected}
+and Theorem~\ref{main} for Bernoulli sampling. By \eqref{dominate}
+with $\epsilon<\alpha_0/2$, integrating over level sets of $l_+$
+up to its polynomial upper bound gives
+$\E_Q l_+\le\E_{P'} l_++o(B)$. For the negative part let
+$\nu=(P'-Q)_+$, of mass $t$. By Jensen,
+\[
+ \sum \nu\,(-l)_+\le\sum_{\nu>0}\nu\log(1+R'/\nu)
+                \le t\log(1+1/t)=o(B),
+\]
+with value zero at $t=0$. Here $h$ grows polynomially, so the
+extra logarithm is harmless. Thus
+$D(Q\|R')=D(Q\|P')+\E_Q l\le D(P'\|R')+o(B)$.
+The matching lower bound follows from the tilt below.
 
 \paragraph{The tilted law.}
 Write $s=1-\eta$. We have uniformly
@@ -1547,14 +1575,28 @@ its original mean by association. Thus the probability is at least
 $p_e(1-O(B/h))$ by the axial row bound. Since $B/h=o(1)$,
 $\max_e p_e=o(1)$ and $q_U=O(B)$, summing logarithms proves
 \eqref{partition}. By the two-site estimates of Section~\ref{separation},
-$\E_P J_U=\eta q_U+o(B)$. Hence
+$\E_P J_U=\eta q_U+o(B)$. Hence, using nonnegativity and the upper bound just proved,
 \[
- D(P_U\|R_U^{(\eta)})
- = D(P_U\|R_U)-(\log\eta)\E_P J_U+\log\E_R\eta^{J_U}=o(B).
+ 0\le D(P_U\|R_U^{(\eta)})
+ = D(P_U\|R_U)-(\log\eta)\E_P J_U+\log\E_R\eta^{J_U}\le o(B).
 \]
+This gives equality to leading order in the entropy upper bound as well.
 Given $J_U$ the tilted law has the same conditional law as $R_U$.
 The entropy chain rule bounds the loss from observing only $J_U$
-by this last divergence. Take $U=\G$ to finish.
+by this last divergence. Take $U=\G$ for the count assertion.
+
+\paragraph{Marginals and cuts.}
+At fixed size the true marginal at $x$ is
+$\pi_x(1+O(n^{-1/2} L^2))$ uniformly. Indeed condition on the
+presence of $x$ and sandwich its decreasing pencil test at rates
+$p(1\pm L/\sqrt m)$, using negligible binomial tails, the polynomial
+lower bound and the logarithmic derivative estimate. The sum of
+one-bit divergences to the Bernoulli-sampling marginals is therefore
+$O(h L^4/n)=o(B)$ by the chi-squared upper bound. Subtracting these
+terms gives total correlation under either rule. The mutual
+information formula follows by subtracting the two individual
+total correlations from that of the union.
+
 \end{proof}
 
 \section{The number of independent repetitions}
@@ -1637,8 +1679,8 @@ $M$ and height exponents.
 \paragraph{Scope and verification.}
 The proofs concern the random isolation pattern below extinction.
 The deterministic maximum size of a no-three-in-line set is
-outside their scope. The supplementary script checks finite
-identities and direction grouping, changes under deletion, and information identities. OpenAI Codex (GPT-6,
+outside their scope. The supplementary scripts check finite
+identities and direction grouping, changes under deletion, information identities, the change of sampling rule and clique examples. OpenAI Codex (GPT-6,
 December 2026) was used for proof development, drafting,
 typesetting and verification code. This manuscript awaits
 independent human verification.
@@ -1652,6 +1694,8 @@ and Poisson process approximation, \emph{Ann. Probab.} \textbf{32}
 \bibitem{KHJ} I. Kontoyiannis, P. Harremo\"es and O. Johnson,
 \href{https://arxiv.org/abs/math/0211020}{Entropy and the law of small numbers},
 \emph{IEEE Trans. Inform. Theory} \textbf{51} (2005), 466--472.
+\bibitem{Penrose} M. D. Penrose,
+\href{https://arxiv.org/abs/1507.07132}{Inhomogeneous random graphs, isolated vertices, and Poisson approximation}.
 \bibitem{W} S. Watanabe,
 \href{https://doi.org/10.1147/rd.41.0066}{Information theoretical analysis of multivariate correlation},
 \emph{IBM J. Res. Develop.} \textbf{4} (1960), 66--82.

@@ -1,0 +1,15 @@
+Binomial kernels (including noncentral means): 630
+All report events and mixed squares, n = 4 block type 1 systems 4096
+All report events and mixed squares, n = 5 block type 2 systems 1024
+All report events and mixed squares, n = 5 block type 3 systems 1024
+  l          m     lambda           TV   TV / lead
+  8         64    0.50000    0.0293261   0.532584
+ 12       1032    0.50391   0.00514689   0.644750
+ 16      16384    0.50000  0.000643452   0.724402
+ 20     262160    0.50003   6.7389e-05   0.776692
+ 24    4194312    0.50000  6.34468e-06   0.812501
+  8        256    2.00000    0.0379576   0.624378
+ 12       8196    4.00195   0.00574094   0.712379
+ 16     262144    8.00000  0.000719696   0.766210
+ 20    8388620   16.00002  7.39558e-05   0.811210
+ 24  268435464   32.00000  6.98618e-06   0.840087
