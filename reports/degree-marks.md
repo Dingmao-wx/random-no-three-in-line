@@ -36,3 +36,19 @@ The third number bounds the truncation of the Fourier series in each leading ter
 Run `python -B manuscripts/degree-marks/check_marks.py` at the repository root. It integrates the threshold coupling with fractions on the Fano plane and on a host with identical links. It checks 396 interpolated second differences and 690 periodic identities with rational arithmetic. A separate floating-point check compares Fourier evaluation to these exact answers and sums the two Poisson examples on page 2. These tests leave the asymptotic argument for independent review. Compile marks.tex with pdflatex three times, with shell escape disabled.
 
 This is an independent-review draft. The binary testing reduction and canonical representation of infinitely divisible laws are classical. The finite deletion argument and the use of two count roots build on earlier project papers as identified in the text. Priority has not been established.
+
+### Lean checks
+
+[Module](../lean/DegreeMarks.lean) · [Statements](degree-marks-statements.txt) · [Axiom report](degree-marks-axioms.txt)
+
+* `span_formula` sums the distances to the integers from $-n$ to $n$ for a real argument in that interval, counting zero once. `periodic_identity` proves (4.1) for a finite centered law and any cutoff containing all the shifted arguments. For a finite support all terms beyond such a cutoff have constant weak sign before averaging, so their centered gains vanish.
+* `H_bounds`, `H_period`, `H_even`, `H_zero`, `variance_error` and `zero_phase` give properties of the interpolation error. The last lemma assumes strictly positive mass on each index in the support.
+* `score_split` verifies the conditional decomposition in Section 3 with $r=q/b^2$. The two interpolation lemmas check scalar exponent inequalities. The probabilistic estimates, decision-theoretic reduction, limiting argument and realisation theorem remain paper proofs.
+
+From the lean directory run
+
+~~~sh
+lake build DegreeMarks
+lake env lean --trust=0 CheckDegreeMarks.lean
+lake env lean --trust=0 PrintDegreeMarks.lean
+~~~

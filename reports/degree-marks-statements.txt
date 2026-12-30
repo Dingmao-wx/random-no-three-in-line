@@ -1,0 +1,26 @@
+DegreeMarks.H_bounds (x : ℝ) : 0 ≤ DegreeMarks.H x ∧ DegreeMarks.H x ≤ 1 / 4
+DegreeMarks.H_period (x : ℝ) (j : ℤ) : DegreeMarks.H (↑j + x) = DegreeMarks.H x
+DegreeMarks.H_even (x : ℝ) : DegreeMarks.H (-x) = DegreeMarks.H x
+DegreeMarks.H_zero (x : ℝ) : DegreeMarks.H x = 0 ↔ ∃ z, x = ↑z
+DegreeMarks.span_step (n : ℕ) (x : ℝ) :
+  DegreeMarks.span (n + 1) x = DegreeMarks.span n x + (|x - (↑n + 1)| + |x + (↑n + 1)|)
+DegreeMarks.span_even (n : ℕ) (x : ℝ) : DegreeMarks.span n (-x) = DegreeMarks.span n x
+DegreeMarks.span_right (n : ℕ) (x : ℝ) (hx : ↑n ≤ x) : DegreeMarks.span n x = (2 * ↑n + 1) * x
+DegreeMarks.span_inside (n : ℕ) (x : ℝ) (hx : 0 ≤ x) (hn : x ≤ ↑n) :
+  DegreeMarks.span n x = ↑n * (↑n + 1) + x ^ 2 + DegreeMarks.H x
+DegreeMarks.span_formula (n : ℕ) (x : ℝ) (hx : |x| ≤ ↑n) :
+  DegreeMarks.span n x = ↑n * (↑n + 1) + x ^ 2 + DegreeMarks.H x
+DegreeMarks.periodic_identity.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (n : ℕ) (t : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hc : ∑ i ∈ s, p i * X i = 0) (ht : |t| ≤ ↑n) (hx : ∀ i ∈ s, |t - X i| ≤ ↑n) :
+  ∑ i ∈ s, p i * (DegreeMarks.span n (t - X i) - DegreeMarks.span n t) =
+    ∑ i ∈ s, p i * X i ^ 2 + ∑ i ∈ s, p i * DegreeMarks.H (t - X i) - DegreeMarks.H t
+DegreeMarks.variance_error.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (t : ℝ) (hp : ∑ i ∈ s, p i = 1)
+  (hn : ∀ i ∈ s, 0 ≤ p i) : |∑ i ∈ s, p i * DegreeMarks.H (t - X i) - DegreeMarks.H t| ≤ 1 / 4
+DegreeMarks.score_split (k h v e r T β : ℝ) (hc : β = h - (v - 2 * e - r) / 2) :
+  ((k - h + T) ^ 2 - h * (1 + v) - 2 * e * (k - h + T) - r * (k - h)) / 2 =
+    ((k - β) ^ 2 - h - (h - β) ^ 2) / 2 + (k - h - e) * T + (T ^ 2 - k * v) / 2
+DegreeMarks.scale_bracket (α γ : ℝ) (h : 4 * α < γ) : ∃ t, α < t ∧ 2 * t - γ + 2 * α < 0
+DegreeMarks.zero_phase.{u_1} {ι : Type u_1} (s : Finset ι) (p X : ι → ℝ) (hn : ∀ i ∈ s, 0 < p i) :
+  ∑ i ∈ s, p i * DegreeMarks.H (-X i) = 0 ↔ ∀ i ∈ s, ∃ z, X i = ↑z
+DegreeMarks.interpolation_window (α γ stepPower : ℝ) (R : ℕ) (hs : 2 * stepPower < γ - 2 * α)
+  (hr : 2 * stepPower < ↑R * (stepPower - α)) : 2 * stepPower - γ + 2 * α < 0 ∧ 2 * stepPower - ↑R * (stepPower - α) < 0

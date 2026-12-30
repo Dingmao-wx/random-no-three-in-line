@@ -903,3 +903,6 @@ name = "ProjectionBounds"
 
 [[lean_lib]]
 name = "CountLattice"
+
+[[lean_lib]]
+name = "DegreeMarks"
