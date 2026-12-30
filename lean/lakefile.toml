@@ -867,3 +867,6 @@ name = "GridCurve"
 
 [[lean_lib]]
 name = "EdgeCount"
+
+[[lean_lib]]
+name = "IsolationSpectrum"

@@ -1,0 +1,20 @@
+import IsolationSpectrum
+
+#check IsolationSpectrum.av_le
+#check IsolationSpectrum.av_const
+#check IsolationSpectrum.av_mono
+#check IsolationSpectrum.association
+#check IsolationSpectrum.fair_bounds
+#check IsolationSpectrum.fair_mono
+#check IsolationSpectrum.all_mono
+#check IsolationSpectrum.av_lower
+#check IsolationSpectrum.product_lower
+#check IsolationSpectrum.live_formula
+#check IsolationSpectrum.both_live
+#check IsolationSpectrum.fair_formula
+#check IsolationSpectrum.both_formula
+#check IsolationSpectrum.pair_gap
+#check IsolationSpectrum.mono_pair
+#check IsolationSpectrum.bounded_test
+#check IsolationSpectrum.hits_identity
+#check IsolationSpectrum.shared_strict

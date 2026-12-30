@@ -22,3 +22,23 @@ Section 6.1 uses the signed inversion from [uniform slices](../manuscripts/slice
 From the repository root run `python -B manuscripts/spectrum/check_spectrum.py` with Python 3.10 or later. The [expected transcript](spectrum-check.txt) covers all 167 antichains of nonempty subsets of a four-element set, all 512 shared-clock incidence patterns on three isolates and three potential killers, and all 1,024 triple systems on five vertices. The last check uses every ordering, prefix size three and two subsequent steps. It checks missed first losses and births before replacing permutation positions by clocks. These finite checks do not prove the asymptotic theorems.
 
 Run `pdflatex -no-shell-escape -halt-on-error spectrum.tex` three times from the manuscript directory. The paper uses no external figures.
+
+## Finite formalisation of Theorem 4.3
+
+[Lean source](../lean/IsolationSpectrum.lean) · [18 statements](spectrum-statements.txt) · [Axiom report](spectrum-axioms.txt)
+
+In the finite model each list entry is independently silent with probability q. For the hypergraph interpretation take a list containing each absent vertex once. The finset passed to the recursive expectation records vertices whose clocks have rung. A set D corresponds to one isolate, which survives exactly when no vertex in D has rung.
+
+The proof derives positive association by induction on the list. For any distinguished pair D, E and any finite set R indexing the remaining isolates, `bounded_test` lower bounds the gap between the joint fair-thinning probability and the product of its marginals by
+
+$$2^{-|R|-2}\big(q^{|D\cup E|}-q^{|D|+|E|}\big).$$
+
+Here D and E are subsets of the clock list and each clock occurs once. The Lean statement counts hits in a general list. The theorem `shared_strict` proves strictness when a shared clock is present and $0<q<1$. The continuous-time comparison, truncation and limiting equivalence of Theorem 4.3, the exposure bound, classification and construction still require the manuscript proofs.
+
+Run in the Lean directory with the pinned dependencies available.
+
+~~~sh
+lake build IsolationSpectrum
+lake env lean --trust=0 CheckIsolationSpectrum.lean
+lake env lean --trust=0 PrintIsolationSpectrum.lean
+~~~

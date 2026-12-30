@@ -1,0 +1,60 @@
+IsolationSpectrum.av_le.{u_1} {κ : Type u_1} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q) (hu : q ≤ 1) {f g : Finset κ → ℝ}
+  (xs : List κ) (s : Finset κ) (h : ∀ (a : Finset κ), f a ≤ g a) :
+  IsolationSpectrum.av q f xs s ≤ IsolationSpectrum.av q g xs s
+IsolationSpectrum.av_const.{u_1} {κ : Type u_1} [DecidableEq κ] (q c : ℝ) (xs : List κ) (s : Finset κ) :
+  IsolationSpectrum.av q (fun x => c) xs s = c
+IsolationSpectrum.av_mono.{u_1} {κ : Type u_1} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q) (hu : q ≤ 1) {f : Finset κ → ℝ}
+  (xs : List κ) (hf : Monotone f) : Monotone (IsolationSpectrum.av q f xs)
+IsolationSpectrum.association.{u_1} {κ : Type u_1} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q) (hu : q ≤ 1)
+  {f g : Finset κ → ℝ} (xs : List κ) (s : Finset κ) (hf : Monotone f) (hg : Monotone g) :
+  IsolationSpectrum.av q f xs s * IsolationSpectrum.av q g xs s ≤ IsolationSpectrum.av q (fun a => f a * g a) xs s
+IsolationSpectrum.fair_bounds.{u_1} {κ : Type u_1} [DecidableEq κ] (D a : Finset κ) :
+  1 / 2 ≤ IsolationSpectrum.fair D a ∧ IsolationSpectrum.fair D a ≤ 1
+IsolationSpectrum.fair_mono.{u_1} {κ : Type u_1} [DecidableEq κ] (D : Finset κ) : Monotone (IsolationSpectrum.fair D)
+IsolationSpectrum.all_mono.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [DecidableEq κ] (D : ι → Finset κ) (R : Finset ι) :
+  Monotone (IsolationSpectrum.allFair D R)
+IsolationSpectrum.av_lower.{u_1} {κ : Type u_1} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q) (hu : q ≤ 1) (xs : List κ)
+  (s D : Finset κ) : 1 / 2 ≤ IsolationSpectrum.av q (IsolationSpectrum.fair D) xs s
+IsolationSpectrum.product_lower.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q)
+  (hu : q ≤ 1) (xs : List κ) (s : Finset κ) (D : ι → Finset κ) (R : Finset ι) :
+  ∏ i ∈ R, IsolationSpectrum.av q (IsolationSpectrum.fair (D i)) xs s ≤
+    IsolationSpectrum.av q (IsolationSpectrum.allFair D R) xs s
+IsolationSpectrum.live_formula.{u_1} {κ : Type u_1} [DecidableEq κ] (q : ℝ) (D : Finset κ) (xs : List κ)
+  (s : Finset κ) :
+  IsolationSpectrum.av q (IsolationSpectrum.live D) xs s = IsolationSpectrum.live D s * q ^ IsolationSpectrum.hits D xs
+IsolationSpectrum.both_live.{u_1} {κ : Type u_1} [DecidableEq κ] (D E s : Finset κ) :
+  IsolationSpectrum.live D s * IsolationSpectrum.live E s = IsolationSpectrum.live (D ∪ E) s
+IsolationSpectrum.fair_formula.{u_1} {κ : Type u_1} [DecidableEq κ] (q : ℝ) (D : Finset κ) (xs : List κ)
+  (s : Finset κ) :
+  IsolationSpectrum.av q (IsolationSpectrum.fair D) xs s =
+    1 - IsolationSpectrum.av q (IsolationSpectrum.live D) xs s / 2
+IsolationSpectrum.both_formula.{u_1} {κ : Type u_1} [DecidableEq κ] (q : ℝ) (D E : Finset κ) (xs : List κ)
+  (s : Finset κ) :
+  IsolationSpectrum.av q (fun a => IsolationSpectrum.fair D a * IsolationSpectrum.fair E a) xs s =
+    1 - IsolationSpectrum.av q (IsolationSpectrum.live D) xs s / 2 -
+        IsolationSpectrum.av q (IsolationSpectrum.live E) xs s / 2 +
+      IsolationSpectrum.av q (IsolationSpectrum.live (D ∪ E)) xs s / 4
+IsolationSpectrum.pair_gap.{u_1} {κ : Type u_1} [DecidableEq κ] (q : ℝ) (D E : Finset κ) (xs : List κ) :
+  IsolationSpectrum.av q (fun a => IsolationSpectrum.fair D a * IsolationSpectrum.fair E a) xs ∅ -
+      IsolationSpectrum.av q (IsolationSpectrum.fair D) xs ∅ * IsolationSpectrum.av q (IsolationSpectrum.fair E) xs ∅ =
+    (q ^ IsolationSpectrum.hits (D ∪ E) xs - q ^ (IsolationSpectrum.hits D xs + IsolationSpectrum.hits E xs)) / 4
+IsolationSpectrum.mono_pair.{u_1} {κ : Type u_1} [DecidableEq κ] (D E : Finset κ) :
+  Monotone fun a => IsolationSpectrum.fair D a * IsolationSpectrum.fair E a
+IsolationSpectrum.bounded_test.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [DecidableEq κ] {q : ℝ} (hq : 0 ≤ q)
+  (hu : q ≤ 1) (xs : List κ) (D E : Finset κ) (A : ι → Finset κ) (R : Finset ι) :
+  (1 / 2) ^ R.card *
+      ((q ^ IsolationSpectrum.hits (D ∪ E) xs - q ^ (IsolationSpectrum.hits D xs + IsolationSpectrum.hits E xs)) / 4) ≤
+    IsolationSpectrum.av q
+        (fun a => IsolationSpectrum.fair D a * IsolationSpectrum.fair E a * IsolationSpectrum.allFair A R a) xs ∅ -
+      IsolationSpectrum.av q (IsolationSpectrum.fair D) xs ∅ * IsolationSpectrum.av q (IsolationSpectrum.fair E) xs ∅ *
+        ∏ i ∈ R, IsolationSpectrum.av q (IsolationSpectrum.fair (A i)) xs ∅
+IsolationSpectrum.hits_identity.{u_1} {κ : Type u_1} [DecidableEq κ] (D E : Finset κ) (xs : List κ) :
+  IsolationSpectrum.hits D xs + IsolationSpectrum.hits E xs =
+    IsolationSpectrum.hits (D ∪ E) xs + IsolationSpectrum.hits (D ∩ E) xs
+IsolationSpectrum.shared_strict.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [DecidableEq κ] {q : ℝ} (hq' : 0 < q)
+  (hu' : q < 1) (xs : List κ) (D E : Finset κ) (A : ι → Finset κ) (R : Finset ι)
+  (h : 0 < IsolationSpectrum.hits (D ∩ E) xs) :
+  IsolationSpectrum.av q (IsolationSpectrum.fair D) xs ∅ * IsolationSpectrum.av q (IsolationSpectrum.fair E) xs ∅ *
+      ∏ i ∈ R, IsolationSpectrum.av q (IsolationSpectrum.fair (A i)) xs ∅ <
+    IsolationSpectrum.av q
+      (fun a => IsolationSpectrum.fair D a * IsolationSpectrum.fair E a * IsolationSpectrum.allFair A R a) xs ∅
