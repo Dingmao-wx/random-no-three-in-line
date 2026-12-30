@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Boundary concentration in random grids}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\dd}{\,d}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\cF}{\mathcal F}
+\hypersetup{pdftitle={Boundary concentration in large sets with no three collinear points}}
+\begin{document}
+\paperheading{Boundary concentration in large sets\\with no three collinear points}
+\begin{abstract}
+Sample $n$ points from an $n$ by $n$ square grid. Partition the
+square into $R^2$ equal cells. In every largest subset with no
+three collinear points, some cell near each side contains at least
+a constant times $\min(R^{1/3},\log\log n)$ times the average
+occupancy, with high probability. The third moment of the relative
+occupancies grows at least logarithmically up to this range of
+resolutions. Conversely, bounding all relative occupancies by $T$
+costs at least order $T^{-3}$ in relative size when the resolution
+is sufficiently fine and $T$ is sufficiently small compared with
+$\log\log n$. The underlying variational result excludes an
+$L^3$ density near any side for a minimizer of the cubic Radon energy.
+It combines a comparison with probabilities obtained by removing and
+duplicating mass with an estimate for projections of a thin strip.
+\end{abstract}
+
+\section{A cost for keeping cell occupancies small}
+
+Write $Q=[-1,1]^2$, $U$ for uniform probability on $Q$, $N=n^2$,
+$L=\log n$. Identify the grid with the centres of the $N$ equal
+squares. Sample independently with retention $p$, or uniformly at
+size $P=Np$ when integral. Throughout the grid results assume
+\[
+ d=\log(n\sqrt L\,p)\to\infty,\qquad d\le C_0\log L,\qquad
+ m=n\sqrt{d/L}.
+\]
+All logarithms are natural. A set is legal if it contains no
+collinear triple. Let $M$ be the largest legal size in the sample.
+The case $P=n$ gives $d=\tfrac12\log\log n$.
+
+For a nonempty set $X$ let $G_R$ be constant on each cell $C$ of
+the regular $R$ by $R$ partition of $Q$, with value
+$R^2|X\cap C|/|X|$. Assign points on internal grid lines to the
+higher indexed interval. Thus $\int G_R\dd U=1$.
+For a specified side let $E_h$ be the band at distance less than
+$h$ from that side. Each result about a band holds on all four
+sides at once.
+
+\begin{theorem}[Cost of a density cap]\label{cap}
+There are constants $c,C>0$ such that with probability at least
+$1-\exp(-n^c)$, simultaneously for every legal $X$ in the sample,
+every integer $R\ge1$ and every $T\ge1$,
+\[
+ \|G_R\|_\infty\le T
+ \quad\Longrightarrow\quad
+ 1-\frac{|X|}{M}\ \ge\ c T^{-3}-C(R^{-1}+d^{-3}).
+\]
+Here and below statements with a histogram require $X\ne\varnothing$.
+\end{theorem}
+
+\begin{theorem}[Boundary moments]\label{cells}
+On an event with the same probability guarantee, for each nonempty legal set $X$ in the sample and integer $R\ge1$ put
+\[
+ \Delta_X=1-|X|/M,\qquad w=\max(\Delta_X,d^{-3},R^{-1}).
+\]
+For constants $C,h_0>0$ depending only on $C_0$,
+uniformly in $X,R$ and $Cw\le h\le h_0$,
+\begin{align}
+ \int_{E_h}G_R^{5/2}\dd U &\ge c h^{1/6},
+ &\|G_R\|_{L^\infty(E_h)}&\ge c h^{-1/3},\label{cells:local}\\
+ \int_{E_h}G_R^3\dd U &\ge c\log(h/w).\label{cells:cubic}
+\end{align}
+For instance, when $P=n$ and $R=\lceil d^3\rceil$, in every
+maximum set a cell within a bounded number of cell widths of
+each side has relative occupancy at least $cd$. With three
+independent draws with replacement from the set, the probability
+of sharing a cell is at least $cR^{-4}\log d$.
+\end{theorem}
+
+The last assertion follows from
+$\sum_C(|X\cap C|/|X|)^3=R^{-4}\int G_R^3\dd U$.
+For arbitrary $R$ the same bound on the maximum in a \emph{fixed}
+side band, with $d$ replaced by $\min(R^{1/3},d)$, holds when
+$R$ is sufficiently large. We do not claim matching upper bounds.
+The location estimate for $M$ is an input from \cite{grid}.
+Section~\ref{grid} proves versions relative to a deterministic root
+without using any lower bound for $M$.
+
+\paragraph{Background.}
+The variational Guy--Kelly model \cite{GK} uses an integral of
+cubed line projections with constraints on coordinate marginals for
+linear-size sets on the full grid. The random problem here is
+sublinear and uses a different variational class. The companion
+grid draft \cite{grid} gives the limiting shape, a finite-parameter
+side trace and a second moment bound. A trace computed with the
+parameter fixed does not give the shrinking-band estimates here.
+We use the classical Radon transform inequality of Oberlin and Stein
+\cite{OS,Christ}, giving a short planar proof with the normalization
+we need. The concentration result concerns each large legal set,
+including sets chosen after seeing the sample.
+
+\section{How a restricted minimum forces pair mass}\label{pressure}
+
+Here is a general form of the argument. Let $J$ be the diagonal of
+a symmetric nonnegative trilinear form $\mathcal T$ on positive
+measures. We only need finite multilinear expansions on measures
+dominated by a fixed multiple of the input. For example, on vertices
+of a finite triple system set $J(x)=\sum_e c_e\prod_{i\in e}x_i$
+with $c_e\ge0$ and use its symmetric polarization. For a reference
+probability $U$ and $\tau\ge0$ put
+\[
+ \mathcal F_\tau(\mu)=J(\mu)+\tau\KL(\mu\Vert U),\qquad
+ b_\tau=\inf_{\mu}\mathcal F_\tau(\mu),
+\]
+over probabilities, omitting the entropy term at zero. Denote by
+$b_\tau(E^c)$ the restricted infimum on probabilities giving $E$
+zero mass, with the \emph{same} reference.
+
+\begin{lemma}[Restriction inequality]\label{force}
+Suppose $\mathcal F_\tau(\mu)\le b_\tau+\epsilon<\infty$,
+$\nu=\mu|_E$, $s=\nu(E)\le1/2$. Then
+\begin{equation}\label{force:eq}
+ b_\tau(E^c)-b_\tau
+ \le 2\epsilon+4(\log2)\tau s+
+ \frac{6}{(1-s)^2}\big[\mathcal T(\mu,\nu,\nu)+s^2 J(\mu)\big].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q=(\mu-\nu)/(1-s)$, $q'=2\mu-q$.
+Both are probabilities since $q\le2\mu$. Their objective values sum
+to at least $b_\tau(E^c)+b_\tau$. With $v=q-\mu$ the cubic sum
+is $2J(\mu)+6\mathcal T(\mu,v,v)$. Inserting
+$v=(s\mu-\nu)/(1-s)$ and dropping the nonpositive term bounds
+this excess by $6(\mathcal T(\mu,\nu,\nu)+s^2J(\mu))/(1-s)^2$.
+For entropy, let $u=dv/d\mu$ so $|u|\le1$ and
+$\int |u|\dd\mu=2s$. The excess is the integral against $\mu$ of
+$(1+u)\log(1+u)+(1-u)\log(1-u)$, at most $2(\log 2)|u|$ by
+convexity on both halves of $[-1,1]$. This proves the claim.
+\end{proof}
+
+For a triple system the mixed term is the sum of the edge weights
+$c_e\prod_{i\in e}\mu_i$ multiplied by $\binom{|e\cap E|}{2}/3$.
+Thus the price of excluding $E$ can force edges with at least two
+vertices in $E$. No convexity of $J$ was used. For a simple
+triple system on the unrestricted simplex, the unregularized infimum
+is zero by concentrating on a vertex. The lemma is useful there with
+entropy, or on a restricted class if both comparison laws remain
+in the class. It also applies to sums of cubes of positive linear
+forms, where the unregularized minimum can be positive. For example
+take $J(x)=\sum_i x_i^3$ on $n$ sites and its uniform minimizer.
+Excluding a fraction $s$ raises the minimum from $n^{-2}$ to
+$n^{-2}(1-s)^{-2}$. The mixed term is $s n^{-2}$, of the correct
+order even as $s$ tends to zero.
+
+\subsection{Many exclusions in a uniform hypergraph}
+
+We record a version for any rank $r\ge2$ that uses only the first
+two intersection counts of each edge. On finitely many vertices
+let $J(x)=\sum_e c_e\prod_{i\in e}x_i$ with nonnegative coefficients
+on $r$-sets and take the same entropy penalty with a positive
+reference. For $s=x(E)\le1/2$ write
+\[
+ W_j=\sum_{e:\,|e\cap E|=j} c_e\prod_{i\in e}x_i,\qquad
+ A_r(s)=(1-s)^{-r}-1-\frac{rs}{1-s}.
+\]
+\begin{proposition}\label{many}
+If $\mathcal F_\tau(x)\le b_\tau+\epsilon$, then with
+$C_r=\max(2^r,r(r-1)2^{r+1})$ one has
+\begin{equation}\label{coarse}
+ b_\tau(E^c)-b_\tau\le 2\epsilon+4(\log2)\tau s+
+ C_r\left(s^2J(x)+\sum_{j\ge2}\binom j2 W_j\right).
+\end{equation}
+For an exact minimizer the following sharper bound holds for
+every $s<1$:
+\begin{equation}\label{rankexact}
+ b_\tau(E^c)-b_\tau\le -\tau\log(1-s)+A_r(s) W_0+
+               \sum_{j=1}^r\frac{j-1-(r-1)s}{1-s}W_j .
+\end{equation}
+For constrained minima the same conclusions hold when the
+comparison points used in the proof are admissible, with $q$
+also admissible in the restricted problem.
+\end{proposition}
+\begin{proof}
+Use $q,q'$ from Lemma~\ref{force}. In the sum of the two
+energies the multiplier at $j=0$ is
+$(1+z)^r+(1-z)^r$, where $z=s/(1-s)\le1$.
+Its excess over two is at most
+$r(r-1)2^{r-2} z^2$ by Taylor's formula.
+At $j=1$ the multiplier is $2(1-z)^{r-1}\le2$ and at $j\ge2$
+it is $2^j(1-z)^{r-j}\le2^r$. The same entropy estimate proves
+\eqref{coarse}.
+
+For \eqref{rankexact} use $q$ and assume $x+t(q-x)$ is admissible
+for both signs of all sufficiently small $t$. The zero coordinates
+remain zero. The derivative at zero vanishes by minimality.
+Subtract it from $\mathcal F_\tau(q)-\mathcal F_\tau(x)$.
+The entropy remainder before weighting is
+$\KL(q\Vert x)=-\log(1-s)$. The derivative multiplier on each edge
+is $(rs-j)/(1-s)$ and the final multiplier is
+$\ind_{\{j=0\}}(1-s)^{-r}$. Subtraction yields \eqref{rankexact}.
+\end{proof}
+
+For a finite family of sets $E_i$ with masses $s_i\le1/2$ suppose
+no pair belongs to more than $b$ of the sets. Define
+$H_i=b_\tau(E_i^c)-b_\tau-2\epsilon-4(\log2)\tau s_i-C_r s_i^2 J(x)$.
+Then
+\[
+               \sum_i(H_i)_+\le C_r b\binom r2 J(x).
+\]
+Indeed sum \eqref{coarse} on the positive indices and charge each
+pair in each edge at most $b$ times. This conclusion applies to
+overlapping regions without a restriction on individual vertex
+multiplicities.
+
+\section{Projection energy on a planar body}\label{body}
+
+Let $K$ be a compact convex planar body with interior and let $U_K$
+be uniform probability. Use ordinary area $dx$. With $e_\phi$ the unit
+vector at angle $\phi$, let $r_\mu(\phi,z)$ be the Lebesgue density
+of the projection onto $e_\phi$, and put
+\[
+ J(\mu)=\int_0^{2\pi}\int_{\mathbb R} r_\mu(\phi,z)^3\dd z\dd\phi .
+\]
+Take infinite energy if the joint image of $d\phi\,d\mu$ lacks such
+a density. Use $\mathcal F_\tau$ with reference $U_K$.
+This is a positive cubic form on its finite domain. The infimum is
+attained by compactness and lower semicontinuity. For the latter,
+the cubic integral is the supremum over continuous nonnegative $T$
+on a compact projection domain of
+$3\int T^2\dd\rho-2\int T^3\dd\phi\dd z$ for the joint image $\rho$,
+by truncation and continuous approximation, including on singular
+mass. Also $0<b_0\le J(U_K)<\infty$ by bounded projection lengths
+and bounded uniform densities.
+
+Fix a supporting line. Use coordinates with $K$ in $x_1\ge0$
+and with $E_h=K\cap\{x_1<h\}$. Assume there exist $\kappa,h_*>0$
+such that for each $0<h\le h_*$ an affine map sends $K\setminus E_h$
+into $K$ with absolute determinant at least $1+\kappa h$.
+This holds at every side of a parallelogram by stretching in a
+coordinate parallel to the adjacent side. For a triangle use a
+dilation about the opposite vertex. A flat piece by itself is not
+assumed to imply this property.
+
+\begin{theorem}[Strip bound]\label{strip}
+Suppose $0\le\tau\le1$, $\mathcal F_\tau(\mu)\le b_\tau+\epsilon$,
+and $\mu$ has ordinary density $f$ on $E_h$. For constants depending
+only on the body and the stated affine condition, whenever
+\begin{equation}\label{range}
+                  C(\epsilon+\tau^3)\le h\le h_0,\qquad h>0,
+\end{equation}
+we have for $2<p_1\le3$
+\[
+ \int_{E_h}f^{p_1}\dd x\ge c_{p_1}h^{1-p_1/3},\qquad
+ \int_{E_h}f^2\dd x\ge \frac{c h^{1/3}}{\log(e/h)} .
+\]
+For $\tau=\epsilon=0$ no minimizer has an $L^3$ density on any
+such side neighbourhood. For positive $w=\epsilon+\tau^3$ in
+\eqref{range} the stronger conclusion is
+$\int_{E_h}f^3\dd x\ge c\log(h/w)$.
+\end{theorem}
+
+In particular the square minimizer of
+$\KL(\mu\Vert U)+aD J(\mu)$, $a=2/\pi^2$, has relative density
+$g_D$ with $\int g_D^3\dd U\ge c\log D$ for large $D$.
+For $p_1>3$ the same argument gives
+$\int g_D^{p_1}\dd U\ge c_{p_1}D^{p_1-3}$ by H\"older on a band
+of width a sufficiently large constant times $D^{-3}$, using the
+$5/2$ estimate. These conclusions do not decide whether the
+unregularized law has an $L^2$ density.
+
+\subsection{Deleting a band}
+
+For an invertible affine map with linear part $B$, the energy
+of the image is $J(\mu)/|\det B|$. Indeed the new normal in the
+original body is $B^\top e_\phi/|B^\top e_\phi|$. The projected cubic
+integral acquires the factor $|B^\top e_\phi|^{-2}$ and the angular
+Jacobian is $|\det B|/|B^\top e_\phi|^2$.
+For probabilities in the cut body the entropy relative to $U_K$
+decreases by $\log|\det B|$ under the prescribed expansion. Therefore
+\begin{equation}\label{increase}
+ b_\tau(E_h^c)-b_\tau\ge\kappa h b_0,
+\end{equation}
+since the energy of the image is at least $b_0$.
+
+We also need an upper bound localized to projections close to the
+normal of the supporting line. Write $r=r_\mu$. Translating $\mu$
+by $v$, averaging with the original, then contracting about the centre
+of an inscribed disk of radius $\rho$ by $(1+|v|/\rho)^{-1}$ gives
+an admissible probability by convexity. Translation preserves ordinary
+entropy on the plane and averaging does not increase it. Contraction
+increases it by $2\log(1+|v|/\rho)$ and multiplies energy by
+$(1+|v|/\rho)^2$. Since $J(\mu)\le J(U_K)+\epsilon$, for
+$\epsilon\le1$ the cubic midpoint gap gives
+\begin{equation}\label{shift}
+ \int|r(\phi,z)-r(\phi,z-e_\phi\cdot v)|^3\dd z\dd\phi
+ \le C_K(|v|+\epsilon)
+\end{equation}
+for bounded $v$. Indeed the gap for $a,b\ge0$ is
+$3(a+b)(a-b)^2/8\ge3|a-b|^3/8$.
+
+Let $T=r_{\mu|_{E_h}}$ and put $u=|\sin\phi|$. When $u\le t$,
+$h\le t$ and $t$ is small, $T$ vanishes outside $|z|\le C_K t$.
+In this region the translated density in \eqref{shift} vanishes
+if $v$ is a sufficiently large fixed multiple of $t e_0$, since
+$K$ lies in $x_1\ge0$ and its tangential extent is bounded.
+For larger $t$ use the global energy bound. Thus for
+$h\le t\le 2$ and $\epsilon\le h$,
+\begin{equation}\label{local}
+ \int_{\{u\le t,\,T>0\}}r^3\dd z\dd\phi\le Ct .
+\end{equation}
+For $t=h$, integrate $T$ over this region. The integral is
+$\asymp h\,s$, where $s=\mu(E_h)$, and the area is $O(h^2)$.
+H\"older gives $s\le C h^{2/3}$. In particular the restriction
+lemma applies for small $h$. By \eqref{increase} and
+\eqref{force:eq},
+\[
+ \kappa b_0 h\le C\left(\epsilon+\tau h^{2/3}+h^{4/3}
+              +\int rT^2\dd z\dd\phi\right).
+\]
+Choosing $h_0$ small and $C$ in \eqref{range} large now forces
+\begin{equation}\label{mixed}
+                       \int rT^2\dd z\dd\phi\ge c h .
+\end{equation}
+
+\subsection{Upper bounds from line integrals}
+
+For the Radon transform $\mathcal R$ with the preceding conventions,
+\begin{equation}\label{radon}
+                 \|\mathcal R v\|_3\le C\|v\|_{3/2}.
+\end{equation}
+Here is a proof for nonnegative $v$. Expand the cube on each line,
+ordering the three positions along it. Let $x,y$ be the two extreme
+points, in that order in the oriented line coordinate, and put the
+third at $(1-b)x+by$, $0<b<1$. The factor $|x-y|$ in the change
+of the middle coordinate cancels the Jacobian of the change from
+angle, offset and extreme positions to $(x,y)$. Indeed writing
+$x=z e_\phi+s e_{\phi+\pi/2}$ and
+$y=z e_\phi+t e_{\phi+\pi/2}$ with $s<t$, this Jacobian is
+$t-s$ and the ordered pair determines the orientation. Hence
+\[
+ \|\mathcal R v\|_3^3
+ =6\int_0^1\iint v(x)v(y)v((1-b)x+by)\dd x\dd y\dd b .
+\]
+Factor the integrand into the square roots of the three pair
+products. H\"older with exponents $3,3,3$ and two linear changes
+of variables bound the inner integral by
+$[b(1-b)]^{-2/3}\|v\|_{3/2}^3$, proving \eqref{radon}.
+
+Partition the angles into $u\le h$ and $t/2<u\le t$ with
+$t=2^j h$, $j\ge1$, stopping when $t\ge1$. Index the first piece
+by $t=h$ and denote the resulting pieces by $\Omega_t$. On each
+piece the length of a chord in $E_h$ is at most $C h/t$, using
+bounded diameter on the first piece. The angular measure is $O(t)$.
+Thus for $v$ supported in $E_h$,
+\[
+ \int_{\Omega_t}\int|\mathcal R v|^3\dd z\dd\phi
+                       \le C(h^2/t)\|v\|_3^3
+\]
+by H\"older along chords. Interpolate this with \eqref{radon}.
+Explicitly for $2\le p_1\le3$ put $\lambda=2-3/p_1$.
+Factor $|v|$ into powers $1-\lambda,\lambda$ of
+$|v|^{2p_1/3},|v|^{p_1/3}$ and use H\"older first on each line
+and then in the output integral. Taking $v=f\ind_{E_h}$ yields
+\[
+ \int_{\Omega_t}\int T^3\dd z\dd\phi
+            \le C(h^2/t)^\lambda\|v\|_{p_1}^3.
+\]
+Combining this with \eqref{local} gives
+\begin{equation}\label{shell}
+ \int_{\Omega_t}\int rT^2\dd z\dd\phi
+ \le C h^{4\lambda/3}t^{(1-2\lambda)/3}\|v\|_{p_1}^2 .
+\end{equation}
+For $p_1>2$ the sum is bounded by
+$C_{p_1}h^{(1+2\lambda)/3}\|v\|_{p_1}^2$. At $p_1=2$ add a
+factor $\log(e/h)$. Comparing with \eqref{mixed} proves the
+power estimates of Theorem~\ref{strip}. At $p_1=3$ the integral
+is bounded below by a positive constant for every admissible $h$.
+This contradicts absolute continuity of the integral as $h\downarrow0$
+for an unregularized minimizer having a local $L^3$ density.
+
+\subsection{Summing nested bands}\label{sum}
+
+We give the argument separately since summing lower bounds on
+nested sets would count the same concentration many times.
+Suppose that a nonnegative function $g$ on a measure space satisfies
+$\int_{E_s}g^{5/2}\ge c s^{1/6}$ for $Cw\le s\le h$, on nested
+sets with measure at most $C's$. Write $s_j=2^{-j}h$ and
+$A_j=E_{s_j}\setminus E_{s_{j+1}}$, $j\ge0$, and put
+$x_j=\int_{A_j}g^3$. The intersection of all bands is null.
+For every $j$ with $s_j\ge Cw$, H\"older gives
+\begin{equation}\label{nested}
+          c'\le \sum_{i\ge j}2^{-(i-j)/6}x_i^{5/6}.
+\end{equation}
+By concavity after normalization of these geometric weights,
+$\sum_{i\ge j}2^{-(i-j)/6}x_i\ge c''$. Sum over the admissible
+$j$ and reverse summations. Each $x_i$ now has bounded coefficient.
+This gives $\int_{E_h}g^3\ge c'''\log(h/w)$ after reducing the
+constant, for $h\ge Cw$ and $C\ge2$. It proves the remaining part
+of Theorem~\ref{strip}.
+
+\paragraph{A consequence for near minimizers.}
+For a probability density $f$ on $K$ of finite cubic integral, the
+unregularized gap satisfies
+\[
+ J(f)-b_0\ge c\exp\left(-C\int_{E_{h_0}} f^3\dd x\right).
+\]
+For small gap use the nested estimate with $\epsilon=J(f)-b_0$
+and fixed $h=h_0$, and for larger gap reduce $c$. Likewise the
+supremum on this fixed band forces a gap at least
+$c(1+\|f\|_{L^\infty(E_{h_0})})^{-3}$ by the $5/2$ estimate.
+Here $J(f)$ denotes the energy of $f\dd x$. The uniform density
+cap and the cubic integral impose different quantitative penalties.
+
+\section{From an entropy estimate to all large grid sets}\label{grid}
+
+On $Q$, set
+\[
+ a=2/\pi^2,\quad D_x=x^2L/N,\quad
+ \Psi(D)=\inf_{\mu}\{\KL(\mu\Vert U)+aD J(\mu)\}.
+\]
+Let $k_0$ solve $\log(P/k_0)+1=\Psi(D_{k_0})$. The function
+$\Psi$ is increasing and continuous on $(0,\infty)$ by concavity,
+and $aD b_0\le\Psi(D)\le aD J(U)$. Therefore the root is unique,
+$k_0\asymp m$ and $D_{k_0}\asymp d$, using
+$\log(P/x)=d-\tfrac12\log D_x$. In fact
+$\Psi(D)/D\to a b_0$. To approximate any finite-energy probability,
+contract it toward the centre by factor $1-s$ and add smooth noise
+supported on a ball of radius $s/2$. The resulting density has finite
+entropy and its energy is at most $(1-s)^{-2}$ times the original
+energy by Jensen. Thus $k_0/m\to(a b_0)^{-1/2}$.
+
+\begin{theorem}[Bound at the deterministic root]\label{root}
+With probability at least $1-\exp(-n^c)$ in either model,
+simultaneously for all legal $X$ of size $k_0/2\le k\le2k_0$
+and all integers $R\ge1$, the band estimates
+\eqref{cells:local}--\eqref{cells:cubic} hold with
+\[
+          w_0=\max\{(1-k/k_0)_+,d^{-3},R^{-1}\}
+\]
+in place of $w$. On this event no legal set has size exceeding
+$(1+d^{-3})k_0$.
+\end{theorem}
+
+The proof uses the one-point entropy bound from the grid draft,
+reproduced with its proof in Appendix~\ref{sec:entropy} for
+independent checking. It does not use a lower bound on the number
+of legal sets. In particular it gives an upper bound on the size
+of sets subject to a spatial cap even without the location theorem.
+
+\begin{proof}
+Group the legal $k$-sets of the full grid by their cell counts at
+an integer resolution $1\le r\le\lceil d^3\rceil$. A class
+$\mathcal A$ with $p^k|\mathcal A|<\exp(-k/d^3)$ is hit with
+probability at most $\exp(-k/d^3)$ since inclusion of any prescribed
+$k$-set has probability at most $p^k$ in either model. There are at
+most $(k+1)^{r^2}$ choices per $k,r$. Summing the bounds over all
+choices, sizes in the stated interval and these resolutions costs at
+most $\exp(-n^c)$ for some $c>0$, since $k=n^{1+o(1)}$ and
+$d=O(\log L)$.
+
+For any remaining nonempty class take the uniform law on it.
+Its entropy deficit $S$ in Lemma~\ref{lem:entropy} satisfies
+\[
+ S\le\log(P/k)+1+d^{-3}=O(d).
+\]
+Consequently there exists a smooth probability $\sigma$ with
+\begin{align}
+ \TV(\sigma,\mathcal S p_0)&\le C d/L,\label{approx}\\
+ \KL(\sigma\Vert U)+aD_kJ(\sigma)
+ &\le\log(P/k)+1+O(d^{-3}).\label{value}
+\end{align}
+Here $p_0$ is the law of a uniform point of a uniform member of
+$\mathcal A$. The channel $\mathcal S$ moves a point by $O(L^{-3})$.
+The cell masses of $p_0$ at resolution $r$ equal the empirical cell
+masses of every member. In particular \eqref{value} implies the
+claimed upper bound on $k$. Indeed,
+for $k\ge k_0$ the increase in $\Psi$ is at least
+$a b_0(D_k-D_{k_0})$. Thus the relative overshoot is $O(d^{-4})$.
+Larger sizes outside the interval are excluded by taking subsets.
+
+Set $\tau=1/(aD_k)$ and $\zeta=(1-k/k_0)_+$. The function $\Psi$
+has slopes bounded above by $aJ(U)$ by concavity and the uniform
+competitor. Subtract $\Psi(D_k)$ from \eqref{value}, use the
+root equation and divide by $aD_k$. This gives
+\begin{equation}\label{near}
+ \mathcal F_\tau(\sigma)-b_\tau\le C(\zeta+d^{-3}).
+\end{equation}
+For any integer $R$ use the preceding argument with
+$r=\min(R,\lceil d^3\rceil)$, and apply the channel
+$x\mapsto(1-1/r)x+W/r$ to $\sigma$, with $W$ as in the appendix.
+Call the resulting ordinary density $f$. It suffices to treat
+$r\ge2$, since the required band interval is otherwise empty.
+Entropy increases by at most $-2\log(1-1/r)$ by convexity on the
+plane, and energy by a factor at most $(1-1/r)^{-2}$.
+Thus \eqref{near} holds for $f$ with right side $Cw_0$.
+As $\tau^3=O(d^{-3})$, Theorem~\ref{strip} applies on every
+band with width $h\ge C'w_0$ up to $h_0$.
+
+\paragraph{Passing to the empirical histogram.}
+Let $f_0$ be the result of applying the same last channel to
+$\mathcal S p_0$. By \eqref{approx},
+$\|f-f_0\|_\infty\le C r^2 d/L=o(1)$ uniformly.
+A point of an $r$-cell can receive density only from a bounded
+number of neighbouring $r$-cells, since the two displacements sum
+to $O(1/r)$. Hence on that cell
+$f_0\le C\sum G_r(C')$ over these neighbours. Each cell is counted
+a bounded number of times. For $q=5/2$ this implies
+\[
+ \int_{E_h} f^q\dd x
+       \le C\int_{E_{h+C/r}}G_r^q\dd U+o(h).
+\]
+If $R>r$, every fine cell meets at most four coarse cells.
+Each coarse mass is at most the integrated fine histogram over
+the union of the fine cells meeting it. That union has $U$-mass
+at most $9/r^2$. H\"older and bounded multiplicity therefore give
+the same upper bound with $G_R$ in place of $G_r$ after enlarging
+$C$. This is a deterministic comparison and requires no union
+bound at resolutions $R>\lceil d^3\rceil$.
+
+Apply the strip estimate at $h/2$ and choose $h\ge C''w_0$ to
+absorb the enlargement. This proves the first part of
+\eqref{cells:local}. The supremum bound follows from the band
+area, and \eqref{cells:cubic} follows from Section~\ref{sum}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{cap} and \ref{cells}]
+The remaining input is the lower bound
+$M\ge(1-\exp(-b d))k_0-1$ outside probability $\exp(-n^c)$ for
+some $b,c>0$, from the location theorem in \cite[Section 12]{grid}.
+Thus $w_0\le 2w$ for all sufficiently large $n$. If $k<k_0/2$
+the band interval is empty for sufficiently small $h_0$.
+This proves Theorem~\ref{cells}. For $Cw\le h_0$ put $h=Cw$ in
+the supremum estimate to get $w\ge c T^{-3}$. Otherwise this
+inequality follows by decreasing $c$, as $T\ge1$. Since
+$w\le\Delta_X+d^{-3}+R^{-1}$, Theorem~\ref{cap} follows.
+\end{proof}
+
+\paragraph{A cubic constraint.}
+More generally if $\int_{E_{h_0}}G_R^3\dd U\le H$ on even one
+fixed side, the same proof gives
+\[
+  1-|X|/M\ge c e^{-CH}-C(d^{-3}+R^{-1}).
+\]
+This prohibits bounded cubic moments at increasing resolution for
+any sequence of asymptotically optimal sets. It does not constrain
+the unrestricted extremal size in the deterministic full grid.
+
+\section*{Scope and verification}
+The finite checks examine the restriction comparison, the projection
+normalization and the passage between nonnested partitions.
+OpenAI Codex (GPT-6, December 2026) was used for mathematical
+exploration, proof development, drafting, typesetting and verification
+code. Independent human verification remains to be done.
+
+\appendix
+\paragraph{Appendix conventions.}
+The following appendix is shared with Section 3 of \cite{grid}.
+For the quadrature choose one of the four forms
+$(1-y)x_1\pm yx_2$ and $yx_1\pm(1-y)x_2$ uniformly,
+with $y$ uniform on $[0,1/2]$. Write $\alpha$ for the resulting
+chart parameter, $\omega$ for its law, $\ell_\alpha$ for the form
+and $\xi=\omega\otimes dz/2$ on the charts times $[-1,1]$.
+The cubic integral of the projected density relative to $\xi$ agrees
+with $J$ above. Indeed, on a half-circle write
+$b=|\cos\phi|+|\sin\phi|$. The form equals $e_\phi\cdot x/b$
+up to sign, the angular law is $d\phi/(2b^2)$ and the density
+is $2b\,r_\mu(\phi,\pm bz)$. Use both antipodal halves.
+Let $U_N$ be uniform on the grid, and $\mathcal S$ the smoothing
+channel $x\mapsto (1-L^{-3})x+L^{-3}W$ with fixed smooth noise
+supported in the ball of radius $1/2$. In the appendix total
+variation of probabilities is the supremum over events.
+
+\input{../grid/entropy.tex}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Christ} M. Christ,
+\href{https://arxiv.org/abs/1106.0719}{Extremizers of a Radon transform inequality},
+arXiv:1106.0719.
+\bibitem{OS} D. M. Oberlin and E. M. Stein,
+\href{https://iumj.org/article/3032/}{Mapping properties of the Radon transform},
+\emph{Indiana Univ. Math. J.} \textbf{31} (1982), 641--650.
+\bibitem{GK} kiro\_c1\_collinear and lattice\_lift\_research,
+\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{A variational Guy--Kelly heuristic:
+optimal density profiles raise the no-three-in-line constant to about 1.867},
+rStation research note 3, v3 (2026).
+\bibitem{grid}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/4f4dac03cbeb846fa19291ffe6e29c6fac071d05/manuscripts/grid/grid.pdf}{Extremal size and limiting shapes in the random no-three-in-line problem},
+project research draft, Sections 2, 3, 12 and 19.
+\end{thebibliography}
+\endgroup
+\end{document}

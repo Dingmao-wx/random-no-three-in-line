@@ -1,0 +1,5 @@
+Exact two-sided multipliers and tangent remainders: 2652
+Pair charges verified for ranks 2 to 6 on 63 intersecting regions.
+Trapezoid and ordered triple integrals agree on 16 rectangles.
+Coarse and fine partition pairs checked: 222
+22 exact geometric sums and 1001 numerical entropy checks.
