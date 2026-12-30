@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{24,66,83}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\B}{\mathsf B}
+\newcommand{\U}{\mathsf U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\co}{\mathcal C}
+\newcommand{\er}{\varepsilon}
+\newcommand{\dn}{\mathrm d}
+\newcommand{\lo}{\ell}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Isolates in induced hypergraphs}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\hypersetup{pdftitle={Beyond the Poisson limit for isolates in induced hypergraphs}}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsc{\color{ink}Random restrictions \enspace / \enspace Research draft}\par}
+\vspace{1em}
+{\LARGE\bfseries\color{ink}Beyond the Poisson limit for isolates\\in induced hypergraphs\par}
+
+\begin{abstract}
+Sample vertices in a fixed $(q+1)$-uniform hypergraph with bounded pair degrees and minimum degree linear in the number of vertices, where $q\ge2$ is fixed. Suppose the expected number of isolates stays bounded and bounded away from zero, with a diffuse intensity when $q>2$. We approximate their labelled law in total variation to $o(1/m)$, where $m$ is the expected sample size, both for independent sampling and at fixed size. The approximation consists of a Poisson process of small groups and a signed pair correction. Groups of size at most $q$ suffice, and dropping order $q$ can spoil the precision for every $q$. Without large common links the only correction is an explicit matrix. For regular hosts at fixed size the count loses its leading common-neighbour term, while the locations retain it precisely to the extent measured by the centred codegree matrix squared. In particular the error of the count can be smaller by a logarithmic factor than the error of the labelled process.
+\end{abstract}
+
+\section{Two sources of dependence}
+
+Consider a deterministic simple $(q+1)$-uniform hypergraph $\HH$ on $V$, $|V|=N$. Retain each vertex independently with probability $p=m/N$ (rule $\B$) or choose a uniform $m$-set (rule $\U$). A sampled vertex is isolated if it belongs to no fully sampled edge. We ask how well independent Poisson variables describe \emph{all} the isolate indicators at the last stage where their sum is of bounded order.
+
+Two mechanisms compete. In a Steiner triple system any two anchors see different pairs in their links, but their links involve almost exactly the same vertices. Randomness in sample size correlates their isolation events. Fixing the size removes the largest term. In contrast, replacing each vertex of a triple system by two copies and taking all lifts of each edge gives vertices with identical links. Such vertices can be isolated together at a much higher rate. A single correction must also handle partial coincidences between these extremes.
+
+Write $d_x$ for the degree of $x$, $L_x=\{e\setminus\{x\}:x\in e\in\HH\}$ for its link, and $a_{xy}$ for the number of edges containing the pair, with $a_{xx}=0$. Throughout,
+\begin{equation}\label{range}
+ q\ge2\text{ fixed},\quad d_x\ge bN,\quad a_{xy}\le B,\quad
+ T=Np^q\asymp\log N,\qquad M=\E I\asymp 1 ,
+\end{equation}
+where $b,B>0$ are fixed, $I$ is the number of isolates, and $N\to\infty$. For $q>2$ we also require, for some fixed $\eta>0$,
+\begin{equation}\label{diffuse}
+             p\exp(-p^q\min_x d_x)\le m^{-1}N^{-\eta}.
+\end{equation}
+This diffuseness condition is automatic for regular hosts by the one-site estimate below, and for $q=2$ it follows from \eqref{range}. It makes the contribution of two Poisson points at one site negligible at the precision sought. In particular $m=Np$ and $p^{q-1}=T/m$. All means refer to the sampling rule in use. Write $\pi_x$ for the exact probability that $x$ is isolated, $\mathcal X$ for the point measure of isolates and $\Pi$ for the Poisson process on $V$ with means $\pi_x$.
+
+\subsection{The approximation}
+
+Put $\rho_x=N^{-1}\sum_z a_{xz}=qd_x/N$ and define the matrices
+\begin{align}
+ C_{xy}&=N^{-1}\sum_z a_{xz}a_{yz},\nonumber\\
+ K^\B_{xy}&=m^{-1}(T^2 C_{xy}-T a_{xy}),\label{kernel}\\
+ K^\U_{xy}&=K^\B_{xy}-m^{-1}(1-T\rho_x)(1-T\rho_y).\nonumber
+\end{align}
+Use $K$ for the appropriate matrix. We can keep diagonal entries in all sums. Define a graph $G$ by joining distinct vertices when
+\begin{equation}\label{large}
+                       |L_x\cap L_y|>N/(\log N)^5.
+\end{equation}
+This counts identical $q$-sets, not merely common vertices. It gives a graph of maximum degree $O(\log^5 N)$ since each $q$-set extends to at most $B$ edges. Write $\pp(S)=\Pr(S\subseteq\mathcal X)$, identifying a simple point measure with its support. Only $\pp(S)$ for $|S|\le q$ will be used as inputs.
+
+Work in the convolution algebra of signed measures on finite point configurations, with total absolute mass norm $\|\cdot\|_1$, and unit $\delta_\varnothing$. Write $D_x=\delta_{\{x\}}-\delta_\varnothing$, $D_S=\prod_{x\in S}D_x$. Products and exponentials of measures use convolution. Define
+\begin{equation}\label{group}
+ H_j=\sum_{\substack{|S|=j\\G[S]\ {\rm connected}}}\pp(S)D_S,\quad
+ H=\sum_{j=2}^q H_j,\qquad
+ Q=\frac12\sum_{x,y}\pi_x\pi_y K_{xy}D_xD_y .
+\end{equation}
+
+\begin{theorem}[Labelled expansion]\label{main}
+For either rule under \eqref{range} and \eqref{diffuse},
+\begin{equation}\label{signed}
+ \left\|\law(\mathcal X)-\Pi\exp(H)-\Pi Q\right\|_1=o(1/m).
+\end{equation}
+There is also a positive choice for the first term. For each connected $S$ of size at most $q$, take an independent Poisson number of copies of $S$ with mean the probability that $S$ is a component of $G[\mathcal X]$. Superpose their point measures and let $\co$ be the resulting law. Then \eqref{signed} holds with $\co$ in place of $\Pi\exp(H)$.
+\end{theorem}
+
+Thus for an empty $G$ the entire correction uses single-site means and the codegrees. Even when $G$ is nonempty, at most $N(\log N)^{O_q(1)}$ sets enter \eqref{group}. Section~\ref{compute} gives a finite local formula for approximating their probabilities to the required precision. The positive assertion concerns $\co$ alone. If a probability approximation is desired after adding $\Pi Q$, taking the positive part and normalising costs $o(1/m)$ by \eqref{signed}.
+
+\subsection{What the count can miss}
+
+Suppose now $d_x=d$ for every $x$, put $\rho=qd/N$ and set
+\[
+ R_{xy}=C_{xy}-\rho^2,\quad
+ \beta=N^{-2}\sum_{x,y}|R_{xy}|,\qquad
+ h_j=\sum_{\substack{|S|=j\\G[S]\ {\rm connected}}}\pp(S).
+\]
+Here $R$ is the Gram matrix of the centred rows of $(a_{xy})$, divided by $N$. Its row sums vanish. Define
+\[
+ b_\B=\frac{\rho^2 T^2-\rho T}{m},\qquad b_\U=\frac{\rho T-1}{m},
+ \qquad A_s=h_2+\tfrac12 M^2 b_s\quad(s=\B,\U).
+\]
+Write $P_M(i)=e^{-M}M^i/i!$ on the nonnegative integers, extended by zero to negative indices, and $\nabla P(i)=P(i-1)-P(i)$.
+\begin{theorem}[Counts and positions]\label{regular}
+For regular hosts and either rule $s$,
+\begin{align}
+ \|\law(I)-P_M-A_s\nabla^2 P_M\|_1&=o(A_s),\label{count}\\
+ \TV(\law(\mathcal X),\Pi)&\asymp A_s+(T^2/m)\beta .\label{position}
+\end{align}
+In particular $\TV(\law(I),P_M)\sim A_s\|\nabla^2P_M\|_1/2$. If $G$ is empty the error in \eqref{count} is $o(1/m)$.
+
+If $G$ is empty, condition on $I=j$ for any fixed $j\ge2$. Take two distinct isolates in uniform order, with joint law $P_{12}$ and common marginal $P_1$. Then in total absolute mass,
+\begin{equation}\label{conditional}
+ (P_{12}-P_1^{\otimes 2})(x,y)=
+ \frac{T^2 R_{xy}-T(a_{xy}-\rho)}{mN^2}+o_1(1/m).
+\end{equation}
+The right side is common to the two rules.
+\end{theorem}
+
+At fixed size without large common links the count error always has order $T/m$. The ratio between labelled and count errors has order $1+T\beta$. The labelled error is $o(T^2/m)$ exactly when $\beta\to0$. The next criterion removes both the graph threshold and the joint probabilities from the leading error estimates.
+
+\begin{corollary}[A test using only the host and the sampling rate]\label{spectral}
+For regular hosts let $M_0=m\exp(-dp^q)$, and define
+\[
+ \tau=\frac1{2N^2}\sum_{x\ne y}\left(\exp\{p^q |L_x\cap L_y|\}-1\right),
+ \qquad \sigma=\frac1N\|(a_{xy}-\rho)_{x,y}\|_{\rm op}.
+\]
+Then $A_s\sim M_0^2(\tau+b_s/2)$ for both rules. In particular
+\[
+ \frac{\TV(\law(I),P_M)}{\Pr(I=0)-e^{-M}}
+          =\tfrac12 e^M\|\nabla^2 P_M\|_1+o(1).
+\]
+For fixed size the labelled distance is $o(T^2/m)$ if and only if
+$\tau=o(T^2/m)$ and $\sigma=o(1)$. These tests use $M_0$ in the coefficients only. The approximating Poisson laws still use the exact means.
+\end{corollary}
+
+These distinctions are invisible in the qualitative Poisson limit. Section~\ref{examples} gives examples, including the necessity of the order $q$ in Theorem~\ref{main}.
+
+\paragraph{Relation to earlier work.}
+The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. We include the arguments needed here.
+
+
+\section{Small lists and the change of sample size}\label{compute}
+
+Put $\lo=\log N$, $r=\lfloor\lo\rfloor$. We use $O_*(f)$ for an upper bound $C\lo^C f$, with fixed constants depending only on the stated hypotheses. Thus $O_*(N^{-c})$ tends to zero for fixed $c>0$. All estimates in this section are uniform over lists of at most $r$ distinct vertices.
+
+For a set $S$ containing no edge, force $S$ present. From each edge meeting $S$ remove the anchors in $S$, keeping the remaining set as a forbidden set. The resulting family $\mathcal F_S$ has rank at most $q$, maximum degree at most $B|S|$, and at most $B|S|^2$ members smaller than $q$. We may keep repeated sets when convenient. Let $W_S(u)$ be the probability of avoiding this family under independent retention at $u$, extended as a polynomial. Write
+\[
+ F_S(u)=u^{|S|}W_S(u),\quad \pp_\B(S)=F_S(p),\quad
+ \pp_\U(S)=\Pr_\U(S\subseteq\mathcal X).
+\]
+If $S$ contains an edge both probabilities are zero.
+
+\begin{lemma}[Local coefficients]\label{coeff}
+There is an analytic logarithm of $W_S$ near zero, vanishing at zero. Uniformly for $|u|\le 3p$ it equals its Taylor polynomial through degree $2q-1$ with error $O_*(Np^{2q})=O_*(p^q)$. This remains true after any fixed number of applications of $u\,d/du$.
+Coefficients of degree $k\le2q-1$ are sums over connected lists of at most $k2^k$ forbidden sets after deduplication whose union has size at most $k$. Connectivity uses nonempty intersection. Each list has bounded weight depending only on its incidence pattern. In particular the contribution of a single $q$-set starts with $-u^q$, and two distinct $q$-sets meeting in one vertex have mixed term $+u^{2q-1}$.
+\end{lemma}
+
+\begin{proof}
+Here is a short disk argument. For a family of maximum degree $\Delta$ without an empty set, use the independence polynomial $Z(z)$, the sum of $z^{|U|}$ over avoiding subsets $U$. On $|z|\le1/(20(\Delta+1))$ it is nonzero and every vertex has complex occupation ratio of modulus at most $2|z|$ (the numerator sums just subsets containing that vertex). Induct on the number of vertices. Compare absence of a vertex with its forced presence. In the smaller family for absence, add at most $\Delta$ constraints obtained by shrinking the incident sets. If a singleton was incident the ratio is zero. Otherwise each addition multiplies the polynomial by $1-w$ with $|w|\le2|z|$. Indeed $w$ is the ratio for occupation of an entire nonempty set. Force its vertices successively, using the induction hypothesis in the smaller instances, or take zero for infeasibility. No degree increases past $\Delta$ in this procedure. Thus the ratio of present to absent contributions has modulus at most $|z|(1+2|z|)^\Delta$, proving both assertions including the induction start on the empty vertex set.
+
+Factoring by successive vertex deletions gives an analytic log of modulus $O(N)$ on a disk of radius $c/(\Delta+1)$. The same holds for $W_S(u)$ by $z=u/(1-u)$ and the factor $(1-u)^{N-|S|}$. Cauchy's bound gives the claimed remainder since $\Delta=O(\lo)$. For the local assertion introduce a variable $t_e$ for each forbidden set in inclusion-exclusion,
+\[
+ W(u,\mathbf t)=\sum_{\mathcal D\subseteq\mathcal F_S}
+ (-1)^{|\mathcal D|}u^{|\cup\mathcal D|}\prod_{e\in\mathcal D}t_e .
+\]
+A monomial in the formal log with disconnected support vanishes, by setting all other variables to zero and factoring. At degree $k$ in $u$ there are at most $k$ nonconstant factors in the log series, with union size at most $k$. Each factor may itself contain many sets, but after duplicates are removed there are at most $2^k$ distinct sets on this union. Remove duplicates before expanding. The two stated leading coefficients follow by expanding the log for one and two sets.
+\end{proof}
+
+For clarity, in the local list description a list may record the \emph{factors} of the logarithm, each carrying a nonempty subfamily. After removing duplicates the total number of set occurrences is bounded by $k2^k$, sufficient in all counting arguments. A connected pattern of bounded size has $O_*(N)$ embeddings by starting at any set and adding sets through old vertices. A pattern meeting a specified collection of $O_*(1)$ sets has $O_*(1)$ embeddings.
+
+\begin{lemma}[Coefficient extraction]\label{extract}
+Write $\mathcal D=u\,d/du$, $b_S=\mathcal D\log F_S(p)$, $c_S=\mathcal D^2\log F_S(p)$, evaluating derivatives at $p$. Then
+\begin{equation}\label{saddle}
+ \log\frac{\pp_\U(S)}{\pp_\B(S)}
+ =-\frac{b_S^2-b_S+c_S}{2m}+O_*(m^{-3/2}+p/m).
+\end{equation}
+For either rule, uniformly in $x$,
+\begin{equation}\label{mean}
+ \pi_x=p\exp(-d_xp^q+O_*(p)),\qquad
+ \max_x\pi_x=O_*(m^{-1}N^{-\eta})\ \text{for some }\eta>0
+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $|u|\le 3p$ the log of $W_S$ and its first three Euler derivatives are $O_*(1)$ by Lemma~\ref{coeff}. Indeed terms based only on full sets have degree at least $q$ and all those involving a short set have only $O_*(1)$ embeddings. The degree $q$ coefficient for one anchor is $-d_x$, giving the independent estimate in \eqref{mean}.
+
+Let $w=1-p+pe^{it}$, $u=pe^{it}/w$. Integrate $e^{-imt}w^N F_S(u)$ on $[-\pi,\pi]$ and divide by the same integral without $F_S$. This is the required conditional probability by binomial expansion. The denominator divided by $2\pi$ is asymptotic to $(2\pi m)^{-1/2}$ by Stirling. Since $|w|^N\le e^{-cmt^2}$, $|u|\le 2p$ and $|F_S(u)/F_S(p)|\le\exp(O_*(1))$, the region $|t|>m^{-2/5}$ is negligible to every inverse power of $m$, also for the quadratic Taylor polynomial. In the central region the ratio of $F_S$ at any point on the segment from $p$ to $u$ to $F_S(p)$ stays bounded by the logarithmic derivative estimate. The Taylor remainder divided by $F_S(p)$ is $O_*(|t|^3)$ since $|u-p|\le Cp|t|$. Its integrated relative cost is $O_*(m^{-3/2})$. The same functional on $u^i$ gives $(m)_i/(N)_i$ in falling factorials. Thus the first centred moment is zero and the second is $-p(1-p)/(N-1)$. Use $p^2F_S''(p)/F_S(p)=b_S^2-b_S+c_S$, take logs and absorb the factor $(1-p)N/(N-1)$ into the remainder. This gives \eqref{saddle} and the remaining assertions by \eqref{diffuse}, which for $q=2$ follows from $mp=T$ and $d_x\ge bN$. For regular hosts the one-site estimate gives $p\exp(-dp^q)\asymp N^{-1}$, so \eqref{diffuse} holds for some $\eta>0$.
+\end{proof}
+
+These lemmas also specify a local evaluation of the inputs. Use the polynomial of Lemma~\ref{coeff} in the log of the independent probability and in \eqref{saddle}. The uniform relative error is $O_*(p^q+m^{-3/2}+p/m)=o(1/m)$. For zero inputs check feasibility first. The total weights in \eqref{group} are bounded as shown below, so these replacements change \eqref{signed} by $o(1/m)$, using the exponential series and the bound $\|D_x\|_1=2$.
+
+
+\section{Factoring across groups}\label{factor}
+
+All implicit polynomial savings below are uniform for $s\le r$. We write $\delta$ for a sufficiently small positive constant which may decrease, and $\pi_*=\max_x\pi_x$. We use two counting observations. For distinct $x,y$ put
+\[
+ B_{xy}=\#\{(A,B')\in L_x\times L_y:|A\cap B'|\ge2\}.
+\]
+Then $\sum_{y\ne x}B_{xy}=O(N)$, since two prescribed vertices determine at most $B$ original edges. Consequently averaging $B_{xy}$ in $y$ against weights bounded by $\pi_*$ costs $O(N\pi_*)$. Also, given two anchors, the number of choices of a third anchor in an edge through both is bounded. Both observations will be used before summing over the remaining anchors.
+
+\subsection{Lists without neighbours in the graph}
+
+Let $X_1,\ldots,X_s$ be independent draws from $u_x=\pi_x/M$. On the event $E$ of distinct sites with no edges of $G$ between them, put $S=\{X_1,\ldots,X_s\}$.
+\begin{lemma}\label{single}
+For either rule,
+\[
+ \E\left[\ind_E\left|\frac{\pp(S)}{\prod_{x\in S}\pi_x}
+            -1-\sum_{i<j}K_{X_iX_j}\right|\right]=O(m^{-1}N^{-\delta}).
+\]
+\end{lemma}
+\begin{proof}
+Lists with three anchors in a common original edge have probability $O_*(\pi_*)$. Their likelihood on $E$ is bounded. Indeed if feasible, the full $q$-sets in $\mathcal F_S$ number $\sum_{x\in S}d_x+O_*(1)+O(s^2N/\lo^5)$ after deduplication. The remaining terms in the log, apart from minus this number times $p^q$, cost $O_*(Np^{q+1}+p)$ by Lemma~\ref{coeff}. Thus the log ratio in independent sampling is uniformly $o(1)$, also after one or two Euler derivatives. The ratio at fixed size follows from \eqref{saddle}. Infeasible lists have likelihood zero.
+
+On the other lists the short constraints all have size $q-1$. They contribute
+$-p^{q-1}\sum_{i<j} a_{X_iX_j}$ to the log, up to $O_*(p^q)$ and possible duplicates. A duplicate for different anchor pairs costs $O_*(\pi_*)$ in probability. Choose a vertex of the second pair not in the first. Given the first pair and the other vertex of the second, each possible residual set of the first pair gives only boundedly many choices for this last anchor, by using any residual vertex. Two different edges for the same pair cannot give duplicates. All full sets lost from individual links by removal of another anchor cost $O_*(p^q)$ including connected terms incident to them.
+
+In comparing the full families with separate links, duplicates between links and terms involving a mixed intersection of size at least two cost at most
+\[
+ O_*\Big(p^q\sum_{i<j} B_{X_iX_j}\Big)
+\]
+in absolute log error, hence $O_*(T\pi_*)$ on average. Indeed delete one copy at a time and charge connected terms through it. The remaining mixed terms through degree $2q-1$ contain a pair of sets $A\in L_x$, $B'\in L_y$ meeting in one vertex. Their union already has size $2q-1$, so no product of two or more nonempty full-family factors of the log can occur at this order. The pair alone contributes $p^{2q-1}$. The number of choices for the pair is $\sum_z a_{xz}a_{yz}$ up to the multiple intersections and $O_*(1)$ deletions already charged.
+
+We detail a possible extra set inside $A\cup B'$, since such sets can change the coefficient. For a third distinct label, fix $x,y$ and the intersecting pair. There are $O(N)$ pairs for each $x,y$ and only boundedly many labels extending a $q$-subset of the union. For an extra set $A'\in L_x$, it must meet $B'$ in at most one vertex, so it meets $A$ and uses a vertex of $B'\setminus A$. At fixed $x$ there are $O(N)$ choices of the intersecting $A,A'$. The set $B'$ must contain both a vertex of $A$ and one of $A'\setminus A$, allowing only boundedly many $y$. The same argument applies at $y$. All further subsets of the union have boundedly many choices after deduplication. This gives average cost $O_*(Np^{2q-1}\pi_*)$.
+
+We have therefore obtained the sum of the independent kernels for the log ratio with mean absolute error $O(m^{-1}N^{-\delta})$. All these estimates apply to the first two Euler derivatives of the difference by the same degree bounds. For the change of rule use the uniform $o(1)$ estimate on the derivatives above with some care. The error in replacing $b_S,c_S$ by sums of the individual scores has mean $O_*(1/m)$ by the calculation just made. Its product with any score costs $O_*(1/m)$ in mean before division by $m$. At a single site $b_{\{x\}}=1-T\rho_x+O_*(p)$ by the one-anchor expansion. Subtraction of the singleton versions of \eqref{saddle} leaves precisely the cross terms in \eqref{kernel}, within $O(m^{-1}N^{-\delta})$ in mean. One may use the same calculation with weights from either rule by \eqref{mean}. Finally all log ratios here are uniformly bounded, the target sum is $O_*(1/m)$, and the exponential is Lipschitz on their common range. This proves the result.
+\end{proof}
+
+\subsection{Lists containing groups}
+
+The following bookkeeping will also justify the exponential in \eqref{signed}. A block of size $k$ consists of distinct labels in prescribed slots inducing a connected subgraph of $G$, with weight $\pp(S)$ for its label set $S$. For $k=1$ use weight $\pi_x$. For $2\le k\le r$, at any chosen slot with label $x$,
+\begin{equation}\label{root}
+ \pp(S)\le 2\pi_x p^{k-1},\qquad
+ \sum_{\text{such blocks rooted at }x}\pp(S)
+     \le 2\pi_x (p\lo^{C})^{k-1}.
+\end{equation}
+The first bound follows in independent sampling by forcing the other vertices and using monotonicity of isolation at $x$ given inclusion. Equation~\eqref{saddle} transfers it. For the second, expose a spanning tree from the root using the maximum degree of $G$, allowing the slot order and parent choices in the logarithmic factor. Put $w=p\lo^C$ with $C$ sufficiently large. In particular $h_k=O(w^{k-1})$.
+
+For a fixed partition of $s$ slots into $l$ blocks let $a=s-l$ and weight placements by the product of block weights. The total is at most $C_0^s w^a$ for fixed $C_0$. If two prescribed slots in different blocks coincide or are adjacent in $G$, their total weight is at most $C_0^s w^a O_*(\pi_*)$ by rooting those blocks at the two slots. The same bound applies to an edge containing three slots from different blocks, including two from one block and one from another. In the latter case expose the first block and root the other at its prescribed slot. For three blocks expose two first. These statements about edges refer to distinct labels. For $B_{xy}$ between different blocks the analogous weighted bound is $C_0^s w^a O_*(N\pi_*)$.
+
+\begin{lemma}\label{multi}
+For a fixed partition as above, restrict to placements of distinct labels with precisely those components in $G$. Then the sum of
+$\left|\pp(S)-\prod_i\pp(S_i)\right|$
+for $a\ge1$ is at most
+\[
+ C_0^s w^a O_*\big(1/m + p^{\max(1,q-a)}\big),
+\]
+increasing $C_0$ if necessary.
+\end{lemma}
+\begin{proof}
+Zero block weights imply zero joint weight. Otherwise for feasible $S$ the log ratio to the block product is uniformly $o(1)$. As above, the only full sets removed besides $O_*(1)$ sets at cross-anchor pairs are duplicate full sets across blocks. There are at most $s^2N/\lo^5$ of the latter. The possible short sets and all higher coefficients cost $O_*(p+Np^{q+1})$. Equation~\eqref{saddle} contributes $O_*(1/m)$. The likelihood is also bounded for infeasible lists since then it is zero. Thus we can discard triples meeting several blocks using the preceding rooted estimate.
+
+On the remaining lists every constraint in the combined or separate calculations has size at least $\max(1,q-a)$. Indeed each original edge contains anchors from just one block of size at most $a+1$, or contains at most two anchors. A connected term touching any short set therefore costs in total $O_*(p^{\max(1,q-a)})$ including possible duplications. This charge is affordable because of the factor $w^a$. Deleting $O_*(1)$ full sets at cross pairs costs $O_*(p^q)$. Mixed terms with full sets only have degree at least $2q-1$ unless some mixed intersection has size at least two, so their cost including duplicates is at most
+\[
+ O_*\Big(Np^{2q-1}+p^q\sum_{x,y\ {\rm across\ blocks}} B_{xy}\Big).
+\]
+Apply the rooted estimate to the last sum, and use $Np^{2q-1}=T^2/m$ and $Np^q\pi_*=O_*(1/m)$. Boundedness of the log on the retained lists concludes the proof.
+\end{proof}
+
+
+\section{From factorial measures to the labelled law}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $s\le r$ let $\alpha_s$ be the ordered factorial measure, with mass $\pp(S)$ on distinct lists and zero on repeated labels. Let $\gamma_s$ be the sum over all partitions into blocks of size at most $q$ of the products of block weights, allowing repetitions between different blocks. Define
+\[
+ \theta_s(x_1,\ldots,x_s)=\left(\prod_i\pi_{x_i}\right)\sum_{i<j}K_{x_ix_j}.
+\]
+Use the empty product at $s=0$. We claim, for a constant $C_1$,
+\begin{equation}\label{factorial}
+ \|\alpha_s-\gamma_s-\theta_s\|_1\le C_1^s m^{-1}N^{-\delta},
+ \qquad \|\alpha_s\|_1\le C_1^s .
+\end{equation}
+A partition with $s-a$ blocks is specified by $a$ links on the slots forming a spanning forest, giving at most $s^{2a}$ choices. Thus $s^2w=o(1)$ controls all the sums. Placements in the product of block weights with extra edges of $G$ or equalities between blocks cost $C_0^s O_*(\pi_*)$ in total. We can likewise restrict $\theta_s$ to distinct lists with no edges of $G$. There Lemma~\ref{single} applies. On the remaining distinct lists the components specify a unique partition. If $a\ge q$, the uniform upper bound in Lemma~\ref{multi} and \eqref{root} give total mass at most $C_0^s O_*(p^q)$ after summation, including partitions with a block larger than $q$. For $1\le a<q$, the bound of Lemma~\ref{multi} summed over those partitions costs at most $C_0^s O_*(p/m+p^q)$. Since $mp^q=pT$, all these errors have the required saving. The same summation without errors bounds the mass of $\gamma_s$, giving \eqref{factorial}.
+
+Independently thin the isolate set with retention $t$. The law is the expectation of the product of $\delta_\varnothing+tD_x$ over isolates. Its order $s$ Taylor term at zero, evaluated at one, is
+\[
+                \frac1{s!}\sum_{\mathbf x}\alpha_s(\mathbf x)
+                                 D_{x_1}\cdots D_{x_s}.
+\]
+Stopping before order $r$ costs at most $2^r\|\alpha_r\|_1/r!$ by Taylor's integral remainder since the undifferentiated factors have norm one for $0\le t\le1$. This is smaller than every inverse power of $N$. The replacement by $\gamma_s+\theta_s$ costs $o(1/m)$ by \eqref{factorial}. Its infinite series sums to $\Pi\exp(H)+\Pi Q$ by expanding the exponentials and assigning slots to the blocks. In particular the $1/k!$ from ordering each $k$-block cancels the permutations of its labels. To bound its tail, attach a variable $t$ per slot and majorise the absolute coefficients by those of
+\[
+ \exp\!\left(2Mt+\sum_{k=2}^q 2^k h_k t^k\right)
+                 +2M^2\max |K|\,t^2 e^{2Mt}.
+\]
+Evaluation at $t=r$ gives $\exp(O(r))$ by \eqref{root}, and division by $r^r$ suffices. This proves \eqref{signed}.
+
+For the positive version write $\lambda(S)$ for the component probabilities in the theorem. The convolution exponent of $\co$ is
+\[
+ \sum_{1\le |S|\le q}\lambda(S)
+      \left(\prod_{x\in S}(\delta_\varnothing+D_x)-\delta_\varnothing\right).
+\]
+The coefficient of $D_U$ for a nonempty subset $U$ is the probability of inclusion in a single component of size at most $q$. For connected $U$, the discrepancy from $\pp(U)$ is the probability of inclusion in a larger component. Such an occurrence extends to an occupied connected set of size $q+1$. Its total cost summed over $U$ is at most $2^{q+1}h_{q+1}=O_*(p^q)$, defining $h_{q+1}$ as before. For disconnected $U$ there is a nonadjacent pair at graph distance at most $q$ when it contributes. The expected number of occupied such pairs is $O_*(\pi_*)$ by the degree bound of $G$ and the uniform likelihood bound for two nonadjacent sites in Lemma~\ref{single}. Each pair in a counted component accounts for at most $2^q$ subsets. Since $\|D_U\|_1\le 2^q$, the exponent differs from $\sum_x\pi_xD_x+H$ by $o(1/m)$ in norm. Exponentiation on bounded balls is Lipschitz, completing the proof.
+\end{proof}
+
+\section{The price of discarding positions}
+
+\begin{proof}[Proof of Theorem~\ref{regular}]
+Uniformly over vertices, $u_x=\pi_x/M=N^{-1}(1+O_*(p))$ by regularity and \eqref{mean}. For $k\ge3$ fixed,
+\[
+                  h_k=O_*(p^{k-2})h_2 .
+\]
+Indeed start with an edge of $G$ and extend in connected order. Requiring the other $k-2$ sites to be selected costs at most $p^{k-2}$ relative to the joint isolate probability at the pair in independent sampling, by monotonicity given the pair. Transfer with \eqref{saddle}. Thus $\exp(H)=\delta_\varnothing+H_2+o_1(h_2)$, with zero error if $h_2=0$. Projecting $H_2$ to counts gives $h_2$ times the second difference of unit mass at zero. The coefficient in $Q$ after the same projection is
+\[
+ \frac{M^2}{2}\sum_{x,y}u_xu_yK_{xy}
+     =\frac{M^2}{2} b_s+o(1/m)
+\]
+by averaging with uniform weights, since $N^{-2}\sum C_{xy}=\rho^2$ and $N^{-2}\sum a_{xy}=\rho$. This yields \eqref{count}, using $b_\B\asymp T^2/m$ and $b_\U\asymp T/m$. The second difference has norm bounded below by its mass $e^{-M}$ at zero.
+
+In both rules write
+\[
+ K_{xy}=b_s+J_{xy},\qquad
+ J_{xy}=m^{-1}\big(T^2R_{xy}-T(a_{xy}-\rho)\big).
+\]
+The norm of $\Pi Q$ is at most $2M^2\sum u_xu_y|K_{xy}|$, so the upper bound follows. Conversely convolution by $\Pi$ has an inverse of norm at most $e^{2M}$, by negating its exponent. In $Q$ the part with exactly two points has norm $\tfrac12\sum\pi_x\pi_y|K_{xy}|$, since the matrix is symmetric including on the diagonal. Thus by \eqref{signed} the distance is at least
+\[
+             c(T^2/m)\beta-C A_s
+\]
+for some $c>0,C<\infty$, absorbing $O(T/m)$ and the group errors. Combine with the lower bound from the count for \eqref{position}.
+
+Finally suppose $G$ is empty. Order all points uniformly at count $j$. Dividing this slice of $\Pi+\Pi Q$ by $P_M(j)$ gives density relative to $u^{\otimes j}$
+\begin{equation}\label{slice}
+ 1+\sum_{i<k}K_{x_i x_k}-M\sum_i \sum_y u_y K_{x_i y}
+                          +\tfrac12 M^2\sum_{x,y}u_xu_y K_{xy}.
+\end{equation}
+This follows by expanding the two differences, inserting two, one or zero points. Repeated indices of the site space are allowed. The $b_s$ terms are constant. The row averages of $J$ against $u$ are $O_*(p/m)=o(1/m)$ since the uniform row sums vanish. Normalising removes the constant up to $o(1/m)$, as squares of corrections are $O_*(m^{-2})$ and $P_M(j)$ stays bounded below. Integrating out all but two slots gives $1+J_{xy}$ in pair density up to $o(1/m)$ in absolute mean. The single marginal equals $u$ to the same precision. Replacing $u_xu_y$ by $N^{-2}$ only in the signed term costs $O_*(p/m)$. This proves \eqref{conditional}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{spectral}]
+At two distinct anchors the degree $q$ terms from the full constraints give
+\[
+ \pp(\{x,y\})=\pi_x\pi_y
+          \exp\big(p^q|L_x\cap L_y|+O_*(p)\big).
+\]
+Indeed the short constraints contribute $O_*(p^{q-1})$, full constraints lost at the pair contribute $O_*(p^q)$ and higher terms contribute $O_*(Np^{q+1})$. The change of rule costs $O_*(1/m)$ by \eqref{saddle}. On edges of $G$ the sum of the subtracted ones in $\tau$ costs $O_*(1/N)$. Off $G$ the exponent is $o(1)$, and $\sum_{y\ne x}|L_x\cap L_y|\le B d$ gives cost $O(T/N)$. Thus $M^2\tau=h_2(1+O_*(p))+o(1/m)$. Use $M\sim M_0$ and \eqref{count} at zero for the first two claims.
+
+For the last assertion, put $U=(a_{xy}-\rho)_{x,y}/N$. Then $U^2=R/N$ and $\|U\|_{\rm F}\le B$, where F denotes the Frobenius norm. Hence
+\[
+ \sigma^4\le\|U^2\|_{\rm F}^2\le B^2\beta,\qquad
+ \beta\le\|U^2\|_{\rm F}\le B\sigma.
+\]
+The upper bound in the first pair uses $|R_{xy}|\le B^2$. Apply \eqref{position}.
+\end{proof}
+
+\section{Sharpness and examples}\label{examples}
+
+\paragraph{Complete designs.}
+If $a_{xy}=\lambda$ for all distinct pairs, with bounded positive integer $\lambda$, the links of different vertices may still coincide on many sets when $\lambda>1$. Assume $G$ empty, automatic for $\lambda=1$. Then $\beta=O(1/N)$ and $N^{-2}\sum|a_{xy}-\rho|=O(1/N)$. Replacing $K$ by the constant $b_s$ costs $o(1/m)$ in \eqref{signed}. By \eqref{slice} the entire signed correction then has a density depending only on the count. In particular in any Steiner triple system the two distances to their respective Poisson laws (labelled and count) agree within $o(1/m)$ under each rule. At fixed size the second difference coefficient is $M^2(T-1)/(2m)+o(1/m)$, despite a coefficient of order $T^2/m$ in independent sampling.
+
+\paragraph{A connected logarithmic gap.}
+Take three classes of size $n$ indexed by $\mathbb Z/n\mathbb Z$ with triples $(i,j,i+j)$. This is linear and regular, its incidence graph is connected and $G$ is empty. Here $N=3n$, $\rho=2/3$, $R_{xy}=2/9$ in a common class and $-1/9$ otherwise. Thus $\beta=4/27$. At fixed size the labelled to count distance ratio has order $\log N$. Given any fixed $j\ge2$, the excess probability of matching classes in \eqref{conditional} is
+\[
+                 \frac{2T^2/27+2T/9}{m}+o(1/m).
+\]
+Testing class agreement attains the entire leading variation of this conditional pair comparison, since the two signs are separated by that event.
+
+\begin{proposition}[Necessity of the highest group term]\label{necessary}
+For every fixed $q\ge2$ there are connected regular hosts satisfying the hypotheses such that in \eqref{signed} deleting $H_q$ and leaving the other terms unchanged gives error of order $p^{q-1}=T/m$, even on counts alone.
+\end{proposition}
+\begin{proof}
+Take a prime $n>q$, $q+1$ classes indexed by different $t\in\mathbb F_n$ and vertices $(t,i)$ in each. Use all edges $\{(t,a+bt):t\text{ a class}\}$, $a,b\in\mathbb F_n$. Each pair in different classes lies in exactly one edge. Replace each vertex by $q$ copies and take all transversal lifts of each edge. This gives $N=q(q+1)n$, degree $d=nq^q$, and pair degrees at most $q^{q-1}$. The graph $G$ consists precisely of the copy classes, cliques of size $q$. Indeed two different original vertices cannot extend the same $q$-set since it contains a pair. The incidence graph remains connected.
+
+In all the regular examples take $p$ near the large solution of $Np\exp(-dp^q)=1$, rounding $Np$ to the nearest integer. Such a solution has $Np^q\asymp\log N$ by substitution of small and large constant multiples of $(\log N/N)^{1/q}$, and rounding changes the log mean by $O(T/m)$. Equation~\eqref{mean} gives $M\to1$. Within each copy class the links are identical and avoid the class. For independent sampling the probability that the entire class is isolated is $p^{q-1}$ times the one-vertex probability, and for fixed size the ratio is asymptotic to the same value by \eqref{saddle}. Thus $h_q\sim Mp^{q-1}/q$. Omitting $H_q$ changes the projected approximation by $h_q\nabla^q P_M+o_1(h_q)$ since all the other group terms tend to zero in norm. The value at zero has magnitude asymptotic to $h_q e^{-M}$, proving the claim.
+\end{proof}
+
+\paragraph{Limits of the assertion.}
+The last example establishes sharpness for the displayed truncation. A representation that encodes several orders in a different way need not use those inputs separately. The expansion assumes a bounded mean at extinction, and does not address large deviations for growing isolate counts. For higher ranks, concentration on a small set of lower-degree vertices may violate \eqref{diffuse}. The cost of repeated sites then merits separate treatment.
+
+\paragraph{Reproducibility and status.}
+The accompanying script checks finite coefficient identities, transfers to fixed size and examples using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
+
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
+\bibitem{BB} F. Bencs and P. Buys, Optimal zero-free regions for the independence polynomial of bounded degree hypergraphs, \href{https://arxiv.org/abs/2306.00122}{arXiv:2306.00122}.
+\bibitem{CP} V. \v{C}ekanavi\v{c}ius and S. Y. Novak, Compound Poisson approximation, \emph{Probability Surveys} \textbf{19} (2022). \href{https://doi.org/10.1214/22-PS8}{doi:10.1214/22-PS8}.
+\bibitem{LP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/linear-paths/linear-paths.pdf}{When can independent lifetimes predict isolation in a linear hypergraph?} Project draft.
+\bibitem{SL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Project draft.
+\bibitem{ED} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?} Project draft, Section 7.
+\end{thebibliography}
+\end{document}

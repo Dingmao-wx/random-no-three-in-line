@@ -1,0 +1,8 @@
+q=2, N=9, 9 edges, 369 exact slice probabilities
+q=2, N=9, 6 edges, 369 exact slice probabilities
+q=3, N=10, 5 edges, 1465 exact slice probabilities
+mixed log coefficients through q=8 and exact second centred moment through N=23
+three-class matrix, beta, and both corrections for 8 orders at 3 rates
+q=2 lift, 18 sites, 108 distinct residual sets
+q=3 lift, 60 sites, 2700 distinct residual sets
+q=4 lift, 100 sites, 32000 distinct residual sets

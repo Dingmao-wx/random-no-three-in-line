@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Beyond the Poisson limit.** For uniform hypergraphs with bounded pair degrees, [Theorem 1.1](manuscripts/isolate-expansion/expansion.pdf#page=2) combines small groups of common links with a signed pair correction at precision $o(1/m)$. Under the [degree and window assumptions](reports/isolate-expansion.md), the count error at fixed size can be a logarithmic factor smaller than the error of the entire labelled law. [Corollary 1.3](manuscripts/isolate-expansion/expansion.pdf#page=3) gives a spectral test including the contribution of shared links.
+
 **One void probability determines the marked process.** Under the [positive-rate condition](reports/spectrum.md#a-single-void-probability), convergence to the Poisson void probability at one time forces a Poisson process on every bounded window. [Theorems 6.1–6.2](manuscripts/spectrum/spectrum.pdf#page=10) explain how positive association prevents a random composition of rates at fixed total mass.
 
 **Which extinction profiles occur?** The [classification and prediction paper](manuscripts/spectrum/spectrum.pdf) identifies all local isolate mean profiles in arbitrary bounded-rank hosts and realises them in connected uniform hypergraphs. A [single bounded observation](reports/spectrum.md) tests whether independent lifetimes predict the entire forward path on a bounded window.
