@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Shared vertices and isolate detection}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={Shared vertices and the detection of dependence among isolates}}
+\begin{document}
+\paperheading{Shared vertices and the detection\\of dependence among isolates}
+\begin{abstract}
+A sampled vertex is reported if it belongs to no sampled triple.
+How much can the full report reveal beyond its one-site marginals?
+In a class of linear triple systems with shared vertices we identify
+the binary experiment up to vanishing Le Cam distance. The observation
+reduces to Gaussian noise with a hidden centred Poisson shift. A weighted
+incidence matrix gives a necessary and sufficient condition for detection
+to vanish. If each shared vertex affects $o(p^{-3})$ sites, all limits
+are products of Gaussian variance experiments. At order $p^{-3}$,
+even a one-dimensional limit can fail infinite divisibility.
+For any fixed $r$, two connected systems can agree on every joint law
+of at most $r$ reports to all polynomial orders and still differ by a
+constant in optimal testing distance. These results hold for Bernoulli
+sampling and for sampling a fixed number of vertices.
+\end{abstract}
+
+\section{What can a shared vertex reveal?}
+
+Let the host be a linear triple system on $N$ vertices, so a pair
+appears in at most one triple. Sample vertices independently at rate
+$p$, or uniformly at size $m=Np$ when integral. A vertex is isolated if
+it is sampled and lies in no triple whose three vertices are sampled.
+Observe the labelled set of isolates. For either sampling rule let
+$P$ denote its law and $R$ the product law with the \emph{same} one-site
+probabilities. The experiment $\Ex=(R,P)$ asks whether the reports
+were generated independently. With equal prior probabilities the optimal
+success probability is $(1+\TV(R,P))/2$, where total variation is
+the supremum over events.
+
+A single vertex can affect many isolation events even under linearity.
+Suppose that each time this vertex occurs with an observed site, the third
+vertex is private to that incidence. Sampling the shared vertex reduces
+the reporting probability at each such site by order $p^2$ when that
+probability is comparable to $p$. Against variance of order $p$ per site,
+the squared signal from $D$ affected sites has order $p^3D$.
+We show exactly how this scale enters the limiting experiment.
+
+\paragraph{Assumptions.}
+Designate disjoint sets $S$ of sites and $H$ of shared vertices
+(hubs). The triples meeting $S$ are precisely
+\[
+ \{i,z,y_{iz}\},\qquad (i,z)\in J\subset S\times H,
+\]
+with all $y_{iz}$ distinct and outside $S\cup H$. The remaining
+triples are arbitrary subject to linearity. Write $d_i$ and $D_z$
+for the row and column sizes of $J$. For any vertex $x$ write
+$\pi_x=p(1-p^2)^{\deg(x)}$ for its Bernoulli isolation probability.
+The pairs through $x$ are disjoint after deleting $x$, proving the formula.
+We assume
+\begin{equation}\label{ass}
+ p\to0,\quad Np\to\infty,\quad
+ \max_{i\in S}p^2d_i=O(1),\quad p^4|J|=O(1),\quad
+ \sum_{x\notin S}\pi_x=o(1).
+\end{equation}
+For fixed size assume also $|S|=o(N)$. We observe \emph{all} vertices.
+The sets $S,H$ describe the host and need not be inferred.
+
+For a random Euclidean vector $V$ write $\G(V)=(\Law(G),\Law(G+V))$
+with independent standard Gaussian noise $G$ of matching dimension.
+The shift is hidden.
+
+Define the following column vectors and two matrices.
+\begin{equation}\label{coef}
+ a_z(i)=\ind_{\{(i,z)\in J\}}\frac{p}{1-p^2}
+             \sqrt{\frac{\pi_i}{1-\pi_i}},\qquad
+ T=p\sum_z a_za_z^\top,\qquad
+ W=p\sum_z\frac{a_za_z^\top}{1+\|a_z\|^2}.
+\end{equation}
+Here $\|a_z\|^2\asymp p^3D_z$ and $\tr T\asymp p^4|J|$.
+Use $\Delta$ for Le Cam distance, defined in Section~\ref{experiment}.
+
+\begin{theorem}[Reduction and detection]\label{main}
+Under \eqref{ass}, for either rule with its stated hypotheses,
+\[
+ \Delta\left(\Ex,\G\left(\sum_z (p-K_z)a_z\right)\right)=o(1),
+ \qquad K_z\ \text{independent }\Poi(p).
+\]
+Moreover $\TV(R,P)\to0$ if and only if $\|W\|_{\op}\to0$.
+\end{theorem}
+
+\begin{theorem}[Attainable limits]\label{limits}
+The set of limits is the union over finite $C>0$ of the closures
+in $\Delta$ of the following finite experiments. Choose any finite
+bipartite incidence relation $B$, positive row weights $w_i$ and
+positive column intensities $\lambda_j$ satisfying
+$\sum_{(i,j)\in B}w_i\lambda_j\le C$. Take $\G(V)$ with
+\begin{equation}\label{finite}
+ V_i=\sqrt{w_i}\sum_{j:(i,j)\in B}(\lambda_j-L_j),
+ \qquad L_j\ \text{independent }\Poi(\lambda_j).
+\end{equation}
+Every limit can be realized on connected hosts simultaneously for
+both sampling rules.
+\end{theorem}
+
+\begin{theorem}[Small columns and the critical scale]\label{threshold}
+If $\max_z p^3D_z\to0$, the distance to
+$(N(0,I),N(0,I+T))$ tends to zero. The exact limits in this regime
+are products of one-dimensional Gaussian variance experiments
+with variances $1,1+\tau_j$, where $\tau_j\ge0$ and $\sum_j\tau_j<\infty$.
+They are infinitely divisible. With $\max_z p^3D_z=O(1)$, connected
+hosts can have a limit at positive distance from every infinitely
+divisible experiment, uniformly over that class.
+\end{theorem}
+
+\begin{theorem}[Agreement on small sets]\label{parity}
+For each fixed integer $r\ge 2$ there are two sequences of connected
+hosts on the same labelled vertices satisfying \eqref{ass} with
+$\max_z p^3D_z=O(1)$. Under either rule the true laws projected to
+any $r$ or fewer vertices differ in total variation by $o(p^A)$,
+uniformly for each fixed $A>0$. Yet the two values of $\TV(R,P)$
+have distinct limits. The projected laws on any $r$ sites in $S$
+agree exactly, and the matrices $T$ agree.
+\end{theorem}
+
+\paragraph{Relation to prior work.}
+The block classification in \cite{block} concerns groups with
+disjoint sampling neighbourhoods and small expected group reports.
+Under its hypotheses the limits are infinitely divisible. A single
+shared column here can join far too many sites for that argument.
+Our results concern a different structural class. They do not classify
+arbitrary linear hosts, or assume that the square grid has the private
+vertices required here.
+
+We use standard comparison theory \cite{T,JMS}. The first reduction
+uses a finite likelihood central limit argument after approximating a
+mixture by finitely many draws. The second moment of Gaussian mixtures
+involves overlaps of independent signals, as in planted detection
+problems \cite{banks}. Here a truncation and projection bound makes the
+argument work even with infinite likelihood second moment. The parity
+construction uses the classical strength property of binary orthogonal
+arrays \cite{OA}. Its role here is to preserve projected report laws
+even after conditioning on sample size.
+
+\section{Replacing a mixture of product laws}\label{experiment}
+
+For binary experiments on standard Borel spaces, the directional
+deficiency is the infimum over randomized maps of the maximum of
+the two statewise total variation errors in simulating the target.
+Take $\Delta$ to be the larger of the two directional deficiencies.
+We identify experiments at distance zero. The change in the distance
+between the states is at most $2\Delta$, by contraction. Products
+use independent observations conditional on the state. An experiment
+is infinitely divisible if it is equivalent to a product of $k$
+copies of some experiment for each $k\ge1$.
+
+\paragraph{A compact representation.}
+Under $M=(P+R)/2$ let $\sigma$ be the law of the posterior
+$u=dP/d(P+R)$. The two densities against $\sigma$ are $2(1-u),2u$.
+Conditioning $M$ on $u$ simulates the original experiment.
+Weak convergence of posterior laws implies convergence in $\Delta$:
+couple the posteriors with mean absolute difference tending to zero,
+then use the two conditional kernels of this coupling. The total
+variation errors are bounded by the mean absolute difference.
+Probability laws on $[0,1]$ with mean $1/2$ are weakly compact.
+
+The testing values
+\[
+ b_t=\sup_A\{R(A)-tP(A)\}
+     =2\int (1-(1+t)u)_+\,d\sigma(u),\qquad t\ge0,
+\]
+are $(1+t)$-Lipschitz in $\Delta$ by simulation (randomization
+cannot improve the supremum). They determine $\sigma$ by taking
+right derivatives of $\int(s-u)_+\,d\sigma(u)$ for $0<s<1$.
+Consequently two sequences have distance tending to zero if their
+$b_t$ differ by $o(1)$ for each fixed $t$, by subsequence compactness.
+For $P\ll R$ these values equal $\E_R(1-t\,dP/dR)_+$.
+This argument also shows that the infinitely divisible class is
+closed. For each fixed $k$, take a convergent subsequence of the
+$k$th roots and use continuity of finite products by independent
+simulation.
+
+\begin{lemma}[Product mixtures]\label{replace}
+Let $R$ be a finite product of Bernoulli laws of parameters
+$0<\pi_i\le1/2$, and $P$ a mixture of products with random parameters
+$Q_i$. Dimensions and parameter laws may vary. Define
+\[
+ B_i=\frac{Q_i-\pi_i}{\sqrt{\pi_i(1-\pi_i)}}.
+\]
+If $\|B\|$ is tight and $\max_i|Q_i/\pi_i-1|\to0$ in probability,
+then $\Delta((R,P),\G(B))\to0$.
+\end{lemma}
+
+\begin{proof}
+Choose $\epsilon_n\downarrow0$ so the relative bound holds with
+threshold $\epsilon_n$ with probability tending to one. Replace $B$
+by zero on failure or when $\|B\|>M$. The change in either alternative
+is at most the discarded probability in total variation. Fix $M$.
+
+For a deterministic retained vector $b$, with $X_i$ the null bits and
+$Y_i=(X_i-\pi_i)/\sqrt{\pi_i(1-\pi_i)}$, its component likelihood is
+$\prod_i(1+b_iY_i)$. Its null second moment is
+$\prod_i(1+b_i^2)\le e^{M^2}$. For Gaussian noise the likelihood is
+$\exp(\langle b,G\rangle-\|b\|^2/2)$ with the same upper bound on
+its second moment. In either problem approximate the mixture likelihood
+by the average of $k$ independent component draws. Integrating the
+conditional variance given the data shows that the expected absolute
+error under the null and the draws is at most $e^{M^2/2}/\sqrt{k}$.
+This costs at most $t$ times that bound for $b_t$.
+
+For fixed $k$ the comparison of the two averages is uniform over
+deterministic choices $b^1,\ldots,b^k$. Indeed from any sequence
+extract a subsequence with Gram matrices converging to $A$.
+Every $|b_i^jY_i|\le\epsilon_n$. For each $j$,
+\[
+ \log\prod_i(1+b_i^jY_i)
+   =\sum_i b_i^jY_i-\tfrac12\|b^j\|^2+o_R(1).
+\]
+The squared terms have sum of variances at most $\epsilon_n^2 M^2$,
+and the expected absolute cubic remainder is $O(\epsilon_n M^2)$.
+The linear sums converge jointly to $N(0,A)$ by the bounded-increment
+triangular array central limit theorem, with vanishing-variance
+directions handled by Chebyshev's inequality. Gaussian log likelihoods
+have exactly the corresponding Gram covariance and diagonal drift.
+Applying the bounded continuous function
+$(x_j)\mapsto(1-t k^{-1}\sum_j e^{x_j})_+$ proves the comparison
+along the subsequence, hence uniformly. Average over the draws,
+let $k$ tend to infinity and then let $M$ tend to infinity.
+The compact representation finishes the proof.
+\end{proof}
+
+The lemma compares two states after integrating out the random
+parameters. It makes no assertion about simultaneous estimation of a
+growing vector of unknown probabilities.
+
+\section{From isolates to random shifts}\label{reduction}
+
+\subsection{Conditioning on shared vertices}
+
+In Bernoulli sampling, setting all reports outside $S$ to zero
+costs $o(1)$ in both states by \eqref{ass}. Expose the independent
+hub bits $Z_z\sim\Ber(p)$. Because every third vertex is private,
+the remaining site reports are conditionally independent with parameters
+\[
+ Q_i=p(1-p)^{F_i},\qquad F_i=\sum_{z:(i,z)\in J}Z_z,\qquad
+ \E Q_i=\pi_i .
+\]
+There are $O(p^{-4})$ nonempty rows and $\E F_i=O(1/p)$.
+Bernstein's inequality and a union bound give
+$\max_i p|F_i-pd_i|\le p^{1/4}$ with probability tending to one.
+Since $pd_i\log(1-p)-d_i\log(1-p^2)=O(p)$ uniformly,
+the relative hypothesis of Lemma~\ref{replace} follows.
+
+Let $B$ be as in that lemma. Put $U=\sum_z(p-Z_z)a_z$.
+The product identity
+\[
+ \frac{Q_i}{\pi_i}=\prod_{z:(i,z)\in J}
+             \left(1+\frac{p(p-Z_z)}{1-p^2}\right)
+\]
+has orthogonal terms indexed by subsets of neighbours, by independence
+and centring. The linear terms in $B$ give $U$. With
+$c=p^3(1-p)/(1-p^2)^2$ we obtain
+\begin{align*}
+ \E\|B-U\|^2
+ &=\sum_i\frac{\pi_i}{1-\pi_i}
+        \big[(1+c)^{d_i}-1-d_i c\big]\\
+ &\ll p\sum_i(d_i c)^2
+ \ll p^5|J|=o(1).
+\end{align*}
+Indeed $d_i c=O(p)$. Also $\E\|U\|^2=(1-p)\tr T=O(1)$.
+The product mixture lemma applies. Under any coupling, replacing one
+shift by another costs at most half the expected Euclidean distance
+in total variation, by Pinsker's inequality for normal translations.
+
+To replace $Z_z$ by $K_z\sim\Poi(p)$, take $Z_z=1$ when $K_z>0$
+and assign enough ones on $\{K_z=0\}$ to reach probability $p$.
+The difference has mean zero and second moment at most
+$p-1+e^{-p}+\E[K_z(K_z-1)]=O(p^2)$.
+Independent couplings give mean squared shift error
+$O(p^2\sum_z\|a_z\|^2)=O(p)$, proving the first conclusion of
+Theorem~\ref{main} in Bernoulli sampling.
+
+\subsection{Fixing the total}\label{fixed}
+
+We compare the \emph{labelled} alternatives and then the product nulls.
+For $x$ outside $S$, condition on sampling $x$. Isolation is a
+decreasing event on the remaining vertices. A binomial count
+$\operatorname{Bin}(N-1,p)$ is at most $m-1$ with probability
+tending to $1/2$ by the central limit theorem. Monotonicity under
+a uniform ordering therefore gives $\pi_x^{F}\le3\pi_x$ eventually,
+where $F$ denotes fixed size. Reports off $S$ still cost $o(1)$.
+
+Query the sites first. For every sampled site query the two other
+vertices in each incident triple, skipping repeats. These queries
+determine the reports on $S$. Under both rules the expected number
+of queries is at most
+$|S|+2p|J|=o(N)$ since there is a private vertex per incidence.
+By Markov's inequality we can stop after a deterministic $s=o(N)$
+queries with a vanishing probability of premature stopping.
+Pad shorter lists by arbitrary unqueried vertices. By exchangeability
+the successive answers have the law of a fixed prefix of length $s$
+even for adaptive choices of distinct vertices.
+
+Under Bernoulli sampling let $B_s$ count the ones in this prefix.
+The density of the fixed-size answers against the Bernoulli answers is
+\[
+ \frac{\Pr\{\operatorname{Bin}(N-s,p)=m-B_s\}}
+      {\Pr\{\operatorname{Bin}(N,p)=m\}}.
+\]
+It tends to one in probability by Stirling's formula since
+$B_s-sp=o_{\Pr}(\sqrt m)$ and $s=o(N)$. Indeed both central masses
+are asymptotic in probability to $(2\pi m(1-p))^{-1/2}$.
+The density has mean one, so the expectation of its negative
+deviation from one tends to zero, proving total variation convergence.
+
+For the null we need a summable marginal estimate. Write $(a)_j$
+for a falling factorial, zero when $j>a$ for nonnegative integers $a$.
+For $1\le j\le N$,
+\begin{equation}\label{ratio}
+ 0\le p^j-\frac{(m)_j}{(N)_j}\le p^j\frac{j(j-1)}{2m}.
+\end{equation}
+For $j\le m$ divide by $p^j$ and lower bound the resulting ratio by
+$\prod_{\ell<j}(1-\ell/m)\ge1-\sum_{\ell<j}\ell/m$, starting at
+$\ell=0$. For $j>m$ the upper bound is immediate.
+By inclusion-exclusion over the disjoint neighbour pairs,
+\[
+ |\pi_i^F-\pi_i|
+ \le\frac p{2m}\sum_{a=0}^{d_i}\binom{d_i}{a}
+                  p^{2a}(2a+1)2a=O(p/m).
+\]
+The series is uniformly bounded after replacing
+$\binom{d_i}{a}p^{2a}$ by $(d_i p^2)^a/a!$.
+Independent coupling thus costs $O(|S|/N)=o(1)$ on $S$.
+This completes the reduction under both rules.
+
+\section{Which directions carry information?}
+
+\begin{lemma}[Projection bound]\label{tail}
+Let $V$ be any random vector with $A=\E VV^\top$ and $\tr A\le C$.
+Let $\Pi$ project onto the first $r$ eigenvectors in decreasing
+eigenvalue order, padding the space by zeros if needed. For $M>0$,
+\begin{align}
+ \TV(\Law(G+V),\Law(G+\Pi V))
+ &\le 2C/M^2+\tfrac12 e^{M^2/2}
+                       \left(\sum_{j>r}\lambda_j(A)^2\right)^{1/4}
+ \label{proj}\\
+ &\le 2C/M^2+\tfrac12 e^{M^2/2}\sqrt C\,(r+1)^{-1/4}.\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Replace $V$ by $X=V\ind_{\{\|V\|\le M\}}$ on both sides at cost
+at most $2C/M^2$. For $X'$ an independent copy, the squared
+$L^2(\Law(G))$ distance of the two truncated densities is
+\[
+ \E\big[e^{\langle X,X'\rangle}-
+              e^{\langle\Pi X,\Pi X'\rangle}\big].
+\]
+Indeed the cross term has the projected inner product.
+Writing $D=I-\Pi$, this is bounded by
+$e^{M^2}\E|\langle DX,DX'\rangle|$.
+Truncation only removes terms from this absolute expectation.
+Before truncation the inner product has second moment
+$\tr((DAD)^2)$. Cauchy--Schwarz gives \eqref{proj}. Use
+$\lambda_{r+1}\le C/(r+1)$ and $\sum_j\lambda_j\le C$ to finish.
+\end{proof}
+
+\begin{proof}[Proof of the detection criterion in Theorem~\ref{main}]
+Let $V=\sum_z(p-K_z)a_z$, take $\tr T\le C$, and write
+$T_b=p\sum_{\|a_z\|\le b} a_za_z^\top$ for $b>0$.
+Since
+\[
+ T_b\preceq(1+b^2)W,\qquad
+ W\preceq T_b+\frac C{1+b^2}I ,
+\]
+vanishing of $\|W\|_{\op}$ is equivalent to vanishing of
+$\|T_b\|_{\op}$ for every fixed $b$.
+
+The shift contributed by larger columns has expected norm at most
+$2p\sum_{\|a_z\|>b}\|a_z\|\le2C/b$. For the retained shift the
+second moment matrix is $T_b$. If its norm tends to zero, apply
+\eqref{proj} at $r=0$ using $\sum\lambda_j^2\le C\|T_b\|_{\op}$,
+then let $M$ and $b$ increase. This proves sufficiency.
+
+Conversely, suppose along a subsequence there are unit vectors $v$
+with $v^\top T_b v\ge\delta>0$ for fixed $b$. Put $s=1/(1+b)$.
+The modulus of the characteristic function of the alternative
+at $sv$ is
+\[
+ e^{-s^2/2}\exp\left(-p\sum_z
+                 (1-\cos(s\langle v,a_z\rangle))\right)
+ \le e^{-s^2/2}e^{-s^2\delta/4}.
+\]
+Use $1-\cos x\ge x^2/4$ for $|x|\le1$ on retained columns.
+The difference from the null modulus is bounded above by twice
+the total variation distance. This yields necessity by the reduction.
+\end{proof}
+
+\paragraph{Why the denominator matters.}
+Consider $p=1/k$, $k^4$ sites all meeting a single hub, with
+private vertices and the completion of Section~\ref{construct}
+using part size $q=k^5$ so $|S|/N\to0$.
+Then $\|T\|_{\op}\to1$ but $\|W\|_{\op}\to0$. A rare shift of
+diverging size retains second moment while becoming invisible.
+
+\begin{proof}[Small-column assertion of Theorem~\ref{threshold}]
+Here $\max_z\|a_z\|\to0$. For fixed $r$ project the shift onto
+the leading eigenspace of $T$, expressed in its orthonormal eigenbasis.
+On any subsequence where the first $r$ eigenvalues converge, the
+projected shifts converge weakly to the centred normal with those
+limiting variances and independent coordinates. Indeed, for fixed
+frequency $u$ the log characteristic function is
+\[
+ \sum_z p(e^{-ix_z}-1+ix_z)
+ =-\tfrac12\sum_z p x_z^2+
+ O\left(\max_z|x_z|\sum_z p x_z^2\right),
+ \qquad x_z=\langle u,\Pi a_z\rangle.
+\]
+The remainder vanishes by the trace bound. Convolution with standard
+Gaussian noise upgrades weak convergence in fixed dimension to
+total variation by pointwise convergence of densities and
+Scheff\'e's lemma. The same projected limit holds for a normal shift
+with covariance $T$. The discarded coordinates in the projected
+experiments are pure independent noise. Apply Lemma~\ref{tail} twice,
+first choosing $M$ and then $r$ large, to get the asserted approximation.
+
+Extracting all eigenvalues diagonally gives a nonnegative sequence
+$\tau_j$ with sum at most $C$. The variance products converge in
+$\Delta$ to the corresponding countable product. Indeed the relative
+entropy of the alternative tail against pure noise is bounded by
+$\sum_{j>r}\tau_j^2/4$, by the normal formula and
+$x-\log(1+x)\le x^2/2$ for $x\ge0$. The same bound holds uniformly
+with the prelimit eigenvalues and tends to zero by the trace bound.
+For countably many variables one can apply Pinsker on finite prefixes
+and approximate events by cylinders.
+
+Each one-dimensional experiment is infinitely divisible.
+The sufficient statistic $G^2$ under the null and the corresponding
+square under the alternative have gamma distributions of shape
+$1/2$ and scales $2,2(1+\tau_j)$. For a $k$th root use the same
+scales with shape $1/(2k)$. The sum of $k$ independent observations
+is sufficient since the joint likelihood depends only on this sum.
+Products and limits preserve infinite divisibility. Realizability
+is proved next.
+\end{proof}
+
+\section{Connected realizations}\label{construct}
+
+\begin{proof}[Proof of Theorem~\ref{limits}]
+The reduced experiment is already of the form \eqref{finite} with
+$B=J$, $\lambda_z=p$ and
+$w_i=p^2\pi_i/((1-p^2)^2(1-\pi_i))$. The sum in the theorem
+is $\tr T$. This proves necessity.
+
+For sufficiency fix a finite pattern with no empty row or column.
+Empty rows carry only noise and empty columns contribute nothing.
+Let $p=1/k$ and use
+\[
+ n_i=k\lceil w_i k^2\rceil\ \text{sites of type }i,
+ \qquad h_j=\lceil \lambda_j k\rceil\ \text{hubs of type }j.
+\]
+For each incidence in $B$ connect every site of the row type to
+every hub of the column type, each time with its own private vertex.
+Thus $p^4|J|\to\sum_{(i,j)\in B}w_i\lambda_j$ and
+$\max_i p^2d_i\to0$, where $d_i$ here denotes a site degree.
+The row and column conditions only concern incidences through $S$.
+
+\paragraph{Completion.}
+Take three equal parts of size $q$, with $q$ the least multiple
+of $k$ at least both $|H|+|J|$ and $k^2\log^2 k$. Put all hubs
+and private vertices in the first part, using new vertices to fill
+the remaining places. Keep sites outside the three parts.
+Add all triples $(a,b,a+b)$ in the three parts indexed by
+$\mathbb Z/q\mathbb Z$. Any two vertices in different parts determine
+the third, and every old pair outside $S$ lies within the first part.
+The result is connected and linear. Every nonsite has degree at least
+$q$, so its total contribution summed over nonsites is at most
+$3qp e^{-p^2q}$, smaller than any inverse polynomial in $k$.
+Here $N=O(k^4)$, $m$ is integral and $|S|/N=O(1/k)$, since each
+site has at least a constant times $k$ incident triples.
+
+In the Gaussian reduction all shifts are constant within each
+row type. Retain one normalized sum per type, discarding independent
+noise orthogonal to these sums. A hub of type $j$ contributes a
+coefficient tending to $\sqrt{w_i}$ in any incident row type $i$,
+because $\pi_i/p\to1$ and $\sqrt{n_i}\,p^{3/2}\to\sqrt{w_i}$.
+The independent Poisson counts add within each column type to a
+Poisson variable of mean $p h_j\to\lambda_j$. Gaussian convolution
+therefore gives convergence to \eqref{finite} in total variation
+for the retained observations.
+
+For a limit in the closure at fixed $C$, approximate by successive
+finite patterns and take $k$ sufficiently large for each one.
+We can demand errors at most $1/\ell$ at step $\ell$ for both rules,
+$p^4|J|\le C+1$, $p^2\max_i d_i\le 1/\ell$, $|S|/N\le1/\ell$
+and $k^2\le N\le k^5$, taking $k$ strictly increasing. The trivial
+experiment follows also by taking one weight tending to zero.
+\end{proof}
+
+\paragraph{Realizing the variance products.}
+For finitely many positive $\tau_i$ use one independent column
+per row, with intensity $L$ and weight $\tau_i/L$. As $L\to\infty$
+the shifts converge to independent normals of variances $\tau_i$,
+and convolution again gives total variation convergence. In the
+construction at fixed $L$, $p^3D_z\to\tau_i/L$ for a hub in row $i$.
+Consequently a diagonal choice with $L\to\infty$ and growing finite
+prefixes realizes every summable spectrum with $\max_z p^3D_z\to0$.
+The energy bound is uniform since $\sum_i\tau_i<\infty$.
+This finishes the small-column classification.
+
+\section{Failure of infinite divisibility at the critical scale}
+
+An infinitely divisible \emph{shift law} need not give an infinitely
+divisible \emph{experiment}. We give a one-column example.
+
+\begin{lemma}\label{six}
+Suppose the two states are mutually absolutely continuous and
+$Y=\log(dP/dR)$ has finite sixth absolute moment under $R$.
+If the experiment is infinitely divisible, then its sixth null
+cumulant $\kappa_6(Y)$ is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Equivalence preserves the posterior law by Section~\ref{experiment}.
+It therefore preserves mutual absolute continuity (no mass at either
+endpoint) and the null law of the log likelihood. Every root also
+has mutually absolutely continuous states since its product does.
+Hence $Y$ is in law the sum of $n$ independent identically distributed
+real variables under the product null for each $n$. Each summand has
+finite sixth moment by conditioning on all the others. Subtract its
+mean to get $X_n$. Cumulants of orders two through six of $X_n$
+are $\kappa_j(Y)/n$ by additivity. With $\kappa_j=\kappa_j(Y)$,
+the moment-cumulant identity gives
+\begin{equation}\label{roots}
+ 0\le n\E X_n^6
+ =\kappa_6+\frac{15\kappa_4\kappa_2+10\kappa_3^2}{n}
+               +\frac{15\kappa_2^3}{n^2}.
+\end{equation}
+These identities follow by multiplying formal moment series through
+degree six and taking formal logarithms. Let $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Critical-scale assertion of Theorem~\ref{threshold}]
+Take one row of weight $t^2$ and one column of intensity $1/2$,
+with $t>0$. Theorem~\ref{limits} and its construction give a
+connected realization with $p^3D_z\to t^2$ for every hub.
+For $K\sim\Poi(1/2)$ the likelihood at $x$ is
+\[
+ L_t(x)=\E\exp\left\{t(1/2-K)x-\tfrac12 t^2(1/2-K)^2\right\}.
+\]
+Put $c=\min(\Pr(K=0),\Pr(K=1))>0$. For every $x$,
+\begin{equation}\label{sandwich}
+ |x|+\frac{2\log c}{t}
+ \le \frac2t\left(\log L_t(x)+\frac{t^2}8\right)
+ \le |x|+\frac{x^2}t .
+\end{equation}
+For the lower bound choose the nearer sign among the two shifts of
+magnitude $t/2$. For the upper bound write any shift magnitude as
+$t/2+u$ with $u\ge0$. The excess in its exponent over
+$t|x|/2-t^2/8$ is at most $u|x|-u^2/2\le x^2/2$.
+
+At $x=G$ the middle quantity tends to $|G|$ in $L^6$ as $t\to\infty$.
+With $\mu=\sqrt{2/\pi}$, the first six raw moments of $|G|$ are
+$\mu,1,2\mu,3,8\mu,15$ by integration by parts.
+The recurrence $\kappa_j=m_j-\sum_{a=1}^{j-1}
+\binom{j-1}{a-1}\kappa_a m_{j-a}$ gives
+\begin{equation}\label{sign}
+ \kappa_6(|G|)=-4\mu^2(7-30\mu^2+30\mu^4)<0.
+\end{equation}
+Indeed $\mu^2>7/11$ by $\pi<22/7$, and the quadratic
+$7-30v+30v^2$ increases there from $7/121$ at $v=7/11$.
+Cumulants through degree six are continuous in these moments.
+Translation leaves the sixth cumulant unchanged and positive rescaling
+preserves its sign. Thus for all sufficiently large \emph{fixed} $t$,
+$\log L_t(G)$ has negative sixth cumulant. Lemma~\ref{six} excludes
+infinite divisibility. Closedness from Section~\ref{experiment}
+gives strictly positive distance to the entire class.
+\end{proof}
+
+\section{Identical local observations, different testing distances}
+
+\begin{proof}[Proof of Theorem~\ref{parity}]
+Fix an odd integer $d>r$. Take $d$ rows, each of weight $t^2$ for
+a positive integer $t$. In the first pattern use as column types all
+even subsets of $[d]$, including the empty set as a dummy type.
+In the second use all odd subsets. A column meets its member rows.
+Each type has intensity $\lambda=2^{2-d}$, so total intensity is two
+and the intensity meeting each row is one.
+
+Use the connected construction with $k$ divisible by $2^{d-2}$.
+Each row has $t^2k^3$ sites, each column type has $\lambda k$ hubs,
+and every site has exactly $k$ incidences. Thus the numbers of
+hubs, private vertices and completion vertices are identical.
+Use the same site labels and the same partition of the other
+labels by role. The dummy hubs are connected by the completion.
+
+For any proper set of row types choose a missing row $j$.
+Toggling $j$ bijects the two type lists while preserving membership
+on all observed rows. Match hubs by this bijection and match private
+vertices at all observed sites accordingly. Extend to a permutation
+of the remaining vertices fixing the sites. This carries every
+triple through the observed rows to its counterpart, which suffices
+to identify the reported bits there. Both sampling rules are
+permutation invariant. In particular the joint law agrees on any
+$r$ sites, and all row and pair incidence counts agree, giving
+identical $T$. Adding reports off $S$ costs $o(p^A)$ for every
+fixed $A$, by the completion bound and Section~\ref{fixed}.
+
+In the reduced limit write $M_i$ for the sum of column counts
+meeting row $i$. The shift is $t(\mathbf 1-M)$.
+In the even case $\sum_i M_i$ is even and $d$ is odd, so
+$M=\mathbf 1$ is impossible. Some coordinate shifts by at least
+$t$ in absolute value. The test rejecting when $\max_i|X_i|>t/2$
+has sum of errors at most $2(d+1)e^{-t^2/8}$ by the Gaussian tail
+bound, conditioning on $M$ for the second error.
+In the odd case there is probability at least
+$e^{-2}\lambda^d$ of a zero shift, by using each singleton once
+and no other columns. This portion of the alternative is exactly
+the null. Thus the two limiting testing distances satisfy
+\begin{equation}\label{gap}
+ D_{\rm even}-D_{\rm odd}
+ \ge e^{-2}\lambda^d-2(d+1)e^{-t^2/8}.
+\end{equation}
+Choose $t$ sufficiently large at fixed $d$.
+\end{proof}
+
+\paragraph{A numerical separation for pairs.}
+For $d=3$ the odd columns are three singletons and the full set.
+A zero shift arises either from the three singletons together
+or from the full set alone. Its mass is $5e^{-2}/8$.
+Taking $t=8$ gives a limiting distance gap of at least
+$5e^{-2}/8-8e^{-8}>0.081$. The success probability gap with
+equal priors exceeds $0.0405$. This compares each host against
+its own product reference. By contraction, the two limiting
+experiments are more than $0.0405$ apart in Le Cam distance.
+
+\paragraph{Scope and verification.}
+The finite checks accompanying the paper examine the parity example,
+the conditioning estimate and the cumulant calculations. The question
+of how to allow repeated third vertices without a conditional product
+law remains open in this treatment. OpenAI Codex (GPT-6, December 2026)
+was used for mathematical exploration, proof development, drafting,
+typesetting and verification code. Independent human verification remains
+to be done.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{banks} J. Banks, C. Moore, N. Verzelen, R. Vershynin and J. Xu,
+\href{https://arxiv.org/abs/1607.05222}{Information-theoretic bounds and
+phase transitions in clustering, sparse PCA, and submatrix localization},
+arXiv:1607.05222.
+\bibitem{OA} A. S. Hedayat, N. J. A. Sloane and J. Stufken,
+\href{https://doi.org/10.1007/978-1-4612-1478-6}{Orthogonal Arrays:
+Theory and Applications}, Springer, 1999.
+\bibitem{JMS} A. Janssen, H. Milbrodt and H. Strasser,
+\href{https://doi.org/10.1007/978-1-4615-7261-9}{Infinitely Divisible
+Statistical Experiments}, Lecture Notes in Statistics 27,
+Springer, 1985.
+\bibitem{T} E. Torgersen,
+\href{https://www.cambridge.org/core/books/comparison-of-statistical-experiments/405F64D2A2FB3A4E6A1893C1C8A4A60B}{Comparison of Statistical Experiments},
+Cambridge University Press, 1991.
+\bibitem{block} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/23fcd5a31618e968f92bdbac88ea4a90c121774c/manuscripts/isolate-experiments/limits.pdf}{What pair degrees allow us to detect from isolated vertices}.
+Project manuscript, Theorems 1.1 and 1.2.
+\end{thebibliography}
+\endgroup
+\end{document}

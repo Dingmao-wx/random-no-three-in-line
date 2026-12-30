@@ -1,0 +1,7 @@
+13 vertices, 8192 samples per host, all sizes: proper projections agree.
+The joint counts of sample size and all three site reports differ.
+Toggling each missing row preserves projections for d = 3,5,7,9,11.
+d=3, t=8: rational lower bound for limiting TV gap > 0.081.
+Conditioning: 28380 falling-factorial inequalities and all linear-star marginals for 2 <= N <= 44, 1 <= m < N.
+Half-normal sixth cumulant polynomial and rational endpoint verified.
+39 exact second moments of the discarded terms verified.

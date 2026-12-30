@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**What changes when vertices are shared?** [Four theorems on page 2](manuscripts/shared-hubs/hubs.pdf#page=2) give a detection criterion and classify a family of linear triple systems with private third vertices. [Two connected constructions](manuscripts/shared-hubs/hubs.pdf#page=8) agree on small sets of reports but give different optimal testing distances. [Assumptions and checks](reports/shared-hubs.md).
+
 **Which dependence patterns can triple systems realize?** The [classification on page 2](manuscripts/isolate-experiments/limits.pdf#page=2) separates linear systems, maximum pair degree two and unrestricted systems under explicit block assumptions. [A conditional likelihood theorem](manuscripts/isolate-experiments/limits.pdf#page=7) identifies the extra information from fixing the sample size. [Scope and finite checks](reports/isolate-experiments.md).
 
 **Detecting dependence among isolated lattice points.** This [18-page focused version](manuscripts/boundary-pairs/pairs.pdf) gives the first nonzero term in the best independent approximation. At $m=n$, even the list of every pair sharing a row or column retains less than 43% of the leading distance against the specified product reference. See the [scope, overlap and checks](reports/boundary-pairs.md).
@@ -118,6 +120,7 @@ Research drafts for independent review. The collection studies random samples of
 |---|---:|---|
 | [Approximating random independent sets by mixtures of products](manuscripts/prediction/prediction.pdf) | 10 | [Source](manuscripts/prediction/) |
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
+| [Shared vertices and the detection of dependence among isolates](manuscripts/shared-hubs/hubs.pdf) | 9 | [Source](manuscripts/shared-hubs/) |
 | [What pair degrees allow us to detect from isolated vertices](manuscripts/isolate-experiments/limits.pdf) | 12 | [Source](manuscripts/isolate-experiments/) |
 | [Detecting dependence among isolated lattice points](manuscripts/boundary-pairs/pairs.pdf) | 18 | [Source](manuscripts/boundary-pairs/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 79 | [Source](manuscripts/boundary/) |
