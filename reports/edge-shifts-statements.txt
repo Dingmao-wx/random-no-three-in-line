@@ -1,0 +1,35 @@
+EdgeShift.defect_bound (x y a b h j : ℤ) (α β : ℝ) :
+  |↑(x * a + y * b - h * j)| ≤ |↑x| * |↑a - ↑h * α| + |↑y| * |↑b - ↑h * β| + |↑h| * |↑x * α + ↑y * β - ↑j|
+EdgeShift.forced_congruence (x y a b h j : ℤ) (α β S T N : ℝ) (hN : 0 < N) (hv : |↑x| + |↑y| ≤ S) (hh : |↑h| ≤ T)
+  (ha : |↑a - ↑h * α| ≤ T / N) (hb : |↑b - ↑h * β| ≤ T / N) (hj : |↑x * α + ↑y * β - ↑j| ≤ S / N)
+  (hst : 2 * S * T < N) : h ∣ x * a + y * b
+EdgeShift.normal_vector (a b c d j k n α β : ℝ) :
+  (b * (n * (c * α + d * β - k)) - d * (n * (a * α + b * β - j)),
+      c * (n * (a * α + b * β - j)) - a * (n * (c * α + d * β - k))) =
+    (n * (d * j - b * k - (a * d - b * c) * α), n * (a * k - c * j - (a * d - b * c) * β))
+EdgeShift.cell_loss.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {f : Ω → ℝ}
+  (hf : MeasureTheory.Integrable f μ) (hm : ∫ (x : Ω), f x ∂μ < 0) (hp : 0 < μ {x | 0 < f x}) :
+  |∫ (x : Ω), f x ∂μ| < ∫ (x : Ω), |f x| ∂μ
+EdgeShift.array_loss.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω] (μ : ι → MeasureTheory.Measure Ω)
+  (f : ι → Ω → ℝ) (hf : ∀ (i : ι), MeasureTheory.Integrable (f i) (μ i))
+  (hz : HasSum (fun i => ∫ (x : Ω), f i x ∂μ i) 0) (hp : ∃ i, 0 < ∫ (x : Ω), f i x ∂μ i)
+  (hr : ∀ (i : ι), ∫ (x : Ω), f i x ∂μ i < 0 → 0 < (μ i) {x | 0 < f i x}) {a b : ℝ}
+  (ha : HasSum (fun i => |∫ (x : Ω), f i x ∂μ i|) a) (hb : HasSum (fun i => ∫ (x : Ω), |f i x| ∂μ i) b) : a / 2 < b / 2
+EdgeShift.overlap_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {x y t e : Ω → ℝ}
+  (hx : MeasureTheory.Integrable x μ) (hy : MeasureTheory.Integrable y μ) (ht : MeasureTheory.Integrable t μ)
+  (he : MeasureTheory.Integrable e μ) (h₁ : ∀ (w : Ω), t w - e w ≤ x w) (h₂ : ∀ (w : Ω), t w - e w ≤ y w) :
+  ∫ (w : Ω), |x w - y w| ∂μ ≤ ∫ (w : Ω), x w ∂μ + ∫ (w : Ω), y w ∂μ - 2 * (∫ (w : Ω), t w ∂μ - ∫ (w : Ω), e w ∂μ)
+EdgeShift.recover_mass.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : ℕ → MeasureTheory.Measure Ω} {x y : ℕ → Ω → ℝ}
+  {m : ℝ} (hx : ∀ (n : ℕ), MeasureTheory.Integrable (x n) (μ n)) (hy : ∀ (n : ℕ), MeasureTheory.Integrable (y n) (μ n))
+  (mx : Filter.Tendsto (fun n => ∫ (w : Ω), x n w ∂μ n) Filter.atTop (nhds m))
+  (my : Filter.Tendsto (fun n => ∫ (w : Ω), y n w ∂μ n) Filter.atTop (nhds m))
+  (cut :
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∃ t e,
+            MeasureTheory.Integrable t (μ n) ∧
+              MeasureTheory.Integrable e (μ n) ∧
+                (∀ (w : Ω), t w - e w ≤ x n w) ∧
+                  (∀ (w : Ω), t w - e w ≤ y n w) ∧ m - δ < ∫ (w : Ω), t w ∂μ n - ∫ (w : Ω), e w ∂μ n) :
+  Filter.Tendsto (fun n => ∫ (w : Ω), |x n w - y n w| ∂μ n) Filter.atTop (nhds 0)

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! Signed pair corrections in Section 7 of the probability draft. -/
+/-! Signed pair corrections in Sections 4 and 8 of the probability draft. -/
 noncomputable section
 namespace EdgeVisibility
 open Finset
