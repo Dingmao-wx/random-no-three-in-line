@@ -31,3 +31,19 @@ The [boundary manuscript](boundary-pairs.md) compares the labelled law with **in
 ## Reproduction
 
 Run `python -B manuscripts/safe-moves/check_moves.py` with Python 3.10 or later and assertions enabled. The program tests every simple host on four vertices using any subset of the possible edges of sizes two through four, plus three specified nine-vertex hosts. It verifies the edge balance by exact report, both endpoint values of the linear inequalities for (3.1), and the weighted drift bound by maximizing over all weights. For both walk directions it enumerates paths of length at most three, stopping when one safe fraction vanishes. It compares exact forward and reverse probabilities and checks the cumulative variation bound at every prefix. It does not test the asymptotic estimates. Build moves.tex in its own directory with three passes of `pdflatex -no-shell-escape -halt-on-error moves.tex`.
+
+## Lean scope
+
+[Proofs](../lean/SafeMoves.lean) · [Statements and hypotheses](safe-moves-statements.txt) · [Axiom report](safe-moves-axioms.txt)
+
+* `slice_step` proves local uniform incidence on adjacent levels. `reverse_chain` and `unrestricted_balance` express the corresponding path product identity. `next_fraction` and `prefix_bound` compare the mass of each retained prefix with its reverse. No lower bound on the final reverse fraction is required.
+* `variation_budget`, `discard_cost`, `terminal_budget` and `path_comparison` prove the finite weighted comparison from the expected variation, unrestricted identity, starting direction and terminal mass bounds. The variation threshold is positive. One may increase the bound on the mean change if needed. `band_transfer` and `overlap` give the finite mixture inequality and the resulting gap from one.
+* The module does not construct the stopped-walk space from a report or verify the reversal injection and the conditional estimates on that space. The hypergraph estimates, concentration, limit theory and grid geometry are mathematical arguments in the paper. The reverse power estimate is not formalized.
+
+The 14 theorems were checked with Lean 4.19.0 using the prebuilt pinned Mathlib and `--trust=0`. With the dependencies installed, run in lean
+
+~~~sh
+lake build SafeMoves
+lake env lean --trust=0 CheckSafeMoves.lean
+lake env lean --trust=0 PrintSafeMoves.lean
+~~~

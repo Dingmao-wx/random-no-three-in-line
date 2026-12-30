@@ -1,0 +1,37 @@
+SafeMoves.variation_nonneg (f g : ℕ → ℝ) (n : ℕ) : 0 ≤ SafeMoves.variation f g n
+SafeMoves.displacement (f : ℕ → ℝ) (i n : ℕ) (hi : i ≤ n) : |f i - f 0| ≤ ∑ j ∈ Finset.range n, |f (j + 1) - f j|
+SafeMoves.next_fraction (f g : ℕ → ℝ) (i n : ℕ) (hi : i < n) : g (i + 1) - f i ≤ g 0 - f 0 + SafeMoves.variation f g n
+SafeMoves.step_bound (f g δ t : ℝ) (hd : 0 < δ) (hf : δ ≤ f) (ht : 0 ≤ t) (h : g - f ≤ t) : g ≤ f * Real.exp (t / δ)
+SafeMoves.prefix_bound (f g : ℕ → ℝ) (n h : ℕ) (δ u v p q : ℝ) (hn : n ≤ h) (hd : 0 < δ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+  (hq : 0 ≤ q) (hf : ∀ i < n, δ ≤ f i) (hg : ∀ i < n, 0 ≤ g (i + 1)) (hb : g 0 - f 0 ≤ u)
+  (hc : SafeMoves.variation f g n ≤ v) (hm : p * ∏ i ∈ Finset.range n, f i = q * ∏ i ∈ Finset.range n, g (i + 1)) :
+  p ≤ q * Real.exp (↑h * ((u + v) / δ))
+SafeMoves.discard_cost.{u_1} {α : Type u_1} (I : Finset α) (p q V : α → ℝ) (v K : ℝ) (hv : 0 < v) (hK : 0 ≤ K)
+  (hp : ∀ i ∈ I, 0 ≤ p i) (hq : ∀ i ∈ I, 0 ≤ q i) (hn : ∀ i ∈ I, 0 ≤ V i)
+  (hcost : 4 * ∑ i ∈ I, p i * V i ≤ v * ∑ i ∈ I, p i) (h : ∀ i ∈ I, V i ≤ v → p i ≤ q i * K) :
+  3 * ∑ i ∈ I, p i ≤ 4 * ((∑ i ∈ I, q i) * K)
+SafeMoves.terminal_budget.{u_1} {α : Type u_1} (I : Finset α) (q : α → ℝ) (bad : ℕ → α → ℝ) (good : α → ℝ) (h : ℕ)
+  (ε Q : ℝ) (hpart : ∀ i ∈ I, q i ≤ good i + ∑ j ∈ Finset.range (h + 1), bad j i) (hgood : ∑ i ∈ I, good i ≤ Q)
+  (hbad : ∀ j ≤ h, ∑ i ∈ I, bad j i ≤ ε) : ∑ i ∈ I, q i ≤ Q + (↑h + 1) * ε
+SafeMoves.path_comparison.{u_1} {α : Type u_1} (I : Finset α) (p q : α → ℝ) (f g : α → ℕ → ℝ) (n : α → ℕ) (h : ℕ)
+  (δ u v T : ℝ) (hd : 0 < δ) (hu : 0 ≤ u) (hv : 0 < v) (hp : ∀ j ∈ I, 0 ≤ p j) (hq : ∀ j ∈ I, 0 ≤ q j)
+  (hn : ∀ j ∈ I, n j ≤ h) (hf : ∀ j ∈ I, ∀ i < n j, δ ≤ f j i) (hg : ∀ j ∈ I, ∀ i < n j, 0 ≤ g j (i + 1))
+  (hb : ∀ j ∈ I, g j 0 - f j 0 ≤ u)
+  (hm : ∀ j ∈ I, p j * ∏ i ∈ Finset.range (n j), f j i = q j * ∏ i ∈ Finset.range (n j), g j (i + 1))
+  (hcost : 4 * ∑ j ∈ I, p j * SafeMoves.variation (f j) (g j) (n j) ≤ v * ∑ j ∈ I, p j) (hterm : ∑ j ∈ I, q j ≤ T) :
+  ∑ j ∈ I, p j ≤ 2 * Real.exp (↑h * ((u + v) / δ)) * T
+SafeMoves.reverse_chain (s a b : ℕ → ℝ) (n : ℕ) (hs : ∀ i < n, s i * a i = s (i + 1) * b i) :
+  s 0 * ∏ i ∈ Finset.range n, a i = s n * ∏ i ∈ Finset.range n, b i
+SafeMoves.slice_step (N j : ℕ) (_hj : j < N) :
+  1 / ↑(N.choose j) * (1 / ↑(N - j)) = 1 / ↑(N.choose (j + 1)) * (1 / ↑(j + 1))
+SafeMoves.unrestricted_balance (n : ℕ) (u v : ℝ) (a b f g : ℕ → ℝ)
+  (h : u * ∏ i ∈ Finset.range n, a i * f i = v * ∏ i ∈ Finset.range n, b i * g (i + 1)) :
+  (u * ∏ i ∈ Finset.range n, a i) * ∏ i ∈ Finset.range n, f i =
+    (v * ∏ i ∈ Finset.range n, b i) * ∏ i ∈ Finset.range n, g (i + 1)
+SafeMoves.variation_budget.{u_1} {α : Type u_1} (I : Finset α) (p V : α → ℝ) (cost : α → ℕ → ℝ) (h : ℕ) (L : ℝ)
+  (ht : ∀ j ∈ I, V j = ∑ i ∈ Finset.range h, cost j i) (hs : ∀ i < h, ∑ j ∈ I, p j * cost j i ≤ L * ∑ j ∈ I, p j) :
+  4 * ∑ j ∈ I, p j * V j ≤ 4 * ↑h * L * ∑ j ∈ I, p j
+SafeMoves.band_transfer.{u_1} {α : Type u_1} (I : Finset α) (w Q : α → ℝ) (b K ε P M A : ℝ) (hw : ∀ i ∈ I, 0 ≤ w i)
+  (hb : b ≤ ∑ i ∈ I, w i) (h1 : ∑ i ∈ I, w i ≤ 1) (hK : 0 ≤ K) (hε : 0 ≤ ε) (hP : ∑ i ∈ I, w i * Q i ≤ P) (hM : 0 ≤ M)
+  (hs : M ≤ 2 * A) (h : ∀ i ∈ I, A ≤ K * (Q i + ε)) : b * M ≤ 2 * K * (P + ε)
+SafeMoves.overlap (a b C e : ℝ) (ha : a ≤ 1) (hC : 1 ≤ C) (h : a ≤ C * b + e) : 1 - e ≤ C * (1 - (a - b))

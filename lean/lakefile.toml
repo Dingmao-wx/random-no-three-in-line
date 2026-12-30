@@ -927,3 +927,6 @@ name = "SliceCurvature"
 
 [[lean_lib]]
 name = "JointOutputs"
+
+[[lean_lib]]
+name = "SafeMoves"
