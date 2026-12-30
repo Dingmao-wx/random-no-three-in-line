@@ -45,3 +45,41 @@ JointOutputs.moment_atom (t b : ℝ) (ht : 0 ≤ t) (hb : 0 ≤ b) : t ^ 2 + t �
 JointOutputs.coding_energy.{u_1} {α : Type u_1} (I : Finset α) (p t : α → ℝ) (b bad : ℝ) (hp : ∀ i ∈ I, 0 ≤ p i)
   (ht : ∀ i ∈ I, 0 ≤ t i) (hb : 0 ≤ b) (hm : ∑ i ∈ I, p i = Real.exp (-b)) (he : ∑ i ∈ I, p i * Real.exp (t i) ≤ 1)
   (hr : bad ≤ ∑ i ∈ I, p i * t i) : ∑ i ∈ I, p i * t i ^ 2 + bad ≤ 3 * Real.exp (-b) * (1 + b) ^ 2
+JointOutputs.factor_loss.{u_1} {α : Type u_1} (I : Finset α) (z : α → ℝ) (hz : ∀ i ∈ I, |z i| ≤ 1) :
+  1 - ∑ i ∈ I, z i ^ 2 ≤ ∏ i ∈ I, (1 - z i ^ 2)
+JointOutputs.midpoint_product (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x * y ≤ 1) : 2 * (x * y) ≤ x + y
+JointOutputs.path_comparison.{u_1} {α : Type u_1} (I : Finset α) (z : α → ℝ) (hz : ∀ i ∈ I, |z i| ≤ 1) :
+  2 - ∏ i ∈ I, (1 + z i) - ∏ i ∈ I, (1 - z i) ≤ 2 * ∑ i ∈ I, z i ^ 2
+JointOutputs.accepted_paths.{u_1, u_2} {α : Type u_1} {β : Type u_2} (I : Finset α) (J : Finset β) (w : β → ℝ)
+  (z : β → α → ℝ) (δ : ℝ) (hδ : δ ≤ 1) (hw : ∀ j ∈ J, 0 ≤ w j) (hm : ∑ j ∈ J, w j ≤ 1)
+  (hz : ∀ j ∈ J, ∀ i ∈ I, |z j i| ≤ δ) :
+  ∑ j ∈ J, w j - (∑ j ∈ J, w j * ∏ i ∈ I, (1 + z j i) + ∑ j ∈ J, w j * ∏ i ∈ I, (1 - z j i)) / 2 ≤ ↑I.card * δ ^ 2
+JointOutputs.residual_shift (r s x : ℝ) (hr : 0 < r) (hs : |s| ≤ r / 8) (hx : r / 8 ≤ x) :
+  |s / x| ≤ 8 * |s| / r ∧ 8 * |s| / r ≤ 1
+JointOutputs.curvature_sum.{u_1} {α : Type u_1} (I : Finset α) (h l s : α → ℝ) (C : ℝ) (hC : 0 ≤ C)
+  (hp : ∀ i ∈ I, 0 ≤ h i) (hm : ∑ i ∈ I, h i = 1) (hl : ∀ i ∈ I, l i ≤ C) (hz : ∑ i ∈ I, h i * (s i ^ 2 - l i) = 0) :
+  ∑ i ∈ I, |h i * (s i ^ 2 - l i)| ≤ 2 * C
+JointOutputs.decoding_bound.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [DecidableEq β] [DecidableEq γ]
+  (I : Finset α) (J : Finset β) (K : Finset γ) (encode : α → β × γ) (decode : β × γ → α) (p : α → ℝ) (q : β → ℝ) (c : ℝ)
+  (hc : 0 ≤ c) (hq : ∀ j ∈ J, 0 ≤ q j) (hin : ∀ i ∈ I, encode i ∈ J ×ˢ K) (hinv : ∀ i ∈ I, decode (encode i) = i)
+  (hcost : ∀ i ∈ I, p i ≤ c * q (encode i).1) : ∑ i ∈ I, p i ≤ ↑K.card * (c * ∑ j ∈ J, q j)
+JointOutputs.fixed_wiring.{u_1} {α : Type u_1} (I : Finset α) (w p q : α → ℝ) (a : ℝ) (hw : ∀ i ∈ I, 0 ≤ w i)
+  (hm : ∑ i ∈ I, w i = 1) (h : a ≤ ∑ i ∈ I, w i * p i - ∑ i ∈ I, w i * q i) : ∃ i ∈ I, a ≤ p i - q i
+JointOutputs.centered_expansion.{u_1} {α : Type u_1} (I : Finset α) (w x F e : α → ℝ) (a b c V : ℝ)
+  (hw : ∀ i ∈ I, 0 ≤ w i) (hm : ∑ i ∈ I, w i = 1) (hx : ∑ i ∈ I, w i * x i = 0) (hv : ∑ i ∈ I, w i * x i ^ 2 = V)
+  (he : ∀ i ∈ I, |F i - (a + x i * b + x i ^ 2 * (c / 2))| ≤ e i) :
+  |∑ i ∈ I, w i * F i - a - V * (c / 2)| ≤ ∑ i ∈ I, w i * e i
+JointOutputs.good_deficit (R s u y : ℝ) (hR : 0 < R) (hs : 256 * s ^ 2 ≤ R ^ 2) (hp : JointOutputs.HasPaths R s u y) :
+  R ^ 2 * y ≤ 256 * (u * s ^ 2)
+JointOutputs.all_deficits (R a b s u y : ℝ) (hR : 0 < R) (hu : 0 ≤ u) (hy : y ≤ 1)
+  (hp : 4 * a ^ 2 ≤ R ^ 2 → 256 * b ^ 2 ≤ R ^ 2 → 256 * s ^ 2 ≤ R ^ 2 → 16 * u ≤ R → JointOutputs.HasPaths R s u y) :
+  R ^ 2 * y ≤ 4 * a ^ 2 + 256 * b ^ 2 + 256 * s ^ 2 + 16 * R * u + 256 * (u * s ^ 2)
+JointOutputs.restriction_average.{u_1} {α : Type u_1} (I : Finset α) (w a b s u y : α → ℝ) (N R : ℝ) (hR : 0 < R)
+  (hN : R ≤ N) (hw : ∀ i ∈ I, 0 ≤ w i) (hu : ∀ i ∈ I, 0 ≤ u i) (hy : ∀ i ∈ I, y i ≤ 1) (ha : ∑ i ∈ I, w i * a i ^ 2 ≤ N)
+  (hb : ∑ i ∈ I, w i * b i ^ 2 ≤ N / 4) (hs : ∑ i ∈ I, w i * s i ^ 2 ≤ N / 4)
+  (hus : ∑ i ∈ I, w i * (u i * s i ^ 2) ≤ N / 4 * ∑ i ∈ I, w i * u i)
+  (hp :
+    ∀ i ∈ I,
+      4 * a i ^ 2 ≤ R ^ 2 →
+        256 * b i ^ 2 ≤ R ^ 2 → 256 * s i ^ 2 ≤ R ^ 2 → 16 * u i ≤ R → JointOutputs.HasPaths R (s i) (u i) (y i)) :
+  ∑ i ∈ I, w i * y i ≤ (132 * N + 80 * N * ∑ i ∈ I, w i * u i) / R ^ 2

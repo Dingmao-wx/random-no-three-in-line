@@ -43,7 +43,8 @@ Run `python -B manuscripts/report-laws/check_gates.py` for the new checks. They 
 * `from_reports` restricts a coupling to unchanged entries given its safe row and column masses. `move_comparison` transports the weight along those entries. `product_curvature` derives the analogue of (2.3) for two finite couplings satisfying these identities. `square_witness` supplies an integer mixed difference when an edge status changes.
 * `spectral_sum` gives the factor four after the derivative expansion. `parseval` proves the finite weighted identity under orthonormality, and `local_formula` uses it under the diagonal generator identity. The construction of the full biased basis and its derivative action remain paper arguments.
 * `forced_moment` gives the exponential moment under an average log gain and a probability budget per order. `coding_energy` derives the second moment estimate from that bound, a mass identity and the contribution from failing inputs. Its pointwise proof avoids tail integration. Constructing the forcing order and establishing reversibility for the resampling process remain paper steps.
-* These 15 results were checked using Lean 4.19.0, prebuilt pinned Mathlib and `--trust=0`. The complete slice comparison including its ends, the analytic extraction lemma and the circuit bounds have not been formalized. The related [earlier module](https://github.com/Dingmao-wx/random-no-three-in-line/blob/2a1c9cc823d2f02c091da6cac0aac59611f6b2e8/lean/SliceCurvature.lean) contains the finite mixture identity used in both papers.
+* `curvature_sum` bounds the sum of absolute second derivatives given the score identity and zero signed sum. `decoding_bound` turns a left inverse on the bad set and a probability ratio into the finite counting inequality of Lemma 5.2. The decoder and advice count are still paper arguments. `fixed_wiring` extracts a fixed choice given a signed advantage for a single event. `centered_expansion` averages a scalar Taylor remainder given its pointwise bound and the first two centered moments. The wiring distribution, analytic bounds and limiting arguments are not formalized.
+* These 27 results were checked using Lean 4.19.0, prebuilt pinned Mathlib and `--trust=0`. The complete slice comparison including its ends, the analytic extraction lemma and the circuit bounds have not been formalized. The related [earlier module](https://github.com/Dingmao-wx/random-no-three-in-line/blob/2a1c9cc823d2f02c091da6cac0aac59611f6b2e8/lean/SliceCurvature.lean) contains the finite mixture identity used in both papers.
 
 With the dependencies installed run in the lean directory
 
@@ -52,3 +53,28 @@ lake build JointOutputs
 lake env lean --trust=0 CheckJointOutputs.lean
 lake env lean --trust=0 PrintJointOutputs.lean
 ~~~
+
+## Finite product proof of the depth estimate
+
+An alternative to differentiating the transcript law in Theorem 5.1 is implemented from `factor_loss` to `restriction_average`. Write $R=N\rho$, $a=r-R$, $b=B-(N-r)/2$ with $B$ the number of fixed ones, $s=|K-N/2|$ and $u$ the restricted depth. Use the slightly stronger good conditions $|a|\le R/2$, $|b|,s,u\le R/16$. For $x=N/2-B$ and a padded accepting path, every falling factor $x-h$ or $r-x-h$ in the numerator is at least $R/8$ since $h\le u$. For the two shifted counts the probability ratios to the central probability are
+
+$$
+X=\prod_i(1+z_i),\qquad Y=\prod_i(1-z_i),
+\qquad |z_i|\le 16s/R\le1.
+$$
+
+Here $z_i$ is the shift divided by the central factor, with the sign determined by the answer. Thus $1-\sum_i z_i^2\le XY\le1$ and $(X+Y)/2\ge\sqrt{XY}\ge XY$. Multiplication by the central path probabilities and summation show that the central event probability exceeds the symmetric average by at most $256us^2/R^2$. Apply the same argument to the complementary event for the other sign.
+
+On each bad restriction use the bound one. For the signed deficit $y$, the resulting pointwise estimate is
+
+$$
+R^2y\le 4a^2+256b^2+256s^2+16Ru+256us^2.
+$$
+
+The variance bounds are $\mathbb E a^2\le N$, $\mathbb E b^2,\mathbb E s^2\le N/4$. Independence gives $\mathbb E(us^2)=(N/4)\mathbb E u$. Consequently
+
+$$
+\mathrm{TV}(Q_{N/2},P)\le\frac{132+80\,\mathbb E u}{N\rho^2}.
+$$
+
+The Lean theorem `restriction_average` proves the weighted one-sided estimate with these moment bounds and the finite path representation `HasPaths` on the good set as hypotheses. To apply it, first condition on $r,B,s$ as in the paper. For infeasible triples take the original signed slice difference as $y$. Otherwise use the conditional event difference given the restriction. The exchangeability argument, construction of the path representation, moment identities for the random restriction and passage to total variation are supplied mathematically, not by Lean.

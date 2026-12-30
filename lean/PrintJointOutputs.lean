@@ -15,3 +15,15 @@ import JointOutputs
 #check JointOutputs.quadratic_exp
 #check JointOutputs.moment_atom
 #check JointOutputs.coding_energy
+#check JointOutputs.factor_loss
+#check JointOutputs.midpoint_product
+#check JointOutputs.path_comparison
+#check JointOutputs.accepted_paths
+#check JointOutputs.residual_shift
+#check JointOutputs.curvature_sum
+#check JointOutputs.decoding_bound
+#check JointOutputs.fixed_wiring
+#check JointOutputs.centered_expansion
+#check JointOutputs.good_deficit
+#check JointOutputs.all_deficits
+#check JointOutputs.restriction_average

@@ -15,3 +15,15 @@ import JointOutputs
 #print axioms JointOutputs.quadratic_exp
 #print axioms JointOutputs.moment_atom
 #print axioms JointOutputs.coding_energy
+#print axioms JointOutputs.factor_loss
+#print axioms JointOutputs.midpoint_product
+#print axioms JointOutputs.path_comparison
+#print axioms JointOutputs.accepted_paths
+#print axioms JointOutputs.residual_shift
+#print axioms JointOutputs.curvature_sum
+#print axioms JointOutputs.decoding_bound
+#print axioms JointOutputs.fixed_wiring
+#print axioms JointOutputs.centered_expansion
+#print axioms JointOutputs.good_deficit
+#print axioms JointOutputs.all_deficits
+#print axioms JointOutputs.restriction_average

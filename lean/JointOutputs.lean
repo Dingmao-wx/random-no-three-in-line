@@ -1,8 +1,9 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -283,5 +284,240 @@ theorem coding_energy (I : Finset α) (p t : α → ℝ) (b bad : ℝ)
   have h₁ := mul_le_mul_of_nonneg_right he (exp_pos (-b)).le
   have h₂ := mul_le_mul_of_nonneg_left h₁ (by linarith : 0 ≤ 2*b+2)
   linarith [show 0 ≤ (2*b^2+3*b+1)*exp (-b) by positivity]
+
+/-! A derivative-free finite bound for the symmetric transcript deficit in Section 5.
+The two residual counts perturb each path factor by opposite relative changes. -/
+
+theorem factor_loss (I : Finset α) (z : α → ℝ) (hz : ∀ i ∈ I, |z i| ≤ 1) :
+    1 - ∑ i ∈ I, (z i)^2 ≤ ∏ i ∈ I, (1 - (z i)^2) := by
+  classical
+  induction I using Finset.induction_on with
+  | empty => simp
+  | @insert i I hi ih =>
+    have hI : ∀ j ∈ I, |z j| ≤ 1 := fun j hj => hz j (mem_insert_of_mem hj)
+    have h : 0 ≤ 1 - (z i)^2 := by
+      have ht := abs_le.mp (hz i (mem_insert_self i I))
+      nlinarith [ht.1, ht.2]
+    rw [sum_insert hi, prod_insert hi]
+    have hsum : 0 ≤ ∑ j ∈ I, (z j)^2 := sum_nonneg (fun _ _ => sq_nonneg _)
+    linarith [mul_le_mul_of_nonneg_left (ih hI) h, mul_nonneg (sq_nonneg (z i)) hsum]
+
+theorem midpoint_product (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hp : x*y ≤ 1) :
+    2*(x*y) ≤ x+y := by
+  have h : (2*(x*y))^2 ≤ (x+y)^2 := by
+    nlinarith [mul_le_mul_of_nonneg_left hp (mul_nonneg hx hy), sq_nonneg (x-y)]
+  nlinarith
+
+theorem path_comparison (I : Finset α) (z : α → ℝ) (hz : ∀ i ∈ I, |z i| ≤ 1) :
+    2 - (∏ i ∈ I, (1+z i)) - (∏ i ∈ I, (1-z i)) ≤
+      2 * ∑ i ∈ I, (z i)^2 := by
+  have hx : 0 ≤ ∏ i ∈ I, (1+z i) :=
+    prod_nonneg (fun i hi => by linarith [(abs_le.mp (hz i hi)).1])
+  have hy : 0 ≤ ∏ i ∈ I, (1-z i) :=
+    prod_nonneg (fun i hi => sub_nonneg.mpr (abs_le.mp (hz i hi)).2)
+  have he : (∏ i ∈ I, (1+z i)) * (∏ i ∈ I, (1-z i)) =
+      ∏ i ∈ I, (1-(z i)^2) := by
+    rw [← prod_mul_distrib]
+    apply prod_congr rfl
+    intros
+    ring
+  have hp : (∏ i ∈ I, (1+z i)) * (∏ i ∈ I, (1-z i)) ≤ 1 := by
+    rw [he]
+    apply prod_le_one
+    · intro i hi
+      obtain ⟨h,k⟩ := abs_le.mp (hz i hi)
+      nlinarith
+    · intro i _
+      linarith [sq_nonneg (z i)]
+  linarith [factor_loss I z hz, midpoint_product _ _ hx hy hp]
+
+/-- The set J contains the accepting paths. The sum of their central
+probabilities is at most one. No closeness assumption on the product
+of the perturbations is needed. -/
+theorem accepted_paths (I : Finset α) (J : Finset β) (w : β → ℝ) (z : β → α → ℝ)
+    (δ : ℝ) (hδ : δ ≤ 1)
+    (hw : ∀ j ∈ J, 0 ≤ w j) (hm : ∑ j ∈ J, w j ≤ 1)
+    (hz : ∀ j ∈ J, ∀ i ∈ I, |z j i| ≤ δ) :
+    (∑ j ∈ J, w j) -
+      ((∑ j ∈ J, w j * ∏ i ∈ I, (1+z j i)) +
+        ∑ j ∈ J, w j * ∏ i ∈ I, (1-z j i))/2 ≤ I.card * δ^2 := by
+  have h : ∀ j ∈ J, w j * 2 -
+      (w j * ∏ i ∈ I, (1+z j i)) - w j * ∏ i ∈ I, (1-z j i) ≤
+       w j * (2 * (I.card * δ^2)) := by
+    intro j hj
+    have ht : ∑ i ∈ I, (z j i)^2 ≤ I.card * δ^2 := by
+      calc
+        _ ≤ ∑ _i ∈ I, δ^2 := by
+          apply sum_le_sum
+          intro i hi
+          simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (hz j hj i hi) 2
+        _ = _ := by simp [nsmul_eq_mul]
+    have hq := path_comparison I (z j) (fun i hi => (hz j hj i hi).trans hδ)
+    rw [← mul_sub, ← mul_sub]
+    exact mul_le_mul_of_nonneg_left (by linarith) (hw j hj)
+  have hs := sum_le_sum h
+  rw [sum_sub_distrib, sum_sub_distrib, ← sum_mul, ← sum_mul] at hs
+  linarith [mul_le_mul_of_nonneg_right hm (by positivity : 0 ≤ 2*((I.card:ℝ)*δ^2))]
+
+theorem residual_shift (r s x : ℝ) (hr : 0 < r) (hs : |s| ≤ r/8) (hx : r/8 ≤ x) :
+    |s/x| ≤ 8*|s|/r ∧ 8*|s|/r ≤ 1 := by
+  have hx0 : 0 < x := by linarith
+  rw [abs_div, abs_of_pos hx0, div_le_div_iff₀ hx0 hr, div_le_iff₀ hr]
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left hx (abs_nonneg s)]
+  · linarith
+
+/-- Absolute second derivative sum used in the alternative score proof.
+h is the mass, l is the curvature of the negative log mass, s is the score. -/
+theorem curvature_sum (I : Finset α) (h l s : α → ℝ) (C : ℝ) (hC : 0 ≤ C)
+    (hp : ∀ i ∈ I, 0 ≤ h i) (hm : ∑ i ∈ I, h i = 1)
+    (hl : ∀ i ∈ I, l i ≤ C)
+    (hz : ∑ i ∈ I, h i * (s i ^ 2 - l i) = 0) :
+    ∑ i ∈ I, |h i * (s i ^ 2 - l i)| ≤ 2*C := by
+  have hq : ∀ i ∈ I, |h i * (s i ^ 2 - l i)| ≤
+      h i * (s i ^ 2 - l i) + h i * (2*C) := by
+    intro i hi
+    have hc : 0 ≤ h i * (2*C) := mul_nonneg (hp i hi) (by linarith)
+    rw [abs_le]
+    constructor
+    · linarith [mul_le_mul_of_nonneg_left (hl i hi) (hp i hi),
+        mul_nonneg (hp i hi) (sq_nonneg (s i))]
+    · linarith
+  have ht := sum_le_sum hq
+  rwa [sum_add_distrib, hz, ← sum_mul, hm, one_mul, zero_add] at ht
+
+/-- Charge each bad restriction to its encoded restriction and advice.
+Only a left inverse on the tested set is needed. -/
+theorem decoding_bound [DecidableEq β] [DecidableEq γ]
+    (I : Finset α) (J : Finset β) (K : Finset γ)
+    (encode : α → β × γ) (decode : β × γ → α)
+    (p : α → ℝ) (q : β → ℝ) (c : ℝ)
+    (hc : 0 ≤ c) (hq : ∀ j ∈ J, 0 ≤ q j)
+    (hin : ∀ i ∈ I, encode i ∈ J ×ˢ K)
+    (hinv : ∀ i ∈ I, decode (encode i) = i)
+    (hcost : ∀ i ∈ I, p i ≤ c * q (encode i).1) :
+    ∑ i ∈ I, p i ≤ K.card * (c * ∑ j ∈ J, q j) := by
+  have hi : Set.InjOn encode I := by
+    intro i hi j hj he
+    simpa only [hinv i hi, hinv j hj] using congrArg decode he
+  have hsub : I.image encode ⊆ J ×ˢ K := by
+    intro z hz
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hz
+    exact hin i hi
+  calc
+    _ ≤ ∑ i ∈ I, c * q (encode i).1 := sum_le_sum hcost
+    _ = ∑ z ∈ I.image encode, c * q z.1 := by rw [sum_image hi]
+    _ ≤ ∑ z ∈ J ×ˢ K, c * q z.1 := by
+      apply sum_le_sum_of_subset_of_nonneg hsub
+      exact fun z hz _ => mul_nonneg hc (hq z.1 (mem_product.mp hz).1)
+    _ = _ := by
+      rw [sum_product]
+      simp only [sum_const, nsmul_eq_mul, ← mul_sum]
+
+/-- Extract a deterministic wiring after fixing the event of the averaged laws. -/
+theorem fixed_wiring (I : Finset α) (w p q : α → ℝ) (a : ℝ)
+    (hw : ∀ i ∈ I, 0 ≤ w i) (hm : ∑ i ∈ I, w i = 1)
+    (h : a ≤ (∑ i ∈ I, w i * p i) - ∑ i ∈ I, w i * q i) :
+    ∃ i ∈ I, a ≤ p i - q i := by
+  by_contra! hne
+  have hp : ∃ i ∈ I, 0 < w i := by
+    by_contra! hn
+    have ht := sum_nonpos hn
+    linarith
+  obtain ⟨j, hj, hjp⟩ := hp
+  have ht : ∑ i ∈ I, w i * (p i - q i) < ∑ i ∈ I, w i * a := by
+    exact sum_lt_sum (fun i hi => mul_le_mul_of_nonneg_left (hne i hi).le (hw i hi))
+        ⟨j, hj, mul_lt_mul_of_pos_left (hne j hj) hjp⟩
+  simp only [mul_sub, sum_sub_distrib, ← sum_mul, hm, one_mul] at ht
+  linarith
+
+/-- Averaging a second-order expansion cancels its linear part.
+At bias one half the variance input is 1/(4*N). -/
+theorem centered_expansion (I : Finset α) (w x F e : α → ℝ)
+    (a b c V : ℝ) (hw : ∀ i ∈ I, 0 ≤ w i)
+    (hm : ∑ i ∈ I, w i = 1) (hx : ∑ i ∈ I, w i * x i = 0)
+    (hv : ∑ i ∈ I, w i * (x i)^2 = V)
+    (he : ∀ i ∈ I, |F i - (a + x i * b + (x i)^2 * (c/2))| ≤ e i) :
+    |(∑ i ∈ I, w i * F i) - a - V*(c/2)| ≤ ∑ i ∈ I, w i * e i := by
+  have ht : |∑ i ∈ I, w i * (F i - (a + x i * b + (x i)^2 * (c/2)))| ≤
+      ∑ i ∈ I, w i * e i := by
+    apply (abs_sum_le_sum_abs _ _).trans
+    apply sum_le_sum
+    intro i hi
+    rw [abs_mul, abs_of_nonneg (hw i hi)]
+    exact mul_le_mul_of_nonneg_left (he i hi) (hw i hi)
+  simp only [mul_sub, mul_add, ← mul_assoc (w _) (x _), ← mul_assoc (w _) ((_ : ℝ)^2),
+    sum_sub_distrib, sum_add_distrib, ← sum_mul, hm, hx, hv, one_mul, zero_mul, add_zero] at ht
+  rwa [sub_add_eq_sub_sub] at ht
+
+
+/-- Finite path model on one good restriction. The perturbations
+are ratios of the shifts to the corresponding falling factors. -/
+def HasPaths (R s u y : ℝ) : Prop :=
+  ∃ (m n : ℕ) (w : Fin n → ℝ) (z : Fin n → Fin m → ℝ),
+    ↑m ≤ u ∧ (∀ j, 0 ≤ w j) ∧ (∑ j, w j) ≤ 1 ∧
+    (∀ j i, |z j i| ≤ 16*|s|/R) ∧
+    y = (∑ j, w j) - ((∑ j, w j * ∏ i, (1+z j i)) +
+                         ∑ j, w j * ∏ i, (1-z j i))/2
+
+theorem good_deficit (R s u y : ℝ) (hR : 0 < R)
+    (hs : 256*s^2 ≤ R^2) (hp : HasPaths R s u y) :
+    R^2 * y ≤ 256 * (u*s^2) := by
+  obtain ⟨m, n, w, z, hm, hw, hsum, hz, rfl⟩ := hp
+  have hd : 16*|s|/R ≤ 1 := by
+    rw [div_le_iff₀ hR]
+    nlinarith [sq_abs s]
+  have h := accepted_paths univ univ w z _ hd (fun j _ => hw j) hsum
+    (fun j _ i _ => hz j i)
+  rw [card_univ, Fintype.card_fin] at h
+  refine (mul_le_mul_of_nonneg_left (h.trans
+    (mul_le_mul_of_nonneg_right hm (sq_nonneg _))) (sq_nonneg R)).trans_eq ?_
+  rw [div_pow, mul_left_comm, mul_div_cancel₀ _ (pow_ne_zero 2 hR.ne'),
+    mul_pow, sq_abs]
+  ring
+
+/-- A pointwise bound absorbing all four exceptional events. Here a, b
+are fluctuations of free count and fixed ones. R is the mean free count. -/
+theorem all_deficits (R a b s u y : ℝ) (hR : 0 < R) (hu : 0 ≤ u) (hy : y ≤ 1)
+    (hp : 4*a^2 ≤ R^2 → 256*b^2 ≤ R^2 → 256*s^2 ≤ R^2 →
+      16*u ≤ R → HasPaths R s u y) :
+    R^2 * y ≤ 4*a^2 + 256*b^2 + 256*s^2 + (16*R)*u + 256*(u*s^2) := by
+  have h1 : R^2*y ≤ R^2 := mul_le_of_le_one_right (sq_nonneg _) hy
+  have h2 := mul_nonneg hR.le hu
+  have h3 := mul_nonneg hu (sq_nonneg s)
+  have ha := sq_nonneg a
+  have hb := sq_nonneg b
+  have hs := sq_nonneg s
+  by_cases i : 4*a^2 ≤ R^2
+  · by_cases j : 256*b^2 ≤ R^2
+    · by_cases k : 256*s^2 ≤ R^2
+      · by_cases l : 16*u ≤ R
+        · linarith [good_deficit R s u y hR k (hp i j k l)]
+        · linarith [mul_le_mul_of_nonneg_left (le_of_not_ge l) hR.le]
+      · linarith
+    · linarith
+  · linarith
+
+/-- The moment form of Theorem 5.1 for the signed deficit on one event.
+Apply also to the complement. The last moment bound holds by independence. -/
+theorem restriction_average (I : Finset α) (w a b s u y : α → ℝ)
+    (N R : ℝ) (hR : 0 < R) (hN : R ≤ N)
+    (hw : ∀ i ∈ I, 0 ≤ w i) (hu : ∀ i ∈ I, 0 ≤ u i)
+    (hy : ∀ i ∈ I, y i ≤ 1)
+    (ha : ∑ i ∈ I, w i * (a i)^2 ≤ N)
+    (hb : ∑ i ∈ I, w i * (b i)^2 ≤ N/4)
+    (hs : ∑ i ∈ I, w i * (s i)^2 ≤ N/4)
+    (hus : ∑ i ∈ I, w i * (u i*(s i)^2) ≤ N/4 * ∑ i ∈ I, w i * u i)
+    (hp : ∀ i ∈ I, 4*(a i)^2 ≤ R^2 → 256*(b i)^2 ≤ R^2 →
+      256*(s i)^2 ≤ R^2 → 16*u i ≤ R → HasPaths R (s i) (u i) (y i)) :
+    (∑ i ∈ I, w i * y i) ≤ (132*N + 80*N*(∑ i ∈ I, w i * u i)) / R^2 := by
+  have ht := sum_le_sum (s := I) (fun i hi => mul_le_mul_of_nonneg_left
+    (all_deficits R _ _ _ _ _ hR (hu i hi) (hy i hi) (hp i hi)) (hw i hi))
+  simp only [mul_add, mul_left_comm (w _) (R^2), mul_left_comm (w _) (4:ℝ),
+    mul_left_comm (w _) (256:ℝ), mul_left_comm (w _) (16*R),
+    sum_add_distrib, ← mul_sum] at ht
+  rw [le_div_iff₀ (by positivity : 0 < R^2)]
+  have hv := sum_nonneg (s := I) (fun i hi => mul_nonneg (hw i hi) (hu i hi))
+  linarith [mul_le_mul_of_nonneg_right hN hv]
 
 end JointOutputs
