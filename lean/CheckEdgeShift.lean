@@ -7,3 +7,9 @@ import EdgeShift
 #print axioms EdgeShift.array_loss
 #print axioms EdgeShift.overlap_bound
 #print axioms EdgeShift.recover_mass
+#print axioms EdgeShift.shift_primes
+#print axioms EdgeShift.transverse_product
+#print axioms EdgeShift.rare_test
+#print axioms EdgeShift.rare_transfer
+#print axioms EdgeShift.rare_cardinality
+#print axioms EdgeShift.prime_tail

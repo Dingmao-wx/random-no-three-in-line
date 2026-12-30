@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.PrimeFin
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -132,5 +133,101 @@ theorem recover_mass {μ : ℕ → Measure Ω} {x y : ℕ → Ω → ℝ} {m : �
   change (∫ w, x n w ∂(μ n)) < m + ε / 4 at x'
   change (∫ w, y n w ∂(μ n)) < m + ε / 4 at y'
   linarith
+
+/-- Count the distinct prime witnesses in a shift determinant exactly.
+Subtracting the primes of e from the second set avoids double counting. -/
+theorem shift_primes (d e x y z w : ℤ) (he : e ≠ 0) (hz : x*w-y*z ≠ 0) :
+    (x*(d*y-e*w)-y*(d*x-e*z)).natAbs.primeFactors.card =
+      e.natAbs.primeFactors.card +
+        ((x*w-y*z).natAbs.primeFactors \ e.natAbs.primeFactors).card := by
+  have h : x*(d*y-e*w)-y*(d*x-e*z) = -(e*(x*w-y*z)) := by ring
+  rw [h, Int.natAbs_neg, Int.natAbs_mul, Nat.primeFactors_mul
+    (Int.natAbs_ne_zero.mpr he) (Int.natAbs_ne_zero.mpr hz),
+    ← Finset.union_sdiff_self_eq_union, Finset.card_union_of_disjoint Finset.disjoint_sdiff]
+
+/-- Only one support can use a fixed exceptional direction in (7.8). -/
+theorem transverse_product {x y u v a : ℝ}
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hu : 0 ≤ u)
+    (ha : 0 ≤ a) (h₁ : x ≤ a + u) (h₂ : y ≤ a + v) (he : u*v = 0) :
+    (x*y)^2 ≤ 2 * (a^4 + a^2 * (u^2 + v^2)) := by
+  have hxy := mul_le_mul h₁ h₂ hy (add_nonneg ha hu)
+  have hsq := pow_le_pow_left₀ (mul_nonneg hx hy) hxy 2
+  apply hsq.trans
+  rcases mul_eq_zero.mp he with h | h
+  · subst u
+    nlinarith [sq_nonneg (a^2 - a*v)]
+  · subst v
+    nlinarith [sq_nonneg (a^2 - a*u)]
+
+/-- The cost of testing only the rare shifts. The summands may already
+include the averaging weight. No sign conditions are required. -/
+theorem rare_test {A : Type*} (R T : Finset A) (h : R ⊆ T)
+    (p q m : A → ℝ) (c : ℝ) :
+    (∑ i ∈ R, (p i - q i)) - (1-c) * (∑ i ∈ R, m i)
+        - (∑ i ∈ T, |q i - c*m i|) ≤ ∑ i ∈ T, |p i - m i| := by
+  have hb : (∑ i ∈ R, (p i - q i - (1-c)*m i)) ≤
+      ∑ i ∈ R, (|p i - m i| + |q i - c*m i|) := by
+    apply Finset.sum_le_sum
+    intro i _
+    linarith [le_abs_self (p i - m i), neg_le_abs (q i - c*m i)]
+  have he := hb.trans (Finset.sum_le_sum_of_subset_of_nonneg h
+    (fun i _ _ => add_nonneg (abs_nonneg _) (abs_nonneg _)))
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_add_distrib] at he
+  linarith
+
+/-- Transfer from a lower bound for the omitted mass to an eventual
+lower bound for the full error at the specified rate. -/
+theorem rare_transfer {err omitted baseline tail rate loss : ℕ → ℝ} {c C : ℝ}
+    (hc : 0 < c)
+    (hr : ∀ᶠ n in atTop, 0 < rate n)
+    (hb : Tendsto baseline atTop (𝓝 0)) (hb' : ∀ᶠ n in atTop, 0 ≤ baseline n)
+    (ht : Tendsto (fun n => tail n / rate n) atTop (𝓝 0))
+    (hl : ∀ᶠ n in atTop, loss n ≤ C * rate n)
+    (ho : ∀ᶠ n in atTop, c * rate n ≤ omitted n)
+    (he : ∀ᶠ n in atTop, omitted n - loss n * baseline n - tail n ≤ err n) :
+    ∀ᶠ n in atTop, (c / 2) * rate n ≤ err n := by
+  have h := (hb.const_mul C).add ht
+  rw [mul_zero, zero_add] at h
+  filter_upwards [hr, hb', hl, ho, he, h.eventually (gt_mem_nhds (half_pos hc))]
+    with n hn hbn hln hon hen hsmall
+  change C * baseline n + tail n / rate n < c / 2 at hsmall
+  have hh := (div_lt_iff₀ hn).mp (show tail n / rate n < c / 2 - C * baseline n by linarith)
+  linarith [mul_le_mul_of_nonneg_right hln hbn]
+
+/-- A finite union estimate with no independence between directions.
+For each direction the weight can be the divisor count of the determinant,
+with weight zero at determinant zero. -/
+theorem rare_cardinality {A B : Type*} (R V : Finset A) (S : Finset B)
+    (u : A → B → ℝ) (k M : ℝ) (h : R ⊆ V)
+    (hn : ∀ i ∈ V, ∀ b ∈ S, 0 ≤ u i b)
+    (hr : ∀ i ∈ R, ∃ b ∈ S, k ≤ u i b)
+    (ht : ∀ b ∈ S, ∑ i ∈ V, u i b ≤ M) :
+    R.card * k ≤ S.card * M := by
+  calc
+    _ = ∑ _i ∈ R, k := by simp
+    _ ≤ ∑ i ∈ R, ∑ b ∈ S, u i b := by
+      apply Finset.sum_le_sum
+      intro i hi
+      obtain ⟨b, hb, hb'⟩ := hr i hi
+      exact hb'.trans (Finset.single_le_sum (hn i (h hi)) hb)
+    _ ≤ ∑ i ∈ V, ∑ b ∈ S, u i b := Finset.sum_le_sum_of_subset_of_nonneg h
+          (fun i hi _ => Finset.sum_nonneg (hn i hi))
+    _ = ∑ b ∈ S, ∑ i ∈ V, u i b := Finset.sum_comm
+    _ ≤ ∑ _b ∈ S, M := Finset.sum_le_sum ht
+    _ = _ := by simp
+
+/-- Lower-tail estimate in both prime-counting arguments. The second
+moment can be taken about any deterministic proxy for the mean. -/
+theorem prime_tail {A : Type*} (V T : Finset A) (u : A → ℝ) (m t : ℝ)
+    (h : T ⊆ V) (hm : t ≤ m) (hb : ∀ i ∈ T, u i ≤ t) :
+    T.card * (m-t)^2 ≤ ∑ i ∈ V, (u i-m)^2 := by
+  calc
+    _ = ∑ _i ∈ T, (m-t)^2 := by simp
+    _ ≤ ∑ i ∈ T, (u i-m)^2 := by
+      apply Finset.sum_le_sum
+      intro i hi
+      rw [show (u i - m)^2 = (m - u i)^2 by ring]
+      exact pow_le_pow_left₀ (sub_nonneg.mpr hm) (by linarith [hb i hi]) 2
+    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg h (fun i _ _ => sq_nonneg _)
 
 end EdgeShift

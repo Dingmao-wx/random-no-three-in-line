@@ -34,13 +34,16 @@ lake env lean --trust=0 PrintEdgeVisibility.lean
 
 [Sections 7 and 8](../manuscripts/edge-law/edge-count.pdf) · [Lean proofs](../lean/EdgeShift.lean) · [Statements](edge-shifts-statements.txt) · [Axiom report](edge-shifts-axioms.txt) · [Finite checks](edge-shifts-check.txt)
 
-Seven theorems isolate three steps.
+Thirteen theorems isolate steps in Sections 7 and 8.
 
 * `defect_bound`, `forced_congruence` and `normal_vector` give the integer obstruction in the joint volume bound and the horizontal components of the cross product. The coordinate hypothesis uses the sum of absolute coordinates for the first witness and separate component bounds for the second. Passing from Euclidean norms costs at most a constant.
 * `overlap_bound` and `recover_mass` turn a common lower approximation with integrated error into convergence in mean absolute error. The measures may vary with the index. The common limiting mass and the existence of approximations of arbitrarily high mass are assumptions.
 * `cell_loss` proves the strict inequality for an integrable real function with negative integral and a positive region of positive measure. `array_loss` sums over cells, absorbing the probability of each label into its measure. It derives the existence of a negative cell from cancellation and a positive cell. The sign reversal in every negative cell and summability of both absolute masses are hypotheses.
+* `transverse_product` bounds the squared Fourier product in (7.6) once a common exceptional direction is excluded. `shift_primes` gives the exact count of distinct prime factors of the determinant of a shift, with shared primes counted just once.
+* `rare_cardinality` gives the union estimate for a family of nonnegative witness weights. `prime_tail` gives the finite second moment inequality for the lower tail used twice in Section 7.3.
+* `rare_test` tests the error against a subset of shifts and pays for the reference mass and the cutoff approximation. `rare_transfer` derives the eventual lower bound for the error from a lower bound for omitted mass, vanishing reference mass on that subset and a smaller approximation error.
 
-These statements leave the Fourier estimates, construction of the cutoffs, law of the residue array, chord singularity and the probabilistic asymptotics to the manuscript. The three modules do not certify any complete grid limit.
+The bounds for divisor sums, the first and second moments of the prime counts and the actual mass on the rare shifts are analytic inputs. These statements leave the Fourier estimates, construction of the cutoffs, law of the residue array, chord singularity and the probabilistic asymptotics to the manuscript. The three modules do not certify any complete grid limit.
 
 Run `python -B manuscripts/edge-law/check_shifts.py` from the repository root. From `lean/` run
 

@@ -33,3 +33,22 @@ EdgeShift.recover_mass.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : ℕ → 
                 (∀ (w : Ω), t w - e w ≤ x n w) ∧
                   (∀ (w : Ω), t w - e w ≤ y n w) ∧ m - δ < ∫ (w : Ω), t w ∂μ n - ∫ (w : Ω), e w ∂μ n) :
   Filter.Tendsto (fun n => ∫ (w : Ω), |x n w - y n w| ∂μ n) Filter.atTop (nhds 0)
+EdgeShift.shift_primes (d e x y z w : ℤ) (he : e ≠ 0) (hz : x * w - y * z ≠ 0) :
+  (x * (d * y - e * w) - y * (d * x - e * z)).natAbs.primeFactors.card =
+    e.natAbs.primeFactors.card + ((x * w - y * z).natAbs.primeFactors \ e.natAbs.primeFactors).card
+EdgeShift.transverse_product {x y u v a : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hu : 0 ≤ u) (ha : 0 ≤ a) (h₁ : x ≤ a + u)
+  (h₂ : y ≤ a + v) (he : u * v = 0) : (x * y) ^ 2 ≤ 2 * (a ^ 4 + a ^ 2 * (u ^ 2 + v ^ 2))
+EdgeShift.rare_test.{u_3} {A : Type u_3} (R T : Finset A) (h : R ⊆ T) (p q m : A → ℝ) (c : ℝ) :
+  ∑ i ∈ R, (p i - q i) - (1 - c) * ∑ i ∈ R, m i - ∑ i ∈ T, |q i - c * m i| ≤ ∑ i ∈ T, |p i - m i|
+EdgeShift.rare_transfer {err omitted baseline tail rate loss : ℕ → ℝ} {c C : ℝ} (hc : 0 < c)
+  (hr : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < rate n) (hb : Filter.Tendsto baseline Filter.atTop (nhds 0))
+  (hb' : ∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ baseline n)
+  (ht : Filter.Tendsto (fun n => tail n / rate n) Filter.atTop (nhds 0))
+  (hl : ∀ᶠ (n : ℕ) in Filter.atTop, loss n ≤ C * rate n) (ho : ∀ᶠ (n : ℕ) in Filter.atTop, c * rate n ≤ omitted n)
+  (he : ∀ᶠ (n : ℕ) in Filter.atTop, omitted n - loss n * baseline n - tail n ≤ err n) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, c / 2 * rate n ≤ err n
+EdgeShift.rare_cardinality.{u_3, u_4} {A : Type u_3} {B : Type u_4} (R V : Finset A) (S : Finset B) (u : A → B → ℝ)
+  (k M : ℝ) (h : R ⊆ V) (hn : ∀ i ∈ V, ∀ b ∈ S, 0 ≤ u i b) (hr : ∀ i ∈ R, ∃ b ∈ S, k ≤ u i b)
+  (ht : ∀ b ∈ S, ∑ i ∈ V, u i b ≤ M) : ↑R.card * k ≤ ↑S.card * M
+EdgeShift.prime_tail.{u_3} {A : Type u_3} (V T : Finset A) (u : A → ℝ) (m t : ℝ) (h : T ⊆ V) (hm : t ≤ m)
+  (hb : ∀ i ∈ T, u i ≤ t) : ↑T.card * (m - t) ^ 2 ≤ ∑ i ∈ V, (u i - m) ^ 2
