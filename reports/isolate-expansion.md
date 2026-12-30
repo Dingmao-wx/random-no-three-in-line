@@ -83,3 +83,17 @@ lake build LongLineIsolation
 lake env lean --trust=0 CheckLongLineIsolation.lean
 lake env lean --trust=0 PrintLongLineIsolation.lean
 ~~~
+
+### Lean checks for arbitrary vertex degrees
+
+[Module](../lean/WholeEdge.lean) · [Statements](isolate-expansion-cumulants-statements.txt) · [Axiom report](isolate-expansion-cumulants-axioms.txt)
+
+The third module proves ten statements. The cubic identity checks the improvement in Lemma 2.2. Three integer inequalities control the exponent paid over all exposure steps. The optional-factor identity sums an entire class after a fixed exploration. The sign lemma is the contribution at zero of a negative whole edge. The pair sum uses the cap on the number of edges assigned to each ordered pair and a bound on the remaining vertex factors. The perturbation bound applies a uniform relative error in log weights to a finite product.
+
+The theorem `void_test` takes the two scaled error inequalities and a vanishing remainder as inputs. It proves that vanishing of the void error is equivalent to vanishing of the labelled error and the edge mass at that scale. The theorem `core_iff` deduces the positive lower-bound criterion in Corollary 11.1 from two estimates on the normalized weights, including a tail uniform in the degree threshold. The generation of the connected families, uniform coefficient estimates, exceptional-list bounds and the full asymptotic laws still need independent mathematical review.
+
+~~~sh
+lake build WholeEdge
+lake env lean --trust=0 CheckWholeEdge.lean
+lake env lean --trust=0 PrintWholeEdge.lean
+~~~

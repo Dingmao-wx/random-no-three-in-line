@@ -885,3 +885,6 @@ name = "LongLineIsolation"
 
 [[lean_lib]]
 name = "EdgeShift"
+
+[[lean_lib]]
+name = "WholeEdge"

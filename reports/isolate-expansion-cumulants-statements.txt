@@ -1,0 +1,26 @@
+WholeEdge.cubic (m N : ℝ) (h : N ≠ 0) (h₁ : N - 1 ≠ 0) (h₂ : N - 2 ≠ 0) :
+  m * (m - 1) * (m - 2) / (N * (N - 1) * (N - 2)) - 3 * (m / N) * (m * (m - 1) / (N * (N - 1))) + 2 * (m / N) ^ 3 =
+    2 * (m / N) * (1 - m / N) * (1 - 2 * (m / N)) / ((N - 1) * (N - 2))
+WholeEdge.charge_subadditive (q a b : ℕ) : WholeEdge.charge q (a + b) ≤ WholeEdge.charge q a + WholeEdge.charge q b
+WholeEdge.charge_total (q : ℕ) (steps : List ℕ) :
+  WholeEdge.charge q steps.sum ≤ (List.map (WholeEdge.charge q) steps).sum
+WholeEdge.last_two_charges (q : ℕ) (hq : 2 ≤ q) : WholeEdge.charge q q = q - 1 ∧ WholeEdge.charge q (q + 1) = q
+WholeEdge.optional_factors.{u_1} {I : Type u_1} (free : Finset I) (f : I → ℝ) (w : ℝ) :
+  ∑ A ∈ free.powerset, w * ∏ i ∈ A, f i = w * ∏ i ∈ free, (1 + f i)
+WholeEdge.empty_sign (q : ℕ) (a : ℝ) : -a * (-1) ^ (q + 1) = (-1) ^ q * a
+WholeEdge.pair_sum.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq V] (s : Finset I) (v : Finset V)
+  (pair : I → V × V) (w : I → ℝ) (u : V → ℝ) (B L : ℝ) (hu : ∀ (x : V), 0 ≤ u x) (hl : 0 ≤ L)
+  (hm : ∀ i ∈ s, pair i ∈ v ×ˢ v) (hh : ∀ x ∈ v ×ˢ v, ↑{i ∈ s | pair i = x}.card ≤ B)
+  (hw : ∀ i ∈ s, w i ≤ L * (u (pair i).1 * u (pair i).2)) : ∑ i ∈ s, w i ≤ B * L * (∑ x ∈ v, u x) ^ 2
+WholeEdge.void_test {edge label void rem : ℕ → ℝ} {a b : ℝ} (ha : 0 < a) (hr : Filter.Tendsto rem Filter.atTop (nhds 0))
+  (he : ∀ (n : ℕ), 0 ≤ edge n) (hv : ∀ (n : ℕ), 0 ≤ void n) (hl : ∀ (n : ℕ), void n ≤ label n)
+  (lo : ∀ (n : ℕ), a * edge n ≤ void n + rem n) (hi : ∀ (n : ℕ), label n ≤ b * edge n + rem n) :
+  (Filter.Tendsto void Filter.atTop (nhds 0) ↔ Filter.Tendsto label Filter.atTop (nhds 0)) ∧
+    (Filter.Tendsto label Filter.atTop (nhds 0) ↔ Filter.Tendsto edge Filter.atTop (nhds 0))
+WholeEdge.core_iff (edge : ℕ → ℝ) (core : ℕ → ℕ → ℝ) (tail : ℕ → ℝ) (ht : Filter.Tendsto tail Filter.atTop (nhds 0))
+  (lo : ∀ (c : ℕ), ∃ a, 0 < a ∧ ∀ᶠ (n : ℕ) in Filter.atTop, a * core c n ≤ edge n)
+  (hi : ∀ (c : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, edge n ≤ core c n + tail c) :
+  (∃ b, 0 < b ∧ ∀ᶠ (n : ℕ) in Filter.atTop, b ≤ edge n) ↔ ∃ c b, 0 < b ∧ ∀ᶠ (n : ℕ) in Filter.atTop, b ≤ core c n
+WholeEdge.product_perturbation.{u_1} {I : Type u_1} (s : Finset I) (u ε : I → ℝ) (d : ℝ) (hu : ∀ i ∈ s, 0 ≤ u i)
+  (he : ∀ i ∈ s, |ε i| ≤ d) :
+  |∏ i ∈ s, u i * Real.exp (ε i) - ∏ i ∈ s, u i| ≤ (∏ i ∈ s, u i) * (Real.exp (↑s.card * d) - 1)
