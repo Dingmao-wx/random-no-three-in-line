@@ -1,0 +1,7 @@
+8 exact block checks, 4 connected hosts, 3 polynomial checks: OK
+Conditional copies: N=27, m=9, reports=112, E[Z^2]=1.011185593
+k           forbidden      three pair masses     remaining
+100         0.999220036    0.709113352            2.852E-4
+10000       0.999999838    0.749587493            2.998E-8
+1000000     1.000000000    0.749995875            3.000E-12
+100000000   1.000000000    0.749999959            3.000E-16

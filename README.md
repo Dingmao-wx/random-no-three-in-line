@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Which dependence patterns can triple systems realize?** The [classification on page 2](manuscripts/isolate-experiments/limits.pdf#page=2) separates linear systems, maximum pair degree two and unrestricted systems under explicit block assumptions. [A conditional likelihood theorem](manuscripts/isolate-experiments/limits.pdf#page=7) identifies the extra information from fixing the sample size. [Scope and finite checks](reports/isolate-experiments.md).
+
 **Detecting dependence among isolated lattice points.** This [18-page focused version](manuscripts/boundary-pairs/pairs.pdf) gives the first nonzero term in the best independent approximation. At $m=n$, even the list of every pair sharing a row or column retains less than 43% of the leading distance against the specified product reference. See the [scope, overlap and checks](reports/boundary-pairs.md).
 
 **Reconstruction from degrees.** For uniform hypergraphs with bounded pair degrees, [Theorems 1.1 and 1.2](manuscripts/degree-marks/marks.pdf#page=2) give the cost of simulating the labelled isolates from their count and classify the limiting degree marks. Connected linear triple systems can have the same limiting mark variance and different costs. A [degree histogram calculator](reports/degree-marks.md) evaluates the leading terms under (1.1). [Section 7](manuscripts/degree-marks/marks.pdf#page=11) treats unbounded pair degrees on line systems using exact isolation probabilities. The grid corollary covers sampling $n$ sites of the $n$ by $n$ grid.
@@ -116,6 +118,7 @@ Research drafts for independent review. The collection studies random samples of
 |---|---:|---|
 | [Approximating random independent sets by mixtures of products](manuscripts/prediction/prediction.pdf) | 10 | [Source](manuscripts/prediction/) |
 | [Conditioning a random subset on its number of isolated points](manuscripts/conditioning-v2/conditioning-v2.pdf) | 12 | [Source](manuscripts/conditioning-v2/) |
+| [What pair degrees allow us to detect from isolated vertices](manuscripts/isolate-experiments/limits.pdf) | 12 | [Source](manuscripts/isolate-experiments/) |
 | [Detecting dependence among isolated lattice points](manuscripts/boundary-pairs/pairs.pdf) | 18 | [Source](manuscripts/boundary-pairs/) |
 | [Boundary isolation and anti-concentration in the random no-three-in-line problem](manuscripts/boundary/boundary.pdf) | 79 | [Source](manuscripts/boundary/) |
 | [Boundary layers and the last isolated point in convex lattice domains](manuscripts/convex/convex.pdf) | 27 | [Source](manuscripts/convex/) |

@@ -1,0 +1,977 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{What pair degrees allow us to detect}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\K}{[0,\infty]}
+\newcommand{\Ber}{\operatorname{Ber}}
+\hypersetup{pdftitle={What pair degrees allow us to detect from isolated vertices}}
+\begin{document}
+\paperheading{What pair degrees allow us to detect\\from isolated vertices}
+\begin{abstract}
+Given the full set of isolated vertices of a random induced
+triple system, can one distinguish its law from independent
+bits with the same marginals? We classify the limiting binary
+experiments when the reports come, up to negligible mass, from small groups
+with disjoint sampling neighborhoods.
+Every infinitely divisible binary experiment occurs on connected
+triple systems. For linear systems the only components are a Gaussian
+shift and a Poisson count that is identically zero under the true law.
+Pair degree two already permits every additional Poisson mean
+ratio above one, including a singular component in the opposite
+direction. We also determine the effect of fixing the sample size.
+A separate Gaussian variance experiment depends only on the limiting
+fraction of the sample that is isolated. A conditional second moment
+argument gives an explicit approximation to the likelihood of
+conditioning for general rare observations of independent blocks.
+\end{abstract}
+
+\section{A classification by pair degree}
+
+A binary experiment is a pair of probability laws on a common
+observation space. Consider a deterministic simple triple system on
+$N$ vertices. Sample vertices independently with probability $p$,
+or uniformly at size $m=Np$, an integer. Report every sampled
+vertex lying in no fully sampled triple. In each sampling rule
+compare two laws of the report:
+\begin{itemize}
+\item In state 0 generate independent bits with the true one-site probabilities.
+\item In state 1 use the true joint law.
+\end{itemize}
+Write $\Ex_B$ and $\Ex_F$ for the resulting Bernoulli and fixed-size
+experiments. The sampling rule is known. The hidden state concerns
+dependence among the reported vertices. The null marginals are
+recomputed for each rule.
+
+We compare experiments by Le Cam distance. In one direction this
+is the infimum over randomized maps of the maximum, over the two
+states, of total variation error in simulating the target law.
+Use the larger of the two directional errors and take total
+variation as the supremum over events. Products of experiments
+mean independent observations under each state. An experiment is
+infinitely divisible if for every $k\ge1$ it is equivalent, at
+distance zero, to a product of $k$ copies of some experiment.
+All spaces may be taken standard Borel.
+
+\paragraph{Locality assumptions.}
+Suppose $p\to0$, $m\to\infty$. Write $\pi_x$ for the Bernoulli
+probability of reporting site $x$ and $h=\sum_x\pi_x$.
+Partition the vertices into sampling blocks $V_j$ and choose
+$A_j\subseteq V_j$ satisfying
+\begin{equation}\label{local}
+ \begin{gathered}
+ \text{Every triple through a vertex in } A_j
+             \text{ lies in }V_j,\qquad
+ \sum_{x\notin\cup_j A_j}\pi_x=o(1),\\
+ b=\max_j |A_j|,\qquad p b=o(1).
+ \end{gathered}
+\end{equation}
+We refer to $A_j$ as the active sites. All sites are observed,
+including those outside the active sets. The partition is only
+a hypothesis on the host. Edges between inactive sites may
+connect all the blocks. No smallness assumption on $h$ is made.
+For the linear upper bound we also use
+\begin{equation}\label{small}
+                         p b^2\log N=o(1).
+\end{equation}
+The pair degree of a pair is the number of triples containing it.
+Linearity means maximum pair degree at most one.
+
+\paragraph{Reading the table.}
+For $r\in[0,\infty)$ and $t>0$ a Poisson experiment of ratio $r$
+has means $t,rt$ in the two states. At $r=\infty$ take means
+$0,t$. A Gaussian shift has laws $N(0,1),N(d,1)$. Take closure
+of all finite products of the allowed components, including the
+empty product. Perfect discrimination is in every class.
+
+\begin{theorem}[Possible limits]\label{class}
+Under \eqref{local} the exact classes of limits of $\Ex_B$ are
+as follows. The linear row assumes \eqref{small}. The middle row
+uses a fixed upper bound $D\ge2$ on pair degrees and
+$pb^2=o(1)$.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Host} &\text{Gaussian shifts}&\text{Allowed Poisson ratios}\\
+\midrule
+ \text{Linear}&\text{all}&\{0\}\\
+ \text{Maximum pair degree at most }D&\text{all}&\{0\}\cup(1,\infty]\\
+ \text{Unrestricted}&\text{all}&[0,\infty]\\
+\bottomrule
+\end{array}
+\]
+The last class consists of all infinitely divisible binary experiments.
+Every entry can be realized with connected simple triple systems,
+$b\le3$, $h\to\infty$, $h/m\to0$ and all vertex degrees between
+two positive constant multiples of $p^{-2}\log(1/p)$.
+The middle row needs only pair degree two for realization.
+\end{theorem}
+
+For example, the experiment with means $1,2$ occurs in the middle
+row and cannot be approximated in the first. Means $2,1$ require
+the last row. This asymmetry comes from comparing to the product
+of the actual marginals with the states kept in the indicated order.
+
+\begin{theorem}[The sample size]\label{size}
+Assume \eqref{local} and
+\begin{equation}\label{many}
+       \max_j |V_j|\,\log m=o(N).
+\end{equation}
+If $h/m\to\gamma\in[0,1]$ and $\Ex_B\to\Ex$, then
+\[
+ \Ex_F\longrightarrow\Ex\otimes\mathcal V_\gamma,\qquad
+ \mathcal V_\gamma=(N(0,1),N(0,1-\gamma)).
+\]
+At variance zero the law is a point mass. When $\gamma=0$ the true
+laws themselves differ by $o(1)$ in total variation. The connected
+realizations in Theorem~\ref{class} satisfy \eqref{many}, so the two
+rules give the same classes in the regime $h=o(m)$.
+For general hosts every product displayed above can occur with
+the stated $\gamma$, within the corresponding row's assumptions.
+\end{theorem}
+
+\paragraph{Scope.}
+Theorems~\ref{class} and \ref{size} require a partition
+that makes the active reports independent across blocks before
+conditioning. For instance, the full system of collinear triples
+in a square grid at the natural boundary scale has intersecting
+sampling neighborhoods and is outside this result. We make no
+classification claim for arbitrary connected hosts without
+\eqref{local}. The constructions allow many inactive vertices.
+Their degrees are of the same order as those of the active ones.
+
+\paragraph{Background.}
+Comparison of experiments and the Gaussian and Poisson description
+of infinitely divisible experiments are classical
+\cite{T,JMS}. We give a direct binary argument using a compact
+measure on likelihood ratios. Conditioning independent components
+on a total is a basic tool in random combinatorial structures
+\cite{AT}. Here the observable is a collection of rare local
+reports, and a bivariate local limit determines the likelihood
+of conditioning. The project draft \cite{BP} compares a total
+variation distance to one on independent Poisson pairs, and gives
+a realization by unconstrained binary vectors with bounded positive
+pair ratios. The questions here are which entire binary experiments
+can arise from actual induced triples, which components pair
+degrees exclude and how conditioning changes the experiment.
+Only the application to the square grid in Section~\ref{separate}
+uses estimates from that draft. Five fractional affinities separate
+the grid transition from both bounded-pair classes even after
+the sample-size correction.
+
+\section{A compact coordinate for the limit}\label{compact}
+
+We record the statistical facts with proofs to distinguish them
+from the restrictions imposed by hypergraphs. For two laws
+$R,P$ let $a,b$ be their densities relative to a common dominating
+measure $\xi$. For $0<s<1$ put
+\[
+ H_s(R,P)=\int a^{1-s}b^s\dd\xi,\qquad
+ \mu(R,P)=\int(\sqrt b-\sqrt a)^2\,\delta_{b/a}\dd\xi
+\]
+as a scalar and a measure, respectively. The ratio is $\infty$
+if $a=0<b$ and the null set $a=b=0$ is ignored. Use the compact
+topology on $\K$ given by $r\mapsto r/(1+r)$.
+Then $H_s$ multiplies on products and
+\begin{equation}\label{kernel}
+ H_s-1=\int k_s\dd\mu,\qquad
+ k_s(r)=\frac{r^s-1-s(r-1)}{(\sqrt r-1)^2}.
+\end{equation}
+The continuous values at $0,1,\infty$ are $s-1$, $-2s(1-s)$
+and $-s$. In particular $\|\mu\|=2(1-H_{1/2})$ where
+$\|\cdot\|$ denotes total mass.
+
+\begin{lemma}\label{canonical}
+Binary experiments modulo equivalence form a compact space in
+Le Cam distance. Convergence is equivalent to convergence of
+all $H_s$, $0<s<1$. A finite measure $\Gamma$ on $\K$ is
+uniquely determined by the values $\int k_s\dd\Gamma$ on this
+interval.
+\end{lemma}
+\begin{proof}
+Take $\xi=(R+P)/2$ and let $\sigma$ be the law under $\xi$
+of $u=b/2$. The experiment on $[0,1]$ with densities $2(1-u)$
+and $2u$ relative to $\sigma$ is equivalent to the original,
+by conditioning $\xi$ on $u$. The probability measures $\sigma$
+of mean $1/2$ are weakly compact. Under weak convergence one
+can couple the coordinates with expected absolute difference
+tending to zero, for instance by quantiles. Using each conditional
+coupling as a simulator bounds both errors by twice this difference
+in expectation.
+
+The functions $H_s$ are continuous in these coordinates.
+They determine $\sigma$: on the open interval take the image of
+$2\sqrt{u(1-u)}\sigma(\dd u)$ by $\log(u/(1-u))$. Its bilateral
+Laplace transform at $s-1/2$ is $H_s$. Uniqueness gives the
+interior measure and the endpoint masses follow from total mass
+and mean. Here uniqueness follows by analytic continuation in
+the open strip and uniqueness of Fourier transforms.
+Also $H_s$ increases under a randomized map by conditional
+H\"older, and changes by at most
+$\|a-a'\|_1^{1-s}+\|b-b'\|_1^s$ under a change of densities
+by subadditivity of fractional powers and H\"older.
+Thus convergence in Le Cam distance implies convergence of
+$H_s$. Compactness and separation give the converse.
+
+For uniqueness of $\Gamma$ differentiate the transform twice
+in $s$. On $0<r<\infty$ the second derivative kernel is
+$r^s(\log r)^2/(\sqrt r-1)^2$, with value $4$ at one.
+The kernels and derivatives through order two are bounded
+uniformly on compact subintervals of $0<s<1$.
+The same Laplace argument with $s$ centered at $1/2$ determines
+the interior measure, including its mass at one. The two
+endpoint functions $s-1$ and $-s$ are linearly independent.
+\end{proof}
+
+\begin{proposition}\label{array}
+Let an array of independent binary experiments within rows have
+$\max_j(1-H_{1/2,j})\to0$. Put $\Gamma_n=\sum_j\mu(R_j,P_j)$.
+If $\|\Gamma_n\|\to\infty$, the products converge to perfect
+discrimination. If $\Gamma_n\Rightarrow\Gamma$ weakly as finite
+measures, the limit has
+\begin{equation}\label{exponent}
+                       \log H_s=\int k_s\dd\Gamma .
+\end{equation}
+Conversely, convergence to a nonperfect limit forces weak
+convergence to a unique finite $\Gamma$.
+The experiments described by \eqref{exponent}, together with
+the perfect experiment, are exactly the infinitely divisible
+binary experiments.
+\end{proposition}
+\begin{proof}
+The product affinity is at most $\exp(-\|\Gamma_n\|/2)$.
+Zero affinity means disjoint laws. With bounded total masses,
+the logarithm of the product differs from the sum of $H_{s,j}-1$
+by $o(1)$, since the largest summand tends to zero in absolute
+value and the sum of absolute values is bounded by
+$\|k_s\|_\infty\|\Gamma_n\|$. Apply Lemma~\ref{canonical} and
+compactness of bounded measures. This also proves the converse by
+subsequences.
+
+To realize an atom of mass $w$ at $r\ne1,\infty$, take Poisson
+means $t=w/(\sqrt r-1)^2$ and $rt$. Direct summation gives
+\eqref{exponent}. At infinity take means $0,w$. At one use
+a Gaussian shift $d=2\sqrt w$, whose log transform is
+$-s(1-s)d^2/2$. Finite products, weak approximation of measures
+and compactness now give all $\Gamma$. Dividing $\Gamma$ by any
+positive integer gives an experiment whose corresponding power
+has the original transforms. Perfect discrimination is its own root.
+Conversely take $n$ copies of an $n$th root of any nonperfect
+infinitely divisible experiment. The affinity of each root is
+$H_{1/2}^{1/n}\to1$, so the array argument applies.
+\end{proof}
+
+This proves the interpretation of the closure in the table.
+For any closed set of allowed ratios including one, the nonperfect
+limits correspond exactly to measures supported there. In fact,
+if transforms of the form \eqref{exponent} converge to those of
+a nonperfect experiment, the masses $-2\log H_{1/2}$ stay bounded,
+and Lemma~\ref{canonical} identifies every weak limit. Perfect
+discrimination follows by sending the Gaussian shift to infinity.
+
+\section{Which ratios can a block produce?}\label{necessity}
+
+For now work in independent sampling. Removing all inactive reports
+in either state costs $o(1)$ in total variation by \eqref{local}.
+Restoring them as zeros is a simulator in the reverse direction.
+On the remaining coordinates both laws are products over blocks.
+Each block is empty with probability at least $1-bp$ under either
+state, so the array condition of Proposition~\ref{array} holds.
+This proves the unrestricted upper bound.
+
+Let $R_j,P_j$ denote the independent and true laws in a block.
+For an exact reported subset $S\subset A_j$ write $k=|S|$.
+Subsets containing a triple have $P_j(S)=0$. Otherwise, with
+maximum pair degree $D$, we have
+\begin{equation}\label{lower}
+                 \frac{P_j(S)}{R_j(S)}
+                    \ge (1-p)^{b+D\binom k2}.
+\end{equation}
+Indeed prescribe the sites of $S$ present. Clear the remaining
+active sites and all outside vertices completing a triple with
+two sites of $S$. For each $x\in S$, forbid the pairs of other
+sites in triples through $x$ that do not meet $S$ elsewhere.
+This test has probability at least $\pi_x/p$ before the
+clearing. All tests and vacancies are decreasing, so their joint
+probability is at least the product by positive association
+of independent bits. Finally $R_j(S)\le\prod_{x\in S}\pi_x$.
+Thus no limiting mass can lie in $(0,1)$ under the middle row's
+hypothesis. This argument uses only $Dpb^2=o(1)$ beyond
+\eqref{local}.
+
+In a linear system discard in addition every active site $x$
+of degree $d_x>4p^{-2}\log N$. The pairs in its link are disjoint,
+so $\pi_x=p(1-p^2)^{d_x}\le pN^{-4}$. The cost in both laws
+is negligible. We claim on the remaining active sets that
+uniformly for every allowed $S$,
+\begin{equation}\label{upper}
+                            P_j(S)/R_j(S)\le1+o(1).
+\end{equation}
+After prescribing $S$, omit all triples meeting it twice, and
+drop the condition that other active sites are not reported.
+For each $x\in S$ this removes at most $k-1$ pairs from its
+link test. Use independent copies of the underlying bits for
+different link tests. The probability of passing all tests in
+this split model, times $p^k$, is at most
+$(1-p^2)^{-k(k-1)}\prod_{x\in S}\pi_x$.
+
+Merge the link tests successively with the preceding tests by
+identifying copies of one bit at a time. At a shared site, set
+both copies to zero and condition the remaining bits on passing
+all tests. Let $U,V$ indicate that switching on the old or new
+copy respectively would cause failure. The change in the
+acceptance factor on identifying the copies is exactly
+$p(1-p)\E(UV)$ and the old factor is at least $(1-p)^2$.
+In the graph of forbidden pairs, the new neighbor at this site
+is distinct from every old neighbor. Otherwise two triples
+would contain the same pair. There are at most $k$ old neighbors
+and at most one new one. By association against the decreasing
+conditioning event, each pair of distinct neighbors is occupied
+with probability at most $p^2$. The ratio per identification is
+therefore at most $1+O(kp^3)$. At most $2\sum_{x\in S}d_x$
+identifications are needed, since only endpoints in the new
+matching matter. Their total factor is
+$\exp(O(k^2p\log N))=1+o(1)$. The remaining denominator for
+the unreported active sites is at least $(1-p)^b$.
+This proves \eqref{upper}.
+
+Equations \eqref{lower} and \eqref{upper} restrict every finite
+limiting measure to $\{0,1\}$ in the linear case. No lower bound
+on the probability of an admissible subset is needed beyond the
+ratio estimates. This proves all exclusions in Theorem~\ref{class}.
+
+\paragraph{Robustness to deleting triples.}
+One may check the hypotheses after removing a family of triples
+if the sum of their appearance probabilities is $o(1)$.
+Indeed a changed label must belong to a removed sampled triple,
+so the expected number of changes is at most three times this
+sum. It controls both the true law by coupling and the independent
+law by the sum of marginal changes. The argument works in either
+sampling model.
+
+\section{Realizing all entries on connected triple systems}\label{construct}
+
+We first realize finite lists of positive masses at fixed ratios,
+using a separate family of blocks for each mass. Take an integer
+$k\to\infty$, $p=1/k$, $D_k=\lfloor k^2(\log k)/2\rfloor$ and
+\[
+ w=(1-p^2)^{D_k}\sim k^{-1/2},\qquad u=pw\sim k^{-3/2}.
+\]
+Block counts will be rounded up to multiples of $k$, so the total
+size divided by $k$ is an integer.
+
+\subsection{The common host}
+
+Each block has two or three active vertices. Its other vertices
+are three parts of equal size $d=40k\lceil k\log k\rceil$.
+Index each part by the residues modulo $d$ and include all triples
+with one site from each part, of indices $i,j,i+j$ respectively.
+This is linear and each inactive vertex has $d$ disjoint pairs
+in its link before any further edges are added. Its probability
+of being reported is at most $p(1-p^2)^d\le k^{-41}$.
+
+Give each active site $D_k$ private disjoint pairs of vertices
+of the first part, each pair forming a triple with this site.
+Use disjoint pools for different active sites. Further pairs
+and individual vertices specified below are fresh within a block,
+apart from explicit sharing. Join the blocks in a cycle: for each
+block take two unused vertices of its first part and a fresh
+vertex of the first part of the next block as a triple.
+These connecting edges are vertex-disjoint, and none of their
+pairs occurred earlier. The resulting host is connected even
+though different blocks give independent active reports under
+Bernoulli sampling. The number of unused first-part vertices
+is sufficient since the private pairs require at most $6D_k$
+vertices. For each fixed list the extra pairs below require
+only $O(k^2)$ more per block. Every active site has at least $D_k$ incident triples.
+Every inactive site has the $d$ background triples and at most
+two more. All degrees are therefore comparable to $k^2\log k$.
+
+\subsection{A finite nonunit ratio}
+
+For $0<r<1$, give the two active sites $x,y$ a common triple
+$\{x,y,z\}$ for each of
+$T=\lfloor-k\log r\rfloor$ fresh vertices $z$.
+Put $v=(1-p)^T$. The one-site probability $\rho$ and joint
+probability $q$ are
+\[
+           \rho=u(1-p+pv),\qquad q=u^2 v,\qquad
+           q/\rho^2\to r .
+\]
+Indeed the common triples impose a constraint only if both active
+sites are present. The pair degree at $xy$ is $T$.
+
+For $1<r<\infty$, give both sites the same additional matching
+of $\lfloor k^2\log r\rfloor$ pairs. Each such pair now belongs
+to two triples. With $v=(1-p^2)^{\lfloor k^2\log r\rfloor}$
+we have
+\[
+              \rho=uv,\qquad q=u^2v,\qquad q/\rho^2\to r .
+\]
+The maximum pair degree is two. In both cases let $r_k=q/\rho^2$
+and choose the number of blocks asymptotic to
+$w_0/(\rho^2(\sqrt{r_k}-1)^2)$ for target mass $w_0>0$.
+The ratio at the double report is $r_k$, contributing
+$\rho^2(\sqrt{r_k}-1)^2$ to the block measure. Each of the
+other three probabilities differs from its null value by
+$|q-\rho^2|$. Since their null probabilities are at least
+$\rho/2$ for large $k$, the combined square-root error there is
+$O(\rho^3(r_k-1)^2)$. After summation it vanishes.
+
+\subsection{The Gaussian and forbidden components}
+
+For mass at one take the first two-site design with just one
+common triple, $T=1$. Now the system is linear and
+\[
+          r_k=(1-p)/(1-p^2)^2,\qquad
+          (\sqrt{r_k}-1)^2\sim p^2/4 .
+\]
+The same block count and error estimate work, since
+$(r_k-1)^2/(\sqrt{r_k}-1)^2$ stays bounded. The infinitesimal
+changes accumulate as a Gaussian shift.
+
+For mass at zero take three active sites, with their private
+pairs, and add the triple of these three. This is again linear.
+Each marginal is $\rho=u(1-p^2)$, each joint probability of two
+is $q=u^2(1-p)$, and the triple probability is zero.
+Use $w_0/\rho^3$ blocks up to rounding. The missing triple
+gives the requested mass at zero. On all other patterns the
+absolute difference of probabilities is $O(p\rho^2+\rho^3)$
+by inclusion-exclusion. Since the nontriple null probabilities
+are at least $\rho^2/2$, the square-root error after summing
+over blocks is $O(p^2/\rho+\rho)$ which tends to zero. This is why we chose $p^2=o(u)$.
+With a smaller reporting probability the weak distortions of
+the pair outcomes could produce a second component alongside
+the missing triple.
+
+\begin{proposition}[A crossover on linear systems]\label{cross}
+In the three-site design take a common private matching size
+$D_k$ between $k^2\log k/3$ and $2k^2\log k$ and $M$ blocks,
+with $N\le k^{12}$. Suppose
+$M\rho^3\to a$ and $M\rho^2p^2\to b$, both finite.
+The limiting measure is $a\delta_0+(3b/4)\delta_1$.
+If either quantity diverges, the experiments separate perfectly.
+\end{proposition}
+\begin{proof}
+The exact two-report outcome at a given pair has likelihood ratio
+\[
+ \frac{q}{\rho^2(1-\rho)}
+        =\frac{1-p}{(1-p^2)^2(1-\rho)}=1-p+o(p)
+\]
+since $\rho=o(p)$. There are three such outcomes. Together they
+contribute $(3/4+o(1))\rho^2p^2$ per block. Empty and singleton
+outcomes contribute only $O(p^2\rho^3)$ in total per block,
+by the probability error above and their larger null masses.
+The forbidden triple contributes exactly $\rho^3$. Use
+Proposition~\ref{array}. In particular when $D_k=\lfloor k^2\log k
+\rfloor$ and $M\sim k^6$, both limiting parameters equal one.
+\end{proof}
+
+\subsection{Closing the constructions}
+
+For a fixed nonempty finite list of atoms as above the numbers of
+blocks are of orders $k^3$, $k^5$ or $k^{9/2}$.
+Rounding to multiples of $k$ does not affect any limiting mass.
+In particular $N=O(k^8)$, so the expected total of inactive reports
+tends to zero. Conditions \eqref{local}, \eqref{small} and
+\eqref{many} hold, $h\to\infty$ and $h/m\to0$.
+Proposition~\ref{array} gives exactly the desired limit.
+
+For the zero measure use $k^3$ blocks with private matchings only.
+For an atom at infinity take finite $r$ tending to infinity.
+Any allowed finite measure is a weak limit of finite lists with
+ratios as above, using the appropriate row. Perfect discrimination
+is a limit of increasing Gaussian shifts. Choose a diagonal
+sequence, taking $k$ large enough at each step that the
+experimental distance error is below the reciprocal of the step
+number, $N\le k^8$, all required small quantities tend to zero
+and the number of extra pairs per block is at most $D_k$.
+The absolute degree comparison constants therefore remain fixed.
+This completes the proof of Theorem~\ref{class}.
+
+\section{Conditioning rare reports on a total}\label{conditioning}
+
+The next result does not involve a hypergraph. On disjoint blocks
+$V_j$ take independent Bernoulli bits at rate $p\to0$ with total
+mean $m=Np\to\infty$, an integer. Let $T_j$ be the number of
+successes in block $j$, $\lambda_j=p|V_j|$ and $T=\sum T_j$.
+The block report $X_j$ is any function of its bits and independent
+private randomness. Assume
+\begin{equation}\label{rare}
+ \max_j\Pr(X_j\ne0)=o(1),\qquad
+ \lambda_*=\max_j\lambda_j=o(m/\log m).
+\end{equation}
+Set $X=(X_j)_j$ and define
+\[
+ U=\frac{\E[T\mid X]-m}{\sqrt m},\qquad
+ v_m=\E U^2,\qquad
+ Z=\frac{\Pr(T=m\mid X)}{\Pr(T=m)} .
+\]
+Thus $Z$ is the likelihood ratio for the change of sampling rule
+on the report, with no change in the reporting function.
+
+\begin{theorem}[Conditional likelihood]\label{localclt}
+If $v_m\to v<1$, then $U\Rightarrow N(0,v)$ before conditioning and
+\begin{equation}\label{l2}
+ \E|Z-g_v(U)|^2\to0,\qquad
+ g_v(u)=\frac1{\sqrt{1-v}}\exp\left(-\frac{u^2}{2(1-v)}\right).
+\end{equation}
+The distance between the two report laws tends to
+$\TV(N(0,1),N(0,1-v))$. If $v_m\to1$ it tends to one.
+\end{theorem}
+
+\begin{proof}
+Make an independent copy $T'_j$ of the block total conditional
+on $X_j$, independently across blocks, and put $T'=\sum T'_j$.
+Then
+\[
+ \E Z^2=\frac{\Pr(T=T'=m)}{\Pr(T=m)^2},
+ \qquad
+ \operatorname{Cov}(T,T')=m v_m .
+\]
+The centered vector $((T-m)/\sqrt m,(T'-m)/\sqrt m,U)$
+converges to a centered Gaussian with diagonal $(1,1,v)$
+and every off-diagonal entry $v$. These are the limiting
+covariances by conditional expectation. For the central limit
+theorem, the sum of the fourth moments of centered block totals
+is $O(\sum_j(\lambda_j+\lambda_j^2))=o(m^2)$, by expanding
+binomial moments. Conditional expectations satisfy the same bound
+by Jensen. Use the scalar Lyapunov theorem on each linear
+combination of positive limiting variance and Chebyshev otherwise.
+
+\paragraph{An integrable bound for Fourier inversion.}
+Suppose $v<1$ and write
+\[
+ A_j(t)=\E|\E(e^{itT_j}\mid X_j)|^2
+       =\E\cos(t(T_j-T'_j)),\qquad |t|\le\pi .
+\]
+We show for some $c>0$ independent of $m,t$ that
+\begin{equation}\label{fourier}
+ \sum_j(1-A_j(t))\ge c\,\frac{m t^2}{1+\lambda_*t^2}.
+\end{equation}
+Denote $w_j=\E\Var(T_j\mid X_j)$, so
+$\sum_jw_j/m\to1-v>0$. Fix a small $\epsilon>0$.
+For $\lambda_j\le\epsilon$,
+\[
+ 1-A_j(t)\ge (1-\cos t)\left(2w_j-O(\lambda_j^2)\right).
+\]
+Indeed $\E(T_j-T'_j)^2=2w_j$. When the difference has absolute
+value at least two, its square is bounded by twice the sum of
+the two second falling factorials. Their expectations are at most
+$\lambda_j^2$ each. Thus if small blocks carry at least
+$(1-v)m/4$ of the conditional variance, their contribution
+suffices by taking $\epsilon$ small enough.
+
+Otherwise blocks with $\lambda_j>\epsilon$ have total mean at
+least a positive multiple of $m$. For each such block,
+\[
+ 1-A_j(t)\ge c_\epsilon\min(1,\lambda_j t^2).
+\]
+To see this, take two independent unconditional draws of the
+block. Retain only those with both reports zero. The contribution
+of these draws to the nonnegative cost $1-\cos(t(T_j-T'_j))$
+is a lower bound for the conditional-copy cost, since the common
+zero report has probability at least its square.
+For unconditional draws the cost has expectation
+$1-(1-2p(1-p)(1-\cos t))^{|V_j|}$, bounded below by a constant
+times $\min(1,\lambda_j t^2)$. The discarded part is uniformly
+$o(1)$ by \eqref{rare} and also $o(\lambda_j t^2)$ by
+Cauchy--Schwarz, the fourth moment bound and
+$\lambda_j>\epsilon$. Summing proves \eqref{fourier}.
+
+For the joint characteristic function of $T,T'$ at $t,s$ the
+absolute value is bounded by $\prod_j\sqrt{A_j(t)A_j(s)}$
+by conditional independence and Cauchy--Schwarz. For $T$ and
+any phase measurable with respect to the whole report the
+corresponding bound is $\prod_j\sqrt{A_j(t)}$, by conditioning
+on $X$ and using independence of the blocks. At $t=z/\sqrt m$
+each one-dimensional bound is at most
+\[
+      \exp\left(-c' z^2/(1+\lambda_* z^2/m)\right).
+\]
+On $|z|\le\sqrt{m/\lambda_*}$ use Gaussian domination. Beyond,
+the integral up to $\pi\sqrt m$ is negligible by
+$m/(\lambda_*\log m)\to\infty$.
+
+\paragraph{Two inversions.}
+By Fourier inversion on the integer lattice, the joint central
+limit and the preceding estimates,
+\[
+ m\Pr(T=T'=m)\to\frac1{2\pi\sqrt{1-v^2}},
+ \qquad \sqrt m\Pr(T=m)\to(2\pi)^{-1/2}.
+\]
+Inverting only the first coordinate, with phase $e^{isU}$,
+gives $U\mid T=m\Rightarrow N(0,v(1-v))$. Indeed the limiting
+characteristic function is the integral of
+$\exp(-(z^2+2vzs+vs^2)/2)$ in $z$, divided by $\sqrt{2\pi}$.
+For $G\sim N(0,v)$ the law weighted by $g_v(G)$ is this last
+Gaussian, including the degenerate case $v=0$. Hence
+\[
+ \E Z^2,\quad \E Zg_v(U),\quad \E g_v(U)^2
+                 \longrightarrow \E g_v(G)^2=(1-v^2)^{-1/2}.
+\]
+This proves \eqref{l2}. Taking half the first absolute moment
+of $Z-1$ gives the distance assertion, after scaling by
+$\sqrt v$ for $v>0$.
+
+When $v_m\to1$, for fixed $a\in(0,1)$ choose a deterministic
+subset of blocks by accumulating their variances $\Var(\E[T_j\mid X_j])$ up to $am$.
+The overshoot is at most $\lambda_*=o(m)$. Keeping just this
+subset, with constant reports elsewhere, satisfies \eqref{rare} with limiting fraction $a$ and
+cannot increase the original distance. Send $a$ to one.
+\end{proof}
+
+\section{The count carries the sample-size correction}
+
+We prove Theorem~\ref{size}. Inactive sites have total expected
+report count $o(1)$ also at fixed size. Indeed given a site
+sampled, its isolation event is decreasing in the remaining bits.
+The Bernoulli probability of at most $m-1$ successes there tends
+to $1/2$ by the binomial central limit theorem. Monotonicity
+in size therefore gives the assertion up to a constant factor.
+We henceforth keep only active sites and write $R,P$ for the
+two Bernoulli experiment laws, $R_F,P_F$ for the corresponding
+fixed-size laws. Let $I_j$ count active reports in block $j$,
+$I=\sum_j I_j$ and $h'=\E_P I=h+o(1)$.
+
+\subsection{The null law barely changes}
+
+We show $\TV(R,R_F)=o(1)$ even if $h$ is of order $m$.
+Under independent sampling put
+\[
+ L_j(t)=\frac{\Pr({\rm Bin}(N-|V_j|,p)=m-t)}{\Pr(T=m)} .
+\]
+The following estimate is uniform in $j$:
+\begin{equation}\label{ratio}
+ \Var L_j(T_j)\ll(\lambda_j+\lambda_j^2)/m^2 .
+\end{equation}
+Let $M=N-|V_j|$, $\mu=Mp\sim m$. The maximum mass of the
+binomial in the numerator is $O(1/\sqrt m)$ by the mode formula
+and Stirling. At integer argument $l$ with $|l-\mu|\le\sqrt m+2$
+the ratio of consecutive masses is
+$(M-l)p/((l+1)(1-p))=1+O((1+|l-\mu|)/m)$.
+Comparing $t$ to a nearest integer $t_0$ to $\lambda_j$ gives
+$|L_j(t)-L_j(t_0)|\ll (1+|t-\lambda_j|^2)/m$ by telescoping,
+using boundedness outside the central region. For
+$\lambda_j\ge1/2$ use the binomial fourth moment. For smaller
+$\lambda_j$, $t_0=0$ and the constant term of the bound is
+needed only when $T_j\ge1$, an event of probability at most
+$\lambda_j$. This proves \eqref{ratio}.
+
+For a site $x$ write $X_x$ for its isolation indicator.
+Conditional on $X_x=1$, another site is sampled with probability
+at most $p$ by association. Thus
+\begin{equation}\label{cov}
+ \Pr(X_x=X_y=1)\le p\min(\pi_x,\pi_y)
+ \quad (x\ne y).
+\end{equation}
+The centered variables $(X_x-\pi_x)/\sqrt{\pi_x}$ in block $j$
+have a Gram matrix with diagonal at most one and off-diagonal
+entries bounded in absolute value by $p$. Its norm is at most
+$1+bp$. Denote fixed-size marginals by $\pi_x^F$. Taking inner
+products with $L_j(T_j)-1$ gives
+\[
+ \sum_{x\in A_j}\frac{(\pi_x^F-\pi_x)^2}{\pi_x}
+       \le(1+bp)\Var L_j(T_j).
+\]
+Indeed conditioning the block on total size $m$ weights it
+by $L_j(T_j)$, and the squared operator norm of the inner-product
+map is the Gram norm. Sum \eqref{ratio} over blocks to obtain
+$O((1+\lambda_*)/m)=o(1)$. This bounds the sum of the squared
+Hellinger distances of the individual bits up to a constant,
+since $\pi_x\le p\to0$. Product affinity and Cauchy--Schwarz give
+the claimed total variation estimate.
+
+\subsection{Identification of the predictor}
+
+Use the vector of active isolation indicators as the report
+on each block. The probability of a nonempty report is at most
+$bp=o(1)$. In the notation of Theorem~\ref{localclt}, we claim
+\begin{equation}\label{predict}
+ \E_P\left|U-\frac{I-h'}{\sqrt m}\right|^2=o(1),
+ \qquad v_m=h/m+o(1).
+\end{equation}
+Here and below expressions involving both sample and report use
+their original joint law. Fix $\epsilon\in(0,1)$.
+For $\lambda_j\ge\epsilon$ the variance of the conditional
+expectation of $T_j$ given the report is $o(\lambda_j)$ uniformly.
+Indeed, on the nonempty event use conditional Jensen and then
+Cauchy--Schwarz with the binomial fourth moment. The squared
+contribution on the default event is bounded by that on the
+nonempty event times the ratio of the two probabilities, since
+the predictor is centered. Also $\Var I_j\le (1+bp)\E I_j$
+by \eqref{cov}, and $\E I_j\le bp=o(1)$.
+
+For $\lambda_j<\epsilon$, on a nonempty report the difference
+$T_j-I_j$ is nonzero only if $T_j\ge2$. Its second moment
+there is at most $2\lambda_j^2$. The conditional mean of
+$T_j-I_j$ on the empty report is bounded by
+$\lambda_j/(1-bp)$. Hence the squared prediction cost for
+replacing $\E[T_j\mid X_j]$ by $I_j$ is $O(\lambda_j^2)$,
+also after centering. Sum variances using independence and then
+send $\epsilon$ down to zero. Finally
+$\Var I_j=(1+O(bp))\E I_j$ by \eqref{cov} and
+$\E I_j\le bp$. This proves \eqref{predict}, also for any
+deterministic subset of blocks with the same normalization, centering at the selected mean and
+using only the selected reports in the predictor.
+
+\subsection{The correction under intermediate likelihoods}
+
+Let $h/m\to\gamma<1$. Theorem~\ref{localclt}, \eqref{predict}
+and bounded Lipschitz continuity of $g_\gamma$ give
+\begin{equation}\label{fixed}
+ \E_P\left|\frac{\dd P_F}{\dd P}-
+                  g_\gamma\left(\frac{I-h'}{\sqrt m}\right)\right|^2=o(1).
+\end{equation}
+For $\gamma=0$ this already proves the statement.
+The count laws under $R$ and $P$ can differ. To show that the
+Gaussian correction factors from the limiting experiment, we
+control the count under each intermediate likelihood.
+
+Fix $0<s<1$ and write $H_j=H_s(R_j,P_j)$.
+If $\Ex$ is perfect then $H_s(R,P)\to0$, and \eqref{fixed},
+boundedness of $g_\gamma$ and H\"older imply $H_s(R,P_F)\to0$.
+Otherwise $\prod_j H_j$ stays bounded away from zero and
+$\sum_j(1-H_j)=O_s(1)$. Use the independent intermediate block
+laws $W_j=R_j^{1-s}P_j^s/H_j$, interpreting powers pointwise on
+the finite spaces. Under $W=\bigotimes W_j$,
+\begin{equation}\label{tiltclt}
+                   (I-h')/\sqrt m\ \Longrightarrow\ N(0,\gamma).
+\end{equation}
+To see this, $H_j W_j$ is dominated by $M_j=(1-s)R_j+sP_j$
+and their mass difference is $1-H_j$. Both $R_j,P_j$ have
+the same mean for $I_j$ and variance $(1+O(bp))\E I_j$.
+Moreover for any $a>0$ and fixed positive integer $r$,
+\[
+ \E_{M_j} I_j^r e^{a I_j}\le C_{a,r}\E I_j.
+\]
+For $P_j$ sum over a distinguished reported site and dominate
+the remaining active occupancy under isolation by independent
+bits of rate $p$, by association. Under $R_j$ the argument is
+immediate. The bound also holds under $W_j$ up to a constant
+as $H_j\to1$ uniformly. Truncate at $I_j\le K\log m$ with
+$K$ large. The total changes from $M_j$ to $W_j$ in the first
+and second moments are $O(\log m)$ and $O(\log^2m)$ respectively,
+using $\|M_j-W_j\|_1\le2(1-H_j)$ and summing the tails.
+The total variance changes by $o(m)$ since all individual means
+are bounded. The fourth moments sum to $O(m)$, proving
+\eqref{tiltclt} by Lyapunov or Chebyshev.
+
+Using \eqref{fixed} in the transform costs $o(1)$ by
+$|a^s-b^s|\le |a-b|^s$ and H\"older. Thus
+\[
+ H_s(R_F,P_F)=H_s(R,P)\E_W g_\gamma((I-h')/\sqrt m)^s+o(1)
+       \longrightarrow H_s(\Ex) H_s(\mathcal V_\gamma).
+\]
+The last identity follows by writing the normal likelihood
+at a standard normal variable $G$ as $g_\gamma(\sqrt\gamma G)$.
+Lemma~\ref{canonical} gives the assertion.
+
+\paragraph{The endpoint.}
+If $\gamma=1$, choose any fixed $0<a<1$ and keep a deterministic
+selection of blocks with total expected reports $am+o(m)$.
+This is possible since every block mean is at most $bp$.
+The remaining blocks give constant observations. By \eqref{predict}
+the predictor fraction for the selection tends to $a$.
+Its centered count divided by $\sqrt m$ tends under the independent
+null to $N(0,a)$, by the independent bit central limit theorem
+and the null comparison. Under the true fixed-size rule it tends
+to $N(0,a(1-a))$ by \eqref{fixed} for the selection and the
+ordinary central limit theorem for the selected independent blocks
+before conditioning. Testing on a centered interval and sending
+$a$ to one gives perfect discrimination.
+
+\paragraph{Sharpness for a prescribed fraction.}
+For $0<\gamma<1$ add isolated vertices to any realization of
+Theorem~\ref{class}, each in its own block, in number asymptotic
+to $\gamma N/(1-\gamma)$ with $N$ the original size.
+Round to a multiple of $k$ in the construction. For $\gamma=1$
+use a multiple growing faster than $N$, for example $kN$.
+The Bernoulli experiment is unchanged up to equivalence, since
+the new bits are independent with the same laws in both states.
+All locality and size assumptions persist. These last examples
+allow disconnected hosts. This completes Theorem~\ref{size}.
+
+\begin{remark}
+The additional experiment is itself infinitely divisible.
+For $0<\gamma<1$ its log transform is
+\[
+ -\tfrac{s}{2}\log(1-\gamma)
+   -\tfrac12\log(1+s\gamma/(1-\gamma)).
+\]
+Writing $u=\gamma/(1-\gamma)$, its measure in \eqref{exponent}
+is the image under $r=e^{-t}$ of
+$(1-e^{-t/2})^2 e^{-t/u}\dd t/(2t)$ on $t>0$.
+This follows by differentiating the elementary integral for
+$\log(1+su)$ in $s$ and using its value at zero.
+In particular it puts mass strictly between zero and one,
+even on linear hosts. This is why the restriction on $h/m$
+matters when interpreting the table for fixed size.
+\end{remark}
+
+\section{Five affinities distinguish the square grid}\label{separate}
+
+The variance correction in Remark~6.1 can put mass below one,
+so the support test in Theorem~\ref{class} alone does not exclude
+a fixed-size approximation. We give a finite set of transforms
+that works even with this correction.
+
+Fix $0<d\le1/4$ and define $a_j$ by
+\[
+ f(x)=x(x-1)^2\big((1-x-d)^2-d^2/300\big)
+       =\sum_{j=1}^5 a_j x^j,\qquad
+ \mathcal T_d(\Ex)=\sum_{j=1}^5 a_j\log H_{j/6}(\Ex).
+\]
+Only nonperfect experiments enter this definition.
+
+\begin{theorem}\label{five}
+For every nonperfect limit in the middle row of Theorem~\ref{class},
+also after multiplication by any $\mathcal V_\gamma$ with
+$\gamma<1$, one has $\mathcal T_d\ge0$. For the Poisson experiment
+of means $q,\eta q$ with $q>0$ and $\eta=(1-d)^6$ one has
+\[
+                  \mathcal T_d=-q(1-d)d^4/300 .
+\]
+\end{theorem}
+\begin{proof}
+The double zero at one cancels the constant and linear terms
+in \eqref{kernel}. Thus the functional integrates
+$f(r^{1/6})/(\sqrt r-1)^2$ against the limiting measure.
+The integrand vanishes at zero and infinity and is nonnegative
+for $1\le r<\infty$, using continuity at one. For a Poisson
+experiment summation gives $q f(\eta^{1/6})$ directly.
+
+For the variance factor with $0<\gamma<1$, put $u=\gamma/(1-\gamma)$
+and $z(t)=1-e^{-t/6}$. By Remark~6.1 it suffices to integrate
+$(z(t)-d)^2-d^2/300$ against the finite positive measure
+\[
+                \dd M(t)= e^{-t/6}z(t)^2 e^{-t/u}\frac{\dd t}{2t},
+                 \qquad t>0 .
+\]
+Let $I=\{3d/4\le z(t)\le5d/4\}$. On $I$, $z(t)\le5/16$ and
+\[
+ \frac{z(t)}4\le z(t/4)
+   =\frac{z(t)}{1+e^{-t/24}+e^{-2t/24}+e^{-3t/24}}
+   \le\frac{z(t)}3 .
+\]
+Indeed the denominator is at least $4-3z(t)>3$.
+Hence $I/4$ lies outside $I$ and has mass at least $M(I)/16$
+by substitution. The complement of $I$ carries at least $1/17$
+of the total mass, and there $(z-d)^2\ge d^2/16$.
+Since $1/272>1/300$, the integral is nonnegative. The case
+$\gamma=0$ contributes zero.
+\end{proof}
+
+\begin{corollary}[A grid obstruction]\label{grid}
+Consider the square grid of side $n$ with all collinear triples.
+Let $m/n\to c_0=\pi/\sqrt{12}$ and assume the Bernoulli mean
+$h$ of the isolate count satisfies
+\[
+            h^2\log n\log\log n/n\to B_0\in(0,\infty).
+\]
+In either sampling rule the distance of its binary experiment
+from any sequence satisfying the middle row's assumptions
+(and \eqref{many} for fixed size) stays bounded away from zero.
+\end{corollary}
+\begin{proof}
+We use the grid estimates of \cite[Sections 6--7]{BP}.
+With $q=B_0/32$ and $\eta=e^{c_0}/(1+c_0)^2$, under the independent
+reference $R$ the count $J$ of pairs sharing a row or column
+tends to $\Poi(q)$. The true Bernoulli law has density within
+$o(1)$ in $L^1(R)$ of $\exp((1-\eta)q)\eta^J$.
+Indeed the cited proof gives this for the auxiliary likelihood,
+with vanishing total variation error to the true law.
+Taking fractional powers proves convergence of every $H_s$
+to that of the Poisson experiment of means $q,\eta q$.
+
+The true fixed-size law has vanishing total variation difference
+from the true Bernoulli law by \cite[Section 7]{BP}. To use the
+fixed-size null as well, condition on the presence of one site
+and sandwich its decreasing isolation event at rates
+$p(1\pm\log m/\sqrt m)$ on the other sites. The binomial tail
+cost is smaller than any inverse power of $m$. The site product
+formula in \cite[Section 4]{BP} is polynomially bounded below
+and has first log derivative in the rate multiplier $O(\log m)$
+uniformly. In detail there are $O(j)$ primitive directions of
+height $j$, each with $O(n/j)$ sites, so the sum of the squared
+line lengths times $p^2$ is $O(\log m)$. In the product of
+capacity-one probabilities the linear terms cancel. Thus each
+marginal changes by relative $O(\log^2 m/\sqrt m)$, giving
+summed squared Hellinger cost $O(h\log^4m/m)=o(1)$.
+
+Now $0<1-\eta^{1/6}<1/4$ since $c_0\in(0,1)$ and
+$e^{c_0}/(1+c_0)^2\ge e/4$. Use this value of $d$.
+Any subsequence of approximating hosts at vanishing distance
+would have a further subsequence with convergent Bernoulli
+experiments and convergent $h/m$ by compactness. Its limit under
+the chosen rule would be nonperfect and have nonnegative
+$\mathcal T_d$ by Theorems~\ref{class}, \ref{size} and \ref{five},
+contradicting the strictly negative grid value.
+\end{proof}
+
+The obstruction is to two-way simulation of both states.
+It uses the block assumptions on the proposed approximants.
+It places no restriction on a single law generated with the
+state revealed.
+
+\paragraph{Scope and verification.}
+The supplementary program checks finite block probabilities,
+transform masses and the conditional second moment identity
+on small inputs. The results here classify detection experiments
+and do not give deterministic bounds for general position sets.
+OpenAI Codex (GPT-6, December 2026) was used for mathematical
+exploration, proof development, drafting, typesetting and verification
+code. Independent human verification remains to be done.
+
+\begin{thebibliography}{9}
+\bibitem{AT} R. Arratia and S. Tavar\'e,
+\href{https://arxiv.org/abs/1308.3279}{Independent process approximations
+for random combinatorial structures}, \emph{Adv. Math.}
+\textbf{104} (1994), 90--154.
+\bibitem{JMS} A. Janssen, H. Milbrodt and H. Strasser,
+\href{https://doi.org/10.1007/978-1-4615-7261-9}{Infinitely Divisible
+Statistical Experiments}, Lecture Notes in Statistics 27,
+Springer, 1985.
+\bibitem{T} E. Torgersen,
+\href{https://www.cambridge.org/core/books/comparison-of-statistical-experiments/405F64D2A2FB3A4E6A1893C1C8A4A60B}{Comparison of Statistical Experiments},
+Cambridge University Press, 1991.
+\bibitem{BP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/dc44ebb53c5042f3d3ce670591de5e54637e87e2/manuscripts/boundary-pairs/pairs.pdf}{Detecting dependence among isolated lattice points}.
+Project manuscript, Section 2.
+\end{thebibliography}
+\end{document}
