@@ -1,7 +1,13 @@
+Matching flow counts on all slices, unchanged edges: 187
+Bernoulli cut MI / full KL / axial count KL in nats 0.09787576 0.13141518 0.03696343
+fixed cut MI / full KL / axial count KL in nats 1.15789083 1.35634116 0.54693420
 Exact past projection inequalities: 9
 3x3, m=3, 230 patterns, 4608 deletion squares
 Bernoulli TV full / axial list / axial event 0.12817295 0.10564340 0.01987485
 fixed TV full / axial list / axial event 0.71157223 0.47888577 0.33970124
+Matching flow counts on all slices, unchanged edges: 241896
+Bernoulli cut MI / full KL / axial count KL in nats 0.11377855 0.18771187 0.03499721
+fixed cut MI / full KL / axial count KL in nats 1.24782070 1.47642266 0.36575989
 4x4, m=4, 4812 patterns, 1966080 deletion squares
 Bernoulli TV full / axial list / axial event 0.16751193 0.10713294 0.00159871
 fixed TV full / axial list / axial event 0.69825868 0.41008543 0.15935353

@@ -52,8 +52,11 @@ extinction threshold. At the transition only pairs in rows or
 columns matter. Farther into the regime of small error, oblique
 pairs contribute a positive fraction. At $m=n$, recording even
 the endpoints of every row or column pair retains less than 43\%
-of the leading total variation distance.
-The relevant cutoff is in the height of the primitive direction.
+of the leading total variation distance. Yet the number of such
+pairs retains all first-order relative entropy. We determine how
+the contribution of oblique pairs decreases with independent
+repetitions and show that the total axial count suffices at the
+scale of nontrivial limiting power.
 We also give a quantitative reduction for general binary processes
 from site dependence to independent Poisson counts indexed by pairs.
 \end{abstract}
@@ -140,6 +143,72 @@ Use $\int g^2\ge1$, $e>2.718$ and $\pi<22/7$.
 The comparison is with the product of the Bernoulli isolation
 probabilities. It does not concern the fraction of pairs on axes.
 
+\subsection*{What changes with repeated observations?}
+
+Let $J_0$ count unordered axial pairs of reported points. For a
+set $U\subseteq\G$ let $P_U,R_U$ denote the laws restricted to $U$,
+$J_U$ the analogous count there, and
+$q_U=\E_R J_U=\sum_{xy\ {\rm axial\ in}\ U}\pi_x\pi_y$.
+Write $D(P\|R)$ for relative entropy in nats, and
+$\psi(t)=t\log t-t+1$ for $t>0$. The total correlation
+$\mathcal I(P)$ is the relative entropy to the product of the
+actual marginals \cite{W}. This product minimizes forward relative
+entropy over all product laws, by expanding the logarithm.
+
+\begin{theorem}[Information on every subset]\label{information}
+Under either sampling rule, uniformly in deterministic $U\subseteq\G$,
+\[
+ \mathcal I(P_U)=D(P_U\|R_U)+o(B)=\psi(\eta)q_U+o(B),
+ \qquad
+ D(P_U\|R_U^{(\eta)})=o(B),
+ \quad
+ \frac{\dd R_U^{(\eta)}}{\dd R_U}
+     =\frac{\eta^{J_U}}{\E_R\eta^{J_U}} .
+\]
+Thus $D(P\|R)\sim\psi(\eta)a B$, and the relative entropy between
+the two laws of $J_0$ has the same equivalent. For disjoint $U,V$,
+the mutual information under $P$ between the two restrictions is
+\[
+ \psi(\eta)\sum_{\substack{x\in U,\ y\in V\\xy\ {\rm axial}}}
+                           \pi_x\pi_y+o(B).
+\]
+The errors are absolute on scale $B$, including when the main sum is small.
+\end{theorem}
+
+Take $k=k_n\ge1$ independent repetitions. Put $M=kB$ and
+$J^{[k]}=\sum_{i=1}^k J_{0,i}$. Write $D_{*,k}$ for the smallest
+total variation distance of $P^{\otimes k}$ from a product over
+all sites and repetitions, allowing a separate parameter for every bit.
+
+\begin{theorem}[Repeated observations]\label{repeated}
+For either rule $D_{*,k}\sim\TV(P^{\otimes k},R^{\otimes k})$.
+Both have the following asymptotics:
+\begin{align*}
+ M\to0,\quad \log(1/M)/L\to v &:\
+        \big((1-\eta)a+v b+o(1)\big)M,\\
+ M\to M_0\in(0,\infty)&:\
+        \TV(\Poi(\eta a M_0),\Poi(a M_0))+o(1),\\
+ M\to\infty &: \ 1-o(1).
+\end{align*}
+In the first case, the union over the repetitions of the events in
+Theorem~\ref{test} attains the leading distance, with $M$ replacing
+$B$ in the cutoff. In the middle
+case $J^{[k]}$ converges in total variation to the indicated Poisson
+laws under the respective states. Given only this sum, one can
+simulate the entire collection with $o(1)$ total variation error
+under either state using the same randomized rule.
+\end{theorem}
+
+For example, at $m=n$ and $k=\lfloor n^\xi\rfloor$,
+$0\le\xi\le2A-1$, the oblique coefficient falls from $(2A-1)b$
+to zero as $(2A-1-\xi)b$. Take $k\sim1/(aB)$ instead. The limiting
+count has mean $e/4$ in the true model and one under independence.
+Choosing the true model exactly when the count is zero attains
+limiting distance $\exp(-e/4)-e^{-1}$, since the Poisson likelihood
+ratio is above one only at zero. The single-observation
+loss of more than half the leading distance is consistent with this
+conclusion because a simulation error of $o(1)$ need not be $o(B)$.
+
 \paragraph{Method and scope.}
 We compare the conditional probability of each bit given earlier
 bits with a linear function of those bits. A smooth truncation
@@ -160,7 +229,8 @@ contain the boundary profile, the transition for the specified
 Poisson law (also jointly with an optimum), and a reduced Palm
 expansion. We include the needed proofs. The relative error
 as $B\to0$, the optimality over all product laws, and the
-general pair comparison are the focus here. This is a focused
+general pair comparison are developed here together with information
+bounds for arbitrary subsets and an analysis of repeated observations. This is a focused
 revision with shared material, intended for review together
 with those drafts.
 
@@ -282,6 +352,47 @@ Replacing the independent bits by Poisson counts costs at most
 $O((\sum_x\rho_x^2)^2)$ for the bounded unsmoothed test, which
 is sufficient since distances are at most one. The resulting
 sum is exactly the log density of $Q_1$ under $Q_0$.
+\end{proof}
+
+\subsection{A relative entropy comparison}
+
+For dependent binary variables the total correlation appears in the
+Poisson approximation bound for their sum in \cite{KHJ}. Here we
+evaluate that quantity for the full labelled vector. The next estimate
+does not require $r_0$ or the entropy to tend to zero.
+
+\begin{proposition}\label{binaryentropy}
+Under the hypotheses of Theorem~\ref{comparison}, put
+$\Lambda=1+\max_x\log(1/\rho_x)$. Then
+\[
+ \left|D(P\|R)-\sum_{y<x}\rho_x\rho_y\psi(1+\beta_{xy})\right|
+ \ll \Lambda\big(e(1+d)+hd^2\big)+\sum_x\rho_x^2 .
+\]
+The same bound with the original right hand side holds for the laws
+and the pair sum restricted to any subset of the sites.
+\end{proposition}
+\begin{proof}
+Let $H_\rho(q)$ denote the relative entropy of a Bernoulli bit of
+parameter $q$ against one of parameter $\rho$. For
+$z=\rho f(s)$, the secant slopes
+$(H_\rho(q)-H_\rho(z))/(q-z)$ are $O(1+\log(1/\rho))$ in absolute
+value, uniformly on $[0,1]$. By convexity use the two endpoint
+secants, $z\asymp\rho$, $z\le1/2$, $H_\rho(0)=O(\rho)$,
+$H_\rho(z)=O(\rho)$ and $H_\rho(1)=\log(1/\rho)$.
+This avoids any lower bound on the actual conditional probabilities.
+
+Apply the entropy chain rule with conditionals $\rho_x t_x$
+under $P$. Replacing each conditional in the divergence by
+$\rho_x f(s_x)$, keeping the past distributed according to $P$,
+costs $O(\Lambda(e(1+d)+hd^2))$ by the projected estimate and
+\eqref{smooth} for $f$. Now
+$H_\rho(\rho f(s))=\rho\psi(f(s))+O(\rho^2)$ uniformly.
+Apply \eqref{smooth} to $u=\psi\circ f$, whose second derivative is
+bounded and whose value and derivative vanish at zero. This gives
+$\E_P u(s_x)=\sum_{y<x}\rho_y\psi(1+\beta_{xy})+O(d^2)$.
+Summing proves the estimate. Projection contracts the signed errors
+$e_x$ for retained sites because every discarded $D_y$ projects to
+zero. All the other bounds also persist under restriction.
 \end{proof}
 
 \subsection{Possible limits of the pair likelihood}
@@ -640,8 +751,8 @@ Use coordinates $x=(a,b)$ measured from the left edge, where $aL\ell/n\to t\in(0
 \end{equation}
 The integrand including the factor $s$ is bounded. Write $\lambda_v(y)$ for the length of the interval of real $z$ such that $(0,y)+zv\in[0,1]^2$. Put
 \begin{align}
- g(z)&=\log(1+z)-z+z^2/2,\nonumber\\
- H_c(y)&=\exp\left\{-c^2[D(y)+y(1-y)]+\sum_v g(c\lambda_v(y))\right\},\label{eq:H}\\
+ \chi(z)&=\log(1+z)-z+z^2/2,\nonumber\\
+ H_c(y)&=\exp\left\{-c^2[D(y)+y(1-y)]+\sum_v \chi(c\lambda_v(y))\right\},\label{eq:H}\\
  K(c)&=\frac4{Ac}\int_0^1 H_c(y)\,dy .\label{eq:K}
 \end{align}
 The sum is absolutely convergent since $\lambda_v(y)\le 1/\|v\|_\infty$. In particular $H_c$ is bounded above and away from zero, uniformly on compact $c$-ranges. It is continuous in the interior
@@ -683,7 +794,7 @@ In the middle range $u\le h\le bu/a$, we have $a'>b'$ eventually, and the produc
 Multiplying by $1/u$ and summing over $u\le a$ gives
 $A\log a\log(b/a)+O(1+\log(b/a))$, since $\sum_{u\ge1}\tau(u)/u^2<\infty$. Now $\log a\sim L$ and $\log(b/a)\sim\ell$, so the positive slopes contribute $At(1-y)$ after normalization. Reflecting the second coordinate gives $Aty$ from the negative slopes. This proves \eqref{eq:cross}.
 
-For any fixed $v$, $m_v/n\to\lambda_v(y)$. Adding $p^2\binom{m_v}{2}$ to the logarithm of the corresponding factor in \eqref{eq:single} leaves a term tending to $g(c_0\lambda_v(y))$. The uniform majorant $C\|v\|_\infty^{-3}$ permits summation. This proves the local assertion.
+For any fixed $v$, $m_v/n\to\lambda_v(y)$. Adding $p^2\binom{m_v}{2}$ to the logarithm of the corresponding factor in \eqref{eq:single} leaves a term tending to $\chi(c_0\lambda_v(y))$. The uniform majorant $C\|v\|_\infty^{-3}$ permits summation. This proves the local assertion.
 
 For the sum, assign each point to a nearest side, breaking ties deterministically. Now let $a\le b$ denote the two distances as in Lemma~\ref{lem:side}. The summands $n^{Ac^2}w_x$ are bounded. Points with $a<n/L^2$ contribute $O(n^2/L^2)$, and those with $a\ge n/L^{4/5}$ contribute $O(n^2\exp(-c_1 L^{1/5}))$ by \eqref{eq:sidelower}. Among the remaining points, those with $b\le n/L^{2/5}$ number $O(n^2/L^{6/5})$. All three bounds are $o(n^2/(L\ell))$. Elsewhere $\log(eb/a)\ge(2/5)\ell$, so the summands are bounded by $C\exp(-c_2 aL\ell/n)$.
 On each side, use the scaled normal distance $t$ and the tangential coordinate $y$ in the original orientation. The cell area is $L\ell/n^2$. Dominated convergence for the corresponding step functions gives the asserted asymptotic, since $4c\int_0^\infty e^{-Ac^2t}\,dt=4/(Ac)$. The argument works along every convergent sequence of parameters in a compact interval, and $K$ is continuous by \eqref{eq:H} and dominated convergence.
@@ -1161,71 +1272,154 @@ at the three nodes is $o_1(B)$, so $m\nabla^2 Q_m=o_1(B)$.
 At $t=0$ the expectation equals
 $Q_m+m(1-p)\nabla^2 Q_m/2$, proving \eqref{transferbound}.
 
-\subsection{Within a subpower factor of the square root}
+\subsection{A multiplicative comparison on typical reports}\label{flowsection}
 
-Now $\alpha_0=1/2$, $h=n^{1/2+o(1)}$ and $B=n^{o(1)}$.
-At each size $j$ within $\sqrt n\log n$ of $m$, let $D(S)$
-be the number of deletions changing the pattern and $A(S)$
-the number of additions from the complement changing it. We claim
-\begin{equation}\label{flow}
- \Var(D(S)/j)+\Var(A(S)/(N-j))\le h n^{-2+o(1)} .
+We prove a stronger form of the size comparison, needed for entropy
+even when $B$ diverges. Write $P_B=P(1)$ and choose any fixed
+$0<\epsilon<\min(\alpha_0,1-\alpha_0)/4$. Put
+$\delta_n=n^\epsilon\sqrt{h/n}$. In this subsection a negligible
+error is $O_A(n^{-A})$ for every fixed $A>0$, uniformly over events.
+
+\begin{proposition}\label{flow}
+For some negligible $r_n\ge0$ and every event $E$ of the report,
+\[
+ Q_m(E)\le (1+O(\delta_n))P_B(E)+r_n,
+ \qquad
+ P_B(E)\le (1+O(\delta_n))Q_m(E)+r_n.
+\]
+In particular $\delta_n=o(1)$ and $\delta_n^2=o(B)$.
+\end{proposition}
+
+\begin{proof}
+Throughout take $|j-m|\le2\sqrt n\log n$ and a uniform $j$-set $S$.
+Let $D(S)$ count deletions changing the report in at least
+one position and $A(S)$ count such additions from the complement.
+For $F(S)=D(S)$ or $A(S)/n$ we show that for all fixed powers
+$r=2,4,8,\ldots$,
+\begin{equation}\label{move}
+                  \E|F-\E F|^r\le h^{r/2}n^{o(1)}.
 \end{equation}
-Delete a uniform member $v$ to get $S'$. For $D$, apart from
-the edge at $v$ itself, a change of the status of a deletion
-at $w$ requires a single label depending on both $v,w$ on their
-square. Indeed on one parallel edge some label changes and on
-the other none does. Thus
-$\E|D(S)-D(S')|\le h n^{-1+o(1)}$ by the second deletion estimate
-with $i=1,2$. Similarly
-$\E|A(S)-A(S')|\le1+N h n^{-2+o(1)}$, applying the square
-estimate to $S+w$ with $w$ a uniform outside point. Its two
-distinguished members are a uniform ordered pair.
+The centring is at size $j$. We first give the local estimates
+needed for this assertion.
 
-Except on tails smaller than any power of $n^{-1}$, these two
-absolute differences are at most $n^{o(1)}$ and $n^{1+o(1)}$
-respectively. Here are details. Uniformly in $z$, the number of
-pairs of other sampled points collinear with $z$ is polylogarithmic
-and $\sum_{y\in S}m_z(y)\le n L^3$ with this probability.
-For the first assertion use the binomial model of mean $j$.
-Each line has bounded mean and at most $L^2$ occupants on the
-good event. The number of lines through $z$ with two other
-occupants is a sum of independent indicators with mean $O(L)$,
-so is at most $L^3$ with the required tail. For the second
-assertion take exponential moments of the sum divided by $n$,
-whose independent summands are bounded by one with total mean
-$O(L)$. Conditioning on size costs only a polynomial factor.
-These bounds pass to $S'$.
+Except with negligible probability, uniformly in $z$, the number
+of pairs of other sampled points collinear with $z$ is polylogarithmic
+and $\sum_{y\in S}m_z(y)\le n L^3$. Indeed work first with the
+binomial model of mean $j$. Every line has bounded mean occupancy
+and at most $L^2$ occupants outside a negligible event. The number
+of lines through $z$ with two or more other occupants is a sum of
+independent indicators of total mean $O(L)$, so is at most $L^3$
+with the required tail. For the second assertion use exponential
+moments of the sum divided by $n$, whose independent summands are
+bounded by one with total mean $O(L)$. Conditioning on size costs
+only a polynomial factor. The bounds pass to all subsets of $S$.
 
-Deleting $v$ alters triple lists only for $v$ and its partners
-in occupied triples, a polylogarithmic set. A bad deletion removes
-an isolate or destroys all triples through another occupied site,
-so only those lists and their members matter for changes in $D$.
-A bad addition is itself isolated or destroys an old isolate.
-Changes of the first kind require a line from $v$ through a
-sampled site. For each changed isolate use the same line sum
-at that isolate. For unchanged isolates a lost obstruction uses
-$v$ and is already counted. This gives the two asserted bounds.
+Let $U$ count sampled sites that can be made isolated by deleting
+at most two other members. Let $V$ count outside sites that could
+be added as isolates after at most one deletion. For every fixed
+positive integer $s$,
+\begin{equation}\label{attain}
+                  \E U^s+\E(V/n)^s\le h^s n^{o(1)} .
+\end{equation}
+Delete $d=\lfloor n/\log n\rfloor$ uniform members. Given $S$,
+each attainable site counted by $U$ is realized with probability
+$\gg L^{-2}$ by deleting a witness set and retaining the site.
+For $V$ the analogous probability of having a clear pencil
+(no pair through the site) is $\gg L^{-1}$. Apply conditional
+Jensen to the counts at size $j-d$. The isolate count there has
+$s$th moment $O_s(h^s)$ by Section~\ref{separation}. For the count
+of clear pencils use the same argument without requiring occupation
+of their centres. In detail, for distinct centres $x_1,\ldots,x_b$,
+$b\le s$, omit their joining lines and merge the remaining tests
+as in Section~\ref{lines}. This bounds the joint probability by
+$O_s(\prod_i(\pi_{x_i}/p))$. To transfer this upper bound to size $j-d$
+use monotonicity at Bernoulli rate $(j-d)/N$ and the probability,
+bounded below, of at most $j-d$ successes. The rate change is
+absorbed by the logarithmic derivative estimate. Summing over
+distinct centres and allowing repetitions gives $O_s((nh)^s)$.
+This proves \eqref{attain}.
 
-Multiply the first-moment estimates by these bounds to control
-second moments. For a uniform swap compare the two sets through
-their intersection, applying the deletion estimate at both ends.
-The variance of a function on the uniform slice is at most $j$
-times the mean squared swap difference: expose the $j$ members
-in order, couple two possible next choices by transposition,
-and use conditional Jensen on the martingale increments.
-After averaging, a nontrivial swap has the uniform distribution
-by symmetry. This proves \eqref{flow}.
+Write $\Delta_v F=F(S)-F(S\setminus\{v\})$. On the good event
+above we have
+\begin{equation}\label{localmoves}
+ \max_{v\in S}|\Delta_v F|\le n^{o(1)},\qquad
+ \sum_{v\in S}|\Delta_v F|\le n^{o(1)}(1+U+V/n).
+\end{equation}
+Here are the details of the two counts.
+\begin{itemize}
+\item For $D$, a changed deletion status at $w\ne v$ requires a
+single label depending on both $v,w$ on the deletion square.
+Indeed on one parallel edge some label changes and on the other
+none does. Such labels are counted by $U$, and each permits
+$O(1)$ ordered pairs by the depth-two tree of Section 7.1 using
+the whole sample as pool. The deleted edge at $v$ itself costs
+one only if a label changes, so the depth-one bound applies.
+For fixed $v$ only $v$ or a partner in a sampled triple through
+$v$ can depend on its deletion. There are polylogarithmically
+many such labels.
+\item For $A$, the extra candidate $v$ itself costs at most one
+per deletion. For $w$ already outside $S$, an addition changes
+the report if $w$ is an isolate on entry or destroys an existing
+isolate. A change of the first condition requires $w$ counted by
+$V$. For each such $w$ at most two deletions can clear a nonempty
+family of obstructing pairs, by considering any one pair.
+For fixed $v$, the possible $w$ lie on lines through $v$ and
+another sampled point, at most $n L^3$ candidates.
+For the second condition, count first the isolates whose status
+changes upon deleting $v$. There are polylogarithmically many for
+fixed $v$ and $O(U)$ summed over $v$, by the depth-one bound.
+For each, the line sum bounds the possible $w$ by $n L^3$.
+For an unchanged isolate a lost obstruction must use $v$.
+At fixed $v$ the same $n L^3$ bound applies, and summed over $v$
+each original isolate contributes at most $n L^3$ by its own
+line sum. Divide these estimates by $n$.
+\end{itemize}
+Consequently $Z(S)=\sum_{v\in S}|\Delta_v F|^2$ satisfies
+$\|Z\|_s\le h n^{o(1)}$ for every fixed integer $s\ge1$.
+Use \eqref{attain} on the good event and polynomial bounds elsewhere.
 
-In the coupling from $S$ to $S'$ the unchanged edges give
-the same subprobability law of the pattern at both ends.
-The endpoint weights are $1-D(S)/j$ and
-$1-A(S')/(N-j+1)$ with common mean $1-O(h n^{-1+o(1)})$.
-After normalization each differs from the corresponding uniform
-law in total variation by at most $\sqrt h\,n^{-1+o(1)}$
-by \eqref{flow}. Hence the same order bounds
-$\TV(Q_j,Q_{j-1})$. Sum over $\sqrt n\log n$ steps on either
-side and use binomial concentration. The resulting error
-$n^{-1/4+o(1)}$ is $o(B)$, completing \eqref{transferbound}.
+For any function $g$ on the two adjacent slices we have
+\[
+ \Var_j(g)\le4\E_j\sum_{v\in S}|g(S)-g(S\setminus\{v\})|^2 .
+\]
+Indeed expose the $j$ members in random order and couple two next
+choices by transposition in the remaining ordering. Conditional
+Jensen bounds each martingale variance by the expected squared
+difference of coupled terminal values. After averaging, a nontrivial
+swap is uniform by symmetry. Compare both ends through their
+intersection and sum over the $j$ steps. This proves the inequality.
+
+For $r=2$ apply it to $F$. For larger dyadic $r$ apply it to
+$g=(F-\E_j F)^{r/2}$, using the same constant on both slices.
+With $X=F-\E_j F$, the power difference bound gives
+\[
+ \E|X|^r\le (\E|X|^{r/2})^2+
+ C_r\E\left[|X|^{r-2} Z+\sum_v|\Delta_v F|^r\right].
+\]
+The last sum has expectation at most $h n^{o(1)}$ by
+\eqref{localmoves}. The mixed term is at most
+$\|X\|_r^{r-2}\|Z\|_{r/2}$ by H\"older. Induction now gives
+\eqref{move}, by absorbing half the left side with Young's inequality.
+
+Couple $S$ to the set obtained by deleting a uniform member.
+Unchanged edges induce the same subprobability law of the report at
+both ends, with weights $1-D(S)/j$ and $1-A(S')/(N-j+1)$ at the
+two endpoints $S,S'$. Their common mean is
+$1-O(h n^{-1+o(1)})$ by Section 7.1. By \eqref{move} and Markov
+with arbitrarily large fixed powers, both weights differ from this
+mean by at most $n^{\epsilon/2}\sqrt h/n$ outside negligible events.
+Thus each event probability at one size is at most the other
+times $1+O(n^{\epsilon/2}\sqrt h/n)$ plus negligible error, in
+either direction. Iterate over $\sqrt n\log n$ adjacent sizes.
+The multiplicative error is $1+O(\delta_n)$, so the additive errors
+remain negligible. Average against the binomial size law, whose
+tail beyond this interval is negligible. Finally
+$h=n^{1-\alpha_0+o(1)}$ gives both assertions on $\delta_n$.
+\end{proof}
+
+For $\alpha_0=1/2$ we have $B=n^{o(1)}$, so the proposition
+gives \eqref{transferbound} immediately. This completes the size
+transfer for bounded $B$.
 
 \section{Optimizing the independent model}
 
@@ -1278,11 +1472,173 @@ which is also $o(1)$ since $h=o(n/\sqrt F)$.
 Together with \eqref{transferbound} this proves
 Theorems~\ref{main} and \ref{test}.
 
+\section{Information carried by axial pairs}
+
+\begin{proof}[Proof of Theorem~\ref{information}]
+First use Bernoulli sampling. Proposition~\ref{binaryentropy},
+\eqref{firstpalm} and \eqref{palmexp} give, uniformly in $U$,
+\begin{equation}\label{projected}
+ D((P_B)_U\|R_U)
+ =\sum_{\{x,y\}\subseteq U}\pi_x\pi_y\psi(1+\beta_{xy})
+ +O\big((h^3+h^2)n^{-2+o(1)}\big).
+\end{equation}
+Indeed all site probabilities are polynomially bounded below by
+the pencil product, and dropping the diagonal costs
+$O(\sum_x\pi_x^2)$ in the weighted Palm error. Since $h/n$ saves a
+power, the error is $o(B)$ throughout the range, even when $B$ grows.
+On axial pairs $\psi(1+\beta_{xy})=\psi(\eta)+o(1)$ uniformly.
+Off the axes use $\psi(1+\beta)\ll\beta^2$ on the allowed range
+and \eqref{precise}. The squared approximation errors cost
+$h^2 n^{-2+o(1)}$. The remaining oblique sum is $o(B)$ by
+Lemma~\ref{heightlaw} with $\phi(r)=r^2$. This proves the desired
+formula in Bernoulli sampling.
+
+\paragraph{Transfer of information.}
+Set $Q=(Q_m)_U$, $P'=(P_B)_U$, $R'=R_U$. All positive masses
+of $P'$ are at least $\exp(-O(n^2\log n))$, by considering a single
+sample realizing the pattern. The same lower bound holds for $R'$
+by the one-site bounds. Also $Q/P'\le O(\sqrt n)$ on the support,
+by conditioning on size. Proposition~\ref{flow} applies after projection.
+Outside an event of negligible mass under both laws, the ratio
+$u=Q/P'$ satisfies $|u-1|\le C\delta_n$. Indeed use the two
+event inequalities on the tails of this ratio, taking $C$ more
+than twice the implied constants and dividing the additive errors
+by a constant times $\delta_n$. Consequently
+\[
+ D(Q\|P')=\E_{P'}\psi(u)=O(\delta_n^2)+\text{negligible error}=o(B),
+\]
+where $\psi(0)=1$. To transfer the cross term note that
+\[
+ \E_{P'}|\log(P'/R')|
+ \le D(P'\|R')+2\TV(P',R')=O(B).
+\]
+For the inequality use $t\log(1/t)\le1-t$ for $0<t<1$.
+The bound follows from \eqref{projected} and Theorem~\ref{main}
+by projection. Thus replacing $P'$ by $Q$ in the expectation of
+$\log(P'/R')$ costs $O(\delta_n B)$ plus negligible error by
+the pointwise log bound on the exceptional event.
+Adding $D(Q\|P')$ proves the formula for $D(Q\|R')$.
+
+At fixed size the true marginal at $x$ is
+$\pi_x(1+O(n^{-1/2} L^2))$ uniformly. Indeed condition on the
+presence of $x$ and sandwich its decreasing pencil test at rates
+$p(1\pm L/\sqrt m)$, using negligible binomial tails, the polynomial
+lower bound and the logarithmic derivative estimate. The sum of
+one-bit divergences to the Bernoulli-sampling marginals is therefore
+$O(h L^4/n)=o(B)$ by the chi-squared upper bound. Subtracting these
+terms gives total correlation under either rule. The mutual
+information formula follows by subtracting the two individual
+total correlations from that of the union.
+
+\paragraph{The tilted law.}
+Write $s=1-\eta$. We have uniformly
+\begin{equation}\label{partition}
+              \log \E_R \eta^{J_U}=-s q_U+o(B).
+\end{equation}
+To see this, order the axial pairs in $U$ and introduce the factors
+$1-sY_e$ one at a time. Under the product law tilted by the previous
+factors the probability of $Y_e=1$ is at most $p_e$ by association.
+For a lower bound let $W$ be the product of previous factors on
+pairs disjoint from $e$. The denominator is at most $\E_R W$.
+In the numerator force the two endpoints of $e$ and use
+$\prod(1-sY_f)\ge1-s\sum Y_f$ on the previous adjacent factors.
+Each remaining endpoint bit, weighted by $W$, has mean at most
+its original mean by association. Thus the probability is at least
+$p_e(1-O(B/h))$ by the axial row bound. Since $B/h=o(1)$,
+$\max_e p_e=o(1)$ and $q_U=O(B)$, summing logarithms proves
+\eqref{partition}. By the two-site estimates of Section~\ref{separation},
+$\E_P J_U=\eta q_U+o(B)$. Hence
+\[
+ D(P_U\|R_U^{(\eta)})
+ = D(P_U\|R_U)-(\log\eta)\E_P J_U+\log\E_R\eta^{J_U}=o(B).
+\]
+Given $J_U$ the tilted law has the same conditional law as $R_U$.
+The entropy chain rule bounds the loss from observing only $J_U$
+by this last divergence. Take $U=\G$ to finish.
+\end{proof}
+
+\section{The number of independent repetitions}
+
+\begin{proof}[Proof of Theorem~\ref{repeated}]
+Write $P_k=P^{\otimes k}$ and $R_k=R^{\otimes k}$.
+All pair statistics below count pairs within a repetition.
+
+\paragraph{Vanishing $M$.}
+Here $B\to0$ and $0\le v\le\theta$. For fixed size first transfer
+to Bernoulli sampling by \eqref{transferbound}, at cost $k\,o(B)=o(M)$.
+Use the product of the auxiliary laws in Section~\ref{likelihood},
+also at cost $o(M)$. Its log likelihood under $R_k$ is the sum
+of the $k$ scores in \eqref{score} up to $o_{L^1}(M)$.
+Repeat the cutoff argument of \eqref{rare} at
+$T_\pm=M^{-1}\exp(\pm\sqrt L)$. More explicitly, the middle
+oblique heights cost $o(M)$ in first absolute moment by
+Lemma~\ref{heightlaw}. Above $T_+$ the sum of the squared weights
+times their pair probabilities is $O(M/T_+)=o(M^2)$.
+The shared-endpoint variance term in \eqref{variance} is
+$kh^3 n^{-2+o(1)}=o(M^2)$. The resulting log likelihood is
+\[
+ ((1-\eta)a+vb+o(1))M
+ -\sum_{i=1}^k\sum_{e\in\mathcal D_M}Y_{i,e}l_e+o_{L^1}(M)
+\]
+where $\mathcal D_M$ contains the axes and oblique heights at most
+$T_-$. The displayed deterministic term can be taken to equal
+$k\sum_{\mathcal D_M}p_e k_e$. The chance of any listed pair under
+$R_k$ is $O(M(1+T_-))=o(1)$. As in Section~\ref{likelihood},
+the union bound for the likelihood deficit and the log lower bound
+on the complement give the asserted distance and event.
+
+\paragraph{Positive finite $M_0$.}
+Under $R_k$ the total axial count tends to $\Poi(aM_0)$ in total
+variation. The factorial moment proof in Section~\ref{likelihood}
+applies on the disjoint union of the $k$ copies, with total axial
+mass $aM_0+o(1)$ and maximum row mass $O(B/h)=o(1)$. On the
+nonnegative integers convergence in law here implies total variation
+by truncating the tail. By Theorem~\ref{information} and additivity,
+\[
+ D\left(P_k\,\middle\|\,
+ \frac{\eta^{J^{[k]}}R_k}{\E_{R_k}\eta^{J^{[k]}}}\right)=o(M)=o(1).
+\]
+By Pinsker we may therefore use the tilted law in total variation.
+The bounded tilt of the null count converges to $\Poi(\eta aM_0)$
+since the normalizer tends to a positive constant. The count is
+sufficient for the tilted comparison, with reconstruction by sampling
+from $R_k$ conditional on the given count. By contraction and the
+triangle inequality this same rule has error $o(1)$ under $P_k$.
+A lower tail of the count attains the displayed limiting distance.
+
+\paragraph{Divergent $M$.}
+The second moment argument in Section~\ref{separation} yields
+$\Var J_0=O(B)+o(B^2)$ under either state for any $B$, using
+the same bounds on overlapping and disjoint pairs. Thus
+$J^{[k]}/M$ converges in probability to $a$ under $R_k$ and to
+$\eta a$ under $P_k$, proving separation.
+
+\paragraph{Arbitrary product competitors.}
+Apply the argument in Section 8 to all $kN$ bits, with total mass
+$kh$. If $M\to0$, the loss of marginal mass on the decreased
+coordinates is $O(M\sqrt{kh})$ for a competitive product.
+The maximum row mass is $O(M(1+T_-)/(kh))$, so the expected
+number of lost listed pairs is $o(M)$ by \eqref{lost}.
+For $M$ tending to a positive finite limit or infinity, a competitor
+at distance bounded away from one can lose only $o(kh)$ marginal
+mass on these coordinates. Indeed the count on any deterministic
+subset differs from its reference mean by $o_{\Pr}(kh)$ under
+$P_k$, by summing the uniform mean and variance estimates at the
+end of Section~\ref{separation} over independent repetitions.
+Under the competing law, the count on decreased coordinates has
+variance at most $kh$. The axial row bound $O(M/(kh))$ gives
+$o(M)$ expected lost pairs. Use the upper tail complementary to
+the optimal lower tail for finite $M_0$, and the separating threshold
+$(1+\eta)aM/2$ for divergent $M$. This proves the lower bounds
+for arbitrary products. Subsequence extraction covers oscillating
+$M$ and height exponents.
+\end{proof}
+
 \paragraph{Scope and verification.}
 The proofs concern the random isolation pattern below extinction.
 The deterministic maximum size of a no-three-in-line set is
 outside their scope. The supplementary script checks finite
-identities and the direction grouping. OpenAI Codex (GPT-6,
+identities and direction grouping, changes under deletion, and information identities. OpenAI Codex (GPT-6,
 December 2026) was used for proof development, drafting,
 typesetting and verification code. This manuscript awaits
 independent human verification.
@@ -1293,6 +1649,12 @@ independent human verification.
 \bibitem{CX} L. H. Y. Chen and A. Xia, Stein's method, Palm theory
 and Poisson process approximation, \emph{Ann. Probab.} \textbf{32}
 (2004), 2545--2569. \href{https://arxiv.org/abs/math/0410169}{arXiv:math/0410169}.
+\bibitem{KHJ} I. Kontoyiannis, P. Harremo\"es and O. Johnson,
+\href{https://arxiv.org/abs/math/0211020}{Entropy and the law of small numbers},
+\emph{IEEE Trans. Inform. Theory} \textbf{51} (2005), 466--472.
+\bibitem{W} S. Watanabe,
+\href{https://doi.org/10.1147/rd.41.0066}{Information theoretical analysis of multivariate correlation},
+\emph{IBM J. Res. Develop.} \textbf{4} (1960), 66--82.
 \bibitem{boundary} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2e2c75954b68f6f27925c236900963fbed9cc15b/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Project manuscript, Sections 2, 11--12 and 15.
 \bibitem{marks} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2e2c75954b68f6f27925c236900963fbed9cc15b/manuscripts/degree-marks/marks.pdf}{How degree variation governs reconstruction of isolates}. Project manuscript, Section 7.
 \bibitem{edge} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2e2c75954b68f6f27925c236900963fbed9cc15b/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?} Project manuscript, Section 4.

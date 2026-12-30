@@ -1,4 +1,4 @@
-"""Exact checks on tiny squares. No limit is tested here. Python 3.10+."""
+"""Finite checks on tiny squares. No limit is tested here. Python 3.10+."""
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product
@@ -66,6 +66,8 @@ def check(n):
     assert sum(bs.values()) == n**N and sum(fs.values()) == comb(N, n)
     for i in sites:
         assert F(sum(w for S, w in bs.items() if S >> i & 1), n**N) == pi[i]
+    move_counts(bad, N)
+    information(n, bs, fs, null, axial)
     # Palm signed approximation projected on each past. Exact L1 inequality.
     if n == 3:
         palm_projection(bs, pi)
@@ -127,7 +129,107 @@ def palm_projection(bs, pi):
     print("Exact past projection inequalities:", N)
 
 
+def move_counts(bad, N):
+    # Unchanged edges on every pair of adjacent slices must have equal
+    # projected multiplicities in the two orientations, label by label.
+    down, up = Counter(), Counter()
+    D, A = {}, {}
+    for S, m in bad.items():
+        D[S] = A[S] = 0
+        j = S.bit_count()
+        for i in range(N):
+            b = 1 << i
+            if S & b:
+                if bad[S-b] == m:
+                    down[j, m] += 1
+                else:
+                    D[S] += 1
+            else:
+                if bad[S+b] == m:
+                    up[j+1, m] += 1
+                else:
+                    A[S] += 1
+    assert up == down
+    assert sum(up.values()) + sum(D.values()) == N * 2**(N-1)
+    for S, out in bad.items():
+        inside = [i for i in range(N) if S >> i & 1]
+        attain = out
+        for i in inside:
+            x = S - (1 << i)
+            attain |= bad[x]
+            for j in inside:
+                if j < i:
+                    attain |= bad[x - (1 << j)]
+        # All affecting directions for a label lie in a tree with at
+        # most 1+2+4 vertices, including the label itself.
+        assert sum(abs(D[S]-D[S-(1 << i)]) for i in inside) <= (
+            (7 + 7*6)*attain.bit_count())
+    print("Matching flow counts on all slices, unchanged edges:", sum(up.values()))
+
+
+def information(n, bs, fs, null, axial):
+    # Exact integer masses up to normalization. Use natural logarithms
+    # only for the information identities, and eta=2/3 as a test tilt.
+    from math import log, fsum, isclose
+
+    def close(a, b):
+        assert isclose(a, b, abs_tol=1e-10, rel_tol=1e-10), (a, b)
+
+    def project(dist, fn):
+        out = Counter()
+        for x, w in dist.items():
+            out[fn(x)] += w
+        return out
+
+    def kl(p, q):
+        a, b = sum(p.values()), sum(q.values())
+        return fsum(w/a*log((w*b)/(a*q[x])) for x, w in p.items() if w)
+
+    def entropy(p):
+        a = sum(p.values())
+        return -fsum(w/a*log(w/a) for w in p.values() if w)
+
+    N = n*n
+    u = sum(1 << i for i in range(0, N, 2))
+    v = (1 << N)-1-u
+    for name, p in (("Bernoulli", bs), ("fixed", fs)):
+        # Information across the cut as the difference of divergences
+        # to the same independent reference.
+        lhs, rhs = kl(p, null), -entropy(p)
+        for mask in (u, v):
+            f = lambda x: x & mask
+            y, z = project(p, f), project(null, f)
+            lhs -= kl(y, z)
+            rhs += entropy(y)
+        close(lhs, rhs)
+        assert lhs >= -1e-10
+        for mask in (u, v, u | v):
+            q = project(null, lambda x: x & mask)
+            a = project(p, lambda x: x & mask)
+            count = lambda x: len(axial[x])
+            jmax = max(map(count, q))
+            tilt = {x: w*2**count(x)*3**(jmax-count(x)) for x, w in q.items()}
+            ca, cq, ct = [project(law, count) for law in (a, q, tilt)]
+            lost = kl(a, q)-kl(ca, cq)
+            close(lost, kl(a, tilt)-kl(ca, ct))
+            assert -1e-10 <= lost <= kl(a, tilt)+1e-10
+            mean = sum(j*w for j, w in ca.items())/sum(ca.values())
+            logz = log(sum(tilt.values())/(sum(q.values())*3**jmax))
+            close(kl(a, tilt), kl(a, q)-mean*log(2/3)+logz)
+            # Under two independent repetitions, tilting commutes with
+            # aggregation of the two counts.
+            conv = lambda law: project({(i, j): x*y for i, x in law.items()
+                                        for j, y in law.items()}, sum)
+            cc, cc0 = conv(ct), conv(cq)
+            assert all(cc[j] == cc0[j]*2**j*3**(2*jmax-j) for j in cc)
+            close(kl(cc, cc0), 2*kl(ct, cq))
+        print(name, "cut MI / full KL / axial count KL in nats",
+              *(f"{x:.8f}" for x in (lhs, kl(a, q), kl(ca, cq))))
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions.")
     for k in [3, 4]:
         check(k)
     for k in [5, 6, 9]:
