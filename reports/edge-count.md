@@ -64,3 +64,23 @@ The statistic is the number of isolates. The sampling rule is unknown and the wi
 * Check the difference of the two class offsets. At a moving window only $j+k=2x$ can give two positive counts on the same scale. In Corollary 6.3, $n$ tends to infinity before the limiting integer mean $h$ tends to infinity.
 
 Run `python -B manuscripts/edge-law/check_reconstruction.py` with SciPy. The script compares rational formulas to 240 floating-point linear programs for 120 finite experiments, including zero masses and empty classes. Each program optimises the full simulation kernel directly. The tolerance is $2\cdot 10^{-8}$. No grid limit follows from these checks.
+
+### Uniform comparison over all priors
+
+[Lean module](../lean/Reconstruction.lean) · [Statements](edge-reconstruction-statements.txt) · [Axiom dependencies](edge-reconstruction-axioms.txt)
+
+For each finite class define $F(d)=\sum_i |d_i|-|\sum_i d_i|$. For nonnegative base measures $h,k$, signed weights $d,e$, any real shift $t$ and every $R\ge0$, `uniform_comparison` proves
+
+$$
+|F(d+th)-F(e+tk)|\le 2\|d-e\|_1+2R\|h-k\|_1+2\sum_i(|e_i|-Rk_i)_+.
+$$
+
+This gives the comparison in (6.10) directly on finite supports. The estimate for large shifts follows from the sign of the shift and requires a tail estimate on just the reference law. For the Poisson reference one can restrict the calculation to finite count cutoffs, then pass to the limit for each shift by absolute summability. The bound is independent of the shift. Take $R=L^3$.
+
+Other results check the prior scaling, mixture upper bound at each output, a lower certificate for any class-preserving kernel, the weighted conditional triangle inequality, the budget for a sum of hinges and the exact offset between two counts. The module does not prove the minimax theorem, the representation of every reward envelope, the grid score estimate, the Poisson limit or the asymptotic constants.
+
+~~~sh
+lake build Reconstruction
+lake env lean --trust=0 CheckReconstruction.lean
+lake env lean --trust=0 PrintReconstruction.lean
+~~~

@@ -1,0 +1,23 @@
+Reconstruction.loss_nonneg.{u_1} {ι : Type u_1} (s : Finset ι) (f : ι → ℝ) : 0 ≤ Reconstruction.loss s f
+Reconstruction.loss_change.{u_1} {ι : Type u_1} (s : Finset ι) (f g : ι → ℝ) :
+  |Reconstruction.loss s f - Reconstruction.loss s g| ≤ 2 * ∑ i ∈ s, |f i - g i|
+Reconstruction.tail_nonneg.{u_1} {ι : Type u_1} (s : Finset ι) (d h : ι → ℝ) (R : ℝ) : 0 ≤ Reconstruction.tail s d h R
+Reconstruction.large_shift.{u_1} {ι : Type u_1} (s : Finset ι) (d h : ι → ℝ) (hh : ∀ i ∈ s, 0 ≤ h i) {t R : ℝ}
+  (ht : R ≤ |t|) : Reconstruction.loss s (Reconstruction.shift d h t) ≤ 2 * Reconstruction.tail s d h R
+Reconstruction.uniform_comparison.{u_1} {ι : Type u_1} (s : Finset ι) (d h e k : ι → ℝ) (t R : ℝ)
+  (hh : ∀ i ∈ s, 0 ≤ h i) (hk : ∀ i ∈ s, 0 ≤ k i) (hr : 0 ≤ R) :
+  |Reconstruction.loss s (Reconstruction.shift d h t) - Reconstruction.loss s (Reconstruction.shift e k t)| ≤
+    2 * (∑ i ∈ s, (|d i - e i| + R * |h i - k i|) + Reconstruction.tail s e k R)
+Reconstruction.prior_shift (b p α n : ℝ) :
+  n * (b - p) + 2 * n * (2 * α - 1) * ((b + p) / 2) = 2 * n * (α * b - (1 - α) * p)
+Reconstruction.mixture_errors (b p u v : ℝ) (huv : 0 < u + v) :
+  b - u * ((b + p) / (u + v)) = (b * v - p * u) / (u + v) ∧ p - v * ((b + p) / (u + v)) = -(b * v - p * u) / (u + v)
+Reconstruction.simulation_lower (b p u v k : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) :
+  |b * v - p * u| ≤ max u v * (|b - u * k| + |p - v * k|)
+Reconstruction.paired_offset (θ b c g j k m : ℝ) :
+  let a := fun i => θ * b * (i - m) + c / 2 * (b ^ 2 * ((i - m) ^ 2 - m) + g * (i - m));
+  a k - a j = (k - j) * (θ * b + c / 2 * g + c / 2 * b ^ 2 * (k + j - 2 * m))
+Reconstruction.weighted_class.{u_1} {ι : Type u_1} (s : Finset ι) (b p k : ι → ℝ) (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) :
+  min u v * ∑ i ∈ s, |b i - p i| ≤ u * ∑ i ∈ s, |b i - k i| + v * ∑ i ∈ s, |p i - k i|
+Reconstruction.hinge_budget.{u_1} {ι : Type u_1} (s : Finset ι) (d e : ι → ℝ) (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1)
+  (hd : ∑ i ∈ s, d i ≤ 1) (he : ∑ i ∈ s, e i ≤ 1) : ∑ i ∈ s, (a * d i + (1 - a) * e i) ≤ 1
