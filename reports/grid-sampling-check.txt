@@ -1,0 +1,3 @@
+side triples subsets increments biases corner-degree central-degree
+3 8 512 2304 4 3 4
+4 44 65536 524288 8 9 10
