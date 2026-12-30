@@ -1,0 +1,225 @@
+\subsection{A growing number of isolates}\label{sec:growingcost}
+
+We now let the mean grow with the board. The lattice in this subsection
+is the set of possible \emph{counts}. Its spacing matters until the
+mean is much larger than $(\log n)^2$.
+Assume $c\to c_*$ and
+\[
+ h=M_n\longrightarrow\infty,\qquad s=\sqrt h,\qquad
+ \xi_n=s/L.
+\]
+By Theorem~\ref{mean}, $h=n^{o(1)}$. Conversely we can prescribe any
+such diverging subpower mean by continuity, bracketing with $c_*\pm\epsilon$
+for each small fixed $\epsilon>0$. Throughout we use the exact $h$.
+For a standard normal $Z$ write $\varphi_0$ for its density and set
+\[
+ g(z)={\cal D}(2z/c_*,\sigma Z),\qquad
+ P_\xi(t)=\sum_{k\in\mathbb Z}g((k-t)/\xi),\quad \xi>0 .
+\]
+This even periodic function is strictly maximised at integers.
+It describes how the information in nearby count classes adds up.
+
+\begin{theorem}[Simultaneous growth]\label{thm:growingcost}
+Under the above assumptions, with $\xi=\xi_n$,
+\begin{align}
+ \frac{2n\delta_n}{Ls}
+ &=\varphi_0(1)\{P_\xi(0)+P_\xi(2h)\}+o(1+\xi),\label{grow:max}\\
+ \frac{nG_n(v)}{Ls}
+ &=\varphi_0(1)\{P_\xi(h+s)+P_\xi(h-s)\}+o(1+\xi),\label{grow:test}\\
+ \frac{2n\delta_n^{=}}{Lh}&\longrightarrow 2\sigma/\pi .\label{grow:sum}
+\end{align}
+In particular if $h/L^2\to\infty$, then
+\begin{equation}\label{grow:dense}
+       2n\delta_n/h,\quad nG_n(v)/h
+               \ \longrightarrow\ c_*\sigma^2\varphi_0(1).
+\end{equation}
+Thus equal priors are asymptotically optimal in this range.
+\end{theorem}
+
+For $h=o(L^2)$ replace each $P_\xi(t)$ in the theorem by
+$g(\operatorname{dist}(t,\mathbb Z)/\xi)$ with error $o(1)$.
+For example take $h=k^2$ or $h=k^2+k$, where $k\to\infty$ and $k=o(L)$
+are integers. The two sequences give the same limiting normalised
+reconstruction cost. The equal-prior test attains it in the first
+case and has vanishing normalised gain in the second, since
+$\sqrt{k^2+k}=k+1/2+o(1)$. For $s/L$ tending to a positive
+constant one must keep the full periodic sum.
+
+\paragraph{Poisson comparison for growing means.}
+We first extend the signed expansion \eqref{en:jet} with the same
+error for every fixed $b$. Bounds of the form $n^{o(1)}$ below
+are valid also within $O(n/L)$ of the sample size $m$, by
+Theorem~\ref{mean}. In particular $\max_x\pi_x\le n^{-2+o(1)}$
+by the same-ray estimate. For each fixed number of distinct sites
+their joint isolation probability in independent sampling is at most
+a constant times the product of their $\pi$'s by \eqref{pc:upper}
+and \eqref{pairdet}. These two bounds use only the compact range
+of $c$ for fixed lists. For two sites $x\ne y$, the same proof gives
+\begin{equation}\label{grow:two}
+ \Pr(y\text{ isolated}\mid x\text{ isolated})
+ \le \pi_y(1+C p m_x(y)+n^{-1+o(1)}),
+\end{equation}
+since the joining-line exponent is $O((p m_x(y))^2)$ and bounded.
+The upper bound by a constant times the product for fixed lists
+also holds at fixed sample size by the bracketing in Section 4.
+The perturbation of each log weight is $O(L^2/\sqrt n)$, and the
+bracketing error is negligible since $w_x\ge n^{-O(1)}$ by \eqref{prod}.
+Thus all fixed count moments are $n^{o(1)}$ in both models.
+
+Here is a coupling proof of the required coarse error, avoiding
+factorial inversion with an exponentially large factor in $h$.
+Write $B$ for the independent-sample isolation vector. For each $x$
+couple it to $B^x$ given isolation at $x$. Set $x$ present. On
+each punctured line through $x$ with $d$ sites and original occupancy
+$V$, if $V>0$ keep just one uniformly chosen occupant with probability
+\[
+ \frac{\Pr(V=1\mid V\le1)}{\Pr(V>0)}
+\]
+and otherwise clear the line. Empty lines stay empty. This is a
+probability since conditioning on $V\le1$ decreases the occupancy
+stochastically. Independent choices give the required conditional
+sample. A singleton is deleted with probability at most $Cpd$,
+since $\Pr(V\ge2)/\Pr(V>0)\le Cpd$.
+
+Given $B_y=1$ for $y\ne x$, the chance that any other site on $xy$
+is present is at most $p m_x(y)$ by Harris's inequality. If none
+is present, $y$ can lose isolation only by deletion as a singleton.
+Off the line the coupling only deletes. Hence the loss probability
+$\Pr(B_y=1,B^x_y=0)$ is at most $C\pi_y p m_x(y)$.
+The mismatch probability equals twice this loss plus the signed
+increase of the marginal, bounded above using \eqref{grow:two}.
+Summing over $y\ne x$ gives $n^{-1+o(1)}$ since
+$\sum_y m_x(y)=O(n^2 L)$.
+Replace bits of $B$ in order by independent bits of the same means.
+For a test in $[0,1]$, the cost at $x$ is at most $2\pi_x$ times
+the chance of a mismatch on the unreplaced suffix. Subtract the
+two values of the test at bit one and zero and compare that
+difference under the conditional and original suffix laws.
+Summation and Poisson replacement therefore give
+$\|\mathsf B_c-\Pi_c\|_1\le n^{-1+o(1)}$.
+This is the elementary conditional coupling behind point process
+approximation, cf.~\cite{CX}.
+
+The proof of Lemma~\ref{en:change} now gives
+$\|\Delta^q P_j\|_1\le n^{-q+o(1)}$ for fixed $q$,
+using the moment bounds just proved. Mixing over the binomial
+size within $\sqrt n L$ of $m$ and using the first difference
+shows $\|P_m-\Pi_c\|_1\le n^{-1/2+o(1)}$. The first three Poisson
+derivatives have norm $n^{o(1)}$, by differentiating the convolution
+exponential, with each derivative a sum of convolutions of the
+probability law and at most three differentiated intensity terms.
+Use step $\lfloor n^{9/10}\rfloor$ in the proof of \eqref{en:der}.
+After multiplication by $n^i$ the averaging and replacement errors
+are at most $n^{-1/10+o(1)}$ and $n^{-1/2+i/10+o(1)}$ for $i=1,2$.
+The third-difference remainder in binomial mixing is
+$n^{-3/2+o(1)}$. This proves \eqref{en:jet}.
+
+The normalised mark convergence and moment bounds of
+Section~\ref{sec:ensemble} hold unchanged since the factor $\Lambda$
+cancels upon normalisation in \eqref{expansion}, and the bound
+on the density by $C\exp(-c^2 B_x/n^2)$ persists. Thus
+$b_n/L\to-2/c_*$ and $b_n'=O(L)$.
+Equations \eqref{projection}, \eqref{maxgain} and \eqref{sumgain}
+still hold with errors $o(L^{-b})$. Indeed the score under $\Pi_c$
+has every fixed absolute moment bounded by $n^{o(1)}$.
+Use cutoff $n^{1/10}$ for both clips in Section~\ref{recon}.
+The law replacement costs $n^{-2/5+o(1)}$, the denominator
+correction is at most $n^{-9/10+o(1)}$ and the tails cost
+less than any prescribed inverse power of $n$ by taking sufficiently
+high fixed moments. No lower bound on a count probability is used.
+
+\paragraph{Summing near the two roots.}
+Put $A_n=c b_n^2/2$ and
+$\beta=h-(\theta b_n+c b_n'/2)/(2A_n)=h+O(1/L)$.
+Then $a_{n,k}=A_n((k-\beta)^2-h-(h-\beta)^2)$.
+For $z\ge0$ define
+\[
+ R_n(z)=s\sum_{k\ge0}p_k(h)
+  {\cal D}\left(\frac{A_n((k-\beta)^2-z^2)}{2Lh},
+                               \frac{X_{n,k}}{2Lh}\right).
+\]
+By \eqref{projection} the quantity in \eqref{grow:test} is $R_n(z)+o(1)$
+at $z=\sqrt{h+(h-\beta)^2}$. By \eqref{maxgain} the one in
+\eqref{grow:max} is $\sup_{j\ge0} R_n(|j-\beta|)+o(1)$. The breakpoints suffice by truncation and convexity as before.
+
+For any sequence $z/s\to u\in(0,\infty)$ we claim
+\begin{equation}\label{grow:local}
+ R_n(z)=u\varphi_0(u)
+       \{P_\xi(\beta+z)+P_\xi(\beta-z)\}+o(1+\xi).
+\end{equation}
+If $z/s\to0$ or $\infty$, then $R_n(z)=o(1+\xi)$.
+We include tail details to cover both very sparse and very dense
+count lattices. Write $w=(k-\beta)/s$ and $d=||k-\beta|-z|$.
+For any fixed integer $r\ge2$,
+\[
+ \left\|X_{n,k}/(2Lh)\right\|_r
+       \le C_r(1+|w|)^2(|w|+L^{-1}).
+\]
+Indeed centered sums have $2r$-norm $O_r(\sqrt k)$ by expanding
+moments and omitting singletons, and
+$k/h\le C(1+|w|)$. The first argument of $\mathcal D$ in absolute
+value is at least a constant times
+$(d/\xi)(|w|+z/s)$. If $d\ge\xi$ then $|w|+z/s\ge1/L$.
+Using \eqref{triangle} with $r=4$ there and the first moment
+elsewhere gives
+\[
+ s p_k(h){\cal D}\left(\frac{A_n((k-\beta)^2-z^2)}{2Lh},
+                                 \frac{X_{n,k}}{2Lh}\right)
+ \le C e^{-c_1|w|}(|w|+L^{-1})(1+d/\xi)^{-3}.
+\]
+Here $s p_k(h)\le C e^{-c_2 |w|}$ by Stirling's inequality
+as in Corollary~\ref{largecost}, absorbing fixed polynomials by
+decreasing $c_2$. The sum for $d>D\xi$, $D\ge1$, is
+$O((1+\xi)D^{-2})$ by comparison with two translated integrals
+and the largest omitted terms. At $d\le D\xi$ there are
+$O_D(1+\xi)$ terms, with $||w|-z/s|\le D/L$.
+This proves the two endpoint assertions by sending $D$ to infinity.
+
+For positive finite $u$ these two neighbourhoods are disjoint.
+Write $k=\beta\pm z+\xi y$ with $|y|\le D$. Uniformly there
+$s p_k(h)\to\varphi_0(u)$, the first argument differs from
+$\pm 2uy/c_*$ by $o(1)$, and
+$X_{n,k}/(2Lh)$ tends in law and first absolute moment to
+$u\sigma Z$. Indeed $A_n/L^2\to2/c_*$, $k/h\to1$, and the
+triangular array central limit theorem applies to $Z_{1,n}/\sqrt k$
+by the uniform fourth moment and positive limiting variance.
+The quadratic and second-mark terms are $O(1/L)$ in first moment.
+Uniformity follows by taking subsequences with $y$ convergent.
+Since $\mathcal D$ is Lipschitz in its first argument, each summand
+including $s p_k(h)$ is $u\varphi_0(u)g(y)+o(1)$.
+The same tail estimate holds for $g$ by \eqref{triangle}.
+Extending each translated lattice to all integers and sending
+$D$ to infinity proves \eqref{grow:local}.
+
+For completeness, $g$ is even, decreasing on the positive half-line
+and has Gaussian tails. Translations of its sum by $o(\xi)$
+change it by $o(1+\xi)$ by truncation at $D\xi$ and Lipschitz
+continuity. Its integral is $c_*\sigma^2/2$ by \eqref{triangle}.
+With Fourier convention $e^{-itx}$, for $a=2/c_*$ one has
+\[
+ \widehat g(t)=2a(1-e^{-\sigma^2 t^2/(2a^2)})/t^2\quad(t\ne0).
+\]
+Indeed the second derivative as a measure is twice $a$ times
+the normal law of $\sigma Z/a$ minus twice $a$ times the unit
+mass at zero. Hence the Fourier coefficients
+$\xi\widehat g(2\pi m\xi)$ of $P_\xi$ are positive and summable.
+This proves the assertion on maxima, and gives
+$P_\xi(t)=\xi c_*\sigma^2/2+O(1/\xi)$ uniformly as $\xi\to\infty$.
+When $\xi\to0$ Gaussian decay permits retaining only a nearest
+integer, even at a tie.
+
+For the equal-prior roots, replacing $\beta\pm z$ by $h\pm s$
+moves them by $O(1/L)=o(\xi)$. For a breakpoint one root is
+an integer $j$ and the other is $2\beta-j$, so the periodic sum
+is independent of $j$ after adding the branches. The factor
+$u\varphi_0(u)$ is maximised at one, attained asymptotically
+by choosing $j$ nearest to $\beta+s$. The endpoint estimates
+and subsequences of near-maximisers therefore prove
+\eqref{grow:max} and \eqref{grow:test}, giving \eqref{grow:dense}.
+Finally, in \eqref{sumgain} take a Poisson count of mean $h$.
+After dividing $X_{n,k}$ by $2Lh$ its limiting law is the product
+of two independent standard normals times $\sigma$, by conditioning
+on the count and using the same central limit argument. The
+moment bound above implies uniform integrability by the Poisson
+tail estimate. Its absolute mean tends to $2\sigma/\pi$,
+proving \eqref{grow:sum}.

@@ -84,3 +84,17 @@ lake build Reconstruction
 lake env lean --trust=0 CheckReconstruction.lean
 lake env lean --trust=0 PrintReconstruction.lean
 ~~~
+
+### When the number of isolates grows
+
+[Theorem 6.4, pp. 23–25](../manuscripts/edge-law/edge-count.pdf#page=23) · [Source](../manuscripts/edge-law/count-lattice.tex) · [Checks](../manuscripts/edge-law/check_count_lattice.py) · [Transcript](edge-count-lattice-check.txt)
+
+Write $h$ for the **actual** expected number in independent sampling. Take $c\to c_*$ and $h\to\infty$ together. The theorem uses $h=n^{o(1)}$. No fixed power of n is included. With $L=\log n$, the relevant width in units of one count is $\sqrt h/L$.
+
+* When the width tends to zero, the nearest integer to each root matters. In particular the two means $k^2$ and $k^2+k$ with $1\ll k\ll L$ have different equal-prior gains on the scale $L\sqrt h/n$.
+* For a positive finite limiting width, the periodic sum in (6.12)–(6.13) accounts for overlapping count classes. One root can be placed exactly on an integer by optimising the prior. At equal priors both roots are prescribed.
+* When the width tends to infinity the gain in success probability at equal priors, $G_n/2$, is asymptotic to the unrestricted Le Cam deficiency. The simulator required to keep the count still pays an extra factor asymptotic to $2L/(\pi c_*\sigma\varphi_0(1))$.
+
+The proof uses the conditional coupling to avoid summing a factorial inversion with an exponentially growing bound. Check first that a single occupied site can be removed even when the original line has only one occupant. Then use the signed change of each marginal to turn a loss estimate into a mismatch estimate. In the final summation verify the bound where the two roots approach one another.
+
+Run `python -B manuscripts/edge-law/check_count_lattice.py` with Python 3.10 or later. It checks 36 conditional line laws exactly, compares 707 periodised normal gains against a Fourier sum and tests six finite Poisson score calculations with a fair sign as the first mark and zero centred second mark. Each pair of numbers compares the finite score and the asymptotic formula in the normalisations of (6.12)–(6.14). The last two checks use floating point and truncated tails. The synthetic model has $\sigma=1$. It is a check on the calculation, with no numerical inference about the grid.

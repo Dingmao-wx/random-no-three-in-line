@@ -48,7 +48,7 @@ At every fixed window coordinate the improvement is smaller than $1/(n\log^b n)$
 Tuning the actual mean within order $1/\log n$ of a root of $(j-x)^2=x$ can increase it to order $(\log n)/n$.
 The rescaled improvement converges as a measure to explicit atoms.
 Their masses depend on the variance of a spatial score and survive rounding the sample size.
-Reconstructing the configuration from the count under an unknown sampling rule costs order $(\log n)/n$ in Le Cam deficiency, even at fixed window coordinates. We compute the leading constant and show that preserving the observed count strictly increases it.
+Reconstructing the configuration from the count under an unknown sampling rule costs order $(\log n)/n$ in Le Cam deficiency, even at fixed window coordinates. We compute the leading constant and show that preserving the observed count strictly increases it. When the mean grows with the board at a subpower rate, a periodic sum describes both reconstruction and testing. When the mean divided by $(\log n)^2$ tends to infinity, the increase in success probability at equal priors is asymptotic to the unrestricted deficiency.
 Under either rule, given any fixed count of at least two, we determine the leading dependence of the positions. Even the array of all labelled segment counts loses a positive part of the variation. A shifted gcd estimate used in the proof has sharp mean absolute error of order $\log\log n/\log n$ for nonzero nonnegative Lipschitz tests of compact support.
 \end{abstract}
 
@@ -137,7 +137,7 @@ The proof has three parts. The one-site calculation below identifies the drift o
 A comparison of finite differences with derivatives of Poisson laws gives the signed difference of the two experiments to precision $o(1/(nL^b))$.
 Finally we condition this signed density on the count. A change of sign within a count class is the only way projection can lose variation. Section~\ref{gain} gives the local profile, including the oscillation due to rounding, and integrates it to obtain \eqref{atoms}.
 
-What if the observer must simulate the full configuration without knowing the sampling rule? Theorem~\ref{reconstruction} gives the optimal worst-case error in total variation. At fixed $v$, one count class determines the leading error. Requiring the output count to equal the input makes the contributions of all classes add. The ratio of these costs can be arbitrarily large by Corollary~\ref{largecost}.
+What if the observer must simulate the full configuration without knowing the sampling rule? Theorem~\ref{reconstruction} gives the optimal worst-case error in total variation. At fixed $v$, one count class determines the leading error. Requiring the output count to equal the input makes the contributions of all classes add. The ratio of these costs can be arbitrarily large by Corollary~\ref{largecost}. Theorem~\ref{thm:growingcost} lets the mean grow with the board. The relevant positions on the count lattice are $M_n\pm\sqrt{M_n}$ for equal priors, while in the reconstruction problem one can always move a root onto an integer.
 
 \subsection{Visibility after conditioning on the count}
 
@@ -860,6 +860,7 @@ Since $d^2=x$ and $|2d+1|=\sqrt{4j+1}$ this is exactly the weight in \eqref{atom
 Terms at coincident roots are summed after taking absolute values within each count class. This completes the proof of Theorem~\ref{value}.
 
 \input{reconstruction}
+\input{count-lattice}
 \input{shifts}
 \input{locations}
 
@@ -878,6 +879,7 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
 \bibitem{BMP} M. Baake, R. V. Moody and P. A. B. Pleasants, Diffraction from visible lattice points and $k$-th power free integers, \href{https://arxiv.org/abs/math/9906132}{arXiv:math/9906132}.
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
+\bibitem{CX} L. H. Y. Chen and A. Xia, Stein's method, Palm theory and Poisson process approximation, \emph{Ann. Probab.} \textbf{32} (2004), 2545--2569. \href{https://doi.org/10.1214/009117904000000027}{doi:10.1214/009117904000000027}.
 \bibitem{Ci} J. Cilleruelo, Visible lattice points and the chromatic zeta function of a graph, \href{https://arxiv.org/abs/1507.06967}{arXiv:1507.06967}.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
 \bibitem{MT} \href{https://ecroot.math.gatech.edu/8803/erdos_mult.pdf}{Notes on the second moment method, Erd\H os multiplication tables}, 25 January 2011, hosted by E. Croot, Georgia Tech.
