@@ -98,3 +98,19 @@ Write $h$ for the **actual** expected number in independent sampling. Take $c\to
 The proof uses the conditional coupling to avoid summing a factorial inversion with an exponentially growing bound. Check first that a single occupied site can be removed even when the original line has only one occupant. Then use the signed change of each marginal to turn a loss estimate into a mismatch estimate. In the final summation verify the bound where the two roots approach one another.
 
 Run `python -B manuscripts/edge-law/check_count_lattice.py` with Python 3.10 or later. It checks 36 conditional line laws exactly, compares 707 periodised normal gains against a Fourier sum and tests six finite Poisson score calculations with a fair sign as the first mark and zero centred second mark. Each pair of numbers compares the finite score and the asymptotic formula in the normalisations of (6.12)–(6.14). The last two checks use floating point and truncated tails. The synthetic model has $\sigma=1$. It is a check on the calculation, with no numerical inference about the grid.
+
+### Lean checks for simultaneous growth
+
+[CountLattice](../lean/CountLattice.lean) · [Statements](edge-count-lattice-statements.txt) · [Axiom dependencies](edge-count-lattice-axioms.txt)
+
+* `keep_valid` and `keep_law` verify the line retention probability and the singleton deletion bound. `mismatch`, `coupled_test` and `replacements` check the conversion to a disagreement bound, the weighted coupling estimate and the telescope.
+* `complete_square`, `distance_product`, `two_roots`, `periodic_pair` and `root_tail` verify the count algebra, the two translated arguments at a breakpoint and the tail inequality near the vertex.
+* `harmonic_max` and `harmonic_strict` compare convergent cosine series to the sum of their nonnegative coefficients. The second proof requires a positive coefficient with cosine strictly below one.
+
+The geometric probability bounds, the derivation of the Fourier coefficients, the central limit step and passage to a growing count sum remain paper arguments. The module does not formalise Theorem 6.4 in full.
+
+~~~sh
+lake build CountLattice
+lake env lean --trust=0 CheckCountLattice.lean
+lake env lean --trust=0 PrintCountLattice.lean
+~~~

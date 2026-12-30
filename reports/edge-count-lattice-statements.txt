@@ -1,0 +1,21 @@
+CountLattice.keep_valid (a b r : ℝ) (ha : 0 ≤ a) (hb : 0 < b) (hr : 0 ≤ r) (hs : a + b + r = 1) :
+  0 ≤ CountLattice.keep a b r ∧ CountLattice.keep a b r ≤ 1 ∧ 1 - CountLattice.keep a b r ≤ r / (b + r)
+CountLattice.keep_law (a b r : ℝ) (hb : 0 < b) (hr : 0 ≤ r) : (b + r) * CountLattice.keep a b r = b / (a + b)
+CountLattice.mismatch (loss gain mass cap err : ℝ) (hl : loss ≤ cap) (h : mass - loss + gain ≤ mass + err) :
+  loss + gain ≤ 2 * cap + err
+CountLattice.coupled_test.{u_1} {ι : Type u_1} (s : Finset ι) (w u v : ι → ℝ) (bad : ι → Prop) [DecidablePred bad]
+  (hw : ∀ i ∈ s, 0 ≤ w i) (hu : ∀ i ∈ s, |u i| ≤ 1) (hv : ∀ i ∈ s, |v i| ≤ 1) (he : ∀ i ∈ s, ¬bad i → u i = v i) :
+  |∑ i ∈ s, w i * u i - ∑ i ∈ s, w i * v i| ≤ 2 * ∑ i ∈ s, if bad i then w i else 0
+CountLattice.replacements (f p cost : ℕ → ℝ) (n : ℕ) (h : ∀ i < n, |f (i + 1) - f i| ≤ 2 * p i * cost i) :
+  |f n - f 0| ≤ ∑ i ∈ Finset.range n, 2 * p i * cost i
+CountLattice.complete_square (k h A B β : ℝ) (he : 2 * A * (h - β) = B) :
+  A * ((k - h) ^ 2 - h) + B * (k - h) = A * ((k - β) ^ 2 - h - (h - β) ^ 2)
+CountLattice.distance_product (k β z : ℝ) : |(k - β) ^ 2 - z ^ 2| = ||k - β| - z| * ||k - β| + z|
+CountLattice.two_roots (j β : ℝ) : β + |j - β| = j ∧ β - |j - β| = 2 * β - j ∨ β - |j - β| = j ∧ β + |j - β| = 2 * β - j
+CountLattice.periodic_pair (P : ℝ → ℝ) (j β : ℝ) (hj : ∀ (t : ℝ), P (t + j) = P t) :
+  P (β + |j - β|) + P (β - |j - β|) = P 0 + P (2 * β)
+CountLattice.harmonic_max (a phase : ℕ → ℝ) (x y : ℝ) (ha : ∀ (m : ℕ), 0 ≤ a m)
+  (hx : HasSum (fun m => a m * Real.cos (phase m)) x) (hy : HasSum a y) : x ≤ y
+CountLattice.harmonic_strict (a phase : ℕ → ℝ) (x y : ℝ) (j : ℕ) (ha : ∀ (m : ℕ), 0 ≤ a m) (hj : 0 < a j)
+  (hp : Real.cos (phase j) < 1) (hx : HasSum (fun m => a m * Real.cos (phase m)) x) (hy : HasSum a y) : x < y
+CountLattice.root_tail (v z r : ℝ) (hz : 0 ≤ z) (hr : r ≤ ||v| - z|) : |v| + r ≤ 2 * (|v| + z)

@@ -900,3 +900,6 @@ name = "Capacity"
 
 [[lean_lib]]
 name = "ProjectionBounds"
+
+[[lean_lib]]
+name = "CountLattice"
