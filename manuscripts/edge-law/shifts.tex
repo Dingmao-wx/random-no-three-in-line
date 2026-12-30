@@ -1,147 +1,242 @@
-\section{A shifted gcd estimate}\label{shiftsec}
+\section{A sharp mean error for shifted gcd weights}\label{shiftsec}
 
 For $a\in\mathbb Z^2$ write $g(a)=\gcd(|a_1|,|a_2|)$ with $g(0)=0$. We establish a deterministic statement used to recover the full interaction kernel. Throughout this section $L=\log n$. Define
 \[
  C_{U,V}(s)=\int_{\mathbb R^2} U(t)V(t-s)\,dt
 \]
 for continuous compactly supported real functions. We use $\chi$ from \eqref{Sdef}. Equivalently
-$\chi(k)=\sum_{h\mid k}h^2\sum_{l\ge1}\mu(l)\beta(hl)^2$ for $k>0$, by inversion of the divisibility probabilities. The inner series converges absolutely.
+$\chi(k)=\sum_{h\mid k}h^2\sum_{l\ge1}\mu(l)\beta(hl)^2$ for $k>0$, by inversion of the divisibility probabilities. The inner series converges absolutely. The diagonal convention $\chi(0)=0$ also applies in this section.
 
 \begin{theorem}[Average over shifts]\label{avgshift}
-For any such $U,V$,
+For any such $U,V$, with both sums over $\mathbb Z^2$,
 \begin{equation}\label{avcorr}
- \frac1{n^2}\sum_{r\in\mathbb Z^2}
- \left|\frac1{n^2L^2}\sum_{a\in\mathbb Z^2}
+ \mathcal E_n(U,V):=\frac1{n^2}\sum_r
+ \left|\frac1{n^2L^2}\sum_a
      U(a/n)V((a-r)/n)g(a)g(a-r)
  - A^2\chi(g(r))\, C_{U,V}(r/n)\right|\longrightarrow0 .
 \end{equation}
+For compactly supported Lipschitz functions we have
+$\mathcal E_n(U,V)\ll_{U,V}\ell/L$.
+If in addition both functions are nonnegative and neither vanishes identically, then
+\[
+                       \mathcal E_n(U,V)\asymp_{U,V}\frac{\log\log n}{\log n}.
+\]
 \end{theorem}
 
-The coefficient is a two-dimensional Ramanujan series. The problem is the size of the weights. Dropping all divisors above $\sqrt n$ can discard a positive fraction of the first moment of a single gcd. We first retain every fixed compact subinterval of the logarithmic range of divisors. For this step we keep the directions of $a$ and $a-r$ separated, including separation from opposite directions. A plane lattice estimate will control the frequencies for which many multiples are nearly resonant.
+The lower bound detects a contribution near the upper endpoint of the divisor sum. After trimming both ends of the range by powers of $\log n$ we obtain much better precision after adjusting the main term for the cutoff. Even a small family of directions forces a product of two integers into a determinant of the shift. This puts mass on shifts that are rare under uniform sampling. We use the elementary prime-factor argument behind the multiplication table problem (see \cite{MT}).
 
-\subsection{Smooth cutoffs and nonuniform shifts}
+\subsection{A quantitative estimate with cutoffs}
 
-Take $0<\epsilon<1/4$, $0\le\psi_0\le1$ smooth supported in $(\epsilon,1-\epsilon)$ and $I_0=\int\psi_0$. Define, for $a\ne0$,
+Set
 \[
- f_n(a)=\frac1L\sum_{d\mid g(a)}\varphi(d)\psi_0(\log d/L),\qquad f_n(0)=0 .
+ B_n=L^{10000},\qquad H_n=L^{2000},\qquad J=L^{60}.
 \]
-In particular $0\le f_n(a)\le g(a)/L$.
+These exponents are chosen for convenience. Take a smooth $0\le w\le1$, possibly depending on $n$, supported on $[B_n,n/B_n]$, with $(u\partial_u)^i w(u)$ uniformly bounded for $i\le8$. Write
+\[
+ I_0=\frac1L\int_0^\infty w(u)\,\frac{du}{u},\qquad
+ f_n(a)=\frac1L\sum_{d\mid g(a)}\varphi(d)w(d)\quad(a\ne0),\qquad f_n(0)=0 .
+\]
+Then $f_n(a)\le g(a)/L$. All implied constants allow fixed support and derivative bounds as specified below.
 
 \begin{lemma}\label{transverseavg}
-Suppose the random shift $r$ has law supported on $|r|\le Cn$ and
+Suppose a random shift $r$ is supported on $|r|\le Cn$ and
 \begin{equation}\label{shiftlaw}
  \max_r\Pr(r)\le C L^3/n^2,\qquad
- \Pr(r\ne0,\ h\mid g(r))\le C/h^2\quad (h\le n^{1/4}).
+ \Pr(r\ne0,\ h\mid g(r))\le C/h^2\quad(h\le n^{1/4}).
 \end{equation}
-For smooth $U,V$ of compact support with $|\det(t,s)|$ bounded away from zero for $t\in\operatorname{supp}U$, $s\in\operatorname{supp}V$, we have
+Let $U,V$ be smooth, uniformly bounded, supported in a fixed ball, with derivatives through order eight bounded by $CL^{40}$. Assume that no vector in one support is parallel to a vector in the other, including the case of a zero vector. Then
 \begin{equation}\label{cutcorr}
  \E\left|\frac1{n^2}\sum_a U(a/n)V((a-r)/n)f_n(a)f_n(a-r)
-          - A^2 I_0^2\chi(g(r)) C_{U,V}(r/n)\right|\to0 .
+          - A^2 I_0^2\chi(g(r)) C_{U,V}(r/n)\right|\ll L^{-20}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Use $e(t)=\exp(2\pi i t)$ and $\widehat U(\alpha)=\int U(t)e(-t\cdot\alpha)\,dt$. First replace $\varphi(d)$ in the cutoff by
-$d\sum_{l\mid d,\,l\le L^{10}}\mu(l)/l$ and denote the resulting function by $\widetilde f_n$. On any fixed dilate of the $n$-box, the sum of absolute errors divided by $n^2$ is
+Use $e(t)=\exp(2\pi i t)$ and $\widehat U(\alpha)=\int U(t)e(-t\cdot\alpha)\,dt$. Replace $\varphi(d)$ by $d\sum_{l\mid d,\,l\le J}\mu(l)/l$ and call the resulting function $\widetilde f_n$. On any fixed dilate of the $n$-box the sum of absolute errors divided by $n^2$ is
 \[
- \ll\frac1L\sum_{l>L^{10}}\frac1l\sum_{\substack{d\le n\\ l\mid d}}\frac1d
-       \ll L^{-10}.
+ \ll\frac1L\sum_{l>J}\frac1l\sum_{\substack{d\le n\\ l\mid d}}\frac1d\ll J^{-1},
 \]
-Here there are $O((n/d)^2)$ nonzero vectors divisible by $d$. Both functions have bounded normalised absolute sums by the same calculation starting at $l=1$. Summing the convolution errors over all shifts and using the largest atom in \eqref{shiftlaw} justifies the replacement.
+using $O((n/d)^2)$ nonzero multiples of $d$. Both functions have bounded normalised absolute sums by the same calculation starting at $l=1$. Summing the convolution errors over all shifts and using the largest atom in \eqref{shiftlaw} costs $O(L^3/J)$.
 
 For $\alpha\in\mathbb R^2/\mathbb Z^2$ put
 \[
  P_U(\alpha)=n^{-2}\sum_a U(a/n)\widetilde f_n(a)e(-a\cdot\alpha).
 \]
-The truncated shifted sum in \eqref{cutcorr} is
+The shifted sum with this replacement is
 $n^2\int P_U(\alpha)\overline{P_V(\alpha)}e(r\cdot\alpha)\,d\alpha$.
-Set $\gamma=\epsilon/1000$ and $H_n=n^{\epsilon/5}$. Let $\mathcal M$ be the union of the disks of radius $H_n/n$ about all reduced fractions $b/h$ on the torus with $h\le H_n$, where reduced means $\gcd(b_1,b_2,h)=1$. The disks are disjoint for large $n$.
+Let $\mathcal M$ be the union of disks of radius $H_n/n$ about all reduced fractions $b/h$ on the torus with $h\le H_n$, where reduced means $\gcd(b_1,b_2,h)=1$. They are disjoint for large $n$.
 
 \paragraph{The disks.}
 Poisson summation on $d\mathbb Z^2$ gives
 \begin{equation}\label{rational}
- P_U(\alpha)=\sum_{d\le n^{1-\epsilon}}\frac{w_d}{Ld}
+ P_U(\alpha)=\sum_{d\le n/B_n}\frac{w_d}{Ld}
                      \sum_{b\in\mathbb Z^2}\widehat U(n(\alpha-b/d)),
- \qquad w_d=\psi_0(\log d/L)\sum_{\substack{l\mid d\\ l\le L^{10}}}\mu(l)/l .
+ \qquad w_d=w(d)\sum_{\substack{l\mid d\\ l\le J}}\mu(l)/l .
 \end{equation}
-On the disk about $b/h$, only that exact rational matters, since distinct denominators $d,h$ give separation at least $1/(dh)$ for unequal fractions. Rapid decay makes the remaining terms $O(n^{-K})$ for every fixed $K$, also for unequal numerators of the same denominator. Thus
+On the disk about $b/h$ only that exact rational is needed. Each unequal fraction of denominator $d$ is at distance at least $1/(dh)$ from the centre. In scaled coordinates this is at least $B_n/H_n$, and the mesh for fixed $d$ is at least $B_n$. By $|\widehat U(t)|\ll L^{40}(1+|t|)^{-8}$, summing the other terms costs $O(L^{40}(H_n/B_n)^8)$ since $\sum_d|w_d|/(Ld)\ll1$. Thus
 \[
- P_U(\alpha)=a_h\widehat U(n(\alpha-b/h))+O(n^{-K}),\qquad
+ P_U(\alpha)=a_h\widehat U(n(\alpha-b/h))+O(L^{-20000}),\qquad
  a_h=\frac1L\sum_{h\mid d}w_d/d .
 \]
-For fixed $h$, harmonic summation over multiples of $\operatorname{lcm}(h,l)$ yields
+For $h\le H_n$,
 \begin{equation}\label{coeffs}
- a_h\to I_0\sum_{l\ge1}\frac{\mu(l)}{l\,\operatorname{lcm}(h,l)}
-       =I_0 A\beta(h),\qquad |a_h|\ll\tau(h)/h .
+ a_h=I_0 A\beta(h)+O\left(\frac{\tau(h)}{h\sqrt J}+\frac{\log(2J)}{B_n}\right).
 \end{equation}
-Indeed the absolute majorant $\sum_l\gcd(h,l)/(hl^2)$ is $O(\tau(h)/h)$ by the divisor expansion of the gcd. At a prime power $p^a\Vert h$ the local factor is $p^{-a}(1-1/p)$ in place of $1-p^{-2}$.
+Indeed for multiples of $m=\operatorname{lcm}(h,l)$, the sum of $w(d)/d$ is $LI_0/m+O(B_n^{-1})$ by the total variation of $w(u)/u$. The series $\sum_l\mu(l)/(l\operatorname{lcm}(h,l))=A\beta(h)$ has local factor $p^{-a}(1-1/p)$ at $p^a\Vert h$ in place of $1-p^{-2}$. Its tail is bounded by
+\[
+ \frac1{h\sqrt J}\sum_l\gcd(h,l)l^{-3/2}\ll \frac{\tau(h)}{h\sqrt J}
+\]
+by the divisor expansion of the gcd.
 
-Extending the integrals of the two rapidly decreasing transforms to the plane and using Fourier inversion gives the disk contribution, with uniform $o(1)$ error,
+Extending the integrals of the transforms to the plane and using Fourier inversion gives, up to $O(L^{-100})$ uniformly in $r$,
 \[
  C_{U,V}(r/n)\sum_{h\le H_n}a_h^2 c_h(r),\qquad
  c_h(r)=\sum_{b\bmod h}^{*}e(r\cdot b/h)
        =\sum_{k\mid h,\,k\mid g(r)} k^2\mu(h/k).
 \]
-The star denotes reduced numerators, and the last identity follows by inclusion-exclusion. On nonzero shifts $\E[\ind_{\{r\ne0\}}|c_h(r)|]\ll\tau(h)$ for $h\le H_n$ by \eqref{shiftlaw}. At zero the expected cost of the finite sum is $O(L^3 H_n^{1+o(1)}/n^2)$. Hence \eqref{coeffs} and summability of $\tau(h)^3/h^2$ justify replacing the coefficients by their limits within the cutoff. For $r\ne0$ the infinite series $\sum_{h\ge1}\beta(h)^2 c_h(r)$ equals $\chi(g(r))$ by the divisor formula. Its tail beyond $H_n$ is bounded by
-\[
- \sum_{k\mid g(r)}\sum_{l>H_n/k}l^{-2}\ll
-                 \sum_{k\mid g(r)}\min(1,k/H_n).
-\]
-The expected contribution for $k\le n^{1/4}$ tends to zero by \eqref{shiftlaw}. For larger $k$ use $\Pr(r\ne0,k\mid g(r))\ll L^3/k^2$ by the pointwise bound and the support. This handles the disks.
+Here the star denotes reduced numerators and the last formula follows by inclusion-exclusion. There are $O(H_n^3)$ disks of scaled area $O(H_n^2)$, and the transform product tail per disk is $O(L^{80}H_n^{-14})$.
 
+On nonzero shifts $\E[\ind_{\{r\ne0\}}|c_h(r)|]\ll\tau(h)$ for $h\le H_n$ by \eqref{shiftlaw}. The cost at zero is $O(L^3 H_n^3/n^2)$. Thus \eqref{coeffs} and $\sum_h\tau(h)^3/h^2<\infty$ allow replacing the coefficients by $I_0 A\beta(h)$ at cost $O(L^{-30})$. For $r\ne0$ the infinite series $\sum_{h\ge1}\beta(h)^2 c_h(r)$ equals $\chi(g(r))$ by the divisor formula. Its absolute tail beyond $H_n$ is at most
+\[
+ \sum_{k\mid g(r)}\sum_{l>H_n/k}l^{-2}\ll \sum_{k\mid g(r)}\min(1,k/H_n).
+\]
+The mean cost is $O(\log(2H_n)/H_n+L^3 n^{-1/4})$, applying \eqref{shiftlaw} through $k\le n^{1/4}$ and the atom bound and support above it.
 
 \paragraph{Away from the disks.}
-We show for some $\eta>0$ that
+We prove
 \begin{equation}\label{minor}
-        n^2\int_{\mathcal M^c}|P_U P_V|^2\,d\alpha\ll n^{-\eta}.
+        n^2\int_{\mathcal M^c}|P_U P_V|^2\,d\alpha\ll L^{-100}.
 \end{equation}
-By Parseval the inverse coefficients with the factor $n^2$ then have sum of squares $O(n^{2-\eta})$, sufficient by Cauchy--Schwarz and \eqref{shiftlaw}.
+By Parseval the corresponding inverse coefficients with the factor $n^2$ have sum of squares $O(n^2L^{-100})$, sufficient by Cauchy--Schwarz and \eqref{shiftlaw}.
 
-Use smooth dyadic pieces of $d$ with $d\asymp D$, $Q=n/D$, so $n^\epsilon\ll Q,D\ll n^{1-\epsilon}$. We bound products of two pieces, allowing different scales. For a given frequency define
+Use the lattices
 \[
- \Lambda_\alpha=\{(v,n(v\cdot\alpha-j)):v\in\mathbb Z^2,\ j\in\mathbb Z\},
- \quad s=\min_{0\ne w\in\Lambda_\alpha}|w|,
- \quad t=\min_{\substack{h\ge1\\ b\in\mathbb Z^2}}
-           \max(h,n|h\alpha-b|).
+ \Lambda=\{(v,n(v\cdot\alpha-j)):v\in\mathbb Z^2,\ j\in\mathbb Z\},
+ \qquad
+ \Gamma=\{(h,n(h\alpha-b)):h\in\mathbb Z,\ b\in\mathbb Z^2\}.
 \]
-The lattice has covolume $n$. The disk complement implies $t>H_n$. We need the two volume bounds for $1\le S,T\ll n$,
+Let $s,t$ be their respective shortest nonzero lengths, in Euclidean norm. Both are between $1$ and $n$. Off the disks $t>H_n$. The cross product of two independent vectors in $\Lambda$ has length at least $t$. In fact, writing their horizontal parts as $(a,b),(c,d)$ and the two integer indices as $j,k$, its coordinates are
+\[
+ \big(n(dj-bk-h\alpha_1),\,n(ak-cj-h\alpha_2),\,h\big),
+ \qquad h=ad-bc .
+\]
+For $1\le S,T\le n$ we use
 \begin{equation}\label{volumes}
  n^2|\{t\le T\}|\ll T^3,\qquad
- n^2|\{s\le S,t\le T\}|\ll S^2T^2 n^{o(1)} .
+ n^2|\{s\le S,t\le T\}|\ll S^2T^2\log(2T) .
 \end{equation}
-The first follows by covering with disks of radius $T/(nh)$ at the $h^2$ fractions of each denominator $h\le T$. For the second we may assume $ST<n/4$ since otherwise it is trivial. A witness $0<|v|\le S$ for the first minimum then requires $v\cdot b\equiv0\bmod h$, because $|v\cdot b-hj|\le 2ST/n$. For each $v$ there are $h\gcd(h,g(v))$ such numerators. Their disks have scaled area in total at most
+For $T<n$ cover by disks of radius $T/(nh)$ at the $h^2$ fractions of each denominator $h\le T$. This gives the first bound, also trivial at $T=n$. For the second assume $ST<n/4$ since otherwise it is trivial. A witness $0<|v|\le S$ for the first minimum requires $v\cdot b\equiv0\bmod h$ since $|v\cdot b-hj|\le 2ST/n$. The map $b\mapsto v\cdot b\bmod h$ has image of size $h/\gcd(h,g(v))$, hence there are $h\gcd(h,g(v))$ such numerators. Their disks have total scaled area at most
 \[
  C T^2\sum_{h\le T}\gcd(h,g(v))/h
-       \ll T^2\tau(g(v))\log(2T)
+       \ll T^2\tau(g(v))\log(2T).
 \]
-by expanding over divisors. Sum over $O(S^2)$ vectors and use the elementary divisor bound.
+Now $\sum_{0<|v|\le S}\tau(g(v))\ll\sum_{d\le S}(S/d)^2\ll S^2$.
 
-Consider a dyadic piece of $P_U$. By \eqref{rational} we may discard it up to $O(n^{-K})$ if $t>C n^\gamma D$. There is a second bound, now in the original lattice. Write $a=d v$ in the defining sum for $P_U$, then $d=l j$ for a term of the truncated M\"obius sum. For fixed $l,v$, summation over $j$ is negligible unless
+Fix one shortest vector in $\Lambda$. Let $E_U$ indicate that its horizontal projection is nonzero and parallel to some vector in the support of $U$. We claim
+\begin{equation}\label{rankbound}
+ |P_U|\ll L^{180}\left(\frac1t+\frac{E_U}{s B_n}\right).
+\end{equation}
+The point is that $E_UE_V=0$. Decompose smoothly into $O(L)$ dyadic pieces $d\asymp D$, with $Q=n/D$ and $D,Q\gg B_n$.
+
+If $t>D$, use \eqref{rational}. The frequencies in the inner sum together with $d$ give distinct vectors in $\Gamma$. A ball of radius $R\ge t$ contains $O((R/t)^3)$ of them by packing. Using $|w_d|\ll\log(2J)$, the bound for the piece is
 \[
- |v|\asymp_U Q,\quad v/|v|\text{ is a direction in }\operatorname{supp} U,
- \qquad \|l v\cdot\alpha\|_{\mathbb R/\mathbb Z}\le n^\gamma l/D .
+ \ll\frac{L^{41}}D\sum_{i\ge0}2^{-8i} (2^{i}D/t)^3
+ \ll L^{41}/t.
 \]
-Indeed the smooth weight in $j$ has scale $D/l$ and $k$th derivative bounded by $C_k(D/l)^{1-k}$ before normalisation, since the factor $d/l$ is $j$. Repeated summation by parts gives arbitrary inverse powers of $n$ outside the displayed range, even after summing over $v,l$. Inside, the trivial bound per $l,v$, after normalisation, is $O(Q^{-2})$.
-Each contributing term therefore yields a lattice vector with first two coordinates $lv$, norm at most $R=n^{2\gamma}Q$ for large $n$, and multiplicity at most $L^{10}$. Thus up to rapidly decreasing errors the piece is bounded by $C L^{10}Q^{-2}$ times the number of nonzero lattice points in the ball of radius $R$ in the prescribed directions.
+Indeed group by $1+n|\alpha-b/d|\asymp2^i$ and use a ball of radius $C2^iD$, empty of nonzero vectors when smaller than $t$.
 
-If the points in the full ball span a line, their number is $O(R/s)$. If they span a plane, their number is $O(R^2/t)$. Indeed the area of the parallelogram of two independent lattice vectors is at least $t$ for large $n$ in the range $t\le Cn^\gamma D<n$. Its cross product has last coordinate an integer $h$ and first coordinates of the form $\pm n(h\alpha-b)$ up to an overall choice of sign on the first two coordinates. If $h=0$ the length is at least $n$. Lines of points parallel to a shortest vector in the plane are consequently spaced by at least $t/s$. As $Rs\ge t$, the count is $O((1+Rs/t)R/s)$. If the ball spans three dimensions, the count is $O(R^3/n)$. Take three independent vectors in the ball. In each coset of their span over the integers, disjoint fundamental cells based at points in the ball fit inside a ball of radius $4R$. Multiplying by the lattice index gives the assertion.
-
-In the plane and three-dimensional cases the resulting bound for the piece is $O(n^{8\gamma}/t)$, using $t\le Cn^\gamma n/Q$ in the latter. In the line case it is $O(n^{3\gamma}/(sQ))$. In a product of two pieces with nonempty contributing sets the two balls cannot both have rank one. They are nested, and the horizontal projections of the two witnesses are nonparallel by the support condition. Thus \eqref{volumes}, summed over dyadic ranges of $s,t$, bounds the scaled integral of the squared product by
+If $t\le D$, write $a=dv$ and $d=lj$ for a term of the M\"obius sum. For fixed $l,v$ with $v\ne0$, $|v|\ll Q$, the absolute contribution is at most
 \[
- O\left(n^{32\gamma}/H_n+
-            n^{22\gamma-2\epsilon+o(1)}\right).
+ \frac{C L^{40}}{l^2Q^2}
+ \left(1+\frac D l\|l v\cdot\alpha\|_{\mathbb R/\mathbb Z}\right)^{-8}.
 \]
-For the first term sum $T^3/T^4$ for $T\gg H_n$. For the second use the joint volume bound divided by $S^2T^2$. This proves \eqref{minor} after summing the logarithmically many scales and proves the lemma.
+Repeated summation by parts gives this estimate. Before normalisation the smooth weight in $j$ contains the factor $j$ and has $i$th derivative $O(L^{40}(D/l)^{1-i})$ through order eight. Only directions meeting the support of $U$ occur. Group the parenthesis by dyadic sizes $Z\ge1$. For each $l$ the possible $v$ inject into the nonzero vectors of $\Lambda$ in the ball of radius $R=C l Z Q$, via horizontal projection $lv$ and a nearest integer.
+
+If the vectors of the full ball span a line their number is $O(R/s)$, and a contribution requires $E_U=1$ since our chosen shortest vector is in the ball. If they span a plane the number is $O(R^2/t)$. Lines parallel to the shortest vector are spaced by at least $t/s$ by the cross product bound, and $Rs\ge t$. If they span three dimensions the count is $O(R^3/n)$. Indeed take three independent vectors in the ball. In each coset of their integer span, disjoint fundamental cells based at points in the ball fit inside a ball of radius $4R$. Multiplying by the index gives the assertion since $\Lambda$ has covolume $n$.
+
+After summing $Z$ and $l\le J$, these bounds give for the piece
+\[
+ \ll L^{40}\left(\frac{E_U\log(2J)}{sQ}+\frac Jt+\frac{J^2}D\right),
+\]
+using $Q/n=1/D$. This proves \eqref{rankbound} after summing the scales. Thus \eqref{volumes}, summed over dyadic ranges of $s,t$, bounds the left side of \eqref{minor} by
+\[
+ \ll L^{720}\left(H_n^{-1}+L^3 B_n^{-2}\right).
+\]
+Indeed the product squared has only the terms $t^{-4}$ and $1/(s^2t^2 B_n^2)$ up to the common factor and an absolute constant. This proves \eqref{minor} and the lemma.
 \end{proof}
 
-\subsection{Removing the cutoffs in the unweighted average}
+\subsection{Uniform shifts and the upper bound}
 
-\begin{proof}[Proof of Theorem~\ref{avgshift}]
-By linearity and the triangle inequality take $U,V\ge0$. The first term inside the absolute value has total mass, with the outer normalisation, tending to $A^2\int U\int V$. Indeed
+For a compactly supported function of shifts use $\langle F\rangle=n^{-2}\sum_r F(r)$. Denote the two terms compared in \eqref{avcorr} by $P(r)$ and $M(r)$, in that order. Let $P_w$ use $f_n$ instead of $g/L$ in each factor. In any fixed dilate of the $n$-box the normalised sum of $g/L$ is bounded by expanding into totients and counting nonzero multiples. Also
 \[
- \frac1{n^2L}\sum_a U(a/n)g(a)\ \to\ A\int U .
+ \left\langle\ind_{\{|r|\le Cn\}}\chi(g(r))^2\right\rangle\ll_C1,
 \]
-Expand the gcd into totients and apply Riemann summation uniformly through $d\le n/L$, omitting zero. The remaining $n/L<d\ll n$ cost $O(\log L/L)$ by counting nonzero multiples. The second term has the same limiting mass. Use $\chi(g(r))=\sum_{k\mid g(r)}k^2\Pr(H=k)$ off zero, apply Riemann summation for each fixed $k$ and dominate by $C\Pr(H=k)$ after summation over shifts.
+by counting $O_C((n/k)^2)$ nonzero shifts of gcd $k$ and using $\chi(k)\le\tau(k)$. We claim for compactly supported Lipschitz $U,V$ that
+\begin{equation}\label{uncutangle}
+               \left\langle|P_w-I_0^2 M|\right\rangle\ll L^{-2}.
+\end{equation}
 
-Approximate $U(t)V(s)$ from below by finite sums of nonnegative smooth products on pairs of small boxes where the directions are separated. For example use smooth partitions of unity on a fixed compact box, taking the infimum on each pair of supports and dropping supports meeting the determinant-zero set. The integrals approach $\int U\int V$ since that set has measure zero. For each finite sum use Lemma~\ref{transverseavg} with uniform shifts in a sufficiently large box, and then take $I_0$ as close to one as desired. These are lower approximations to both nonnegative terms, with the second multiplied by $I_0^2$. The two omitted masses tend to zero in this order of limits. This proves \eqref{avcorr}.
-\end{proof}
+First convolve each test with a smooth probability kernel of radius $L^{-2}$, at cost $O(L^{-2})$ on both sides by the bounds just given and summation over all shifts. Use a smooth radial cutoff vanishing at radii below $L^{-1}$ and equal to one above $2L^{-1}$. Split the remaining functions by a smooth angular partition of unity on directions modulo $\pi$ with $O(L^2)$ intervals of length $O(L^{-2})$ and bounded overlap, of comparable mesh. Derivatives through order eight are $O(L^{40})$ by rescaling, including the factors from polar coordinates.
+
+Discard terms with a small radius or overlapping closed direction intervals. In the continuous product of the two test functions their absolute mass costs $O(L^{-2})$ by area. For $M$ the same bound holds after averaging over shifts. Indeed the discarded absolute convolution at each shift is bounded by a sum of nonnegative smooth convolutions using fixed compactly supported smooth majorants for the absolute values of the mollified tests, with the same cutoffs. This sum has integral $O(L^{-2})$ and first derivatives bounded by a fixed power of $L$. For any such function $F$ on a fixed compact set,
+\[
+ \langle\chi(g(r)) F(r/n)\rangle=\int F+O(L^{-4})
+\]
+provided $F$ is uniformly bounded. Expand $\chi$ as in \eqref{Sdef}. For $k\le\sqrt n$ the Riemann sum over nonzero multiples of $k$ with mesh $k/n$ has error $O((1+\|\nabla F\|_\infty)n^{-1/2})$ before multiplying by $\Pr(H=k)$. For $k>\sqrt n$ the total cost is $O(\sum_{k>\sqrt n} k^{-2})$ since $\Pr(H=k)\le k^{-2}$. The majorant is uniformly bounded by the partition property.
+
+For $P_w$ use the change of variables $(a,r)\mapsto(a,a-r)$. On any one sector, or on the small disk, the $f_n$ mass divided by $n^2$ is $O(L^{-2})$. Indeed the number of multiples of $d$ in the dilated region is $O((n/d)^2 L^{-2}+n/d+1)$ by covering its boundary with mesh squares, and $d\le n/B_n$. Each direction interval meets only boundedly many others. This proves the same bound for the discarded discrete products. For the remaining $O(L^4)$ products apply Lemma~\ref{transverseavg} with uniform shifts on a sufficiently large box. This proves \eqref{uncutangle}.
+
+Now fix $w$ as above equal to one on $[2B_n,n/(2B_n)]$, obtained by rescaling a fixed smooth transition at both ends. Then $1-I_0=O(\ell/L)$. On the fixed dilate of the box the normalised absolute mass of $g/L-f_n$ is
+\[
+ \ll \frac1L\left(\sum_{d<2B_n}d^{-1}
+           +\sum_{n/(2B_n)<d\le Cn}d^{-1}\right)\ll \ell/L .
+\]
+Summing the convolution difference over all shifts gives the claimed upper bound. The convergence for continuous tests now follows by uniform approximation on fixed compact sets, using the same bounded masses.
+
+\subsection{Why the logarithmic loss is necessary}
+
+Assume $U,V$ are nonnegative and nonzero. Keep the preceding $w$ and take a fixed box $|r|\le Cn$ covering the supports of $P,M$. We construct a set $\mathcal R$ in this box such that
+\begin{equation}\label{rare}
+ \#\mathcal R=o(n^2),\qquad
+ \left\langle \ind_{\mathcal R}(P-P_w)\right\rangle\gg\ell/L.
+\end{equation}
+In fact $\langle\ind_{\mathcal R} M\rangle=o(1)$ by Cauchy--Schwarz. Therefore
+\[
+ \mathcal E_n(U,V)\ \ge\
+ \langle\ind_{\mathcal R}(P-P_w)\rangle
+ -(1-I_0^2)\langle\ind_{\mathcal R} M\rangle
+ -\langle |P_w-I_0^2 M|\rangle .
+\]
+This explains why a quantitative approximation of the middle range was needed even for a lower bound.
+
+Put $Y=L^{1/20}$ and let $\omega(m)$ count distinct prime factors of a positive integer. Take the shifts for which some $v\in\mathbb Z^2$, $0<|v|\le Y$, satisfies
+\[
+       \det(v,r)\ne0,\qquad \omega(|\det(v,r)|)\ge 7\ell/4 .
+\]
+For fixed $v$ each value has $O(n)$ preimages, by fixing one coordinate, and absolute value at most $CnY$. Since $2^{\omega(m)}\le\tau(m)$ and $\sum_{m\le x}\tau(m)\ll x\log(2x)$, a union bound gives
+\[
+          \#\mathcal R\ll n^2Y^3 L^{1-(7/4)\log2}=o(n^2).
+\]
+
+Choose fixed axis-parallel squares away from the origin on which $U,V$ respectively are bounded below by positive constants. Denote them by $A_1,A_2$. In the full totient expansion retain terms
+\[
+ a=dv\in n A_1,\qquad a-r=e z\in n A_2,\qquad
+ C_1n/Y\le d\le n/\sqrt Y,\qquad n^{1/4}\le e\le n^{1/2},
+\]
+where $C_1$ exceeds the maximum norm on $A_1$. Then $0<|v|\le Y$ and $w(d)=0$. These terms contribute to $P-P_w$ with positive weight, even if several divisor choices give the same vectors. For each $d$ there are $\gg(n/d)^2$ choices of $v$. We show that uniformly in such $v$ a positive fraction of the weighted choices of $e,z$ give $r\in\mathcal R$, using
+\[
+                   |\det(v,r)|=e\,|\det(v,z)|.
+\]
+
+Use primes $L^2<p\le n^{1/20}$. Their reciprocal sum is at least $(1-o(1))\ell$. Indeed the Euler product through $x$ dominates $\sum_{m\le x}1/m$, so the prime sum through $x$ is at least $\log\log x-O(1)$. For the discarded small primes use $\sum_{p\le x}p^{-1}\le \exp(1)\log\zeta(1+1/\log x)=O(\log\log x)$ for large $x$, by comparison with an integral. Removing primes dividing any given $e\le n^{1/2}$ costs $O(L/L^2)$ in the reciprocal sum.
+
+In each complete dyadic interval $[E,2E)$ inside the range for $e$, all but $o(E)$ integers have at least $7\ell/8$ distinct prime divisors from this set. For fixed such $e$ remove its prime divisors from the set used to test the second factor. All but $o((n/e)^2)$ of the $z$ in $(n/e) A_2$ have nonzero determinant divisible by at least $7\ell/8$ remaining primes. Here are the details of both estimates. Under uniform counting in the interval or square, divisibility by one prime or by a product $q$ of two distinct allowed primes has probability $1/q+O(n^{-1/4})$ (with $q=p$ in the first case). For the determinant fix one coordinate of $z$ and solve for the other, using a nonzero coordinate of $v$ of modulus less than every allowed prime. The zero determinant itself occurs with probability $O(e/n)$. Thus in either count the mean is the corresponding reciprocal sum up to $o(1)$, and the variance is at most that sum plus $o(1)$ since there are at most $n^{1/10}$ pairs of primes. Chebyshev's inequality proves both assertions uniformly. The prime sets are disjoint, giving the required bound on $\omega$.
+
+Finally each complete dyadic interval contributes $\gg1$ to $\sum_e\varphi(e)/e^2$ by \eqref{tot}, and discarding $o(E)$ exceptions costs $o(1)$ there. All constants are uniform in $v$. Summing the retained terms, with the two factors of $n^{-2}$ from the average and the convolution, gives
+\[
+ \left\langle \ind_{\mathcal R}(P-P_w)\right\rangle
+ \gg L^{-2}\left(\sum_{C_1n/Y\le d\le n/\sqrt Y}\frac{\varphi(d)}{d^2}\right)
+             \left(\sum_{e\ {\rm retained}}\frac{\varphi(e)}{e^2}\right)
+ \gg L^{-2}(\log Y)L .
+\]
+This proves \eqref{rare} and completes the proof of Theorem~\ref{avgshift}.

@@ -53,7 +53,7 @@ For clarity use the scaled sites $X=x/n$, $Y=y/n$, $Z=z/n$. The chord parameter 
 \end{equation}
 Here the $g_i$ are nonnegative and continuous, and the $U_i,V_i$ are nonnegative smooth test functions as in Lemma~\ref{transverseavg}. More precisely we can take $0\le G\le R(X,Z)R(Y,Z)$, zero outside the stated open conditions, with integral against $\xi(dX)\xi(dY)\,dZ$ arbitrarily close to that of the product. Use a continuous cutoff supported inside the conditions and product partitions of unity in $X,Y,Z-X,Z-Y$. On each product box use the infimum of the cut-off function times the chord product on the consistent tuples, taking zero on boxes meeting the excluded set or with no consistent tuple. Refining the boxes gives the claim by continuity and then integrability from \eqref{kg}. For almost all distinct boundary points the excluded collinear set has area zero.
 
-For each such fixed $G$ form the lower approximation
+For the cutoff of Section 7.2 we have $I_0\to1$. For each such fixed $G$ form the lower approximation
 \[
  T_n(x,y)=\frac{c^3}{n^2}\sum_{z\in\mathbb Z^2}
            G(X,Y,z/n) f_n(z-x)f_n(z-y).
@@ -67,7 +67,7 @@ Apply Lemma~\ref{transverseavg} with $r=y-x$ to each term in \eqref{tensorcut}. 
  T_n(x,y)=c_*^3 A^2 I_0^2\,\chi(D_n^*)
                 \int_{\mathbb R^2} G(U_n,V_n,Z)\,dZ+o_{L^1}(1).
 \]
-Indeed $X-U_n,Y-V_n$ tend to zero in probability by the boundary concentration, so we can substitute the boundary points using uniform continuity and the moment bounds. The displayed leading term is dominated by $B(U_n,V_n)\chi(D_n^*)$, including on the diagonal by separation of the directions. Its limiting mean can be made arbitrarily close to $\kappa$ by choosing $G$ and $I_0$. This proves \eqref{kernelLone}.
+Indeed $X-U_n,Y-V_n$ tend to zero in probability by the boundary concentration, so we can substitute the boundary points using uniform continuity and the moment bounds. The displayed leading term is dominated by $B(U_n,V_n)\chi(D_n^*)$, including on the diagonal by separation of the directions. Its limiting mean can be made arbitrarily close to $\kappa$ by choosing $G$. This proves \eqref{kernelLone}.
 
 For \eqref{rowLone} first take conditional expectations in \eqref{kernelLone}. In the second term approximate $B$ by a continuous bounded function vanishing near the diagonal and truncate $\chi(k)$ to divisors $a\le R$ in its defining sum. The costs in mean are arbitrarily small by Lemma~\ref{jointconv} and tightness, ignoring equality of sites at a cost tending to zero for fixed $R$. For each retained divisor the average in $y$ against $u_y\ind_{\{y\equiv x\bmod a\}}$ converges to the integral against $\xi/a^2$, uniformly in the first boundary argument and the residue of $x$. This follows by the fixed-modulus convergence and compactness of the family of continuous sections. The weights $a^2\Pr(H=a)$ then give \eqref{rowLone} on letting $R$ increase.
 \end{proof}

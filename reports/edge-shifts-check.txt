@@ -3,3 +3,4 @@ j = 2 arrays = 2 full and projected half absolute masses: 2/3 3/8
 j = 3 arrays = 5 full and projected half absolute masses: 17/12 9/16
 j = 4 arrays = 15 full and projected half absolute masses: 49/24 27/32
 j = 5 arrays = 51 full and projected half absolute masses: 115/48 135/128
+Divisor witnesses: 23028 marked shifts: 2573 selected / omitted weight: 73441/646935

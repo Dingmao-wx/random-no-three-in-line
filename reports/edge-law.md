@@ -4,7 +4,7 @@
 
 ### What does the count miss?
 
-[28-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
+[30-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
 
 This is an alternative version of the same paper for review, with Sections 6–8 on count projection, shifted gcd weights and dependence. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
 
@@ -24,6 +24,16 @@ Given a fixed count of at least two, order the isolates uniformly. Compare the f
 
 After multiplication by $n/(\log n)^2$, the signed difference of these gcd laws tends in absolute mass to $\kappa$ times the difference between the laws of $D_0 H$ and $D_0$. Here $D_0$ has probabilities $6/(\pi^2 k^2)$, and the independent multiplier $H$ has independent prime exponents with divisibility probabilities specified in the paper. Only the probability at one decreases to first order. Thus testing visibility attains the leading total variation **for this statistic**. Theorem 1.3 proves a strict gain from adding the two boundary projections. The coefficient of the excess probability of agreeing modulo two in both coordinates is $\kappa/12$.
 
+### Sharp mean error for shifted gcd weights
+
+[Theorem 7.1, pages 20–25](../manuscripts/edge-law/edge-count.pdf#page=20) considers the sum over integer vectors $a$ of
+$U(a/n)V((a-r)/n)g(a)g(a-r)$, where $g$ is the gcd of the absolute coordinates, zero at the origin. Divide by $n^2(\log n)^2$. The main term is a continuous correlation multiplied by $A^2\chi(g(r))$ as in (1.6). Measure the absolute error with weight $1/n^2$ at each shift.
+
+For continuous compactly supported tests the error tends to zero. For Lipschitz tests it is $O(\log\log n/\log n)$ and the matching lower bound holds when both functions are nonnegative and neither vanishes identically. The statement gives an order of magnitude. It gives neither a leading constant nor a rate for the boundary experiment.
+
+* The proof uses an estimate with divisor cutoffs. A frequency can have a single shortest direction that contributes to one of two transverse supports. The exceptional terms then cannot multiply each other. The joint volume estimate now has an explicit logarithm.
+* The middle range of divisors has averaged error $O((\log n)^{-2})$ after adjusting its mass in (7.9). For the full sum, large divisors in the first factor and moderate divisors in the second give a determinant with many distinct prime factors. The set of such shifts has negligible density. Check (7.10) together with the subtraction of the approximate main term on this set. This uses the idea of [Erdős's multiplication table argument](https://ecroot.math.gatech.edu/8803/erdos_mult.pdf).
+
 ### What survives when every pair is measured?
 
 [Shifted gcd estimate](../manuscripts/edge-law/shifts.tex) · [Exact checks](../manuscripts/edge-law/check_shifts.py) · [Output](edge-shifts-check.txt)
@@ -33,10 +43,10 @@ For each fixed $j\ge2$, compare the conditional list with $j$ independent draws 
 The limiting array uses one random residue vector per point at each modulus, shared by all incident pairs. Some array has negative mean score, yet two sufficiently close points along one side can give a positive score on that same array. This sign change proves the strict loss. The claim concerns an integrated error. It does not assert a uniform pointwise expansion at prescribed sites.
 
 * Section 4 proves the one-site potential bound and the expansion before conditioning. Section 8.1 handles the actual marginals. The merging argument overlaps with the [rare-count draft](../manuscripts/slices/rare.tex).
-* Theorem 7.1 is a deterministic mean absolute estimate for shifted products of two gcd weights. Lemma 7.2 handles the nonuniform shifts needed for the grid with transverse supports and a smooth cutoff. Check the joint volume bound (7.7) and the two nested balls in the proof of (7.6).
+* Theorem 7.1 is a deterministic mean absolute estimate for shifted products of two gcd weights. Lemma 7.2 handles the nonuniform shifts needed for the grid with transverse supports and a smooth cutoff. Check the joint volume bound (7.7) and the choice of a single shortest vector in (7.8).
 * Proposition 8.2 uses the total mass in (4.4) to recover the part outside the cutoffs. Fixed-modulus tests on their own would not justify taking absolute values. Sections 8.3 and 8.4 then take the projections.
 
-Compile from `manuscripts/edge-law/` with three runs of `pdflatex -no-shell-escape edge-count.tex`. Keep `arithmetic.tex`, `shifts.tex` and `locations.tex` beside it. From the repository root run `python -B manuscripts/edge-law/check_arithmetic.py` and `python -B manuscripts/edge-law/check_shifts.py`. The latter checks finite periodic correlations, congruence counts and a finite list model with shared residues. Neither script checks the analytic estimates or the limiting constants.
+Compile from `manuscripts/edge-law/` with three runs of `pdflatex -no-shell-escape edge-count.tex`. Keep `arithmetic.tex`, `shifts.tex` and `locations.tex` beside it. From the repository root run `python -B manuscripts/edge-law/check_arithmetic.py` and `python -B manuscripts/edge-law/check_shifts.py`. The latter checks finite periodic correlations, congruence counts and a finite list model with shared residues and the omitted weight in a divisor expansion. Neither script checks the analytic estimates or the limiting constants.
 
 ### Scope and relationship to other drafts
 
