@@ -1,0 +1,8 @@
+Exact past projection inequalities: 9
+3x3, m=3, 230 patterns, 4608 deletion squares
+Bernoulli TV full / axial list / axial event 0.12817295 0.10564340 0.01987485
+fixed TV full / axial list / axial event 0.71157223 0.47888577 0.33970124
+4x4, m=4, 4812 patterns, 1966080 deletion squares
+Bernoulli TV full / axial list / axial event 0.16751193 0.10713294 0.00159871
+fixed TV full / axial list / axial event 0.69825868 0.41008543 0.15935353
+Primitive direction grouping, marginals and finite comparisons: OK

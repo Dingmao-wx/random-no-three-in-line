@@ -1,0 +1,23 @@
+# Detecting dependence among isolated lattice points
+
+[18-page manuscript](../manuscripts/boundary-pairs/pairs.pdf) · [Source](../manuscripts/boundary-pairs/pairs.tex) · [Finite checks](../manuscripts/boundary-pairs/check_pairs.py) · [Transcript](boundary-pairs-check.txt)
+
+### What the comparison measures
+
+Choose a uniform sample of size $m$ on the $n$ by $n$ grid, or retain sites independently with the same expected size. A sampled site is reported if it belongs to no sampled collinear triple. The null law draws independent bits using the one-site isolation probabilities from independent sampling. In the alternative the entire pattern of isolates comes from a common sample. The paper also minimizes distance over all independent bit laws, including spatially inhomogeneous choices.
+
+For $m=n$ the discrepancy decays like $n^{1-12/\pi^2}/(\log n\log\log n)$. Its constant has contributions from both axial and oblique pairs. If one keeps the full list of pairs sharing a row or column, with their endpoints, the retained fraction of the leading distance against the specified null is below 43 percent. This is an asymptotic ratio of total variation distances. It is neither a finite-grid guarantee nor a count of the fraction of sites on coordinate lines. The height of an oblique pair is the maximum absolute component of its primitive displacement after division by the gcd.
+
+### What is shared with other drafts
+
+This is a focused alternative manuscript. The [79-page boundary draft](../manuscripts/boundary/boundary.pdf) already gives the boundary profile and the transition for a prescribed Poisson reference, including results jointly with the optimum. Its Section 15 computes the unrestricted pair field. Section 5 here resolves that field by logarithmic height. Section 3 develops the reduced Palm comparison from [the degree-marks manuscript](../manuscripts/degree-marks/marks.pdf#page=11). The determinant bound is also used in the [edge paper](../manuscripts/edge-law/edge-count.pdf). All proofs needed for the present conclusions are included. The papers overlap and should be disclosed together during editorial review.
+
+### Review priorities
+
+1. Theorem 2.1 compares **distances**. It gives no independent coupling of all actual pair indicators with a vanishing mismatch probability. Check the projection of the signed Palm error, the smooth truncation of the sequential probabilities and the replacement of one dependent pair at a time. Corollary 2.2 realizes measures by arbitrary binary processes. This converse does not assert realizability on a lattice.
+2. For (3.5) verify that after conditioning on a changed label the remaining random sites have at most two tested pencil centers. A point other than these centers belongs to at most two removed lines.
+3. For Lemma 5.1 check the squeeze by totient sums with divisor cutoffs on either side of the desired height exponent. In particular the cutoff is on primitive height, not the raw displacement.
+4. Section 6 uses an $L^1$ bound for the **log** likelihood. The lower bound on the rare event comes from integrating on its complement. Directly exponentiating a small log error need not give small error in the likelihood.
+5. Section 7 uses two different size transfers. With a polynomial gap from the square root, compare three binomial averages. Near the square root, use the second difference of a single label to control changes in the number of pattern-preserving moves. Section 8 allows the competitor to alter each marginal independently.
+
+Run Python 3.10 or later with `python -B manuscripts/boundary-pairs/check_pairs.py`. The finite checks compare two ways to group primitive directions, check the projected Palm inequality on a tiny square and inspect every two-deletion square for grids of sides three and four. The transcript shows preasymptotic behavior. It is not evidence for convergence of the ratio on page 2. Rebuild the PDF in the source directory with three runs of `pdflatex -no-shell-escape -halt-on-error pairs.tex`.
