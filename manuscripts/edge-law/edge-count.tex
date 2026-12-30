@@ -48,6 +48,7 @@ At every fixed window coordinate the improvement is smaller than $1/(n\log^b n)$
 Tuning the actual mean within order $1/\log n$ of a root of $(j-x)^2=x$ can increase it to order $(\log n)/n$.
 The rescaled improvement converges as a measure to explicit atoms.
 Their masses depend on the variance of a spatial score and survive rounding the sample size.
+Reconstructing the configuration from the count under an unknown sampling rule costs order $(\log n)/n$ in Le Cam deficiency, even at fixed window coordinates. We compute the leading constant and show that preserving the observed count strictly increases it.
 Under either rule, given any fixed count of at least two, we determine the leading dependence of the positions. Even the array of all labelled segment counts loses a positive part of the variation. A shifted gcd estimate used in the proof has sharp mean absolute error of order $\log\log n/\log n$ for nonzero nonnegative Lipschitz tests of compact support.
 \end{abstract}
 
@@ -135,6 +136,8 @@ Their difference is of order $1/W$, larger than the width $1/L$ on which the gai
 The proof has three parts. The one-site calculation below identifies the drift of $M_n$.
 A comparison of finite differences with derivatives of Poisson laws gives the signed difference of the two experiments to precision $o(1/(nL^b))$.
 Finally we condition this signed density on the count. A change of sign within a count class is the only way projection can lose variation. Section~\ref{gain} gives the local profile, including the oscillation due to rounding, and integrates it to obtain \eqref{atoms}.
+
+What if the observer must simulate the full configuration without knowing the sampling rule? Theorem~\ref{reconstruction} gives the optimal worst-case error in total variation. At fixed $v$, one count class determines the leading error. Requiring the output count to equal the input makes the contributions of all classes add. The ratio of these costs can be arbitrarily large by Corollary~\ref{largecost}.
 
 \subsection{Visibility after conditioning on the count}
 
@@ -856,11 +859,12 @@ $c_*\,4d^2 j\sigma^2/(2|2d+1|)$ by \eqref{triangle}.
 Since $d^2=x$ and $|2d+1|=\sqrt{4j+1}$ this is exactly the weight in \eqref{atoms} after multiplication by the prefactor.
 Terms at coincident roots are summed after taking absolute values within each count class. This completes the proof of Theorem~\ref{value}.
 
+\input{reconstruction}
 \input{shifts}
 \input{locations}
 
 \paragraph{Data availability.}
-The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and exact arithmetic checks of projection, divisor and lattice identities.
+The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and exact arithmetic checks of projection, divisor and lattice identities, along with a numerical comparison to finite reconstruction programs.
 
 \paragraph{Use of AI tools.}
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proof development, drafting, revision, typesetting and verification code. Inputs included project notes, earlier drafts and the cited literature. This draft awaits independent human verification.
@@ -884,6 +888,8 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
 \bibitem{JS} P. Jacquet and W. Szpankowski, Analytical depoissonization and its applications, \emph{Theoret. Comput. Sci.} \textbf{201} (1998), 1--62. \href{https://doi.org/10.1016/S0304-3975(97)00167-9}{doi:10.1016/S0304-3975(97)00167-9}.
 
+\bibitem{Je} A. Jen\v{c}ov\'a, Comparison of quantum binary experiments, \href{https://arxiv.org/abs/1110.4792}{arXiv:1110.4792}.
+\bibitem{Ka} G. Kaissis, S. Kolek, B. Balle, J. Hayes and D. Rueckert, Beyond the calibration point: mechanism comparison in differential privacy, \href{https://proceedings.mlr.press/v235/kaissis24a.html}{\emph{Proc. Mach. Learn. Res.} \textbf{235} (2024), 22840--22860}.
 \bibitem{Ma} S. Martineau, On coprime percolation, the visibility graphon, and the local limit of the GCD profile, \href{https://arxiv.org/abs/1804.06486}{arXiv:1804.06486}, Section 3.2.
 \bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.
 

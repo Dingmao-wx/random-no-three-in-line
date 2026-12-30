@@ -1,0 +1,5 @@
+Finite binary experiments: 120
+Direct minimax linear programs: 240
+Strict cost of preserving the statistic: 44
+Zero gain at equal priors but positive deficiency: 18
+First example (free, preserving, equal-prior gain): 3/25 6/35 0

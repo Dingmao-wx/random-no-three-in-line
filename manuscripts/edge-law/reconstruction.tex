@@ -1,0 +1,115 @@
+\subsection{Reconstructing a configuration from its count}\label{recon}
+
+Suppose the sampling rule is unknown but $n$ and $v$ are given. Write $B,P$ for the Bernoulli and fixed-size laws of the configuration and $B^I,P^I$ for their count laws. Define the one-sided Le Cam deficiency
+\[
+ \delta_n=\inf_K\max\{\TV(KB^I,B),\TV(KP^I,P)\}.
+\]
+Here $K$ assigns a random configuration to each possible input count, using the same kernel in both experiments. Let $\delta_n^{=}$ be the infimum with the additional requirement that the output have the input count. One can work on the finite grid before spreading, since the cells can be decoded and the spreading simulated. The reverse deficiency is zero by counting.
+
+For the sum $Z_1$ of $j$ centered first marks in Section~\ref{sec:ensemble} write $Z^{[j]}$, with $Z^{[0]}=0$. Put
+\[
+ Y_j(x)=-2(j-x)Z^{[j]},\qquad
+ w_j(x)=p_j(x)|j-x|\E|Z^{[j]}|,
+\]
+\[
+ U(x)=\max_{j\ge1}w_j(x),\quad V(x)=\sum_{j\ge1}w_j(x).
+\]
+The mark law is independent of $x$. Both functions are continuous on $(0,\infty)$ by locally uniform Poisson tails.
+
+\begin{theorem}[Reconstruction costs]\label{reconstruction}
+At each fixed $v$,
+\begin{equation}\label{recfixed}
+ \lim_{n\to\infty}\frac{2n}{L}\delta_n=U(M),
+ \qquad
+ \lim_{n\to\infty}\frac{2n}{L}\delta_n^{=}=V(M).
+\end{equation}
+Both costs have order $L/n$ uniformly on compact windows. The second convergence is uniform there. For every such window there is $\eta>0$ such that $\delta_n\le(1-\eta)\delta_n^{=}$ for all large $n$.
+
+For moving windows with $M_n\to x>0$, the first limit is $U(x)$ unless two positive count classes can interact. More precisely, define
+\[
+ r_n=2L(2M_n-2x)+2\theta+1 .
+\]
+If $2x$ is an integer and $r_n\to r\in\mathbb R$, replace $U(x)$ by
+\begin{equation}\label{recmove}
+ \max_{j\ge1}\left\{w_j(x)+
+ \frac{p_k(x)}2 {\cal D}\left(-\frac{(k-j)r}{c_*},Y_k(x)\right)\right\},
+ \qquad k=2x-j ,
+\end{equation}
+omitting the second term unless $k\ge1$ and $k\ne j$. If $2x$ is not an integer, or $|r_n|\to\infty$, the limit is $U(x)$. Every finite $r$ in \eqref{recmove} is attainable.
+\end{theorem}
+
+In particular the fixed-$v$ gain with equal priors can be smaller than every $1/(nL^b)$ while the optimal reconstruction still costs order $L/n$. The different constants in \eqref{recfixed} measure the price of requiring the simulated count to agree with the observed one. We give the finite comparison argument explicitly to fix the normalisation. The reduction to binary tests is classical, see \cite{Je} for background and \cite{Ka} for a related formulation in terms of Bayes errors.
+
+\begin{lemma}[Binary experiments with a statistic]\label{binary}
+For two laws $B,P$ on a finite space and any statistic $I$, define $\delta,\delta^{=}$ as above. Let $H=(B+P)/2$ and for any scale $n>0$ set $S=n\,d(B-P)/dH$, $a=\E_H(S\mid I)$. Then
+\begin{align}
+ 4n\delta
+ &=\max_{t\in\mathbb R}\{\E_H|S+t|-\E_H|a+t|\},\label{binary1}\\
+ \E_H\frac{|S-a|}{1+|a|/(2n)}
+ &\le 4n\delta^{=}\le \E_H|S-a|.\label{binary2}
+\end{align}
+The maximum in \eqref{binary1} is attained at $t=-a(j)$ for some class of positive $H$-mass.
+\end{lemma}
+\begin{proof}
+Write $\alpha$ for the prior probability of $B$. The improvement in Bayes success on seeing the full data equals
+\[
+ \tfrac12\big(\|\alpha B-(1-\alpha)P\|_1
+       -\|\alpha B^I-(1-\alpha)P^I\|_1\big).
+\]
+It is at most $\delta$ by simulation. Conversely minimax for finite convex games bounds $\delta$ by the supremum over priors and finite reward tables with entries in $[0,1]$ of the improvement in optimal expected reward. Indeed test each simulation error with a function taking values in $[0,1]$, mix the two tests with prior $\alpha$, then interchange minimum and maximum. The two weighted tests range over a compact convex polytope, and the payoff is bilinear in the kernel and the weighted tests. Using the simulated observation as the action gives the optimal reward from the statistic after maximising over kernels. The identity action on the full observation does no better than the optimal full-data action.
+
+To see that no table gives a larger improvement than the best binary test, write its optimal reward at unnormalised state masses $u,v\ge0$ as $\max_i(b_i u+p_i v)$. As $u/v$ increases, the active lines have increasing slopes and decreasing intercepts. This maximum equals the initial line plus a sum of hinges $(d_i u-e_i v)_+$, where the successive slope increases $d_i$ and intercept drops $e_i$ each sum to at most one. This follows by matching the slope changes at the crossing points and extends to the axes by continuity. Linear terms cancel under projection. With masses weighted by the prior, each hinge gives the binary improvement for prior $\alpha d_i/(\alpha d_i+(1-\alpha)e_i)$ times its denominator. Omit zero denominators. These multipliers sum to at most one.
+
+Taking $t=2n(2\alpha-1)$ now gives \eqref{binary1}. The expression vanishes for $|t|\ge2n$, since $|S|\le2n$, and is convex between consecutive breakpoints of $\E_H|a+t|$. For \eqref{binary2}, simulating from the conditional law of $H$ gives either error $\E_H|S-a|/(4n)$. Conversely the maximum error dominates the average. On each class the triangle inequality gives at least half the smaller class mass times the distance between the two conditional laws. For $|a|<2n$ this distance is $\E_H(|S-a|\mid I)/(2n(1-a^2/(4n^2)))$ by division of the densities. Multiply by the smaller mass $H^I(j)(1-|a|/(2n))$ and sum with the factor one half. In a class seen under only one law $S=a$ almost surely.
+
+In fact, writing $d_j$ for this conditional distance (set it to zero if one mass vanishes), we have
+\[
+ \delta^{=}=\max_{0\le\alpha\le1}\sum_j
+       \min\{\alpha B^I(j),(1-\alpha)P^I(j)\}\,d_j .
+\]
+Interchange minimum and maximum as above using convexity of the two errors in the classwise output laws. The weighted minimum in each class is achieved by simulating its more heavily weighted conditional law, by the triangle inequality.
+\end{proof}
+
+For example, take $B=(4,3,3,0)/10$ and $P=(0,3,3,4)/10$, with the first two and last two outcomes grouped. Equal priors give no gain since the differences have constant weak sign in each group. The two prior breakpoints $3/10,7/10$ give $\delta=3/25$, while $d_j=4/7$ in both groups and the last display gives $\delta^{=}=6/35$.
+
+\begin{proof}[Proof of Theorem~\ref{reconstruction}]
+Write $Q=\Pi_c$, $A_0=a_{n,J}$ and $X=X_{n,J}$ as in \eqref{projection}. Work on the common space of site multisets, allowing repetitions for $Q$. By \eqref{en:jet} and \eqref{en:coarse}, for every fixed $b>0$,
+\[
+ \|SH-(A_0+X)Q\|_1+\|H-Q\|_1=o(L^{-b}).
+\]
+Here \eqref{en:coarse} at $m/n$ can be moved to $c$ using the derivative bound. Both $A_0$ and $X$ have $L^r(Q)$ norm $O_r(L^2)$ for each fixed $r$, by the polynomial bounds following \eqref{projection}.
+
+To optimise the prior, clip $A_0+X$ to $[-L^3,L^3]$, calling the result $T$. Then $\|SH-TH\|_1=o(L^{-b})$ for every fixed $b$ by the moment bounds and the comparison of $H$ and $Q$. Replacing $S$ by $T$ in \eqref{binary1} costs at most twice this error, uniformly in $t$, and the clipped gain vanishes outside $|t|\le L^3$. On that interval we can use $Q$ and $A_0+X$ instead, since $L^3\|H-Q\|_1=o(L^{-b})$. This compares the norms of the shifted measures and their projections without dividing by small count probabilities. The same clipping under $Q$ handles all larger shifts.
+
+For \eqref{binary2}, replacing $S$ and its conditional mean in the numerator by $T$ and $\E_H(T\mid I)$ costs at most twice the clipping error. The resulting numerator is at most $2L^3$, and $\E_H|a|\le\E_H|S|=O(L^2)$, so the denominator correction costs $O(L^5/n)$. To transfer the centered norm to $Q$, clip $A_0$ separately to $A_*$ at the same cutoff. We have
+$\|(S-A_*)H-XQ\|_1=o(L^{-b})$.
+Projecting gives $\|(a-A_*)H\|_1=o(L^{-b})$ since $XQ$ projects to zero. Thus
+\begin{align}
+ 4n\delta_n
+ &=\sup_t\sum_{j\ge0}p_j(M_n){\cal D}(a_{n,j}+t,X_{n,j})+o(L^{-b}),\label{maxgain}\\
+ 4n\delta_n^{=}
+ &=\sum_{j\ge0}p_j(M_n)\E|X_{n,j}|+o(L^{-b}).\label{sumgain}
+\end{align}
+
+After division by $2L$ the tails above any count cutoff tend uniformly to zero as the cutoff grows, since $\E|X_{n,j}|/L\ll(1+j)^2$. For each fixed $j$ and $M_n\to x$, $X_{n,j}/L$ converges in law and first absolute moment to $Y_j(x)$. This proves the assertion for \eqref{sumgain}. In \eqref{maxgain} first truncate to $1\le j\le J_0$. The zero class contributes nothing. By the same convexity argument as in Lemma~\ref{binary}, the supremum of the finite sum occurs at one of $t=-a_{n,j}$, using also decay at infinity. At this shift the contribution of $j$ after division by $2L$ tends to $w_j(x)$. For any other $k$ the offset is
+\[
+ \frac{a_{n,k}-a_{n,j}}{L}
+ =\frac{k-j}{L}\left\{\theta b_n+\frac c2 b_n'
+       +\frac c2 b_n^2(k+j-2M_n)\right\}.
+\]
+It diverges in absolute value unless $k+j=2x$. In that case it equals $-(k-j)r_n/c_*+o(1)$ for bounded $r_n$ and diverges in magnitude when $|r_n|\to\infty$, since $b_n/L\to-2/c_*$ and $b_n'/L\to-2A$. Apply \eqref{triangle} for divergent offsets and uniform integrability for convergent ones. Removing the cutoff gives \eqref{recmove}. At fixed $v$ with $2M$ integral, the nonzero drift $\nu(f)/W$ forces $|r_n|\to\infty$. To realise finite $r$, solve $M_n=x+(r-1)/(4L)$ using \eqref{jac}, then round $cn$ to an integer. This changes the mean by $O(L/n)$ and sets $\theta=0$.
+
+Each possible limit for $2n\delta_n/L$ lies between $U(x)$ and the sum of the two largest $w_j(x)$, by $\mathcal D(a,Y)\le\E|Y|$. The first is positive and the latter is strictly less than $V(x)$ because infinitely many terms are positive. Subsequence compactness, also allowing infinite limits of $r_n$, proves both uniform claims.
+\end{proof}
+
+\begin{corollary}[Size of the separation]\label{largecost}
+Let the limiting mean $h$ run through positive integers, taking the limit in $n$ first. At fixed $v=v_h$ and at a tuned sequence with $x=h$, $r_n\to0$, respectively, the limits of $2n\delta_n/L$ are asymptotic as $h\to\infty$ to
+\[
+ \frac{\sigma}{\pi\sqrt e}\sqrt h
+ \qquad\text{and}\qquad \frac{2\sigma}{\pi\sqrt e}\sqrt h .
+\]
+In both cases the limit for $2n\delta_n^{=}/L$ is asymptotic to $2\sigma h/\pi$.
+\end{corollary}
+\begin{proof}
+By the central limit theorem and bounded second moments after scaling, $\E|Z^{[j]}|/\sqrt j\to\sigma\sqrt{2/\pi}$. For bounded $u=(j-h)/\sqrt h$, Stirling's formula therefore gives $w_j(h)/\sqrt h=(\sigma/\pi)|u|e^{-u^2/2}+o(1)$ uniformly. The tails of this approximation for the maximum are negligible. Indeed Stirling and $\E|Z^{[j]}|\le\sigma\sqrt j$ bound the ratio by $C|u|\exp(-c_0\min(u^2,|u|\sqrt h))$, using $s\log s-s+1\gg\min((s-1)^2,|s-1|)$ for $s\ge0$. The maximum occurs asymptotically at $|u|=1$. At $r=0$ the paired indices nearest $h\pm\sqrt h$ achieve twice this value in the limit. Summing by Riemann sums with the same envelope yields the constant for $V(h)$.
+\end{proof}

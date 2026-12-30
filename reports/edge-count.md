@@ -52,3 +52,15 @@ lake build EdgeShift
 lake env lean --trust=0 CheckEdgeShift.lean
 lake env lean --trust=0 PrintEdgeShift.lean
 ~~~
+
+## Reconstructing the locations
+
+[Theorem 6.1](../manuscripts/edge-law/edge-count.pdf#page=20) · [Proof](../manuscripts/edge-law/reconstruction.tex) · [Finite comparison](../manuscripts/edge-law/check_reconstruction.py) · [Output](edge-reconstruction-check.txt)
+
+The statistic is the number of isolates. The sampling rule is unknown and the window coordinate is known. A single randomisation from this statistic must approximate the two full configuration laws in total variation. The maximum of the two errors is minimised. Preserving the observed count is an additional constraint. The binary testing reduction is classical, as discussed in [Jenčová](https://arxiv.org/abs/1110.4792). The issue here is the precise cost for the two grid laws.
+
+* At fixed window coordinate, multiply each cost by $2n/\log n$. The limits are the maximum and the sum, respectively, of the count weights in Section 6.4. The equal-prior gain from locations can be much smaller than either cost.
+* First check the scale $4n$ in Lemma 6.2. In passing to (6.10), a large prior shift could magnify a small error. Clipping the reference score at $L^3$ makes the comparison uniform. In (6.11) the projection of the centered signed measure vanishes.
+* Check the difference of the two class offsets. At a moving window only $j+k=2x$ can give two positive counts on the same scale. In Corollary 6.3, $n$ tends to infinity before the limiting integer mean $h$ tends to infinity.
+
+Run `python -B manuscripts/edge-law/check_reconstruction.py` with SciPy. The script compares rational formulas to 240 floating-point linear programs for 120 finite experiments, including zero masses and empty classes. Each program optimises the full simulation kernel directly. The tolerance is $2\cdot 10^{-8}$. No grid limit follows from these checks.

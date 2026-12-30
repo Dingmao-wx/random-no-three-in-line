@@ -4,9 +4,11 @@
 
 ### What does the count miss?
 
-[30-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
+[33-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
 
 This is an alternative version of the same paper for review, with Sections 6–8 on count projection, shifted gcd weights and dependence. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
+
+[Reconstructing the locations](edge-count.md#reconstructing-the-locations) gives a different comparison. A simulator given only the count has optimal worst-case total variation error of order $(\log n)/n$ uniformly on bounded windows. At fixed window coordinate the leading constant is a maximum over counts. For a simulator required to preserve the count, the corresponding constant is a sum.
 
 Let $G_n$ be the distance in total variation between the two isolate processes minus the distance between the two count laws. Under equal priors $G_n/2$ is the improvement in optimal classification probability. This differs from the distance between two laws conditioned on having exactly $j$ isolates.
 
@@ -26,7 +28,7 @@ After multiplication by $n/(\log n)^2$, the signed difference of these gcd laws 
 
 ### Sharp mean error for shifted gcd weights
 
-[Theorem 7.1, pages 20–25](../manuscripts/edge-law/edge-count.pdf#page=20) considers the sum over integer vectors $a$ of
+[Theorem 7.1, pages 23–28](../manuscripts/edge-law/edge-count.pdf#page=23) considers the sum over integer vectors $a$ of
 $U(a/n)V((a-r)/n)g(a)g(a-r)$, where $g$ is the gcd of the absolute coordinates, zero at the origin. Divide by $n^2(\log n)^2$. The main term is a continuous correlation multiplied by $A^2\chi(g(r))$ as in (1.6). Measure the absolute error with weight $1/n^2$ at each shift.
 
 For continuous compactly supported tests the error tends to zero. For Lipschitz tests it is $O(\log\log n/\log n)$ and the matching lower bound holds when both functions are nonnegative and neither vanishes identically. The statement gives an order of magnitude. It gives neither a leading constant nor a rate for the boundary experiment.
