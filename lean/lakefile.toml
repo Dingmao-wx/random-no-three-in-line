@@ -888,3 +888,6 @@ name = "EdgeShift"
 
 [[lean_lib]]
 name = "WholeEdge"
+
+[[lean_lib]]
+name = "Hypertree"

@@ -119,3 +119,21 @@ lake build WholeEdge
 lake env lean --trust=0 CheckWholeEdge.lean
 lake env lean --trust=0 PrintWholeEdge.lean
 ~~~
+
+### Lean checks for the hypertree correction
+
+[Module](../lean/Hypertree.lean) · [Statements](isolate-expansion-hypertrees-statements.txt) · [Axiom report](isolate-expansion-hypertrees-axioms.txt)
+
+The fourth module proves twelve results in three groups.
+
+* **Section 10.** In `Rooted`, the distinguished slot is implicit. The other slots in its partition cell form a subset U. The functions m and a are moments without and with the distinguished slot. For m(∅) = 1, `rooted_unique` proves uniqueness of the solution k of the resulting subset recursion. Given factorization of both moments across a fixed cut, `restricted_root` and `cut_cancellation` show that k vanishes on lists reaching the other side. If this factorization holds for every enabled subfamily and the evaluations of k are subset sums of coefficients, `coefficient_zero` and `disconnected_support` give cancellation coefficient by coefficient. No division by a moment is needed.
+* **Section 11.** For $f(i)=(m)_i/((N)_i p^i)$, where the parentheses denote falling factorials and $m=Np$, one has $(m-ip)f(i+1)=(m-i)f(i)$ for $i<N$. Starting from just this identity, `transport_diff` proves the recurrence for the forward differences at every shift $i$ with $i+h<N$. The special case at zero is `centered_recurrence`. By linearity, applying the h-th difference to the moments of $u/p$ at zero gives the moment of $(u/p-1)^h$. This identification and the Taylor estimates are in the paper.
+* **Sections 11.3 and 11.5.** `cost_bound` and `strict_transfer` check the integer cost and the strict excess for positive transfer order, assuming at most $2a-1$ fresh slots have free first choices. For a finite collection of steps adding $qj$ slots, `whole_step` and `strict_exploration` turn one strict inequality into an extra integral power, given the per-step bounds. The identity `tree_sign` combines the signs from the edge factors and the empty coefficient.
+
+These checks leave the expansion into interactions, verification of the cut and exposure hypotheses, classification of equality cases, rooted series enumeration and asymptotic error estimates to the mathematical proof.
+
+~~~sh
+lake build Hypertree
+lake env lean --trust=0 CheckHypertree.lean
+lake env lean --trust=0 PrintHypertree.lean
+~~~

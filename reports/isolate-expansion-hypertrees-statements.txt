@@ -1,0 +1,27 @@
+Hypertree.rooted_unique.{u_1} {I : Type u_1} [DecidableEq I] {m a k h : Finset I → ℝ} (hm : m ∅ = 1)
+  (hk : Hypertree.Rooted m a k) (hh : Hypertree.Rooted m a h) (S : Finset I) : k S = h S
+Hypertree.restricted_root.{u_1} {I : Type u_1} [DecidableEq I] {m a k : Finset I → ℝ} {L : Finset I}
+  (hk : Hypertree.Rooted m a k) (hc : Hypertree.Splits m a L) : Hypertree.Rooted m a fun U => if U ⊆ L then k U else 0
+Hypertree.cut_cancellation.{u_1} {I : Type u_1} [DecidableEq I] {m a k : Finset I → ℝ} {L S : Finset I} (hm : m ∅ = 1)
+  (hk : Hypertree.Rooted m a k) (hc : Hypertree.Splits m a L) (hs : ¬S ⊆ L) : k S = 0
+Hypertree.coefficient_zero.{u_2} {E : Type u_2} (c : Finset E → ℝ) (A : Finset E)
+  (h : ∀ B ⊆ A, ∑ U ∈ B.powerset, c U = 0) : c A = 0
+Hypertree.disconnected_support.{u_1, u_2} {I : Type u_1} [DecidableEq I] {E : Type u_2} (A : Finset E)
+  (c : Finset E → ℝ) (S L : Finset I) (hs : ¬S ⊆ L) (m a k : Finset E → Finset I → ℝ) (hm : ∀ B ⊆ A, m B ∅ = 1)
+  (hk : ∀ B ⊆ A, Hypertree.Rooted (m B) (a B) (k B)) (hc : ∀ B ⊆ A, Hypertree.Splits (m B) (a B) L)
+  (he : ∀ B ⊆ A, k B S = ∑ U ∈ B.powerset, c U) : c A = 0
+Hypertree.cost_bound (q t : ℕ) : (q - 1) * t ≤ q * Hypertree.cost q t
+Hypertree.strict_transfer (q a t : ℕ) (hq : 2 ≤ q) (ha : 0 < a) :
+  (q - 1) * t < q * (a * (q - 1) + Hypertree.cost q (t - (2 * a - 1)))
+Hypertree.whole_step (q j u : ℕ) (h : (q - 1) * (q * j) < q * u) : j * (q - 1) + 1 ≤ u
+Hypertree.tree_sign (q j : ℕ) : (-1) ^ j * (-1) ^ (q * j + 1) = (-1) ^ ((q + 1) * j + 1)
+Hypertree.strict_exploration.{u_1} {I : Type u_1} (S : Finset I) (q j : ℕ) (t u : I → ℕ) (ht : ∑ i ∈ S, t i = q * j)
+  (hc : ∀ i ∈ S, (q - 1) * t i ≤ q * u i) (hs : ∃ i ∈ S, (q - 1) * t i < q * u i) : j * (q - 1) + 1 ≤ ∑ i ∈ S, u i
+Hypertree.transport_diff {N : ℕ} {m p : ℝ} {f : ℕ → ℝ} (hf : ∀ i < N, (m - ↑i * p) * f (i + 1) = (m - ↑i) * f i)
+  (h i : ℕ) (hi : i + h < N) :
+  (m - (↑i + ↑h) * p) * Hypertree.diff f (h + 1) i =
+    -(↑i * (1 - p) + ↑h * (1 - 2 * p)) * Hypertree.diff f h i - ↑h * (1 - p) * Hypertree.diff f (h - 1) i
+Hypertree.centered_recurrence {N : ℕ} {m p : ℝ} {f : ℕ → ℝ} (hf : ∀ i < N, (m - ↑i * p) * f (i + 1) = (m - ↑i) * f i)
+  (h : ℕ) (hh : h < N) :
+  (m - ↑h * p) * Hypertree.diff f (h + 1) 0 =
+    -↑h * ((1 - p) * Hypertree.diff f (h - 1) 0 + (1 - 2 * p) * Hypertree.diff f h 0)
