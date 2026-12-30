@@ -1,0 +1,6 @@
+Fano 9072 terminal source-target pairs over all roots and rates
+shared links 2592 terminal source-target pairs over all roots and rates
+396 exact second differences by interpolation
+690 exact periodic identities and floating Fourier checks
+Variance 1, jump -1/2, limit at zero 1.1249580672
+Variance 1, jump -1/3, limit at zero 1.1481481360

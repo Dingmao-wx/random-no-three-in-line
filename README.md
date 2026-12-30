@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Reconstruction from degrees.** For uniform hypergraphs with bounded pair degrees, [Theorems 1.1 and 1.2](manuscripts/degree-marks/marks.pdf#page=2) give the cost of simulating the labelled isolates from their count and classify the limiting degree marks. Connected linear triple systems can have the same limiting mark variance and different costs. A [degree histogram calculator](reports/degree-marks.md) evaluates the leading terms under (1.1).
+
 **Certified bounds for the square.** [Theorem 5.1](manuscripts/capacity/capacity.pdf#page=9) places the leading constant between 1.95477 and 1.95508 and the limiting mean squared radius between 0.8449 and 0.8691 on the centred square. [Five integer certificates](reports/capacity.md#checking-the-square-constants) bound the variational quantities independently of the random sampling results. Corollary 5.2 uses the companion displacement theorem.
 
 **Weighted shapes in random grids.** [Theorem 3.1](manuscripts/capacity/capacity.pdf#page=6) extends uniqueness of the limiting shape to every strictly positive continuous weight under the [attainable-set theorem](manuscripts/grid/grid.pdf#page=45). The [general enlargement argument](reports/capacity.md) gives a sharp mass bound for homogeneous energies with increasing increments. An [exact price solver](manuscripts/capacity/capacity.py) uses minimum cuts for finite weighted hypergraphs.
@@ -128,6 +130,7 @@ These files share results and proofs with the main drafts and with one another. 
 
 | Working manuscript | Pages | Files |
 |---|---:|---|
+| [How degree variation governs reconstruction of isolates](manuscripts/degree-marks/marks.pdf) | 11 | [Source](manuscripts/degree-marks/) |
 | [When can independent lifetimes predict isolation in a linear hypergraph?](manuscripts/linear-paths/linear-paths.pdf) | 19 | [Source](manuscripts/linear-paths/) |
 | [Derivative jumps in the boundary law for isolated lattice points](manuscripts/edge-law/edge-law.pdf) | 50 | [Source](manuscripts/edge-law/) |
 | [Predicting the disappearance of isolated points in a random grid](manuscripts/clocks/clocks.pdf) | 31 | [Source](manuscripts/clocks/) |

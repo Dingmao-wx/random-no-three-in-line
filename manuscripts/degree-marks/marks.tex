@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Degree variation and reconstruction of isolates}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={How degree variation governs reconstruction of isolates}}
+\begin{document}
+\paperheading{How degree variation governs\\reconstruction of isolates}
+\begin{abstract}
+Can the isolated vertices of a random induced hypergraph be simulated
+from their number without knowing whether the sample size was fixed?
+For bounded pair degrees we obtain a formula for the optimal error
+from the degree sequence alone. The mean number of isolates can grow
+as a small power of the sample size. The correction to a variance formula
+is determined by a sum of degree marks taken modulo one. In the
+bounded variance range the possible limits of the sum before reduction
+are exactly the centered infinitely divisible laws with jumps in
+$[-1,C]$ for some finite $C$. All occur on connected linear triple
+systems. Two systems can have the same limiting variance and different
+leading reconstruction costs. For diverging variance the gain from
+locations in an equal-prior test is asymptotic to the unrestricted
+reconstruction cost.
+\end{abstract}
+
+\section{An experiment on a deterministic host}
+
+Let a simple $(q+1)$-uniform hypergraph on $N$ vertices have degrees
+$d_x$ and pair degrees at most a fixed $B$, where $q\ge2$ is fixed.
+An isolate is a sampled vertex in no fully sampled edge. We observe
+either the set of isolates or just its size. Write $P,Q$ for the
+laws of the set in independent sampling at rate $p=m/N$ and in uniform
+sampling of exactly $m$ vertices, respectively. The integer $m$ and
+the host are known. Write $P^I,Q^I$ for the count laws. With total
+variation defined as the supremum over events, put
+\[
+ \delta=\inf_K\max\{\TV(KP^I,P),\TV(KQ^I,Q)\},\qquad
+ \Delta=\tfrac12\{\TV(P,Q)-\TV(P^I,Q^I)\}.
+\]
+A single randomised rule $K$ must work for both laws. Thus $\delta$
+is the one-sided Le Cam deficiency and $\Delta$ is the gain in optimal
+success probability at equal priors. Write $\delta^{=}$ for the cost
+when the output must have the input count. Always
+$\Delta\le\delta\le\delta^{=}$.
+
+The following quantities require only the degrees. Write
+\[
+ t_x=d_xp^q,\quad \pi_x=p e^{-t_x},\quad h=\sum_x\pi_x,\quad
+ \Pr(X=x)=\pi_x/h,\qquad b=\E(qt_X-1).
+\]
+Throughout, $N\to\infty$ and we assume
+\begin{equation}\label{ass}
+ Np^q\asymp\log N,\qquad h\to\infty,\quad h\le m^\alpha,
+ \qquad b\asymp\log m
+\end{equation}
+for a fixed $0<\alpha<1/(4(q-1))$. For triples the exponent can
+be arbitrarily close to $1/4$ from below. We do not claim that
+this sufficient range is sharp. The last condition concerns only the average at a weighted site.
+Define a centered mark $Y$, independent copies $Y_i$ and their sums by
+\[
+ Y=\frac{qt_X-1}{b}-1,\qquad v=\E Y^2,\qquad
+ T_k=\sum_{i=1}^k Y_i,\qquad T=T_{\lfloor h\rfloor},\qquad
+ w^2=hv,\quad D=\E|T|+w^2 .
+\]
+We have $|Y|\le C$ since $qd_x\le BN$. Use the fractional part
+$\{u\}$, and put
+\[
+ H(u)=\{u\}(1-\{u\}),\qquad
+ \mathcal P(t)=\Var T+\E H(t-T)-H(t).
+\]
+Let $\phi$ be the standard normal density. The two real numbers
+\[
+ \beta=h-\tfrac12\big(v-(q-1)/b-q/b^2\big),\qquad
+ z_0=\sqrt{h+(h-\beta)^2}
+\]
+give the center and half-spacing of the two roots of the count score.
+
+\begin{theorem}[Reconstruction from degrees]\label{cost}
+Under \eqref{ass}, for some $\epsilon>0$,
+\begin{align}
+ \frac{4m\delta}{b^2}
+ &=\phi(1)\{\mathcal P(0)+\mathcal P(2\beta)\}
+          +o(D)+O(m^{-\epsilon}),\label{opt}\\
+ \frac{4m\Delta}{b^2}
+ &=\phi(1)\{\mathcal P(\beta+z_0)+\mathcal P(\beta-z_0)\}
+          +o(D)+O(m^{-\epsilon}).\label{test}
+\end{align}
+Here $0\le\mathcal P(t)\le\mathcal P(0)\asymp D$. In particular
+\[
+ w\to\infty\quad\Longrightarrow\quad
+ \Delta\sim\delta\sim\frac{\phi(1)}{2m}\,h\Var(qt_X).
+\]
+For $v=o(1)$ the cost of preserving the count satisfies
+\begin{equation}\label{keep}
+ \frac{4m\delta^{=}}{b^2}
+   =(\sqrt{2/\pi}+o(1))\sqrt h\,\E|T|+O(m^{-\epsilon}).
+\end{equation}
+\end{theorem}
+
+Terms denoted $o(D)$ are bounded by a vanishing factor times $D$,
+also at $D=0$. The degree result gives a relative asymptotic for
+$\delta$ when $D\ge m^{-o(1)}$. For a regular host it gives only an
+upper bound. The small error in \eqref{test} is additive even if
+the two periodic terms vanish. The distinction matters at phases
+where testing is insensitive to locations.
+
+\begin{theorem}[Which marks occur?]\label{real}
+Under \eqref{ass} with $w=O(1)$, every subsequential weak limit of
+$T$ has characteristic function
+\begin{equation}\label{canonical}
+ \exp\left\{\int_{[-1,C]}\frac{e^{iux}-1-iux}{x^2}\,\Gamma(dx)\right\}
+\end{equation}
+for some finite positive measure $\Gamma$ and finite $C>0$, with
+integrand $-u^2/2$ at zero. Conversely every such law occurs on
+connected linear triple systems. One may prescribe the two limiting
+phases $h,\sqrt h$ modulo one independently of $\Gamma$.
+\end{theorem}
+
+The measure at zero in \eqref{canonical} gives a Gaussian component.
+Mass $\lambda a^2$ at $a\ne0$ gives $a(\Poi(\lambda)-\lambda)$.
+We use the classical finite-variance representation \cite{ID} only
+to name the class. We prove both directions of the characterisation
+directly. Linearity means that no two edges share two vertices.
+
+\paragraph{Equal variances, different costs.}
+Take $h$ within $o(1)$ of a perfect square and either of
+\[
+ T\Rightarrow -(\Poi(4)-4)/2,\qquad
+ T\Rightarrow -(\Poi(9)-9)/3 .
+\]
+In both examples $w^2\to1$, yet $\mathcal P(0)$ tends respectively to
+\[
+ 1+\frac{1-e^{-8}}8,\qquad
+ 1+\frac4{27}\left(1-e^{-27/2}\cos(9\sqrt3/2)\right).
+\]
+Indeed use parity for the first law and the three roots of unity
+for the second. These values differ. Both terms in each of
+\eqref{opt} and \eqref{test} have this same limit within each
+example. This follows by continuity of $H$, since $\beta-h=o(1)$.
+The construction can use the same leading $b/\log m$ in both cases.
+
+\paragraph{Relation to earlier methods.}
+The reduction to tests for binary experiments is classical
+\cite{Je}. We use a conditional coupling in the spirit of point
+process approximation \cite{CX}. The earlier drafts on uniform
+slices \cite{SL} and labelled corrections \cite{EX} concern related
+comparisons, including different corrections to each rule's own
+Poisson law. Our target is the difference between rules, with
+a diverging mean and errors small enough for comparison at every
+prior. Section 6.5 of the grid draft \cite{Grid} has a Gaussian
+periodic sum. The full square grid has unbounded pair degrees and
+is outside the host theorem here. The new calculation keeps the
+finite law of $T$ even for a vanishing variance or rare large jumps.
+The proof below is self-contained apart from standard results.
+
+
+\section{A signed approximation under both sampling rules}
+
+Let $\Pi(u)$ be the law of independent Poisson counts on the sites
+with means $pu\exp(-t_xu^q)$, and put $\Pi=\Pi(1)$. Allow repeated
+points in this reference law and extend the sample laws by zero.
+We write $\|\cdot\|_1$ for total absolute mass.
+
+\begin{lemma}\label{jet}
+Put $\gamma=1/(q-1)$. For some $a>0$ depending only on $q,\alpha$,
+\[
+ \|P-\Pi\|_1+\|Q-\Pi\|_1=O(m^{-\gamma+2\alpha+o(1)}),\quad
+ \|m(P-Q)-\tfrac12\Pi''(1)\|_1=O(m^{-a}).
+\]
+\end{lemma}
+
+\begin{proof}
+The estimates on single laws and moments below apply throughout
+a sample-size interval of radius $10m/\log m$, since all reference
+means change by bounded factors there. In particular
+$p=m^{-1/(q-1)+o(1)}$.
+
+\paragraph{Avoiding links.}
+For any fixed number of prescribed vertices take the union of
+their links, dropping all link sets meeting the prescribed vertices
+and removing repetitions. The resulting family of $q$-sets has
+bounded vertex degree and $O(N)$ members. If its size is $d$,
+the probability of avoiding it is
+\[
+ \exp\{-dp^q+O(Np^{q+1})\}.
+\]
+To see this, impose exclusions successively. Conditional on earlier
+exclusions, the probability of occupying the next set is at most
+$p^q$ by positive association of product bits. For a lower bound
+first impose only earlier exclusions disjoint from this set.
+Occupying the set still costs $p^q$. Given this occupation each
+of the boundedly many remaining earlier sets needs at least one
+extra bit, with conditional probability at most $p$, by the same
+association. The denominator for imposing the remaining exclusions
+is at most one. Multiplication proves the estimate.
+
+Let $r_x$ be the true independent isolation probability and $L_x$
+the link of $x$. Then $r_x=\pi_x(1+O(Np^{q+1}))$. For distinct
+$x,y$ put $l_{xy}=|L_x\cap L_y|$. By neglecting edges meeting both
+prescribed sites, the pair probability divided by $r_xr_y$ is at most
+$\exp(p^q l_{xy}+O(Np^{q+1}+p^q))$. Since every $q$-set extends
+in at most $B$ ways,
+$\sum_{y\ne x}l_{xy}\le B d_x$. In particular
+\begin{equation}\label{over}
+ \sum_{y\ne x}\pi_y(e^{p^q l_{xy}}-1)
+ \le p^{q+1}\sum_{y\ne x}l_{xy}=O(Np^{q+1}),
+\end{equation}
+using $l_{xy}\le d_y$. This estimate allows identical links.
+
+For every fixed $i$, the $i$th moment of the isolate count is $O_i(h^i)$. Indeed for
+a list of distinct prescribed vertices, the preceding avoidance bound
+gives the upper estimate
+\[
+ C\prod_{j}\pi_{x_j}
+ \exp\left\{p^q\sum_j
+       |L_{x_j}\cap\bigcup_{i<j}L_{x_i}|\right\}.
+\]
+Dropping sets meeting another prescribed vertex costs $O(1)$ sets
+per pair. Sum from the last index using \eqref{over} with the
+union instead of a single link, at most multiplying its right side
+by the list length. The same estimate up to a constant holds at
+fixed size after prescribing the vertices. Compare the decreasing
+avoidance event on the remaining sites with independent sampling
+at rate $p(1-m^{-1/3})$. The probability of a size at most the
+remaining target tends to one by binomial concentration, and the
+logarithmic cost changes by $O(m^{-1/3}\log m)$.
+
+\paragraph{A coupling with bounded pair degrees.}
+Force $x$ present and generate the remaining bits conditional
+on avoiding $L_x$, in a fixed order with independent uniform
+thresholds. Use these same thresholds for the original independent
+sample. At every step the acceptance probability is at most $p$ by
+association. For site $y$ and an accepted prefix, it is at least
+\[
+ p\left(1-\sum_{\substack{e\in L_x\\y\in e}}
+ \mathbf1_{\{\text{all earlier members of }e\text{ accepted}\}}
+                  p^{\#\{\text{later members of }e\}}\right).
+\]
+Indeed first condition on the exclusions not involving $y$, then
+bound the cost of each remaining exclusion given $y$ present as
+in the avoidance estimate. The resulting bits off $x$ are a subset
+of the original ones.
+
+Given that $y\ne x$ was originally isolated, its uniform threshold
+is still uniform on $[0,p]$, independently of all other thresholds.
+The expected sum in the display is then at most $Bp^{q-1}$:
+replace accepted earlier members by original occupants and use
+association against avoidance of $L_y$. An isolate at $y$ retained
+through the deletions can be lost on inserting $x$ only if some
+edge through $x,y$ has all $q-1$ other members originally present,
+again at cost at most $Bp^{q-1}$. Thus the loss probability at $y$
+is at most $2Br_y p^{q-1}$. The mismatch probability is twice the
+loss plus the signed change of the marginal. Summing the pair
+upper estimate and \eqref{over} gives expected mismatches off $x$
+at most $h m^{-\gamma+o(1)}$, uniformly in $x$.
+
+Replace the isolation indicators successively by independent bits
+of means $r_x$. For any event the cost per replacement is at most
+$2r_x$ times the chance of a mismatch on the unreplaced suffix.
+Indeed subtract the two event tests at bit one and zero after
+averaging the independent prefix and compare this difference under
+the conditional and original suffix laws. Summing, replacing
+independent bits by Poisson counts at cost $O(\sum r_x^2)$,
+and changing their means to $\pi_x$ gives $\|P-\Pi\|_1\le h^2 m^{-\gamma+o(1)}$.
+
+\paragraph{Changing the size.}
+Write $Q_j$ for the fixed-size law at $j$ and $\nabla Q_j=Q_{j+1}-Q_j$.
+For each fixed $i\ge1$ we have
+$\|\nabla^i Q_j\|_1\le h^i m^{-i+o(1)}$ for $|j-m|\le 3m/\log m$.
+Here is the deletion proof from \cite{SL}. In a uniform $(j+i)$-set
+choose a uniform pool of $2d$ vertices, $d=\lfloor m/\log m\rfloor$,
+and a uniform $i$-subset of the pool. Alternating the isolate laws
+over deletions of subsets of these $i$ vertices gives the difference
+in expectation. Call a site attainable if at most $i$ pool deletions
+can make it isolated. Given the sample and pool, let $U$ count
+attainable sites. A uniform $d$-deletion from the pool realises
+each with probability bounded below by a positive constant, by
+prescribing at most $i$ deletions and one retention. Conditional
+Jensen and the fixed-size moment bound give $\E U^i=O_i(h^i)$.
+
+For each attainable site start with no deletions, choose any
+surviving link set and branch on deleting one of its members.
+Stop at depth $i$ or when none remains. Include all queried members
+and the site itself in a list of bounded size. If one deletion
+toggles this site's status in the cube of deletions it must be
+on this list. For a nonroot toggle follow the tree using the larger
+deletion set, which hits all surviving links. The toggled vertex
+must occur since the smaller set misses a link. Cancellation
+therefore leaves at most $O(U^i)$ possible $i$-subsets among
+$\binom{2d}i$, giving the difference bound.
+
+Let $K$ be binomial of mean $m$ on $N$ trials. Write $u=K-m$.
+Within $|u|\le\sqrt m\log m$, use the cubic Newton expansion
+\[
+ Q_K=\sum_{i=0}^3\binom ui\nabla^i Q_m+
+            O_1((1+|u|)^4 h^4m^{-4+o(1)}).
+\]
+For negative as well as positive $u$, subtract the cubic matching
+at $0,1,2,3$ and sum the fourth differences four times. Binomial
+tails outside this interval are superpolynomially small even
+with the polynomial factors. Mixing gives $P$. The linear term
+averages to zero, $\E\binom u2=m(1-p)/2$ and
+$\E\binom u3=O(m)$ by the signed third central moment of the
+binomial. Its fourth central moment is $O(m^2)$. Hence
+\begin{equation}\label{mix}
+ m(P-Q)=\tfrac12 m^2(1-p)\nabla^2 Q_m+
+                           O_1(h^4 m^{-1+o(1)}).
+\end{equation}
+In particular $\|P-Q\|_1\le h^2m^{-1+o(1)}$ since $h^2=o(m)$.
+This argument applies also at nearby means $j$, giving
+\[
+ F_j=Q_j-\Pi(j/m),\qquad
+ \|F_j\|_1\le m^{-\gamma+2\alpha+o(1)}
+ \quad (|j-m|\le m/\log m).
+\]
+For fixed $i$ the $i$th derivative of $\Pi$ on the corresponding
+interval has norm at most $h^i m^{o(1)}$. Differentiate its
+convolution exponential, leaving a probability law convolved with
+at most $i$ differentiated intensities minus their masses at the
+empty configuration. Each intensity derivative through order $i$
+has norm $O_i(h(1+\log m)^i)$. Integrating over unit differences
+in $j$ gives $\|\nabla^i F_j\|_1\le h^i m^{-i+o(1)}$.
+
+\paragraph{Interpolating with a longer step.}
+Choose
+\[
+ \alpha<\lambda<\gamma/2-\alpha,\qquad
+ k=\lfloor m^{1-\lambda}\rfloor,\qquad
+ R\ge4,\quad R(\lambda-\alpha)>2\lambda
+\]
+with $R$ a fixed integer. The polynomial
+$f(u)=\sum_{i<R}\binom ui\nabla^i F_m$ agrees with $F_{m+u}$
+at $u=0,\ldots,R-1$. Its values at $u=jk$,
+$j=0,\ldots,R-1$, have norm at most
+\[
+ m^{-\gamma+2\alpha+o(1)}+O_R(k^Rh^Rm^{-R+o(1)})
+\]
+by summing the order $R$ difference bound. Interpolate $f(kx)$
+at the fixed integer nodes. The second unit difference of $f$
+at zero is bounded by $C_R k^{-2}$ times the largest norm at
+those nodes, since the second derivative of each Lagrange basis
+polynomial on $[0,2]$ is bounded. Thus
+\[
+ m^2\|\nabla^2 F_m\|_1
+ \le m^{2\lambda-\gamma+2\alpha+o(1)}
+      +m^{2\lambda-R(\lambda-\alpha)+o(1)}.
+\]
+Both exponents are negative. The smooth second difference times
+$m^2$ differs from $\Pi''(1)$ by $O_1(h^3m^{-1+o(1)})$.
+In \eqref{mix} the remainder and the cost $O_1(ph^2m^{o(1)})$
+of dropping $1-p$ are polynomially small. This proves the lemma.
+\end{proof}
+
+\section{Reducing the comparison to a score}\label{scoresection}
+
+We record the steps since uniformity in the prior matters.
+Let $R=(P+Q)/2$, let $S=m\,d(P-Q)/dR$ and let $\bar S=\E_R(S\mid I)$.
+Then
+\begin{align}
+ 4m\delta&=\sup_t\{\E_R|S+t|-\E_R|\bar S+t|\},\label{binary}\\
+ \E_R\frac{|S-\bar S|}{1+|\bar S|/(2m)}
+ &\le 4m\delta^{=}\le\E_R|S-\bar S|.\label{binarykeep}
+\end{align}
+For $\Delta$ set $t=0$ in \eqref{binary}. Here and below suprema
+over shifts are over real numbers.
+
+For clarity we give the finite argument of \cite[Lemma 6.2]{Grid}.
+By simulation the improvement in any binary test with prior $\alpha$
+is at most $\delta$. Conversely test the two simulation errors
+with two functions valued in $[0,1]$, weighted by $\alpha,1-\alpha$.
+Their possible weighted pairs as the prior varies form a compact
+convex polytope. Interchanging minimum and maximum by finite minimax
+bounds $\delta$ above by the supremum of improvements for finite
+reward tables in $[0,1]$. Indeed maximising the simulated reward
+over kernels is the optimal count-based action, and the identity
+action on full data is bounded by the optimal full-data reward.
+For state masses $u,v$ the envelope of the rewards is a maximum of
+linear forms in $u,v$. As $u/v$ increases, slopes increase and
+intercepts decrease. Hence it is the initial form plus hinges
+$(a_i u-b_i v)_+$, where the $a_i,b_i$ are successive slope increases
+and intercept drops. Each list sums to at most one. Linear terms
+cancel, and each hinge gives a testing improvement weighted by
+$\alpha a_i+(1-\alpha)b_i$, with adjusted prior proportional
+to $\alpha a_i$. The weights sum to at most one. This proves
+\eqref{binary} by taking $t=2m(2\alpha-1)$ and using
+$|S|\le2m$ outside the shift range.
+For \eqref{binarykeep} simulate from $R$ conditional on the count
+for the upper bound. For the lower bound average the two errors.
+Each class contributes at least half its smaller probability times
+the conditional distance by the triangle inequality. Dividing
+the two densities $1\pm S/(2m)$ by $1\pm\bar S/(2m)$ gives
+the stated bound. On a one-law class $S=\bar S$.
+
+Write $p_k(h)=e^{-h}h^k/k!$ and
+$D(a,U)=\E|a+U|-|a|$ for centered $U$.
+Define $e=(q-1)/(2b)$ and
+\[
+ a_k=\tfrac12((k-\beta)^2-z_0^2),\qquad
+ X_k=(k-h-e)T_k+\tfrac12(T_k^2-kv).
+\]
+We claim that, to additive accuracy $O(m^{-\epsilon})$ for some
+$\epsilon>0$, the three costs multiplied by $4m/b^2$ are
+\begin{equation}\label{reduction}
+ \begin{array}{ll}
+ \delta:&\displaystyle\sup_t\sum_{k\ge0}p_k(h)D(a_k+t,X_k),\\[3pt]
+ \Delta:&\displaystyle\sum_{k\ge0}p_k(h)D(a_k,X_k),\\[3pt]
+ \delta^{=}:&\displaystyle\sum_{k\ge0}p_k(h)\E|X_k|.
+ \end{array}
+\end{equation}
+The supremum may be restricted to $t=-a_j$ for integers $j\ge0$.
+For finite truncations this follows by convexity between breakpoints,
+including the exterior intervals where the difference tends to zero
+at infinity. The tails are uniformly bounded by the last sum's tails.
+
+Indeed the first two logarithmic derivatives of one site intensity at
+one are $-b(1+Y)$ and $-(q-1)b(1+Y)-q$. Given count $k$ under
+$\Pi$, the sites are independent with the weighted distribution
+above. Differentiating the Poisson probabilities gives
+\[
+ \frac{\Pi''(1)}{2b^2\Pi}
+ =\tfrac12\left[(k-h+T_k)^2-h(1+v)
+       -\frac{q-1}{b}(k-h+T_k)-\frac{q}{b^2}(k-h)\right]
+ =a_k+X_k .
+\]
+In particular $X_k$ is conditionally centered. Its $L^r(\Pi)$ norm for fixed $r$ is $O_r(h^2)$ by bounded marks and Poisson moments.
+
+Here are details of the replacement by $\Pi$. Write $A=a_I+X_I$
+as a function of the point multiset and clip it at $\pm m^{\gamma/2}$, where $\gamma=1/(q-1)$. The clipped function
+$A'$ satisfies $\|(S/b^2-A')R\|_1=O(m^{-\epsilon})$ by Lemma~\ref{jet} and
+arbitrarily high fixed moments. Indeed $2\alpha<\gamma/2$ and
+the law error times the cutoff is $m^{2\alpha-\gamma/2+o(1)}$.
+Here and below $\epsilon>0$ can decrease. Replacing the score in the difference
+of absolute norms costs at most twice this bound, uniformly in the
+shift. The clipped difference vanishes for shifts larger in magnitude
+than the cutoff. Below the cutoff one can also replace $R$ by $\Pi$
+in both shifted norms at cost $O(m^{-\epsilon})$, then undo clipping
+uniformly. This gives the first two lines of \eqref{reduction}.
+In \eqref{binarykeep} replace the numerator after scaling by its
+clipped version with the same cost. Dropping the denominator then
+costs $O(m^{\gamma/2-1}\E_R|S|)\le m^{\gamma/2-1+2\alpha+o(1)}=O(m^{-\epsilon})$.
+Clip $a_I$ separately at the same cutoff, calling it $A_0$.
+The signed measure $(S/b^2-A_0)R$ differs from $X_I\Pi$ by
+$O_1(m^{-\epsilon})$. The latter projects to zero. Subtracting the
+conditional mean therefore gives the third line.
+
+\section{An estimate for arbitrary bounded marks}\label{general}
+
+The rest of the calculation no longer uses the host. It applies to
+\eqref{reduction} whenever the marks are centered and uniformly bounded,
+$h\to\infty$, $e=O(1)$ and $\beta-h=O(1)$, with $z_0$ as defined
+above. In this section we prove the asserted asymptotics for the
+three expressions on the right of \eqref{reduction}, before the
+polynomial error.
+
+\subsection{The periodic term}
+
+For our bounded sum $T$,
+\begin{equation}\label{period}
+ \sum_{j\in\mathbb Z}D(j-t,T)
+     =\Var T+\E H(t-T)-H(t)=\mathcal P(t).
+\end{equation}
+Indeed for $|x|\le M$ and integral $M$,
+$\sum_{j=-M}^M|j-x|=M(M+1)+x^2+H(x)$ by linear interpolation
+between integers. Take $M$ large enough for both arguments.
+Each summand is nonnegative and convex between successive integer
+values of $t$. Thus $\mathcal P$ has a maximum at zero by periodicity.
+Also $\mathcal P(0)\ge\max(\E|T|,\Var T)$ by the zero summand
+and $H\ge0$, and $\mathcal P(0)\le\Var T+\E|T|$ since
+$H(-T)\le |T|$. In particular the whole periodic function is
+constant if and only if $T$ is integer valued almost surely:
+its average is $\Var T$, and equality at zero forces $H(-T)=0$.
+This identity uses the ordinary linear interpolation error of the
+square, without a normal approximation.
+
+\subsection{Bounds uniform in the mark distribution}
+
+Write $s=\sqrt h$, $a=\E|T|$ and $l=1+w$.
+The following bounds hold with constants depending only on the
+mark bound and the indicated moment orders:
+\begin{align}
+ &c w^2/l\le a\le w,\quad al\asymp D,\nonumber\\
+ &\E|T_k|\le C(1+k/h)a,\qquad
+   \E|T_i|\le C\sqrt{i/h}\,a\quad(0\le i\le\lfloor h\rfloor),\label{small}\\
+ &\E|T_k|^{2r}\le C_r(1+k/h)^r w^2 l^{2r-2}
+                  \quad (r\ge1\text{ integral}).\nonumber
+\end{align}
+The moment bound follows by expansion. Each surviving term has
+at most $r$ distinct indices and each distinct index contributes
+at most a constant times $v$. Interpolation between the first
+and fourth absolute moments gives the lower bound on $a$ since
+$\Var T\sim w^2$ when $w>0$. For the short sum estimate symmetrise
+by subtracting independent copies. Its absolute mean can only
+increase, and for the full sum it increases by at most a factor
+two. For the symmetric differences the absolute mean is comparable
+to the expected Euclidean length of the vector of differences.
+Indeed condition on magnitudes, use independent signs and interpolate
+as above, since the fourth moment of a sign sum is at most three
+times its second moment squared. For a uniform subset of $i$ entries
+the conditional expected length is at most
+$\sqrt{i/\lfloor h\rfloor}$ times the full length by Jensen.
+This proves \eqref{small} by exchangeability and concatenation.
+These estimates also hold with all terms zero for a zero mark.
+
+\subsection{Two sums near the roots}
+
+Suppose $v\to0$, so $l=o(s)$. Put
+\[
+ F(z)=\sum_{k\ge0}p_k(h)
+ D\left(\tfrac12((k-\beta)^2-z^2),X_k\right),\qquad z\ge0 .
+\]
+For any sequence $z/s\to u\in(0,\infty)$ we will prove
+\begin{equation}\label{branches}
+ F(z)=u\phi(u)\{\mathcal P(\beta+z)+\mathcal P(\beta-z)\}+o(D).
+\end{equation}
+At $z/s\to0$ or $z/s\to\infty$ one has $F(z)=o(D)$.
+We give the uniform bounds because a normal limit for $T/w$
+need not hold even along sequences of positive variance.
+
+Let $x=|k-\beta|$, $d=|x-z|$, $y=x/s$. Stirling's inequalities
+give $s p_k(h)\le C\exp(-c_1 y)$ and
+$s p_k(h)=\phi(y)+o(1)$ for bounded $y$. For the bound, on
+$k\ge h/2$ use
+$r\log r-r+1\gg\min\{(r-1)^2,|r-1|\}$ at $r=k/h$,
+and on $k<h/2$ use the exponential lower-tail bound.
+By \eqref{small},
+\begin{align*}
+ \E|X_k|&\le C(1+y)^2((x+1)a+w^2),\\
+ \E|X_k|^4&\le C(1+y)^4 (x+l)^4 w^2 l^2 .
+\end{align*}
+For a centered $U$, $0\le D(t,U)\le\E|U|$ and for $t\ne0$
+we have $D(t,U)\le2\E|U|^4/|t|^3$ by keeping only sign crossings.
+When $d>Rl$, $R\ge1$, the absolute offset is
+$d(x+z)/2$ and $x+z\ge\max(x,l)$. After multiplying by $p_k(h)$
+the summand is at most
+\[
+ C e^{-c_2y}(x+l)w^2 l^2/(s d^3).
+\]
+Summing over this tail costs $O(w^2/R^2)$ by comparison with
+the two translated sums of inverse cubes. The same bound for
+$\mathcal P(t)$ outside $|j-t|\le Rl$ follows from \eqref{small}.
+For $d\le Rl$ there are $O_R(l)$ sites with
+$|y-z/s|\le Rl/s$. The first moment estimate and $al\asymp D$
+prove both endpoint assertions, first fixing $R$ and then
+letting it grow.
+
+For positive finite $u$ the two neighbourhoods are disjoint for
+large $h$. On each write $k=\beta\pm z+r$, $|r|\le Rl$.
+The offset is $c_r r$ with $c_r=\pm z+r/2$.
+Couple the partial sums by common initial entries. Then uniformly
+in these neighbourhoods
+\[
+ \E|X_k-c_r T|
+ \le C_R\{s\,a\sqrt{|k-\lfloor h\rfloor|/h}+l a+w^2\}
+ =o(sa).
+\]
+Use \eqref{small} for the first term and $w^2\le C l a$ for
+the last. This proportional comparison preserves the offset
+even at distances much smaller than one. The resulting error
+after summation is $o(D)$. Now
+$D(c_r r,c_r T)=|c_r|D(r,T)$ even for an asymmetric mark.
+Both branches thus use the \emph{same} periodic function,
+with $p_k(h)|c_r|=u\phi(u)+o(1)$ uniformly.
+By \eqref{period} and the tail estimates this proves \eqref{branches}.
+
+At a breakpoint $z=|j-\beta|$ one root is $j$ and the other is
+$2\beta-j$. The bracket in \eqref{branches} is independent of
+$j$. The function $u\phi(u)$ is maximised at one. Choose $j$
+nearest $\beta+s$ for the lower bound and take subsequences of
+near maximisers, using the endpoint estimates, for the upper bound.
+This proves \eqref{opt}. At $z_0/s\to1$ we obtain \eqref{test}.
+For \eqref{keep}, on $|k-h|\le Cs$ replace $X_k$ by
+$(k-h)T$ at cost $o(sa)$ in first moment by the same coupling.
+Outside this range the first moment estimate and the Poisson
+bound give a vanishing fraction of $sa$ as $C\to\infty$.
+The normal limit of the standardised Poisson count gives the
+factor $\sqrt{2/\pi}$.
+
+\subsection{When individual marks do not shrink in variance}
+
+Pass to a subsequence with $v\to v_0>0$. Let $J$ have law
+$\Poi(h)$ independently of the marks. Then
+$((J-h)/s,T_J/s)$ converges to $(Z,\sqrt{v_0}Z')$ for independent
+standard normals. This follows by conditioning on the count and
+the bounded triangular array central limit theorem for any
+$k/h\to1$. Moments of any fixed order are uniformly bounded after
+scaling by \eqref{small}. Consequently
+\[
+ \frac{a_J+X_J}{h}\Rightarrow
+ \tfrac12\big((Z+\sqrt{v_0}Z')^2-1-v_0\big),\qquad
+ \frac{a_J}{h}\Rightarrow U=\tfrac12(Z^2-1).
+\]
+The first limit has law $(1+v_0)U$. Convergence in distribution
+and first absolute moment gives convergence of the differences
+of shifted absolute means uniformly in the shift. For example
+couple each variable to its limit by quantiles and use uniform
+integrability. The difference at shift $t$ in the limit is bounded
+by $v_0\E|U|$ by using the same $U$, with equality at zero.
+Since $\E|U|=2\phi(1)$ by integration by parts, and
+$\mathcal P(t)=hv+O(1)$ uniformly, both \eqref{opt} and
+\eqref{test} follow. In this case the count retains a fraction
+$1/(1+v_0)$ of the full testing distance, and the right side
+for the preserving cost in \eqref{reduction}, divided by $h$,
+tends to
+\[
+ \E\left|\sqrt{v_0}ZZ'+\tfrac12v_0((Z')^2-1)\right|.
+\]
+Together the subsequences prove Theorem~\ref{cost}.
+
+\section{Realisation of the limiting laws}
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+Suppose $w=O(1)$. The finite measures
+$\Gamma_N(dx)=\lfloor h\rfloor x^2\Pr(Y\in dx)$ are bounded
+in mass and supported on a common compact interval. Their lower
+endpoints are at least $-1-1/b$. Extract a weakly converging
+subsequence with limit $\Gamma$. Since $\E Y=0$, the characteristic
+function of $T$ equals
+\[
+ \left(1+\frac1{\lfloor h\rfloor}
+   \int\frac{e^{iux}-1-iux}{x^2}\,\Gamma_N(dx)\right)^{\lfloor h\rfloor}.
+\]
+The integrand extends continuously across zero. This proves necessity,
+and $\Var T$ tends to the total mass of $\Gamma$ on this subsequence.
+
+For the converse begin with
+$\Gamma=\tau^2\delta_0+\sum_{j=1}^d\lambda_j a_j^2\delta_{a_j}$
+where the $a_j\in[-1,C]\setminus\{0\}$ are distinct and
+$\lambda_j>0$. Choose $0<\theta<1/(1+C)$.
+Take $N=2^r-1$ and the Steiner triple system of nonzero vectors
+in $\mathbb F_2^r$ with triples $\{x,y,x+y\}$.
+Take $m$ the nearest integer to $2\sqrt{N\log N}$ and put
+\[
+ L=\log m,\qquad t_0=(N-1)p^2/4\sim2L,\qquad t_*=\theta L .
+\]
+Given desired phases $\alpha,\rho$ in $[0,1)$, choose $H_*$ of
+fractional part $\alpha$ within one of
+$(\lfloor L^2\rfloor+\rho)^2$. Thus $H_*\sim L^4$
+and $\sqrt{H_*}$ approaches phase $\rho$ on the circle.
+
+We specify classes by a desired cost $t$ and a desired mass $l$.
+For each class choose the nearest integer to $l e^t/p$ vertices.
+Use the following classes, with
+$l_0=H_*-\sum_j\lambda_j$:
+\[
+ \begin{array}{lll}
+  \text{two principal classes:}
+    & t=t_*(1\pm\tau/\sqrt{H_*}), & l=l_0/2\ \text{each},\\
+  \text{one class per jump:}
+    & t=\max\{1,t_*(1+a_j)\}, & l=\lambda_j.
+ \end{array}
+\]
+The remaining vertices have target cost $t_0$. The exceptional
+classes (all but this remainder) occupy a fraction at most
+$m^{-\eta}$ for some fixed $\eta>0$, since
+$\theta(1+C)<1$. Give each vertex weight $u_x=t/t_0$
+for its target cost. For large $N$, $c/L\le u_x\le1$.
+Independently keep each triple with probability
+$u_xu_yu_z/2$.
+
+For each vertex the other pairs in its incident triples form a
+perfect matching off the vertex. Thus only $O(Nm^{-\eta})$ pairs
+can meet an exceptional class, so the expected degree times $p^2$
+is within $O(Lm^{-\eta})$ of its target, uniformly.
+With probability tending to one, every degree differs from its
+expectation by at most $\sqrt N\log N$ by the exponential bound
+for independent indicators. This introduces another polynomially
+small error after multiplication by $p^2$.
+
+The resulting linear system is connected with probability tending
+to one. Given distinct $x,y$, discard the third point of their
+triple. For any other $z$ the two triples through $xz,yz$ are
+distinct. Greedily choose $\Omega(N)$ such $z$ with all these
+triples different, since each triple through either endpoint
+excludes at most two choices. Each candidate joins $x$ to $y$
+through $z$ with probability at least $c' L^{-6}$, independently.
+A union bound over pairs suffices. Fix an outcome satisfying
+both requirements.
+
+All individual costs are now within $m^{-\eta'}$ of target for
+some $\eta'>0$. All prescribed class masses have polynomially small
+absolute errors by rounding and the mean value theorem. The remainder
+has mass at most $m e^{-t_0+o(1)}=m^{-1+o(1)}$.
+In particular $h=H_*+o(1)$, so both phases hold, and
+\[
+ b=2t_*-1+O(L/H_*).
+\]
+The principal marks are
+$\pm(1+o(1))\tau/\sqrt{H_*}+O(1/H_*)$ and the jump marks tend
+to $a_j$, including $-1$. It follows that $\Gamma_N\Rightarrow\Gamma$
+and hence $T$ has the claimed limit by the characteristic function
+calculation. The contribution of the principal classes to the
+variance measure tends to $\tau^2\delta_0$ even when $\tau=0$.
+
+Finally approximate an arbitrary finite $\Gamma$ weakly on its
+compact interval by finite atomic measures, keeping the same
+$\theta$. Choose successive systems from the finite constructions
+with increasing $N$, variance measures within $1/j$ of their targets
+in bounded Lipschitz distance, phase errors below $1/j$,
+$h/L^4$ within $1/j$ of one and $b/L$ within $1/j$ of $2\theta$.
+The bounds on mark supports are uniform. This diagonal sequence
+satisfies \eqref{ass} and proves sufficiency.
+\end{proof}
+
+\paragraph{Recovering the periodic term.}
+For bounded $w$, if $T\Rightarrow T_\infty$ the fourth moment bound
+and continuity of $H$ give uniform convergence of $\mathcal P$
+to the corresponding function of $T_\infty$, by periodicity and
+equicontinuity. Thus \eqref{canonical} and the two phases specify
+all limits in \eqref{opt} and \eqref{test} in this range. If instead
+$w$ grows, the bounded correction in \eqref{period} drops out at
+leading order. The distinction between degree variance and the
+law modulo one is visible without computing probabilities for lists
+of isolated vertices.
+
+\section{Reading the transition from a degree histogram}
+
+\begin{corollary}\label{phase}
+In the setting of Theorem~\ref{real} suppose $T\Rightarrow T_\infty$
+with positive limiting variance. Put $P_\infty(t)=\Var T_\infty+
+\E H(t-T_\infty)-H(t)$. Along phases
+$h\to\alpha_0,\sqrt h\to\rho$ modulo one,
+\[
+ \frac{\Delta}{\delta}\ \longrightarrow\
+ \frac{P_\infty(\alpha_0+\rho)+P_\infty(\alpha_0-\rho)}
+ {P_\infty(0)+P_\infty(2\alpha_0)} .
+\]
+The ratio is positive. It is one for every pair of phases exactly
+when $T_\infty$ is integer valued almost surely. The function
+$P_\infty$ determines precisely the variance and the distribution
+of $T_\infty$ modulo one.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{cost}, since $\beta=h+o(1)$ and
+$z_0=\sqrt h+o(1)$. For any $t$, $\mathcal P(t)$ dominates each
+summand of \eqref{period}. If $P_\infty(t)=0$ then all those
+summands vanish in the limit by uniform integrability. Thus
+$T_\infty$ lies almost surely between two consecutive numbers of
+$t+\mathbb Z$, since equality for a shifted absolute mean requires
+constant weak sign. This is impossible. A bounded infinitely
+divisible law with support diameter at most one is a sum of $r$
+independent equal-law variables of support diameter at most $1/r$,
+so its variance is at most $1/r$ for every $r$. The divisibility
+also follows here by using $\Gamma/r$ in Theorem~\ref{real}.
+If the ratio is always one, set $\rho=0$ modulo one and let
+$\alpha_0$ minimise $P_\infty$. The equality forces the minimum
+to equal $P_\infty(0)$, the maximum. The integer criterion of
+Section~\ref{general} follows also for the limit by averaging.
+The converse is immediate.
+
+Finally the mean of $P_\infty$ over a period gives the variance.
+For $k\ne0$ its Fourier coefficient with convention $e^{-2\pi ikt}$
+is
+\[
+ \frac{1-\E e^{-2\pi ikT_\infty}}{2\pi^2k^2},
+\]
+by integrating $H$ twice by parts on $[0,1]$. These coefficients
+recover the circle law by uniqueness of Fourier coefficients.
+Conversely the formula defining $P_\infty$ uses only these data.
+\end{proof}
+
+The Fourier formula applies also to finite $T$, where
+$\E e^{-2\pi ikT}=(\sum_x\pi_x e^{-2\pi ikY(x)}/h)^{\lfloor h\rfloor}$.
+Truncating at $|k|\le K$ costs at most $2/(\pi^2 K)$ uniformly.
+For $r$ distinct degrees this takes $O(K(r+\log h))$ arithmetic
+and elementary function evaluations by repeated squaring. The
+bound concerns series truncation only, excluding floating point
+roundoff and the asymptotic remainder of Theorem~\ref{cost}.
+
+\paragraph{Scope and data.}
+The construction proves existence by independent edge selection.
+The accompanying script checks finite identities and enumerates
+two small hosts. These computations are independent of the limit
+proofs. No external data are needed.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, December 2026) was used for mathematical
+exploration, proof development, drafting, typesetting and verification
+code. This draft awaits independent human verification.
+
+\begin{thebibliography}{9}
+\bibitem{CX} L. H. Y. Chen and A. Xia, Stein's method, Palm theory
+and Poisson process approximation, \emph{Ann. Probab.} \textbf{32}
+(2004), 2545--2569. \href{https://arxiv.org/abs/math/0410169}{arXiv:math/0410169}.
+\bibitem{ID} \emph{Encyclopedia of Mathematics},
+\href{https://encyclopediaofmath.org/wiki/Infinitely-divisible_distribution}{Infinitely-divisible distribution}.
+\bibitem{Je} A. Jen\v{c}ov\'a, Comparison of quantum binary experiments,
+\href{https://arxiv.org/abs/1110.4792}{arXiv:1110.4792}.
+\bibitem{SL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/3f8d8377e2a3038a840933d07473d1e77cdd58de/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}.
+Project manuscript, Sections 1--4.
+\bibitem{EX} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/805e337a3018c1abe37ddaba08d44d52f277f00e/manuscripts/isolate-expansion/expansion.pdf}{Beyond the Poisson limit for isolates in induced hypergraphs}.
+Project manuscript, Sections 1--6.
+\bibitem{Grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a797a809f275c6b39eedff6ac4b1810ae6989d03/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?}
+Project manuscript, Sections 5--6.
+\end{thebibliography}
+\end{document}
