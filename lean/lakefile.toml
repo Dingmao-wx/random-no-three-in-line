@@ -930,3 +930,6 @@ name = "JointOutputs"
 
 [[lean_lib]]
 name = "SafeMoves"
+
+[[lean_lib]]
+name = "CountResponse"

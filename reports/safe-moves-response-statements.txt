@@ -1,0 +1,32 @@
+CountResponse.derivative (z : ℝ) : HasDerivAt CountResponse.H ((2 * z - 3) * Real.exp (-z)) z
+CountResponse.cont : Continuous CountResponse.H
+CountResponse.decreases : StrictAntiOn CountResponse.H (Set.Iic 1)
+CountResponse.bound (u x : ℝ) (hu : 0 ≤ u) (hx : x ∈ Set.Icc 1 2) : ‖CountResponse.H (u * x)‖ ≤ 1 + 4 * u
+CountResponse.integrable_response.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) {u : ℝ}
+  (hu : 0 ≤ u) : MeasureTheory.Integrable (fun x => CountResponse.H (u * R x)) μ
+CountResponse.continuous_response.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) :
+  ContinuousOn (CountResponse.response μ R) (Set.Icc (1 / 4) (1 / 2))
+CountResponse.strict_integral.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] {f g : X → ℝ} (hf : MeasureTheory.Integrable f μ)
+  (hg : MeasureTheory.Integrable g μ) (h : ∀ (x : X), f x < g x) : ∫ (x : X), f x ∂μ < ∫ (x : X), g x ∂μ
+CountResponse.strict_response.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) :
+  StrictAntiOn (CountResponse.response μ R) (Set.Icc (1 / 4) (1 / 2))
+CountResponse.below.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) {u : ℝ}
+  (hu : u < 1 / 4) (h0 : 0 ≤ u) : 0 < CountResponse.response μ R u
+CountResponse.above.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) {u : ℝ}
+  (hu : 1 / 2 < u) : CountResponse.response μ R u < 0
+CountResponse.zero_range.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) {u : ℝ}
+  (hu : 0 ≤ u) (he : CountResponse.response μ R u = 0) : u ∈ Set.Icc (1 / 4) (1 / 2)
+CountResponse.unique_zero.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) :
+  ∃! u, 0 ≤ u ∧ CountResponse.response μ R u = 0
+CountResponse.signed_interval.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (R : X → ℝ) (hm : Measurable R) (hr : ∀ (x : X), R x ∈ Set.Icc 1 2) {l u h : ℝ}
+  (hl : l ∈ Set.Icc (1 / 4) (1 / 2)) (hh : h ∈ Set.Icc (1 / 4) (1 / 2)) (hp : 0 < CountResponse.response μ R l)
+  (hn : CountResponse.response μ R h < 0) (hu : 0 ≤ u) (hz : CountResponse.response μ R u = 0) : l < u ∧ u < h

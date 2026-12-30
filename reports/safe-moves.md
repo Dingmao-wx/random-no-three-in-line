@@ -61,3 +61,17 @@ lake build SafeMoves
 lake env lean --trust=0 CheckSafeMoves.lean
 lake env lean --trust=0 PrintSafeMoves.lean
 ~~~
+
+## The response zero in Lean
+
+[CountResponse](../lean/CountResponse.lean) · [Statements](safe-moves-response-statements.txt) · [Axioms](safe-moves-response-axioms.txt)
+
+For an arbitrary probability measure and measurable $R$ with $1\le R\le2$, this second module proves continuity on $[1/4,1/2]$, strict decrease there, the exterior signs for $u\ge0$, and uniqueness and existence of a nonnegative zero of the average of $(1-2uR)\exp(-uR)$. The grid parameter is $u=6t^2/\pi^2$. The last theorem encloses the zero given two certified signs. The derivation of the grid shape and the numerical signs are external to Lean. The module does not formalize the Gaussian approximation or the spatial operator limit.
+
+The 13 additional results use the same Lean version and dependency pin.
+
+~~~sh
+lake build CountResponse
+lake env lean --trust=0 CheckCountResponse.lean
+lake env lean --trust=0 PrintCountResponse.lean
+~~~
