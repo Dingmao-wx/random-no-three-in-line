@@ -1,0 +1,5 @@
+All mixed hosts on four vertices: [('bad_end', 16256), ('derivatives', 65536), ('hosts', 2048), ('nonunit', 10688), ('prefixes', 16256), ('sets', 32768)]
+3x3 grid [('bad_end', 599), ('derivatives', 2304), ('hosts', 1), ('nonunit', 884), ('prefixes', 927), ('sets', 512)]
+Two cliques [('bad_end', 6332), ('derivatives', 2304), ('hosts', 1), ('nonunit', 9411), ('prefixes', 16116), ('sets', 512)]
+Mixed layers [('bad_end', 1014), ('derivatives', 2304), ('hosts', 1), ('nonunit', 2295), ('prefixes', 2452), ('sets', 512)]
+Total [('bad_end', 24201), ('derivatives', 72448), ('hosts', 2051), ('nonunit', 23278), ('prefixes', 35751), ('sets', 34304)]

@@ -1,0 +1,770 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{What isolated vertices reveal about sample size}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdftitle={What isolated vertices reveal about sample size}}
+\begin{document}
+\paperheading{What isolated vertices reveal\\about sample size}
+\begin{abstract}
+Sample the vertices of a uniform hypergraph independently or fix
+the sample size at its mean. Reveal the locations of all sampled
+vertices in no sampled edge. At bounded expected local edge counts
+we give a criterion for mutual contiguity of these two laws.
+A positive average number of incident sampled edges per sampled
+vertex suffices under scaled codegree bounds. On this range any
+event under fixed-size sampling has probability at most a constant
+times its independent probability plus a stretched exponential error.
+We prove this by choosing a direction on the subset lattice separately
+for each sample and comparing paths of moves that preserve the report.
+On the square grid the testing distance passes from one to zero
+at sample size $n/\sqrt{\log n}$. Throughout the critical window it
+stays bounded away from both endpoints.
+\end{abstract}
+
+\section{An experiment on the subset lattice}
+Let $\mathcal H$ be a simple $r$-uniform hypergraph on $N$ vertices,
+where $r\ge2$ is fixed. Given the sample $S$, observe just
+\[
+ I(S)=\{v\in S:\text{ no }e\in\mathcal H
+                     \text{ satisfies }v\in e\subset S\}.
+\]
+Let $Q_j$ denote the law of this set for uniform $|S|=j$,
+and $P$ its law under independent sampling with probability $p=m/N$
+for integer $m$. Write $D=\TV(Q_m,P)$ for the supremum over report
+events of the absolute probability difference. Which events can
+reveal that the sample size has been fixed?
+
+Write $\Delta_i$ for the largest number of edges containing a
+given $i$-set, and $d_v$ for the degree of $v$. Our sparse range is
+\begin{equation}\label{range}
+ m\to\infty,\quad p\to0,\qquad
+ p^{r-i}\Delta_i\le B\quad(1\le i<r),\qquad
+ \tau=\frac{p^{r-1}}N\sum_v d_v .
+\end{equation}
+Here $B$ is fixed. Under independent sampling $\tau$ is the expected
+number of fully sampled incident edges at a uniformly chosen vertex
+conditional on its presence.
+
+\begin{theorem}[Transfer of report events]\label{transfer}
+Under \eqref{range}, suppose $\tau\ge b>0$.
+There are $C<\infty$, $c,\eta>0$ depending only on $r,B,b$
+such that, for all sufficiently large $m$ and all report events $E$,
+\begin{equation}\label{laws}
+ Q_m(E)\le C P(E)+e^{-m^c},\qquad
+ P(E)\le C Q_m(E)^\eta+e^{-m^c}.
+\end{equation}
+In particular the laws are mutually contiguous, and $D$ is
+bounded away from one. If instead $\tau\to0$ then $D\to1$,
+even for the count alone.
+\end{theorem}
+
+Thus in \eqref{range} mutual contiguity holds exactly when
+$\liminf\tau>0$, by passing to subsequences. Here mutual contiguity means that a sequence of report events has vanishing probability under one law exactly when it does under the other. No minimum degree or
+limit for the degree distribution is required. The additive errors
+matter. For instance an empty region of the host consisting of
+$m+1$ vertices of degree zero can report more than $m$ isolates
+under $P$ and never under $Q_m$. Section 7 also gives a power obstruction and treats mixed edge sizes.
+
+\begin{theorem}[Random square grid]\label{grid}
+Let the edges be all collinear triples in $\{0,\dots,n-1\}^2$.
+For $m\to\infty$, $m\le n^2/2$, put $t=m\sqrt{\log n}/n$.
+Then
+\begin{align*}
+ t\to0&\quad\Longrightarrow\quad D\to1,\\
+ 0<a\le t\le A<\infty&\quad\Longrightarrow\quad
+          \delta_{a,A}\le D\le 1-\delta_{a,A},\\
+ t\to\infty&\quad\Longrightarrow\quad D\to0
+\end{align*}
+for some $\delta_{a,A}>0$ and all sufficiently large $n$ in the
+middle line. In that line \eqref{laws} holds and the lower bound
+can be witnessed by counting isolates in one square chosen in
+advance near a corner or the center.
+\end{theorem}
+
+The grid example concerns the information in the isolated points,
+which belong to every maximum subset of the sample in general
+position. It leaves the limiting distance at fixed $t>0$ open.
+For the middle line a count can detect the difference, but even
+the entire labelled set cannot distinguish almost perfectly.
+
+\paragraph{Background and method.}
+A comparison by second Fourier moments in \cite{joint} implies
+$D=o(1)$ whenever the expected fraction of sampled vertices
+that are isolated tends to zero, for fixed rank. At positive
+bounded local densities this fraction need not vanish. Estimates
+of invariance for harmonic polynomials on slices \cite{FM} do not
+directly control arbitrary events of the entire report.
+Our starting point is the comparison on unchanged edges in
+\cite{pairs,joint}. We use long paths of these edges and a
+concentration argument on the slice. For the opposite direction
+of testing we use an add-one coupling related to de-Poissonization
+in geometric probability \cite{PY}. The grid response argument
+extends the preliminary note \cite{note}. All grid estimates are
+proved here independently of the comparison theorem of \cite{joint}.
+
+
+\section{Transport along unchanged edges}\label{paths}
+
+This step works for any deterministic report on subsets. Call a
+one-vertex move safe if it leaves the report unchanged. At a set
+$S$ of size $j$ let $a(S)$ and $d(S)$ be the fractions of the $N-j$
+additions and $j$ deletions that are safe. Write $\mu_j$ for the
+uniform law and $\E_j$ for its expectation. Counting safe edges
+in both directions gives for any report event $E$
+\begin{equation}\label{balance}
+ \E_j[\ind_E a]=\E_{j+1}[\ind_E d].
+\end{equation}
+
+\begin{lemma}[Path comparison]\label{path}
+Suppose that for $m/2\le j\le2m$ sets of size $j$ are good
+except for $\mu_j$-mass at most $\eps$. On each good set assume
+$a,d\ge\gamma>0$ and, for each direction separately,
+\begin{equation}\label{step}
+ \E\big[|a(S')-a(S)|+|d(S')-d(S)|\mid S\big]\le L/m
+\end{equation}
+for a uniform safe step in that direction. From level $j$ take
+$h\ge1$ steps in a prescribed direction, staying in this range of
+levels and ending at level $k$. Denote the fractions for the
+chosen and opposite directions by $f,g$. Then for $u\ge0$
+\begin{equation}\label{pathineq}
+ \mu_j(E,\ g-f\le u)\le
+ 2\exp\{C(hu+h^2/m)\}(Q_k(E)+(h+1)\eps)
+\end{equation}
+with $C$ depending only on $L,\gamma$.
+\end{lemma}
+
+\begin{proof}
+Stop at the first bad set or after $h$ steps. Include the step into
+a bad set in the total variation of the two fractions along the path,
+meaning the sum of the two absolute changes at every step.
+Given any starting set, this sum is at most $4Lh/m$ with probability
+at least $3/4$, by \eqref{step} and Markov's inequality.
+Consider only those paths starting in the event on the left and
+satisfying this bound. For a prefix ending at a good set after
+$i$ moves, the ratio of the forward path mass from $\mu_j$ to
+the mass of the reversed path from the uniform law at its endpoint
+level equals
+\[
+ \prod_{\ell=0}^{i-1}\frac{g(S_{\ell+1})}{f(S_\ell)}.
+\]
+Indeed the two unrestricted path masses are equal by uniform
+incidence at each step. Each numerator is at most its denominator
+plus $u+4Lh/m$, by comparison with the starting fractions.
+The ratio is at most $\exp\{C(hu+h^2/m)\}$.
+If the last set is bad the same bound holds by exactly the same
+calculation, since only the denominators need the lower bound.
+Here the last numerator is positive because the incoming move is
+safe. Reverse walks can be stopped where no move is possible.
+
+Sum separately over each possible first bad time, including time
+zero, and over paths that stay good. At a bad time the reverse
+starting mass is at most $\eps$. Surviving paths end in $E$,
+so the corresponding mass is at most $Q_k(E)$. Reversal is
+injective at each length. The retained fraction of at least $3/4$
+gives \eqref{pathineq}.
+\end{proof}
+
+\begin{proposition}[A sufficient criterion]\label{criterion}
+Assume the lemma's hypotheses with fixed $L,\gamma$,
+$\eps\le e^{-m^\xi}$ for some $\xi>0$, and throughout the same range
+\begin{equation}\label{diff}
+ \mu_j(\sqrt m\,|a-d|>v)\le C_0 e^{-c_0v^2}
+                 \quad(1\le v\le m^\xi).
+\end{equation}
+Then \eqref{laws} holds. The first bound needs no assumption
+\eqref{diff}.
+\end{proposition}
+
+\begin{proof}
+At level $m$ split $E$ according to which direction has the
+larger safe fraction, breaking ties upwards. Take the larger
+part in probability and use its direction with $u=0$ in
+\eqref{pathineq}. This controls $Q_m(E)$ by a constant times
+$Q_{m\pm h}(E)+(\sqrt m+1)\eps$ for every $1\le h\le\sqrt m$
+with that same sign. Average with the binomial weights on that
+side, whose total is bounded below by the central limit theorem.
+This proves the first bound after decreasing the exponent.
+In particular $1-\TV(Q_m,P)$ is bounded below, by applying the
+bound to an event attaining the maximal positive difference.
+
+Conversely take $1\le v\le m^{\xi'}$ for
+$0<\xi'<\min(\xi/3,1/4)$. For $|j-m|\le v\sqrt m$ move towards
+$m$, using $u=v/\sqrt m$ and discarding \eqref{diff}'s exceptional
+sets. Include $j=m$ trivially. With the binomial tail bound for
+the other levels this gives
+\[
+ P(E)\le C_1 e^{C_1v^2} Q_m(E)+ C_1 e^{-c_1 v^2}.
+\]
+Indeed $(v\sqrt m+1)e^{C_1v^2}\eps$ is absorbed in the second term.
+Take $v^2=\log(1/Q_m(E))/(2C_1)$ clipped to $[1,m^{2\xi'}]$,
+using the upper endpoint at zero. This gives the second bound
+after reducing $c,\eta$ as needed.
+\end{proof}
+
+
+\section{Local estimates on a hypergraph}
+
+We return to \eqref{range}. In local estimates constants may
+depend on $r,B$. Write $X_z=\ind_{\{z\in S\}}$ and
+$X_U=\prod_{z\in U}X_z$. For $x$ outside $S$ let $c_x(S)$ indicate
+that adding $x$ is safe. This holds exactly if at least one edge
+is completed and every other vertex of every completed edge
+was already in a fully sampled edge. Thus the two safe counts are
+\[
+ A(S)=\sum_{x\notin S}c_x(S),\qquad
+ R(S)=\sum_{x\in S}c_x(S\setminus\{x\}).
+\]
+
+\subsection{Enough safe choices}
+\begin{lemma}\label{many}
+If $\tau\ge b>0$, then $\E_j a,\E_j d$ are bounded below by a
+positive constant depending only on $r,B,b$ for $m/2\le j\le 2m$.
+\end{lemma}
+\begin{proof}
+Repeatedly remove vertices of current degree less than
+$(b/(2r))p^{1-r}$. At least $bNp^{1-r}/(2r)$ edges remain by
+the initial degree sum. By the maximum degree bound a positive
+fraction of vertices remain.
+
+Fix a remaining vertex $x$ and work on the other vertices, taking
+a uniform sample of size $j$ or $j-1$. Choose a remaining edge
+through $x$, and for each of its $r-1$ other vertices a remaining
+edge through that vertex with all its other vertices fresh.
+Use any fixed order. Each choice has $\gg p^{1-r}$ possibilities
+since avoiding a bounded number of vertices costs at most
+$O(\Delta_2)$ edges, using $\Delta_r\le1$ also for $r=2$.
+The union off $x$ has $s=r(r-1)$ vertices, all protected by the
+additional edges. Each such configuration is present with
+probability $\asymp p^s$.
+
+Conditional on their presence, forbid any edge through $x$
+completed by adding $x$ that uses at least one site outside this
+union. For independent sampling of the unforced vertices at
+$4p$, the sum of probabilities of these completions is bounded.
+Indeed for $i-1$ other forced sites the contribution is at most
+$\binom{s}{i-1}\Delta_i(4p)^{r-i}$ for $1\le i<r$.
+Every term for an individual edge is at most $4p$. Positive
+association of decreasing events bounds the probability of no
+such edge below by their product of avoidance probabilities,
+hence by a positive constant. The same holds on the required
+slice by coupling with the initial segment of a random permutation.
+The independent sample has at least the required size with
+probability $1-o(1)$. All edges through $x$ contained in the
+forced union together with $x$ are harmless.
+
+Thus the number of present configurations satisfying the avoidance
+condition has expectation bounded below. Its second moment is
+bounded even dropping avoidance. After exposing one configuration,
+each edge choice for the second with $i$ already specified vertices,
+including its attachment vertex, costs at most
+$O_r(\Delta_i(3p)^{r-i})$ in the sum of conditional probabilities,
+for $1\le i\le r$. The forced sample has bounded size and the
+probability of requiring $l$ additional sites is at most $(3p)^l$.
+Cauchy--Schwarz gives a positive probability of a safe addition.
+A uniform candidate for addition or deletion leaves exactly the
+two sample laws used above. Averaging over $x$ proves the lemma.
+\end{proof}
+
+\subsection{A common bound on changes}
+For $z$ absent put $T_z=\sum_{e\ni z}X_{e\setminus\{z\}}$,
+and define
+\begin{align}
+ U_z={}&1+\sum_{e\ni z}\sum_{x\in e\setminus\{z\}}
+ (p+X_x)X_{e\setminus\{x,z\}}\notag\\
+ &+\sum_{f\ni z} X_{f\setminus\{z\}}
+ \sum_{v\in f\setminus\{z\}}\sum_{e\ni v}
+ \sum_{x\in e\setminus\{v,z\}}(p+X_x)X_{e\setminus\{x,v,z\}} .
+ \label{U}
+\end{align}
+Neither polynomial uses $X_z$. Write $\partial_z$ for the
+one-minus-zero difference.
+\begin{lemma}\label{change}
+For $F=pA$ or $R$, $|\partial_z F|\le U_z$.
+The same estimate holds, up to a constant depending on $r$,
+for
+\[
+ H(S)=\sum_{x\notin S}\big(F_w(S\cup\{x\})-F_w(S)\big),\qquad
+ F_w(S)=\sum_{v\in I(S)}w_v,\quad |w_v|\le1,
+\]
+after multiplying $H$ by $p$.
+\end{lemma}
+\begin{proof}
+The candidate $x=z$ costs at most one for each safe count.
+For other candidates use the set with $x$ removed to test safety.
+The list of edges that $x$ completes may grow on inserting $z$.
+These cases cost the first sum of \eqref{U}. Otherwise an old
+completion must contain a vertex $v$ newly protected by an edge
+$f$ through $z$ without $x$. This costs the second sum with the
+old completion $e$. The weights $p$ and $X_x$ cover additions and
+deletions respectively.
+
+For $H$, the term at $z$ has absolute value at most
+$1+(r-1)T_z$, and $T_z$ is covered by the first sum.
+At $x\ne z$ a change of the new vertex's contribution or a newly
+destroyed isolate costs at most $r$ per new completion. Previously
+destroyed isolates that are now protected cost at most one each
+and are covered by the second sum. This also covers simultaneous
+gains and losses.
+\end{proof}
+
+\subsection{Concentration of the sum of squared local bounds}
+Define
+\begin{equation}\label{W}
+ W=\sum_z (p+X_z)U_z^2 .
+\end{equation}
+\begin{lemma}\label{poly}
+Throughout $m/3\le j\le3m$, $\E_j W=O(m)$ and for constants
+$C,\beta>0$,
+\[
+ \mu_j(W>Cm)\le \exp(-m^\beta).
+\]
+At each $z$ all fixed moments of $U_z,T_z$ are bounded, also under
+independent sampling at rate at most $4p$ and after forcing a
+bounded number of coordinates.
+\end{lemma}
+
+\begin{proof}
+An edge with an already specified vertex can be summed at bounded
+cost if each new vertex is charged $O(p)$. More precisely, given
+a set of $l$ specified vertices including the attachment vertex,
+the cost is at most
+\[
+ \sum_{i=1}^r \binom{l}{i-1}\Delta_i (4p)^{r-i}\le C(l+1)^r .
+\]
+Constant factors for the bounded number of roles on an edge are
+immaterial. For slice moments use the same computation with
+joint inclusion probabilities bounded by $(4p)^s$ for $s$ new sites
+after bounded forcing. This proves the fixed moment claims by
+expanding the products outward from $z$. The factor $p+X_z$
+has expectation $O(p)$ and we may condition on $z$ for the rest.
+
+For the tail it suffices by monotonicity to work under independent
+sampling of rate $4p$. The chance of a size at least $3m$ tends
+to one. Expand $W$ into terms $Y$ with their indices retained.
+Each term specifies a root and at most four edges connected to
+it by intersections, with a bounded number of roles. Every
+specified vertex occurs with either a factor $p$ or an indicator
+or both, counting the root as well. For an ordered list of terms
+the expectation of the product is bounded by $(4p)^s$ for $s$
+distinct specified vertices. The same bound holds for products
+of expectations obtained by separating any groups of terms,
+since repeated charges can only decrease the bound.
+
+For even $h$, expand $\E(W-\E W)^h$. Join two terms if their
+specified vertex sets intersect. A singleton component gives
+zero by independence. Otherwise there are at most $h/2$ components.
+Order each component so each later term meets an earlier one.
+For the first term, choosing a root costs at most $4Np=4m$
+and then the edge sums have bounded cost. For each subsequent
+term in a component start at a shared vertex, with $O_r(h)$
+choices for its value and boundedly many for its role. The
+edges can be exposed from there in connected order, even if
+that vertex is not the designated root. The displayed cost
+bound with $l=O_r(h)$ then gives $h^{O_r(1)}$ times a constant
+per term. This counts all coincidences, since any vertex already
+specified incurs no new probability factor. Ordering, component
+breaks and expanding the centering cost at most $h!\,4^h$.
+Consequently
+\[
+ \E(W-\E W)^h\le (Ch)^{Ch} m^{h/2}.
+\]
+Take the largest even $h\le m^\nu$ for sufficiently small fixed
+$\nu>0$ and use Markov's inequality at deviation $m$.
+Decreasing the exponent absorbs the conditioning on size at
+least $3m$ in the monotone comparison.
+\end{proof}
+
+
+\section{From local bounds to transfer}\label{concentration}
+
+We use the Poincar\'e and modified log-Sobolev inequalities for
+the slice as stated in \cite[Lemma 1]{Salez}. Write $S^{xy}$ for
+the transposition of $x,y$ in $S$ and set
+\[
+ \Gamma(F)(S)=N^{-1}\sum_{x\in S,\,y\notin S}
+                   (F(S^{xy})-F(S))^2 .
+\]
+With this normalization, for real $F$ we have
+\begin{equation}\label{lsi}
+ \Var_j F\le C\E_j\Gamma(F),\qquad
+ \Ent_j(e^F)\le C\E_j[e^F\Gamma(F)] .
+\end{equation}
+Here $\Ent_j(Y)=\E_j(Y\log Y)-\E_jY\log\E_jY$.
+The second bound follows from the modified inequality by
+$(e^s-e^t)(s-t)\le(e^s+e^t)(s-t)^2$ and symmetry.
+
+For any function with $|\partial_z F|\le C U_z$, deleting $x$
+then adding $y$ bounds the swap change by $C(U_x(S)+U_y(S))$
+by monotonicity. Thus $\Gamma(F)\le C W$ for $m/3\le j\le3m$,
+and $\Var_j F=O(m)$. In particular this holds for $pA,R,pH$.
+
+\begin{lemma}\label{tail}
+For $F=pA,R$ on those levels,
+\[
+ \mu_j(|F-\E_j F|>v\sqrt m)\le C e^{-c v^2}
+                     \qquad(1\le v\le m^\alpha)
+\]
+for some $\alpha>0$.
+\end{lemma}
+\begin{proof}
+Put $Z=(F-\E_jF)/\sqrt m$ and clip to $[-M,M]$ to give $Z_M$,
+with $M=m^\alpha$, $2\alpha<\beta$ from Lemma~\ref{poly}.
+Let $Y=Z_M-\E_jZ_M$. Off the exceptional set of that lemma
+$\Gamma(Y)\le C$. Everywhere $\Gamma(Y)=O(m^2)$, since $F$
+has range $O(m)$ on this level and $j=O(m)$. For $|\lambda|\le M$,
+\eqref{lsi} applied to $\lambda Y$ gives
+\[
+ \Ent_j(e^{\lambda Y})
+ \le C\lambda^2\big(\E_j e^{\lambda Y}
+                +m^2 e^{2M^2-m^\beta}\big)
+ \le C'\lambda^2\E_j e^{\lambda Y}.
+\]
+For $\lambda>0$ the derivative of
+$\lambda^{-1}\log\E_j e^{\lambda Y}$ is therefore at most $C'$.
+Integrate from zero and repeat with $-Y$. The resulting bound
+$\log\E_j e^{\lambda Y}\le C'\lambda^2$ proves the claim by
+Chernoff, as $|\E_j Z_M|\le\E_j|Z|=O(1)$. At the clipping endpoint
+use the inclusive tail for the clipped variable.
+\end{proof}
+
+We now check Proposition~\ref{criterion}. On $W\le Cm$, the
+mean absolute change of each of $pA,R$ under a uniform unrestricted
+addition or deletion is $O(1)$. Indeed the averages of $U_z^2$
+over either candidate set are bounded by \eqref{W}. The
+normalizing denominators $p(N-j)$ and $j$ are comparable to $m$
+and change by at most one. Thus \eqref{step} holds whenever
+$a,d\ge\gamma$, by dividing by the probability of a safe step.
+By Lemmas~\ref{many} and \ref{tail}, these two inequalities hold
+outside an exceptional set of stretched exponentially small mass
+for sufficiently small fixed $\gamma>0$. This proves the good-set
+claim. Averaging the unrestricted step estimate using
+$\E_j W=O(m)$ also gives $\E_j d-\E_{j+1}d=O(1/m)$.
+Since $\E_j a=\E_{j+1}d$, the centers of $a,d$ differ by $O(1/m)$.
+Lemma~\ref{tail} now gives \eqref{diff}, decreasing its exponent
+range if needed. This proves \eqref{laws}.
+
+\paragraph{Vanishing density.}
+Let $J(S)=|S|-|I(S)|$. Under independent sampling, $0\le\partial_z J
+\le r T_z$. Retaining the first edge cost in Lemma~\ref{poly}
+gives $\E T_z^2\le C p^{r-1}d_z$. The product variance inequality
+$\Var J\le p(1-p)\sum_z\E(\partial_z J)^2$ gives
+$\Var J=O(m\tau)$. If $\tau\to0$, $J$ differs from its product
+mean by $o_{\Pr}(\sqrt m)$ under either rule. Indeed $J$ is
+increasing, so each one-sided tail on the $m$-slice is bounded
+by its product probability divided by the probability of the
+corresponding side of the binomial mean, bounded away from zero.
+Thus after centering at $m-\E J$ and dividing by $\sqrt m$ the
+isolate count tends to zero in probability on the slice and
+to a standard normal in law under independent sampling.
+Use intervals about zero of arbitrarily small fixed radius.
+This completes Theorem~\ref{transfer}.
+
+
+\section{A lower bound from the response of one statistic}
+
+Let $S_j$ be the first $j$ vertices of a uniform random permutation,
+and $K\sim\operatorname{Bin}(N,p)$ independent of the permutation.
+Write $\E_q$ with an explicit bias subscript $q\in(0,1)$ for
+independent sampling. For the statistic $F_w$ in Lemma~\ref{change}
+put
+\[
+ b_w=N^{-1}\left.\frac{d}{dq}\E_q F_w\right|_{q=p}.
+\]
+\begin{proposition}\label{response}
+Under \eqref{range} we have $b_w=O(1)$ and, for any deterministic
+sequence of weights bounded in absolute value by one,
+\begin{equation}\label{coupling}
+ F_w(S_K)=F_w(S_m)+b_w(K-m)+o_{\Pr}(\sqrt m).
+\end{equation}
+If $\liminf |b_w|>0$ then the two laws of $F_w$ have distance
+bounded away from zero.
+\end{proposition}
+
+\begin{proof}
+Under the product law $|\partial_z F_w|\le1+(r-1)T_z$,
+so $\Var F_w=O(m)$ by the product variance inequality and
+$b_w=N^{-1}\sum_z\E_p\partial_z F_w=O(1)$.
+Also $\E_p H=(N-m)b_w$ and $\Var_p H=O(N/p)$ by
+Lemma~\ref{change} and the same variance inequality.
+
+On $|j-m|\le A\sqrt m$ with $A$ fixed, the conditional drift of
+the next increment is $G_j=H(S_j)/(N-j)$. Stirling's formula
+gives $\pr(K=j)\gg_A1/\sqrt m$ in this interval. Thus
+\[
+ \sum_{|j-m|\le A\sqrt m}\E|G_j-b_w|^2=O_A(m^{-1/2})
+\]
+by mixing over $K$, since on the interval
+$|G_K-b_w|\le 2(|H(S_K)-\E_p H|+|K-m||b_w|)/N$.
+The sum of the absolute errors has bounded expectation by
+Cauchy--Schwarz. The sum of second moments of actual increments
+over this interval is $O_A(\sqrt m)$ by the bound on
+$\partial_z F_w$ and the slice moments in Lemma~\ref{poly}.
+Subtracting the drifts produces martingale differences.
+Doob's maximal inequality from the left endpoint now controls
+the maximum absolute partial sum in $L^2$ by $O_A(m^{1/4})$.
+Differences of two partial sums cover either side of $m$.
+Let $m\to\infty$ and then $A\to\infty$ to obtain \eqref{coupling}.
+
+Center both statistics at $\E_p F_w$ and divide by $\sqrt m$.
+Both are tight by the product variance bound and \eqref{coupling}.
+If their distance vanished along a subsequence, pass further
+to a limit $W_0$ in law of the normalized fixed-size statistic
+and $b_w\to b_0\ne0$. Independence and the binomial central
+limit theorem would give $W_0$ and $W_0+b_0 Z$ the same law
+for independent standard normal $Z$. Their characteristic
+functions differ near zero.
+\end{proof}
+
+\section{The square grid}
+
+Put $U_n^*=\sum_{k\le n}\varphi(k)/k^2\sim (6/\pi^2)\log n$,
+by summing $\varphi(k)/k=\sum_{a\mid k}\mu(a)/a$ with the
+M\"obius function $\mu$. For every site $v$ let $M_\ell$ be the
+number of other sites on a grid line $\ell$ through it. Then
+$d_v=\sum_{\ell\ni v}\binom{M_\ell}{2}$ and $\Delta_2\le n$.
+
+\subsection{Where the degree changes}
+There are $4\varphi(k)$ unoriented primitive directions with
+maximum absolute coordinate $k\ge2$, half of positive slope.
+In each, $M_\ell\le n/k$, and the four directions at $k=1$
+cost $O(n^2)$ in degree. A quadrant from $v$ has extent at
+least $(n-1)/2$ along both of its axes. Its $2\varphi(k)$
+directions for $2\le k\le n/8$ each give
+$M_\ell\ge\lfloor(n-1)/(2k)\rfloor$. Thus uniformly in $v$,
+\begin{equation}\label{degrees}
+ c n^2\log n\le d_v\le 2n^2 U_n^*+O(n^2).
+\end{equation}
+
+For $v$ within sup distance $\delta n$ of the center,
+$M_\ell\ge (1-2\delta)n/k-O(1)$, so
+$d_v\ge 2(1-2\delta)^2 n^2 U_n^*-O(n^2)$.
+Within sup distance $\delta n$ of the origin the positive slopes
+give at most $n^2 U_n^*+O(n^2)$. Among negative slopes the
+directions with smaller absolute component below $\sqrt\delta k$
+number at most $2\sqrt\delta k$ per $k\ge2$. In every other such
+direction each ray has at most $\sqrt\delta n/k$ steps before a
+coordinate becomes negative. Thus in the corner square
+$d_v\le n^2 U_n^*+O(\sqrt\delta n^2\log n+n^2)$.
+Fix $\delta>0$ small enough for the two regions to have degrees
+respectively above $1.7 n^2 U_n^*$ and below $1.3 n^2 U_n^*$
+eventually.
+
+\subsection{Sparse and critical sampling}
+For bounded $t$, \eqref{range} holds and $\tau\asymp t^2$.
+Theorem~\ref{transfer} gives both the sparse result and the
+critical upper bound. For the other direction, the probability
+of isolation given presence is
+\begin{equation}\label{line}
+ \alpha_v(p)=\prod_{\ell\ni v}
+     (1-p)^{M_\ell-1}\big(1+(M_\ell-1)p\big).
+\end{equation}
+Indeed the lines are disjoint off $v$. Differentiating,
+\[
+ (\log\alpha_v)'(p)=
+ -\sum_{\ell\ni v}
+ \frac{M_\ell(M_\ell-1)p}{(1-p)(1+(M_\ell-1)p)}.
+\]
+Since $np=o(1)$ and $p^2d_v=O(1)$, integrate from zero to
+obtain $\alpha_v(p)=e^{-p^2d_v}+o(1)$ uniformly. Hence
+\[
+ b_w=N^{-1}\sum_v w_v e^{-p^2d_v}(1-2p^2d_v)+o(1).
+\]
+In the critical interval $p^2n^2U_n^*$ is bounded above and
+away from zero. Use the indicator of the corner square if
+$1.5 p^2 n^2 U_n^*\le 1/2$, and of the central square otherwise.
+All selected summands have one sign and magnitude bounded below.
+Either square contains a positive fraction of sites, so
+Proposition~\ref{response} proves the lower bound.
+
+\subsection{Above the window}
+For completeness we prove the dense direction directly.
+Fix a sufficiently large constant $B_0$. For $p\ge B_0/n$ the
+probability that any isolate remains is $o(1)$ under either
+rule. Indeed integrate the log derivative at bias $B_0/(2n)$
+using \eqref{degrees} to get
+$\alpha_v(B_0/(2n))\le n^{-c B_0^2/(1+B_0)}$.
+For a uniform sample given presence at $v$, couple its other
+$m-1$ vertices with the independent sample off $v$ at this
+smaller bias, which exceeds $m-1$ in size with probability
+$e^{-\Omega(n)}$ or less. Use monotonicity of the link
+avoidance event and a union bound over $v$.
+
+It remains to consider $np\le B_0$ and $t\to\infty$.
+We use the following estimates uniformly on $m/2\le j\le 2m$.
+For any fixed number of forced present and absent sites on a
+slice, a specified vertex has probability at most
+$\eps_t=C e^{-c t^2}$ of having no sampled pair on its lines
+off itself. The same holds after removing a bounded number
+of specified sites. Drop the lines through the vertex meeting
+any other specified site. They cost only $O(n^2)$ in degree.
+Couple as above at bias $p/4$, with size error $e^{-\Omega(m)}$,
+and use the log derivative on the remaining lines.
+Constants here may depend on $B_0$ and the fixed number of sites.
+
+For an addition candidate $x$, the move is unsafe only if no
+pair completes it or some such pair contains an isolate before
+addition. With $x$ removed, even after bounded forcing the
+probability of this union is at most
+$C(1+t)^C e^{-ct^2}$. For the second case sum over pairs,
+requiring both ends present, then apply the preceding bound
+at the designated endpoint with the pair forced. The sum of
+the probabilities of the pair requirements is $O(1+t^2)$
+by the edge sum in Lemma~\ref{poly}, using $p\Delta_2=O(1)$
+and $p^2\Delta_1=O(t^2)$. In particular $\E_j a=1-o(1)$.
+
+Use the unsafe counts $F=p(N-|S|-A)$ and $F=|S|-R$.
+For either count and $S$ uniform of central size omitting $z$,
+\begin{equation}\label{unsafe}
+ \E|\partial_z F|^2\le C(1+t)^C e^{-c't^2}=o(1).
+\end{equation}
+Here are details of the rare-event factor. Bound the change for
+the candidate $z$ by its unsafe indicator. In every other term
+of \eqref{U} retain the extra requirement that the candidate
+$x$ be unsafe at one of the two ends with $x$ removed, since
+otherwise its contribution cannot change. Expand $p+X_x$.
+Conditional on the bounded set of sites required by the resulting
+monomial, this extra event has the just proved probability bound
+at either end, by conditioning also on membership of $x$ and
+inserting or deleting $z$ as appropriate. The sum of the monomial
+expectations and the third moment of $U_z$ are polynomial in
+$1+t$ by the same edge sums. This bounds $\E|\partial_z F|$
+by a polynomial times $e^{-ct^2}$, and Cauchy--Schwarz with
+the third moment proves \eqref{unsafe}.
+
+For a random swap the intermediate set after deletion, conditional
+on either moved site alone, is uniform of size $j-1$ omitting
+that site. Thus \eqref{lsi} and \eqref{unsafe} give
+$\Var_j F=o(m)$ and $\Var_j a,\Var_j d=o(1/m)$.
+In \eqref{balance} subtract the means of the fractions, which
+agree at the two endpoints. Cauchy--Schwarz gives
+$\TV(Q_j,Q_{j+1})=o(1/\sqrt m)$ uniformly. Sum over
+$|j-m|\le A\sqrt m$ for fixed $A$ and then let $A\to\infty$
+in the binomial mixture. This proves Theorem~\ref{grid}.
+
+
+\section{Scope and asymmetry}
+
+\begin{corollary}[Several edge sizes]
+Theorem~\ref{transfer} holds for a union of simple layers of sizes
+$2,\ldots,r$, with the codegree bounds of \eqref{range} for each
+layer in its own uniformity and $\tau$ the sum of the layer values.
+\end{corollary}
+\begin{proof}
+If $\tau\ge b$, choose a layer with contribution at least
+$b/(r-1)$. Plant the configuration of Lemma~\ref{many} there.
+Forbid all completions through $x$ using an unforced site in
+any layer. The sum of the probabilities is bounded by adding
+the layer bounds, and the same positive association applies.
+Completions inside the forced set still have protected vertices.
+In \eqref{U} the two edges can have different sizes. Its change
+bound is unchanged, and each exposure in Lemma~\ref{poly} costs
+the sum over the finitely many possible sizes. The proof in
+Section~\ref{concentration} now applies, retaining the first
+edge cost in its own layer for the vanishing density argument.
+\end{proof}
+
+\paragraph{Why sparsity matters.}
+On a perfect matching with $p=1/2$ and $N$ divisible by four,
+all codegree bounds hold with $\tau=1/2$. The isolate count
+has the parity of the sample size. Odd parity has probability
+zero at fixed size and $1/2$ under independent sampling. This
+precludes dropping $p\to0$ from the general assertion.
+
+\clearpage
+\subsection*{Two obstructions to stronger comparison}
+
+\paragraph{An error is needed even in the forward direction.}
+Take $N=m^2$, $p=1/m$ and $m$ disjoint complete graphs of
+size $m$. Then $\tau=1-1/m$. The report event $E$ of exactly
+one isolate in each block forces exactly one sampled site in
+each block, hence $K=m$. It follows that
+\[
+ Q_m(E)=\frac{m^m}{\binom{m^2}{m}}>0,\qquad
+ \frac{Q_m(E)}{P(E)}=\frac{1}{\pr(K=m)}\sim\sqrt{2\pi m}.
+\]
+Thus the additive term cannot simply be deleted. This example
+does not determine its best decay rate.
+
+\paragraph{The reverse comparison needs a power loss.}
+Fix $0<\theta<1$. Give $\lfloor\theta N\rfloor$ vertices degree
+zero and split the rest into disjoint cliques of size
+$\lfloor 1/p\rfloor$ with at most one smaller block, using
+all $r$-sets inside each. The scaled codegrees are bounded
+and $\tau\to(1-\theta)/(r-1)!$. Take $F_w$ to count sampled
+vertices in the designated degree-zero region, and let $\theta_N$
+be its fraction of the host. Then $b_w=\theta_N$.
+Centered at $m\theta_N$ and scaled by $\sqrt m$, the statistic
+converges to a centered normal of variance $\theta$ under $P$
+and of variance $\theta(1-\theta)$ under $Q_m$. Indeed the
+former is binomial and the latter follows from \eqref{coupling}
+by dividing characteristic functions by that of the independent
+normal shift in the limit, using tightness as before.
+Apply the reverse inequality in \eqref{laws} to exceeding a
+fixed positive threshold after normalization. Letting the
+threshold grow after the limit and comparing Gaussian tail
+exponents forces
+\[
+ \frac1{2\theta}\ge \frac{\eta}{2\theta(1-\theta)},\qquad
+ \eta\le1-\theta.
+\] Thus even for events with
+positive limiting probability one cannot replace the power by
+one with a single constant valid for all events.
+
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{FM} Y. Filmus and E. Mossel,
+\href{https://arxiv.org/abs/1507.02713}{Harmonicity and invariance on slices of the Boolean cube}.
+\bibitem{PY} M. D. Penrose and J. E. Yukich,
+\href{https://doi.org/10.1214/aoap/1015345393}{Central limit theorems for some graphs in computational geometry},
+Ann. Appl. Probab. 11 (2001), 1005--1041.
+\bibitem{Salez} J. Salez,
+\href{https://arxiv.org/abs/2004.05833v1}{A sharp log-Sobolev inequality for the multislice},
+arXiv version 1, Lemma 1 and Remark 2.
+\bibitem{pairs}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2a1c9cc823d2f02c091da6cac0aac59611f6b2e8/manuscripts/boundary-pairs/pairs.pdf}{Detecting dependence among isolated lattice points},
+project draft, Section 7.
+\bibitem{joint}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2506b9c53e521e64885980ddac498017289dd5ff/manuscripts/report-laws/laws.pdf}{Joint Boolean outputs on a slice and on the cube},
+project draft, Theorem 1.2.
+\bibitem{note}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2506b9c53e521e64885980ddac498017289dd5ff/reports/grid-sampling.md}{When do isolated grid points reveal the sampling rule?},
+preliminary project note.
+\end{thebibliography}
+\endgroup
+\end{document}
