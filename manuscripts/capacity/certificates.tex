@@ -1,0 +1,196 @@
+\section{How to certify a weighted optimum}\label{certificates}
+
+Return to the positive transforms of Section 2. Write $T^*P(x)=\int P\dd T\delta_x$ for $P\in C(Y)$. This is continuous, and $\int P\dd T\lambda=\int T^*P\dd\lambda$ by approximation by finite atomic measures. For a real test $P$ put
+\[
+ G_P=(raT^*P-1)_+,\qquad C_P=(r-1)a\int(P_+)^{r/(r-1)}\dd\xi .
+\]
+These functions give certificates for \emph{all} the submeasure constraints at once.
+
+\begin{theorem}[Dual covering formula]\label{cover}
+For every $b\in C(X)$ we have
+\[
+ H(b)=\inf\left\{\sum_{j=1}^k c_j C_{P_j}:
+     c_j\ge0,\quad P_j\in C(Y),\quad
+                 b\le\sum_{j=1}^k c_j G_{P_j}\right\}.
+\]
+In the square-grid setting and for rational polynomial $b$, arbitrarily tight upper and lower certificates exist using rational polynomials, rational arithmetic and enclosures of $\pi$.
+\end{theorem}
+
+\begin{proof}
+For every positive $\nu$, $\E(\nu)$ is the supremum of $ra\int T^*P\dd\nu-C_P$ over continuous tests, by the variational formula in Section 2. Negative values of $P$ cannot improve the supremum. Maximising the linear functional with integrand $raT^*P-1$ over submeasures of $\lambda$ gives $\int G_P\dd\lambda$. Thus $\K$ consists exactly of those $\lambda\ge0$ with $\int G_P\dd\lambda\le C_P$ for every test.
+
+Write $D(b)$ for the infimum in the display. It dominates $H(b)$ and is a finite sublinear functional bounded by a constant times $\|b\|_\infty$, since a large constant test covers one by the lower mass bound on $T$. By Hahn--Banach take a linear functional dominated by $D$ and agreeing with it at $b$. It is positive since $D(-g)=0$ for $g\ge0$. Its representing measure $\lambda$ satisfies $\int G_P\dd\lambda\le D(G_P)\le C_P$, proving the reverse bound.
+
+For the grid, upper certificates can be taken with a strict margin by adding a small constant cover. Approximate the tests uniformly by rational polynomials on each chart and the coefficients by nonnegative rationals. The function $T^*P$ is obtained by integrating polynomials over the direction parameter. Uniform strict inequalities and the integrals defining the costs can be checked to arbitrary precision by rational boxes, with rational bounds for roots and for $\pi$.
+
+For the converse construction we detail the deterministic input from \cite[Lemma 11.2]{grid}. Measures in $\K$ can be approximated weakly by smooth densities $g$ relative to uniform probability $U$ on $Q$, supported in its interior, with
+$aJ(\nu)\le(1-\eta)\mass\nu$ for all $\nu\le gU$ and some $\eta>0$. Here $J$ denotes the projected cubic without $a$. Indeed, contract space by $c<1$, multiply mass by $\theta<c$, and average small smooth translations inside $Q$. Each submeasure of the average is the average of submeasures obtained with the same restriction function. The cubic scales by $\theta^3/c^2$, so convexity gives the factor $(\theta/c)^2$. Let $c,\theta$ tend to one.
+
+For such a smooth measure, disintegrate $gU$ on $u_\alpha\cdot x=z$ against $dz/2$, writing $L_{\alpha,z}^g$ for the slice measure. Integrate in the free coordinate with density $g/(2|u_{\alpha,\rm main}|)$, solving for the coordinate whose coefficient has larger absolute value. The cited allocation lemma, with total mass absorbed into $g$, provides continuous nonnegative functions $b_i$ on $Q^3$ summing to one with
+\[
+ a\sum_{i=1}^3\int\!\int b_i(x_1,x_2,x_3)\big|_{x_i=x}
+      \prod_{j\ne i}dL_{\alpha,u_\alpha\cdot x}^g(x_j)\dd\omega(\alpha)
+                   <1\qquad (x\in Q)
+\]
+with uniform slack. This is a sufficient certificate on its own. To check $aJ(fgU)$ for $0\le f\le1$, expand the cube on each slice and bound $\prod_j f(x_j)$ by $\sum_i b_i f(x_i)$. After integration the bound is $\int f g\dd U$.
+
+Approximate $g,b_i$ uniformly by tensor Bernstein polynomials on the respective boxes, using rational nonnegative coefficients and keeping the three coefficients at each common index in the probability simplex. Uniformly bounded slice lengths preserve the strict margin. To certify it, discard $0\le y<\epsilon$ with an upper bound proportional to $\epsilon$ from the polynomial suprema. For $y\ge\epsilon$ the endpoints of each free-coordinate interval are obtained by clipping affine bounds with denominator $y$ to $[-1,1]$. Integrate in the two free coordinates exactly and use interval subdivision in $x,y$. Continuous formulas on compact boxes with denominators bounded away from zero give enclosures converging uniformly as the mesh shrinks. This verifies any strict certificate by taking $\epsilon$ small first. Rewards are rational polynomial integrals. Enumerating both types of certificate with increasing verification budgets gives brackets of any prescribed width. This argument gives no efficiency estimate.
+\end{proof}
+
+The numerical application below uses a single signed test and a trial law instead of the exhaustive approximation argument. It concerns the uncapped random-grid functional. For related dual calculations with marginal constraints in the deterministic problem see \cite{RS}.
+
+\section{Certified intervals on the square}\label{numbers}
+
+For the transform of Section 3 let $J(\mu)=\int f_\mu^3\dd\xi$ and $J_*=\min_{\mass\mu=1}J(\mu)$. Write $\mu_*$ for the minimiser. Existence and uniqueness follow from weak compactness, lower semicontinuity, the finite-energy competitor $U$ and strict convexity with injectivity. Put $R(x)=x_1^2+x_2^2$. Define
+\[
+ \chi(\mu)=\sup_{\substack{w\in C(Q)\\U(w^2)>0}}
+               \frac{\mu(w)^2}{U(w^2)},\qquad \mu(w)=\int w\dd\mu .
+\]
+This lower semicontinuous functional equals the squared $L^2(U)$ norm of the density, with infinite value if there is no such density, by the Riesz representation theorem on $L^2(U)$.
+
+\begin{theorem}[Square certificates]\label{numeric}
+The following are strict bounds. The leading mass constant is $s_*=H(1)=\pi/\sqrt{2J_*}$.
+\begin{align*}
+ 1.291047&<J_*<1.291446, &1.95477&<s_*<1.95508,\\
+ 0.8449&<\mu_*(R)<0.8691, &\chi(\mu_*)&>1.435,\\
+ 2.0351&<H(1+0.0484R)<2.0371,\qquad&
+ 1.8792&<H(1-0.0447R)<1.8810 .
+\end{align*}
+\end{theorem}
+
+Since $U(R)=2/3$, every sequence of nearly largest legal sets in the regime of Section 3 has a larger limiting mean squared radius than the uniform square. Indeed Corollary~\ref{free} determines $H(1)$, and normalising any maximal-mass feasible measure gives $\mu_*$ by testing the whole measure. In contrast, the limiting empirical density need not be square integrable for the lower bound on $\chi$ to hold.
+
+\subsection{How the five witnesses are used}
+
+The data and the integer verification procedure in Section~\ref{verification} form part of the proof. Let $\nu$ be the probability given by \texttt{trial.txt}. It satisfies
+\begin{equation}\label{trial}
+ 1.2914456524<J(\nu)<1.2914456525,\qquad
+ 0.8566444753<\nu(R)<0.8566444754 .
+\end{equation}
+For a bounded measurable test $P$ on the projection space write
+\[
+ A(x)=\int P(\alpha,u_\alpha\cdot x)\dd\omega(\alpha),
+ \qquad B=\int(P_+)^{3/2}\dd\xi .
+\]
+For any probability $\mu$ of finite energy, integration of the cubic tangent and H\"older give respectively
+\begin{equation}\label{scores}
+       J(\mu)\ge 3\mu(A)-2B,\qquad
+       \mu(A)\le J(\mu)^{1/3}B^{2/3}.
+\end{equation}
+The following table gives bounds $A(x)\ge c+\theta R(x)$ on the entire square and upper bounds on $B$. All entries are rounded out.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+File & $\theta$ & $c$ & upper bound on $B$\\
+\midrule
+\texttt{flat.txt}  &0 &1.2910400007 &1.2910360718\\
+\texttt{outer.txt} &$1/25$ &1.2567140609 &1.2914904798\\
+\texttt{inner.txt} &$-1/25$ &1.3252642869 &1.2914738586\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row and the first inequality of \eqref{scores} give the lower bound on $J_*$. In each of the other two rows,
+$(c+\theta\mu_*(R))^3\le 1.291446 B^2$.
+Solving with the indicated sign of $\theta$ gives the two moment bounds.
+
+For $b=1+tR$ with the two values of $t$ in the theorem, use the row with $\theta$ of the same sign. Normalise any nonzero $\lambda\in\K$ to a probability $\mu$ and put $z=\mu(R)$. The second inequality in \eqref{scores} and the whole-measure constraint give
+\begin{equation}\label{upperprofile}
+ H(1+tR)\le \max_{0\le z\le2}
+       \frac{(1+tz)B}{\sqrt a(c+\theta z)^{3/2}}.
+\end{equation}
+The derivative has the sign of $2tc-3\theta-t\theta z$. Use $2c/\theta-3/t$ clipped to $[0,2]$. For a lower bound, apply \eqref{weightedlower} to $\nu$ and take the chord of the concave power on $[0,2]$:
+\begin{equation}\label{lowerprofile}
+ H(1+tR)\ge \frac{1}{\sqrt{aJ(\nu)}}
+ \left(1+\frac{\nu(R)}2\big((1+2t)^{2/3}-1\big)\right)^{3/2}.
+\end{equation}
+These estimates give the last line of Theorem~\ref{numeric}.
+
+For the remaining file \texttt{spread.txt}, the same test construction gives
+\[
+ U(A)>1.2945281048,\qquad
+ 0<\operatorname{Var}_U A<0.0000208308,\qquad B<1.2915527168 .
+\]
+Set $v=\operatorname{Var}_U A$ and $u=A-U(A)$. The functions $1,u/\sqrt v$ are continuous and orthonormal in $L^2(U)$. By testing their linear combinations,
+\begin{equation}\label{spread}
+ \chi(\mu_*)\ge1+\frac{\mu_*(u)^2}{v}
+ \ge1+\frac{(3U(A)-2B-1.291446)^2}{9v}>1.435 .
+\end{equation}
+Here \eqref{scores} gives $-3\mu_*(u)\ge 3U(A)-2B-J_*>0$. This use of an almost constant test with nonzero variance is different from bounding $A$ by its minimum.
+
+\subsection{The size correction for random samples}
+
+We record the dependence on the probabilistic input separately. For $p=1/n$ write $M$ for the largest legal size in the sample. Use the notation of \cite[Theorem 1.2]{grid}:
+\[
+ \Psi(D)=\min_{\mass\mu=1}\{\mathrm{KL}(\mu\Vert U)+aD J(\mu)\},
+ \quad \log(n/k_0)+1=\Psi(D_0),\qquad D_0=k_0^2\log n/n^2 .
+\]
+For the minimiser $\mu_D$, \cite[Lemma 2.1]{grid} gives $\mu_D\Rightarrow\mu_*$ as $D\to\infty$. This also follows by testing the variational problem against fixed smooth approximants to $\mu_*$ obtained by contraction and translation averaging as in Section~\ref{certificates}. Their entropies are finite and their energies approach $J_*$. Hence $\Psi(D)/D\to aJ_*$ and $D_0\to\infty$ by the defining equation.
+
+\begin{corollary}\label{shift}
+Using the displacement bound of \cite[Theorem 1.2, p.~3]{grid}, with independent retention $1/n$ or exactly $n$ uniform sites, almost surely
+\[
+       \liminf_{n\to\infty}\frac{(k_0-M)\log n}{n}
+       \ \ge\ \frac{s_*^2}{4}\liminf_{n\to\infty}\chi(\mu_{D_0})
+       \ \ge\ \frac{s_*^2}{4}\chi(\mu_*)>1.370 .
+\]
+\end{corollary}
+The first inequality is precisely the cited input. The second follows by lower semicontinuity, and the last uses Theorem~\ref{numeric}. This does not give an upper bound on $\chi(\mu_*)$ or assert convergence of the collision integrals.
+
+\section{Reproducing the numerical proof}\label{verification}
+
+Run \texttt{python -B check\_projection.py} in the source directory with Python 3.10 or later. The verifier uses integer operations, rational arithmetic and integer square roots. Only the five integer files are input. Their discovery by floating-point optimisation is unnecessary for verification.
+
+\subsection{Integrating a rectangular density}
+
+The first line of \texttt{trial.txt} gives $0=c_0<\cdots<c_{24}=D$ with $D=13824$. The remaining rows give the symmetric nonnegative integer heights $h_{ij}$, $1\le i,j\le24$. In the positive quadrant rectangle with coordinate intervals $[c_{i-1},c_i]/D$ and $[c_{j-1},c_j]/D$, take density $D^2h_{ij}/M_0$ relative to $U$, where
+$M_0=\sum h_{ij}(c_i-c_{i-1})(c_j-c_{j-1})$.
+Reflect across the two axes. The second moment in \eqref{trial} follows by integrating $x_1^2+x_2^2$ on the rectangles.
+
+Put $t=y/(1-y)$ in one chart. Write $g_t$ for the density of $x_1+t x_2$ relative to $dz/2$. The factor $(1+t)^2$ from cubing the rescaled density and changing the level variable cancels $dy/dt$. Symmetry identifies all four charts, giving
+\[
+                J(\nu)=\int_0^1\int_{\R}g_t(z)^3\dd z\dd t.
+\]
+In coordinates scaled by $D$, assign to each corner $(X,Y)$ its signed mixed difference $d_{XY}$ of the heights. A rectangle contributes its height at its lower left and upper right corners and its negative at the two others. For $t>0$, integration of the rectangle indicators along the slices gives
+\[
+ g_t(z)=\frac{D}{2t M_0}S_t(Dz),\qquad
+ S_t(w)=\sum_{X,Y}d_{XY}(w-X-tY)_+ .
+\]
+For example the slice of a single rectangle is the intersection length in the second coordinate, divided by the normalising factor, which gives the four positive parts above. The spline vanishes outside its extreme knots.
+
+Order the nonzero knots by $X+tY$. Between two consecutive knots at distance $l$ with endpoint values $f,g$ of $S_t$, the contribution to $4\int S_t^3$ is $l(f+g)(f^2+g^2)$. Each of $l,f,g$ is affine in $t$ while the order is fixed. Thus with $P(t)$ the sum of these polynomials,
+\begin{equation}\label{spline}
+ J(\nu)=\frac{D^2}{32M_0^3}\int_0^1P(t)t^{-3}\dd t .
+\end{equation}
+The file \texttt{projection\_step.py} maintains the three prefix sums of $d_{XY}$, $X d_{XY}$ and $Y d_{XY}$ to obtain $S_t$ on each interval. It starts in lexicographic order of $(X,Y)$, groups all crossings at the same rational time by their levels, and reverses each tied run. Only the strips inside and adjacent to the run need updating. The first polynomial has zero coefficients below degree three, checked explicitly. At an interior crossing use the difference of the polynomials before and after in the endpoint primitive. The last polynomial is evaluated at one.
+
+For coefficients $a_0,\ldots,a_4$ the primitive used is
+\[
+ -\frac{a_0}{2t^2}-\frac{a_1}{t}+a_2\log t+a_3t+\frac{a_4t^2}{2}.
+\]
+Multiply by $2^{130}$ and enclose rational parts by flooring and adding one unit. Reduce the logarithm to $[1,2]$ by powers of two, enclosing $\log 2$ by the same procedure. For the reduced argument $u$, set $x=(u-1)/(u+1)\le1/3$. Sum $2x^j/j$ over odd $1\le j\le89$ with downward rounding. The scaled tail is bounded by $2^{131}3^{-91}/(91(1-1/9))<1$. Adding 46 units covers this tail and all rounding losses. This proves the first enclosure of \eqref{trial}.
+
+\subsection{Checking the four projection tests}
+
+A file with $n$ rows and $d+1$ columns specifies
+\[
+ P(\alpha,z)=10^{-11}\sum_{k=0}^d h_{jk}T_{2k}(z),
+ \qquad \frac{j^2}{2n^2}\le y<\frac{(j+1)^2}{2n^2},\quad 0\le j<n ,
+\]
+with $T_i(\cos u)=\cos(iu)$ on all four charts. The endpoint $y=1/2$ may use the last row. The pairs $(n,d)$ are $(160,56)$ for the flat test, $(144,36)$ for both radial tests, and $(148,46)$ for the spread test.
+
+The file \texttt{projection\_dual.py} expands each row as $\sum_k p_{jk}z^{2k}$. For the coefficient of $x_1^{2i}x_2^{2(k-i)}$ in $A$, sum over rows the quantity
+\[
+ p_{jk}\binom{2k}{2i}\int_{\rm bin}
+ \left((1-y)^{2i}y^{2(k-i)}+(1-y)^{2(k-i)}y^{2i}\right)\dd y .
+\]
+Here the sign average eliminates odd exponents, and the two placements of the large coordinate have equal weights. Convert to the tensor basis $T_{2i}(x_1)T_{2j}(x_2)$ using
+\[
+ x^{2k}=4^{-k}\sum_{i=0}^k(2-\mathbf1_{i=0})\binom{2k}{k-i}T_{2i}(x).
+\]
+For $A-\theta R$, subtract $\theta$ from the constant and $\theta/2$ from each of the two degree-two coefficients. Subtract the sum of the absolute nonconstant coefficients from the new constant to get $c$. For the spread test use the original symmetric coefficient matrix $C$, the vector $m_i=1/(1-4i^2)$ and $G_{ij}=(m_{i+j}+m_{i-j})/2$. These are the coordinate means and Gram entries by the cosine product formula. Hence $U(A)=m^\top C m$ and $U(A^2)=\operatorname{tr}((CG)^2)$.
+
+To enclose $B$, work on $0\le z\le1$ by symmetry. The degree-$2d$ Bernstein coefficient at position $i$ in a row is
+$\sum_{2k\le i} p_{jk}\binom{i}{2k}/\binom{2d}{2k}$.
+Round up to a multiple of $2^{-96}$. Split intervals by the de Casteljau midpoint rule, rounding each average upwards on this mesh. The resulting polynomials dominate the true ones since the basis is nonnegative. Split the rightmost interval ten times, and split each of the eleven resulting intervals into sixteen equal parts. On every final part, Jensen's inequality for $s\mapsto(s_+)^{3/2}$ bounds the integral average by the arithmetic mean of the transformed coefficients. For a positive numerator $w$, use $(\lfloor\sqrt{w^3}\rfloor+1)2^{-144}$. Weight by interval lengths and row probabilities $(2j+1)/n^2$. This verifies all bounds on $B$.
+
+Finally, the driver uses $\pi=16\arctan(1/5)-4\arctan(1/239)$ with twenty terms of each alternating series and the next term for the error. It checks positive square-root comparisons by squaring and rounds the cube root in \eqref{lowerprofile} down to a multiple of $10^{-12}$. The transcript reports the intermediate rational enclosures as integers rounded outwards.

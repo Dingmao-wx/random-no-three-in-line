@@ -1,0 +1,11 @@
+Trial J, endpoints times 10^10 rounded out: 12914456524 12914456525
+Trial R mean, times 10^10 rounded out: 8566444753 8566444754
+Flat test c lower, B upper, times 10^10: 12910400007 12910360718
+1.291047 < J* < 1.291446; 1.95477 < s* < 1.95508
+outer c lower, B upper, times 10^10: 12567140609 12914904798
+2.0351 < H(1 + 121/2500 R) < 2.0371
+inner c lower, B upper, times 10^10: 13252642869 12914738586
+1.8792 < H(1 - 447/10000 R) < 1.8810
+0.8449 < mean_R < 0.8691
+Spread test mean lower, variance and B upper, times 10^10: 12945281048 208308 12915527168
+Collision integral > 1.435; displacement lower bound > 1.370

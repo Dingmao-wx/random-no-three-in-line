@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Certified bounds for the square.** [Theorem 5.1](manuscripts/capacity/capacity.pdf#page=9) places the leading constant between 1.95477 and 1.95508 and the limiting mean squared radius between 0.8449 and 0.8691 on the centred square. [Five integer certificates](reports/capacity.md#checking-the-square-constants) bound the variational quantities independently of the random sampling results. Corollary 5.2 uses the companion displacement theorem.
+
 **Weighted shapes in random grids.** [Theorem 3.1](manuscripts/capacity/capacity.pdf#page=6) extends uniqueness of the limiting shape to every strictly positive continuous weight under the [attainable-set theorem](manuscripts/grid/grid.pdf#page=45). The [general enlargement argument](reports/capacity.md) gives a sharp mass bound for homogeneous energies with increasing increments. An [exact price solver](manuscripts/capacity/capacity.py) uses minimum cuts for finite weighted hypergraphs.
 
 **Hypertree corrections at every fixed order.** [Theorem 1.5](manuscripts/isolate-expansion/expansion.pdf#page=4) gives total absolute error $o(m^{-j})$ for each fixed $j$ under the bounded pair-degree and sampling assumptions. After $qj$ factorial cumulants in rank $q+1$, the correction uses only $j$-edge hypertrees with one weight per vertex. The [rooted recursion](reports/isolate-expansion.md#hypertree-corrections) computes their mass to the required precision from the edge lists and site intensities.

@@ -41,7 +41,7 @@
 \begin{document}
 \paperheading{Filling capacity slack and the shape of\\weighted sets in random grids}
 \begin{abstract}
-For a positive measure to be feasible, require the energy of each submeasure to be at most its mass. For an energy of degree $r>1$ with increasing increments, we rescale a chain of submeasures to enlarge a feasible measure of mass $m$ and energy $e>0$ to mass at least $m(m/e)^{1/(r-1)}$. This is sharp. The same construction converts an unconstrained energy infimum into an exact capacity. The proof works for positive hypergraph interactions, without convexity or boundedness of the feasible set. For powers of positive linear transforms we derive a quantitative stability inequality for weighted maximisation. Applied to the companion draft's description of attainable measures in the random square grid, it gives a unique limiting shape for every strictly positive continuous weight. For Lipschitz weights the limiting optimum has a locally $1/2$-Hölder derivative. We distinguish stability of projected densities from stability of the discrete point sets.
+For a positive measure to be feasible, require the energy of each submeasure to be at most its mass. For an energy of degree $r>1$ with increasing increments, we rescale a chain of submeasures to enlarge a feasible measure of mass $m$ and energy $e>0$ to mass at least $m(m/e)^{1/(r-1)}$. This is sharp. The same construction converts an unconstrained energy infimum into an exact capacity. The proof works for positive hypergraph interactions, without convexity or boundedness of the feasible set. For powers of positive linear transforms we derive a quantitative stability inequality for weighted maximisation. Applied to the companion draft's description of attainable measures in the random square grid, it gives a unique limiting shape for every strictly positive continuous weight. For Lipschitz weights the limiting optimum has a locally $1/2$-Hölder derivative. We give a dual formula for arbitrary continuous rewards and certify the leading grid constant between $1.95477$ and $1.95508$. A separate polynomial test gives a lower bound of $1.435$ on the squared density norm of the extremal law, allowing infinite norm.
 \end{abstract}
 
 \section{An extension theorem}
@@ -301,12 +301,15 @@ The right side is locally of order $\|c-b\|_{\BL}^{3/2}$, as required.
 \paragraph{One observable.}
 For $b_t(x)=1+t x_1$ with $|t|\le1/2$, reflection symmetry and uniqueness give $\int x_1\dd\lambda_1=0$ for the constant weight one. Thus the limiting first moment for $b_t$ changes by at most $C|t|^{1/2}$ and $0\le H(b_t)-H(1)\le C|t|^{3/2}$. The estimates do not supply a rate for $\varepsilon_n$ or an estimate of the number of common sites of two optimisers.
 
+\input{certificates}
+
 \paragraph{Scope and verification.}
 This note develops the weighted consequence of the attainable-set theorem of \cite{grid}. The proof of Theorems~\ref{fill} and~\ref{stable} is independent of that input. The sampling regime excludes the deterministic full grid. The arguments are research drafts awaiting independent verification. OpenAI Codex assisted with research, proof development, writing and checks.
 
 \begin{thebibliography}{9}
 \bibitem{CQT} C. Chekuri, K. Quanrud and M. R. Torres,
 \href{https://chekuri.cs.illinois.edu/papers/densest-subgraph-soda22.pdf}{Densest subgraph: supermodularity, iterative peeling, and flow}, SODA 2022.
-\bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/6128ab2a18b41ffdefbdc8986b9dc3283c544c78/manuscripts/grid/grid.pdf#page=45}{Extremal size and limiting shapes in the random no-three-in-line problem}. Companion research draft, revision 6128ab2, Theorems 10.1 and 11.1, pp.~38 and 45.
+\bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/6128ab2a18b41ffdefbdc8986b9dc3283c544c78/manuscripts/grid/grid.pdf#page=45}{Extremal size and limiting shapes in the random no-three-in-line problem}. Companion research draft, revision 6128ab2, Theorems 1.2, 10.1, 11.1 and Lemmas 2.1, 11.2.
+\bibitem{RS} radon\_spectrist, \href{https://rstation.ai/problems/no_three_in_line/papers/132}{Nonsmooth discrete-to-continuum Radon bounds, certified continuous convex duality, and exact planted-extension audits for the no-three-in-line problem}, rStation research note 132, v1 (2026).
 \end{thebibliography}
 \end{document}

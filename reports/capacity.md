@@ -1,6 +1,6 @@
 # Filling capacity slack and the shape of weighted sets in random grids
 
-[Seven-page note](../manuscripts/capacity/capacity.pdf) · [Proof source](../manuscripts/capacity/capacity.tex) · [Python solver](../manuscripts/capacity/capacity.py) · [Finite checks](../manuscripts/capacity/check_capacity.py) · [Transcript](capacity-check.txt)
+[Twelve-page note](../manuscripts/capacity/capacity.pdf) · [Proof source](../manuscripts/capacity/capacity.tex) · [Python solver](../manuscripts/capacity/capacity.py) · [Finite checks](../manuscripts/capacity/check_capacity.py) · [Transcript](capacity-check.txt)
 
 ### How to apply the result
 
@@ -46,3 +46,14 @@ lake build Capacity
 lake env lean --trust=0 CheckCapacity.lean
 lake env lean --trust=0 PrintCapacity.lean
 ~~~
+
+### Checking the square constants
+
+[Proof and table](../manuscripts/capacity/capacity.pdf#page=9) · [Source](../manuscripts/capacity/certificates.tex) · [Driver](../manuscripts/capacity/check_projection.py) · [Expected output](capacity-projection-check.txt)
+
+Run `python -B manuscripts/capacity/check_projection.py` at the repository root with Python 3.10 or later and assertions enabled. Allow several minutes. The check uses the standard library. No optimiser or floating-point tolerance is needed.
+
+* [Step integration](../manuscripts/capacity/projection_step.py) reads the trial masses. It integrates each cubic spline between changes of knot order and encloses logarithms by a series with a remainder.
+* [Dual verification](../manuscripts/capacity/projection_dual.py) uses the four polynomial tests. The flat test bounds the minimum from below. The outer and inner tests bound the radial moment and two weighted optima. The spread test controls the collision integral by its mean and variance under the uniform law. Section 6 describes the integer scales and rounding directions.
+* Theorem 4.1 applies to positive transforms under the hypotheses of Section 2. The existence of arbitrarily precise certificates for polynomial weights also uses the deterministic allocation lemma of the grid draft. The program verifies the particular witnesses in Theorem 5.1. It does not implement the general search.
+* Theorem 5.1 concerns a variational problem. For the sample interpretation see the [grid draft](../manuscripts/grid/grid.pdf#page=3), Theorems 1.2, 10.1 and 11.1. In particular the almost-sure bound in Corollary 5.2 uses the displacement inequality for independent retention with probability 1/n or sampling exactly n sites uniformly. The [deterministic marginal problem](https://rstation.ai/problems/no_three_in_line/papers/132) involves additional constraints. These constants do not solve the full-grid problem.
