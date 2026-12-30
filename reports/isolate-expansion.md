@@ -50,3 +50,15 @@ lake build IsolateExpansion
 lake env lean --trust=0 CheckIsolateExpansion.lean
 lake env lean --trust=0 PrintIsolateExpansion.lean
 ~~~
+
+### Lean checks for long lines
+
+[Module](../lean/LongLineIsolation.lean) · [Statements](long-lines-statements.txt) · [Axiom report](long-lines-isolation-axioms.txt)
+
+The second module checks the joining ratio and the line contribution to the score. For a finite law on the number Z of occupied neighbour blocks, `merge_bounds` gives two bounds on the difference of success probabilities, before division by the denominator in (24). The proof covers simultaneous hits of three or more blocks. The theorem `joining_limit` proves convergence of the exact factor to exp(t)/(1+t)² along any sequence of integer lengths with rates below one tending to zero and expected occupancies tending to a nonnegative t. Finally `strict_minimum` and `multiplier_at_one` prove the unique minimum at one. They do not prove the probabilistic reduction to this factor, the uniform estimates over lists, or the projection limits.
+
+~~~sh
+lake build LongLineIsolation
+lake env lean --trust=0 CheckLongLineIsolation.lean
+lake env lean --trust=0 PrintLongLineIsolation.lean
+~~~

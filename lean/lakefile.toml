@@ -879,3 +879,6 @@ name = "EdgeVisibility"
 
 [[lean_lib]]
 name = "IsolateExpansion"
+
+[[lean_lib]]
+name = "LongLineIsolation"

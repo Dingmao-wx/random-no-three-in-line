@@ -1,0 +1,26 @@
+LongLineIsolation.joining_ratio (a : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp' : p < 1) :
+  (1 - p) ^ a / LongLineIsolation.atMostOne a p ^ 2 = LongLineIsolation.joining a p
+LongLineIsolation.line_score (a p : ℝ) (ha : 0 ≤ a) (hp : 0 ≤ p) (hp' : p < 1) :
+  -a * p / (1 - p) + a * p / (1 + a * p) = -p / (1 - p) * (a + 1) * LongLineIsolation.response a p
+LongLineIsolation.pairs_nonneg (n : ℕ) : 0 ≤ LongLineIsolation.pairs n
+LongLineIsolation.pair_step (n : ℕ) : LongLineIsolation.pairs (n + 1) = LongLineIsolation.pairs n + ↑n
+LongLineIsolation.no_hit_lower (n : ℕ) (p : ℝ) (hp' : p ≤ 1) : 1 - ↑n * p ≤ (1 - p) ^ n
+LongLineIsolation.no_hit_upper (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+  (1 - p) ^ n ≤ 1 - ↑n * p + LongLineIsolation.pairs n * p ^ 2
+LongLineIsolation.flag_bounds (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+  p * (LongLineIsolation.pairs n - LongLineIsolation.triples n) - p ^ 2 * LongLineIsolation.pairs n ≤
+      LongLineIsolation.gain n p ∧
+    LongLineIsolation.gain n p ≤ p * LongLineIsolation.pairs n
+LongLineIsolation.gain_nonneg (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1) : 0 ≤ LongLineIsolation.gain n p
+LongLineIsolation.merge_bounds.{u_1} {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (Z : ι → ℕ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+  let g := ∑ i ∈ s, w i * LongLineIsolation.gain (Z i) p;
+  let a := ∑ i ∈ s, w i * LongLineIsolation.pairs (Z i);
+  let b := ∑ i ∈ s, w i * LongLineIsolation.triples (Z i);
+  0 ≤ g ∧ p * (a - b) - p ^ 2 * a ≤ g ∧ g ≤ p * a
+LongLineIsolation.multiplier_at_one : LongLineIsolation.multiplier 1 = Real.exp 1 / 4
+LongLineIsolation.strict_minimum (t : ℝ) (ht : 0 ≤ t) (hne : t ≠ 1) : Real.exp 1 / 4 < LongLineIsolation.multiplier t
+LongLineIsolation.neglog_bounds (p : ℝ) (h : p < 1) : p ≤ -Real.log (1 - p) ∧ -Real.log (1 - p) ≤ p / (1 - p)
+LongLineIsolation.joining_limit (a : ℕ → ℕ) (p : ℕ → ℝ) (t : ℝ) (hp : ∀ (n : ℕ), p n < 1) (ht : 0 ≤ t)
+  (h0 : Filter.Tendsto p Filter.atTop (nhds 0)) (hlim : Filter.Tendsto (fun n => ↑(a n) * p n) Filter.atTop (nhds t)) :
+  Filter.Tendsto (fun n => LongLineIsolation.joining (a n) (p n)) Filter.atTop (nhds (LongLineIsolation.multiplier t))
