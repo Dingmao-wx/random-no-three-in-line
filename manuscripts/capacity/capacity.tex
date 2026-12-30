@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Capacity and weighted shapes in random grids}
+\newcommand{\K}{\mathcal K}
+\newcommand{\mass}[1]{\lvert #1\rvert}
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\dd}{\,d}
+\hypersetup{pdftitle={Filling capacity slack and the shape of weighted sets in random grids}}
+\begin{document}
+\paperheading{Filling capacity slack and the shape of\\weighted sets in random grids}
+\begin{abstract}
+For a positive measure to be feasible, require the energy of each submeasure to be at most its mass. For an energy of degree $r>1$ with increasing increments, we rescale a chain of submeasures to enlarge a feasible measure of mass $m$ and energy $e>0$ to mass at least $m(m/e)^{1/(r-1)}$. This is sharp. The same construction converts an unconstrained energy infimum into an exact capacity. The proof works for positive hypergraph interactions, without convexity or boundedness of the feasible set. For powers of positive linear transforms we derive a quantitative stability inequality for weighted maximisation. Applied to the companion draft's description of attainable measures in the random square grid, it gives a unique limiting shape for every strictly positive continuous weight. For Lipschitz weights the limiting optimum has a locally $1/2$-Hölder derivative. We distinguish stability of projected densities from stability of the discrete point sets.
+\end{abstract}
+
+\section{An extension theorem}
+
+Let $X$ be a measurable space, let $\mass\lambda=\lambda(X)$, and let $\E$ be a nonnegative functional on the finite positive measures on $X$, possibly taking the value $+\infty$. Define
+\[
+ \K=\{\lambda:\E(\nu)\le\mass\nu\text{ for all }0\le\nu\le\lambda\},
+ \qquad \gap(\lambda)=\mass\lambda-\E(\lambda)\quad(\lambda\in\K).
+\]
+The separate inequalities matter. In a hypergraph, for example, an overfull induced subgraph cannot be repaired by adding isolated vertices. For positive continuous weights, our motivating question is whether two measures maximising the same linear functional on $\K$ can be different. Strict convexity of the energy alone would only give strict slack for the \emph{whole} midpoint.
+
+Assume $\E(0)=0$, monotonicity, homogeneity of degree $r>1$ and the following two properties.
+\begin{enumerate}
+\item On each order interval $[0,\lambda]$ with $\E(\lambda)<\infty$, energy is continuous along monotone sequences. On increasing sequences with any finite limiting measure it is lower semicontinuous.
+\item For $0\le u\le v$, $w\ge0$ and $\E(v+w)<\infty$ we have increasing increments
+\begin{equation}\label{inc}
+                \E(u+w)-\E(u)\le\E(v+w)-\E(v).
+\end{equation}
+\end{enumerate}
+All measures, including the arguments $u,v,w$, are finite. Monotone limits are setwise.
+
+\begin{theorem}[Filling slack]\label{fill}
+Let $\lambda\in\K$ have mass $m>0$ and energy $e>0$. There is a feasible measure $\lambda^+$ absolutely continuous with respect to $\lambda$ such that
+\begin{equation}\label{ext}
+ \lambda^+\ge\lambda,\qquad
+ \mass{\lambda^+}\ge m(m/e)^{1/(r-1)}
+                       \ge m+\frac{\gap(\lambda)}{r-1}.
+\end{equation}
+If $e=0$, all positive multiples of $\lambda$ are feasible. The first mass bound is sharp for every $0<e\le m$, and the coefficient of slack cannot be increased.
+\end{theorem}
+
+For example, if $r\ge2$ is an integer and $\E(\lambda)=\int W\,d\lambda^{\otimes r}$ for a nonnegative measurable kernel $W$, the hypotheses follow by integration and expansion of products. This includes positive weighted hypergraphs on a finite vertex set. For the kernel model it suffices to check $\E(\lambda|_A)\le\lambda(A)$ on measurable sets $A$. For a submeasure $f\lambda$ with $0\le f\le1$, bound the product of the $r$ factors $f(x_i)$ by their minimum and integrate the common superlevel sets.
+
+The nested maximisations below are related to the finite density decompositions of supermodular functions studied by Chekuri, Quanrud and Torres \cite{CQT}. Here we use their underlying order principle to \emph{change the masses}. Uniform rescaling can violate a tight constraint on part of the space. Scaling different increments by different powers of their prices preserves every constraint and attains the mass guarantee. We do not require convexity or boundedness of $\K$.
+
+\subsection{A chain of prices}
+
+Fix any $\lambda$ of finite energy $e$, without assuming feasibility. For $q\ge0$ write
+\[
+ F_q(\nu)=\E(\nu)-q\mass\nu,\qquad 0\le\nu\le\lambda .
+\]
+There is a maximiser $A_q$. Indeed, take lattice operations $\vee,\wedge$ given by the maximum and minimum of densities with respect to $\lambda$. By \eqref{inc},
+\[
+ F_q(\nu\vee\mu)+F_q(\nu\wedge\mu)\ge F_q(\nu)+F_q(\mu).
+\]
+Here we used \eqref{inc} with $u=\nu\wedge\mu$, $v=\nu$, $w=\mu-u$. If $M$ is the supremum, the gap $M-F_q$ at a join is at most the sum of the two gaps. Choose $\nu_i$ of gap at most $2^{-i}$. Finite joins over $i=k,\ldots,l$ have gap at most $2^{1-k}$. First send $l$ to infinity by increasing convergence, then $k$ to infinity by decreasing convergence. The result is a maximiser.
+
+If $q>p$, any choices satisfy $A_q\le A_p$. Indeed, putting $C=A_q\wedge A_p$ and $w=A_q-C$ gives
+\[
+ q\mass w\le\E(C+w)-\E(C)
+       \le\E(A_p+w)-\E(A_p)\le p\mass w .
+\]
+Use $A_0=\lambda$ and, when $\lambda\in\K$, choose $A_1=0$.
+
+\begin{lemma}[Rescaling increments]\label{chain}
+Take a finite mesh $q_0>q_1>\cdots>q_k=0$ of maximum step $h$. Let $B_i=A_{q_i}-A_{q_{i-1}}$ and $\tau=1/(r-1)$. Then
+\begin{equation}\label{priced}
+ \Lambda=\sum_{i=1}^k q_{i-1}^{-\tau}B_i\in\K,\qquad
+ \sum_{i=1}^k q_{i-1}\mass{B_i}\le e+h\mass\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At step $i$ put $q=q_{i-1}$, $A=A_q$, $t=q^{-\tau}$. For any $w\le B_i$ and $0\le u\le A$, with $w\ge0$, optimality at $A$ gives
+\begin{equation}\label{resid}
+ \E(u+w)-\E(u)\le \E(A+w)-\E(A)\le q\mass w.
+\end{equation}
+For a submeasure of $\Lambda$, multiply all summands by its common density in $[0,1]$ with respect to $\Lambda$. If the contribution so far is $v$ and the next contribution is $tw$, then $v/t\le A$, since the multipliers are nondecreasing. Homogeneity and \eqref{resid} give
+\[
+ \E(v+tw)-\E(v)=t^r\{\E(v/t+w)-\E(v/t)\}
+                        \le t^r q\mass w=t\mass w .
+\]
+Sum over the steps. The measures involved have finite energy by domination by a fixed multiple of $\lambda$. For the other bound use optimality at $A_{q_i}$ to obtain
+$q_i\mass{B_i}\le\E(A_{q_i})-\E(A_{q_{i-1}})$. Sum and bound the effect of replacing $q_i$ by $q_{i-1}$ by $h\mass\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fill}]
+Use dyadic meshes of $[0,1]$, fixing the same choices at all repeated prices. The measures $\Lambda$ dominate $\lambda$ since $A_1=0$ and every multiplier is at least one. They increase under refinement since each increment splits into increments with no smaller multiplier. Jensen's inequality applied to $q^{-\tau}$ with weights $\mass{B_i}/m$ gives
+\[
+             \mass\Lambda\ge m\left(\frac e m+h\right)^{-\tau}.
+\]
+If a finite mesh reaches the target, stop. Otherwise the increasing limit is finite, absolutely continuous with respect to $\lambda$ and attains the bound. It is feasible by testing a density $0\le f\le1$ against the successive measures and using lower semicontinuity. The tangent of $q^{-\tau}$ at one gives the linear bound. When $e=0$ use homogeneity and monotonicity. On one point take $\E(x)=e(x/m)^r$ and starting mass $m$. The maximum feasible mass is exactly $m(m/e)^\tau$. Let $e/m\uparrow1$ for sharpness of the linear coefficient.
+\end{proof}
+
+\begin{corollary}[Capacity from unconstrained energies]\label{free}
+If there is a probability of finite energy, then
+\[
+ \sup_{\nu\in\K}\mass\nu
+     =\left(\inf_{\mass\lambda=1}\E(\lambda)\right)^{-1/(r-1)}
+\]
+with the value $+\infty$ allowed. For any bounded measurable $b\ge0$ and any probability $\lambda$ of finite positive energy $e$,
+\begin{equation}\label{weightedlower}
+ \sup_{\nu\in\K}\int b\dd\nu
+ \ \ge\ e^{-1/(r-1)}
+       \left(\int b^{(r-1)/r}\dd\lambda\right)^{r/(r-1)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $q_0$ large, so $\mass{A_{q_0}}\le e/q_0$ by comparison with zero. Apply H\"older on the disjoint union of the measures $B_i$ to get
+\[
+ \int b^{(r-1)/r}\dd(\lambda-A_{q_0})
+ \le \left(\int b\dd\Lambda\right)^{(r-1)/r}
+         \left(\sum_i q_{i-1}\mass{B_i}\right)^{1/r}.
+\]
+Send $h$ to zero and $q_0$ to infinity in \eqref{priced}. With $b=1$ this proves the lower bound on capacity. A probability of zero energy admits arbitrary multiples. The upper bound follows by normalising a nonzero feasible measure and testing it against itself.
+\end{proof}
+
+\paragraph{Finite implementation.}
+On a finite hypergraph with positive starting masses and nonnegative interactions, suppose the starting vector is feasible. Starting with the empty set $A$, choose a nonempty subset $B$ of the remaining vertices maximising
+\[
+          q=\frac{\E(\lambda|_{A\cup B})-\E(\lambda|_A)}{\lambda(B)} .
+\]
+Use multiplier $q^{-\tau}$ on $B$ and append $B$ to $A$. At the first step $q\le1$. The prices cannot increase, since a subsequent larger price would increase the preceding ratio by taking the union. For a submeasure $w\le\lambda|_B$, the second inequality of \eqref{resid} follows from the ratio bound on subsets by integrating superlevel sets of the density of $w$ on $B$, keeping the density one on $A$. Thus the same proof gives feasibility and now the prices times the block masses sum to $e$. A zero price allows an arbitrarily large finite last multiplier, since every remaining increment costs zero. This procedure uses at most as many maximisations as there are vertices. For example, start with unit masses and triples $123,345$ of coefficients $3,1/2$. The first triple is tight, so no uniform increase is possible. The prices $1,1/4$ give new masses $(1,1,1,2,2)$.
+
+\paragraph{Computing the blocks.}
+The accompanying implementation uses exact rational minimum cuts for rational inputs. With $A$ fixed, give each edge not contained in $A$ a profit equal to its coefficient times the product of its original vertex masses. The profit is earned if all its remaining vertices are chosen. At trial price $p$, maximise profit less $p$ times chosen mass. Connect a source to each profit node with its profit as capacity, the node to its remaining vertices with capacity exceeding total profit, and each remaining vertex to the sink with capacity $p$ times its mass. The minimum cut cost equals total profit minus the required maximum, by taking the chosen vertices on the source side. Start at price zero and whenever the maximum is positive replace the price by the ratio on the chosen set. At zero maximum the last ratio is optimal, or all remaining costs vanish if the initial price suffices. The positive steps have strictly nested chosen sets by the price comparison above, since repeating the same set would give zero surplus. Thus only linearly many cuts per block are needed. The code records exact prices and rounds the positive-price multipliers down on a common mesh. Feasibility follows by domination and the mass loss is at most the mesh size times the initial mass.
+
+\section{Weighted optimisation for positive transforms}
+
+Suppose now $X,Y$ are compact metric spaces and $T$ is a positive linear map on finite signed measures, weakly continuous on positive measures. Assume $\mass{T\lambda}\ge c_0\mass\lambda$ for positive measures, with $c_0>0$. Let $\xi$ be a probability on $Y$, $a>0$ and take
+\begin{equation}\label{power}
+        \E(\lambda)=a\int f_\lambda^r\dd\xi,\qquad
+        f_\lambda=\frac{dT\lambda}{d\xi},
+\end{equation}
+with infinite energy if the density does not exist. Use the same notation for differences of finite-energy measures. The transform need not be injective unless stated.
+
+The hypotheses of Theorem~\ref{fill} hold. Increasing increments follow from the scalar power and monotone sequences under a finite-energy upper bound give monotone sequences of densities with the appropriate limit by weak continuity. For lower semicontinuity use
+\[
+ \E(\lambda)/a=\sup_{\substack{u\in C(Y)\\u\ge0}}
+ \left\{r\int u^{r-1}\dd T\lambda-(r-1)\int u^r\dd\xi\right\}.
+\]
+This follows by the tangent inequality, truncating the density and approximating bounded measurable tests in $L^1(T\lambda+\xi)$ with the same range. On singular mass take arbitrarily large tests supported on a $\xi$-null set before approximation.
+
+The set $\K$ is weakly compact and convex. Its masses are bounded by $(a c_0^r)^{-1/(r-1)}$ by Jensen. It is enough to check the constraints on $f\lambda$ for continuous $0\le f\le1$ by approximation in $L^1(\lambda)$ and lower semicontinuity. For each such $f$ the constraint is closed and convex. Define
+\[
+                  H(b)=\max_{\lambda\in\K}\int b\dd\lambda
+                 \qquad (b\in C(X)).
+\]
+
+\begin{theorem}[Stability]\label{stable}
+If $b\ge\beta>0$ and $\lambda$ maximises $b$, then $\gap(\lambda)=0$. For every $\mu\in\K$ and $r\ge2$,
+\begin{equation}\label{gap}
+ H(b)-\int b\dd\mu\ \ge\
+ \frac{\beta}{r-1}\left(\gap(\mu)+a\|f_\mu-f_\lambda\|_r^r\right).
+\end{equation}
+If $T$ is injective, the maximiser is unique for every $r>1$. More generally, for any real continuous $b$, all maximisers coincide on $\{b>0\}$ and give no mass to $\{b<0\}$ when $T$ is injective.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{fill} gives $H(b)-\int b\dd\nu\ge\beta\gap(\nu)/(r-1)$ for every $\nu\in\K$, hence saturation at the optimum. Apply this to $\nu=(1-t)\lambda+t\mu$, divide by $t$ and let $t\downarrow0$. Differentiation is justified by domination by a constant times $(f_\lambda+f_\mu)^r$. The limit of $\gap(\nu)/t$ is
+\[
+ \gap(\mu)+a\int
+ \left[f_\mu^r-f_\lambda^r-r f_\lambda^{r-1}(f_\mu-f_\lambda)\right]\dd\xi .
+\]
+For $r\ge2$ the bracket is at least $|f_\mu-f_\lambda|^r$. Indeed, if the increase is $h\ge0$ at $x$, integrate $r((x+s)^{r-1}-x^{r-1})\ge rs^{r-1}$ from $0$ to $h$. For a decrease by $h\le x$ use $r(x^{r-1}-(x-s)^{r-1})\ge rs^{r-1}$. This proves \eqref{gap}.
+
+For the remaining assertions discard any negative-weight part, which can only improve the objective and preserves feasibility. Each maximiser restricted to $\{b>0\}$ is still optimal. Any such restriction is saturated, since the nonzero increment in Theorem~\ref{fill} would be supported on $\{b>0\}$ and have strictly positive reward. Their midpoint is also optimal and supported there, hence saturated. Strict convexity of the power forces the two projected densities to coincide. Injectivity finishes the proof.
+\end{proof}
+
+For $r\ge2$ and injective $T$, denote the maximiser for a positive weight by $\lambda_b$. If $b,c\ge\beta>0$ then
+\begin{equation}\label{twotests}
+ \frac{2a\beta}{r-1}\|f_{\lambda_b}-f_{\lambda_c}\|_r^r
+        \le\int(b-c)\dd(\lambda_b-\lambda_c).
+\end{equation}
+This follows by adding the two inequalities \eqref{gap}. It converts a bound on linear tests of projected densities into a continuity estimate for the optimising shape.
+
+\subsection{Sharpness on two sites}
+
+For $r\ge2$ consider the energy $E(x,y)=(x+y)^r+y^r$ on two nonnegative masses. Use $T(x,y)=(x+y,y)$, uniform $\xi$ on two sites and $a=2^{1-r}$. The feasible set is specified by
+\[
+                x\le1,\quad 2y^r\le y,\quad E(x,y)\le x+y .
+\]
+Indeed the energy minus mass is convex and the submeasures form a rectangle, so one need only check the corners. For the constant reward one, the unique optimum is $(1,0)$. For small $t>0$ solve $m=m^r+t^r$ on the branch tending to one. The point $(m-t,t)$ is feasible and
+\[
+     1-m\sim t^r/(r-1),\qquad
+     a\|f_{(m-t,t)}-f_{(1,0)}\|_r^r=(1-m)^r+t^r .
+\]
+Thus the power and coefficient of the distance term in \eqref{gap} are sharp for the class. If the second reward increases to $1+\epsilon$, taking $t=c\epsilon^{1/(r-1)}$ with sufficiently small fixed $c>0$ improves the value by at least a constant times $\epsilon^{r/(r-1)}$. Any new maximiser must then have second mass at least a constant times $\epsilon^{1/(r-1)}$ since its total mass is at most one. This example does not assert sharpness for the square grid.
+
+\section{Application to weighted general position sets}
+
+Place an $n$ by $n$ grid at the centres of the equal subsquares of $Q=[-1,1]^2$. A set is legal if no three of its points are collinear. Retain sites independently at probability $p$ or take a uniform sample $R$ of exactly $n^2p$ sites when this is integral. Write
+\[
+ L=\log n,\qquad d=\log(n\sqrt L\,p),\qquad m=n\sqrt{d/L},
+ \qquad d\longrightarrow\infty,\qquad d=O(\log L).
+\]
+This includes $p=1/n$. Define
+\[
+ \lambda_S=m^{-1}\sum_{x\in S}\delta_x,\qquad
+ \K_n=\{\lambda_S:S\subseteq R,\ S\text{ legal}\},\qquad
+ H_n(b)=\max_{\lambda_S\in\K_n}\int b\dd\lambda_S .
+\]
+We use the following input from the companion research draft \cite[Theorems 10.1 and 11.1]{grid}. Under either sampling law and any coupling across $n$, almost surely $\K_n$ converges in weak Hausdorff distance to $\K$ for the following transform with $r=3$ and $a=2/\pi^2$. This probabilistic input is not reproved here. The rest of the application is deterministic.
+
+Choose one of the four charts
+\[
+       (1-y,\pm y),\qquad(y,\pm(1-y))
+\]
+uniformly and take $y$ uniform on $[0,1/2]$. Write $\omega$ for this law on the disjoint union of the charts, $\alpha$ for a chart and parameter, and $u_\alpha$ for the resulting vector. Let $T\lambda$ be the image of $\omega\otimes\lambda$ under $(\alpha,x)\mapsto(\alpha,u_\alpha\cdot x)$, and take $\xi=\omega\otimes dz/2$ on the parameter space times $[-1,1]$. The transform preserves mass and is weakly continuous. Equality of images implies equality of one-dimensional projections in almost all directions, hence in all directions by continuity. Uniqueness of the Fourier transform gives injectivity.
+
+For a Lipschitz function $g$ put $\|g\|_{\BL}=\|g\|_\infty+\operatorname{Lip}(g)$ and let $\|\sigma\|_{\BL^*}$ denote the supremum of $|\int g\dd\sigma|$ over the unit ball. Use this norm to measure differences of finite measures. Let $\varepsilon_n$ be the Hausdorff distance between $\K_n$ and $\K$ in this metric. For $b>0$ write $\lambda_b$ for its maximiser on $\K$.
+
+\begin{theorem}[Weighted shapes]\label{shapes}
+On the event $\varepsilon_n\to0$ the following hold simultaneously.
+\begin{enumerate}
+\item For every strictly positive continuous $b$, any sequence of legal $S_n\subseteq R$ with $H_n(b)-\int b\dd\lambda_{S_n}\to0$ satisfies $\lambda_{S_n}\Rightarrow\lambda_b$. For general real continuous $b$, all subsequential limits of such sequences agree on $\{b>0\}$ and vanish on $\{b<0\}$.
+\item There is an absolute $C$ such that for every $b\ge\beta>0$ Lipschitz and every legal $S\subseteq R$,
+\begin{equation}\label{finite}
+ \|\lambda_S-\lambda_b\|_{\BL^*}\le\varepsilon_n+
+ C\left(\frac{H_n(b)-\int b\dd\lambda_S+
+                  2\|b\|_{\BL}\varepsilon_n}{\beta}\right)^{1/3}.
+\end{equation}
+\item On the open cone of strictly positive Lipschitz functions $H$ is Fr\'echet differentiable, $DH(b)[g]=\int g\dd\lambda_b$, and for $b,c\ge\beta>0$
+\begin{equation}\label{holder}
+ \|\lambda_b-\lambda_c\|_{\BL^*}\le
+          C\left(\frac{\|b-c\|_{\BL}}{\beta}\right)^{1/2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first establish a bound for signed differences $\sigma$ of members of $\K$. With Fourier transform $\widehat\sigma(z)=\int e^{-2\pi i z\cdot x}\dd\sigma(x)$,
+\begin{equation}\label{slice}
+ \int_{\R^2}\frac{|\widehat\sigma(z)|^2}{|z_1|+|z_2|}\dd z
+                  =\|f_\sigma\|_{L^2(\xi)}^2.
+\end{equation}
+Indeed the projected density relative to Lebesgue measure is $f_\sigma(\alpha,\cdot)/2$, extended by zero. By one-dimensional Plancherel the integral of $|\widehat\sigma(su_\alpha)|^2$ over $ds\,d\omega$ is half the right-hand side. The change of variable $z=su_\alpha$ has Jacobian $|s|=|z_1|+|z_2|$ and the charts with $s$ of either sign cover the plane once off their boundaries. Each chart has weight $dy/2$, proving \eqref{slice}.
+
+For $\|g\|_{\BL}\le1$ extend $g$ by clamping each coordinate to $[-1,1]$ and multiplying by a fixed smooth compactly supported cutoff equal to one on $Q$. Mollification gives smooth compactly supported tests $g_i$ converging uniformly on $Q$ with bounded $L^2$ and gradient norms. Fourier inversion and Cauchy--Schwarz give
+\[
+ \left|\int g_i\dd\sigma\right|
+ \le\|f_\sigma\|_2
+    \left(\int_{\R^2}(|z_1|+|z_2|)|\widehat g_i(z)|^2\dd z\right)^{1/2}
+ \le C_0\|f_\sigma\|_2
+\]
+by Plancherel. Taking limits gives
+$\|\sigma\|_{\BL^*}\le C_0\|f_\sigma\|_2\le C_0\|f_\sigma\|_3$.
+
+Hausdorff convergence and compactness imply convergence of the optimal values for every continuous weight and optimality of each limit of near-maximisers. Indeed each discrete measure has a neighbour in $\K$ at distance at most $\varepsilon_n$ and conversely. The masses are eventually bounded by testing with one. Apply Theorem~\ref{stable} to obtain the first assertion. For Lipschitz weights,
+$|H_n(b)-H(b)|\le\|b\|_{\BL}\varepsilon_n$. Choose a neighbour $\mu\in\K$ of $\lambda_S$ as above. Then
+\[
+ \frac{a\beta}2\|f_\mu-f_{\lambda_b}\|_3^3
+ \le H(b)-\int b\dd\mu
+ \le H_n(b)-\int b\dd\lambda_S+2\|b\|_{\BL}\varepsilon_n
+\]
+by \eqref{gap}. The norm comparison and triangle inequality give \eqref{finite}. The projected density estimate is only applied to the continuum neighbour. A nonempty discrete set has singular projections.
+
+Finally \eqref{twotests} and the norm comparison give
+$a\beta C_0^{-3}\|\lambda_b-\lambda_c\|_{\BL^*}^3
+ \le\|b-c\|_{\BL}\|\lambda_b-\lambda_c\|_{\BL^*}$.
+This proves \eqref{holder}, including the zero-distance case. Optimality implies
+\[
+ 0\le H(c)-H(b)-\int(c-b)\dd\lambda_b
+     \le\|c-b\|_{\BL}\|\lambda_b-\lambda_c\|_{\BL^*}.
+\]
+The right side is locally of order $\|c-b\|_{\BL}^{3/2}$, as required.
+\end{proof}
+
+\paragraph{One observable.}
+For $b_t(x)=1+t x_1$ with $|t|\le1/2$, reflection symmetry and uniqueness give $\int x_1\dd\lambda_1=0$ for the constant weight one. Thus the limiting first moment for $b_t$ changes by at most $C|t|^{1/2}$ and $0\le H(b_t)-H(1)\le C|t|^{3/2}$. The estimates do not supply a rate for $\varepsilon_n$ or an estimate of the number of common sites of two optimisers.
+
+\paragraph{Scope and verification.}
+This note develops the weighted consequence of the attainable-set theorem of \cite{grid}. The proof of Theorems~\ref{fill} and~\ref{stable} is independent of that input. The sampling regime excludes the deterministic full grid. The arguments are research drafts awaiting independent verification. OpenAI Codex assisted with research, proof development, writing and checks.
+
+\begin{thebibliography}{9}
+\bibitem{CQT} C. Chekuri, K. Quanrud and M. R. Torres,
+\href{https://chekuri.cs.illinois.edu/papers/densest-subgraph-soda22.pdf}{Densest subgraph: supermodularity, iterative peeling, and flow}, SODA 2022.
+\bibitem{grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/6128ab2a18b41ffdefbdc8986b9dc3283c544c78/manuscripts/grid/grid.pdf#page=45}{Extremal size and limiting shapes in the random no-three-in-line problem}. Companion research draft, revision 6128ab2, Theorems 10.1 and 11.1, pp.~38 and 45.
+\end{thebibliography}
+\end{document}

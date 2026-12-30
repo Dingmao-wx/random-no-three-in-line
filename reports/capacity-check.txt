@@ -1,0 +1,4 @@
+Two triples, starting mass 5, energy 7/2. Final masses: 1 1 1 2 2
+Feasible cases: 283 infeasible cases rejected: 123
+Nonempty output subsets checked: 32277
+120 vertices, price blocks: 40 final mass: 2460
