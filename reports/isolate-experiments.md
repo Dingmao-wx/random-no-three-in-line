@@ -22,3 +22,19 @@ An experiment compares two states in this order. State zero generates independen
 ### Reproduction
 
 Run `python -B manuscripts/isolate-experiments/check_limits.py` with Python 3.10 or later. This checks the finite block marginals and exact-subset lower bounds with rational arithmetic, constructs four small connected hosts and checks the two-copy identities on a sample space of 27 bits by convolution. The last four rows are a high-precision numerical illustration. They do not prove the limit. In the manuscript directory run `pdflatex -no-shell-escape -halt-on-error limits.tex` three times.
+
+### Lean verification scope
+
+[Source](../lean/IsolateExperiments.lean) · [Statements](isolate-experiments-statements.txt) · [Axiom trace](isolate-experiments-axioms.txt)
+
+The Lean file focuses on the sign computation for Theorem 7.1. It defines the coefficients as a linear functional of five values at integer indices (for the affinities at $j/6$). It proves the scalar identities for the Gaussian shift and finite Poisson ratios, the sign for ratios at least one and the strictly negative value at the target. It also proves nonnegativity of the variance correction integral for every $u>0$ and $0<d\le1/4$, including integrability and the change of variables on the positive half-line. The two-scale inequality gives the bound with denominator 80, which implies the required bound with denominator 300.
+
+The replica identity checks finite summation after conditioning probabilities are supplied. It does not establish the joint local limit. The conversion of fractional affinities to the integral, the probabilistic limit theorems, the hypergraph constructions at arbitrary size and the grid application remain paper proofs.
+
+From the lean directory run
+
+~~~sh
+lake build IsolateExperiments
+lake env lean --trust=0 CheckIsolateExperiments.lean
+lake env lean --trust=0 PrintIsolateExperiments.lean
+~~~

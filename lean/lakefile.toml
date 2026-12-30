@@ -912,3 +912,6 @@ name = "LineMarks"
 
 [[lean_lib]]
 name = "BoundaryPairs"
+
+[[lean_lib]]
+name = "IsolateExperiments"

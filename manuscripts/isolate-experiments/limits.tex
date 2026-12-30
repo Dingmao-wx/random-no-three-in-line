@@ -419,9 +419,7 @@ though different blocks give independent active reports under
 Bernoulli sampling. The number of unused first-part vertices
 is sufficient since the private pairs require at most $6D_k$
 vertices. For each fixed list the extra pairs below require
-only $O(k^2)$ more per block. Every active site has at least $D_k$ incident triples.
-Every inactive site has the $d$ background triples and at most
-two more. All degrees are therefore comparable to $k^2\log k$.
+only $O(k^2)$ more per block. Degrees lie between $D_k$ and $d+2$ for large $k$.
 
 \subsection{A finite nonunit ratio}
 
@@ -891,11 +889,14 @@ Let $I=\{3d/4\le z(t)\le5d/4\}$. On $I$, $z(t)\le5/16$ and
    \le\frac{z(t)}3 .
 \]
 Indeed the denominator is at least $4-3z(t)>3$.
-Hence $I/4$ lies outside $I$ and has mass at least $M(I)/16$
-by substitution. The complement of $I$ carries at least $1/17$
-of the total mass, and there $(z-d)^2\ge d^2/16$.
-Since $1/272>1/300$, the integral is nonnegative. The case
-$\gamma=0$ contributes zero.
+Write $W$ for the density of $M$ and $G(t)=W(t)(z(t)-d)^2$.
+The lower quarter bound holds everywhere, so $W(t/4)\ge W(t)/4$.
+Outside $I$ we have $G(t)\ge d^2W(t)/16$. On $I$,
+$z(t/4)\le5d/12$ implies $G(t/4)\ge d^2W(t)/16$.
+Thus $d^2 W(t)\le16(G(t)+G(t/4))$ pointwise. Integration gives
+$d^2\int W\le80\int G$, stronger than required.
+Both functions are integrable since $z(t)\le\min(1,t/6)$.
+The case $\gamma=0$ contributes zero.
 \end{proof}
 
 \begin{corollary}[A grid obstruction]\label{grid}
@@ -945,21 +946,18 @@ $\mathcal T_d$ by Theorems~\ref{class}, \ref{size} and \ref{five},
 contradicting the strictly negative grid value.
 \end{proof}
 
-The obstruction is to two-way simulation of both states.
-It uses the block assumptions on the proposed approximants.
-It places no restriction on a single law generated with the
-state revealed.
+This obstruction concerns two-way simulation under the block
+assumptions. It does not apply with the state revealed.
 
 \paragraph{Scope and verification.}
-The supplementary program checks finite block probabilities,
-transform masses and the conditional second moment identity
-on small inputs. The results here classify detection experiments
-and do not give deterministic bounds for general position sets.
+The program checks finite block probabilities, transform masses
+and the conditional second moment identity on small inputs.
 OpenAI Codex (GPT-6, December 2026) was used for mathematical
 exploration, proof development, drafting, typesetting and verification
 code. Independent human verification remains to be done.
 
-\begin{thebibliography}{9}
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
 \bibitem{AT} R. Arratia and S. Tavar\'e,
 \href{https://arxiv.org/abs/1308.3279}{Independent process approximations
 for random combinatorial structures}, \emph{Adv. Math.}
@@ -974,4 +972,5 @@ Cambridge University Press, 1991.
 \bibitem{BP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/dc44ebb53c5042f3d3ce670591de5e54637e87e2/manuscripts/boundary-pairs/pairs.pdf}{Detecting dependence among isolated lattice points}.
 Project manuscript, Section 2.
 \end{thebibliography}
+\endgroup
 \end{document}

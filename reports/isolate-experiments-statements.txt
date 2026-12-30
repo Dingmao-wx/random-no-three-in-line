@@ -1,0 +1,30 @@
+IsolateExperiments.five_polynomial (d a b x : ℝ) :
+  (IsolateExperiments.five d fun j => x ^ j + a + b * ↑j) = IsolateExperiments.filterPoly d x
+IsolateExperiments.forbidden_zero (d : ℝ) : IsolateExperiments.filterPoly d 0 = 0
+IsolateExperiments.positive_ratio (d x : ℝ) (hd : 0 ≤ d) (hx : 1 ≤ x) : 0 ≤ IsolateExperiments.filterPoly d x
+IsolateExperiments.negative_target (d q : ℝ) (hd : 0 < d) (hu : d < 1) (hq : 0 < q) :
+  q * IsolateExperiments.filterPoly d (1 - d) = -q * (1 - d) * d ^ 4 / 300 ∧
+    q * IsolateExperiments.filterPoly d (1 - d) < 0
+IsolateExperiments.quarter (t : ℝ) (ht : 0 < t) :
+  0 ≤ IsolateExperiments.z t ∧
+    IsolateExperiments.z t ≤ 4 * IsolateExperiments.z (t / 4) ∧
+      (IsolateExperiments.z t ≤ 5 / 16 → 3 * IsolateExperiments.z (t / 4) ≤ IsolateExperiments.z t)
+IsolateExperiments.two_scales (d t w v : ℝ) (hd : 0 < d) (hd' : d ≤ 1 / 4) (ht : 0 < t) (hw : 0 ≤ w) (hv : w ≤ 4 * v) :
+  d ^ 2 * w ≤ 16 * (w * (IsolateExperiments.z t - d) ^ 2) + 16 * (v * (IsolateExperiments.z (t / 4) - d) ^ 2)
+IsolateExperiments.density_bounds (u t : ℝ) (hu : 0 < u) (ht : 0 < t) :
+  0 ≤ IsolateExperiments.density u t ∧
+    IsolateExperiments.density u t ≤ Real.exp (-t / 6) ∧
+      IsolateExperiments.density u t ≤ 4 * IsolateExperiments.density u (t / 4)
+IsolateExperiments.integral_guard (d : ℝ) (hd : 0 < d) (hd' : d ≤ 1 / 4) (W : ℝ → ℝ)
+  (hW : MeasureTheory.IntegrableOn W (Set.Ioi 0) MeasureTheory.volume) (hpos : ∀ (t : ℝ), 0 < t → 0 ≤ W t)
+  (hscale : ∀ (t : ℝ), 0 < t → W t ≤ 4 * W (t / 4))
+  (hG : MeasureTheory.IntegrableOn (fun t => W t * (IsolateExperiments.z t - d) ^ 2) (Set.Ioi 0) MeasureTheory.volume) :
+  d ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, W t ≤ 80 * ∫ (t : ℝ) in Set.Ioi 0, W t * (IsolateExperiments.z t - d) ^ 2
+IsolateExperiments.replica.{u_1} {ι : Type u_1} (s : Finset ι) (p a : ι → ℝ) (b : ℝ) :
+  ∑ i ∈ s, p i * (a i / b) ^ 2 = (∑ i ∈ s, p i * (a i * a i)) / b ^ 2
+IsolateExperiments.variance_sign (d u : ℝ) (hd : 0 < d) (hd' : d ≤ 1 / 4) (hu : 0 < u) :
+  0 ≤ ∫ (t : ℝ) in Set.Ioi 0, IsolateExperiments.density u t * ((IsolateExperiments.z t - d) ^ 2 - d ^ 2 / 300)
+IsolateExperiments.poisson_filter (d q x : ℝ) :
+  (IsolateExperiments.five d fun j => q * (x ^ j - 1 - ↑j / 6 * (x ^ 6 - 1))) = q * IsolateExperiments.filterPoly d x
+IsolateExperiments.gaussian_filter (d a : ℝ) :
+  (IsolateExperiments.five d fun j => -a * ↑j / 6 * (1 - ↑j / 6)) = a / 18 * (d ^ 2 - d ^ 2 / 300)
