@@ -44,39 +44,58 @@ We will use an integer version. If the third bound is $O_*(p^{b(t)})$ with
                 b(t)=t-\lfloor t/q\rfloor,
 \]
 then \eqref{summable} holds with $p^{b(s-1)}$ in place of $z^{s-1}$. Indeed $b(t)\le t$ and $b(u)+b(v)\ge b(u+v)$, and all the non-root slots are paid for exactly once. If each step in an exploration costs $O_*(p^t)$, that exploration costs $O_*(p^{s-1})$.
+\section{Factorial cumulants at arbitrary fixed orders}\label{generalproof}
 
-\section{An expansion without a minimum degree}\label{generalproof}
+Assume \eqref{weak} and put $z=p^{(q-1)/q}$. Throughout this section $R\ge q$ is any fixed integer. We construct symmetric arrays approximating the factorial moments through $r=\lfloor\log N\rfloor$ with error at scale $p^R$. The distinction between these two cutoffs matters. Only the latter grows with $N$.
 
-Assume \eqref{weak}. Write $z=p^{(q-1)/q}$. Then
+\subsection{Higher coefficients at fixed sample size}
+
+Write $\mathscr L$ for the normalised coefficient functional in Lemma~\ref{extract} and $\mu_h=\mathscr L[(u/p-1)^h]$. Then $\mu_0=1$, $\mu_1=0$ and, for fixed $h\ge1$ and $N>h$,
+\begin{equation}\label{rec}
+ (m-hp)\mu_{h+1}=-h\big((1-p)\mu_{h-1}+(1-2p)\mu_h\big).
+\end{equation}
+Indeed
+$\mathscr L[(u-p)g]=-N^{-1}\mathscr L[u(1-u)g']$
+on polynomials of degree less than $N$, by testing $u^i$ with the falling factorial formula. Apply it to $(u/p-1)^h$. Induction gives $\mu_h=O_h(m^{-\lceil h/2\rceil})$.
+
+For a feasible anchor set $S$ put $B_i=\mathcal D^i\log F_S(p)$ for $i\ge1$. Let $P_h(B)$ denote $p^h F_S^{(h)}(p)/F_S(p)$ as a polynomial in $B_1,\ldots,B_h$. This polynomial has ordinary degree at most $h$. Start with $P_0=1$ and use
 \[
- z^q=p^{q-1}=T/m,\qquad z^{q+1}=o(1/m)
+  P_{h+1}=(B_1-h)P_h+\sum_{i=1}^h B_{i+1}\partial_{B_i}P_h .
 \]
-with a polynomial saving in the second estimate. We construct approximate moments for Lemma~\ref{connected}. We need more than the power $z$ at just one order.
+For fixed size use the polynomial
+\[
+  J(B)=\sum_{d=1}^{R}\frac{(-1)^{d+1}}d
+             \left(\sum_{h=2}^{2R}\frac{\mu_h}{h!}P_h(B)\right)^d,
+\]
+and put $J=0$ in independent sampling. Then
+\begin{equation}\label{jetmany}
+ \log\pp(S)= |S|\log p+\log W_S(p)+J(B)+O_*(p^R).
+\end{equation}
+Indeed use Taylor's formula through degree $2R$ on the same central arc as in Lemma~\ref{extract}. The integrated relative remainder is $O_*(m^{-R-1/2})$ by the Gaussian bound, using the log derivative estimates of any fixed order. The complement is negligible as there. The inner sum in $J$ is $O_*(1/m)$ and $1/m=p^{q-1}/T$. This proves \eqref{jetmany}. Each monomial in $J$ has a coefficient $O(m^{-a})$ and at most $2a$ factors $B_i$, for some integer $a\ge1$. One may take $a$ to be the sum of the $\lceil h/2\rceil$ from its moments, keeping terms separate.
 
 \subsection{Making the number of slots in an interaction bounded}
 
-On distinct lists start with the polynomial for $\log W_S$ through degree $2q-1$ in Lemma~\ref{coeff}. Treat the presence of each distinct nonempty forbidden set $F$ as a Boolean variable. For $F$ to be present all its vertices must be absent from the anchor set and at least one edge extending $F$ must have all its other vertices in the anchor set. Thus its indicator, with $v_x=\ind_{\{x\in S\}}$, is
+On distinct lists start with the Taylor polynomial for $\log W_S$ through degree $q+R-1$. Lemma~\ref{coeff} applies verbatim with this fixed degree in place of $2q-1$. The Cauchy remainder and its fixed Euler derivatives are $O_*(Np^{q+R})=O_*(p^R)$. Treat the presence of each distinct nonempty forbidden set $F$ as a Boolean variable. For $F$ to be present all its vertices must be absent from the anchor set and at least one edge extending $F$ must have all its other vertices in the anchor set. Thus its indicator, with $v_x=\ind_{\{x\in S\}}$, is
 \[
  \prod_{x\in F}(1-v_x)
  \left(1-\prod_{\substack{e\supsetneq F\\ e\in\HH}}
                    (1-\prod_{y\in e\setminus F} v_y)\right).
 \]
-For $|F|\ge2$ there are at most $B$ extensions. For a singleton truncate the inclusion-exclusion in the second parenthesis after $K=\lceil4Bq^2+4q\rceil$ extensions. Call the resulting log polynomial $P_S(u)$. Reduce powers of indicators by $v_x^2=v_x$ throughout. The degree in the indicators is bounded solely in terms of $q,B$ by Lemma~\ref{coeff}. With $L_S=|S|+\mathcal D P_S(p)$, define
+For $|F|\ge2$ there are at most $B$ extensions. For a singleton truncate the inclusion-exclusion in the second parenthesis after $K=\lceil4BqR+4R\rceil$ extensions. Call the resulting log polynomial $P_S(u)$. Reduce powers of indicators by $v_x^2=v_x$ throughout. The degree in the indicators is bounded solely in terms of $q,B,R$ by Lemma~\ref{coeff}. Let $B'_i=\mathcal D^i P_S(p)+\ind_{\{i=1\}}|S|$ for $i\ge1$. Define
 \[
- a_s(\mathbf x)=p^s\exp\left(P_S(p)-
-     \ind_{\{\text{rule }\U\}}\frac{L_S^2-L_S+\mathcal D^2P_S(p)}{2m}\right)
+             a_s(\mathbf x)=p^s\exp\left(P_S(p)+J(B')\right)
 \]
 on distinct feasible lists, and zero otherwise. Indicator coefficients in the exponent define log interactions $\phi_A$ on nonempty slot sets of bounded size, say at most $D$, increasing $D$ to include $q+1$. Use injective assignments to the indicated slots. On repeated labels set the corresponding interaction to zero whenever a repeat occurs inside $A$. This gives \eqref{rep} with $f_A=\exp(\phi_A)-1$ except that $f_A=-1$ on equal pairs and on slot sets forming a whole edge. These last factors enforce exactly the required zeros.
 
-Here and below terms of the Boolean polynomial on $A$ may be enumerated on the label set of $A$ alone. Each monomial from $P_S$ is described by a bounded list of residual sets $F$ connected through intersections, with one or more original edges witnessing each $F$. The nonempty anchor parts of those edges are required. Some vertices of the union of the residual sets may also be slots, from expanding the absence factors. Call them tested vertices. No required anchor belongs to that union: before expansion multiply the presence indicators and discard incompatible products using $v_x(1-v_x)=0$. The term has bounded coefficient times $p^k$, where $k$ is at least the size of the union. Euler derivatives change only the bounded coefficients. For counting, split into the finitely many patterns of equalities among all vertices of this description. In particular every role of a slot, including a tested vertex, is fixed before summing labels.
+Here and below terms of the Boolean polynomial on $A$ may be enumerated on the label set of $A$ alone. Each monomial from $P_S$ is described by a bounded list of residual sets $F$ connected through intersections, with one or more original edges witnessing each $F$. The nonempty anchor parts of those edges are required. Some vertices of the union of the residual sets may also be slots, from expanding the absence factors. Call them tested vertices. No required anchor belongs to that union. Before expansion multiply the presence indicators and discard incompatible products using $v_x(1-v_x)=0$. The term has bounded coefficient times $p^k$, where $k$ is at least the size of the union. Euler derivatives change only the bounded coefficients. For counting, split into the finitely many patterns of equalities among all vertices of this description. In particular every role of a slot, including a tested vertex, is fixed before summing labels.
 
-We record two uniform estimates. The singleton truncation changes the log and its first two Euler derivatives by $O_*(p)$ at worst. Indeed each active singleton is supplied by an edge with at least two anchors, so there are $O_*(1)$ such singletons and witnessing edges. Each connected pattern touching one of them has only $O_*(1)$ choices by the degree bound of $\mathcal F_S$. If no singleton has more than $K$ witnesses, there is no change. Thus on feasible lists $a_s/\alpha_s=1+O_*(p)$, improving to
+We record two uniform estimates. The singleton truncation changes the log and each of its first $2R$ Euler derivatives by $O_*(p)$ at worst. Indeed each active singleton is supplied by an edge with at least two anchors, so there are $O_*(1)$ such singletons and witnessing edges. Each connected pattern touching one of them has only $O_*(1)$ choices by the degree bound of $\mathcal F_S$. If no singleton has more than $K$ witnesses, there is no change. Thus on feasible lists $a_s/\alpha_s=1+O_*(p)$, improving to
 \begin{equation}\label{smallerr}
-         1+O_*(p^q+m^{-2}+p/m)
+         1+O_*(p^R)
 \end{equation}
-outside that exception by Section~\ref{compute}. This gives the first condition of Lemma~\ref{connected} with $\nu_x=\pi_x$. Indeed the independent joint probability is at most $\pi_x^\B p^{s-1}$ by monotonicity given the root, and the change of rule is uniformly $1+O_*(1/m)$.
+outside that exception by \eqref{jetmany}. This gives the first condition of Lemma~\ref{connected} with $\nu_x=\pi_x$. Indeed the independent joint probability is at most $\pi_x^\B p^{s-1}$ by monotonicity given the root, and the change of rule is uniformly $1+O_*(1/m)$.
 
-For the second estimate let $G'$ join labels with more than $N/(\log N)^{D+6}$ common link sets. Its maximum degree is $O_*(1)$. For an interaction crossing blocks the terms containing any short residual or a tested vertex cost $O_*(p)$, since some original edge then contains two given labels. For full residuals alone, terms of degree greater than $q$ cost $O_*(Np^{q+1})$. At degree $q$ the union is a single full set extending to edges through every indicated anchor. Hence at a crossing it costs $O((\log N)^{-D-5})$. All coefficients of $L_S$ and of the second derivative on a bounded slot set are $O_*(1)$, so the fixed-size term adds $O_*(1/m)$. In particular
+For the second estimate let $G'$ join labels with more than $N/(\log N)^{D+6}$ common link sets. Its maximum degree is $O_*(1)$. For an interaction crossing blocks the terms containing any short residual or a tested vertex cost $O_*(p)$, since some original edge then contains two given labels. For full residuals alone, terms of degree greater than $q$ cost $O_*(Np^{q+1})$. At degree $q$ the union is a single full set extending to edges through every indicated anchor. Hence at a crossing it costs $O((\log N)^{-D-5})$. All indicator coefficients of the $B'_i$ on a bounded slot set are $O_*(1)$, so the fixed-size term adds $O_*(1/m)$. In particular
 \begin{equation}\label{crosslog}
                \sum_{A\ {\rm crossing}}|\phi_A|\ll(\log N)^{-4}.
 \end{equation}
@@ -92,64 +111,73 @@ Consider a monomial of $P_S$ or its derivatives meeting an old slot. Start with 
 \item With only one known vertex and $h>0$, sum the first new label freely. This leaves boundedly many choices of edge. Pay $p^{h-1}$ for its other new labels and include one factor $p$ per remaining fresh residual vertex. The cost is $O(p^{q-1})$ since among the $q$ fresh vertices all $q-h$ non-slots are residual. This is $O(p^h)$ unless $h=q$, when it is $O(z^q)$.
 \item With only one known vertex and $h=0$, the other $q$ vertices are residual and the cost is $O(Np^q)$. This is allowed by the logarithmic factors.
 \end{itemize}
-These are upper bounds with all consistency conditions on later choices dropped, and give $O_*(p^{b(t)})$ by subadditivity of $b$. The exposure order only uses the incidence pattern. If an interaction has no old slot, exposing one slot at total cost one first gives $O_*(p^{b(t-1)})$. The same conventions apply to the term $|S|$ of $L_S$.
+These are upper bounds with all consistency conditions on later choices dropped, and give $O_*(p^{b(t)})$ by subadditivity of $b$. The exposure order only uses the incidence pattern. If an interaction has no old slot, exposing one slot at total cost one first gives $O_*(p^{b(t-1)})$. The same conventions apply to the term $|S|$ of $B'_1$.
 
-For the fixed-size quadratic term, start with a factor containing an old slot. The other factor may have no slot in common with those already known. This gives the bound $O_*(p^{b(t-1)}/m)$ by subadditivity and monotonicity, which suffices since $1/m=O(p^{q-1})$ and $b(t)\le b(t-1)+1$. More explicitly for $t\le q$ the cost is $O_*(p^{q-1}p^{\min(t-1,q-1)})$ when $t\ge1$: if a factor exposes all $q$ at once with an old slot, its cost is at most $O_*(p^{q-1})$ before division by $m$. The linear fixed-size terms satisfy the same bounds. Thus the required stronger estimate holds through $t=q-1$, and the fixed-size terms cost $O_*(p^q)$ at $t=q$.
+For a term of $J(B')$ with coefficient $O(m^{-a})$, process a factor meeting an old slot first. At most $2a-1$ of the remaining factors can require a free first slot. Expose the already assigned slots as old whenever they occur again. Thus the exponent paid is at least
+\[
+ a(q-1)+b\big(\max(0,t-2a+1)\big)>\frac{q-1}{q}t .
+\]
+Indeed $b(u)=\lceil(q-1)u/q\rceil$ and $aq>2a-1$. This gives the integer bound, saving an extra power of $p$ whenever $q\mid t$.
 
-There is one more saving for a log interaction on $q+1$ distinct slots with one old slot. We claim the cost is $O_*(p^q)$ even for the independent polynomial. The only problematic case has a step with $h=q$, only one known vertex and no extra residual cost. If this is the starting edge, it has a nonempty residual entirely on slots, and hence an extra factor $p$. If the step is later, every preceding edge is anchored at the old slot $x$ alone. The problematic edge must consist of all $q$ new required anchors and one seen residual vertex $y$. In particular an earlier edge contains $x,y$. Count in a different order for this pattern. Choose two new labels freely, determining the problematic edge and $y$ up to bounded choice. The pair $x,y$ now determines an earlier edge up to bounded choice. Its $q$ residual vertices supply $p^q$. All preceding edges can be counted from this one in connected order, using the common anchor $x$ and a known residual vertex, and subsequent edges are handled as before. This proves the claim. The argument uses $q\ge2$.
+\paragraph{The strict saving for log interactions.}
+With exactly one old slot and $t>0$ a multiple of $q$, every term from the independent log also costs $O_*(p^{b(t)+1})$. To see this, suppose first that the preceding estimates give no extra power. A step with $0<h<q$ would have cost exponent at least $h>(q-1)h/q$, which suffices by integrality after summing. Thus all growing steps must have $h=q$, with a single known vertex and no extra residual cost. The first edge cannot be such a step, since its nonempty residual would be entirely on slots and supply an extra factor of $p$ even if the old slot were tested.
 
-\subsection{The exceptional lists and the last cumulant}
+All edges before the first growing step therefore have just the old anchor $x$, with $q$ residual vertices. The first of these supplies the factor $Np^q$. Any further such edge meets an earlier residual and contains $x$, so it has boundedly many choices and cannot bring a new residual vertex without paying an extra $p$. Consequently the first growing edge consists of $q$ new required anchors and one seen residual vertex $y$ of the very first edge. For this pattern choose two of these new labels freely before counting the first edge. They determine the growing edge and $y$ up to bounded choice. The pair $x,y$ in turn gives boundedly many choices of the first edge. Its $q$ residual vertices still supply $p^q$. The other $q-2$ new slots cost $p^{q-2}$. The combined cost is now $O_*(p^{2q-2})$ instead of $O_*(p^{q-1})$, which gives the saving for every $q\ge2$. All remaining choices can be made in the previous order. This alternative exposure depends only on the pattern, as permitted by Lemma~\ref{connected}.
 
-First we check that the arrays $a_s$ can replace $\alpha_s$ before inversion. On a list with prescribed blocks, apply \eqref{rep} inside each block and use \eqref{crosslog} outside. The absolute weight is at most $C^s$ times the product of $\pi$ at one root per block times $p$ for each remaining slot. The same bound holds for $\alpha_s$ by uniform comparison. For $s-a$ blocks, summing over placements, partitions and trees costs at most
+\subsection{Exceptional lists and inversion}
+
+We check that the arrays $a_s$ can replace $\alpha_s$ before inversion. On a list with prescribed blocks, apply \eqref{rep} inside each block and use \eqref{crosslog} outside. The absolute weight is at most $C^s$ times the product of $\pi$ at one root per block times $p$ for each remaining slot. The same bound holds for $\alpha_s$ by uniform comparison. For $s-a$ blocks, summing over placements, partitions and trees costs at most
 \[
                           C_0^s \big(p(\log N)^{C_2}\big)^a ,
 \]
-since a spanning forest is specified by $a$ links among the $s$ slots, with at most $s^{2a}$ choices. This gives a bound $C_3^s$ on the norms of both arrays and a bound $C_3^s O_*(p^q)$ on the part with $a\ge q$.
+since a spanning forest is specified by $a$ links among the $s$ slots, with at most $s^{2a}$ choices. This gives a bound $C_3^s$ on the norms of both arrays and a bound $C_3^s O_*(p^R)$ on the part with $a\ge R$.
 
-If a residual singleton $\{y\}$ has more than $K$ witnesses, their anchor $q$-sets have maximum vertex degree at most $B$ by the pair bound at $y$. Greedy selection gives $4q$ disjoint such sets, deleting at most $qB$ at a step. For $a<q$ fewer than $2q$ slots lie in nonsingleton blocks. Thus at least $2q$ of the selected sets use solely singleton blocks. Choose those slots in $O_*(1)$ ways. The first set determines $y$ up to bounded choice by two of its labels. For each further set sum one slot with weight $\pi$, then use the pair with $y$ to determine all remaining labels, costing $O(p^{q-1})$ since $\pi_x\le p$. This gives at least $q$ powers of $p$ in all. Consequently the exceptional lists have total weight $C_3^s O_*(p^q)$, enlarging $C_3$ if necessary. Since $p^q=T/N$, $p/m=1/N$ and $m^{-2}=O(1/N)$, \eqref{smallerr} now gives
+If a residual singleton $\{y\}$ has more than $K$ witnesses, their anchor $q$-sets have maximum vertex degree at most $B$ by the pair bound at $y$. Greedy selection gives $4R$ disjoint such sets, deleting at most $qB$ at a step. For $a<R$ fewer than $2R$ slots lie in nonsingleton blocks. Thus at least $2R$ of the selected sets use solely singleton blocks. Choose those slots in $O_*(1)$ ways. The first set determines $y$ up to bounded choice by two of its labels. For each further set sum one slot with weight $\pi$, then use the pair with $y$ to determine all remaining labels, costing $O(p^{q-1})$ since $\pi_x\le p$. This gives at least $R$ powers of $p$ in all. Consequently the exceptional lists have total weight $C_3^s O_*(p^R)$, enlarging $C_3$ if necessary. Equation~\eqref{smallerr} now gives
 \begin{equation}\label{arrerr}
-       \|\alpha_s-a_s\|_1\le C_4^s O_*(p^q+m^{-2}+p/m)
+       \|\alpha_s-a_s\|_1\le C_4^s O_*(p^R)
        \qquad (s\le r).
 \end{equation}
 
-We next show
-\begin{equation}\label{lastc}
- \sum_{\mathbf x\in V^{q+1}}
- \left|\widetilde c_{q+1}(\mathbf x)+
-     \ind_{\{\mathbf x\ {\rm orders\ an\ edge}\}}\prod_i\pi_{x_i}\right|
-      =O_*(1/N).
-\end{equation}
-Without a chosen crossing edge indicator all explorations in Lemma~\ref{connected} cost $O_*(p^q)$ by the stronger estimates, since a step with $q$ requested slots necessarily uses the whole list. More precisely split the factor on a whole edge as $-1$ and elsewhere use the log bound. An internal whole edge requires one block containing all slots and also costs $O_*(p^q)$ by the rooted estimate. A chosen crossing whole edge requires an ordered edge and the one-cell partition in the cumulant formula. When the list has an equality or a pair in $G'$, the total weight on ordered edges is $O_*(p^q)$. Indeed there are no equalities there, and a specified $G'$-pair can be exposed from one root at logarithmic cost, after which the original edge has boundedly many choices. All internal products on this list are bounded by $C^{q+1}\pi_{x_1}p^q$ and all crossing subproducts are bounded. One can also bound the whole cumulant on these lists directly by the first condition.
+\begin{proof}[Proof of \eqref{allorders}]
+For any fixed $k$ take $R>k+1$ with $R\ge q$. By \eqref{arrerr} the exact and approximate cumulants at each fixed order through $k+1$ differ by $O_*(p^R)$ in absolute mass, by telescoping the finitely many products over partition cells. The integer version of Lemma~\ref{connected} gives the first assertion.
 
-On the remaining ordered edges every block is a singleton. The part choosing the whole-edge factor is exactly
-\[
- -\prod_i a_1(x_i)\prod_{2\le |A|\le q}(1+f_A)
- =-\prod_i\pi_{x_i}\left(1+O((\log N)^{-4})\right)
-\]
-by \eqref{crosslog} and \eqref{smallerr}. Indeed this choice alone connects all blocks, so the other factors are free. In fact the relative error here is bounded by
-\[
- O_*(p)+O\left(p^q\sum_{i<j}|L_{x_i}\cap L_{x_j}|\right)
-\]
-by the proof of \eqref{crosslog}, retaining the actual number of common full sets. Now $E_0\ll M^2 p^{q-1}$ by summing two labels and using the pair bound. With the same two labels fixed, all the other $q-1$ weights cost $O(p^{q-1})$. Also
-\[
- \sum_{x\ne y}\pi_x\pi_y |L_x\cap L_y|
- \le p\sum_x\pi_x B d_x=O(pN).
-\]
-Thus the integrated error is $O_*(p^q+p^{2q}N)=O_*(1/N)$. This proves \eqref{lastc}.
-
-\subsection{Inversion and sharpness}
-
-\begin{proof}[Proof of Theorem~\ref{universal}]
-Write $\widetilde C_k$ for $C_k^*$ formed with the approximate arrays. Use thinning as in Section 4 through order $r-1$, with remainder at most $(2C_3)^r/r!$. Equation~\eqref{arrerr} permits replacing the factorial arrays by $a_s$ with total cost $O_*(1/N)$. By the partition identity in Lemma~\ref{connected}, the resulting polynomial is the truncation through degree $r-1$ of
+Write $\widetilde C_k$ for $C_k^*$ formed with the approximate arrays. Use thinning as in Section 4 through order $r-1$, with remainder at most $(2C_3)^r/r!$. Equation~\eqref{arrerr} permits replacing the factorial arrays by $a_s$ with total cost $O_*(p^R)$. By the partition identity in Lemma~\ref{connected}, the resulting polynomial is the truncation through degree $r-1$ of
 \[
                   \exp\left(\sum_{k=1}^r t^k\widetilde C_k\right)
 \]
 at $t=1$. Indeed exponentiating the squarefree log recovers the moments on slots, and ordering slots gives the factors $1/k!$. The sum of absolute coefficient norms weighted by $r^s$ is at most $\exp(\sum_{k\le r}r^k\|\widetilde C_k\|_1)=\exp(O(r))$ by \eqref{summable}. Thus the tail from degree $r$ is negligible.
 
-The terms $k\ge q+2$ in the exponent have total norm $O_*(1/N)$. Indeed at $q+2$ use $b(q+1)=q$, and above this use \eqref{summable} with $z^{q+2}\le p^q$. For fixed $k\le q+1$, the exact and approximate cumulants differ in absolute mass by $O_*(1/N)$, by \eqref{arrerr} and telescoping the finitely many products over partition cells. By \eqref{lastc} the term at $q+1$ can be replaced by $-\mathcal E$, the ordering factor cancelling. We obtain $\exp(\sum_{k=1}^q C_k^*-\mathcal E)$ up to $O_*(1/N)$ by Lipschitz continuity on bounded balls. The terms from two through $q$ have total norm $O_*(p)$ by the integer version, and $\|\mathcal E\|_1\le 2^{q+1}E_0=O(T/m)$. Expanding only in $\mathcal E$ thus gives \eqref{edgecorr}, since the empty coefficient of $D_e$ is $(-1)^{q+1}$. The criterion follows from $\Pi(\varnothing)=e^{-M}$ being bounded below and the first estimate in \eqref{mean}. Section~\ref{compute} approximates each required input with uniform relative error $O_*(1/N)$ on feasible sets. The bounded factorial masses through order $q$ justify the same substitutions in all finite products.
-
-For sharpness use the transversal construction of Proposition~\ref{necessary} before taking copies, on $q+1$ classes of prime size $n$. Choose $p_0=(3\log n/n)^{1/q}$. Adjoin a disjoint copy of the construction with prime class size $l\asymp1/p_0$ (by Bertrand's postulate), then connect the two parts by one new edge using one vertex of the small part and $q$ vertices in a single class of the large part. No pair is repeated. Each part has connected incidence graph since all cross-class pairs occur. With $N=(q+1)(n+l)$ round $Np_0$ to the nearest integer $m$ and use $p=m/N$. The large part has degree at least $n$, so its isolate mean is $o(1)$ by \eqref{mean}. On the small part $\pi_x\sim p$ uniformly since $(l+1)p^q=o(1)$. Hence $M\asymp1$, and the $l^2$ small edges alone give $E_0\gg l^2p^{q+1}\asymp p^{q-1}$ for both rules.
+For terms of order $s>k$ in the exponent, use the integer version of the bound for each fixed $s$ up to a fixed $s_0$ with $(q-1)s_0/q>b(k)$. Their sum costs $O_*(p^{b(k)})$ by monotonicity. For $s>s_0$ sum \eqref{summable} as a geometric majorant with ratio $(C_1\log N)^{C_1}z$ after absorbing the factors $2^s$. This costs $O_*(z^{s_0})$. The exponential is Lipschitz on bounded balls, proving the second assertion of \eqref{allorders}. The same proof permits evaluating any fixed number of inputs by \eqref{jetmany} and the Taylor expansion of the log avoidance probability, taking $R$ sufficiently large.
 \end{proof}
+
+\subsection{Which families attain the exponent?}
+
+Fix $j\ge1$, put $s=qj+1$ and take $R>s$. We show
+\begin{equation}\label{lastc}
+                  \|C_s^*-(-1)^j\mathcal T_j\|_1=O_*(p^{j(q-1)+1}).
+\end{equation}
+The estimate also holds before applying the difference operators, comparing $c_s$ with the sum of signed spanning tree weights on the ordered list, zero on repetitions.
+
+\begin{proof}
+Use $\widetilde c_s$ at cost $O_*(p^R)$ as above. In an exploration of Lemma~\ref{connected}, each slot after the first pays exponent at least $(q-1)/q$ on average within its step. Whenever one step has strict inequality, the total integer exponent is at least $j(q-1)+1$. On lists with a nonsingleton block, choose that block first. A tree step inside the starting block pays exponent one, giving the saving. This also disposes of every repeated list.
+
+On the remaining lists all blocks are singletons. The connected expansion is then exact in the form
+\[
+       \widetilde c_s(\mathbf x)=\prod_i a_1(x_i)
+              \sum_{\mathcal F\ {\rm connected}}\prod_{A\in\mathcal F} f_A .
+\]
+Indeed a connected family can only occur in the partition with one cell. Here $s$ is fixed so all unchosen factors in an upper bound can be handled by a constant, by \eqref{crosslog} and the hard factors. If any selected interaction is a log interaction, start at one of its slots and use that interaction first. It has one old slot. If it adds a multiple of $q$ slots we have the strict saving of Section~\ref{generalproof} above, and otherwise strictness follows from rounding. This argument can be applied separately to each fixed family and choice of first set, dropping the remaining factors at bounded cost once all slots are reached. The remaining steps pay at least their usual exponents by summing in reverse order.
+
+It remains to count connected families of distinct whole edges on the slots. At a step adding $h>0$ slots with $h<q$ the cost is $O(p^h)$ since two old vertices are known. Thus two edges meeting in at least two vertices give a saving by starting with these edges. In a linear family with a cycle in the incidence graph, take a shortest such cycle. It uses at least three edges. Traverse its edges in order. The closing edge meets the preceding union in exactly two vertices. Indeed successive intersections are singletons, the vertices on the cycle are distinct, and an intersection of nonconsecutive edges would shorten the cycle. It therefore adds $q-1>0$ new slots. All cyclic families have the saving.
+
+The remaining families are hypertrees. Each has $j$ edges by counting incidences and has sign $(-1)^j$. Each costs $O(p^{j(q-1)})$ after summation by growing the tree from one root, with one free label per edge and $q-1$ prescribed ones. This proves the same upper bound for $Z_j$ without any restriction on $G'$. We can include trees with a $G'$-pair in the main term at cost $O_*(p^{j(q-1)+1})$: root at one endpoint and when the other is first added, take it as the free label. Its weight summed over neighbours is $O_*(p)$. Replacing $a_1$ by $\pi$ uses \eqref{smallerr}. Finally the factor $1/s!$ cancels the orderings and each difference product has norm at most $2^s$. This proves \eqref{lastc}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorems~\ref{hierarchy} and~\ref{universal}]
+Apply \eqref{allorders} at $k=qj+1$, where $b(k)=j(q-1)+1$. The exponent through order $qj$ differs from $C_1^*$ by $O_*(p)$. Expand the last exponential to first order using \eqref{lastc}. The square costs $O_*(p^{2j(q-1)})$, within the required error. This gives \eqref{trees}, and evaluating the empty coefficient gives \eqref{treezero}. The remainder is $o(m^{-j})$ since $m p^{q-1}=T$. Also $\|\Pi\mathcal T_j\|_1\le 2^{qj+1}Z_j$ and $e^{-M}$ is bounded below. This proves the equivalence. For $j=1$ the error is $O_*(p^q)=O_*(1/N)$, and \eqref{mean} gives the degree criterion of Theorem~\ref{universal}. Its sharpness follows from the construction below.
+\end{proof}
+
+\section{Evaluating the hypertree mass}\label{treecomputation}
 
 \begin{corollary}[Hosts with the largest omitted term]\label{lowdegree}
 Under \eqref{weak} let $V_c=\{x:p^q d_x\le c\}$ and let $e_c$ count the edges contained in $V_c$. The following are equivalent along a sequence of hosts:
@@ -167,3 +195,56 @@ Both distances have the indicated order exactly when $E_0\asymp p^{q-1}$ by \eqr
 \]
 with a constant independent of $c$. Choose $c$ large before taking the limit. Finally $e_c\ll |V_c|^2$ by the pair bound, giving the lower bound on $|V_c|$.
 \end{proof}
+
+\begin{proposition}[Rooted recursion]\label{treealg}
+Determine formal power series $R_x(u)$ with constant coefficient one by
+\begin{equation}\label{treegen}
+ R_x(u)=\exp\left(u\sum_{e\ni x}\prod_{y\in e\setminus\{x\}}\pi_y R_y(u)\right).
+\end{equation}
+For fixed $j\ge1$,
+\begin{equation}\label{treenum}
+ 0\le \frac{[u^j]\sum_x\pi_x R_x(u)}{qj+1}-Z_j
+                   \ll_j p^{j(q-1)+1}.
+\end{equation}
+In particular only the first $j$ coefficient updates are needed. For fixed $q,j$ the number of arithmetic operations given the intensities and edge lists is $O_{q,j}(N+|\HH|)$.
+\end{proposition}
+\begin{proof}
+The coefficient of degree $i$ on the right uses only coefficients through degree $i-1$ of the series there. At each root the exponential orders its child edges with a factor $1/d!$ for $d$ children. A child edge specifies the labels of its $q$ new vertices, each with its own descendant series. This allows repeated labels at different occurrences. With all occurrences distinct each rooted labelled hypertree is counted with weight exactly the product of its vertex intensities, since the local orders cancel the factorials. There are $qj+1$ root choices.
+
+For an upper bound on remaining terms there are boundedly many abstract ordered shapes at fixed $j$. Generate a child edge at a known parent. Summing one new label freely with weight $\pi$ determines the edge up to bounded choice, so the cost is $O(p^{q-1})$. At the first repeated label choose its earlier occurrence in boundedly many ways. The repeat differs from the parent within that edge, so the two labels determine the edge up to bounded choice. The new occurrences still all have weights, giving $O(p^q)$ instead. This proves \eqref{treenum}. The operation count follows by accumulation over incident edges at each degree.
+\end{proof}
+
+\paragraph{Avoidance probabilities.}
+The same recursion works for simultaneous spatial queries. For $A\subseteq V$ let $Z_j(A)$ count the same weighted trees restricted to vertices of $A$ and $\pi(A)=\sum_{x\in A}\pi_x$. Uniformly in $A$,
+\[
+ \Pr\{\mathcal X(A)=0\}-\mathcal A_{qj}\{\xi:\xi(A)=0\}
+   =(-1)^{(q+1)j+1}e^{-\pi(A)} Z_j(A)+O_*(p^{j(q-1)+1}).
+\]
+Indeed evaluation on avoidance of $A$ is multiplicative for convolution and sends $D_x$ to $-\ind_{\{x\in A\}}$. Apply \eqref{trees}. For each query use \eqref{treegen} with weights $\pi_x\ind_{\{x\in A\}}$, keeping the original sampling intensities. Only this correction coefficient is asserted to have linear arithmetic cost. Computing the lower cumulants is a separate task.
+
+\begin{corollary}[Simultaneous sharpness]\label{allsharp}
+For every fixed $j\ge1$ the following are equivalent under \eqref{weak}:
+\begin{enumerate}
+\item $\|\law(\mathcal X)-\mathcal A_{qj}\|_1\asymp (T/m)^j$.
+\item $|\Pr(I=0)-\mathcal A_{qj}(\varnothing)|\asymp (T/m)^j$.
+\item $e_c\gg p^{-2}$ for some fixed $c>0$ as in Corollary~\ref{lowdegree}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first two conditions are equivalent to $Z_j\asymp p^{j(q-1)}$. Growing from any first edge gives $Z_j\ll_j E_0 p^{(j-1)(q-1)}$. Conversely, keep just the star contributions in the nonnegative recursion \eqref{treegen}. With $d'_x=\sum_{e\ni x}\prod_{y\in e\setminus\{x\}}\pi_y$ and $M>0$,
+\[
+ (qj+1)Z_j+O_j(p^{j(q-1)+1})
+ \ \ge\ \frac1{j!}\sum_x\pi_x (d'_x)^j
+ \ \ge\ \frac{((q+1)E_0)^j}{j! M^{j-1}},
+\]
+by \eqref{treenum} and Jensen's inequality. Apply Corollary~\ref{lowdegree}. If $M=0$ both masses vanish.
+\end{proof}
+
+\paragraph{A connected example with explicit coefficients.}
+Use the transversal construction of Proposition~\ref{necessary} before taking copies, on $q+1$ classes of prime size $n$. Choose $p_0=(3\log n/n)^{1/q}$. Adjoin a disjoint copy of the construction with prime class size $l\asymp1/p_0$ (by Bertrand's postulate), then connect the two parts by one new edge using one vertex of the small part and $q$ vertices in a single class of the large part. No pair is repeated. Each part has connected incidence graph since all cross-class pairs occur. With $N=(q+1)(n+l)$ round $Np_0$ to the nearest integer $m$ and use $p=m/N$. The large part has degree at least $n$, so its isolate mean is $o(1)$ by \eqref{mean}. On the small part $\pi_x\sim p$ uniformly since $(l+1)p^q=o(1)$. Hence $M\asymp1$, and the $l^2$ small edges alone give $E_0\gg l^2p^{q+1}\asymp p^{q-1}$ for both rules.
+Pass to a subsequence on which $lp\to\theta\in(0,\infty)$. Then for every fixed $j\ge1$,
+\[
+       \frac{Z_j}{p^{j(q-1)}}\longrightarrow
+       \frac{(q+1)\theta^{j+1}(qj+1)^{j-2}}{j!}.
+\]
+Indeed trees using a large-part vertex have negligible normalised weight by rooting there and summing first over that vertex. Restrict \eqref{treegen} to the small part and replace $u$ by $u/p^{q-1}$. Since each small-part degree there is $l$ and $\pi_x\sim p$ uniformly, coefficient induction gives the common limiting series $R=\exp(\theta u R^q)$. For $H=\log R$ we have $H=\theta u\exp(qH)$. Lagrange inversion gives $[u^j]\exp H=\theta^j(qj+1)^{j-1}/j!$. Multiply by the limiting root mass $(q+1)\theta$ and divide by $qj+1$ in \eqref{treenum}.

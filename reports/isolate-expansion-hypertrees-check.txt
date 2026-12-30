@@ -1,0 +1,3 @@
+Centred coefficient identities: 6324
+Weighted comparisons with injective tree sums: 60
+Lagrange coefficient identities: 45

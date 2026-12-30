@@ -39,7 +39,7 @@
 {\LARGE\bfseries\color{ink}Beyond the Poisson limit for isolates\\in induced hypergraphs\par}
 
 \begin{abstract}
-Sample vertices independently or at fixed size in a simple $(q+1)$-uniform hypergraph with bounded pair degrees, $q\ge2$ fixed. When $Np^q$ has logarithmic order and the mean number of isolates is bounded, we approximate the labelled isolate law in total variation with error $O((\log N)^C/N)$, where $N$ is the host size. We allow arbitrary vertex degrees. In the factorial cumulant expansion through order $q$, the only missing correction at this precision comes from whole edges weighted by the product of their one-site isolation probabilities. The void probability detects exactly when this term is needed. Under additional diffuseness and degree assumptions we obtain a sparse formula using small groups and a signed pair correction. For regular hosts at fixed size the count error can be smaller by a logarithmic factor than the error of the labelled law. We also treat long lines with unbounded pair degrees, obtaining relative probabilities of prescribed isolate patterns on the square grid.
+Sample vertices independently or at fixed size in a simple $(q+1)$-uniform hypergraph with bounded pair degrees, $q\ge2$ fixed. Suppose $Np^q$ has logarithmic order and the expected number of isolates is bounded, allowing arbitrary vertex degrees. For any fixed $j\ge1$ we approximate the labelled isolate law to $o(m^{-j})$ in total absolute mass, where $m=Np$. Beyond the first $qj$ factorial cumulants the only correction needed consists of $j$-edge hypertrees weighted by one-site probabilities. The void probability detects exactly when the correction is needed. We characterise hosts with the largest truncation error and give a recursion for its coefficient. Under additional hypotheses a sparse first-order approximation uses small groups and a signed pair correction. We also treat triples on long lines with unbounded pair degrees and estimate the relative probabilities of prescribed isolate patterns on the square grid.
 \end{abstract}
 
 \section{Two sources of dependence}
@@ -175,10 +175,38 @@ Thus $\mathcal A_q$ has error $o(1/m)$ for the labelled law if and only if it do
 One has $E_0=O(T/m)$, with this order attained by connected linear hosts for every $q$. The local computations of Section~\ref{compute} suffice for all inputs.
 \end{theorem}
 
-Only the negative contribution of a fully specified edge is needed beyond order $q$. No probabilities on lists longer than $q$ are required. Theorem~\ref{main} gives a much sparser description when its extra hypotheses hold. Sections~\ref{conn} and~\ref{generalproof} prove Theorem~\ref{universal} independently of the line estimates. The argument uses a bound on factorial cumulants after summation over the labels. This permits large individual ratios at sites with similar links, and zero ratios on edges.
+Only the negative contribution of a fully specified edge is needed beyond order $q$. No probabilities on lists longer than $q$ are required. Theorem~\ref{main} gives a much sparser description when its extra hypotheses hold. Sections~\ref{conn}--\ref{treecomputation} prove the general results independently of the line estimates. The argument uses a bound on factorial cumulants after summation over the labels. This permits large individual ratios at sites with similar links, and zero ratios on edges.
+
+\subsection{The correction at every fixed order}
+
+A hypertree is a nonempty family of distinct edges whose bipartite incidence graph on those edges and their union is a tree. A hypertree of $j$ edges has $qj+1$ vertices. We count edge families, allowing other edges on the same vertices. Put
+\[
+ \mathcal A_k=\exp\left(\sum_{i=1}^k C_i^*\right),\qquad
+ \mathcal T_j=\sum_{F}\Big(\prod_{x\in V(F)}\pi_x\Big)D_{V(F)},\qquad
+ Z_j=\sum_F\prod_{x\in V(F)}\pi_x ,
+\]
+where both sums are over $j$-edge hypertrees and $V(F)=\bigcup F$. In particular $\mathcal T_1=\mathcal E$ and $Z_1=E_0$.
+
+\begin{theorem}[Hypertree correction]\label{hierarchy}
+Under \eqref{weak}, for either rule, let $b(t)=t-\lfloor t/q\rfloor$. For every fixed positive integer $k$,
+\begin{equation}\label{allorders}
+ \sum_{\mathbf x\in V^k}|c_k(\mathbf x)|=O_*(p^{b(k-1)}),\qquad
+ \|\law(\mathcal X)-\mathcal A_k\|_1=O_*(p^{b(k)}).
+\end{equation}
+For each fixed $j\ge1$ we have $Z_j=O(p^{j(q-1)})$ and
+\begin{align}
+ \|\law(\mathcal X)-\mathcal A_{qj}-(-1)^j\Pi\mathcal T_j\|_1
+             &=O_*(p^{j(q-1)+1}),\label{trees}\\
+ \Pr(I=0)-\mathcal A_{qj}(\varnothing)
+             &=(-1)^{(q+1)j+1}e^{-M}Z_j+O_*(p^{j(q-1)+1}).\label{treezero}
+\end{align}
+The last two errors are $o(m^{-j})$. The uncorrected approximation $\mathcal A_{qj}$ achieves this precision for the labelled law if and only if it does for the void probability, equivalently if $Z_j=o(m^{-j})$. The constants may depend on the fixed order.
+\end{theorem}
+
+For instance, after retaining four orders for triples, the next correction enters with a plus sign. It uses pairs of triples sharing exactly one vertex, with that vertex weighted once. Section~\ref{treecomputation} gives a local recursion to compute $Z_j$ to the precision in \eqref{treezero}. It also shows that the same low-degree obstruction gives the maximal error for every fixed $j$.
 
 \paragraph{Relation to earlier work.}
-The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. For factorial cumulants and connected expansions see Jansen \cite{Jan}. Compare also the quasi-factorisation criterion of F\'eray \cite[Section 5.2]{Fer}. Here we sum absolute values over placements through logarithmic order, allowing hard exclusions and large common links. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. Sections~\ref{lines}--\ref{directions} replace these assumptions by estimates for line systems. They refine the merge argument of \cite{ED} and the joining-line bounds of \cite{SL}. We use the one-site grid law from \cite{ED} as specified in Section~\ref{grid}.
+The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. For factorial cumulants and connected expansions see Jansen \cite{Jan}. Compare also the quasi-factorisation criterion of F\'eray \cite[Section 5.2]{Fer}. Our use of the partition identity is classical. Here the required estimates sum absolute values over placements through logarithmic order, allowing both zero joint probabilities and large common links. The alternating sum for the exclusion factors also occurs in the chromatic polynomial of a hypergraph \cite{Tr}. We identify the surviving terms at a specified scale in the isolate law. For rooted tree series on complete hypergraphs see \cite{BCS}. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. Sections~\ref{lines}--\ref{directions} replace these assumptions by estimates for line systems. They refine the merge argument of \cite{ED} and the joining-line bounds of \cite{SL}. We use the one-site grid law from \cite{ED} as specified in Section~\ref{grid}.
 
 
 \section{Small lists and the change of sample size}\label{compute}
@@ -752,18 +780,20 @@ Finally $D'(t)=e^t(t-1)/(1+t)^3$. The minimum on $[0,c_*]$ occurs at $1$, and th
 \input{concentration}
 
 \paragraph{Reproducibility and status.}
-The accompanying scripts check factorial cumulants, the connected exploration identity, finite coefficients, transfers to fixed size, merge probabilities and cleared-line products using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
+The accompanying scripts check hypertree coefficients, factorial cumulants, the connected exploration identity, finite coefficients, transfers to fixed size, merge probabilities and cleared-line products using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
 
 
 \small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}
+\bibitem{BCS} A. Bedini, S. Caracciolo and A. Sportiello, Hyperforests on the complete hypergraph by Grassmann integral representation, \href{https://arxiv.org/abs/0802.1506}{arXiv:0802.1506}.
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
 \bibitem{BB} F. Bencs and P. Buys, Optimal zero-free regions for the independence polynomial of bounded degree hypergraphs, \href{https://arxiv.org/abs/2306.00122}{arXiv:2306.00122}.
 \bibitem{CP} V. \v{C}ekanavi\v{c}ius and S. Y. Novak, Compound Poisson approximation, \emph{Probability Surveys} \textbf{19} (2022). \href{https://doi.org/10.1214/22-PS8}{doi:10.1214/22-PS8}.
 \bibitem{Fer} V. F\'eray, Weighted dependency graphs, \href{https://arxiv.org/abs/1605.03836}{arXiv:1605.03836}.
 \bibitem{Jan} S. Jansen, Cluster expansions for Gibbs point processes, \href{https://arxiv.org/abs/1807.10725}{arXiv:1807.10725}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{Tr} M. Trinks, A note on a broken-cycle theorem for hypergraphs, \href{https://arxiv.org/abs/1209.5069}{arXiv:1209.5069}.
 \bibitem{LP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/linear-paths/linear-paths.pdf}{When can independent lifetimes predict isolation in a linear hypergraph?} Project draft.
 \bibitem{SL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Project draft.
 \bibitem{ED} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?} Project draft, Sections 1--3 and 7.
