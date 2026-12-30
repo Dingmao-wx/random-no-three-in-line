@@ -1,0 +1,486 @@
+\section{Long lines and polynomially many isolates}\label{lines}
+
+There is a second class of hosts where the calculation in
+Section~\ref{general} applies. Let every pair of vertices lie on
+exactly one line. Take all triples on each line as edges. Lines of
+size two are allowed, so one may start with any family meeting
+pairwise in at most one point. Write $a_{xy}=|xy|-2$ for the pair
+degree on the joining line, with $a_{xx}=0$. Use the following
+hypotheses for fixed $C,\eta>0$:
+\begin{equation}\label{pencils}
+ m^{-C}\le p=m/N\le m^{-\eta},\qquad
+ \max_{x,y}p a_{xy}=O(1),\qquad
+ \max_x p^2\sum_y a_{xy}=O(\log m).
+\end{equation}
+Here and throughout this section $m$ is an integer tending to infinity.
+At rate $r=pu$, the exact isolation probability is
+\[
+ \pi_x(u)=r\prod_{\ell\ni x}(1-r)^{|\ell|-2}
+                      (1+(|\ell|-2)r).
+\]
+Indeed each line through the sampled point may contain at most one
+further occupant. Write $\pi_x=\pi_x(1)$, $h=\sum_x\pi_x$,
+$\Pr(X=x)=\pi_x/h$, and set
+\[
+ l_x(u)=\log\pi_x(u),\qquad b=-\E l'_X(1),\qquad
+ s^2=\Var l'_X(1).
+\]
+These definitions replace the degree proxies of Section 1.
+Assume for some fixed $0<\tau<1/4$ that
+\begin{equation}\label{diffuse}
+ m^\tau\le h\le m^{1/2-\tau},\qquad
+ \max_x\pi_x\le (h/N)m^{o(1)}.
+\end{equation}
+
+\begin{theorem}[Reconstruction on line systems]\label{lineres}
+Under \eqref{pencils} and \eqref{diffuse}, if $b\asymp\log m$
+and $s\asymp1$, then
+\[
+ \delta\sim\Delta\sim\frac{\phi(1)hs^2}{2m},\qquad
+ \delta^{=}\sim\frac{bsh}{2\pi m},\qquad
+ \TV(P,Q)\sim\TV(P^I,Q^I)\sim\frac{\phi(1)b^2h}{m}.
+\]
+\end{theorem}
+
+Thus forcing the simulator to return the input count costs a
+logarithmic factor. The hypothesis on $s$ concerns the variation
+of a logarithmic derivative. Replacing the product by an exponential
+of the degree can change this variation by order one.
+
+\begin{corollary}[Square grid]\label{gridlines}
+Take all collinear triples in $\{1,\ldots,n\}^2$ and let
+$c=m/n\to c_0$ with
+\[
+        \pi/\sqrt{12}<c_0<\pi/\sqrt6 .
+\]
+Then Theorem~\ref{lineres} applies. With $A=6/\pi^2$, $L=\log n$
+and $W>1$ solving $W=\log(LW)$, we have
+\begin{align*}
+ h&\sim K(c)n^{1-Ac^2}/(LW),\qquad b\sim 2Ac^2 L,\\
+ s^2&\longrightarrow 4+
+     \Var\left(\left.c_0\partial_c\log H_c(Y)\right|_{c=c_0}\right).
+\end{align*}
+Here $H_c$ is the side weight of \cite[Sections 1--2]{Grid},
+$K(c)=4\int_0^1 H_c(y)\dd y/(Ac)$, and $Y$ has density
+proportional to $H_{c_0}$ on $(0,1)$. In particular $m=n$ is covered.
+\end{corollary}
+
+We prove the comparison of signed measures first. We need more
+precision than ordinary Poisson approximation gives even though
+no two-site term appears in the final formula. Signed expansions
+for integer laws \cite{BKN}, second-order factorial cumulant
+models for point processes \cite{MK} and real-variable inversion
+of Poisson averages \cite{VZ} provide context. Here the exponential
+is a signed measure on labelled patterns. We estimate its error
+under line constraints and invert a finite binomial average.
+
+\subsection{Stability under conditioning on pencils}
+
+All bounds until the inversion are uniform for $|u-1|\le 10/\log m$.
+Write $P(u)$ for the pattern law and $\Pi(u)$ for independent
+Poisson counts of means $\pi_x(u)$. Derivatives of $l_x$ of every
+fixed positive order are $O(\log m)$ by the product formula.
+Indeed the linear terms on a line cancel and the remaining bound
+is $O(p^2 a(a+1))$ for $a=|\ell|-2$. Thus $\pi_x(u)\asymp\pi_x$.
+In this subsection abbreviate $\pi_x(u)$ to $\rho_x$ and put
+$w_x=\rho_x/r$. Factors bounded by $m^{o(1)}$ may include any
+fixed power of $\log m$.
+
+A pencil test at $x$ requires at most one occupied site on each of
+a chosen subset of the lines through $x$, omitting $x$ itself.
+The following estimates will also be used when some sites have
+already been removed. For distinct $x,y$ put
+\[
+ J(x,y)=p^3\sum_{z\notin xy}a_{xz}a_{yz}.
+\]
+Uniformly $J=o(1)$, and $p^2\sum_{z\in\ell}a_{yz}=o(1)$ for
+$y\notin\ell$. To see this, call a line long if $pa>m^{-\eta/8}$.
+At each center there are $O(m^{\eta/4}\log m)$ long lines by
+\eqref{pencils}. In $J$ the terms with either line short cost
+$O(m^{-\eta/8}\log m)$ by the row bound. Each long pair meets
+at most once off $xy$ and costs $O(p)$. For the second assertion
+use $p|\ell|=O(1)$ and at most one intersection per long line.
+Both bounds save a fixed power. Also
+\begin{equation}\label{rowsum}
+ \sup_x\sum_y\{pa_{xy}+J(x,y)\}=O((\log m)^2/p),
+ \qquad J(x,x)=0,
+\end{equation}
+by summing the row bound twice.
+
+Here is the conditional sample used below.
+Mask a bounded set $C_0$ of centers, so their isolation indicators
+are never reported. Remove a set $D_0$ containing $C_0$, covered by
+a polylogarithmic number of singletons and lines, with at most a
+bounded number of the covering lines through any point outside
+$C_0$. On the remaining sites take independent bits of rate $r$
+conditioned on arbitrary pencil tests at the centers, on those
+sites alone. For evaluating the labels add back a deterministic
+list of occupied sites from $D_0$ of polylogarithmic size.
+One can use different such lists for different labels, provided
+their union still has polylogarithmic size. Additional polylogarithmically
+many labels may be suppressed.
+
+\begin{lemma}\label{restricted}
+The law of the reported pattern differs from $P(u)$ in total
+absolute mass by at most $h m^{-1+o(1)}$.
+\end{lemma}
+\begin{proof}
+We give the comparison of avoidance probabilities explicitly.
+To test a further site $y\notin C_0$, first ignore the deterministic
+occupants and omit all joining lines to the old centers from its
+pencil. Use a separate copy of each background bit for this new
+test, then identify copies one site $z$ at a time. With both
+copies set to zero, condition on all remaining constraints being
+satisfied. Let $U,V$ indicate that switching on the old or new
+copy respectively would cause failure. Identification increases
+the joint probability, relative to the mass with zeros imposed
+externally, by $r(1-r)\E(UV)$. The previous factor was at least
+$(1-r)^2$. Old and new forbidden neighbor lists at $z$ are disjoint
+because joining lines were omitted. By association of independent
+bits against a decreasing event, a specified pair of distinct
+neighbors is occupied with conditional probability at most $r^2$.
+Thus the product of the increases in ratio is bounded by
+$\exp(O(\sum_{x\in C_0}J(x,y)))$. This proof also works if old
+constraints overlap each other.
+
+Deleting $D_0$ from the new test and omitting joining lines costs
+at most a further factor $\exp(O(R_y))$, where
+\[
+ R_y=\sum_{x\in C_0}pa_{xy}+p^2\sum_{z\in D_0}a_{yz}.
+\]
+Indeed a removed site eliminates at most $a_{yz}$ forbidden pairs
+and a whole joining line at most $a_{xy}(a_{xy}+1)/2$.
+Add their avoidance conditions back one by one, each succeeding
+with probability at least $1-r^2$ by association.
+Uniformly $R_y=O(1)$ by the covering condition and the transverse
+estimate. For ordinary $y\notin D_0$, requiring its occupancy
+costs at most $r$ even after the new test, by the same association.
+Consequently its marginal is at most
+$\rho_y\exp(O(R_y+\sum_x J(x,y)))$. For a prescribed occupant
+the bound is $O(w_y)$. The total positive excess over the original
+marginals is at most $hm^{-1+o(1)}$ by \eqref{rowsum},
+$|D_0|\le m^{o(1)}/p$ and \eqref{diffuse}.
+
+Couple the tested bits to the original sample by sequential uniform
+thresholds as in Section 2. They are a subset of the original bits.
+For an original isolate $y$ outside $D_0$, the conditional chance
+of losing its bit is at most $O(\sum_{x\in C_0}pa_{xy})$.
+In fact the threshold deficit divided by $r$ is bounded by the
+number of accepted earlier forbidden neighbors plus $r$ times
+the number of later ones, by conditioning first on the tests off
+$y$. Given original isolation at $y$, earlier accepted bits are
+bounded by original ones, each with conditional mean at most $r$.
+For the deterministic union $F$, additional loss is bounded by
+$r\sum_{z\in F}a_{yz}$ plus the indicator that $y$ lies on a line
+through two members of $F$. The latter lines cover $m^{o(1)}/p$
+sites. Including removed and masked sites, the sum of loss
+probabilities is $hm^{-1+o(1)}$. Mismatches equal twice the losses
+plus the signed change in marginals, proving the lemma.
+\end{proof}
+
+\subsection{A signed approximation retaining repeated pair corrections}
+
+Use convolution of measures on multisets, with unit $\mathbf 1$
+at the empty pattern. Write $D_y$ for unit mass at one point $y$
+minus $\mathbf 1$, and $P_x^!$ for the law given isolation at $x$
+with that label erased. Set
+\[
+ b_{xy}=P_x^!(y\text{ reported})-\rho_y,\qquad
+ A_2(u)=\tfrac12\sum_{x,y}\rho_x b_{xy}D_x*D_y .
+\]
+This includes $b_{xx}=-\rho_x$. We show that
+\begin{align}
+ \sum_y|b_{xy}|&\le hm^{-1+o(1)},\label{firstpalm}\\
+ P_x^!-P(u)&=\sum_y b_{xy}D_y*P(u)+O_1(h^2m^{-2+o(1)}).
+ \label{palmexp}
+\end{align}
+Here $O_1$ bounds total absolute mass. The first bound follows
+from the mismatch proof of Lemma~\ref{restricted}, by taking
+$C_0=D_0=\{x\}$, testing all its lines and putting $x$ back.
+
+For the second bound we describe a telescoping in which each individual
+label change can be conditioned on without biasing the other labels
+by more than $hm^{-1+o(1)}$. First mask $x$ in the original law.
+This contributes $-\rho_x D_x*P_x^!$, where $P_x^!$ may be
+replaced by $P(u)$ by the lemma. Next remove the bit at $x$,
+impose the tests on its lines successively and finally put $x$
+back. The first and last bit changes compare two deterministic lists
+differing by $x$ on a background off $x$, the first with weight
+$r$ and reversed sign.
+
+At a line test the other lines are independent of the current one
+off $x$. The change is the failure probability times the difference
+of the conditional laws on success and failure. In both terms
+condition on the entire list on this line and compare with an
+empty list, adding its members one at a time on the same outside
+background. Failure probabilities sum to $O(\log m)$ by
+\eqref{pencils}. Lists longer than $\log^2 m$ can be discarded
+at superpolynomially small cost, also in sums of marginals:
+the unconditional mean is bounded, success has probability bounded
+below, and the failure term carries its own probability. There
+are only polynomially many sites and lines. Thus the sum of the
+absolute weights of all deterministic insertion comparisons is
+$m^{o(1)}$.
+
+For each insertion of a site $v$, change the reported indicators
+one by one in a fixed order. Each nonzero change at $y$ contributes
+its signed probability times $D_y$ convolved with the conditional
+law of the other labels, using the old or new list according to
+the order. To specify the event of change, split it as follows.
+\begin{itemize}
+\item For $y=v$ require isolation after insertion, unless masked.
+\item Otherwise require isolation before insertion and specify the
+unique other occupant $z$ on $yv$ before insertion. These alternatives
+are disjoint because $y$ was isolated.
+\end{itemize}
+For a fixed insertion the sum of these probabilities is at most
+$hm^{-1+o(1)}$. Indeed the inserted or previously prescribed
+labels each cost $O(w_y)$ by the marginal estimate in the lemma.
+For an ordinary $y$, a prescribed partner costs $O(\rho_y)$ on
+the union of lines from $v$ to the list, of size $m^{o(1)}/p$.
+A random partner costs $O(r\rho_y)$ per candidate: drop $yv$
+from the new test at bounded cost and require two occupied bits
+against the remaining decreasing conditions. Sum over $a_{yv}$
+candidates and use \eqref{pencils} and \eqref{diffuse}.
+
+For every possible change of positive probability, the conditional
+law of the other labels is exactly of the type in
+Lemma~\ref{restricted}. To check this, the old center is $x$,
+with at most one line removed for the current list. Make $y$
+a second masked center. Fix the required occupants, including
+$z$ when specified. Each old test with one fixed occupant in
+its tested part forces all other free bits there vacant.
+The isolation test at $y$ similarly clears the lines to occupied
+partners in the list used for that test, and imposes capacity
+one on its remaining lines. Two forced partners in a tested
+part would give probability zero. All new removed lines go through
+$x$ or $y$, so at most two distinct such lines contain any
+noncenter. The remaining random bits have just the two families
+of tests. For labels evaluated before and after insertion the
+deterministic lists can differ by $v$, as allowed in the lemma.
+This description uses the old tests only on their original
+random sites, even when adding back $x$.
+
+Replacing each conditional law by $P(u)$ now costs in sum
+$h^2m^{-2+o(1)}$. The signed coefficients add to the changes in
+the marginal probabilities, since each change toggles one label.
+This proves \eqref{palmexp}.
+
+\begin{proposition}\label{pairprop}
+Under \eqref{pencils} and \eqref{diffuse}, with $\exp_*$ denoting
+the absolutely convergent convolution exponential,
+\[
+ \|A_2(u)\|_1\le h^2m^{-1+o(1)},\qquad
+ P(u)=B(u)+O_1(h^3m^{-2+o(1)}),\qquad
+ B(u)=\Pi(u)*\exp_*(A_2(u)).
+\]
+\end{proposition}
+\begin{proof}
+The norm estimate follows from \eqref{firstpalm}. Thin each
+reported point independently with probability of retention $t$,
+then add independent Poisson counts of intensities $(1-t)\rho_y$.
+Call this operator $M_t$ and let $F_t=M_tP(u)$. Differentiating
+the thinning factors and the Poisson series gives
+\[
+ F'_t=\sum_x\rho_xD_x*M_t(P_x^!-P(u))
+     =2t A_2(u)*F_t+O_1(h^3m^{-2+o(1)}).
+\]
+Indeed $M_t(D_y*P(u))=t D_y*F_t$. Multiply by
+$\exp_*(-t^2 A_2(u))$ and integrate from zero to one.
+Both exponential factors have bounded norm since $h^2/m$
+saves a power. This retains all repeated products of the pair
+term. Stopping after the first product would allow an error of
+order $h^4 m^{-2+o(1)}$.
+\end{proof}
+
+\subsection{Inverting the binomial average}
+
+We claim for some $\epsilon>0$ that
+\begin{equation}\label{inversejet}
+ m(P-Q)=\tfrac12(1-p)\Pi''(1)+O_1(h m^{-\epsilon}).
+\end{equation}
+All derivatives here are in $u$. We first justify the smoothness
+estimates entering the inversion.
+
+For every fixed number of distinct sites their joint probability
+of isolation is bounded by a constant times the product of their
+$\rho_x$. Prescribe them present, omit joining lines from their
+tests and merge the remaining pencils in order as in
+Lemma~\ref{restricted}. The cost per omitted line is bounded.
+For $|j-m|\le 3m/\log m$ this bound up to constants also applies
+on a uniform $j$-set. Use the decreasing-event comparison in
+Section 2 at rate $p(1-4/\log m)$, below the remaining target
+by more than a constant times $m/\log m$ in expected size. Thus every fixed moment of the count is $O_i(h^i)$.
+The deletion tree there, which uses only bounded edge size after
+the moment estimate, gives
+\[
+ \|\nabla^i Q_j\|_1\le h^i m^{-i+o(1)}
+ \qquad (|j-m|\le m/\log m).
+\]
+In using the pool of Section 2 one may take $d=\lfloor m/\log m\rfloor$.
+
+For the Bernoulli joint probability the same product bound times
+$m^{o(1)}$ holds after any fixed number $i$ of derivatives, on
+$|u-1|\le 4/\log m$. After prescribing the sites, the remaining
+event is avoidance of sets of size at most two, or impossible.
+For its probability the derivative times $u^i$ is the expected
+sum over ordered distinct occupied $i$-tuples of the alternating
+deletion differences of the indicator, by differentiating independent
+thinning at retention one. Restrict the tuple to a random pool
+formed by marking occupants independently at rate $1/\log m$,
+multiplying by $(\log m)^i$. Only $O_i(1)$ tuples can contribute
+by the deletion tree, branching on any surviving forbidden set
+and allowing only pool deletions. If any contribute, deletion
+of at most $i$ pool members suffices. Deleting each pool member
+independently with probability $1/2$ then succeeds with probability
+at least $2^{-i}$. Averaged over the pool this is avoidance at
+rate $r(1-1/(2\log m))$, covered by the product estimate after
+restoring the prescribed factors. This also bounds derivatives
+falling on those factors.
+
+It follows that $\|A_2^{(i)}(u)\|_1\le h^2 m^{o(1)}$. For any
+fixed $\zeta>0$ and each fixed $i$, this improves to
+\[
+ \|A_2^{(i)}(u)\|_1\le h^2m^{-1+i\zeta+o(1)}
+ \qquad (|u-1|\le 2/\log m).
+\]
+Indeed interpolate the Taylor polynomial of order $d-1$ at $d$
+successive nodes of spacing $m^{-\zeta}$ starting at $u$,
+with $d>i+1/\zeta$. The values have the bound of
+Proposition~\ref{pairprop} and the remainder is
+$h^2m^{-d\zeta+o(1)}$. Take $\zeta<\tau/2$.
+The Poisson derivatives of order $i$ have norm
+$O_i(h^{i/2}(\log m)^i)$. The first log derivative is a centered
+Poisson sum with every fixed absolute moment of order $j$ bounded
+by $O_j(h^{j/2}\log^j m)$, by expanding even moments, and log
+derivatives of orders $k\ge2$ have fixed moment norms
+$O_k(h\log^k m)$ with constants also depending on the moment.
+The product rule for the exponential therefore gives
+\begin{equation}\label{proxyjet}
+ \|B^{(i)}(u)\|_1\le h^{i/2}m^{o(1)},\qquad
+ \|B''(1)-\Pi''(1)\|_1\le h^{3}m^{-1+o(1)}.
+\end{equation}
+
+Choose $k=\lfloor\sqrt m\rfloor$. On polynomials of degree less
+than a fixed $d\ge4$ define
+\[
+ (Uf)(t)=\E f(K-m),\qquad K\sim{\rm Bin}(N,(m+t)/N).
+\]
+In the basis $(t/k)^i$ this operator is triangular, with diagonal
+$(N)_i/N^i\to1$ (falling factorials). All entries are bounded:
+at $t=0,k,\ldots,(d-1)k$ the scaled moments are bounded, by
+expanding centered moments and then interpolating. Thus $U^{-1}$
+has bounded norm at this same scale, also for measure coefficients.
+It fixes affine functions and satisfies
+\[
+ (U^{-1}t^2)(0)=-m(1-p)/(1-1/N),\qquad
+ |(U^{-1}t^i)(0)|=O_i(m^{i/2}).
+\]
+The quadratic identity follows by adding the binomial variance to
+$t^2$.
+
+Use $f(t)=\sum_{i<d}\binom ti\nabla^i Q_m$ and let $g(t)$ be
+the Taylor polynomial of $B(1+t/m)$ through degree $d-1$.
+At the indicated nodes,
+\[
+ (Uf)(t)=P(1+t/m)+O_1((h/\sqrt m)^d m^{o(1)})
+        =g(t)+O_1\big((h/\sqrt m)^d m^{o(1)}
+                        +h^3 m^{-2+o(1)}\big).
+\]
+Indeed on $|K-m|\le\sqrt m\log m$ use repeated summation of
+the $d$th differences as in Section 2. Outside, binomial tails
+absorb the polynomial bounds. For $g$ use \eqref{proxyjet}.
+Interpolation and inversion give the same error at zero for
+$f-U^{-1}g$. Choose $d\tau>3$. Since $f(0)=Q$ and
+$g(0)=B(1)$, applying $m(I-U^{-1})$ to $g$ at zero gives
+$m(P-Q)$ with error $O_1(hm^{-\epsilon})$.
+Indeed $h^3/m\le h m^{-2\tau}$. Terms of degree at least three
+cost $O_1(m(h/m)^{3/2}m^{o(1)})$ by \eqref{proxyjet}.
+The quadratic term gives \eqref{inversejet} by the same estimate,
+absorbing the factor $1/(1-1/N)$ into the error.
+
+\subsection{Passing to the decision problem}
+
+\begin{proof}[Proof of Theorem~\ref{lineres}]
+Set $Y=-l'_X(1)/b-1$, $v=s^2/b^2$, $d_2=\E l''_X(1)$ and
+$\beta=h-(v+d_2/b^2)/2$. With $z_0$ as before, take $e=0$ in
+Section~\ref{scoresection}. Given $k$ points of $\Pi(1)$ with
+independent locations $X_i$, differentiation gives
+\[
+ \frac{\Pi''(1)}{2b^2\Pi(1)}
+   =a_k+X_k^{\rm mark}
+      +\frac1{2b^2}\sum_{i=1}^k(l''_{X_i}(1)-d_2),\quad
+ X_k^{\rm mark}=(k-h)T_k+(T_k^2-kv)/2 .
+\]
+The last sum with its prefactor has mean absolute value
+$O(\sqrt h/\log m)=o(h/b^2)$, saving a power relative to $h$.
+Here $T_k$ uses the marks at these locations.
+
+For precision, put $A=a_I+X_I^{\rm mark}$. Its fixed moment
+norms under $\Pi(1)$ are $O_j(h)$ by centered Poisson and bounded
+mark moments. By \eqref{inversejet}, $m(P-Q)/b^2$ differs from
+$A\Pi(1)$ by $O_1(hm^{-\epsilon})$, decreasing $\epsilon$ if needed.
+Also $\|R-\Pi(1)\|_1\le h^2m^{-1+o(1)}$ by
+Proposition~\ref{pairprop} and \eqref{inversejet}.
+In the clipping argument of Section~\ref{scoresection} use cutoff
+$h m^{\tau/2}$ for $A$ and $a_I$. The cost of changing the measure
+times the cutoff is $O(hm^{-3\tau/2+o(1)})$, the tails under
+$\Pi(1)$ cost arbitrarily small powers by high moments, and the
+denominator in \eqref{binarykeep} costs at most
+$O(hm^{\tau/2} b^2 h/m)$ after scaling. Hence \eqref{reduction}
+holds with additive error $O(hm^{-\epsilon})$ uniformly in the shift.
+
+Now $w^2=hv\to\infty$, $v=o(1)$ and $|Y|=O(1)$.
+Section~\ref{general} gives the first two equivalents, since
+$\E|T|\sim\sqrt{2/\pi}\,w$ by the bounded triangular array
+central limit theorem and uniform integrability. For the full
+and count distances, $A/h$ and $a_I/h$ under $\Pi(1)$ both
+converge in law and first absolute moment to $(Z^2-1)/2$ for
+standard normal $Z$. Indeed $X_I^{\rm mark}/h$ tends to zero
+in mean absolute value, by Cauchy--Schwarz and $v=o(1)$.
+Use $\E|Z^2-1|=4\phi(1)$ in the signed comparison and its
+projection onto counts.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{gridlines}]
+A primitive direction of maximum coordinate magnitude $j$ has
+$O(n/j)$ other points on its line, and there are $O(j)$ such
+directions. This gives \eqref{pencils}. The spatial expansion
+of \cite[Theorem 1.5]{Grid} gives the stated $h$. The uniform
+one-site bound of its Section 3 gives
+$\pi_x\le Cp n^{-Ac^2}$, hence \eqref{diffuse} by the strict
+inequalities on $c_0$.
+
+We spell out how the derivative argument of \cite[Section 5]{Grid}
+extends away from the critical window. At a site $x$ put
+$g_x=\partial_c(\log\pi_x+Ac^2L)$, differentiating the continuous
+Bernoulli parameter $p=c/n$. In the side coordinates $(t,y)$
+of that paper (depth scaled by $LW/n$, position along the side
+scaled by $1/n$), the single-site expansion on interior compact sets
+gives
+\[
+ g_x=1/c+\partial_c\log H_c(y)-2Ac t+o(1).
+\]
+Indeed in the same-ray and opposite-ray counts only the coefficient
+$-c^2$ is differentiated. In the ray remainder with
+$g(z)=\log(1+z)-z+z^2/2$, the replacement of $g(cz)$ by
+$z g'(cz)$ preserves the cubic bound and bounded first derivative,
+so the same truncation error holds. The $1/W$ term vanishes
+on compact sets. All estimates hold on compact positive intervals
+of $c$. For moment convergence let $B_x$ be the sum over directions
+of the products of the two opposite ray lengths in lattice steps
+(number of other sites on each ray). The global estimates there
+give $|g_x|\le C(1+B_x/n^2)$ and normalized cell density at most
+$C\exp(-c^2 B_x/n^2)$. Above $B_x/n^2=C_1\log L$ the exponential
+absorbs the total area $O(LW)$ for large $C_1$. Below that cutoff
+the discarded cells of Section 3 have mass polynomially small
+in $L$, and on the retained cells $|g_x|\le C(1+t)$ with an
+exponential density bound in $t$. This proves convergence through
+second moments under $\pi_x/h$ by the spatial expansion.
+
+The limiting depth is exponential of rate $Ac_0^2$, independent
+of $Y$. Since $l'_x(1)=-2Ac^2L+c g_x$, the depth contributes
+exactly $4$ to the variance, proving the formulas. This argument
+uses the exact Bernoulli product throughout. It makes no assertion
+at either endpoint of the interval.
+\end{proof}

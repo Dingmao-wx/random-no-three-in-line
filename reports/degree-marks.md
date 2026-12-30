@@ -6,7 +6,22 @@
 
 Compare two ways of sampling a deterministic simple hypergraph. Each vertex is retained independently with probability $m/N$, or exactly $m$ vertices are chosen uniformly. A simulator sees the number of isolated sampled vertices and tries to produce their labelled set. The sampling rule is hidden. A different question asks how much the locations improve the success probability of the equal-prior test. Equations (1.2) and (1.3) give both costs in the same units.
 
-Check the assumptions before using the result. The edge size is a fixed $q+1\ge3$ and the maximum number of edges through a pair must be bounded independently of $N$. The scale is $Np^q\asymp\log N$. The reference mean $h=\sum_x p\exp(-d_x p^q)$ grows to infinity with $h\le m^\alpha$ for a fixed $\alpha<1/(4(q-1))$, and the weighted slope $b$ in (1.1) has order $\log m$ and is positive. These are sufficient conditions. The square grid with all collinear triples has unbounded pair degrees. See [the grid paper, Section 6.5](../manuscripts/edge-law/edge-count.pdf#page=23) for that model.
+For Sections 1–6 check the assumptions before using the degree calculator. The edge size is a fixed $q+1\ge3$ and the maximum number of edges through a pair must be bounded independently of $N$. The scale is $Np^q\asymp\log N$. The reference mean $h=\sum_x p\exp(-d_x p^q)$ grows to infinity with $h\le m^\alpha$ for a fixed $\alpha<1/(4(q-1))$, and the weighted slope $b$ in (1.1) has order $\log m$ and is positive. These are sufficient conditions. The square grid with all collinear triples has unbounded pair degrees. Use the separate result below for that model.
+
+### Long lines
+
+[Section 7](../manuscripts/degree-marks/marks.pdf#page=11) and its [source](../manuscripts/degree-marks/lines.tex) treat all triples on a family of lines intersecting pairwise in at most one point. Check (7.1), (7.2), a mean negative log slope of order $\log m$ and a weighted standard deviation $s$ of this slope bounded above and away from zero. Compute both from the actual line product. The degree histogram need not suffice.
+
+For a square grid with $m/n$ tending to a point strictly between $\pi/\sqrt{12}$ and $\pi/\sqrt{6}$, this gives the leading reconstruction cost $\phi(1)hs^2/(2m)$ and the same gain in equal-prior testing. Preserving the count instead costs $bsh/(2\pi m)$ to leading order. Here $h$ is the independent model's exact expected number of isolates. The critical window is treated separately in the [grid paper](../manuscripts/edge-law/edge-count.pdf). The two endpoints are excluded. This concerns random sampling, with no extremal bound on sets avoiding every collinear triple.
+
+For review, check the following steps in order.
+
+1. In Lemma 7.3 the two neighbor lists are disjoint after the joining lines are dropped. In (7.5) conditioning on a change must leave at most two pencil centers, even for a label previously forced present.
+2. Proposition 7.4 exponentiates the entire signed pair term, including its diagonal. Discarding repeated products too early would leave an error of order $h^4/m^2$ up to subpower factors. The claimed bound is $h^3/m^2$ up to these factors.
+3. In (7.6) the inverse binomial average is bounded at scale $\sqrt m$ in fixed dimension. The required degree depends on the fixed gap $\tau$ from the exponent $1/2$. Clipping in Section 7.4 uses a different threshold from Section 3.
+4. The corollary uses the spatial theorem and single-site estimates of the linked grid manuscript. That dependency and the probability estimates need independent review.
+
+Run [check_lines.py](../manuscripts/degree-marks/check_lines.py) with Python 3.10 or later. It checks inversion pattern by pattern with rational arithmetic, the first two derivatives of the exact one-site formula and a product-test version of the thinning identities. [Output](degree-marks-lines-check.txt). These finite tests do not check asymptotic errors.
 
 ### Computing the leading terms
 

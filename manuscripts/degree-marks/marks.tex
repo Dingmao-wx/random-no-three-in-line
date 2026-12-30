@@ -52,7 +52,11 @@ $[-1,C]$ for some finite $C$. All occur on connected linear triple
 systems. Two systems can have the same limiting variance and different
 leading reconstruction costs. For diverging variance the gain from
 locations in an equal-prior test is asymptotic to the unrestricted
-reconstruction cost.
+reconstruction cost. For all triples on lines meeting pairwise in
+at most one point, a separate comparison covers polynomial means
+up to any fixed exponent below one half under diffuseness and
+moment assumptions. This includes sampling $n$ points of the
+$n$ by $n$ grid.
 \end{abstract}
 
 \section{An experiment on a deterministic host}
@@ -80,7 +84,7 @@ The following quantities require only the degrees. Write
  t_x=d_xp^q,\quad \pi_x=p e^{-t_x},\quad h=\sum_x\pi_x,\quad
  \Pr(X=x)=\pi_x/h,\qquad b=\E(qt_X-1).
 \]
-Throughout, $N\to\infty$ and we assume
+In Sections 1--6, $N\to\infty$ and we assume
 \begin{equation}\label{ass}
  Np^q\asymp\log N,\qquad h\to\infty,\quad h\le m^\alpha,
  \qquad b\asymp\log m
@@ -181,9 +185,9 @@ Poisson law. Our target is the difference between rules, with
 a diverging mean and errors small enough for comparison at every
 prior. Section 6.5 of the grid draft \cite{Grid} has a Gaussian
 periodic sum. The full square grid has unbounded pair degrees and
-is outside the host theorem here. The new calculation keeps the
+is treated separately in Section~\ref{lines}. The degree calculation keeps the
 finite law of $T$ even for a vanishing variance or rare large jumps.
-The proof below is self-contained apart from standard results.
+Only the grid application needs the spatial estimates of \cite{Grid}.
 
 
 \section{A signed approximation under both sampling rules}
@@ -798,10 +802,12 @@ and elementary function evaluations by repeated squaring. The
 bound concerns series truncation only, excluding floating point
 roundoff and the asymptotic remainder of Theorem~\ref{cost}.
 
+\input{lines}
+
 \paragraph{Scope and data.}
 The construction proves existence by independent edge selection.
-The accompanying script checks finite identities and enumerates
-two small hosts. These computations are independent of the limit
+The accompanying scripts check finite identities on small hosts,
+including exact binomial inversion on grids. These computations are independent of the limit
 proofs. No external data are needed.
 
 \paragraph{Use of AI tools.}
@@ -822,6 +828,13 @@ Project manuscript, Sections 1--4.
 \bibitem{EX} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/805e337a3018c1abe37ddaba08d44d52f277f00e/manuscripts/isolate-expansion/expansion.pdf}{Beyond the Poisson limit for isolates in induced hypergraphs}.
 Project manuscript, Sections 1--6.
 \bibitem{Grid} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a797a809f275c6b39eedff6ac4b1810ae6989d03/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?}
-Project manuscript, Sections 5--6.
+Project manuscript, Sections 1--6.
+\bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali,
+\href{https://doi.org/10.1007/s00440-013-0498-8}{Mod-discrete expansions},
+\emph{Probab. Theory Relat. Fields} \textbf{158} (2014), 859--893.
+\bibitem{MK} M. Kerscher,
+\href{https://arxiv.org/abs/astro-ph/0102153}{Constructing, characterizing, and simulating Gaussian and higher-order point distributions}.
+\bibitem{VZ} V. Zacharovas,
+\href{https://arxiv.org/abs/2511.14324}{An elementary approach to depoissonization}.
 \end{thebibliography}
 \end{document}

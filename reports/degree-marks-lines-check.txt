@@ -1,0 +1,4 @@
+3x3, m=3, 512 samples, 230 patterns: OK
+3x4, m=4, 4096 samples, 885 patterns: OK
+4x4, m=4, 65536 samples, 4812 patterns: OK
+Exact label inversion, site jets, Palm derivative and pair coefficient verified.
