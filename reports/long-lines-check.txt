@@ -1,0 +1,4 @@
+3x3  901 slice counts and clearing prices, 36 pair factors, 64 patterns with shortened lines
+4x4  9280 slice counts and clearing prices, 120 pair factors, 476 patterns with shortened lines
+merge  12285 flag laws and rates, including simultaneous triple hits
+score  75 logarithmic derivatives by direct binomial differentiation

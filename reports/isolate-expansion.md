@@ -1,6 +1,6 @@
 # Beyond the Poisson limit for isolates in induced hypergraphs
 
-[Ten-page draft](../manuscripts/isolate-expansion/expansion.pdf) · [Source](../manuscripts/isolate-expansion/expansion.tex) · [Exact audit](../manuscripts/isolate-expansion/check_expansion.py) · [Output](isolate-expansion-check.txt)
+[20-page draft](../manuscripts/isolate-expansion/expansion.pdf) · [Source](../manuscripts/isolate-expansion/expansion.tex) · [Exact audit](../manuscripts/isolate-expansion/check_expansion.py) · [Output](isolate-expansion-check.txt)
 
 ## Applying the expansion
 
@@ -17,9 +17,23 @@
 * **Section 5.** Compare the full correction with its count projection. At the finer scale, condition on the count and remove the actual one-site marginals. These are different operations.
 * **Section 6.** The necessity example rules out deleting the last term with the rest of this expansion fixed. It gives no impossibility result for other ways to describe a group of coincident links.
 
-The [earlier work on prediction](../manuscripts/linear-paths/linear-paths.pdf) asks for conditional future lifetimes. The [boundary article](../manuscripts/edge-law/edge-count.pdf) treats a different unbounded-codegree geometry. This manuscript applies to neither the full collinear-triple host nor the deterministic extremal problem.
+The [earlier work on prediction](../manuscripts/linear-paths/linear-paths.pdf) asks for conditional future lifetimes. The [boundary article](../manuscripts/edge-law/edge-count.pdf) treats a different unbounded-codegree geometry. The bounded pair-degree assumptions exclude the full collinear-triple host. Sections 7–9 treat it under separate hypotheses. The deterministic extremal problem remains open in this work.
 
 Run `python -B manuscripts/isolate-expansion/check_expansion.py` from the repository root. The script compares 2,203 fixed-size joint probabilities with explicit subset enumeration. It also checks mixed coefficients, the three-class example and the lifted designs for $q=2,3,4$. These are exact finite identities. The asymptotic results remain research claims for independent review.
+
+## Long lines and prescribed sites
+
+[Section 7](../manuscripts/isolate-expansion/expansion.pdf#page=10) · [Grid application](../manuscripts/isolate-expansion/expansion.pdf#page=15) · [Direction formula](../manuscripts/isolate-expansion/expansion.pdf#page=19) · [Checks](../manuscripts/isolate-expansion/check_lines.py) · [Output](long-lines-check.txt)
+
+For triples within lines meeting pairwise in at most one site use (15)–(17) **in place of** the hypotheses for bounded pair degrees. These conditions allow line lengths of order $1/p$. They control the largest site weight, row sums and transverse intersections. A pair on a long line contributes the full joining factor (18). Two transverse lines contribute the product of their responses at the shared site. The change to fixed sample size subtracts a rank-one term off the diagonal and also changes the reference intensity.
+
+* Theorem 7.1 gives a signed expansion of the entire labelled law with error $O(m^{-1-\eta})$ for some $\eta>0$, including a count weight. Inspect the conditional probability of two occupied blocks in Lemma 7.2, especially the two terms from the opposing anchors. Corollary 7.3 gives a relative product of joining factors for specific ordered prefixes at counts up to a small constant times $\log m$.
+* Theorem 8.1 in the square-grid extinction window gives a relative formula for the probability of **each** admissible isolate set of size up to $n^{1/2-\epsilon}$. The weights for the two experiments are different. At fixed size (33) first pays for selecting the anchors and clearing their joining lines, then uses the rate among the remaining free sites. The relative extension formula for a prescribed ordered prefix of size $k$ at count $j$ assumes $k^2j\le n^{1-\epsilon}$ as well.
+* Corollary 9.1 identifies alignment probabilities for the pair. The limiting multiplier $e^t/(1+t)^2$ is smallest at $t=1$ and equals $e/4$ there. Here $t$ is the limiting expected occupancy of the **full line** apart from the two sites. The [boundary article](../manuscripts/edge-law/edge-count.pdf) instead studies the number of lattice sites on the **segment**. It supplies the one-site estimates used in Sections 8 and 9. Check the projection of the exceptional corner region separately for nonaxial slopes.
+
+The proof uses the merging and small-slice differences from the [boundary paper](../manuscripts/edge-law/edge-count.pdf) and the [earlier rare-count estimates](../manuscripts/slices/slices.pdf) as methodological antecedents. The latter give a wider range for counts in a total variation description of the ordered list. A total variation estimate alone cannot give the pointwise likelihood bounds here.
+
+Run `python -B manuscripts/isolate-expansion/check_lines.py` from the repository root. The finite verification compares two ways of computing isolate inclusion probabilities and the price of clearing joining lines in every sample size for one through three admissible anchors on the 3 by 3 and 4 by 4 grids. It verifies the lower product bound, the two-anchor joining factor, multiway merge inequalities and binomial score identities. The asymptotic estimates require independent review.
 
 ## Lean scope
 

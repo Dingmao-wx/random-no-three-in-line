@@ -39,7 +39,7 @@
 {\LARGE\bfseries\color{ink}Beyond the Poisson limit for isolates\\in induced hypergraphs\par}
 
 \begin{abstract}
-Sample vertices in a fixed $(q+1)$-uniform hypergraph with bounded pair degrees and minimum degree linear in the number of vertices, where $q\ge2$ is fixed. Suppose the expected number of isolates stays bounded and bounded away from zero, with a diffuse intensity when $q>2$. We approximate their labelled law in total variation to $o(1/m)$, where $m$ is the expected sample size, both for independent sampling and at fixed size. The approximation consists of a Poisson process of small groups and a signed pair correction. Groups of size at most $q$ suffice, and dropping order $q$ can spoil the precision for every $q$. Without large common links the only correction is an explicit matrix. For regular hosts at fixed size the count loses its leading common-neighbour term, while the locations retain it precisely to the extent measured by the centred codegree matrix squared. In particular the error of the count can be smaller by a logarithmic factor than the error of the labelled process.
+Sample vertices in a fixed $(q+1)$-uniform hypergraph with bounded pair degrees and minimum degree linear in the number of vertices, where $q\ge2$ is fixed. Suppose the expected number of isolates stays bounded and bounded away from zero, with a diffuse intensity when $q>2$. We approximate their labelled law in total variation to $o(1/m)$, where $m$ is the expected sample size, both for independent sampling and at fixed size. The approximation consists of a Poisson process of small groups and a signed pair correction. Groups of size at most $q$ suffice, and dropping order $q$ can spoil the precision for every $q$. Without large common links the only correction is an explicit matrix. For regular hosts at fixed size the count loses its leading common-neighbour term, while the locations retain it precisely to the extent measured by the centred codegree matrix squared. In particular the error of the count can be smaller by a logarithmic factor than the error of the labelled process. We also treat triples on long lines under a transverse intersection bound. For the square grid we give relative probabilities of prescribed isolate patterns and locate the line lengths with the largest suppression of a pair.
 \end{abstract}
 
 \section{Two sources of dependence}
@@ -48,7 +48,7 @@ Consider a deterministic simple $(q+1)$-uniform hypergraph $\HH$ on $V$, $|V|=N$
 
 Two mechanisms compete. In a Steiner triple system any two anchors see different pairs in their links, but their links involve almost exactly the same vertices. Randomness in sample size correlates their isolation events. Fixing the size removes the largest term. In contrast, replacing each vertex of a triple system by two copies and taking all lifts of each edge gives vertices with identical links. Such vertices can be isolated together at a much higher rate. A single correction must also handle partial coincidences between these extremes.
 
-Write $d_x$ for the degree of $x$, $L_x=\{e\setminus\{x\}:x\in e\in\HH\}$ for its link, and $a_{xy}$ for the number of edges containing the pair, with $a_{xx}=0$. Throughout,
+Write $d_x$ for the degree of $x$, $L_x=\{e\setminus\{x\}:x\in e\in\HH\}$ for its link, and $a_{xy}$ for the number of edges containing the pair, with $a_{xx}=0$. In Sections 1--6,
 \begin{equation}\label{range}
  q\ge2\text{ fixed},\quad d_x\ge bN,\quad a_{xy}\le B,\quad
  T=Np^q\asymp\log N,\qquad M=\E I\asymp 1 ,
@@ -140,7 +140,7 @@ $\tau=o(T^2/m)$ and $\sigma=o(1)$. These tests use $M_0$ in the coefficients onl
 These distinctions are invisible in the qualitative Poisson limit. Section~\ref{examples} gives examples, including the necessity of the order $q$ in Theorem~\ref{main}.
 
 \paragraph{Relation to earlier work.}
-The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. We include the arguments needed here.
+The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. Sections~\ref{lines}--\ref{directions} replace these assumptions by estimates for line systems. They refine the merge argument of \cite{ED} and the joining-line bounds of \cite{SL}. We use the one-site grid law from \cite{ED} as specified in Section~\ref{grid}.
 
 
 \section{Small lists and the change of sample size}\label{compute}
@@ -368,8 +368,351 @@ In all the regular examples take $p$ near the large solution of $Np\exp(-dp^q)=1
 \paragraph{Limits of the assertion.}
 The last example establishes sharpness for the displayed truncation. A representation that encodes several orders in a different way need not use those inputs separately. The expansion assumes a bounded mean at extinction, and does not address large deviations for growing isolate counts. For higher ranks, concentration on a small set of lower-degree vertices may violate \eqref{diffuse}. The cost of repeated sites then merits separate treatment.
 
+\section{Long lines and a different pair kernel}\label{lines}
+
+We now replace \eqref{range} and \eqref{diffuse}. Let a family of lines on $V$ meet pairwise in at most one vertex. Take \emph{all} triples within each line. Complete the family by two-point lines for uncovered pairs. Write $xy$ for the line joining distinct sites and $a_{xy}=|xy|-2$, again zero on the diagonal. Keep $p=m/N$ with $m$ integral. Put
+\[
+ b(k)=(1-p)^k(1+kp/(1-p)),\qquad
+ \pi_x=p\prod_{\ell\ni x} b(|\ell|-1),\quad M=\sum_x\pi_x,\quad u_x=\pi_x/M .
+\]
+In Sections~\ref{lines}--\ref{directions}, $\pi,M,u$ always refer to independent sampling, including when used to calculate a fixed-size correction. Here $b(k)$ is the probability of at most one success in $k$ trials. The punctured lines at $x$ are disjoint, giving the product.
+
+For constants $C<\infty$ and $\delta>0$, assume $m\to\infty$ and
+\begin{align}
+ m^{-C}\le p\le m^{-\delta},\qquad M\asymp1,\qquad
+       \max u_x &\le m^{o(1)}/N, \label{line1}\\
+ \max_{x,y}p a_{xy}\le C,\qquad
+       \max_x p^2\sum_z a_{xz}&\le C\log m, \label{line2}\\
+ \Delta_*=\max_{x\ne y}p^3\sum_{z\notin xy}a_{xz}a_{yz}
+       &\le m^{-\delta}. \label{line3}
+\end{align}
+Only transverse intersections enter \eqref{line3}. In particular a line can have order $1/p$ sites. Define the response of a line, the joining factor and a one-site score by
+\begin{equation}\label{sat}
+ r_{xz}=\frac{pa_{xz}}{1+pa_{xz}},\qquad
+ d(a)=\frac{(1-p)^{-a}}{(1+pa)^2},\qquad
+ s_x=p\,\frac{d}{dp}\log\pi_x=1-\frac{p}{1-p}\sum_z r_{xz}.
+\end{equation}
+For $x\ne y$ set
+\begin{align}
+ K^\B_{xy}&=d(a_{xy})-1+p\sum_{z\notin xy}r_{xz}r_{yz},\label{linekernel}\\
+ K^\U_{xy}&=K^\B_{xy}-\frac{1-p}{m}s_xs_y .\nonumber
+\end{align}
+Set both diagonals to zero. The joining factor is the probability of clearing the $a$ remaining sites divided by $b(a+1)^2$. When $pa$ is of constant order it cannot in general be linearised.
+
+\begin{theorem}[Expansion for lines]\label{long}
+Under \eqref{line1}--\eqref{line3}, in either rule let $\Pi_s$ have the exact isolate intensities for that rule. With $D_x$ as in Section 1,
+\begin{equation}\label{lineexp}
+ \law_s(\mathcal X)=\Pi_s+\tfrac12\Pi_s\sum_{x,y}\pi_x\pi_y K^s_{xy}D_xD_y
+                          +O_1(m^{-1-\eta})
+\end{equation}
+for some $\eta>0$, where $O_1$ uses the total absolute mass norm. In fact the error bound holds with weight $1+I$. If $|xy|=3$ for every pair as in a Steiner triple system, this gives \eqref{kernel} to the stated precision, possibly decreasing $\eta$.
+\end{theorem}
+
+For the last assertion $r=p/(1+p)$ off the diagonal, $d(1)=1-p+O(p^2)$ and $Np^2=O(\log m)$, so $Np^4+p^2=m^{-2+o(1)}$. The omitted diagonal has negligible total weight. The proof will use the following bounds, where $m^{o(1)}$ in an upper estimate allows any fixed power of $\log m$. With $X$ drawn from $u$,
+\begin{equation}\label{easy}
+ \sup_z\E[p a_{Xz}]\le m^{-1+o(1)},\qquad
+ \sup_x\E\left[p^3\sum_z a_{xz}a_{Xz}\right]\le m^{-1+o(1)} .
+\end{equation}
+Both follow by \eqref{line1} and the row bound in \eqref{line2}.
+
+\subsection{A product with the joining lines cleared}\label{clearing}
+
+Call a set $S$ admissible if it has at most two points on each line. For admissible $S$ let $W_S$ be the union of the joining lines of pairs in $S$, excluding $S$ itself. Retain all lines through each $x\in S$ that contain no other anchor and put
+\begin{equation}\label{weightlines}
+ w(S)=p^{|S|}(1-p)^{|W_S|}
+       \prod_{x\in S}\prod_{\ell:\,\ell\cap S=\{x\}} b(|\ell\setminus(W_S\cup S)|).
+\end{equation}
+Take $w=0$ on inadmissible sets. Let $P(S)$ denote the probability that every anchor is isolated in independent sampling. We have
+\begin{equation}\label{rough}
+               w(S)\le P(S)\le w(S)\exp(C|S|^2\Delta_*).
+\end{equation}
+
+To see this, first select $S$ and clear $W_S$. Each residual block in \eqref{weightlines} must contain at most one selected site. Start with independent copies of a site for all its blocks. Merge all copies at one site $z$ at a time, in any order. Given success on the other variables with these copies absent, let $E_i$ mean that some other member of incident block $i$ is present. With $Z=\sum_i\ind_{E_i}$ the success ratio after to before is exactly
+\begin{equation}\label{multimerge}
+             \frac{1-p\Pr(Z>0)}{\E(1-p)^Z}.
+\end{equation}
+It is at least one. Merging instead two bundles at a time, with events $E,F$ of an occupied neighbour in the two bundles, gives an increment over one of
+$p(1-p)\Pr(E\cap F)/\E[(1-p\ind_E)(1-p\ind_F)]$.
+The two neighbour sets project to disjoint sites. By positive association on product spaces \cite{Harris}, conditioning on the decreasing success event can only decrease the probability of an increasing event. Hence the increment is at most $p^3$ times the product of the two neighbour counts divided by $1-p$. Each pair of incident lines meets in this calculation just once. Sum over $z$ to get \eqref{rough}.
+
+\subsection{Resolving a crossing to higher precision}\label{crossing}
+
+Here $l=|S|\le\log m$. For an incident retained block based at $x$, write $A_x$ for its remaining members other than $z$, $k_x=|A_x|$ and
+$t_x=pk_x/(1-p+pk_x)$. All these quantities depend on $z$ and on $S$. Write $P_{xy}=\Pr(E_x\cap E_y)$ in \eqref{multimerge} and use analogous triple subscripts. The log of \eqref{multimerge} differs from $p\sum_{x<y}P_{xy}$ by at most
+\begin{equation}\label{mergeerr}
+ C l p^2 \sum_{x<y}P_{xy}+Cp\sum_{x<y<h}P_{xyh}.
+\end{equation}
+Indeed $(Z-1)_+$ is between $\binom Z2-\binom Z3$ and $\binom Z2$. In the denominator expand $(1-p)^Z$ through the linear term with error at most $p^2\binom Z2$. Both numerator and denominator are within $lp$ of one. Also $P_{xy}\le p^2 k_x k_y$ and $P_{xyh}\le p^3 k_xk_yk_h$ by the same increasing-event bound.
+
+We need a more precise estimate of $P_{xy}$. Given the bits outside $A_x,A_y$ in the success law with the copies of $z$ absent, internal constraints consist of the two cliques, some forced zeros, and possible incompatibilities across the two sets. Without the last two restrictions the cliques are independent and the probability of occupation in both is $t_xt_y$. A specified member of $A_x$ is forced absent with probability at most $p\sum_{h\in S\setminus\{x\}} a_{hu}$ for that member $u$. Indeed a selected outside neighbour in some other block is necessary, and its probability before the outside revelation is at most $p$. The same holds at $y$. Under the independent clique law each specified member has probability at most $p$, and the pair of empty cliques has probability bounded below by a constant by \eqref{line2}. On exclusion of the forbidden outcomes, the change of the both-occupied probability is bounded by a constant times the excluded both-occupied mass plus $t_xt_y$ times the excluded mass, with the same constant. Thus
+\begin{equation}\label{crossbound}
+ |P_{xy}-t_xt_y|\le
+ C p^2\!\!\sum_{u\in A_x,\,v\in A_y}\!
+ \left[p\sum_{h\in S\setminus\{x\}}a_{hu}
+       +p\sum_{h\in S\setminus\{y\}}a_{hv}
+       +\sum_{h\in S\setminus\{x,y\}}\ind_{\{h\in uv\}}\right].
+\end{equation}
+Here a forbidden pair across the cliques needs a third anchor on its line. In particular the loss due to a member having other neighbours on its \emph{own} line has already been included in $t_x$.
+
+\begin{lemma}\label{avmerge}
+Draw $l\le\log m$ anchors independently with law $u$ and restrict to distinct admissible lists, without renormalising. Put
+$C_{xy}=p\sum_{z\notin xy} r_{xz}r_{yz}$ in this section. The mean absolute difference between $\log(P(S)/w(S))$ and $\sum_{\{x,y\}\subset S} C_{xy}$ is $O(m^{-1-\eta})$ for some $\eta>0$.
+\end{lemma}
+\begin{proof}
+We can drop restrictions in nonnegative upper bounds, keeping transversality when needed. The first term of \eqref{mergeerr} summed over sites costs $p m^{-1+o(1)}$ by \eqref{easy}. The second costs at most
+$O(l^3)pN(\sup_z\E[p a_{Xz}])^3=m^{-2+o(1)}$.
+In \eqref{crossbound} each further independent anchor contributes $m^{-1+o(1)}$ inside the brackets on average, since a line has $O(1/p)$ sites. Multiply by a total expected weight $m^{-1+o(1)}$ by \eqref{easy}.
+
+For the term $h=y$ in the first sum of \eqref{crossbound}, fix $x,z,u$ on one line. Then
+\[
+ \sum_{y\notin zu}u_y a_{yz}a_{yu}\le (\max u_y)\Delta_*/p^3 .
+\]
+Summing over $v$ first gives the factor $a_{yz}$ here. Summing over $z,u$ for fixed $x$ costs at most $C p^{-2}\log m$. Including the factor $p^4$ and the anchor choices gives $m^{-1+o(1)}\Delta_*$. The term $h=x$ at $v$ is identical.
+
+Finally replace $t_x,t_y$ by $r_{xz},r_{yz}$ and restore all transverse crossings. The change of denominator by $p$ costs a relative $O(p)$ before shortening. The functions of the block sizes are Lipschitz with constant $Cp$. In the full sum regard each term as bounded by $p^3$ per choice of $u\in xz\setminus\{x,z\}$, $v\in yz\setminus\{y,z\}$. A missing block requires another anchor on one of the lines. A lost site among $z,u,v$ is an extra anchor or lies on a joining line. For each such site the probability that a new pair covers it is $O(\max u_x/p)$, by fixing the first endpoint and exposing the other (including equality separately). This also covers pairs with one endpoint $x$ or $y$. None of these three sites lies on $xy$. Thus each loss costs a fraction at most $m^{-1+o(1)}$ in the independent average, up to a constant by the Lipschitz bound. Apply \eqref{easy} again.
+\end{proof}
+
+
+\subsection{The joining factors and inversion}
+
+For distinct admissible lists put
+\[
+ R_S=-2\sum_{\{x,y\}\subset S}\log b(a_{xy}+1),\qquad
+ D_S^*=\prod_{\{x,y\}\subset S} d(a_{xy}).
+\]
+For $l\le r_0=\lfloor c_0\log m\rfloor$ and sufficiently small fixed $c_0>0$ we will use
+\begin{equation}\label{localweight}
+ \E[\ind_{\rm adm} e^{R_S} f]\le C_f\,\E f
+\end{equation}
+for any nonnegative function of at most four specified slots, with a constant depending only on the hypotheses. The indicator includes distinctness. Indeed expose these slots first. Each pair exponent is bounded by $Cpa_{xy}$ by \eqref{line2}. At a new slot the total increment is bounded by $C l$ and has mean at most $l m^{-1+o(1)}$ given any prefix, by \eqref{easy}. Thus the exponential costs at most $1+e^{Cl}l m^{-1+o(1)}$ in conditional mean on admissible continuations. Take $c_0$ small and iterate. In particular
+$\E[\ind_{\rm adm}(e^{R_S}-1)]\le m^{-1+o(1)}$
+by bounding the difference by $R_S e^{R_S}$ and applying \eqref{localweight} to each pair.
+
+The log of $w(S)/(\prod_{x\in S}\pi_x\, D_S^*)$ is nonnegative and at most
+\begin{equation}\label{lossline}
+ C p\sum_{\{xy,ht\}} |(xy\cap ht)\setminus S|
+ + C p^2 \sum_{h\in S}\sum_{\{x,y\}\subset S\setminus\{h\}}
+                     \sum_{z\in xy\setminus S} a_{hz}.
+\end{equation}
+The first sum is over pairs of distinct joining lines, written by their endpoints. The first term accounts for counting the same cleared site twice. The second bounds the increase in the other block probabilities on shortening, using $\log(b(k-1)/b(k))\le Cp^2(k-1)$. Each bound can be extended to a sum of nonnegative functions of at most four slots by dropping exclusions of other anchors. For the first term use only disjoint endpoint pairs, as pairs sharing an endpoint cannot meet elsewhere. For any fixed $z$, two independent endpoints distinct from $z$ and each other cover $z$ with probability at most
+$(\max u_x)\E a_{Xz}\le m^{-2+o(1)}$.
+Hence the first term has expected cost at most $pN m^{-4+o(1)}$, the second at most
+$p^2 N m^{-2+o(1)}\sup_z\E a_{Xz}=m^{-2+o(1)}$.
+These estimates persist with the weight in \eqref{localweight}.
+
+Dropping the clearing requirement and using the merge bound gives
+$P(S)/\prod\pi_x\le e^{R_S+Cl^2\Delta_*}$.
+Thus \eqref{lossline} can be removed from the exponential in absolute mean at cost $m^{-2+o(1)}$. By \eqref{rough} both crossing logs in Lemma~\ref{avmerge} are $O(l^2\Delta_*)$ in magnitude. Its conclusion persists with weight $e^{R_S}$ by the estimate on $e^{R_S}-1$. Linearising their exponential costs $O(l^2\Delta_*)m^{-1+o(1)}$ by \eqref{easy}. Also $|D_S^*-1|\le C e^{R_S}\sum pa_{xy}$, so multiplying the crossing sum by $D_S^*$ instead of one costs the same order.
+
+For the pure joining product use $|d(a)-1|\le Cpa$. Its error after the linear terms is bounded by $C e^{R_S}$ times the sum of $pa_{xy}pa_{ht}$ over distinct anchor pairs, by telescoping twice and using $d(a)\le b(a+1)^{-2}$. Even with one shared endpoint these terms have mean at most $m^{-2+o(1)}$ by conditioning on that endpoint and using \eqref{easy} and \eqref{localweight}. Finally the probability of repetitions or collinear triples is at most
+$O(l^3)(\max u_x+m^{-2+o(1)})$.
+All kernel entries are bounded. Therefore, with factorial likelihood set to zero on excluded lists,
+\begin{equation}\label{meanlist}
+ \E\left|\frac{\ind_{\rm adm} P(S)}{\prod_{i=1}^l\pi_{X_i}}
+              -1-\sum_{i<j} K^\B_{X_iX_j}\right|
+                        =O(m^{-1-\eta}),\qquad l\le r_0 .
+\end{equation}
+Applying the thinning expansion of Section 4 gives \eqref{lineexp} for $\B$. For the weighted version, each term of order $l$ costs at most an extra factor $1+l$. The integral remainder costs at most $2^{r_0}\E[(1+I)(I)_{r_0}]/r_0!$ and is negligible by using \eqref{meanlist} through $r_0+1$ with a slightly smaller $c_0$. This proves the asserted power saving.
+
+\subsection{Fixing the sample size}\label{lineslice}
+
+Here are details of the transfer, adapted from \cite{SL,ED}. Use the norm weighted by $1+I$. For a real mean $t$, denote the independent law and its Poisson comparison at rate $t/N$ by $B(t),\Pi(t)$, and the uniform law at size $j$ by $P_j$. Throughout $|t-m|\le 4m/\log m$ the hypotheses persist up to constants and a possible decrease of $\delta$. In fact the first three derivatives of $\log\pi_x(t)$ in $t$ are $O((\log m)/m^i)$ for orders $i=1,2,3$, by differentiating \eqref{sat} with \eqref{line2}. Hence means stay comparable and
+$\|\Pi^{(i)}(t)\|_{1+I}=O((\log m/m)^i)$ by the convolution exponential, using submultiplicativity of the weight. Our independent estimate gives
+$\|B(t)-\Pi(t)\|_{1+I}\le m^{-1+o(1)}$
+by \eqref{easy}.
+
+For $|j-m|\le 2m/\log m$ the first four moments of the count at fixed size are bounded. For each of the first four factorial moments prescribe the anchors, whose inclusion probabilities are at most $(j/N)^l$. Given their inclusion, survival decreases with the number of other sites. Bound the uniform survival probability by the independent one at rate $(j-\sqrt m\log m)/N$ divided by the probability of at most $j-l$ other selections, which tends to one. Sum and use \eqref{meanlist}.
+
+For $|j-m|\le m/(2\log m)$ we have
+\begin{equation}\label{diffline}
+ \|\Delta^i P_j\|_{1+I}=O((\log m/m)^i),\qquad 1\le i\le3,
+\end{equation}
+where $\Delta$ denotes a forward difference. Take a uniform $(j+i)$-set, then a uniform pool of $2a$ vertices in it with $a=\lfloor m/\log m\rfloor$. Choose a uniform $i$-subset of the pool and sum the point masses of the isolate patterns with alternating signs over all subsets deleted from those $i$ sites. Its expectation is $\Delta^iP_j$. Given the initial set and pool, let $T_0$ count sites attainable as isolates after at most $i$ pool deletions. For each such site build a tree of depth at most $i$: pick a surviving pair forming a triple with the site and branch by deleting either endpoint, stopping when no pair survives. Collect the root sites and all branch labels, at most $T_0(1+2+\cdots+2^i)$ sites. Any deletion coordinate changing a pattern must be among them. Indeed, if distinct from the changed site, follow choices from the larger deletion set until all pairs are hit. The coordinate must be used since the smaller set leaves a pair. Thus the alternating measure cancels unless all $i$ sites are in the collection. Its conditional expected norm is at most $C(1+T_0)T_0^i/a^i$. Each attainable isolate is realised with probability bounded below by a constant upon deleting a random half of the pool, by prescribing at most $i$ deletions and one retention. Jensen's inequality and the preceding moment bounds at size $j+i-a$ prove \eqref{diffline}.
+
+Averaging the first difference over the binomial sample size gives
+$\|P_j-\Pi(j)\|_{1+I}\le m^{-1/2+o(1)}$
+for $|j-m|\le m/(4\log m)$, using binomial concentration for the tail and $N\le m^{C+1}$. For $k=\lfloor m^{7/8}\rfloor$ approximate $\Delta^2P_m$ by
+$(P_{m+2k}-2P_{m+k}+P_m)/k^2$.
+This averages $k^2$ unit second differences and costs $O(k(\log m/m)^3)$ by \eqref{diffline}. Replacing the three coarse values by the Poisson comparisons costs $m^{-1/2+o(1)}/k^2$. Applying the same averaging argument to derivatives gives
+$\Delta^2P_m=\Pi''(m)+O_{1+I}(m^{-2-\eta})$.
+Taylor expansion of $P_j$ in unit differences at $m$ and averaging over $j\sim\operatorname{Bin}(N,p)$ now give
+\begin{equation}\label{jetline}
+ B(m)-P_m=\tfrac12 m(1-p)\Pi''(m)+O_{1+I}(m^{-1-\eta}).
+\end{equation}
+Indeed the linear term has mean zero, the quadratic term uses $\E[(j-m)(j-m-1)]=m(1-p)$, and the expected third-order error is $O(m^{-3/2}\log^3m)$ by \eqref{diffline} and the binomial third absolute centred moment, with negligible tails.
+
+Write $A(t)=\sum_x\pi_x(t)D_x$. The derivative is
+$\Pi''=\Pi(A''+(A')^2)$. Taking intensities in \eqref{jetline} is legitimate in the weighted norm and gives the change of Poisson exponent $-\tfrac12 m(1-p) A''(m)$ up to the stated error. Consequently this term is absorbed by recentering at the fixed-size intensity. The remaining term uses $m\pi_x'(m)=\pi_x s_x$. The diagonal costs at most $m^{-1+o(1)}\max\pi_x$. Products of two corrections of norm $m^{-1+o(1)}$ are negligible. This proves \eqref{linekernel} and Theorem~\ref{long}.
+
+\subsection{Uniform likelihoods at individual sites}
+
+\begin{corollary}\label{pointwise}
+Under the assumptions of Theorem~\ref{long}, there are $c,\eta>0$ such that under either rule, for $k\le j\le c\log m$, the uniformly ordered isolates given $I=j$ satisfy, for every distinct admissible prefix,
+\[
+ \Pr_s(X_1=x_1,\dots,X_k=x_k\mid I=j)=
+ (1+O(m^{-\eta}))\prod_{i=1}^k u_{x_i}
+                              \prod_{i<h\le k}d(a_{x_ix_h}).
+\]
+\end{corollary}
+\begin{proof}
+First, for $x$ outside a line $\ell$, $p^2\sum_{z\in\ell}a_{xz}=O(m^{-\delta/2})$. If $p|\ell|\le 4m^{-\delta/2}$ this follows from \eqref{line2}. Otherwise choose $y\in\ell$ and use \eqref{line3} for $x,y$, dividing by $p(|\ell|-2)$ and restoring the term $z=y$ at cost $O(p)$. In \eqref{lossline} the first sum has at most $l^4$ intersections and each inner sum in the second term has the bound just proved after multiplication by $p^2$. Thus by \eqref{rough}, uniformly on admissible sets of at most $3c\log m$ sites, $P(S)=\prod_{x\in S}\pi_x D_S^*(1+O(m^{-\eta}))$.
+
+The same inclusion estimate holds at fixed size. Given the anchors, bracket the decreasing survival event using independent samples of the other sites at rates $p(1\pm(\log m)^2/\sqrt m)$. The failure probability is $\exp(-\Omega(\log^4 m))$ by binomial concentration. The product estimate gives survival at least $\exp(-O(\log^2 m))$ since the $b$ factors at one anchor have total negative log $O(\log m)$ and each joining factor is bounded below. Its relative change between rates is $O(m^{-\eta})$ by logarithmic differentiation of the product. The hypotheses persist, and the inclusion price is $p^{|S|}(1+O(\log^2 m/m))$.
+
+Sum the inclusion formula over an ordered extension of $h$ slots, weighting new sites by $u$ after factoring out $M^h$. At each insertion the sum of absolute deviations of the new joining multiplier from one against $u$ is $O(m^{-\eta})$, using zero on prohibited sites. Indeed at most $O((\log m)^2/p)$ sites are prohibited, and on allowed sites the deviation is at most $e^{Cl}$ times a constant times the sum of $pa_{xy}$ at the new site. Apply \eqref{easy} and take $c$ small. Iterating gives total extension mass $\pp_s(S)M^h(1+O(m^{-\eta}))$, decreasing $\eta$ if necessary. Inclusion-exclusion now gives exact pattern mass $e^{-M}\pp_s(S)(1+O(m^{-\eta}))$ for $|S|\le c\log m$, by stopping at $\lfloor c\log m\rfloor$ extra sites, since the relative Bonferroni remainder is bounded by a constant times $M^h/h!$ there. Sum over the last $j-k$ ordered slots and divide by the sum for the empty prefix. This proves the assertion.
+\end{proof}
+
+
+\section{Prescribed isolates on the square grid}\label{grid}
+
+Take the $n$ by $n$ square of lattice sites $\{0,\ldots,n-1\}^2$ with all collinear triples. Write $A=6/\pi^2$, $c_*=1/\sqrt A$, $L=\log n$ and take
+\begin{equation}\label{gwindow}
+ W=\log(LW)>1,\quad
+ F=LW,\quad p=c/n,\quad Ac^2 L=L-W+O(1).
+\end{equation}
+Thus $m=cn$ is taken integral. Large lines have nonvanishing $pa_{xy}$. Theorem~\ref{long} gives the labelled correction to error $O(n^{-1-\eta})$, strictly finer than the $o(L^2/n)$ truncation in \cite[Section 7]{ED}. We also obtain a relative result, even for extremely unlikely prescribed sets.
+
+For a set $S$ of $k$ anchors put $d_S=|W_S|$, $N_S=N-k-d_S$, $p_S=(m-k)/N_S$. Use $w_\B(S)=w(S)$ and
+\begin{equation}\label{fixedweight}
+ w_\U(S)=\frac{\binom{N_S}{m-k}}{\binom{N}{m}}
+       \prod_{x\in S}\prod_{\ell:\,\ell\cap S=\{x\}}
+                  b_{p_S}(|\ell\setminus(W_S\cup S)|),
+\end{equation}
+where the subscript replaces the rate in $b$. This keeps the exact price of selecting the anchors and clearing their lines. The two weights agree relatively for bounded $k$.
+
+\begin{theorem}[Prescribing a configuration]\label{prescribe}
+For either rule in \eqref{gwindow}, fix $0<\epsilon<1/2$. Uniformly for every admissible set $S$ of size $k\le n^{1/2-\epsilon}$,
+\begin{equation}\label{exactpattern}
+             \Pr_s(\mathcal X=S)=(1+o(1))e^{-M}w_s(S).
+\end{equation}
+Conditional on all sites of $S$ being isolated, the remaining isolate process has distance $o(1)$ from $\Pi_\B$ in total variation, uniformly in $S$.
+
+Given $I=j$, order all isolates uniformly. For $k\le j\le n^{1/2-\epsilon}$, $k^2 j\le n^{1-\epsilon}$, and distinct $x_1,\ldots,x_k$ forming an admissible set $S$,
+\begin{equation}\label{ordered}
+ \Pr_s(X_1=x_1,\ldots,X_k=x_k\mid I=j)=(1+o(1))\, w_s(S)/M^k
+\end{equation}
+uniformly. In particular for $2\le j\le n^{1/2-\epsilon}$, uniformly over distinct sites, with $P_1$ the actual single-site marginal given $I=j$,
+\begin{equation}\label{visibility}
+ \frac{\Pr_s(X_1=x,X_2=y\mid I=j)}{P_1(x)P_1(y)}
+   = (1+o(1))\,D(c_*a_{xy}/n),\qquad D(t)=\frac{e^t}{(1+t)^2}.
+\end{equation}
+\end{theorem}
+
+The earlier relative count calculation \cite[Section 12]{SL} covers counts up to order $\sqrt n/\log n$ with a nontrivial correction at the upper end. It gives a total variation product approximation for the ordered list. Such an approximation allows large relative errors on particular lists. We work below that scale to control every prescribed pattern and use the same joining-line estimates with the original anchors held fixed.
+
+\subsection{Geometry and one-site estimates}
+
+We record the only boundary inputs from \cite[Sections 1--3 and Lemma 7.1]{ED}. We have $M\asymp1$, $\max u_x=O(F/n^2)$. Assign each site to a nearest side, with fixed tie breaking. In a chart with that side on the left let $a$ be the integer depth and $b$ the tangential coordinate after rotation, measured in lattice steps along the side. Spread $u_x$ uniformly over its cell with lower corner $(Fa/n,b/n)$ and widths $F/n,1/n$. The resulting densities converge in $L^1$ on the four charts to
+\begin{equation}\label{boundary}
+             \tfrac14 e^{-t} h(y),\qquad 0<t<\infty,\quad 0<y<1,
+\end{equation}
+where $h=H_{c_*}/\int_0^1 H_{c_*}$ is the continuous positive side density of \cite{ED}. In addition
+$u_x\le CF n^{-2}e^{-c_1 La/n}$, improvable to $CF n^{-2}e^{-c_2 Fa/n}$ outside a set of mass $O(L^{-\eta})$ for some $\eta>0$. These results apply uniformly to bounded window coordinates. Only the last section needs \eqref{boundary} and the envelopes.
+
+There are $O(H)$ primitive directions of height $H$ (maximum absolute coordinate), each supplying at most $n/H$ other sites on a line. This gives \eqref{line2}. We use
+\begin{equation}\label{transverse}
+ \Delta_*\le n^{-1+o(1)},\qquad
+ p^2\sum_{z\in\ell} a_{xz}\le n^{-1+o(1)}\quad (x\notin\ell).
+\end{equation}
+Indeed consider the two directions from $x,y$ to a transverse intersection $z$ at dyadic heights $H\le J$, interchanging the roles if necessary. Given the first primitive vector $v$, its determinant with the other direction divides the nonzero integer $\det(v,y-x)$, of size $O(n^2)$. The divisor bound gives $n^{o(1)}$ possibilities, each allowing $O(1+J/H)$ second vectors since solutions differ by multiples of $v$. Thus there are at most $HJn^{o(1)}$ intersections, each contributing $O(1/(nHJ))$. For the second bound fix the direction of $\ell$ and a point on it instead. This gives at most $(1+J)n^{o(1)}$ choices for the other direction at height $J$. Summing dyadic ranges proves \eqref{transverse}.
+
+\subsection{A bound for inserting a new site}
+
+For any admissible prefix $B$ of size $b\le 2 n^{1/2-\epsilon}$ and a site $y$ preserving distinctness and admissibility put
+\[
+ R(y,B)=\sum_{x\in B}R_{yx},\qquad R_{yx}=-2\log b(a_{yx}+1).
+\]
+Here $b(\cdot)$ denotes the probability in Section~\ref{lines}. We claim
+\begin{align}
+ u_y e^{R(y,B)}&\le CF(1+b)n^{-2},\label{insert1}\\
+ \sum_{y\ {\rm allowed}}u_y(e^{R(y,B)}-1)
+   &\le n^{o(1)}\big((1+b)/n+(1+b)^3/n^2\big).\label{insert2}
+\end{align}
+We include the angular estimate behind \eqref{insert1} to make the dependence on prefix length explicit.
+
+At $Y=y/(n-1)$ let $d_Y(v)$ be the length in the real parameter $s$ with $Y+sv$ in the unit square for $\|v\|_\infty=1$. Integrate on two adjacent faces of the direction square, one representative per unoriented direction, using coordinate length. Uniformly in $y$ and $1\le H\le n$, if $k_v$ counts other grid sites in primitive direction $v$ up to sign, then
+\begin{equation}\label{angular}
+ \sum_{\|v\|_\infty\le H}-\log b(k_v)
+       =\lambda_Y\log H+O(1),\qquad
+ \lambda_Y=\tfrac12 Ac^2\int d_Y(v)^2\,dv\ \ge Ac^2 .
+\end{equation}
+Indeed the two ray lengths are bounded and piecewise monotone on each half face, with uniformly bounded variation, allowing a jump at an axis. On a face at height $h$ the sum of the squared lengths in the normalised primitive directions is $\varphi(h)$ times its integral with error $O(\tau(h))$ by divisor inversion on the mesh, where $\varphi,\tau$ are the totient and divisor count. Corners and axes require at most a bounded cost. Use $k_v=(n-1)d_Y(v/\|v\|_\infty)/\|v\|_\infty+O(1)$ and
+$-\log b(k)=p^2\binom k2+O((pk)^3)$.
+All cubic and rounding errors sum to $O(1)$. Now $\sum_{h\le H}\varphi(h)/h^2=A\log H+O(1)$ by M\"obius inversion and $\sum_h\tau(h)/h^2<\infty$. Integrating the sum of the two squared ray lengths gives twice the area of the square by radial integration (Jacobian $s$ on each face for positive radius $s$). This proves the lower bound.
+
+All joining directions at $y$ are distinct. Up to height $\sqrt{1+b}$ apply \eqref{angular}; above this height each summand in $R$ is $O(1/(1+b))$. Thus $R(y,B)\le\lambda_Y\log(1+b)+O(1)$. Apply \eqref{angular} at $n$ in the one-site product. Since $\lambda_Y\ge Ac^2$ and $n^{-Ac^2}=O(F/n)$, this proves \eqref{insert1}.
+
+For bounded $R$ the sum in \eqref{insert2} is bounded by a constant times the first moment, at most $b n^{-1+o(1)}$ by \eqref{easy}. Above twice the maximum single summand plus one, $\sum_{x\ne x'\in B} R_{yx}R_{yx'}$ is at least one. For each such pair,
+$\sum_{y\notin xx'} R_{yx}R_{yx'}=O(L^2)$,
+since two specified directions give at most one transverse intersection, and a term at height $H$ is $O(1/H^2)$ per direction. Use \eqref{insert1} on this part, proving \eqref{insert2}.
+
+\subsection{Uniform relative transfer and extensions}
+
+
+
+For all sets of up to $2n^{1/2-\epsilon}$ admissible anchors we have $d_S\le nk^2$, so $N_S\sim N$ and $p_S/p=1+O((1+k)^2/n)$. In particular the new rate stays in the same bounded window. Given inclusion of $S$ and avoidance of $W_S$, write $f(i)$ for the probability of all remaining constraints through the anchors on a uniform $i$-set of the $N_S$ free sites. It is decreasing. We first show
+\begin{equation}\label{relative}
+             \pp_s(S)=(1+o(1))w_s(S).
+\end{equation}
+The independent assertion is \eqref{rough}. For fixed size we compare $f(m-k)$ to its binomial averages at $p_S$ and at $p_\pm=p_S(1\pm L/\sqrt m)$. These three averages agree relatively to $1+o(1)$ by the merge bound on the remaining blocks. Indeed their product of block probabilities has logarithmic derivative in log rate bounded by $CkL$ by \eqref{line2}, and $kL^2/\sqrt m=o(1)$. The lower-rate average gives an upper bound for $f(m-k)$ within a factor $1+o(1)$ by concentration. For the other direction, on $i<m-k$ the mass at rate $p_+$ is at most $e^{-\Omega(L^2)}$ times that at $p_S$, by monotonicity of the binomial likelihood ratio and expansion at $i=m-k$. This controls the lower tail \emph{relatively}, even for tiny survival probabilities. On the complementary range use $f(i)\le f(m-k)$. This proves \eqref{relative}.
+
+We need the following extension estimate. Form a list $Y$ of $h$ additional distinct sites, using likelihood zero if $S\cup Y$ is inadmissible or any labels repeat. If $k+h\le 2n^{1/2-\epsilon}$ and either $h$ is bounded or $k^2 h\le 2n^{1-\epsilon}$, then
+\begin{equation}\label{extension}
+ \sum_{\mathbf y\in V^h}
+ \left|\frac{\pp_s(S\cup Y)}{\pp_s(S)}-\prod_{i=1}^h\pi_{y_i}\right|
+                       =o(M^h).
+\end{equation}
+The convention also excludes labels in $S$. We give the details to track atypical anchor sets.
+
+Work on the free sites after selecting $S$ and clearing $W_S$. First consider a product sample there at rate $p'$ equal to $p$ for rule $\B$ or $p_S$ for rule $\U$. Compare the chance of the surviving $S$ constraints together with selection and isolation of $Y$ to the chance of just the $S$ constraints. Denote the ratio by $Q(Y;p')$. Use primes on one-site products, $R$, and $M$ at this modified rate on the \emph{original} grid. Let $\mathcal J$ consist of anchor pairs in $S\cup Y$ with at least one endpoint in $Y$. On admissible lists
+\begin{align}
+ Q(Y;p') &\le (1+o(1))\prod_i\pi'_{y_i}
+           \exp\left(\sum_{\{x,y\}\in\mathcal J} R'_{xy}\right),\label{upperadd}\\
+ Q(Y;p') &\ge (1-o(1))\prod_i\pi'_{y_i}
+             (1-p')^{\sum_{\{x,y\}\in\mathcal J} a_{xy}}.\label{loweradd}
+\end{align}
+For the upper bound drop the new joining lines entirely and apply the merge bound. Relative to the original $S$ product and the full new one-site products, dropping a new joining line costs at most $b_{p'}(a_{xy}+1)^{-2}$, including if previously shortened. For each new anchor the increase from shortening its other blocks by $W_S$ costs $O(k^2 n^{-1+o(1)})$ in the log by the second bound in \eqref{transverse}, since this anchor lies off every old joining line. The accumulated cost is $o(1)$ in the two specified ranges (for bounded $h$ use $k^2/n\le 4n^{-2\epsilon}$). The merging log cost is $O((k+h)^2 n^{-1+o(1)})=o(1)$. For the lower bound clear the new lines after choosing the new anchors. Omitting and shortening blocks only increases the product, and the old denominator is at most $1+o(1)$ times its product. This proves both bounds.
+
+After division by $(M')^h$, the upper envelope in \eqref{upperadd} has sum at most $1+o(1)$ by iterating \eqref{insert2}, since
+$(k+h)^2 n^{-1+o(1)}+(k+h)^4 n^{-2+o(1)}=o(1)$.
+The lower envelope has sum $1-o(1)$. Indeed the mean of $p'\sum_{\mathcal J}a_{xy}$ under independent new labels is at most $(k+h)^2n^{-1+o(1)}$. At each insertion a forbidden site must coincide with an old anchor or lie on one of its joining lines. Given any prefix of size $b$, the chance of this is $O((1+b)^2 F/n)$, which alone need not suffice when iterated. For bounded $h$ this bound suffices. In the other range, pairs from $S$ cost $O(h k^2 F/n)=o(1)$. For a pair with at least one earlier random site, its expected line size, counting only distinct endpoints, is $n^{o(1)}$ by \eqref{easy}. These pairs cost at most $(k+h)^3 n^{-2+o(1)}=o(1)$ summed over all insertions. Repetitions cost still less. Both envelopes differ in absolute mass from the product by $o((M')^h)$ since the exponential is at least one and the clearing factor is at most one on valid lists.
+
+For the fixed rule the ratio in \eqref{extension} uses the same free sites with $m-k$ selections. The lower-rate comparison with $p_-$ applies uniformly for an upper bound after prescribing $Y$: their selection costs $(m-k)_h/(N_S)_h=(1+o(1))p_-^h$, and the remaining survival constraints are decreasing. The denominator is as in \eqref{relative}. For the lower bound use $p_+$ on the free sites. On the part with total size below $m-k$, the sum of the joint probabilities over lists is at most $e^{-\Omega(L^2)}$ times that sum at $p_S$ by the same likelihood ratio bound. On the complementary part, conditional on size $i$, the probability for each list is at most its value at $m-k$ times $(i)_h/(m-k)_h$, by monotonicity after inclusion. The expectation of this factor under $p_+$ without the restriction is $(N_S)_h p_+^h/(m-k)_h=1+o(1)$. Thus the upper and lower comparisons remain valid in total absolute mass, allowing the negligible lower tail as a nonnegative error measure. At all three rates the old survival products agree relatively. Also $\prod_i\pi'_{y_i}=(1+o(1))\prod_i\pi_{y_i}$ uniformly, including at $p_\pm$, since
+$h L((1+k)^2/n+L/\sqrt m)=o(1)$.
+This proves \eqref{extension} for both rules.
+
+\begin{proof}[Proof of Theorem~\ref{prescribe}]
+For bounded $h$, \eqref{extension} compares every fixed ordered factorial measure of the remaining process with that of $\Pi_\B$. The thinning argument of Section 4, stopping before order $h$, has limiting error bounded by $2(2\sup M)^h/h!$ in norm. Let $h$ increase after $n$. This proves the conditional total variation assertion and hence \eqref{exactpattern} by \eqref{relative} and $e^{-M}\gg1$.
+
+For $h=j-k$, sum \eqref{exactpattern} over the remaining ordered slots, using \eqref{extension} and \eqref{relative}. The sum is $(1+o(1))e^{-M}w_s(S)M^{j-k}$. With $S$ empty the analogous sum is $(1+o(1))e^{-M}M^j$. Taking their ratio gives \eqref{ordered}. For $k=1,2$ the weights in the two rules agree relatively: the price of prescribing $k$ sites and clearing $d_S=O(n)$ others is $(1+o(1))p^k(1-p)^{d_S}$ by multiplying the successive conditional probabilities, and changing the rate of the remaining product has log cost $O(L/n)$. For two anchors $w(S)=\pi_x\pi_y d(a_{xy})$, since their other lines meet the joining line only at their own anchors. The approximation $d(a)=D(c_*a/n)+o(1)$ is uniform for $0\le a\le n$, and $D$ is bounded away from zero there. This proves \eqref{visibility}.
+\end{proof}
+
+
+\section{Directional laws on the square}\label{directions}
+
+Continue to condition on $I=j$, $2\le j\le n^{1/2-\epsilon}$. Let $\xi$ be the boundary probability measure with density $h/4$ per side as in \eqref{boundary}. For a fixed primitive integer vector $v$ with both coordinates nonzero let $f_v$ be the density of $\det(v,X)$ under $\xi$. It is bounded because the map is nonconstant linear on each side. Put $\ell_v(s)$ equal to the Euclidean length of the chord $\det(v,X)=s$ in the unit square divided by $\|v\|_2$, zero outside the range. Directions are unoriented.
+
+\begin{corollary}[Alignment]\label{alignment}
+Under either rule, uniformly in the indicated counts,
+\begin{align}
+ \Pr(X_1,X_2\text{ share a row or a column}\mid I=j)
+       &\sim D(c_*)\,F/(8n),\label{axis}\\
+ n\Pr(X_2-X_1\parallel v\mid I=j)
+       &\longrightarrow\int_{\mathbb R} f_v(s)^2 D(c_*\ell_v(s))\,ds .
+       \label{slope}
+\end{align}
+For independent draws from the actual conditional marginal, excluding equal sites in both events, replace $D$ by one. The minimum over distinct pairs of the likelihood ratio in \eqref{visibility} tends to $e/4$, attained asymptotically along diagonal lines with $(1/c_*+o(1))n$ sites. It is strictly smaller than the ratio on the longest lines.
+\end{corollary}
+\begin{proof}
+By \eqref{ordered} and \eqref{visibility} it suffices to sum $u_xu_y$ times the indicated factor. Diagonal mass is $O(F/n^2)$. For a column, separate sites assigned to the left, right and remaining sides. For left depths the histogram with mesh $F/n$ converges in $L^1$ to $e^{-t}/4$ by \eqref{boundary}, and is bounded by $C$ by the site bound. Thus the sum of squared probabilities contributed by the left alone is asymptotic to $F/(32n)$. The right contributes the same, and the cross term is negligible by tightness near opposite ends. The other two sides together supply $O(F/(Ln))=o(F/n)$ in any column by the weaker exponential envelope, so they give negligible contributions. Double for rows, using $a=n-2$, to obtain \eqref{axis}.
+
+For \eqref{slope} write $U_d=\sum_{\det(v,x)=d}u_x$. We claim that the histogram taking value $nU_d$ on $[d/n,(d+1)/n)$ converges in $L^2$ to $f_v$. First approximate the chart laws in total mass by sampling smooth densities of compact support in the chart interiors with mesh $F/n,1/n$. For each such density the claim holds with its own limiting projection. In a rotated chart the equation is $A_1 a+B_1 b=d'$ with coprime coefficients and $B_1\ne0$, where $d'$ includes the translation. Allowed depths form one class modulo $|B_1|$. The sum in depth is a Riemann sum of mesh $F|B_1|/n$ and the tangential argument tends to the intercept on the side. This gives the pushforward density, including the factor $1/|B_1|$. Thus $L^1$ convergence follows by contraction. For the actual law the stronger envelope bounds the corresponding part of $nU_d$ by a constant, summing in depth. The exceptional part has supremum $O(F/L)$ by the weaker envelope and total integral $O(L^{-\eta})$. Its squared integral is therefore $o(1)$, proving the claim. On a line with index $d$, $a_{xy}/n=\ell_v(d/n)+O_v(1/n)$ by counting primitive steps, since the chord function is continuous piecewise linear. Integrating the squared histograms gives \eqref{slope}.
+
+Finally $D'(t)=e^t(t-1)/(1+t)^3$. The minimum on $[0,c_*]$ occurs at $1$, and the diagonal lines of slope one realise every integer size from one to $n$. This proves the last assertion.
+\end{proof}
+
 \paragraph{Reproducibility and status.}
-The accompanying script checks finite coefficient identities, transfers to fixed size and examples using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
+The accompanying scripts check finite coefficients, transfers to fixed size, merge probabilities and cleared-line products using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
 
 
 \small
@@ -378,8 +721,9 @@ The accompanying script checks finite coefficient identities, transfers to fixed
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
 \bibitem{BB} F. Bencs and P. Buys, Optimal zero-free regions for the independence polynomial of bounded degree hypergraphs, \href{https://arxiv.org/abs/2306.00122}{arXiv:2306.00122}.
 \bibitem{CP} V. \v{C}ekanavi\v{c}ius and S. Y. Novak, Compound Poisson approximation, \emph{Probability Surveys} \textbf{19} (2022). \href{https://doi.org/10.1214/22-PS8}{doi:10.1214/22-PS8}.
+\bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
 \bibitem{LP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/linear-paths/linear-paths.pdf}{When can independent lifetimes predict isolation in a linear hypergraph?} Project draft.
 \bibitem{SL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Project draft.
-\bibitem{ED} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?} Project draft, Section 7.
+\bibitem{ED} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?} Project draft, Sections 1--3 and 7.
 \end{thebibliography}
 \end{document}
