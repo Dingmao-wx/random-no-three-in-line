@@ -100,7 +100,9 @@ Let $P^{(j)}$ be the law of all $j$ isolates in random order given $I=j$, and le
  S_n^{(j)}(\mathbf x)=\sum_{i<k}S(\widehat x_i,\widehat x_k,D(x_i,x_k)).
 \]
 
-For each point index and each prime take two independent sequences of uniform base-$p$ digits, independently across indices and primes. For a pair $i,k$ let $E_{ik,p}$ be the number of initial digit positions at which the two coordinates agree between the indices, stopping just before the first mismatch. Define
+The reference array uses the local visibility limit of Martineau \cite[Proposition 3.6 and the subsequent remark on the full gcd profile]{Ma}. Here we verify residue convergence and tightness for the boundary weights and compute the signed correction under isolation.
+
+For each point index and each prime $p$ take two independent sequences of uniform base-$p$ digits, independently across indices and primes. For a pair $i,k$ let $E_{ik,p}$ be the number of initial digit positions at which the two coordinates agree between the indices, stopping just before the first mismatch. Define
 \[
  D_{ik}^\infty=\prod_p p^{E_{ik,p}},\qquad
  \mathbf D=(D_{ik}^\infty)_{i<k},\qquad
