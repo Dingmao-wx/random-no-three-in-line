@@ -909,3 +909,6 @@ name = "DegreeMarks"
 
 [[lean_lib]]
 name = "LineMarks"
+
+[[lean_lib]]
+name = "BoundaryPairs"

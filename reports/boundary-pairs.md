@@ -21,3 +21,19 @@ This is a focused alternative manuscript. The [79-page boundary draft](../manusc
 5. Section 7 uses two different size transfers. With a polynomial gap from the square root, compare three binomial averages. Near the square root, use the second difference of a single label to control changes in the number of pattern-preserving moves. Section 8 allows the competitor to alter each marginal independently.
 
 Run Python 3.10 or later with `python -B manuscripts/boundary-pairs/check_pairs.py`. The finite checks compare two ways to group primitive directions, check the projected Palm inequality on a tiny square and inspect every two-deletion square for grids of sides three and four. The transcript shows preasymptotic behavior. It is not evidence for convergence of the ratio on page 2. Rebuild the PDF in the source directory with three runs of `pdflatex -no-shell-escape -halt-on-error pairs.tex`.
+
+### Formal verification scope
+
+[Lean source](../lean/BoundaryPairs.lean) · [Printed statements](boundary-pairs-statements.txt) · [Axiom trace](boundary-pairs-axioms.txt)
+
+* `height_fraction` and `axial_share` use Mathlib bounds for $\pi$ and $e$. Given $G\ge1$ the scalar ratio on page 2 is strictly below $43/100$. Identifying $G$ with the integral of the squared density and proving that this ratio is the correct limit are paper steps.
+* `list_test` bounds the absolute half-sum of differences for an empty outcome and a finite list of other outcomes. The upper bound uses an envelope for discrepancies of the wrong sign. `singleton_error` and `discarded_mass` give auxiliary bounds for the lists.
+* `row_loss` sums weighted losses given a row bound. `complement_surplus` bounds probability surplus on a finite event from log likelihood control. `union_cost` handles the complementary product bound.
+
+These eight results cover finite inequalities. The joint approximation, lattice asymptotics, deconditioning and product-law infimum are not formalized here. From the lean directory run
+
+~~~sh
+lake build BoundaryPairs
+lake env lean --trust=0 CheckBoundaryPairs.lean
+lake env lean --trust=0 PrintBoundaryPairs.lean
+~~~

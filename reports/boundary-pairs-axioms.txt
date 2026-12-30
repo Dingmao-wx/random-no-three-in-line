@@ -1,0 +1,8 @@
+'BoundaryPairs.height_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.axial_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.list_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.singleton_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.discarded_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.row_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.complement_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryPairs.union_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+BoundaryPairs.height_fraction : 43 / 200 < 2 * (6 / Real.pi ^ 2) - 1
+BoundaryPairs.axial_share (G : ℝ) (hG : 1 ≤ G) :
+  (1 - Real.exp 1 / 4) / (1 - Real.exp 1 / 4 + 2 * (2 * (6 / Real.pi ^ 2) - 1) * G) < 43 / 100
+BoundaryPairs.list_test.{u_1} {ι : Type u_1} (s : Finset ι) (P Q : ι → ℝ) (p0 q0 : ℝ) (hp : p0 + ∑ i ∈ s, P i = 1)
+  (hq : q0 + ∑ i ∈ s, Q i = 1) (h0 : p0 ≤ q0) (err : ι → ℝ) (he : ∀ i ∈ s, 0 ≤ err i) (h : ∀ i ∈ s, Q i ≤ P i + err i) :
+  let tv := (|p0 - q0| + ∑ i ∈ s, |P i - Q i|) / 2;
+  q0 - p0 ≤ tv ∧ tv ≤ q0 - p0 + ∑ i ∈ s, err i
+BoundaryPairs.singleton_error (p q P Q : ℝ) (h : q + Q ≤ p + P) (hq : 0 ≤ Q) : q ≤ p + P
+BoundaryPairs.discarded_mass.{u_1} {ι : Type u_1} (s : Finset ι) (j : ι → ℕ) (p : ι → ℝ) (hp : ∀ i ∈ s, 0 ≤ p i)
+  (hj : ∀ i ∈ s, 2 ≤ j i) : ∑ i ∈ s, p i * ↑(j i) ≤ ∑ i ∈ s, p i * (↑(j i) * (↑(j i) - 1))
+BoundaryPairs.row_loss.{u_1} {ι : Type u_1} (s : Finset ι) (N : ι → Finset ι) (r p : ι → ℝ) (D : ℝ)
+  (hp : ∀ x ∈ s, 0 ≤ r x) (hd : ∀ x ∈ s, ∑ y ∈ N x, p y ≤ D) : ∑ x ∈ s, ∑ y ∈ N x, r x * p y ≤ D * ∑ x ∈ s, r x
+BoundaryPairs.complement_surplus.{u_1} {ι : Type u_1} (s : Finset ι) (r z : ι → ℝ) (c : ℝ) (hr : ∀ i ∈ s, 0 ≤ r i)
+  (hz : ∀ i ∈ s, 0 < z i) : c * ∑ i ∈ s, r i - ∑ i ∈ s, r i * |Real.log (z i) - c| ≤ ∑ i ∈ s, r i * (z i - 1)
+BoundaryPairs.union_cost.{u_1} {ι : Type u_1} (s : Finset ι) (k : ι → ℝ) (h : ∀ i ∈ s, k i ∈ Set.Icc 0 1) :
+  1 - ∏ i ∈ s, (1 - k i) ≤ ∑ i ∈ s, k i
