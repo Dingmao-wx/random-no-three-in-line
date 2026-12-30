@@ -1,0 +1,47 @@
+JointOutputs.from_reports.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {R : Type u_4} [DecidableEq R] (I : Finset α)
+  (J : Finset β) (p : α → β → ℝ) (x : α → R) (y : β → R) (F : R → ℝ) (w a : α → ℝ) (v d : β → ℝ)
+  (hp : ∀ i ∈ I, ∀ j ∈ J, 0 ≤ p i j) (hr : ∀ i ∈ I, (∑ j ∈ J, if x i = y j then p i j else 0) = w i * (1 - a i))
+  (hc : ∀ j ∈ J, (∑ i ∈ I, if x i = y j then p i j else 0) = v j * (1 - d j)) :
+  JointOutputs.Moves I J p (fun i j => if x i = y j then p i j else 0) w a (F ∘ x) v d (F ∘ y)
+JointOutputs.move_comparison.{u_1, u_2} {α : Type u_1} {β : Type u_2} {I : Finset α} {J : Finset β} {p u : α → β → ℝ}
+  {w a f : α → ℝ} {v d g : β → ℝ} (b : β → ℝ) (h : JointOutputs.Moves I J p u w a f v d g)
+  (hf : ∀ i ∈ I, 0 ≤ f i ∧ f i ≤ 1) :
+  JointOutputs.average I w f a a ≤ JointOutputs.average J v g b d + JointOutputs.discrepancy I J p a b
+JointOutputs.square_identity.{u_1} {α : Type u_1} (I : Finset α) (w f a d : α → ℝ) :
+  JointOutputs.average I w f a a + JointOutputs.average I w f d d =
+    2 * JointOutputs.average I w f a d + ∑ i ∈ I, w i * f i * (a i - d i) ^ 2
+JointOutputs.product_curvature.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {I : Finset α}
+  {J : Finset β} {K : Finset γ} {p u : α → β → ℝ} {q t : α → γ → ℝ} {w a f d : α → ℝ} {v e g : β → ℝ} {z c l : γ → ℝ}
+  (b : β → ℝ) (r : γ → ℝ) (h : JointOutputs.Moves I J p u w a f v e g) (k : JointOutputs.Moves I K q t w d f z c l)
+  (hf : ∀ i ∈ I, 0 ≤ f i ∧ f i ≤ 1) :
+  2 * JointOutputs.average I w f a d - JointOutputs.average K z l c r - JointOutputs.average J v g b e ≤
+    JointOutputs.discrepancy I K q d r + JointOutputs.discrepancy I J p a b - ∑ i ∈ I, w i * f i * (a i - d i) ^ 2
+JointOutputs.square_witness.{u_1} {α : Type u_1} (x y z t : α → ℤ) (h : x ≠ y ∧ z = t ∨ x = y ∧ z ≠ t) :
+  ∃ i, 1 ≤ (x i - y i - z i + t i) ^ 2
+JointOutputs.spectral_weight (p k : ℝ) (hp : p ≤ 1 / 2) (hk : 1 ≤ k) :
+  k / (1 - p) + k * (k - 1) / (1 - p) ^ 2 ≤ 4 * k ^ 2
+JointOutputs.spectral_sum.{u_1} {α : Type u_1} (I : Finset α) (p : ℝ) (k c : α → ℝ) (hp : p ≤ 1 / 2)
+  (hk : ∀ i ∈ I, k i = 0 ∨ 1 ≤ k i) :
+  ∑ i ∈ I, (k i / (1 - p) + k i * (k i - 1) / (1 - p) ^ 2) * c i ^ 2 ≤ 4 * ∑ i ∈ I, k i ^ 2 * c i ^ 2
+JointOutputs.parseval.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] (I : Finset α) (J : Finset β) (w : α → ℝ)
+  (χ : β → α → ℝ) (c : β → ℝ) (h : ∀ j ∈ J, ∀ k ∈ J, ∑ i ∈ I, w i * χ j i * χ k i = if j = k then 1 else 0) :
+  ∑ i ∈ I, w i * (∑ j ∈ J, c j * χ j i) ^ 2 = ∑ j ∈ J, c j ^ 2
+JointOutputs.common_sign.{u_3} {γ : Type u_3} (J : Finset γ) (f : ℝ) (e : γ → ℝ) (hf : f = 0 ∨ f = 1)
+  (he : ∀ j ∈ J, 0 ≤ e j ∧ e j ≤ 1) : (∑ j ∈ J, |f - e j|) ^ 2 = (∑ j ∈ J, (f - e j)) ^ 2
+JointOutputs.local_formula.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [DecidableEq β] (I : Finset α)
+  (J : Finset β) (K : Finset γ) (w f : α → ℝ) (e : α → γ → ℝ) (χ : β → α → ℝ) (c k : β → ℝ)
+  (hf : ∀ i ∈ I, f i = 0 ∨ f i = 1) (he : ∀ i ∈ I, ∀ j ∈ K, 0 ≤ e i j ∧ e i j ≤ 1)
+  (ho : ∀ j ∈ J, ∀ l ∈ J, ∑ i ∈ I, w i * χ j i * χ l i = if j = l then 1 else 0)
+  (hd : ∀ i ∈ I, ∑ j ∈ K, (f i - e i j) = ∑ j ∈ J, k j * c j * χ j i) :
+  ∑ i ∈ I, w i * (∑ j ∈ K, |f i - e i j|) ^ 2 = ∑ j ∈ J, k j ^ 2 * c j ^ 2
+JointOutputs.mean_exp.{u_2} {β : Type u_2} (J : Finset β) (v l : β → ℝ) (s : ℝ) (hv : ∀ j ∈ J, 0 ≤ v j)
+  (hm : ∑ j ∈ J, v j = 1) (hl : s ≤ ∑ j ∈ J, v j * l j) : Real.exp s ≤ ∑ j ∈ J, v j * Real.exp (l j)
+JointOutputs.forced_moment.{u_1, u_2} {α : Type u_1} {β : Type u_2} (I : Finset α) (J : Finset β) (p s : α → ℝ)
+  (v : β → ℝ) (l : α → β → ℝ) (hp : ∀ i ∈ I, 0 ≤ p i) (hv : ∀ j ∈ J, 0 ≤ v j) (hm : ∑ j ∈ J, v j = 1)
+  (hgain : ∀ i ∈ I, s i ≤ ∑ j ∈ J, v j * l i j) (hcost : ∀ j ∈ J, ∑ i ∈ I, p i * Real.exp (l i j) ≤ 1) :
+  ∑ i ∈ I, p i * Real.exp (s i) ≤ 1
+JointOutputs.quadratic_exp (x : ℝ) (h : 0 ≤ x) : x ^ 2 ≤ Real.exp x
+JointOutputs.moment_atom (t b : ℝ) (ht : 0 ≤ t) (hb : 0 ≤ b) : t ^ 2 + t ≤ b ^ 2 + b + (2 * b + 2) * Real.exp (t - b)
+JointOutputs.coding_energy.{u_1} {α : Type u_1} (I : Finset α) (p t : α → ℝ) (b bad : ℝ) (hp : ∀ i ∈ I, 0 ≤ p i)
+  (ht : ∀ i ∈ I, 0 ≤ t i) (hb : 0 ≤ b) (hm : ∑ i ∈ I, p i = Real.exp (-b)) (he : ∑ i ∈ I, p i * Real.exp (t i) ≤ 1)
+  (hr : bad ≤ ∑ i ∈ I, p i * t i) : ∑ i ∈ I, p i * t i ^ 2 + bad ≤ 3 * Real.exp (-b) * (1 + b) ^ 2

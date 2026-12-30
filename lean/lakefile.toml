@@ -924,3 +924,6 @@ name = "FacetPressure"
 
 [[lean_lib]]
 name = "SliceCurvature"
+
+[[lean_lib]]
+name = "JointOutputs"

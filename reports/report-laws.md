@@ -27,3 +27,20 @@ The [earlier report comparison](https://github.com/Dingmao-wx/random-no-three-in
 Run `python -B manuscripts/report-laws/check_laws.py` with Python 3.10 or newer. The script checks the binomial coefficients and kernel bounds through $N=36$. It enumerates the 65,536 maps from three bits to two bits, tests (2.3) on every event via the positive mass of the signed excess, and checks the mixed difference cost against the squared resampling calculation at bias $1/3$. It also tests forced prefixes on all nonempty families of three-bit words in every order. This tests the witness step, not the entire exponential moment bound.
 
 The table computes exact probabilities by counting assignments at each weight and uses rational arithmetic up to display. Its last column is the absolute mass of the residual in Lemma 4.1 divided by the absolute mass of the observed change. These are finite examples with additional unused inputs. The rank-four example tracks the center, and the clique and formula examples track the count. They check the sign and coefficient separately from the proof. They do not establish the stated asymptotics. Build the paper with three runs of `pdflatex -no-shell-escape -halt-on-error laws.tex` in manuscripts/report-laws.
+
+## Lean scope
+
+[Proofs](../lean/JointOutputs.lean) · [Hypotheses and statements](report-laws-statements.txt) · [Axioms](report-laws-axioms.txt)
+
+* `from_reports` restricts a coupling to unchanged entries given its safe row and column masses. `move_comparison` transports the weight along those entries. `product_curvature` derives the analogue of (2.3) for two finite couplings satisfying these identities. `square_witness` supplies an integer mixed difference when an edge status changes.
+* `spectral_sum` gives the factor four after the derivative expansion. `parseval` proves the finite weighted identity under orthonormality, and `local_formula` uses it under the diagonal generator identity. The construction of the full biased basis and its derivative action remain paper arguments.
+* `forced_moment` gives the exponential moment under an average log gain and a probability budget per order. `coding_energy` derives the second moment estimate from that bound, a mass identity and the contribution from failing inputs. Its pointwise proof avoids tail integration. Constructing the forcing order and establishing reversibility for the resampling process remain paper steps.
+* These 15 results were checked using Lean 4.19.0, prebuilt pinned Mathlib and `--trust=0`. The complete slice comparison including its ends, the analytic extraction lemma and the circuit bounds have not been formalized. The related [earlier module](https://github.com/Dingmao-wx/random-no-three-in-line/blob/2a1c9cc823d2f02c091da6cac0aac59611f6b2e8/lean/SliceCurvature.lean) contains the finite mixture identity used in both papers.
+
+With the dependencies installed run in the lean directory
+
+~~~sh
+lake build JointOutputs
+lake env lean --trust=0 CheckJointOutputs.lean
+lake env lean --trust=0 PrintJointOutputs.lean
+~~~
