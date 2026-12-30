@@ -67,3 +67,19 @@ lake build DegreeMarks
 lake env lean --trust=0 CheckDegreeMarks.lean
 lake env lean --trust=0 PrintDegreeMarks.lean
 ~~~
+
+### Lean checks for Section 7
+
+[LineMarks.lean](../lean/LineMarks.lean) has ten finite results. [Statements](degree-marks-lines-statements.txt) and [axioms](degree-marks-lines-axioms.txt) are recorded separately.
+
+* `average_basis` and `average_inverse` prove a right inverse of binomial averaging on every real polynomial of degree at most $N$, including the constant and degree $N$ cases. The normalized binomial coefficient at size $k$ maps to a monomial in the retention probability. This is an exact identity independent of the asymptotic scale.
+* `quad_identity` and `quad_zero` check the quadratic correction given the binomial variance. `mixture_bound` propagates a uniform conditional replacement error through a finite signed sum in the absolute mass norm.
+* `identify_bit`, `line_factor`, `pair_coefficient`, `score_split` and `exponent_gaps` check individual algebraic steps. In the score split, $d$ denotes the expected second log derivative divided by the square of the mean slope.
+
+The conditional coupling, approximation error, uniform inverse norm, grid limit and decision formulas are paper arguments. These checks do not constitute a formal proof of Theorem 7.1 or Corollary 7.2.
+
+~~~sh
+lake build LineMarks
+lake env lean --trust=0 CheckLineMarks.lean
+lake env lean --trust=0 PrintLineMarks.lean
+~~~

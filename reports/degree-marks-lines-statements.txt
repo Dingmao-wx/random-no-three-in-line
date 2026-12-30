@@ -1,0 +1,20 @@
+LineMarks.average_basis {N i : ℕ} (hi : i ≤ N) (r : ℝ) : LineMarks.average N r (LineMarks.basis N i) = r ^ i
+LineMarks.average_inverse (N : ℕ) (r : ℝ) (a : ℕ → ℝ) :
+  (LineMarks.average N r fun k => ∑ i ∈ Finset.range (N + 1), a i * LineMarks.basis N i k) =
+    ∑ i ∈ Finset.range (N + 1), a i * r ^ i
+LineMarks.quad_identity (N m t : ℝ) (hN : 1 < N) :
+  (t ^ 2 + (m + t) * (1 - (m + t) / N) - (1 - 2 * m / N) * t - m * (1 - m / N)) / (1 - 1 / N) = t ^ 2
+LineMarks.quad_zero (N m : ℝ) : LineMarks.quad N m 0 = -m * (1 - m / N) / (1 - 1 / N)
+LineMarks.mixture_bound.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (s : Finset ι) (v : Finset κ) (a : ι → ℝ)
+  (q : ι → κ → ℝ) (p : κ → ℝ) (ε : ℝ) (hq : ∀ i ∈ s, ∑ x ∈ v, |q i x - p x| ≤ ε) :
+  ∑ x ∈ v, |∑ i ∈ s, a i * q i x - (∑ i ∈ s, a i) * p x| ≤ (∑ i ∈ s, |a i|) * ε
+LineMarks.identify_bit (r U V : ℝ) : 1 - r + r * (1 - U) * (1 - V) - (1 - r * U) * (1 - r * V) = r * (1 - r) * U * V
+LineMarks.line_factor (a : ℕ) (r : ℝ) : (1 - r) ^ (a + 1) + (↑a + 1) * r * (1 - r) ^ a = (1 - r) ^ a * (1 + ↑a * r)
+LineMarks.pair_coefficient.{u_1} {ι : Type u_1} (s : Finset ι) (p z : ι → ℝ) (joint : ι → ι → ℝ) :
+  (∑ i ∈ s, ∑ j ∈ s, joint i j * z i * z j) / 2 - (∑ i ∈ s, p i * z i) ^ 2 / 2 =
+    (∑ i ∈ s, ∑ j ∈ s, (joint i j - p i * p j) * z i * z j) / 2
+LineMarks.score_split (k h T v d residual : ℝ) :
+  ((k - h + T) ^ 2 - h * (1 + v) + d * (k - h) + residual) / 2 =
+    ((k - (h - (v + d) / 2)) ^ 2 - h - ((v + d) / 2) ^ 2) / 2 + (k - h) * T + (T ^ 2 - k * v) / 2 + residual / 2
+LineMarks.exponent_gaps (α τ : ℝ) (d : ℕ) (hp : 0 < τ) (ha : α ≤ 1 / 2 - τ) (hd : 3 < ↑d * τ) :
+  3 * α - 1 ≤ α - 2 * τ ∧ 1 + ↑d * (α - 1 / 2) < -2 ∧ 3 * α + τ / 2 - 1 ≤ α - 3 * τ / 2 ∧ 2 * α - 1 < 0

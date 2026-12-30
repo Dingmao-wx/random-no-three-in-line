@@ -906,3 +906,6 @@ name = "CountLattice"
 
 [[lean_lib]]
 name = "DegreeMarks"
+
+[[lean_lib]]
+name = "LineMarks"
