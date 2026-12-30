@@ -1,0 +1,41 @@
+FacetPressure.symmetric_change.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (T : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+  (cyc : ∀ (a b c : V), ((T a) b) c = ((T b) c) a) (x v : V) :
+  ((T (x + v)) (x + v)) (x + v) + ((T (x - v)) (x - v)) (x - v) = 2 * ((T x) x) x + 6 * ((T x) v) v
+FacetPressure.mixed_bound.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (T : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+  (cyc : ∀ (a b c : V), ((T a) b) c = ((T b) c) a) (x y v : V) (s : ℝ) (hs : 0 ≤ s) (hsmall : s < 1)
+  (hpos : 0 ≤ ((T x) x) y) (hv : (1 - s) • v = s • x - y) :
+  ((T x) v) v ≤ (((T x) y) y + s ^ 2 * ((T x) x) x) / (1 - s) ^ 2
+FacetPressure.restriction.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (T : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+  (cyc : ∀ (a b c : V), ((T a) b) c = ((T b) c) a) (x y v : V) (s τ H H₁ H₂ b B ε : ℝ) (hs : 0 ≤ s) (hsmall : s < 1)
+  (ht : 0 ≤ τ) (hpos : 0 ≤ ((T x) x) y) (hv : (1 - s) • v = s • x - y) (hx : ((T x) x) x + τ * H ≤ b + ε)
+  (hq : B ≤ ((T (x + v)) (x + v)) (x + v) + τ * H₁) (hq' : b ≤ ((T (x - v)) (x - v)) (x - v) + τ * H₂)
+  (hh : H₁ + H₂ - 2 * H ≤ 4 * Real.log 2 * s) :
+  B - b ≤ 2 * ε + 4 * Real.log 2 * τ * s + 6 * (((T x) y) y + s ^ 2 * ((T x) x) x) / (1 - s) ^ 2
+FacetPressure.midpoint_translation (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  3 * |a - b| ^ 3 ≤ 8 * ((a ^ 3 + b ^ 3) / 2 - ((a + b) / 2) ^ 3)
+FacetPressure.entropy_half (u : ℝ) (hu : 0 ≤ u) (hu' : u ≤ 1) :
+  (1 + u) * Real.log (1 + u) + (1 - u) * Real.log (1 - u) ≤ 2 * Real.log 2 * u
+FacetPressure.entropy_atom (u : ℝ) (hu : |u| ≤ 1) :
+  (1 + u) * Real.log (1 + u) + (1 - u) * Real.log (1 - u) ≤ 2 * Real.log 2 * |u|
+FacetPressure.entropy_gap.{u_1} {ι : Type u_1} (I : Finset ι) (p u : ι → ℝ) (s : ℝ) (hp : ∀ i ∈ I, 0 ≤ p i)
+  (hu : ∀ i ∈ I, |u i| ≤ 1) (hs : ∑ i ∈ I, p i * |u i| = 2 * s) :
+  ∑ i ∈ I, p i * ((1 + u i) * Real.log (1 + u i) + (1 - u i) * Real.log (1 - u i)) ≤ 4 * Real.log 2 * s
+FacetPressure.hit_remainder (s r j : ℝ) (hs : s < 1) : 0 - 1 - (r * s - j) / (1 - s) = (j - 1 - (r - 1) * s) / (1 - s)
+FacetPressure.column_charges.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (I : Finset ι) (J : Finset κ) (x : κ → ℝ)
+  (a : ι → κ → ℝ) (f : ι → ℝ) (B : ℝ) (hx : ∀ j ∈ J, 0 ≤ x j) (hrow : ∀ i ∈ I, f i ≤ ∑ j ∈ J, a i j * x j)
+  (hcol : ∀ j ∈ J, ∑ i ∈ I, a i j ≤ B) : ∑ i ∈ I, f i ≤ B * ∑ j ∈ J, x j
+FacetPressure.power_cutoff (t x : ℝ) (ht : 0 ≤ t) (hx : 0 ≤ x) : t * x ^ 5 ≤ t ^ 6 + x ^ 6
+FacetPressure.nested_charge.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (I : Finset ι) (J : Finset κ) (x : κ → ℝ)
+  (a : ι → κ → ℝ) (W t c : ℝ) (hx : ∀ j ∈ J, 0 ≤ x j) (ha : ∀ i ∈ I, ∀ j ∈ J, 0 ≤ a i j)
+  (hrow : ∀ i ∈ I, ∑ j ∈ J, a i j ≤ W) (hcol : ∀ j ∈ J, ∑ i ∈ I, a i j ≤ W)
+  (hlo : ∀ i ∈ I, c ≤ ∑ j ∈ J, a i j * x j ^ 5) (ht : 0 ≤ t) (hsmall : 2 * W * t ^ 6 ≤ t * c) :
+  ↑I.card * (t * c / 2) ≤ W * ∑ j ∈ J, x j ^ 6
+FacetPressure.geometric_load (q : ℝ) (hq : 0 ≤ q) (h1 : q < 1) (n : ℕ) : ∑ i ∈ Finset.range n, q ^ i ≤ 1 / (1 - q)
+FacetPressure.mixed_forcing (A B C I h : ℝ) (cost : h ≤ A + B + C + I) (ha : 6 * A ≤ h) (hb : 6 * B ≤ h)
+  (hc : 6 * C ≤ h) : h / 2 ≤ I
+FacetPressure.cap_penalty (w loss mesh reg T c : ℝ) (hw : w ≤ loss + mesh + reg) (hT : 0 < T) (h : c ≤ T ^ 3 * w) :
+  c / T ^ 3 - (mesh + reg) ≤ loss
+FacetPressure.no_local_cube.{u_3} {X : Type u_3} [MeasurableSpace X] (μ : MeasureTheory.Measure X) (E : ℕ → Set X)
+  (f : X → ℝ) (c : ℝ) (hc : 0 < c) (hm : ∀ (i : ℕ), MeasurableSet (E i)) (hn : Antitone E) (hz : μ (⋂ i, E i) = 0)
+  (hl : ∀ (i : ℕ), MeasureTheory.IntegrableOn (fun x => f x ^ 3) (E i) μ → c ≤ ∫ (x : X) in E i, f x ^ 3 ∂μ) (i : ℕ) :
+  ¬MeasureTheory.IntegrableOn (fun x => f x ^ 3) (E i) μ

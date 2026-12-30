@@ -21,3 +21,24 @@ The earlier [location and shape manuscript](https://github.com/Dingmao-wx/random
 ## Reproduction
 
 Run `python -B manuscripts/facet/check_facet.py` with Python 3.10 or later. The tests use rational or integer arithmetic except for a separate scalar entropy test with a tolerance of $10^{-13}$. They test finite identities and examples, not the limiting results. Run `pdflatex -no-shell-escape -halt-on-error facet.tex` three times inside manuscripts/facet with the sibling grid directory in place.
+
+## Lean scope
+
+[Proofs](../lean/FacetPressure.lean) · [Statements with hypotheses](facet-statements.txt) · [Axioms](facet-axioms.txt)
+
+The 15 checked theorems isolate the following steps.
+
+* For a cyclic trilinear form, `restriction` derives the exclusion bound from the displacement relation, objective inequalities, one positivity condition and an entropy bound. The entropy lemmas treat the scalar comparison. The construction of admissible competitors for a given reference measure remains a paper argument.
+* `midpoint_translation` proves the pointwise cubic inequality. `hit_remainder` treats the scalar term in the higher-degree comparison. `mixed_forcing` and `cap_penalty` isolate the final algebraic deductions.
+* `nested_charge` proves the finite weighted summation step using a sixth-power cutoff in place of concavity. `geometric_load` bounds finite geometric sums. The passage to infinitely many layers and the derivation of the row estimates remain in the manuscript.
+* `no_local_cube` applies continuity of the set integral to decreasing measurable sets with null intersection. A uniform positive lower bound wherever the cubic integral is finite rules out integrability on every such band. The analytic lower bound itself, the affine geometry, the Radon estimates and the probabilistic transfer are outside the formalization.
+
+With the pinned Mathlib dependency available, run the following in `lean/`.
+
+```sh
+lake build FacetPressure
+lake env lean --trust=0 CheckFacetPressure.lean
+lake env lean --trust=0 PrintFacetPressure.lean
+```
+
+The recorded checks used Lean 4.19.0 with `--trust=0` and prebuilt dependencies. All 15 axiom lists contain only `propext`, `Classical.choice` and `Quot.sound`.

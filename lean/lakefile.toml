@@ -918,3 +918,6 @@ name = "IsolateExperiments"
 
 [[lean_lib]]
 name = "SharedHubs"
+
+[[lean_lib]]
+name = "FacetPressure"
