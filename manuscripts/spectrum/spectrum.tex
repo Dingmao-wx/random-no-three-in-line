@@ -108,6 +108,7 @@ For example, if $\max_i F_i(t)\le m^{-1+o(1)}$, every limit is on $a=1$, so all 
 This extra hypothesis cannot be discarded.
 
 \paragraph{Context.}
+The random exposure in Lemma~\ref{expose} is a product-measure version of the satisfiability coding argument of Paturi, Pudl\'ak and Zane \cite{PPZ}. See also the sensitivity interpretation in \cite[Section 6.3]{GSTW}.
 The lower influence bound used below is the monotone biased edge-isoperimetric inequality, discussed by Ellis, Keller and Lifshitz \cite{EKL}.
 We give its short entropy proof in the time parametrisation used here.
 The conditional exponential model in Section~\ref{paths} is the common-shock construction of Marshall and Olkin \cite{MO}.
@@ -139,6 +140,8 @@ Consequently for $z\ge1$,
 \end{lemma}
 
 \begin{proof}
+Avoidance is a conjunction of clauses $\bigvee_{x\in e}\neg X_x$ for $e\in\calH$.
+A dangerous absence is a variable with a critical clause. In the coding argument of \cite{PPZ}, a variable last in such a clause saves one guess. Here the saved guess is a zero of probability $e^{-s}$, giving a weight factor $e^s$.
 Expose the presence bits in a fixed order.
 Call a step forced if setting its bit to one would complete a member using earlier present bits.
 When forced, insist on a zero and multiply the weight by $e^s$, setting the weight to zero on failure. At any other step keep the weight.
@@ -156,6 +159,11 @@ The relative entropy $D(Q\|P)=\phi(s)$ is the sum of expected one-bit divergence
 Under this conditioning a bit is either forced to zero, with divergence $s$, or retains its original law. The sum is $s\E_s B_s$.
 Integrating the two derivative inequalities gives \eqref{growth}, with the empty family immediate.
 \end{proof}
+
+It is useful to distinguish two derivative bounds. For the increasing event of containing a member put $G(p)=1-F(-\log(1-p))$.
+The small-minterm inequality of Friedgut, Kahn and Shikhelman \cite[Theorem 2.1]{FKS} gives $pG'(p)\le rG(p)$.
+The upper bound in \eqref{mgf} reads $s(1-p)G'(p)\le r F(s)\log(1/F(s))$.
+In particular it retains the small avoidance probability when $G$ is near one. We use the exponential moment itself in the backward comparison.
 
 Both derivative constants are optimal. Singleton constraints give equality on the left.
 For a single $r$-set the cost is $-\log(1-(1-e^{-s})^r)\sim s^r$ at zero and the elasticity tends to $r$.
@@ -616,6 +624,12 @@ The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manusc
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proofs, text and verification code using earlier project notes, manuscripts and the cited literature. This draft awaits independent review.
 
 \begin{thebibliography}{9}
+\bibitem{PPZ} R. Paturi, P. Pudl\'ak and F. Zane,
+\href{https://courses.cs.washington.edu/courses/cse599i/24sp/papers/PaturiPudlakZane_1997_focs.pdf}{Satisfiability coding lemma}, FOCS 1997.
+\bibitem{GSTW} P. Gopalan, R. Servedio, A. Tal and A. Wigderson,
+\href{https://arxiv.org/abs/1604.07432}{Degree and sensitivity: tails of two distributions}, arXiv:1604.07432.
+\bibitem{FKS} E. Friedgut, J. Kahn and C. Shikhelman,
+\href{https://arxiv.org/abs/1312.2432}{Thresholds and expectation-thresholds of monotone properties with small minterms}, arXiv:1312.2432.
 \bibitem{EKL} D. Ellis, N. Keller and N. Lifshitz,
 \href{https://arxiv.org/abs/1702.01675}{On a biased edge isoperimetric inequality for the discrete cube}, arXiv:1702.01675.
 \bibitem{MO} A. W. Marshall and I. Olkin,
