@@ -1,0 +1,7 @@
+Host 3 sites, 1 triples, 8 subsets, 4 biases passed
+Host 7 sites, 7 triples, 128 subsets, 8 biases passed
+Host 15 sites, 35 triples, 32768 subsets, 16 biases passed
+z   exact normalized variances at l = 10, 20, 30   limit
+0.5 0.728272599 0.736219119 0.736463864 0.736471756
+1.0 0.592565423 0.606082027 0.606516627 0.606530660
+1.5 0.598590637 0.620358934 0.621064983 0.621087786

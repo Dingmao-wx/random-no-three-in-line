@@ -14,6 +14,14 @@ If $\liminf\tau>0$, the report laws at fixed size and under independent sampling
 
 For the distinct question of a positive lower bound on testing distance, compute the derivative of a weighted mean in Proposition 5.1. A response bounded away from zero suffices. There is no claim that the converse holds. Lemma 2.1 and Proposition 2.2 also apply to other reports whenever their safe moves meet the stated conditions.
 
+## Exact limits for fixed regional counts
+
+The [revised paper](../manuscripts/safe-moves/moves.pdf#page=10) adds three results.
+
+* Theorem 8.1 treats a fixed number of disjoint vertex sets of size at least a fixed fraction of the host. Under the same assumptions as Theorem 1.1 with $\tau$ bounded below, compute the **exact** product mean and covariance of the vector of isolate counts and the sample size. The approximating Gaussian for fixed size uses the product mean and the Schur complement of the size coordinate. Round both Gaussian laws coordinate by coordinate. The approximation is in total variation with a polynomial error. No local limit in the supremum norm is claimed.
+* Theorem 9.1 assumes uniformity at least three and requires the scaled codegrees of orders two through $r-1$ to vanish. Form the matrix $J$ of pair degrees times $p^{r-1}$ with zero diagonal. Its negative term in (9.2) comes from a direct edge. Its square comes from a two-edge path. The response vanishes for **all** sequences of fixed-dimensional macroscopic counts exactly under the degree condition in Corollary 9.2. This is distinct from cancellation for just the total count.
+* On the grid put $t=m\sqrt{\log n}/n$. At any positive finite limit of $t$, (10.2) gives the limiting distance for each fixed spatial partition with positive areas and boundaries of area zero. For the total count alone the distance tends to zero at a unique parameter $0.74699<t_*<0.74700$. A fixed two-cell partition separating a sufficiently small corner square retains a positive limit even there. Formula (10.4) optimizes over fixed partitions **after** taking limits. It gives a lower bound for the full labelled experiment.
+
 ## Review priorities
 
 1. In (2.3), the forward walk is uniform among moves preserving the report. The numerator for each likelihood factor is the reverse fraction at the **next** set. Stop at the first bad set, including that last step in the variation. A lower bound is needed only for the denominators. The split by direction is made once for the starting event before averaging over lengths. The reverse inequality in (1.2) needs the additional concentration estimate (2.4).
@@ -21,6 +29,10 @@ For the distinct question of a positive lower bound on testing distance, compute
 3. In (3.1) a vertex already covered by a proposed completion can acquire protection via a different edge. The second sum covers such changes. In Lemma 3.3 count the designated root with its factor in (3.2). When joining terms, start at the shared vertex even when it is not that root. Center under independent sampling, then compare the increasing upper-tail event to the slice.
 4. The normalization of the [modified log-Sobolev estimate](https://arxiv.org/pdf/2004.05833#page=4) gives a rate $1/N$ for each transposition. In Lemma 4.1 clipping is necessary for the rare exceptional set estimate. Compare the add-one coupling with [Penrose and Yukich](https://doi.org/10.1214/aoap/1015345393). The host here is finite and may have no geometry.
 5. At large grid densities, use the unsafe counts and variance on a slice. Forcing a bounded number of sites must preserve the small probability of link avoidance. This explains the deletion of entire lines before the estimate (6.3).
+
+6. In Section 8 use one-step shifts both for the count vector and for the sample size. Check the mixed derivative bound (8.5) before squaring the conditional variance sum. After smoothing the joint law, condition on a shrinking band and return to the actual slice by (8.3). Conditioning directly on a single atom could lose the whole estimate. Compare [Röllin and Ross](https://doi.org/10.3150/13-BEJ590) on smoothing of lattice laws and [Bhattacharya, Das and Mukherjee](https://arxiv.org/abs/2011.03026) on motif counts from vertex samples.
+7. In Section 9 the truncation argument must control centered variances. When the union of two stars contains a cycle, expose a shortest cycle first. Its last edge must have a new site, which is why uniformity two is excluded from that formula. Count all three choices of which star supplies a direct connecting edge.
+8. In Section 10 verify the change of variables between charts for steep and shallow directions. In the integer certificate the upper corners give the lower response. The certificate approximates the integral in the limiting model. It does not bracket a finite-grid zero.
 
 ## Scope and overlap
 
@@ -31,6 +43,8 @@ The [boundary manuscript](boundary-pairs.md) compares the labelled law with **in
 ## Reproduction
 
 Run `python -B manuscripts/safe-moves/check_moves.py` with Python 3.10 or later and assertions enabled. The program tests every simple host on four vertices using any subset of the possible edges of sizes two through four, plus three specified nine-vertex hosts. It verifies the edge balance by exact report, both endpoint values of the linear inequalities for (3.1), and the weighted drift bound by maximizing over all weights. For both walk directions it enumerates paths of length at most three, stopping when one safe fraction vanishes. It compares exact forward and reverse probabilities and checks the cumulative variation bound at every prefix. It does not test the asymptotic estimates. Build moves.tex in its own directory with three passes of `pdflatex -no-shell-escape -halt-on-error moves.tex`.
+
+Run `python -B manuscripts/safe-moves/check_zero.py` for the [integer crossing certificate](safe-moves-zero.txt) and `python -B manuscripts/safe-moves/check_binary.py` for the [variance checks](safe-moves-binary.txt). The [certificate code](../manuscripts/safe-moves/check_zero.py) uses integer moments and rational arithmetic including the outward rounding. The [binary example](../manuscripts/safe-moves/check_binary.py) verifies the first two moments exactly by subset enumeration at enough biases for polynomial interpolation on 3, 7 and 15 sites. Its separate decimal table illustrates convergence using the exact finite formula.
 
 ## Lean scope
 

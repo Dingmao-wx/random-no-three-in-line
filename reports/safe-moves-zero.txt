@@ -1,0 +1,5 @@
+Mesh subdivisions per reflected axis: 131072
+Polynomial degree: 13
+t 74699/100000 response times 10^9 in (7713, 12352)
+t 747/1000 response times 10^9 in (-8170, -3532)
+Certified 0.74699 < t_star < 0.74700

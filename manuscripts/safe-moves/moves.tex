@@ -53,7 +53,11 @@ We prove this by choosing a direction on the subset lattice separately
 for each sample and comparing paths of moves that preserve the report.
 On the square grid the testing distance passes from one to zero
 at sample size $n/\sqrt{\log n}$. Throughout the critical window it
-stays bounded away from both endpoints.
+stays bounded away from both endpoints. For counts in any fixed
+regular spatial partition we determine the limiting testing distance.
+At a unique parameter between $0.74699$ and $0.74700$ the total
+count loses all asymptotic testing power, while two regional
+counts still distinguish the models.
 \end{abstract}
 
 \section{An experiment on the subset lattice}
@@ -118,9 +122,30 @@ advance near a corner or the center.
 
 The grid example concerns the information in the isolated points,
 which belong to every maximum subset of the sample in general
-position. It leaves the limiting distance at fixed $t>0$ open.
-For the middle line a count can detect the difference, but even
-the entire labelled set cannot distinguish almost perfectly.
+position. It leaves the limiting distance for the full set at fixed $t>0$ open.
+For any fixed regional partition we can say more.
+
+\begin{theorem}[A loss of information in the total count]\label{blind}
+Suppose $t\to t_0\in(0,\infty)$ on the grid of Theorem~\ref{grid}.
+For counts of isolates in a fixed finite partition of the unit
+square into positive-area sets with boundary of area zero, the
+testing distance has the explicit limit in Section~\ref{space}.
+For the total count this limit vanishes at exactly one value
+$t_0=t_*$, where
+\[
+                   0.74699<t_*<0.74700 .
+\]
+A single partition into a sufficiently small corner square and
+its complement has positive limiting distance for every $t_0>0$.
+\end{theorem}
+
+This is a statement about all tests of the count, including tests
+depending on $n$. To prove it we approximate count vectors in
+total variation on general hypergraphs (Theorem~\ref{counts}).
+An explicit covariance formula in terms of one matrix of pair
+degrees then leads to a chord integral on the square. The limit
+for the full labelled set is not inferred by taking increasingly
+fine partitions.
 
 \paragraph{Background and method.}
 A comparison by second Fourier moments in \cite{joint} implies
@@ -746,8 +771,601 @@ positive limiting probability one cannot replace the power by
 one with a single constant valid for all events.
 
 
+
+\section{Gaussian approximation of regional counts}\label{gauss}
+
+We now observe $k$ counts instead of the entire labelled set.
+Assume \eqref{range} with $\tau\ge b>0$. Choose disjoint vertex
+sets $B_1,\ldots,B_k$ with $|B_i|\ge aN$, for fixed $a>0$
+and $k$. Put $Y_i=|I(S)\cap B_i|$ and $K=|S|$.
+Use the exact independent-sampling means and covariance
+\begin{equation}\label{blocks}
+ \mu=\E_pY,\qquad
+ G=m^{-1}\operatorname{Cov}_p(Y,K)=
+ \begin{pmatrix}V&c\\ c^\top&1-p\end{pmatrix},
+ \qquad V_0=V-\frac{cc^\top}{1-p},
+\end{equation}
+where the covariance is that of the concatenated vector.
+Write $\mathcal N_\#(\mu,mV)$ for the law of a Gaussian with
+these parameters rounded to the nearest lattice point in
+each coordinate. Set $d=k+1$ and $\nu=1/(8d+20)$.
+
+\begin{theorem}\label{counts}
+The eigenvalues of $G$ are bounded above and away from zero.
+For the independent and uniform samples respectively,
+\[
+ \TV(\mathcal L_p(Y),\mathcal N_\#(\mu,mV))+
+ \TV(\mathcal L_m(Y),\mathcal N_\#(\mu,mV_0))=O(m^{-\nu}).
+\]
+The constants depend only on $a,b,B,r,k$. In particular the
+testing distance of the vector equals $\Psi(s)+O(m^{-\nu})$ with
+$s=c^\top V^{-1}c/(1-p)$ and
+\begin{equation}\label{psi}
+ \Psi(s)=2\bigg[\Phi\bigg(\sqrt{\frac{-\log(1-s)}s}\bigg)
+ -\Phi\bigg(\sqrt{\frac{-(1-s)\log(1-s)}s}\bigg)\bigg]
+\end{equation}
+where $\Phi$ is the standard normal distribution function and
+$\Psi(0)=0$.
+\end{theorem}
+
+The centering under both laws is the same exact product mean.
+No rate of convergence of the host parameters is required.
+For a comparison with related normal approximation problems,
+\cite{BDM} treats sampled motif counts and \cite{RR} studies
+lattice smoothing including isolates in a random graph with
+independent edges. We require estimates for a vertex sample
+from a deterministic host, including after fixing the sample
+size. We give the smoothing argument since weak convergence
+alone could miss a congruence constraint.
+
+\subsection{Shifts by a single lattice step}
+
+On the $j$-slice write $L_j$ for the law of $Y$.
+Uniformly over $m/2\le j\le 2m$ we claim
+\begin{equation}\label{smooth}
+ \TV(L_j,L_{j+1})+\max_{i\le k}\TV(L_j,L_j+e_i)=O(m^{-1/2}),
+\end{equation}
+where $+e_i$ denotes translation.
+The first term follows from \eqref{balance} by subtracting the
+common mean of the two safe fractions and using Lemma~\ref{many}
+and their variances $O(1/m)$ from Section~\ref{concentration}.
+The endpoint $j+1$ is covered by the estimates through $3m$.
+
+For the second term, restrict additions to absent sites in $B_i$
+that complete no edge. In reverse these are deletions of isolates
+in $B_i$. Their fractions, with denominators $N-j$ and $j+1$,
+have equal means bounded away from zero. Indeed conditional
+on the proposed vertex, all completions can be avoided with
+positive probability by the decreasing-event argument of
+Lemma~\ref{many} with no planted sites.
+Their variances are $O(1/m)$. For the addition count times $p$,
+a flip at $z$ costs at most the constant and first sum of
+\eqref{U}, and for the deletion count at most $1+(r-1)T_z$,
+so the swap argument applies. Counting these moves shows
+$\TV(L_j+e_i,L_{j+1})=O(m^{-1/2})$ as above, proving \eqref{smooth}.
+
+Let $Z=(Y,K)$ under independent sampling. It follows that
+\begin{equation}\label{allshifts}
+ \max_{\ell\le d}\TV(\mathcal L(Z),\mathcal L(Z+e_\ell))
+       =O(m^{-1/2}).
+\end{equation}
+For the last coordinate use also that the binomial law has
+distance from its unit translate equal to its largest atom,
+by unimodality. Levels outside the central range have exponentially
+small mass. For a unit vector $w$, choose $\ell$ with
+$|w_\ell|\ge1/\sqrt d$. Translate by $\lfloor\delta\sqrt m\rfloor e_\ell$
+for sufficiently small fixed $\delta$ so the distance is at most
+$1/2$. The projected means differ by $\gg\sqrt m$.
+Chebyshev applied on either side of their midpoint gives
+$\Var(w^\top Z)\gg m$. The upper bound follows from the
+product variance inequality and Lemma~\ref{poly}.
+
+\subsection{A characteristic function estimate}
+
+Fix such a $w$ and put $F=w^\top Z$.
+For any two different sites $z,i$, the following deterministic
+bounds hold with constants depending on rank:
+\begin{align}
+ |\partial_i F|&\le C(1+T_i),\notag\\
+ |\partial_z\partial_i F|&\le C\left(
+ \sum_{e\supset\{i,z\}}X_{e\setminus\{i,z\}}
+ +\sum_{\substack{f\ni z,\ i\notin f}}
+ X_{f\setminus\{z\}}\!
+ \sum_{v\in f\setminus\{z\}}\sum_{\substack{e\supset\{i,v\}\\z\notin e}}
+ X_{e\setminus\{i,v\}}\right).
+ \label{second}
+\end{align}
+Indeed inserting $z$ can change what inserting $i$ does through
+a new completion containing both, or by covering a previously
+isolated vertex that the insertion of $i$ would have covered.
+These are the two sums. The size coordinate has zero mixed
+difference.
+
+Expose the independent variables in vertex order. With
+$h_i=\E[\partial_iF\mid X_1,\ldots,X_{i-1}]$ the normalized
+martingale differences are $D_i=(X_i-p)h_i/\sqrt m$.
+Write $v_i=p(1-p)h_i^2/m$, $A_j=\sum_{i\le j} v_i$,
+$\sigma^2=\E A_N=w^\top G w$. Then
+\begin{equation}\label{quad}
+ \sum_i\E|D_i|^3=O(m^{-1/2}),\quad
+ \sum_i\E v_i^2=O(m^{-1}),\quad
+ \Var A_N=O(m^{-1}).
+\end{equation}
+The first two use the bounded moments in Lemma~\ref{poly} and
+conditional Jensen. For the third, $|\partial_z(m A_N)|$ is bounded by
+\[
+ p\sum_{i>z}|\partial_z h_i|\left(|h_i|_{X_z=0}+|h_i|_{X_z=1}\right).
+\]
+Here the subscripts denote evaluation of the absolute value.
+Bound the first factor by the conditional mean of the right
+side of \eqref{second}, and the second by the two conditional
+bounds using $1+T_i$. Each product term specifies at most three
+edges connected to $z$. Every other specified vertex contributes
+an indicator or a factor $p$, including $i$ by the prefactor.
+Indeed averaging a monomial over the unexposed coordinates replaces
+each distinct unexposed indicator by $p$. Products of these
+conditional means may repeat a charge, which only reduces the
+bound. The rooted edge sum in Lemma~\ref{poly}, applied to two
+such terms together, bounds the second moment by a constant.
+The product variance inequality yields $\Var(m A_N)=O(m)$.
+
+For clarity we give the short analytic step. For real $s$ put
+$u=s^2/2$ and let $R(x)=e^x$ for $x\le0$, $R(x)=2-e^{-x}$
+for $x>0$. This function is bounded by two in absolute value,
+has a 1-Lipschitz derivative and $R'=R$ below zero. Telescope
+the expectations of
+\[
+ e^{\mathrm i s\sum_{i\le j}D_i}R(u(A_j-\sigma^2)).
+\]
+Conditional on the past, the new exponential factor has mean
+$1-u v_j$ up to an error bounded by
+$|s|^3\E[|D_j|^3\mid X_1,\ldots,X_{j-1}]/6$.
+Expand the new $R$ to first order about the previous argument.
+Since $v_j$ is predictable, the remaining error per step is
+bounded by $C u^2v_j^2+2u v_j\ind_{\{A_{j-1}>\sigma^2\}}$,
+besides the third moment term times two. The indicated increments
+sum to at most $(A_N-\sigma^2)_+$. The final $R$ differs from
+one by at most $u|A_N-\sigma^2|$. By \eqref{quad},
+\begin{equation}\label{cf}
+ \left|\E e^{\mathrm i s(F-\E F)/\sqrt m}
+         - e^{-s^2\sigma^2/2}\right|
+ \le C(1+|s|^4)/\sqrt m .
+\end{equation}
+
+
+\subsection{Conditioning through a short band}
+
+Add independent uniform noise on $[-1/2,1/2)^d$ to $Z$ before
+centering and scaling by $\sqrt m$. Write $U$ for the result.
+This smoothing preserves distances between lattice laws with
+the same centering and scale. For a translation by $x$,
+\eqref{allshifts} bounds the change of law in total variation
+by $C\|x\|_1$. For the fractional part of a lattice step in one
+coordinate the distance is exactly that fraction of the
+one-step distance, by integrating the piecewise constant densities.
+Bound \eqref{cf} still holds with a larger constant by the size
+of the added noise.
+
+Set $h=m^{-1/(4d+10)}$. Convolve both $U$ and $\mathcal N(0,G)$
+with a centered Gaussian of covariance $h^2 I_d$. Each convolution
+costs $O(h)$ in total variation by the translation bound and
+the uniform eigenvalue bounds. Fourier inversion and \eqref{cf}
+bound the supremum of the density difference after convolution by
+$O(m^{-1/2}h^{-d-4})$. Integrate on the ball of radius $1/h$
+and use bounded second moments outside it. This gives
+\[
+ \TV(\mathcal L(U),\mathcal N(0,G))
+ \le C(h+m^{-1/2}h^{-2d-4}+h^2)=O(h).
+\]
+For independent sampling project to the first $k$ coordinates.
+For fixed size condition on the last coordinate belonging to
+$[-\sqrt h,\sqrt h]$. The Gaussian band has probability
+$\asymp\sqrt h$, hence conditioning costs at most $O(\sqrt h)$
+in distance between the two laws. The conditional Gaussian
+projection is within $O(\sqrt h)$ of $\mathcal N(0,V_0)$ by
+the Gaussian regression formula and bounded inverse covariance.
+The actual projection mixes smoothed $L_j$ with
+$|j-m|\le\sqrt{hm}+1$. By \eqref{smooth} this costs $O(\sqrt h)$
+relative to the smoothed $L_m$. Undoing the scaling and rounding
+gives the first assertion of Theorem~\ref{counts}.
+
+Since smoothing preserved the distance, it remains to compare
+the two continuous Gaussian laws. Whiten by $V^{-1/2}$ and
+rotate along $V^{-1/2}c$. Only one variance changes, from one
+to $1-s$. The densities cross at absolute coordinate
+$\sqrt{-(1-s)\log(1-s)/s}$ for $s>0$, giving \eqref{psi}.
+For $s=0$ they agree. This proves the theorem.
+
+\section{An explicit covariance from pair degrees}\label{matrix}
+
+In this section assume $r\ge3$ and strengthen \eqref{range} to
+\begin{equation}\label{thin}
+ \max_{2\le j<r}p^{r-j}\Delta_j=o(1).
+\end{equation}
+No positive lower bound on $\tau$ is needed.
+Put $\lambda_v=p^{r-1}d_v$, $\alpha_v=e^{-\lambda_v}$ and
+$J_{vx}=p^{r-1}|\{e:v,x\in e\}|$ for $x\ne v$, with $J_{vv}=0$.
+Use $\langle f,g\rangle=N^{-1}\sum_v f_v g_v$ and let $M_f$
+denote pointwise multiplication. The row sums of $J$ are
+$(r-1)\lambda_v$.
+
+\begin{theorem}\label{pair}
+Uniformly for deterministic $|f|,|g|\le1$, the product law satisfies
+\begin{align}
+ m^{-1}\operatorname{Cov}_p(F_f,F_g)
+ &=\langle f,[M_\alpha+M_\alpha(J^2-J)M_\alpha]g\rangle+o(1),
+ \label{operator}\\
+ m^{-1}\operatorname{Cov}_p(F_f,K)
+ &=\langle f,\alpha(1-(r-1)\lambda)\rangle+o(1).
+ \label{K}
+\end{align}
+\end{theorem}
+
+\subsection{Truncating at the level of variances}
+For $l\ge1$ approximate the isolate indicator at $v$ by
+\[
+ X_v P_l(T_v),\qquad P_l(t)=\sum_{a=0}^l(-1)^a\binom ta .
+\]
+Write $F_f^{(l)}$ for the corresponding weighted sum. We claim
+\begin{equation}\label{truncate}
+ \lim_{l\to\infty}\limsup_{N\to\infty}
+ m^{-1}\Var_p(F_f-F_f^{(l)})=0
+\end{equation}
+uniformly. We give details because a bound on the absolute mean
+error per vertex would not imply this estimate.
+
+At a root $v$ the moments of $T_v$ agree up to $o(1)$ at every
+fixed order with those of a Poisson variable of mean $\lambda_v$.
+Indeed in each factorial moment expose distinct incident edges
+in order. If two share a second vertex, expose that pair first.
+The second edge meets the first in between two and $r-1$ sites,
+giving $o(1)$ cost by \eqref{thin}. The remaining costs are
+bounded. For edges disjoint off $v$ the unrestricted count
+$d_v^a$ at weight $p^{a(r-1)}$ is accurate to $o(1)$, since
+repeated edges cost $O(p^{r-1})$ and other intersections
+are covered by the same bound. Conditional on a specified
+edge through $v$ being forced present, the corresponding
+moments agree with those of one plus that Poisson variable.
+In this case first expose any additional edge that meets the
+forced edge off $v$, then argue as before. All estimates are uniform.
+
+The absolute truncation error for the zero indicator is bounded
+by $\binom{T_v}{l}$ by the alternating binomial identity.
+On flipping $z$, its own error contributes at most this bound
+at $z$. For other roots a change is possible only for a completed
+edge through $z$. Thus the remaining absolute change is at most
+\[
+ 2\sum_{e\ni z} X_{e\setminus\{z\}}
+          \sum_{v\in e\setminus\{z\}}\binom{T_v|_{X_z=1}}l.
+\]
+Squaring costs a factor at most $4(r-1)T_z$ times the sum of the
+squared binomials with the same edge indicators. Condition on
+the indicated edge being present, then use Cauchy--Schwarz
+with the bounded second moment of $T_z$ and the fourth moment
+of each binomial. For fixed $l$ the latter is given up to $o(1)$
+by the forced Poisson calculation. As $l\to\infty$ it tends to
+zero uniformly by domination by $2^{4(1+Z)}$ for
+$Z\sim\operatorname{Poisson}(B)$. The weights of the incident
+edges sum to $\lambda_z$. The root term is handled without
+forcing. The product variance inequality proves \eqref{truncate}.
+
+\subsection{The two possible connections}
+The diagonal contributions of the exact indicators divided
+by $m$ give $\langle f,\alpha g\rangle+o(1)$ by the same
+zero-count approximation. For the off-diagonal sum use the
+truncations. This is justified by \eqref{truncate}, the $O(m)$
+variance bound and Cauchy--Schwarz, applying the same argument
+to the diagonal terms separately with the single-root error
+estimate.
+
+Each term in a truncated indicator is a star of distinct edges
+containing its center, with sign $(-1)^{\#\text{edges}}$ and
+support including its center even for the empty star. Two stars
+with disjoint supports have zero covariance. If they meet, their
+monomial covariance is $p^{|\text{union}|}(1-p^{|\text{intersection}|})$.
+At fixed $l$ the total union weight of intersecting stars is
+$O_l(m)$ by choosing the first root at cost $Np$ and exposing
+edges in connected order as in Lemma~\ref{poly}. Thus one can
+drop the factor in parentheses with $o(m)$ error.
+
+After merging duplicate edges, only unions whose bipartite
+incidence graph is a tree matter to this precision. If two
+different edges meet in at least two vertices, expose them first
+as above. Otherwise a shortest incidence cycle uses at least
+three edges, with consecutive edges sharing one vertex and no
+extra intersections between cycle edges. Expose them in cyclic
+order. The last edge meets the preceding union in exactly two
+vertices and costs $o(1)$ by \eqref{thin}, since $r\ge3$.
+For three edges the three shared vertices are distinct by
+simplicity of the cycle. For longer cycles an additional
+intersection would shorten the cycle. All further exposures
+cost $O_l(1)$, with only boundedly many choices of roles.
+
+For two different centers in an incidence tree the connecting
+path has either one edge of the hypergraph or two. Define
+$E_l(x)=\sum_{a=0}^l(-x)^a/a!$. In the following counts each
+additional unordered group of $a$ branches at a center $v$
+contributes $(-\lambda_v)^a/a!$ up to negligible total error.
+Indeed require each new edge to avoid the other vertices already
+specified. Relaxing this requirement in the independent branch
+count costs at most $O_l(p^{r-1}\Delta_2)=o(1)$ at each step.
+
+\begin{itemize}
+\item A single connecting edge through $v,x$ can be selected
+by the first star, the second, or both. After the first root
+charge, its weight summed over choices is $J_{vx}$.
+The respective signed factors for remaining branches are
+\[
+ -E_{l-1}(\lambda_v)E_l(\lambda_x),\quad
+ -E_l(\lambda_v)E_{l-1}(\lambda_x),\quad
+ E_{l-1}(\lambda_v)E_{l-1}(\lambda_x).
+\]
+Their sum tends uniformly to $-\alpha_v\alpha_x$.
+\item For a path through an intermediate vertex $z$ the two
+edges must be selected at their respective ends. Their weight
+is $J_{vz}J_{zx}$, with remaining factor
+$E_{l-1}(\lambda_v)E_{l-1}(\lambda_x)$. The unrestricted
+product permits a second edge meeting the first away from $z$,
+including a return to $v$. Its erroneous weight in that product
+is $O_r(p^{r-1}\Delta_2)$ per first choice after summing over
+all second endpoints. Thus we obtain the full matrix square.
+\end{itemize}
+The bounded row sums allow passage to the limit in $l$ after
+taking the large-host limit. For the covariance with $K$ use
+only a singleton second support. Its diagonal contribution
+is $\alpha_v$, and only the first star can supply a connecting
+edge, giving $-\alpha_v\sum_x J_{vx}$. This proves
+Theorem~\ref{pair}.
+
+\subsection{When all large regions lose their signal}
+
+\begin{corollary}\label{flat}
+Under \eqref{range}, \eqref{thin}, $r\ge3$ and $\tau\ge b>0$,
+the testing distance tends to zero for every fixed number of
+disjoint cell counts satisfying the size assumption of
+Theorem~\ref{counts}, allowing the cells to vary with the host,
+if and only if
+\[
+       \frac1N\sum_v |\lambda_v-1/(r-1)|\longrightarrow0.
+\]
+\end{corollary}
+\begin{proof}
+Equations \eqref{psi} and \eqref{K} and the eigenvalue bounds
+prove sufficiency. Otherwise along a subsequence one of the two
+signs of $\alpha_v(1-(r-1)\lambda_v)$ accounts for an absolute
+sum of order $N$, since $\lambda_v$ is bounded. The corresponding
+set has size $\gg N$. Count only this set, taking the whole host
+off the subsequence. Its response stays separated from zero
+on the subsequence.
+\end{proof}
+
+For a check take the triples $\{x,y,x+y\}$ on the $N=2^l-1$
+nonzero binary vectors of length $l$, with distinct nonzero $x,y$.
+Each pair lies in one triple and each link is a perfect matching.
+Suppose $p\sqrt N\to z>0$. The corollary applies at $z=1$.
+For the total count the limiting product variance divided by $m$
+from \eqref{operator} is
+\[
+ e^{-z^2/2}+(z^4-z^2)e^{-z^2}.
+\]
+One can verify both signs independently. Given a site present
+its isolation probability is $a=(1-p^2)^{(N-1)/2}$. Given two
+present their joint isolation probability is
+\[
+ q=(1-p)(1-4p^2+4p^3-p^4)^{(N-3)/4}.
+\]
+Indeed the third site must be absent and the remaining cosets
+of the span of the pair each carry a four-cycle of forbidden
+pairs. Thus $\log(q/a^2)=-p+Np^3+O(p^2)$ and the exact normalized
+variance $a-pa^2+(N-1)p(q-a^2)$ has the claimed limit.
+
+
+\section{The limiting spatial experiment}\label{space}
+
+Scale sites by $1/(n-1)$ into $D_0=[0,1]^2$ and let
+$t\to t_0\in(0,\infty)$. Use Lebesgue measure on $D_0$ and
+write $A_0=6/\pi^2$. For a direction $v$ write
+$I_v(x)=\{s:x+sv\in D_0\}$ and $\ell_v(x)=|I_v(x)|$.
+Define the operator
+\begin{equation}\label{chord}
+ (J_*f)(x)=A_0 t_0^2
+ \sum_{v}\int_0^1 \ell_v(x)
+              \int_{I_v(x)} f(x+sv)\,ds\,du ,
+ \qquad v=(1,\pm u),\ (u,\pm1).
+\end{equation}
+The sum runs over the four indicated charts. Put
+\[
+ \lambda=J_*1/2,\quad \alpha=e^{-\lambda},\quad
+ b_*=\alpha(1-2\lambda),\qquad
+ V_*=M_\alpha+M_\alpha(J_*^2-J_*)M_\alpha .
+\]
+For a fixed partition as in Theorem~\ref{blind} let $f_i$ be the
+cell indicators. With inner products now taken in $L^2(D_0)$ set
+\begin{equation}\label{distance}
+ V_{ij}^*=\langle f_i,V_*f_j\rangle,\qquad
+ c_i^*=\langle f_i,b_*\rangle,\qquad
+ \lim_{n\to\infty}\TV(\mathcal L_m(Y),\mathcal L_p(Y))
+             =\Psi((c^*)^\top(V^*)^{-1}c^*).
+\end{equation}
+
+\subsection{From lattice sums to chords}
+For continuous $f$ the discrete $J$ applied to its sampled
+values converges uniformly to the sampled $J_*f$.
+To see this, take a primitive direction of height $q$ and
+normalize it to $v$ of maximum coordinate modulus one.
+If the line through a site has $M$ other sites, each pair
+with the given site has $M-1$ possible third vertices on it.
+Writing $h=q/(n-1)$, its contribution before multiplication
+by $p^2$ is
+\[
+ h^{-2}\ell_v(x)\int_{I_v(x)} f(x+sv)\,ds+
+ O\big(h^{-1}\|f\|_\infty+h^{-2}\omega_f(2h)\big),
+\]
+by the mesh sum including the removal of the central site.
+Here $\omega_f$ is the modulus of continuity. The error summed
+over $O(q)$ directions per height is $o(n^2\log n)$ by splitting
+at a small multiple of $n$. The exceptional axes and diagonals
+contribute $O(n^2)$.
+
+For each chart, the primitive directions contribute the measures
+\[
+ \frac1{\log n}\sum_{2\le q<n}\frac1{q^2}
+ \sum_{\substack{1\le a<q\\(a,q)=1}}\delta_{a/q}
+ \ \Longrightarrow\ A_0\,du .
+\]
+Indeed the count in an interval is its length times $\varphi(q)$
+up to the divisor count by M\"obius inversion, and the divisor
+counts weighted by $q^{-2}$ are summable. On $u\ge\epsilon>0$
+the integrand in \eqref{chord} is jointly continuous in $x,u$
+by the interval endpoints. Uniform convergence follows by compactness
+there and boundedness on the omitted interval. This also proves
+$J_*f$ continuous. The matrices are symmetric with bounded row
+sums. The limit is bounded and self-adjoint on $L^2$, by taking
+inner products first on continuous functions. Cell indicators
+can be approximated in mean square by continuous functions
+simultaneously on the continuum and asymptotically on the grids,
+since their boundaries have area zero. This suffices also for the
+squared operator by writing its form as an inner product of two
+images. Theorem~\ref{pair} applies since $p\Delta_2=o(1)$.
+The convergence of the blocks of \eqref{blocks} and
+Theorem~\ref{counts} prove \eqref{distance}.
+
+\subsection{The unique zero of the total response}
+
+Write $\lambda(x,y)=A_0 t_0^2 R(x,y)$. By reflections and
+coordinate exchange it suffices to take $0\le x\le y\le1/2$.
+We claim that
+\begin{equation}\label{shape}
+ R(x,y)=1+x\left(2+\log\frac{1-x}{x}
+                      +(1-2y)\log\frac{y}{1-y}\right)
+\end{equation}
+with continuous boundary values. Indeed write the chord length
+as the sum of the two ray lengths. The sum over directions of
+half the sum of their squares is one, by integrating area from
+the point with Jacobian $|s|$ in the four charts. For the product
+of the two ray lengths, combine the shallow and steep charts
+of each slope sign by changing variables to the absolute slope
+$u\in(0,\infty)$. The square of the parameter scaling cancels
+the Jacobian on the steep chart. For positive $a,b,c,d$,
+\[
+ \int_0^\infty\min(a,c/u)\min(b,d/u)\,du
+ =\min(bc,ad)\big(2+|\log(bc/ad)|\big)
+\]
+by splitting at $c/a,d/b$. Use $a=1-x$, $b=x$ and
+$(c,d)=(1-y,y)$ or $(y,1-y)$. Adding gives \eqref{shape}.
+
+On the reflected half-square $[0,1/2]^2$, $R$ is nondecreasing
+in each coordinate. On the ordered triangle the derivative in
+$y$ is nonnegative, and the derivative in $x$ equals
+$2-1/(1-x)$ plus
+$\log((1-x)/x)-(1-2y)\log((1-y)/y)\ge0$.
+Thus $1\le R\le2$, with both extremes attained.
+For $H(z)=(1-2z)e^{-z}$, the total response is
+\[
+ B(t_0)=\int_{D_0} H(A_0 t_0^2 R(x,y))\,dx\,dy.
+\]
+This is positive for $A_0t_0^2\le1/4$ and negative for
+$A_0t_0^2\ge1/2$. Between these values $H'(z)=(2z-3)e^{-z}$
+is strictly negative throughout the range of arguments.
+There is a unique zero. At the zero the integrand is strictly
+positive near the origin. Splitting off a small corner square
+therefore gives a nonzero response vector there. Elsewhere the
+sum of the two coordinates is already nonzero. This proves the qualitative
+claims of Theorem~\ref{blind} by \eqref{distance}.
+
+\subsection{How much can a fixed partition retain?}
+
+The supremum over all fixed partitions of the limits in
+\eqref{distance} equals
+\begin{equation}\label{opt}
+             \Psi\big(\langle b_*, V_*^{-1} b_*\rangle\big).
+\end{equation}
+Indeed the compression parameter is the supremum of
+$\langle f,b_*\rangle^2/\langle f,V_*f\rangle$
+over nonzero functions constant on the cells.
+The operator $J_*$ is positive semidefinite by integrating
+squared line integrals along each family of parallel lines,
+with the nonnegative chord length constant on each line.
+Hence, putting $g=\alpha f$,
+\[
+ \langle f,V_* f\rangle
+ =\langle f,(\alpha-\alpha^2)f\rangle+
+   \|(I-J_*)g\|_2^2+\langle g,J_*g\rangle,\qquad
+ \langle f,b_*\rangle=\langle (I-J_*)g,1\rangle.
+\]
+Since $\min(\alpha-\alpha^2)>0$, both $V_*$ and
+$V_*-b_*\otimes b_*$ are bounded below by a positive constant.
+The parameter is strictly less than one and is positive by the
+nonconstant shape. Cauchy--Schwarz in the $V_*$ inner product
+gives the optimum at $f=V_*^{-1}b_*$. Approximate it by functions
+on refining dyadic squares. The function $\Psi$ is increasing,
+as is seen by testing central intervals against a normal of
+decreasing variance. This proves \eqref{opt}. It gives a lower
+bound for the limit inferior of the full testing distance.
+Interchanging the supremum and the limit would require a separate
+argument about information at vanishing spatial scales.
+
+\subsection{An integer certificate for the crossing}
+
+Here are details of the supplied computation in
+\texttt{check\_zero.py}. On the reflected half-square use
+$M=2^{17}$ equal subdivisions per axis and average with equal
+weights $M^{-2}$. Since $H$ is decreasing in the relevant range,
+upper-right corners give a lower bound, and lower-left corners
+an upper bound. The following enclosures are rounded outwards.
+\[
+\begin{array}{crr}
+\toprule
+ t_0 &\multicolumn{2}{c}{10^9 B(t_0)}\\
+ &\text{lower}&\text{upper}\\
+\midrule
+0.74699&7713&12352\\
+0.74700&-8170&-3532\\
+\bottomrule
+\end{array}
+\]
+
+For reproducibility put $L=2M$, $S=10^{15}$, $P_0=L^2 S$.
+Let $l_i$ approximate $S\log((L-i)/i)$ from below. For $1\le i\le j\le M$
+the scaled shape $P_0R(i/L,j/L)$ is approximated by
+\[
+ A_i+i C_j,\qquad A_i=P_0+Li(2S+l_i),\qquad
+ C_j=-(L-2j)l_j .
+\]
+For each $k\le13$ compute the exact sum of these integer
+$k$th powers above the diagonal by the binomial formula using
+suffix sums of $C_j^a$ for $a\le k$. Double it and add the diagonal.
+To pass to the lower corners remove the last row and column,
+correct their intersection, and add the two axes where $R=1$.
+Thus only $O(M\cdot13^2)$ integer operations are needed for
+the moments apart from logarithms.
+
+For the logarithms take out a power of two and use
+$\log z=2\sum_{j\ge0}u^{2j+1}/(2j+1)$,
+$u=(z-1)/(z+1)\le1/3$, for $1\le z\le2$.
+In units of $1/S$ round down $u$, its square, successive
+odd powers by multiplication by that square, and the individual
+summands. The squared argument loses at most two units.
+Each odd power loses at most five by induction, since the
+previous error is multiplied by at most $1/9$. The tail after
+18 terms costs less than one unit. Even with 18 copies of
+$\log 2$ the total error in $l_i$ is below $20000$ units.
+Use Machin's formula and the alternating arctangent bounds at
+20 and 21 terms for $\pi$. Their interval width is below $10^{-25}$.
+Consequently the argument of $H$ changes by at most $10^{-10}$
+and stays in $[0,1]$. The degree-13 polynomial with coefficients
+$(-1)^k(2k+1)/k!$ has error at most $29/14!$ there by alternation
+of the tail. With $|H'|\le3$ the total error is below $10^{-8}$,
+included on both sides before rounding. This proves the numerical
+part of Theorem~\ref{blind}.
+
 \begingroup\small
 \begin{thebibliography}{9}
+\bibitem{BDM} B. B. Bhattacharya, S. Das and S. Mukherjee,
+\href{https://arxiv.org/abs/2011.03026}{Motif estimation via subgraph sampling: the fourth moment phenomenon}.
+\bibitem{RR} A. R\"ollin and N. Ross,
+\href{https://doi.org/10.3150/13-BEJ590}{Local limit theorems via Landau--Kolmogorov inequalities},
+Bernoulli 21 (2015), 851--880.
 \bibitem{FM} Y. Filmus and E. Mossel,
 \href{https://arxiv.org/abs/1507.02713}{Harmonicity and invariance on slices of the Boolean cube}.
 \bibitem{PY} M. D. Penrose and J. E. Yukich,
