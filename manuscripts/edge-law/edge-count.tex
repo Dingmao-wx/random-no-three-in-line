@@ -48,7 +48,7 @@ At every fixed window coordinate the improvement is smaller than $1/(n\log^b n)$
 Tuning the actual mean within order $1/\log n$ of a root of $(j-x)^2=x$ can increase it to order $(\log n)/n$.
 The rescaled improvement converges as a measure to explicit atoms.
 Their masses depend on the variance of a spatial score and survive rounding the sample size.
-We derive the boundary intensity and its first correction from the lattice lines through each site.
+For either rule, conditional on any fixed count of at least two, we also determine the signed correction to independence for the number of lattice sites between two isolates. Its entire leading variation is attained by testing whether the segment is primitive. The coefficient also determines the first Poisson error at the exact mean.
 \end{abstract}
 
 \noindent\small\textit{2020 Mathematics Subject Classification.}
@@ -136,6 +136,43 @@ The proof has three parts. The one-site calculation below identifies the drift o
 A comparison of finite differences with derivatives of Poisson laws gives the signed difference of the two experiments to precision $o(1/(nL^b))$.
 Finally we condition this signed density on the count. A change of sign within a count class is the only way projection can lose variation. Section~\ref{gain} gives the local profile, including the oscillation due to rounding, and integrates it to obtain \eqref{atoms}.
 
+\subsection{Visibility after conditioning on the count}
+
+Even if the sampling rule is known, there is a dependence between locations which the count cannot reveal. Fix $j\ge2$. Given $I=j$, choose two distinct isolates uniformly in order, with original sites $X,Y$. Compare with independent draws $X',Y'$ from the \emph{actual conditional marginal} of $X$ under the same rule. Set
+\[
+ D(x,y)=\gcd(|x_1-y_1|,|x_2-y_2|),\qquad D(x,x)=0,\qquad d_n=L^2/n .
+\]
+For distinct sites $D-1$ counts all interior lattice sites of the segment, sampled or not. Write $\Delta_j$ for the law of $D(X,Y)$ minus the law of $D(X',Y')$.
+
+Let $D_0,H$ be independent positive integers with
+\[
+ \Pr(D_0=k)=A/k^2,\qquad
+ \Pr(h\mid H)=\beta(h)^2,\qquad
+ \beta(h)=\frac1h\prod_{r\mid h,\ r\ {\rm prime}}\frac r{r+1}.
+\]
+The expression $\Pr(h\mid H)$ means the probability that $h$ divides $H$. Take independent prime exponents in $H$, with tails $\beta(r^a)^2$ at levels $a\ge1$. Only finitely many exponents are positive almost surely since $\sum_r (r+1)^{-2}<\infty$.
+
+\begin{theorem}[Visibility of a pair]\label{vis}
+For either rule and every fixed $j\ge2$, uniformly for bounded $v$, there is a common constant $\kappa>4/c_*$ given by \eqref{kg} such that
+\begin{equation}\label{gcdlimit}
+ d_n^{-1}\Delta_j\ \longrightarrow\ \kappa\big(\mathcal L(D_0H)-\mathcal L(D_0)\big)
+ \qquad\text{in }\ell^1(\mathbb Z_{\ge0}).
+\end{equation}
+Visibility alone captures the full leading variation of the segment statistic. With the product over primes,
+\[
+ \tfrac12\|\Delta_j\|_1\sim-\Delta_j(\{1\})
+ \sim d_n\kappa A\left(1-\prod_r(1-(r+1)^{-2})\right).
+\]
+For example, the excess probability of matching in both coordinates modulo two is asymptotic to $d_n\kappa/12$.
+\end{theorem}
+
+The same constant gives the intrinsic count error. Let $\mu_n=\E I$ under the rule in use, and $\kappa_s=\kappa$ for independent sampling, $\kappa_s=\kappa-4/c_*$ for fixed size. Section~\ref{arithmetic} proves
+\begin{equation}\label{charlier}
+ \sum_{i\ge0}\left|\Pr(I=i)-p_i(\mu_n)
+ \left[1+\frac{d_n\kappa_s}{2}\big((i-\mu_n)^2-i\big)\right]\right|=o(d_n).
+\end{equation}
+Here centring at the exact mean removes the much larger boundary drift. The loss of $4/c_*$ affects the count but cancels from the pair law.
+
 \subsection{The spatial estimates}
 
 \begin{theorem}[Arithmetic of the tangential density]\label{arith}
@@ -178,12 +215,12 @@ Section~\ref{sec:ensemble} compares the two sampling laws directly, including th
 $1-(\log\ell)/\ell+O(1/\ell)$ by \eqref{scale} and Theorem~\ref{mean}. Even after correcting this choice, \eqref{dep} rules out an $o(1/W)$ approximation by \emph{any} product of a depth and a tangential law. Indeed the distance of any such product from $Q_n$ is at least a third of the left side, by projection and the triangle inequality.
 
 \paragraph{Context and overlap.}
-Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
+Haukkanen and Merikoski \cite{HM} count segments and lines in rectangular grids. Ghosal \cite{G} uses a random construction and deletion for the extensible no-three-in-line problem. Penrose \cite{P} studies Poisson approximation for isolated vertices in a geometric graph with independent connection trials. Here all triples are fixed in advance, and their dependence extends across the board. Cilleruelo \cite{Ci} treats visibility configurations of independent lattice points. Our reference pair has the same marginal as the dependent pair, including finite-size bias. Equation~\eqref{charlier} has the classical Poisson--Charlier form (compare \cite{BKN}). We obtain it by a spatial expansion. The jump calculation below uses sawtooth series of the kind studied by Durand and Jaffard \cite{DJ}.
 
 This is an alternative version of the project manuscript \cite{E}.
 Sections 2--5 retain its boundary calculation and comparison of sampling rules from Sections 2--4 and 9.
 The leading spatial and last-rank laws also appear in \cite{B}.
-The convex-domain draft \cite{C} treats different shapes, and \cite{S} develops general finite difference estimates for hypergraphs.
+The convex-domain draft \cite{C} treats different shapes, and \cite{S} develops general finite difference estimates for hypergraphs and studies rare counts. We adapt its deletion proof in Section 5 and its line estimates in Section 7.
 The question addressed here in Section~\ref{gain} is how much variation projection loses beyond the common leading term. All proofs needed here are included. The results concern isolates and do not determine the largest size of a set in general position.
 
 \section{The edge weight and its derivatives}
@@ -461,93 +498,16 @@ For every fixed positive integer $q$,
 whenever $A(j/n)^2L-L+W$ stays bounded.
 \end{lemma}
 \begin{proof}
-Take a uniform $j$-set $S$ and $q$ distinct new sites, uniformly
-ordered from its complement. For each subset of the new sites
-consider the isolates after adding just that subset to $S$.
-Use the same spreading mark for each site throughout the cube.
-In the alternating sum defining the mixed difference the terms
-cancel in pairs if some coordinate never changes the isolated
-set. The expected signed measure is $\Delta^q P_j$ and each
-realization has norm at most $2^q$. We bound the probability
-that every coordinate matters somewhere.
-
-Call a new site an anchor if it is isolated at some corner where
-it is present. Such a site is isolated when added alone. For
-each remaining new site choose a corner at which its addition
-destroys an isolate at another site. This victim is either a new
-anchor or an old site isolated in $S$. Mark the latter victims
-as old anchors, with repetitions removed. Let $D$ be the set
-of new anchors, $O$ the old anchors and $H=D\cup O$.
-Here $|H|\le q$. Each of the other $q-|D|$ sites lies in
-a triple with a member of $H$ and a third site in $S$ or
-among the new sites. We can sum over the bounded number of
-choices of roles and orders of the anchors.
-
-Put $N=n^2$ and use $p=j/N$ in the one-site weights $w_x$.
-For specified distinct anchor positions, condition on $O\subset S$
-and on all the prescribed new sites being outside $S$.
-We need an upper bound on the probability of the necessary
-anchor conditions under this uniform law for the remaining
-base sites. We may also require any $l\le q$ further specified
-distinct base sites, disjoint from the anchors and new sites.
-The bound is
-\begin{equation}\label{en:anchor}
-                        C_q p^l\prod_{x\in H}w_x .
-\end{equation}
-Indeed first include those $l$ sites at cost $O_q(p^l)$ and
-ignore their bits in the remaining tests. At each anchor keep
-only lines containing no other anchor. On their punctured
-blocks the remaining base occupancy must be at most one.
-This holds even if some anchors are collinear, since each new
-anchor was tested alone. Dropping the joining lines costs a
-bounded factor in the product, since each omitted one-site
-factor is bounded away from zero. Removing the other specified
-positions from the blocks also costs a bounded factor.
-For Bernoulli bits on the remaining sites, the successive-block
-upper bound in the proof of \eqref{pencils} applies. The retained
-blocks meet pairwise in at most one site, and the logarithmic
-interaction is $O_q(1)$ by the same sum of cubes estimate.
-To pass to a uniform base size, use the decreasing event with
-rate $p-L/n^{3/2}$ and the ordering comparison of Section 3.
-This changes the product by a bounded factor, and the error
-$\exp(-\Omega(L^2))$ is negligible since $w_x\ge n^{-O(1)}$.
-This proves \eqref{en:anchor} uniformly in the excluded sites.
-
-We detail the summation over the remaining new positions.
-For fixed $H$ form a graph on nonanchors, joining two sites
-when they lie on a line through an anchor. Its maximum degree
-is $O_q(n)$ and its number of edges is $O_q(NL)$ by the row
-bound in Section 4. A site on a line through two anchors
-has at most $O_q(n)$ choices in all. The remaining new sites
-can therefore be covered by witnesses of three kinds.
-\begin{itemize}
-\item a position on a line through two anchors,
-\item adjacency to a base site outside $O$,
-\item an edge between two remaining new sites.
-\end{itemize}
-Choose one witness per site. In the graph of chosen edges
-between new sites retain a spanning tree in each nonsingleton
-component and drop its other requirements. A component of
-size $s\ge2$ has $O_q(NL\,n^{s-2})$ choices, by first choosing
-one edge. Singletons of the first kind cost $O_q(n)$ each.
-Group the other singletons according to equality of their base
-witnesses. A group of size $s\ge1$ with one common base witness
-costs $O_q(pNL\,n^{s-1})$ including the factor $p$ from
-\eqref{en:anchor}. This grouping is needed since a repeated
-witness is paid for only once. There are boundedly many such
-graphs and partitions. Dividing by $N^s$ in each group gives
-$O_q((L/n)^s)$ in all cases.
-
-For clarity, the probability of including $O$ and specifying
-all $q$ new positions is at most $C_q p^{|O|}N^{-q}$ before
-the conditional test. The preceding count uses $N^{-1}$ per
-nonanchor position. Summing the anchor weights with their
-remaining factors now costs at most
+We specialise the deletion argument of \cite[Section 2]{S}. Put $a=\lfloor n/L\rfloor$.
+Take a uniform $(j+q)$-set $B$, a uniform $2a$-subset $R$ of $B$, then a uniform $q$-subset $Q$ of $R$. Before spreading, write $\mathcal I$ for the set of isolates. By symmetry
 \[
- C_q\left(\sum_x p w_x\right)^{|O|}
-     \left(N^{-1}\sum_x w_x\right)^{|D|}=O_q(n^{-|D|})
+ \sum_{E\subseteq Q}(-1)^{|E|}\delta_{\mathcal I(B\setminus E)}
 \]
-by Theorem~\ref{mean}. This proves the lemma.
+has expectation $\Delta^q P_j$ after spreading. It has norm at most $2^q$ and vanishes if toggling some $y\in Q$ never changes the isolate set.
+
+Given $B,R$, let $T$ count sites attainable as isolates by deleting at most $q$ sites of $R$. For each attainable $x$ form a tree of depth at most $q$. Start with no deletions. Choose a pair completing a surviving triple with $x$ and branch on deleting either member, stopping if there is no pair or the depth is reached. Collect $x$ and all edge labels over all these trees into $U$, so $|U|\le T(1+2+\cdots+2^q)$. If deleting $y\ne x$ changes the status of $x$, the larger deletion set activates $x$ and hits every pair. Follow its choices through the tree. The path must use $y$, since the smaller set misses a pair. Thus noncancellation requires $Q\subseteq U$ and has conditional probability $O_q(T^q/a^q)$.
+
+Delete a uniform $a$-subset of $R$. Each attainable site survives as an isolate with probability at least a positive constant depending only on $q$, by prescribing at most $q$ deletions and one retention. Jensen's inequality bounds $\E T^q$ by $O_q(1)$ times the $q$th moment of the count at size $j+q-a$. This size stays in a bounded window, so \eqref{fac} gives a bounded moment. The result follows.
 \end{proof}
 
 \subsection{Recovering derivatives from a coarse approximation}
@@ -878,8 +838,10 @@ $c_*\,4d^2 j\sigma^2/(2|2d+1|)$ by \eqref{triangle}.
 Since $d^2=x$ and $|2d+1|=\sqrt{4j+1}$ this is exactly the weight in \eqref{atoms} after multiplication by the prefactor.
 Terms at coincident roots are summed after taking absolute values within each count class. This completes the proof of Theorem~\ref{value}.
 
+\input{arithmetic}
+
 \paragraph{Data availability.}
-The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and an exact arithmetic check of the projection calculation.
+The proofs use no external data. The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/edge-law}{project repository} provides the source and exact arithmetic checks of projection and divisor identities.
 
 \paragraph{Use of AI tools.}
 OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proof development, drafting, revision, typesetting and verification code. Inputs included project notes, earlier drafts and the cited literature. This draft awaits independent human verification.
@@ -887,8 +849,12 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \paragraph{Competing interests.}
 \textit{To be completed by the authors before submission.}
 
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{B} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a937c453914e9f52e9b67477d2ba13bfa1817e32/manuscripts/boundary/boundary.pdf}{Boundary isolation and anti-concentration in the random no-three-in-line problem}. Earlier project draft, Sections 2--3 and 10.
+\bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
+\bibitem{Ci} J. Cilleruelo, Visible lattice points and the chromatic zeta function of a graph, \href{https://arxiv.org/abs/1507.06967}{arXiv:1507.06967}.
 \bibitem{C} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/5a42d7f1cde2d1f99043300f5e9461e0e443ac30/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}. Companion draft.
 \bibitem{DJ} A. Durand and S. Jaffard, Multivariate Davenport series, \href{https://arxiv.org/abs/1205.2343}{arXiv:1205.2343}.
 \bibitem{G} A. Ghosal, A note on the extensible no-three-in-line problem, \href{https://arxiv.org/abs/2605.07000}{arXiv:2605.07000}.
@@ -900,6 +866,6 @@ OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with rese
 \bibitem{P} M. D. Penrose, Connectivity of soft random geometric graphs, \href{https://arxiv.org/abs/1311.3897}{arXiv:1311.3897}.
 
 \bibitem{E} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/a4d39e27e3bc3c3b1972799df82db04acb59fa3b/manuscripts/edge-law/edge-law.pdf}{Derivative jumps in the boundary law for isolated lattice points}. Extended project draft, Sections 2--4 and 9.
-\bibitem{S} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/0549c4900c76118aa63487c6a0b4c6e59c74edc3/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Companion project draft.
+\bibitem{S} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/3f7cc7ddf932d16352643b79da2baa1bf4e6035c/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Companion project draft.
 \end{thebibliography}
 \end{document}

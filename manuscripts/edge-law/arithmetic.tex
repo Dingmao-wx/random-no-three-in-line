@@ -1,0 +1,274 @@
+\section{The pair correction and visibility}\label{arithmetic}
+
+We compute the signed error relative to a Poisson process with the correct intensity. A shared site on two transverse lines supplies the first interaction. Its two incidences bias the divisors of a random displacement. We keep track of this bias before conditioning. The unfiltered potential and merging technique also occur in the rare-count analysis of \cite{S}. We need an error smaller than $d_n$ and a summable estimate over segment lengths.
+
+\subsection{Potential in a residue class}
+
+Use $u_x=\pi_x/M_n$ and $G(z)=\sum_x u_xm_x(z)$ with the notation of Section 4.
+For $X$ on the unit square boundary and $Z$ in its interior let $R(X,Z)$ be the length of the interval of real $s$ with $X+s(Z-X)$ in the square. Use the same definition for distinct interior points. Write $\xi$ for the boundary distribution with uniform side and within-side density proportional to $H_{c_*}$. Set
+\begin{equation}\label{kg}
+ g_0(Z)=A\int R(X,Z)\,\xi(dX),\qquad
+ \kappa=c_*^3\int_{[0,1]^2}g_0(Z)^2\,dZ .
+\end{equation}
+For a fixed modulus $h\ge1$ let $B_h$ be a random divisor of $h$ with
+$\Pr(k\mid B_h)=\beta(k)$ for $k\mid h$. Construct it as for $H$ with unsquared tails, restricted to the primes and exponents in $h$. Define
+\[
+ G_{h,b}(z)=\sum_{x\equiv b\bmod h}u_xm_x(z),\qquad
+ \Psi_{h,b}(z)=h^{-2}\E[B_h^2\ind_{\{z\equiv b\bmod B_h\}}].
+\]
+Congruences apply in both coordinates. Identify $z$ with the cell containing $Z$ in the ordinary $n$ by $n$ partition of the unit square.
+
+\begin{lemma}\label{res}
+We have $\max G=O(LW^2)$ and for each fixed $h,b$,
+\[
+ \|G_{h,b}(z)/L-g_0(Z)\Psi_{h,b}(z)\|_{L^2(dZ)}=o(1).
+\]
+In particular $\int g_0=2A$ and $4/c_*<\kappa<\infty$.
+\end{lemma}
+\begin{proof}
+Write $\alpha=a/n$ in the nearest side chart. Section 3 gives $u_x\le CF n^{-2}e^{-c_1 L\alpha}$ globally, with $c_1>0$. Indeed for small positive $\alpha$ the bracket in \eqref{cross} is bounded below by a positive constant since $\min(y,1-y)\ge\alpha$, and $\alpha\log^2(e/\alpha)$ is bounded. For $\alpha\ge L^{-4/5}$ use the dyadic estimate for $B_x$. Outside the union of this last region and $\min(y,1-y)\le L^{-2/5}$ we have the stronger bound $CF n^{-2}e^{-c_2 F\alpha}$. The discarded mass is $O(L^{-\eta})$ for some $\eta>0$.
+
+For a strip of $w$ consecutive columns with $w$ between $n/F$
+and $2n/L$ up to rounding, let $d$ be the horizontal distance
+in lattice steps from $z$ to the strip. We use
+\begin{equation}\label{edge:strip}
+ \sum_{x\ {\rm in\ strip}}m_x(z)
+ \le C n^2\mathbf1_{\{d=0\}}+
+         C nw L\log\frac{en}{d+w}.
+\end{equation}
+The column containing $z$ costs at most $n^2$. At horizontal
+offset $i>0$ use $m_x(z)\le n\gcd(i,|j|)/\max(i,|j|)$
+for vertical offset $j$. Expanding the gcd over divisors of $i$
+and summing gives $Cn\,\tau(i)\log(en/i)$.
+On any interval of length $u$ in $[1,n]$ the sum of $\tau$
+is $O(u L+\sqrt n)$ by pairing complementary divisors.
+For $d\ge w$ this suffices directly. Otherwise sum over dyadic
+subintervals of $[1,2w]$ and absorb $O(\sqrt n L^2)$ in $O(wL)$.
+
+Strips of width $\lceil n/L\rceil$ with the weaker envelope give
+the asserted maximum. Since $\sum_z m_x(z)=O(n^2L)$, the discarded
+mass therefore contributes $o(1)$ in normalised $L^2$ by multiplying
+the $L^1$ and supremum bounds for its potential divided by $L$.
+For the stronger envelope take successive strips of width
+$\lceil n/F\rceil$. For each strip the logarithm in
+\eqref{edge:strip} has bounded third moment over uniform $z$,
+by integration of $\log^3(e/u)$ on $(0,1]$ and the bound
+$O(F^{-1}\log^3 F)$ on the strip itself. The first term after
+weighting and division by $L$ has third moment $O(W^3/F)$.
+Sum the resulting $L^3$ bounds with exponentially decreasing
+coefficients. In particular the squares are uniformly integrable.
+
+For each $k\mid h$, M\"obius inversion gives
+\[
+ \frac1L\sum_{\substack{d\le n/L^4\\ k\mid d}}\frac{\varphi(d)}{d^2}
+ \ \longrightarrow\ \sum_{l\ge1}\frac{\mu(l)}{l\,\operatorname{lcm}(l,k)}
+ =A\beta(k).
+\]
+Indeed expand $\varphi(d)/d=\sum_{l\mid d}\mu(l)/l$, sum the harmonic progression and use domination by $C/l^2$. The local factor at $r^a\Vert k$ is $r^{-a}(1-1/r)$ in place of $1-r^{-2}$. Thus the totient weights normalised by $AL$ induce the limiting law $B_h$ on $\gcd(d,h)$, by finite inversion.
+
+By \eqref{expansion} we can approximate $u$ to arbitrary accuracy in total absolute mass by $F n^{-2}b_0(F\alpha,y)$ on each side with smooth nonnegative $b_0$ compactly supported inside the chart. This also gives asymptotic uniformity of $u$ modulo every fixed $h$. The row sum $\sum_z m_x(z)=\sum_v m_v^2=O(n^2L)$ transfers the approximation to the divided potentials in $L^1$. For smooth input and fixed interior $Z$, put $X=x/(n-1)$ and $Z_n=z/(n-1)$. Counting steps gives
+\begin{equation}\label{chord}
+ m_x(z)=D(x,z)R(X,Z_n)+O(1).
+\end{equation}
+Expand $D=\sum_{d\mid D}\varphi(d)$. For $d\le n/L^4$ the constraints $x\equiv z\bmod d$, $x\equiv b\bmod h$ are compatible precisely when $z\equiv b\bmod \gcd(d,h)$. In that case the sum of the smooth weights times $R$ is
+\[
+ \operatorname{lcm}(d,h)^{-2}
+ \left(\int b_0(t,y)R(X_y,Z)\,dt\,dy+o(1)\right)
+\]
+per side, uniformly by continuity and the mesh bound $O_h(Fd/n)$, with $X_y$ the boundary point at $y$.
+For $d>n/L^4$ write the normal displacement as $kd$ in absolute value. For $1\le k\le L^4$ there are $O(n/(Fk)+1)$ possible $d$ and $O_Z(k)$ tangential choices per $d$, with $\varphi(d)\le n/k$. The weighted total is $O_Z(\log L+FL^4/n)$. These estimates prove the stated approximation for smooth inputs, pointwise in the sense that the difference tends to zero. The strip bound gives bounded third moments there too.
+
+For each boundary point $\int R(X,Z)\,dZ=2$ by polar integration from $X$, since a ray of available length $a$ contributes $a^2$. Thus the limiting operator is continuous in $L^1$ for the input density. This proves $L^1$ convergence of the difference for $u$. Uniform integrability of the squares gives $g_0\in L^2$ first by taking $h=1$, then gives the conclusion for every $h$. The same argument for weights restricted to $F\alpha\le T$ gives the limit multiplied by $1-e^{-T}$ because depth is exponential. Finally $g_0$ grows at least logarithmically near the middle of a side. At distance $\delta$ integrate over tangential offsets from $\delta$ to a small constant, where $R$ is bounded below by a constant times the reciprocal offset. Thus the variance is positive and $c_*^3(2A)^2=4/c_*$.
+\end{proof}
+
+\subsection{The error as a signed measure}
+
+For this subsection keep the sites in their original coordinates. Let $T_x$ denote convolution with $\delta_{\{x\}}-\delta_\varnothing$ on point configurations allowing multiplicities. Interpret $\Pi_c$ here as the Poisson law on sites with means $\pi_x$. Use
+\[
+ K(x,y)=p^3\sum_{z\notin xy} m_x(z)m_y(z),\quad K(x,x)=0,\quad
+ K_x=\sum_y u_y K(x,y),\qquad \bar K=\sum_x u_x K_x .
+\]
+Here $xy$ is the full line. We claim
+\begin{equation}\label{second}
+ \mathsf B_c=\Pi_c+\tfrac12\sum_{x,y}\pi_x\pi_y K(x,y)T_xT_y\Pi_c+o_1(d_n),
+ \qquad \bar K/d_n\to\kappa .
+\end{equation}
+This also holds after independent spreading. Indeed $\bar K$ differs from $p^3\sum_zG(z)^2$ by $O(F/n)=o(d_n)$. For fixed $x$ the omitted collinear part costs at most
+$Cp^3(F/n^2)\sum_v m_v^4$ by grouping $y,z$ on the same line. The diagonal costs $O(F/n^2)$ by the cube sum. Apply Lemma~\ref{res}.
+
+We need a uniform transverse bound
+\begin{equation}\label{pairdet}
+ \max K\le n^{-1+o(1)}.
+\end{equation}
+At dyadic heights $H_1\le H_2$ (maximum absolute coordinate of the primitive direction) fix the first primitive vector $v$, interchanging the anchors if necessary. Its determinant with the second divides the nonzero integer $\det(v,y-x)$ since $z-y$ is an integer multiple of the second vector. There are $n^{o(1)}$ possible signed divisors by the elementary divisor bound (for each $\eta>0$ use $a+1\le p^{a\eta}$ for all large primes and absorb the finitely many small primes into a constant), and for each one the second vectors differ by multiples of $v$. This gives $O(1+H_2/H_1)$ choices per divisor. Each of at most $H_1H_2 n^{o(1)}$ intersections costs $O(1/(nH_1H_2))$.
+
+Let $1\le s\le r=\lfloor L\rfloor$, and take an ordered list $B$ of $s$ independent draws from $u$. Call it admissible if the entries are distinct with no collinear triple. Let $D_B$ be the probability all entries are isolates in independent sampling divided by their product of $\pi$'s, set to zero on inadmissible lists. Put
+\[
+ R_{xy}=-2\log\Pr(\operatorname{Bin}(m_x(y),p)\le1),\qquad
+ K_B=\sum_{i<j}K(X_i,X_j)
+\]
+and define $R_B$ similarly. For $s=0$ put $D_B=1$ and $K_B=0$. We prove, for some fixed $C$ and a uniform $\epsilon_n\to0$,
+\begin{equation}\label{factor}
+ \E|D_B-1-K_B|\le(1+s)^C\epsilon_n d_n .
+\end{equation}
+Here all $o$ bounds are uniform for $s\le r$. Inadmissibility costs $O((1+s)^3F(1+\max G)/n^2)$ by conditioning on the first two of a triple, since $\max u\le CF/n^2$ and $K_B\le s^2 n^{-1+o(1)}$. On appending a site to an admissible prefix, the increment $r_x$ in $R_B$ is $O(\log(2+s))$ if admissibility is preserved. Indeed $R_{xy}\le C p^2 m_x(y)^2\le C/H_1^2$, summing over distinct directions up to height $\sqrt s$, with at most $s$ terms above. Its average over all new sites is $O(sF/n)$ by $\sum_x m_y(x)^2=O(n^3)$. Hence the conditional average of $\ind_{\rm adm}(e^{r_x}-1)$ is at most $(1+s)^C F/n$. Summing the increments, bounding preceding exponential averages by $(1+(1+s)^CF/n)^s=1+o(1)$ by iteration, gives
+\[
+ \E[\ind_{\rm adm}(e^{R_B}-1)]\le (1+s)^{C+2}F/n .
+\]
+
+\paragraph{Merging copies of a site.}
+Condition on selecting an admissible anchor list. Drop the joining
+lines, keeping all other punctured lines at the anchors. Let $P$
+be the probability that each retained block has occupancy at most
+one. To impose the omitted constraints one must also clear the
+nonanchor sites on joining lines. By positive association for
+decreasing events, the true conditional probability lies between
+$P\exp(-C p\sum_{i<j}m_{X_i}(X_j))$ and $P$.
+The expected absolute log cost is at most $Cs^2p\max G=o(d_n)s^2$.
+
+Start the retained tests with independent copies of every site
+for each containing block. The success probability is then
+$\prod_i(\pi_{X_i}/p)\,e^{R_B}$. Merge the copies at each
+nonanchor $z$ successively into one variable. At a single merge
+call the two sets of neighbours $A_1,A_2$, consisting of the other
+members of blocks attached to the respective copies. They project
+to disjoint sets of original sites, since the corresponding lines
+meet only at $z$. Within their union each site occurs once.
+On all other variables impose the graph constraints remaining
+when the two copies are absent. Write $E_i$ for the event of some
+occupied neighbour in $A_i$ under this conditional law. The ratio
+of success probabilities after and before the merge is exactly
+\begin{equation}\label{pc:merge}
+ 1+\frac{p(1-p)\Pr(E_1\cap E_2)}
+         {\E[(1-p\mathbf1_{E_1})(1-p\mathbf1_{E_2})]} .
+\end{equation}
+In particular the log increase is at most
+$p^3|A_1||A_2|/(1-p)$ by the union bound and negative correlation
+of any increasing event with the decreasing success event.
+Summing gives
+\begin{equation}\label{pc:upper}
+                    D_B\le\mathbf1_{\rm adm}\exp(R_B+K_B/(1-p)).
+\end{equation}
+Since $K_B^2\le s^4n^{-2+o(1)}$, this proves the positive-part estimate in \eqref{factor}.
+
+\paragraph{Matching lower estimate.}
+For any nonanchor $u$ put
+$B_u=\sum_i m_{X_i}(u)$. Each variable at $u$ has degree at most
+$B_u$ throughout the process. For $u\in A_1,v\in A_2$ call the
+pair forbidden if some anchor lies on $uv$. Otherwise the two
+variables can both be occupied. In the conditional law used in
+\eqref{pc:merge}, the probability that these are the only
+occupied neighbours in $A_1\cup A_2$ is at least
+\[
+          p^2[1-p(B_u+B_v+B_z)] .
+\]
+Indeed force the two variables present and remove all their
+neighbours and the remaining members of $A_1\cup A_2$.
+The constraints on the remaining variables have success probability
+at least the original denominator by deletion of vertices.
+Use $(1-p)^j\ge1-jp$ and $|A_1|+|A_2|\le B_z$.
+These events for different pairs are disjoint. Each fraction in
+\eqref{pc:merge} is $O(n^{-1+o(1)})$ times at most $s$ by
+\eqref{pairdet}, since one side is a single new copy. Thus
+replacing the log by its linear part costs $O(s^3 n^{-2+o(1)})$ in total by the upper bound on the sum of fractions. The factor $1-p$ costs at most $pK_B$.
+
+To compare the resulting sum to $K_B$, index its potential
+contributions by two anchors $x,y$, a site $z\notin xy$ and
+neighbours $u\in xz\setminus\{x,z\}$, $v\in yz\setminus\{y,z\}$.
+Each such pair of blocks meets in the merge calculation exactly once
+if retained. The weight is $p^3$ per choice. The following losses
+are all bounded in expectation by a fixed polynomial in $s$ times $o(d_n)$.
+\begin{itemize}
+\item Replacing the two line sizes by the neighbour counts loses
+at most $C s^2 p^3 n^2 L=O(s^2 L/n)$ by the row sum bound.
+Conditional on $x,y$ each further anchor hits $xz$, $yz$ or $uv$
+with probability $O(F/n)$. Neither $x$ nor $y$ lies on $uv$.
+Thus omitting dropped blocks and forbidden pairs costs at most
+$O(sF/n)\E K_B=O(s^3Fd_n/n)$ in expectation. This includes cases of $z$
+itself being another anchor.
+\item For $p(B_u+B_v+B_z)$ all further anchors contribute at most
+$3sp\max G=o(1)$ in conditional expectation per choice, multiplying a total expected weight $\E K_B=O(s^2d_n)$. For
+the terms of the two original pencils on their own lines, the
+total expected loss is at most
+\[
+ C s^2 p^4\sum_z G(z)\E_u m_X(z)^2
+ \le C s^2 p^4 (\max G)n^3=O(s^2(\max G)/n).
+\]
+Here $\sum_z m_X(z)^2=O(n^3)$ and $m_x(u)=m_x(z)$.
+For the other pencil at $u$, sum over $y$ at fixed
+$x,z,u$. Since $y\notin zu$, \eqref{pairdet} gives
+\[
+ \sum_{y\notin zu}u_y m_y(z)m_y(u)
+ \le (CF/n^2)n^{2+o(1)}=n^{o(1)} .
+\]
+The sum over $z,u$ at fixed $x$ costs at most $\sum_z m_x(z)=O(n^2L)$ after this bound, giving $s^2 p^4 n^{2+o(1)}=s^2n^{-2+o(1)}$ in total.
+The term at $v$ is identical after exchanging the two anchors.
+\end{itemize}
+All estimates on admissible lists may discard the admissibility
+indicator when bounding nonnegative errors by independent averages.
+Using $R_B\ge0$ and $e^t\ge1+t$ for the lower bound now proves \eqref{factor}.
+
+For clarity, expand the law by independently thinning each isolate with retention $t$ and Taylor expanding at zero through order $r-1$, evaluated at one. For a given configuration of size $I$ this expands the product of $1+tT_x$ applied to the empty law. The order $s$ term after averaging is
+\[
+ \frac{M_n^s}{s!}\E[D_B T_{X_1}\cdots T_{X_s}\delta_\varnothing].
+\]
+The remainder has norm at most $2^r\E(I)_r/r!$ since undifferentiated factors are probability kernels on $[0,1]$. By \eqref{factor}, $\E(I)_r\le C^r$. Replacing $D_B$ by $1+K_B$ and summing costs $o(d_n)$ since $\sum_s (2M_n)^s(1+s)^C/s!$ stays bounded. Extending this replacement series to infinity costs $o(n^{-b})$ for every fixed $b$ by \eqref{pairdet} and Stirling. The constant term in the likelihood sums to the Poisson exponential, and choosing the interacting pair gives \eqref{second}.
+
+\subsection{Projection and conditioning}
+
+On projecting \eqref{second} to the count the two differences give the second backward difference of the Poisson probabilities. Its density relative to $p_i(M_n)$ is $((i-M_n)^2-i)/M_n^2$. This proves \eqref{charlier} in independent sampling. For fixed size, \eqref{en:jet} and \eqref{en:dens} give
+\begin{equation}\label{recenter}
+ \mathsf B_c-P_m=\frac{2d_n}{c_*}\big((J-M_n)^2-M_n\big)\Pi_c+o_1(d_n)
+\end{equation}
+also with error weighted by $1+J$. Indeed in the density calculation all fixed Poisson moments and the moments of the centred site scores in Section 5 are bounded. For the jet remainder restrict first to $J\le r$ and use $b=2$. The independent tail beyond $r$ is $o(n^{-a})$ for every fixed $a$ by the factorial bound above, even after multiplying by $1+n^2$. Conditioning the sampled size to be $m$ costs only $O(\sqrt n)$ by Stirling. The differentiated Poisson tails obey the same bounds by \eqref{en:dens} and $|l'|+|l''|=O(L)$. Thus the fixed-size mean is $M_n-2d_nM_n/c_*+o(d_n)$ by the third central Poisson moment. Expanding $p_i$ at this shifted mean accounts for the linear term $i-M_n$ in $(i-M_n)^2-M_n$. Derivatives of the Poisson series with any fixed polynomial weight are absolutely summable uniformly on compact mean intervals. This proves \eqref{charlier}.
+
+Consider now a uniformly ordered list given count $j$. Relative to the product of $j$ copies of $u$, before normalising the count probability and after dividing out $p_j(M_n)$, the density from \eqref{second} is
+\[
+ 1+\sum_{i<k} K(x_i,x_k)-M_n\sum_i K_{x_i}+\tfrac12 M_n^2\bar K
+\]
+up to $o(d_n)$ in $L^1$. The three terms come from inserting two points, one point or none, allowing repeated cells. By \eqref{recenter} fixed sampling adds only a constant at this order. All corrections have norm $O_j(d_n)$, and $p_j(M_n)$ stays bounded below. After normalisation and integration over all but two entries, the correction is $K(x,y)$ plus a sum of one-variable terms and a constant. Subtracting the product of the two resulting marginals subtracts both conditional averages of the normalised correction, with product error $O_j(d_n^2)$ in total mass. Thus the difference of pair laws is
+\begin{equation}\label{projectpair}
+ u_xu_y\big(K(x,y)-K_x-K_y+\bar K\big)+o_1(d_n).
+\end{equation}
+
+\subsection{The divisor law and its tails}
+
+Consider the three nonnegative measures on ordered sites
+\[
+ \mathcal A_n(x,y)=u_xu_yK(x,y)/d_n,\qquad
+ \mathcal C_n(x,y)=u_xu_y K_x/d_n,\qquad
+ \mathcal U_n(x,y)=u_xu_y.
+\]
+Their masses tend to $\kappa,\kappa,1$. Under $\mathcal U_n$ and $\mathcal C_n$ the fraction with $h\mid D$ tends to $1/h^2$ for each fixed $h$ by uniformity of $u$ modulo $h$. For $\mathcal A_n$ the same removal of collinear errors as in \eqref{second} gives
+\[
+ \mathcal A_n\{h\mid D\}=\frac{p^3}{d_n}\sum_z\sum_{b\bmod h}G_{h,b}(z)^2+o(1).
+\]
+Let $B'_h$ be an independent copy of $B_h$. For every $z$,
+\[
+ \sum_{b\bmod h}\Psi_{h,b}(z)^2
+ =\frac1{h^2}\E\gcd(B_h,B'_h)^2
+ =\frac1{h^2}\E\gcd(H,h)^2
+ =\Pr(h\mid D_0H).
+\]
+Indeed two restrictions leave $h^2/\operatorname{lcm}(B_h,B'_h)^2$ choices, and the common divisor has the required squared tails. The last equality conditions on $H$ and uses $\Pr(k\mid D_0)=1/k^2$. Lemma~\ref{res} now gives limiting mass $\kappa\Pr(h\mid D_0H)$.
+
+\paragraph{Why fixed moduli suffice here.}
+We show tightness on the positive integers up to vanishing mass at zero. Fix $0<\epsilon<1/2$. The region $D=0$ or $D>n^{\epsilon/2}$ has negligible mass under all three measures. In fact, for fixed $x$ the $u$-probability of equality is $O(F/n^2)$ and that of a nonzero displacement divisible by some $q>n^{\epsilon/2}$ is $O(F\sum_{q>n^{\epsilon/2}}q^{-2})$ by counting sites. The density multiplier in the other measures is at most $n^{o(1)}$ by \eqref{pairdet}.
+
+For the two product measures restrict $y$ to depth $F\alpha\le T$, losing arbitrarily little for large fixed $T$. For $q\le n^{\epsilon/2}$ each residue class there has $u$-mass at most $C_T/q^2$ by the area bound on four strips, which is summable in $q$. For $\mathcal A_n$ use the full nonnegative sum over $z$ for an upper bound. Restrict $Z$ first to a compact interior square and both sites to depth at most $T$. The discarded mass can be made arbitrarily small by Lemma~\ref{res}, the restricted version in its proof and Cauchy--Schwarz. On this domain $R$ is bounded. In \eqref{chord} the bounded rounding error in one factor costs $O(1/L)$ after integration, by the row sum. Keep only divisors $d,e\le n^{1-\epsilon}$ in the two totient expansions. The cost is $O_T(\epsilon)+o(1)$ with constants also depending on the interior square. Indeed for one factor repeat the large-divisor argument with $k\le n^\epsilon$, giving $O_T(1+\epsilon L+F n^\epsilon/n)$ before division by $L$. The other divided factor has bounded integral.
+
+Now write $x=z+d a$, $y=z+e b$ with integer vectors $a,b$. There are $q^2\gcd(d,e,q)^2$ choices of $(a,b)$ modulo $q$ with $da\equiv eb$, by the size of the image of this homomorphism. Each residue of $a$ supplies at most $C_T n^2/(F(dq)^2)$ possible sites as $dq\le n^{1-\epsilon/2}$, and similarly for $b$. Thus the retained mass with $q\mid D$ is bounded by
+\[
+ \frac{C_T}{L^2q^2}\sum_{d,e\le n^{1-\epsilon}}
+ \frac{\varphi(d)\varphi(e)}{d^2 e^2}\gcd(d,e,q)^2
+ \le C'_T\frac{\tau(q)}{q^2}.
+\]
+To see this, majorise the square by the sum of squares of common divisors $k\mid q$ and use $\sum_{d\le n,\,k\mid d}\varphi(d)/d^2\le CL/k$. Since $\sum_q\tau(q)/q^2<\infty$, taking first the compact square and $T$, then small $\epsilon$, then a large lower cutoff for $q$, proves tightness. Each positive $D$ in the tail is covered by taking $q=D$.
+
+The limiting divisibility probabilities determine a law on positive integers. For each $k$ require divisibility by $k$ and exclude divisibility by $kr$ for each of the first finitely many primes $r$, then pass to the limit. Thus every subsequential limit agrees, and tightness gives $\ell^1$ convergence. Combining the three measures in \eqref{projectpair} proves \eqref{gcdlimit}. For a prime $r$ the excess coefficient divided by $\kappa$ is $(1-r^{-2})/(r+1)^2$, giving $1/12$ for two.
+
+Finally put $a_0=\Pr(H=1)$. The ratio of the limiting probabilities of $D_0H$ and $D_0$ at $k$ equals $\sum_{h\mid k}h^2\Pr(H=h)$. At one this is $a_0<1$. For any prime $r\mid k$ the term $h=r$ alone adds
+\[
+ a_0\frac{r^2-1}{r(r+2)}\ge 3a_0/8 .
+\]
+Moreover $a_0\ge(8/9)(1-\sum_{i\ge2}(2i)^{-2})>8/11$, by bounding the odd primes with all odd integers from three onward and using $\pi^2<10$. The ratio therefore exceeds one at every $k>1$. This gives the assertion about total variation and finishes Theorem~\ref{vis}.

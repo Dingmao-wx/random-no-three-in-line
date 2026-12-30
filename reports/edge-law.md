@@ -4,9 +4,9 @@
 
 ### What does the count miss?
 
-[16-page version](../manuscripts/edge-law/edge-count.pdf) · [Self-contained source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
+[22-page version](../manuscripts/edge-law/edge-count.pdf) · [Main source](../manuscripts/edge-law/edge-count.tex) · [Exact checks](../manuscripts/edge-law/check_count.py) · [Lean scope](edge-count.md)
 
-This is an alternative version of the same paper for review, with a new Section 6. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
+This is an alternative version of the same paper for review, with Sections 6 and 7 on count projection and visibility. It draws on Sections 2–4 and 9 of the extended version. The proofs do not require that version, the companion paper on finite differences or numerical certificates. The overlapping texts should be considered together in any publication plan.
 
 Let $G_n$ be the distance in total variation between the two isolate processes minus the distance between the two count laws. Under equal priors $G_n/2$ is the improvement in optimal classification probability. This differs from the distance between two laws conditioned on having exactly $j$ isolates.
 
@@ -15,6 +15,18 @@ Let $G_n$ be the distance in total variation between the two isolate processes m
 * Formula (1.3) gives the vague limit of $nG_n(v)\,dv$. The fractional part of the expected sample size moves the local profile. Its integrated contribution is independent of the phase. At $x=4$ two count classes contribute separately.
 
 Run `python -B manuscripts/edge-law/check_count.py` from the repository root. It compares direct differentiation of finite marked Poisson likelihoods with the projected and centered scores on 7,320 ordered configurations. It integrates 28 piecewise linear profiles by exact rational trapezoids for a two-valued mark. The grid limits, averaging of rounding phases and nonvanishing drift require the analytic arguments. All are research claims awaiting independent review.
+
+### Visibility of two isolates
+
+[Theorem 1.2 and Section 7](../manuscripts/edge-law/edge-count.pdf) · [Section source](../manuscripts/edge-law/arithmetic.tex) · [Exact checks](../manuscripts/edge-law/check_arithmetic.py) · [Check output](edge-arithmetic-check.txt)
+
+Given a fixed count of at least two, order the isolates uniformly. Compare the first two sites with independent draws from the same conditional one-site law, in either sampling model. The segment statistic is the gcd of the two coordinate differences, with value zero on equality. A primitive segment has gcd one.
+
+After multiplication by $n/(\log n)^2$, the signed difference of these gcd laws tends in absolute mass to $\kappa$ times the difference between the laws of $D_0 H$ and $D_0$. Here $D_0$ has probabilities $6/(\pi^2 k^2)$, and the independent multiplier $H$ has independent prime exponents with divisibility probabilities specified in the paper. Only the probability at one decreases to first order. Thus testing visibility attains the leading total variation **for this statistic**. This does not assert optimality among all tests of locations. The coefficient of the excess probability of agreeing modulo two in both coordinates is $\kappa/12$.
+
+To check the proof, separate the approximation in total mass in Section 7.2, the cancellation of the true conditional marginals in Section 7.3 and the positive-integer tail bound in Section 7.4. Fixed-modulus calculations alone cannot establish the limit. The intrinsic count approximation at the exact mean also uses Section 5 to handle fixed sample size. The unfiltered potential and merging argument overlap with the [rare-count draft](../manuscripts/slices/rare.tex). The signed spatial correction, residue filters and tightness argument are given here.
+
+Compile from `manuscripts/edge-law/` with three runs of `pdflatex -no-shell-escape edge-count.tex`. Keep `arithmetic.tex` beside it. From the repository root run `python -B manuscripts/edge-law/check_arithmetic.py`. This uses exact fractions for finite identities. It does not estimate the asymptotic constant or verify convergence.
 
 ### Scope and relationship to other drafts
 

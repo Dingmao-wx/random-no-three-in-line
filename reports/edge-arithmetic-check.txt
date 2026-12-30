@@ -1,0 +1,3 @@
+OK  divisor tails, collision counts and residue squares for moduli 1..60
+OK  exact centring of ordered lists at counts 2..6 and three Poisson means
+OK  merging two Bernoulli copies for 255 flag weight vectors at each of three rates
