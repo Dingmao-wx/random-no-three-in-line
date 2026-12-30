@@ -39,7 +39,7 @@
 {\LARGE\bfseries\color{ink}Beyond the Poisson limit for isolates\\in induced hypergraphs\par}
 
 \begin{abstract}
-Sample vertices in a fixed $(q+1)$-uniform hypergraph with bounded pair degrees and minimum degree linear in the number of vertices, where $q\ge2$ is fixed. Suppose the expected number of isolates stays bounded and bounded away from zero, with a diffuse intensity when $q>2$. We approximate their labelled law in total variation to $o(1/m)$, where $m$ is the expected sample size, both for independent sampling and at fixed size. The approximation consists of a Poisson process of small groups and a signed pair correction. Groups of size at most $q$ suffice, and dropping order $q$ can spoil the precision for every $q$. Without large common links the only correction is an explicit matrix. For regular hosts at fixed size the count loses its leading common-neighbour term, while the locations retain it precisely to the extent measured by the centred codegree matrix squared. In particular the error of the count can be smaller by a logarithmic factor than the error of the labelled process. We also treat triples on long lines under a transverse intersection bound. For the square grid we give relative probabilities of prescribed isolate patterns and locate the line lengths with the largest suppression of a pair.
+Sample vertices independently or at fixed size in a simple $(q+1)$-uniform hypergraph with bounded pair degrees, $q\ge2$ fixed. When $Np^q$ has logarithmic order and the mean number of isolates is bounded, we approximate the labelled isolate law in total variation with error $O((\log N)^C/N)$, where $N$ is the host size. We allow arbitrary vertex degrees. In the factorial cumulant expansion through order $q$, the only missing correction at this precision comes from whole edges weighted by the product of their one-site isolation probabilities. The void probability detects exactly when this term is needed. Under additional diffuseness and degree assumptions we obtain a sparse formula using small groups and a signed pair correction. For regular hosts at fixed size the count error can be smaller by a logarithmic factor than the error of the labelled law. We also treat long lines with unbounded pair degrees, obtaining relative probabilities of prescribed isolate patterns on the square grid.
 \end{abstract}
 
 \section{Two sources of dependence}
@@ -139,13 +139,51 @@ $\tau=o(T^2/m)$ and $\sigma=o(1)$. These tests use $M_0$ in the coefficients onl
 
 These distinctions are invisible in the qualitative Poisson limit. Section~\ref{examples} gives examples, including the necessity of the order $q$ in Theorem~\ref{main}.
 
+\subsection{When the intensity concentrates}
+
+We now allow arbitrary vertex degrees, even zero. Assume only
+\begin{equation}\label{weak}
+ q\ge2\text{ fixed},\qquad a_{xy}\le B,\qquad
+ T=Np^q\asymp\log N,\qquad M=O(1)
+\end{equation}
+for a simple $(q+1)$-uniform host. The price for this generality is a larger set of inputs. Define $\alpha_k(\mathbf x)$ as the joint isolation probability on distinct ordered lists and zero on lists with repetitions. Its factorial cumulant is
+\[
+ c_k(\mathbf x)=\sum_{\mathcal P}(-1)^{|\mathcal P|-1}(|\mathcal P|-1)!
+             \prod_{A\in\mathcal P}\alpha_{|A|}(\mathbf x_A),
+ \qquad
+ C_k^*=\frac1{k!}\sum_{\mathbf x\in V^k} c_k(\mathbf x)\prod_{i=1}^k D_{x_i},
+\]
+where $\mathcal P$ runs over partitions of the slots. Retain repeated labels in the sum defining $C_k^*$. For example, $c_2(x,x)=-\pi_x^2$. Put
+\[
+ \mathcal A_q=\exp\left(\sum_{k=1}^q C_k^*\right),\qquad
+ \mathcal E=\sum_{e\in\HH}\Big(\prod_{x\in e}\pi_x\Big) D_e,\qquad
+ E_0=\sum_{e\in\HH}\prod_{x\in e}\pi_x .
+\]
+Here $\exp(C_1^*)=\Pi$. In particular $\mathcal A_q$ has mass one but can be signed.
+
+\begin{theorem}[The first omitted order]\label{universal}
+Under \eqref{weak}, for both sampling rules, write $O_*(1/N)$ for $O((\log N)^C/N)$ for some fixed $C$. Then
+\begin{equation}\label{edgecorr}
+ \left\|\law(\mathcal X)-\mathcal A_q+\Pi\mathcal E\right\|_1=O_*(1/N),
+ \qquad
+ \Pr(I=0)-\mathcal A_q(\varnothing)=(-1)^q e^{-M}E_0+O_*(1/N).
+\end{equation}
+Thus $\mathcal A_q$ has error $o(1/m)$ for the labelled law if and only if it does for the void probability, equivalently if and only if
+\[
+         p^{q+1}\sum_{e\in\HH}\exp\left(-p^q\sum_{x\in e}d_x\right)=o(1/m).
+\]
+One has $E_0=O(T/m)$, with this order attained by connected linear hosts for every $q$. The local computations of Section~\ref{compute} suffice for all inputs.
+\end{theorem}
+
+Only the negative contribution of a fully specified edge is needed beyond order $q$. No probabilities on lists longer than $q$ are required. Theorem~\ref{main} gives a much sparser description when its extra hypotheses hold. Sections~\ref{conn} and~\ref{generalproof} prove Theorem~\ref{universal} independently of the line estimates. The argument uses a bound on factorial cumulants after summation over the labels. This permits large individual ratios at sites with similar links, and zero ratios on edges.
+
 \paragraph{Relation to earlier work.}
-The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. Sections~\ref{lines}--\ref{directions} replace these assumptions by estimates for line systems. They refine the merge argument of \cite{ED} and the joining-line bounds of \cite{SL}. We use the one-site grid law from \cite{ED} as specified in Section~\ref{grid}.
+The approximation belongs to the setting of compound Poisson approximation \cite{CP} and signed discrete expansions \cite{BKN}. For factorial cumulants and connected expansions see Jansen \cite{Jan}. Compare also the quasi-factorisation criterion of F\'eray \cite[Section 5.2]{Fer}. Here we sum absolute values over placements through logarithmic order, allowing hard exclusions and large common links. We use a small disk for independence polynomials. Much sharper zero-free results are available \cite{BB}. Our focus is the labelled error, including the residual after fixing the sample size. The project manuscript \cite{LP} uses neighbourhood overlaps for prediction of future deaths conditional on a revealed sample. The present problem concerns the unconditional law at one time. The finite difference comparison in \cite{SL} uses one smaller slice to compare two sampling rules. Here we compare each to its own Poisson process. Section 7 of the square-grid draft \cite{ED} motivated the signed expansion. Collinear triples of the full square have unbounded pair degrees and are outside \eqref{range}. Sections~\ref{lines}--\ref{directions} replace these assumptions by estimates for line systems. They refine the merge argument of \cite{ED} and the joining-line bounds of \cite{SL}. We use the one-site grid law from \cite{ED} as specified in Section~\ref{grid}.
 
 
 \section{Small lists and the change of sample size}\label{compute}
 
-Put $\lo=\log N$, $r=\lfloor\lo\rfloor$. We use $O_*(f)$ for an upper bound $C\lo^C f$, with fixed constants depending only on the stated hypotheses. Thus $O_*(N^{-c})$ tends to zero for fixed $c>0$. All estimates in this section are uniform over lists of at most $r$ distinct vertices.
+Put $\lo=\log N$, $r=\lfloor\lo\rfloor$. We use $O_*(f)$ for an upper bound $C\lo^C f$, with fixed constants depending only on the stated hypotheses. Thus $O_*(N^{-c})$ tends to zero for fixed $c>0$. Lemmas~\ref{coeff} and~\ref{extract} also hold under \eqref{weak} alone, except for the bound on $\max_x\pi_x$ in \eqref{mean}. All estimates in this section are uniform over lists of at most $r$ distinct vertices.
 
 For a set $S$ containing no edge, force $S$ present. From each edge meeting $S$ remove the anchors in $S$, keeping the remaining set as a forbidden set. The resulting family $\mathcal F_S$ has rank at most $q$, maximum degree at most $B|S|$, and at most $B|S|^2$ members smaller than $q$. We may keep repeated sets when convenient. Let $W_S(u)$ be the probability of avoiding this family under independent retention at $u$, extended as a polynomial. Write
 \[
@@ -176,7 +214,7 @@ For clarity, in the local list description a list may record the \emph{factors} 
 Write $\mathcal D=u\,d/du$, $b_S=\mathcal D\log F_S(p)$, $c_S=\mathcal D^2\log F_S(p)$, evaluating derivatives at $p$. Then
 \begin{equation}\label{saddle}
  \log\frac{\pp_\U(S)}{\pp_\B(S)}
- =-\frac{b_S^2-b_S+c_S}{2m}+O_*(m^{-3/2}+p/m).
+ =-\frac{b_S^2-b_S+c_S}{2m}+O_*(m^{-2}+p/m).
 \end{equation}
 For either rule, uniformly in $x$,
 \begin{equation}\label{mean}
@@ -186,12 +224,12 @@ For either rule, uniformly in $x$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-For $|u|\le 3p$ the log of $W_S$ and its first three Euler derivatives are $O_*(1)$ by Lemma~\ref{coeff}. Indeed terms based only on full sets have degree at least $q$ and all those involving a short set have only $O_*(1)$ embeddings. The degree $q$ coefficient for one anchor is $-d_x$, giving the independent estimate in \eqref{mean}.
+For $|u|\le 3p$ the log of $W_S$ and its first four Euler derivatives are $O_*(1)$ by Lemma~\ref{coeff}. Indeed terms based only on full sets have degree at least $q$ and all those involving a short set have only $O_*(1)$ embeddings. The degree $q$ coefficient for one anchor is $-d_x$, giving the independent estimate in \eqref{mean}.
 
-Let $w=1-p+pe^{it}$, $u=pe^{it}/w$. Integrate $e^{-imt}w^N F_S(u)$ on $[-\pi,\pi]$ and divide by the same integral without $F_S$. This is the required conditional probability by binomial expansion. The denominator divided by $2\pi$ is asymptotic to $(2\pi m)^{-1/2}$ by Stirling. Since $|w|^N\le e^{-cmt^2}$, $|u|\le 2p$ and $|F_S(u)/F_S(p)|\le\exp(O_*(1))$, the region $|t|>m^{-2/5}$ is negligible to every inverse power of $m$, also for the quadratic Taylor polynomial. In the central region the ratio of $F_S$ at any point on the segment from $p$ to $u$ to $F_S(p)$ stays bounded by the logarithmic derivative estimate. The Taylor remainder divided by $F_S(p)$ is $O_*(|t|^3)$ since $|u-p|\le Cp|t|$. Its integrated relative cost is $O_*(m^{-3/2})$. The same functional on $u^i$ gives $(m)_i/(N)_i$ in falling factorials. Thus the first centred moment is zero and the second is $-p(1-p)/(N-1)$. Use $p^2F_S''(p)/F_S(p)=b_S^2-b_S+c_S$, take logs and absorb the factor $(1-p)N/(N-1)$ into the remainder. This gives \eqref{saddle} and the remaining assertions by \eqref{diffuse}, which for $q=2$ follows from $mp=T$ and $d_x\ge bN$. For regular hosts the one-site estimate gives $p\exp(-dp^q)\asymp N^{-1}$, so \eqref{diffuse} holds for some $\eta>0$.
+Let $w=1-p+pe^{it}$, $u=pe^{it}/w$. Integrate $e^{-imt}w^N F_S(u)$ on $[-\pi,\pi]$ and divide by the same integral without $F_S$. This is the required conditional probability by binomial expansion. The denominator divided by $2\pi$ is asymptotic to $(2\pi m)^{-1/2}$ by Stirling. Since $|w|^N\le e^{-cmt^2}$, $|u|\le 2p$ and $|F_S(u)/F_S(p)|\le\exp(O_*(1))$, the region $|t|>m^{-2/5}$ is negligible to every inverse power of $m$, also for the cubic Taylor polynomial. In the central region the ratio of $F_S$ at any point on the segment from $p$ to $u$ to $F_S(p)$ stays bounded by the logarithmic derivative estimate. The Taylor remainder divided by $F_S(p)$ is $O_*(|t|^4)$ since $|u-p|\le Cp|t|$. Its integrated relative cost is $O_*(m^{-2})$. The same functional on $u^i$ gives $(m)_i/(N)_i$ in falling factorials. Thus the first centred moment is zero and the second is $-p(1-p)/(N-1)$. The third is $2p(1-p)(1-2p)/((N-1)(N-2))$ by expanding $(u-p)^3$. Its contribution is $O_*(m^{-2})$ since $p^3F_S'''(p)/F_S(p)=O_*(1)$. Use $p^2F_S''(p)/F_S(p)=b_S^2-b_S+c_S$, take logs and absorb the factor $(1-p)N/(N-1)$ into the remainder. This gives \eqref{saddle} and the remaining assertions by \eqref{diffuse}, which for $q=2$ follows from $mp=T$ and $d_x\ge bN$. For regular hosts the one-site estimate gives $p\exp(-dp^q)\asymp N^{-1}$, so \eqref{diffuse} holds for some $\eta>0$.
 \end{proof}
 
-These lemmas also specify a local evaluation of the inputs. Use the polynomial of Lemma~\ref{coeff} in the log of the independent probability and in \eqref{saddle}. The uniform relative error is $O_*(p^q+m^{-3/2}+p/m)=o(1/m)$. For zero inputs check feasibility first. The total weights in \eqref{group} are bounded as shown below, so these replacements change \eqref{signed} by $o(1/m)$, using the exponential series and the bound $\|D_x\|_1=2$.
+These lemmas also specify a local evaluation of the inputs. Use the polynomial of Lemma~\ref{coeff} in the log of the independent probability and in \eqref{saddle}. The uniform relative error is $O_*(p^q+m^{-2}+p/m)=o(1/m)$. For zero inputs check feasibility first. The total weights in \eqref{group} are bounded as shown below, so these replacements change \eqref{signed} by $o(1/m)$, using the exponential series and the bound $\|D_x\|_1=2$.
 
 
 \section{Factoring across groups}\label{factor}
@@ -366,7 +404,7 @@ In all the regular examples take $p$ near the large solution of $Np\exp(-dp^q)=1
 \end{proof}
 
 \paragraph{Limits of the assertion.}
-The last example establishes sharpness for the displayed truncation. A representation that encodes several orders in a different way need not use those inputs separately. The expansion assumes a bounded mean at extinction, and does not address large deviations for growing isolate counts. For higher ranks, concentration on a small set of lower-degree vertices may violate \eqref{diffuse}. The cost of repeated sites then merits separate treatment.
+The last example establishes sharpness for the displayed truncation. A representation that encodes several orders in a different way need not use those inputs separately. The expansion assumes a bounded mean at extinction, and does not address large deviations for growing isolate counts. For higher ranks, concentration on a small set of lower-degree vertices may violate \eqref{diffuse}. Theorem~\ref{universal} handles these cases including repeated sites.
 
 \section{Long lines and a different pair kernel}\label{lines}
 
@@ -711,8 +749,10 @@ For \eqref{slope} write $U_d=\sum_{\det(v,x)=d}u_x$. We claim that the histogram
 Finally $D'(t)=e^t(t-1)/(1+t)^3$. The minimum on $[0,c_*]$ occurs at $1$, and the diagonal lines of slope one realise every integer size from one to $n$. This proves the last assertion.
 \end{proof}
 
+\input{concentration}
+
 \paragraph{Reproducibility and status.}
-The accompanying scripts check finite coefficients, transfers to fixed size, merge probabilities and cleared-line products using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
+The accompanying scripts check factorial cumulants, the connected exploration identity, finite coefficients, transfers to fixed size, merge probabilities and cleared-line products using exact arithmetic. The asymptotic arguments require independent review. OpenAI Codex (GPT-6, December 2026) assisted with the research, proof development, drafting and verification code. Authorship and disclosures remain to be completed before submission.
 
 
 \small
@@ -721,6 +761,8 @@ The accompanying scripts check finite coefficients, transfers to fixed size, mer
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
 \bibitem{BB} F. Bencs and P. Buys, Optimal zero-free regions for the independence polynomial of bounded degree hypergraphs, \href{https://arxiv.org/abs/2306.00122}{arXiv:2306.00122}.
 \bibitem{CP} V. \v{C}ekanavi\v{c}ius and S. Y. Novak, Compound Poisson approximation, \emph{Probability Surveys} \textbf{19} (2022). \href{https://doi.org/10.1214/22-PS8}{doi:10.1214/22-PS8}.
+\bibitem{Fer} V. F\'eray, Weighted dependency graphs, \href{https://arxiv.org/abs/1605.03836}{arXiv:1605.03836}.
+\bibitem{Jan} S. Jansen, Cluster expansions for Gibbs point processes, \href{https://arxiv.org/abs/1807.10725}{arXiv:1807.10725}.
 \bibitem{Harris} T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
 \bibitem{LP} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/linear-paths/linear-paths.pdf}{When can independent lifetimes predict isolation in a linear hypergraph?} Project draft.
 \bibitem{SL} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/f2e9832aed7e4ab01e48569d8530f46d51a4c478/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}. Project draft.

@@ -1,0 +1,169 @@
+\section{Summing connected interactions over labels}\label{conn}
+
+We give a criterion for truncation that separates the combinatorics of cumulants from the geometry of the host. Retain $r=\lfloor\log N\rfloor$ and the notation $O_*$. Let $\nu_x\ge0$ have bounded sum and maximum at most $C p$, with $p$ tending to zero at least polynomially in $N$. Let $G'$ be a graph of maximum degree $O_*(1)$ on the labels. Link two slots if their labels agree or are adjacent in $G'$. Call the resulting components blocks.
+
+Consider symmetric arrays $a_s$ on lists of length $s\le r$, with $a_0=1$, admitting a representation
+\begin{equation}\label{rep}
+ a_s(\mathbf x)=\prod_i a_1(x_i)
+        \prod_{\substack{A\subseteq[s]\\2\le |A|\le D}}(1+f_A(\mathbf x_A)).
+\end{equation}
+Here $D$ is fixed. Each factor is the same on restriction to any sublist containing its slots. Zeros are allowed. Use the following three conditions.
+\begin{enumerate}
+\item For every nonempty list and every root slot $i$,
+\[
+                  |a_s(\mathbf x)|\le C^s\nu_{x_i}p^{s-1}.
+\]
+\item On every list, for sets $A$ crossing blocks, $|f_A|\le W_A(\mathbf x_A)$ for nonnegative functions of bounded arity independent of the other slots. The product of $|1+f_A|$ over any subcollection of crossing sets is at most $C^s$.
+\item Fix one or more old slots of $A$ and their labels. Expose the remaining $t\ge1$ slots in a specified order, allowing a nonnegative weight for each new label conditional on earlier ones. Each such weight has sum at most one and maximum at most $p$. The weighted sum of $W_A$ must be $O_*(z^t)$ for some $p\le z\le N^{-c}$, $c>0$. We allow $W_A$ to be a sum of boundedly many terms with different specified exposure orders, chosen before the new labels are drawn. The bound must hold for each term with its specified order and all such conditional weights.
+\end{enumerate}
+In the last condition a fixed constant multiplying either weight bound is harmless, by rescaling. Throughout, slot sets have inherited labels even if some of the labels agree.
+
+\begin{lemma}[A summable connected bound]\label{connected}
+Let $\widetilde c_s$ be the partition cumulants of $a_s$ as in Section 1. Under these three conditions, for a fixed $C_1$,
+\begin{equation}\label{summable}
+ \sum_{\mathbf x}|\widetilde c_s(\mathbf x)|
+             \le (C_1\log N)^{C_1s} z^{s-1}\qquad(2\le s\le r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the list and its blocks. In the cumulant formula expand all crossing factors, leaving all internal factors intact. Only families of chosen crossing sets connecting the blocks can contribute. To see this, multiply each crossing $f_A$ by its own variable in every sublist. If a family fails to connect, set all other variables to zero. The resulting moments factor across a nontrivial cut of the blocks. Their full cumulant is zero. Indeed it is the coefficient of $u_1\cdots u_s$ in the formal logarithm of
+$\sum_{I\subseteq[s]}a_{|I|}(\mathbf x_I)\prod_{i\in I}u_i$
+in the ring with $u_i^2=0$, and this logarithm splits. The coefficient follows by the log series, so all monomials supported on a disconnected family vanish.
+
+Now fix a partition in the cumulant formula. The available crossing sets are those lying in individual cells of that partition. Sum over connecting families among them. Start with the block of slot one and repeatedly choose the first present set in a fixed order that touches both reached and unreached blocks. Add all blocks it meets. For any realised exploration the chosen sets are required, earlier eligible competitors at each step are forbidden, and all other sets are free. These conditions suffice by induction on the steps. Thus summing over the free sets costs at most $C^s$ by the second condition, even for factors equal to zero. The remaining weights are bounded by the product of the chosen $W_A$. There are at most $s-1$ steps and at most $(Cs)^{Cs}$ choices of explorations, partitions, block decompositions and absolute partition coefficients in total.
+
+In each block the internal product is a product of $a$'s on intersections of that block with partition cells. By the first condition and $\max\nu_x\le Cp$ it is bounded by $C^{|B|}\nu_{x_i}p^{|B|-1}$ for a block $B$ and any desired root $i$ in it. Sum the first block using a rooted spanning tree. Each slot after its root costs $O_*(p)$ since it can take only $1+\deg_{G'}(x)$ labels given its parent with label $x$. Tree choices cost at most $(Cs)^{Cs}$ overall.
+
+At a step all slots of the reached blocks are fixed. In each new block root a spanning tree at its first slot in the prescribed exposure order for the chosen term of $W_A$. Generate the root with weight $\nu$ and generate children with weight $p$ at each permitted label. When another requested slot of this block occurs, generate the as yet unseen part of the path to it first. For a path of length $b\ge1$, the weight of its endpoint, summed over intermediate labels, has total and maximum at most $(p(1+\max\deg G'))^b$. Hence it supplies an admissible conditional weight up to a factor $(1+\max\deg G')^b p^{b-1}$. Equivalently, after dividing by the total at an endpoint, sample the intermediate path conditionally, omitting endpoints of weight zero. This auxiliary randomness is allowed by the third condition: one may preselect the conditional random choices at each history and average the resulting deterministic rules. Generate all unrequested vertices of new blocks after the step at the original tree cost. Extraneous restrictions on placements may be dropped in these nonnegative sums.
+
+Consequently each newly requested slot costs $O_*(z)$ and each other new slot costs $O_*(p)$. These bounds are uniform in all past labels, so one can sum the steps in reverse order. With the first root costing $O(1)$ this proves \eqref{summable}.
+\end{proof}
+
+We will use an integer version. If the third bound is $O_*(p^{b(t)})$ with
+\[
+                b(t)=t-\lfloor t/q\rfloor,
+\]
+then \eqref{summable} holds with $p^{b(s-1)}$ in place of $z^{s-1}$. Indeed $b(t)\le t$ and $b(u)+b(v)\ge b(u+v)$, and all the non-root slots are paid for exactly once. If each step in an exploration costs $O_*(p^t)$, that exploration costs $O_*(p^{s-1})$.
+
+\section{An expansion without a minimum degree}\label{generalproof}
+
+Assume \eqref{weak}. Write $z=p^{(q-1)/q}$. Then
+\[
+ z^q=p^{q-1}=T/m,\qquad z^{q+1}=o(1/m)
+\]
+with a polynomial saving in the second estimate. We construct approximate moments for Lemma~\ref{connected}. We need more than the power $z$ at just one order.
+
+\subsection{Making the number of slots in an interaction bounded}
+
+On distinct lists start with the polynomial for $\log W_S$ through degree $2q-1$ in Lemma~\ref{coeff}. Treat the presence of each distinct nonempty forbidden set $F$ as a Boolean variable. For $F$ to be present all its vertices must be absent from the anchor set and at least one edge extending $F$ must have all its other vertices in the anchor set. Thus its indicator, with $v_x=\ind_{\{x\in S\}}$, is
+\[
+ \prod_{x\in F}(1-v_x)
+ \left(1-\prod_{\substack{e\supsetneq F\\ e\in\HH}}
+                   (1-\prod_{y\in e\setminus F} v_y)\right).
+\]
+For $|F|\ge2$ there are at most $B$ extensions. For a singleton truncate the inclusion-exclusion in the second parenthesis after $K=\lceil4Bq^2+4q\rceil$ extensions. Call the resulting log polynomial $P_S(u)$. Reduce powers of indicators by $v_x^2=v_x$ throughout. The degree in the indicators is bounded solely in terms of $q,B$ by Lemma~\ref{coeff}. With $L_S=|S|+\mathcal D P_S(p)$, define
+\[
+ a_s(\mathbf x)=p^s\exp\left(P_S(p)-
+     \ind_{\{\text{rule }\U\}}\frac{L_S^2-L_S+\mathcal D^2P_S(p)}{2m}\right)
+\]
+on distinct feasible lists, and zero otherwise. Indicator coefficients in the exponent define log interactions $\phi_A$ on nonempty slot sets of bounded size, say at most $D$, increasing $D$ to include $q+1$. Use injective assignments to the indicated slots. On repeated labels set the corresponding interaction to zero whenever a repeat occurs inside $A$. This gives \eqref{rep} with $f_A=\exp(\phi_A)-1$ except that $f_A=-1$ on equal pairs and on slot sets forming a whole edge. These last factors enforce exactly the required zeros.
+
+Here and below terms of the Boolean polynomial on $A$ may be enumerated on the label set of $A$ alone. Each monomial from $P_S$ is described by a bounded list of residual sets $F$ connected through intersections, with one or more original edges witnessing each $F$. The nonempty anchor parts of those edges are required. Some vertices of the union of the residual sets may also be slots, from expanding the absence factors. Call them tested vertices. No required anchor belongs to that union: before expansion multiply the presence indicators and discard incompatible products using $v_x(1-v_x)=0$. The term has bounded coefficient times $p^k$, where $k$ is at least the size of the union. Euler derivatives change only the bounded coefficients. For counting, split into the finitely many patterns of equalities among all vertices of this description. In particular every role of a slot, including a tested vertex, is fixed before summing labels.
+
+We record two uniform estimates. The singleton truncation changes the log and its first two Euler derivatives by $O_*(p)$ at worst. Indeed each active singleton is supplied by an edge with at least two anchors, so there are $O_*(1)$ such singletons and witnessing edges. Each connected pattern touching one of them has only $O_*(1)$ choices by the degree bound of $\mathcal F_S$. If no singleton has more than $K$ witnesses, there is no change. Thus on feasible lists $a_s/\alpha_s=1+O_*(p)$, improving to
+\begin{equation}\label{smallerr}
+         1+O_*(p^q+m^{-2}+p/m)
+\end{equation}
+outside that exception by Section~\ref{compute}. This gives the first condition of Lemma~\ref{connected} with $\nu_x=\pi_x$. Indeed the independent joint probability is at most $\pi_x^\B p^{s-1}$ by monotonicity given the root, and the change of rule is uniformly $1+O_*(1/m)$.
+
+For the second estimate let $G'$ join labels with more than $N/(\log N)^{D+6}$ common link sets. Its maximum degree is $O_*(1)$. For an interaction crossing blocks the terms containing any short residual or a tested vertex cost $O_*(p)$, since some original edge then contains two given labels. For full residuals alone, terms of degree greater than $q$ cost $O_*(Np^{q+1})$. At degree $q$ the union is a single full set extending to edges through every indicated anchor. Hence at a crossing it costs $O((\log N)^{-D-5})$. All coefficients of $L_S$ and of the second derivative on a bounded slot set are $O_*(1)$, so the fixed-size term adds $O_*(1/m)$. In particular
+\begin{equation}\label{crosslog}
+               \sum_{A\ {\rm crossing}}|\phi_A|\ll(\log N)^{-4}.
+\end{equation}
+These estimates apply also on lists with repeats by considering each injective slot set separately. Thus arbitrary subproducts of crossing factors are bounded, and for a crossing set $W_A$ may be taken as twice the sum of absolute monomial weights for $\phi_A$, plus the indicator of a whole edge. Equal pairs are internal to blocks.
+
+\subsection{Paying for new slots}
+
+We verify the third condition, in its integer version with $b(t)=t-\lfloor t/q\rfloor$. For an edge indicator with one or more old slots, two known vertices determine the edge up to bounded choice. If just one is old, sum one new label freely, then pay $p$ for each of the other $q-1$. Thus the cost is $O(p^t)$ for $t<q$ and $O(p^{q-1})$ for $t=q$.
+
+Consider a monomial of $P_S$ or its derivatives meeting an old slot. Start with a witnessing edge containing that slot and add witnessing edges through already seen residual vertices. This order exists by connectivity, also when there are multiple witnesses for the same residual. Use one factor $p$ for each distinct residual vertex from the monomial weight. Expose new slots when their vertex first occurs, paying at most $p$ per prescribed label. A tested vertex carries both costs. In counting an edge let $h$ be the number of its as yet unexposed new slots.
+\begin{itemize}
+\item With at least two known vertices, including old slots, there are boundedly many edges, at cost $O(p^h)$.
+\item With only one known vertex and $h>0$, sum the first new label freely. This leaves boundedly many choices of edge. Pay $p^{h-1}$ for its other new labels and include one factor $p$ per remaining fresh residual vertex. The cost is $O(p^{q-1})$ since among the $q$ fresh vertices all $q-h$ non-slots are residual. This is $O(p^h)$ unless $h=q$, when it is $O(z^q)$.
+\item With only one known vertex and $h=0$, the other $q$ vertices are residual and the cost is $O(Np^q)$. This is allowed by the logarithmic factors.
+\end{itemize}
+These are upper bounds with all consistency conditions on later choices dropped, and give $O_*(p^{b(t)})$ by subadditivity of $b$. The exposure order only uses the incidence pattern. If an interaction has no old slot, exposing one slot at total cost one first gives $O_*(p^{b(t-1)})$. The same conventions apply to the term $|S|$ of $L_S$.
+
+For the fixed-size quadratic term, start with a factor containing an old slot. The other factor may have no slot in common with those already known. This gives the bound $O_*(p^{b(t-1)}/m)$ by subadditivity and monotonicity, which suffices since $1/m=O(p^{q-1})$ and $b(t)\le b(t-1)+1$. More explicitly for $t\le q$ the cost is $O_*(p^{q-1}p^{\min(t-1,q-1)})$ when $t\ge1$: if a factor exposes all $q$ at once with an old slot, its cost is at most $O_*(p^{q-1})$ before division by $m$. The linear fixed-size terms satisfy the same bounds. Thus the required stronger estimate holds through $t=q-1$, and the fixed-size terms cost $O_*(p^q)$ at $t=q$.
+
+There is one more saving for a log interaction on $q+1$ distinct slots with one old slot. We claim the cost is $O_*(p^q)$ even for the independent polynomial. The only problematic case has a step with $h=q$, only one known vertex and no extra residual cost. If this is the starting edge, it has a nonempty residual entirely on slots, and hence an extra factor $p$. If the step is later, every preceding edge is anchored at the old slot $x$ alone. The problematic edge must consist of all $q$ new required anchors and one seen residual vertex $y$. In particular an earlier edge contains $x,y$. Count in a different order for this pattern. Choose two new labels freely, determining the problematic edge and $y$ up to bounded choice. The pair $x,y$ now determines an earlier edge up to bounded choice. Its $q$ residual vertices supply $p^q$. All preceding edges can be counted from this one in connected order, using the common anchor $x$ and a known residual vertex, and subsequent edges are handled as before. This proves the claim. The argument uses $q\ge2$.
+
+\subsection{The exceptional lists and the last cumulant}
+
+First we check that the arrays $a_s$ can replace $\alpha_s$ before inversion. On a list with prescribed blocks, apply \eqref{rep} inside each block and use \eqref{crosslog} outside. The absolute weight is at most $C^s$ times the product of $\pi$ at one root per block times $p$ for each remaining slot. The same bound holds for $\alpha_s$ by uniform comparison. For $s-a$ blocks, summing over placements, partitions and trees costs at most
+\[
+                          C_0^s \big(p(\log N)^{C_2}\big)^a ,
+\]
+since a spanning forest is specified by $a$ links among the $s$ slots, with at most $s^{2a}$ choices. This gives a bound $C_3^s$ on the norms of both arrays and a bound $C_3^s O_*(p^q)$ on the part with $a\ge q$.
+
+If a residual singleton $\{y\}$ has more than $K$ witnesses, their anchor $q$-sets have maximum vertex degree at most $B$ by the pair bound at $y$. Greedy selection gives $4q$ disjoint such sets, deleting at most $qB$ at a step. For $a<q$ fewer than $2q$ slots lie in nonsingleton blocks. Thus at least $2q$ of the selected sets use solely singleton blocks. Choose those slots in $O_*(1)$ ways. The first set determines $y$ up to bounded choice by two of its labels. For each further set sum one slot with weight $\pi$, then use the pair with $y$ to determine all remaining labels, costing $O(p^{q-1})$ since $\pi_x\le p$. This gives at least $q$ powers of $p$ in all. Consequently the exceptional lists have total weight $C_3^s O_*(p^q)$, enlarging $C_3$ if necessary. Since $p^q=T/N$, $p/m=1/N$ and $m^{-2}=O(1/N)$, \eqref{smallerr} now gives
+\begin{equation}\label{arrerr}
+       \|\alpha_s-a_s\|_1\le C_4^s O_*(p^q+m^{-2}+p/m)
+       \qquad (s\le r).
+\end{equation}
+
+We next show
+\begin{equation}\label{lastc}
+ \sum_{\mathbf x\in V^{q+1}}
+ \left|\widetilde c_{q+1}(\mathbf x)+
+     \ind_{\{\mathbf x\ {\rm orders\ an\ edge}\}}\prod_i\pi_{x_i}\right|
+      =O_*(1/N).
+\end{equation}
+Without a chosen crossing edge indicator all explorations in Lemma~\ref{connected} cost $O_*(p^q)$ by the stronger estimates, since a step with $q$ requested slots necessarily uses the whole list. More precisely split the factor on a whole edge as $-1$ and elsewhere use the log bound. An internal whole edge requires one block containing all slots and also costs $O_*(p^q)$ by the rooted estimate. A chosen crossing whole edge requires an ordered edge and the one-cell partition in the cumulant formula. When the list has an equality or a pair in $G'$, the total weight on ordered edges is $O_*(p^q)$. Indeed there are no equalities there, and a specified $G'$-pair can be exposed from one root at logarithmic cost, after which the original edge has boundedly many choices. All internal products on this list are bounded by $C^{q+1}\pi_{x_1}p^q$ and all crossing subproducts are bounded. One can also bound the whole cumulant on these lists directly by the first condition.
+
+On the remaining ordered edges every block is a singleton. The part choosing the whole-edge factor is exactly
+\[
+ -\prod_i a_1(x_i)\prod_{2\le |A|\le q}(1+f_A)
+ =-\prod_i\pi_{x_i}\left(1+O((\log N)^{-4})\right)
+\]
+by \eqref{crosslog} and \eqref{smallerr}. Indeed this choice alone connects all blocks, so the other factors are free. In fact the relative error here is bounded by
+\[
+ O_*(p)+O\left(p^q\sum_{i<j}|L_{x_i}\cap L_{x_j}|\right)
+\]
+by the proof of \eqref{crosslog}, retaining the actual number of common full sets. Now $E_0\ll M^2 p^{q-1}$ by summing two labels and using the pair bound. With the same two labels fixed, all the other $q-1$ weights cost $O(p^{q-1})$. Also
+\[
+ \sum_{x\ne y}\pi_x\pi_y |L_x\cap L_y|
+ \le p\sum_x\pi_x B d_x=O(pN).
+\]
+Thus the integrated error is $O_*(p^q+p^{2q}N)=O_*(1/N)$. This proves \eqref{lastc}.
+
+\subsection{Inversion and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{universal}]
+Write $\widetilde C_k$ for $C_k^*$ formed with the approximate arrays. Use thinning as in Section 4 through order $r-1$, with remainder at most $(2C_3)^r/r!$. Equation~\eqref{arrerr} permits replacing the factorial arrays by $a_s$ with total cost $O_*(1/N)$. By the partition identity in Lemma~\ref{connected}, the resulting polynomial is the truncation through degree $r-1$ of
+\[
+                  \exp\left(\sum_{k=1}^r t^k\widetilde C_k\right)
+\]
+at $t=1$. Indeed exponentiating the squarefree log recovers the moments on slots, and ordering slots gives the factors $1/k!$. The sum of absolute coefficient norms weighted by $r^s$ is at most $\exp(\sum_{k\le r}r^k\|\widetilde C_k\|_1)=\exp(O(r))$ by \eqref{summable}. Thus the tail from degree $r$ is negligible.
+
+The terms $k\ge q+2$ in the exponent have total norm $O_*(1/N)$. Indeed at $q+2$ use $b(q+1)=q$, and above this use \eqref{summable} with $z^{q+2}\le p^q$. For fixed $k\le q+1$, the exact and approximate cumulants differ in absolute mass by $O_*(1/N)$, by \eqref{arrerr} and telescoping the finitely many products over partition cells. By \eqref{lastc} the term at $q+1$ can be replaced by $-\mathcal E$, the ordering factor cancelling. We obtain $\exp(\sum_{k=1}^q C_k^*-\mathcal E)$ up to $O_*(1/N)$ by Lipschitz continuity on bounded balls. The terms from two through $q$ have total norm $O_*(p)$ by the integer version, and $\|\mathcal E\|_1\le 2^{q+1}E_0=O(T/m)$. Expanding only in $\mathcal E$ thus gives \eqref{edgecorr}, since the empty coefficient of $D_e$ is $(-1)^{q+1}$. The criterion follows from $\Pi(\varnothing)=e^{-M}$ being bounded below and the first estimate in \eqref{mean}. Section~\ref{compute} approximates each required input with uniform relative error $O_*(1/N)$ on feasible sets. The bounded factorial masses through order $q$ justify the same substitutions in all finite products.
+
+For sharpness use the transversal construction of Proposition~\ref{necessary} before taking copies, on $q+1$ classes of prime size $n$. Choose $p_0=(3\log n/n)^{1/q}$. Adjoin a disjoint copy of the construction with prime class size $l\asymp1/p_0$ (by Bertrand's postulate), then connect the two parts by one new edge using one vertex of the small part and $q$ vertices in a single class of the large part. No pair is repeated. Each part has connected incidence graph since all cross-class pairs occur. With $N=(q+1)(n+l)$ round $Np_0$ to the nearest integer $m$ and use $p=m/N$. The large part has degree at least $n$, so its isolate mean is $o(1)$ by \eqref{mean}. On the small part $\pi_x\sim p$ uniformly since $(l+1)p^q=o(1)$. Hence $M\asymp1$, and the $l^2$ small edges alone give $E_0\gg l^2p^{q+1}\asymp p^{q-1}$ for both rules.
+\end{proof}
+
+\begin{corollary}[Hosts with the largest omitted term]\label{lowdegree}
+Under \eqref{weak} let $V_c=\{x:p^q d_x\le c\}$ and let $e_c$ count the edges contained in $V_c$. The following are equivalent along a sequence of hosts:
+\begin{enumerate}
+\item $\|\law(\mathcal X)-\mathcal A_q\|_1\asymp T/m$.
+\item $|\Pr(I=0)-\mathcal A_q(\varnothing)|\asymp T/m$.
+\item For some fixed $c>0$, $e_c\gg p^{-2}$.
+\end{enumerate}
+In the last condition $|V_c|\asymp p^{-1}$. Thus this obstruction requires quadratically many edges within a small set of low-degree vertices.
+\end{corollary}
+\begin{proof}
+Both distances have the indicated order exactly when $E_0\asymp p^{q-1}$ by \eqref{edgecorr}. For fixed $c$, \eqref{mean} gives $|V_c|\ll_c p^{-1}$ by summing the intensities, and $E_0\gg_c p^{q+1}e_c$. Conversely an edge outside this induced subgraph has one weight at most $2pe^{-c}$. Sum two other labels freely and use the pair bound on the remaining choices. This yields
+\[
+                  E_0\le p^{q+1}e_c+O(e^{-c}p^{q-1})
+\]
+with a constant independent of $c$. Choose $c$ large before taking the limit. Finally $e_c\ll |V_c|^2$ by the pair bound, giving the lower bound on $|V_c|$.
+\end{proof}

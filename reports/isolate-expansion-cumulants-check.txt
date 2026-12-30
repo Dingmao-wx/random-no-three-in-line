@@ -1,0 +1,5 @@
+Cubic slice moments: 3159
+Connected families: 966 greedy classes: 79
+q = 2 Bernoulli and fixed-size monomials: 83 83
+q = 3 Bernoulli and fixed-size monomials: 329 329
+q = 4 Bernoulli and fixed-size monomials: 1286 1286
