@@ -1,0 +1,3 @@
+link antichains: 167
+shared-clock configurations: 512
+triple systems: 1024

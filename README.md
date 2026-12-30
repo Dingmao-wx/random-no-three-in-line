@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Which extinction profiles occur?** The [classification and prediction paper](manuscripts/spectrum/spectrum.pdf) identifies all local isolate mean profiles in arbitrary bounded-rank hosts and realises them in connected uniform hypergraphs. A [single bounded observation](reports/spectrum.md) tests whether independent lifetimes predict the entire forward path on a bounded window.
+
 **The intermediate grid curve.** [An allocation formula](reports/grid-curve.md) uses different costs for sites on active and vacant coordinate lines. [Theorem 1.1](manuscripts/grid-curve/grid-curve.pdf#page=2) derives the limiting error for both experiments. [Section 7](manuscripts/grid-curve/grid-curve.pdf#page=13) gives a dual formula and an explicit segment. This is a research draft for independent review.
 
 **Shared randomness on the square grid.** [Prediction after seeing the covered points](reports/grid-labels.md) has a threshold of one half in units of the expected isolate count times the logarithm of the side length. [Theorem 1.1](manuscripts/grid-labels/grid-labels.pdf) covers both sampling models. The graph upper bound is sharp for growing disjoint cliques. The subsequent curve draft addresses the intermediate interval.

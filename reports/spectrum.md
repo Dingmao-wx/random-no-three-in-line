@@ -1,0 +1,24 @@
+# Which extinction profiles occur in induced hypergraphs?
+
+[Manuscript](../manuscripts/spectrum/spectrum.pdf) · [Source](../manuscripts/spectrum/spectrum.tex) · [Exact checks](../manuscripts/spectrum/check_spectrum.py)
+
+## Using the classification
+
+Fix a sequence of finite host hypergraphs of rank at most $r+1$. Sample vertices with $p\to0$, $m=Np\to\infty$ and a mean isolate count tending to a finite positive number. Theorem 1.1 classifies subsequential mean profiles in windows of width $m/\log m$ for independent sampling and uniform sampling. The profile is a positive mixture of $e^{-bu}$ with rates in $[0,r]$. Theorem 1.2 couples a rate to a logarithmic cost $a$, with $a\le b\le ra$ and $0\le a\le1$. Section 5 constructs connected simple uniform hosts realising any such joint intensity.
+
+* To identify the mixing measure from the host, count the absent vertices whose individual addition would destroy each current isolate. Multiply by $-\log(1-p)/\log m$ in independent sampling. Weight each isolate equally in the expected point measure. This is different from averaging the empirical distribution after dividing each sample by its realised count.
+* For conditional prediction, assign one clock per absent vertex, shared among all isolates it destroys. Theorems 4.1 and 4.2 control the entire forward path in expected conditional total variation. In a fixed ordering use rate $1/(N-k)$ per rank and inspect only at integer steps.
+* For independent predictions, Theorem 4.3 compares the probability of retaining no later isolates after fair thinning with the initial independent-clock formula. Asymptotic agreement at one fixed positive time is necessary and sufficient. A Poisson limit for the initial rates and one compatible Poisson count limit suffice by Corollary 4.4.
+* The classification concerns means. The complete bipartite example on page 7 has a positive limiting mean but the count converges in probability to zero.
+
+## Proof dependencies
+
+Sections 1–5 contain the proofs of the classification and prediction results. The lower entropy bound is the monotone biased edge-isoperimetric inequality. The clock model uses classical multivariate exponential shocks. The manuscript cites these separately. No priority claim is made for the general results pending independent literature review.
+
+Section 6.1 uses the signed inversion from [uniform slices](../manuscripts/slices/slices.pdf). Section 6.2 uses the static estimates of [the boundary paper](../manuscripts/edge-law/edge-count.pdf), without using its Section 6. The conclusion there applies in a bounded extinction window. It does not establish the longer prediction range studied in [the grid path paper](../manuscripts/clocks/clocks.pdf).
+
+## Reproduction
+
+From the repository root run `python -B manuscripts/spectrum/check_spectrum.py` with Python 3.10 or later. The [expected transcript](spectrum-check.txt) covers all 167 antichains of nonempty subsets of a four-element set, all 512 shared-clock incidence patterns on three isolates and three potential killers, and all 1,024 triple systems on five vertices. The last check uses every ordering, prefix size three and two subsequent steps. It checks missed first losses and births before replacing permutation positions by clocks. These finite checks do not prove the asymptotic theorems.
+
+Run `pdflatex -no-shell-escape -halt-on-error spectrum.tex` three times from the manuscript directory. The paper uses no external figures.

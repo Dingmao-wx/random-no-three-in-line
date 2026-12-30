@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amssymb,mathtools,amsthm,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{24,61,78}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}Isolation spectra in hypergraphs}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Var}{\operatorname{Var}}
+\hypersetup{pdftitle={Which extinction profiles occur in induced hypergraphs?}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft for independent review}\par}
+\vspace{1.3em}
+{\noindent\LARGE\bfseries\color{ink}Which extinction profiles occur\\in induced hypergraphs?\par}
+\vspace{1em}
+\begin{abstract}
+Expose the vertices of a hypergraph with edges of size at most $r+1$ in random order.
+When the expected number of isolated vertices is of constant order at sample size $m$, we determine all possible local mean profiles on the scale $m/\log m$ in sparse sampling.
+They are exactly the Laplace transforms of finite positive measures on $[0,r]$.
+The rate is observable from the current sample. Its joint distribution with the cost of isolation obeys a sharper support constraint, and every measure satisfying that constraint occurs in connected uniform hypergraphs.
+We obtain the same classification for independent sampling and uniform samples.
+The proof uses a random order bound for the number of single vertices completing a forbidden set and an approximation of the future path by exponential clocks shared among isolates.
+One bounded statistic at a single later time detects exactly when independent lifetimes suffice, even if arbitrary product predictors are allowed.
+\end{abstract}
+
+\section{A classification without degree assumptions}
+
+Fix an integer $r\ge1$. A vertex is isolated if it is present and belongs to no edge all of whose vertices are present.
+Take a sequence of finite hypergraphs on $N$ vertices of rank at most $r+1$.
+Give the vertices independent exponential arrival times of rate one.
+At time $t>0$ the inclusion probability is $p=1-e^{-t}$.
+Write $\calI_t$ for the set of isolates and $J_t$ for its size. Throughout the classification assume
+\begin{equation}\label{sparse}
+ p\longrightarrow0,\qquad m=Np\longrightarrow\infty,\qquad
+ L=\log m,\qquad \E J_t\longrightarrow\lambda\in(0,\infty).
+\end{equation}
+All of $t,p,m,L$ may depend on $N$. Write $t_u=t(1+u/L)$.
+Let $J^{\rm ord}_k$ count isolates among the first $k$ vertices of a uniform ordering.
+
+\begin{theorem}[Mean profiles]\label{classification}
+From every sequence satisfying \eqref{sparse} one can extract a subsequence on which, locally uniformly for real $u$,
+\begin{equation}\label{lap}
+ \E J_{t_u},\quad \E J^{\rm ord}_{\lfloor m+um/L\rfloor}
+ \ \longrightarrow\ \int_{[0,r]} e^{-ub}\,\xi(db)
+\end{equation}
+for a measure $\xi$ of mass $\lambda$.
+The same conclusion holds if the last hypothesis of \eqref{sparse} is imposed on $\E J^{\rm ord}_{\lfloor m\rfloor}$ instead.
+Every such $\xi$ occurs for a sequence of connected simple $(r+1)$-uniform hypergraphs.
+\end{theorem}
+
+In particular a nonconstant limiting profile is strictly decreasing and log convex.
+Its logarithm is affine on an interval of positive length only for a single rate, since its second derivative is the variance of $b$ under exponential reweighting.
+An atom at zero represents isolates that persist throughout the local window.
+We allow this possibility even though such a window need not contain the final disappearance of isolation.
+
+\subsection{What determines a rate?}
+
+For a vertex $i$, its link consists of the sets $e\setminus\{i\}$ for edges $e$ containing $i$.
+Write $F_i(t)$ for the probability that the sample avoids containing any link member, conditional on $i$ being present. Omit vertices in singleton edges, which can never be isolated.
+For $i\in\calI_t$ let $D_i$ be the set of absent vertices whose individual addition would destroy its isolation.
+Define
+\begin{equation}\label{marks}
+ a_i=-L^{-1}\log F_i(t),\qquad b_i=t|D_i|/L,\qquad
+ \eta_N=\E\sum_{i\in\calI_t}\delta_{(a_i,b_i)}.
+\end{equation}
+The first mark measures the logarithmic cost of isolation. The second can be read directly from the exposed hypergraph and the remaining candidate vertices.
+
+\begin{theorem}[Joint spectrum]\label{spectrum}
+The measures $\eta_N$ are tight and every weak limit is supported on
+\[
+ \calT_r=\{(a,b):0\le a\le1,\ a\le b\le ra\}.
+\]
+Along any convergent subsequence the second marginal of the limit is the measure $\xi$ in \eqref{lap}. In fact for each fixed $U<\infty$ and all sufficiently large $N$,
+\begin{equation}\label{strong}
+ \sup_{|u|\le U}\sum_i
+ \left|\Prb(i\in\calI_{t_u})-
+       \E[\ind_{\{i\in\calI_t\}}e^{-ub_i}]\right|
+ \le C_{r,U,\lambda}/L.
+\end{equation}
+Conversely every measure of mass $\lambda$ on $\calT_r$ occurs, even under the connectivity and uniformity requirements of Theorem~\ref{classification}.
+\end{theorem}
+
+Here and below the expression weighted by the isolate indicator is zero off that event.
+For a typical isolated vertex chosen by intensity, the cost can be less than one if isolation is concentrated on a small part of the vertex set.
+For example, if $\max_i F_i(t)\le m^{-1+o(1)}$, every limit is on $a=1$, so all rates lie in $[1,r]$.
+This extra hypothesis cannot be discarded.
+
+\paragraph{Context.}
+The lower influence bound used below is the monotone biased edge-isoperimetric inequality, discussed by Ellis, Keller and Lifshitz \cite{EKL}.
+We give its short entropy proof in the time parametrisation used here.
+The conditional exponential model in Section~\ref{paths} is the common-shock construction of Marshall and Olkin \cite{MO}.
+Our task is to justify its use for arbitrary links and to determine the possible rates.
+Earlier project work on uniform slices \cite{slice} used prescribed Poisson profiles to study the effect of fixing a sample size and constructed a connected triple system with two rates.
+Work on convex lattice domains \cite{convex} studied which edges end isolation under record and interference assumptions.
+The classification and the path approximation below require neither a Poisson hypothesis nor control of intersections.
+Theorem~\ref{criterion} gives an independence test under the same first moment hypothesis.
+
+
+\section{The boundary of an avoidance event}
+
+On a finite ground set let $\calH$ be a family of nonempty sets of size at most $r$.
+Let $A_s$ mean that no member has arrived in full by time $s$,
+$F(s)=\Prb(A_s)$ and $\phi(s)=-\log F(s)$.
+On $A_s$ let $B_s$ be the number of absent vertices whose individual arrival completes a member.
+Use $\E_s$ for conditional expectation given $A_s$.
+
+\begin{lemma}[Exposure bound]\label{expose}
+At every $s>0$,
+\begin{equation}\label{mgf}
+  \E[\ind_{A_s}\exp(sB_s/r)]\le1,\qquad
+  \phi(s)\le s\phi'(s)=s\E_s B_s\le r\phi(s).
+\end{equation}
+Consequently for $z\ge1$,
+\begin{equation}\label{growth}
+ z\phi(s)\le\phi(zs)\le z^r\phi(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expose the presence bits in a fixed order.
+Call a step forced if setting its bit to one would complete a member using earlier present bits.
+When forced, insist on a zero and multiply the weight by $e^s$, setting the weight to zero on failure. At any other step keep the weight.
+Starting from one the weight has expectation one at every step because the zero probability is $e^{-s}$.
+The final weight is $\ind_{A_s}e^{sK}$ with $K$ the number of forced steps on a successful exposure.
+
+Now randomise the order independently.
+For each successful configuration and each of its $B_s$ dangerous absent vertices choose one completing member.
+The vertex is last within this member with probability at least $1/r$ and is then forced. Thus the conditional mean of $K$ over orders is at least $B_s/r$.
+Jensen gives the first bound and another application gives the upper bound on $s\E_s B_s$.
+The hazard identity follows by advancing time by $ds$, since each dangerous vertex has rate one and two or more arrivals have probability $O((ds)^2)$ on a fixed finite ground set.
+
+For the lower bound let $Q$ be the conditional law given $A_s$ and $P$ the product law.
+The relative entropy $D(Q\|P)=\phi(s)$ is the sum of expected one-bit divergences given preceding bits. Conditioning each bit instead on all other bits can only increase these expected divergences by convexity.
+Under this conditioning a bit is either forced to zero, with divergence $s$, or retains its original law. The sum is $s\E_s B_s$.
+Integrating the two derivative inequalities gives \eqref{growth}, with the empty family immediate.
+\end{proof}
+
+Both derivative constants are optimal. Singleton constraints give equality on the left.
+For a single $r$-set the cost is $-\log(1-(1-e^{-s})^r)\sim s^r$ at zero and the elasticity tends to $r$.
+The exponential moment, rather than just its first derivative, will control negative values of $u$.
+
+\subsection{A forward comparison that records the cause of failure}
+
+Fix $s<t'$ and, conditional on $A_s$, watch the vertices dangerous at $s$.
+If none arrives by $t'$ but avoidance fails, the first completing member had at least two vertices missing at $s$.
+At a possible first failure time $v\in(s,t']$, condition on the set just before the failure and on the arriving vertex.
+Choose a completing member from this information alone.
+Earlier arrival times of present vertices are independent exponentials truncated at $v$.
+Indeed avoidance before $v$ follows from the preceding set by monotonicity. Equivalently one may integrate the rate-one failure densities over the possible preceding sets and arriving vertices.
+The conditional probability that any other vertex of the chosen member arrived after $s$ is at most
+\begin{equation}\label{lasttwo}
+ (r-1)\frac{p(v)-p(s)}{p(v)}
+ \le (r-1)\frac{v-s}{v},\qquad p(v)=1-e^{-v},
+\end{equation}
+by concavity. On the event in question this must happen.
+Thus
+\begin{equation}\label{forward}
+ 0\le F(s)\E_s e^{-(t'-s)B_s}-F(t')
+ \le (r-1)\frac{t'-s}{t'}(F(s)-F(t')).
+\end{equation}
+The same argument bounds a mismatch of the entire first failure time up to $t'$, including its causing vertex.
+
+\subsection{A backward comparison}
+
+\begin{lemma}\label{twosided}
+Fix $U>0$ and take $L$ sufficiently large in terms of $r,U$.
+Uniformly in the family, $t>0$ and $|u|\le U$, for some $C=C(r,U)$,
+\begin{equation}\label{twoside}
+ \left|F(t_u)-F(t)\E_t e^{-utB_t/L}\right|
+ \le \frac C L F(t)\exp(C\phi(t)/L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $u\ge0$ use \eqref{forward}.
+Otherwise put $s=t_u$, $\delta=t-s$.
+By \eqref{mgf} and concavity of fractional powers, for $s\le v\le t$ and $k=0,1$,
+\begin{equation}\label{weighted}
+ \E[\ind_{A_v}(tB_v/L)^k e^{\delta B_v}]
+ \le F(t)\exp(C\phi(t)/L).
+\end{equation}
+Indeed $x^k\le e^x$ for $x\ge0$ and these $k$,
+and $\E_v e^{(\delta+t/L)B_v}\le\exp(r(\delta+t/L)\phi(v)/v)$
+since $r(\delta+t/L)/v\le1$.
+Use \eqref{growth} to bound $\phi(t)-\phi(v)$ by $C\phi(t)/L$.
+
+On $A_s$ write $C_s$ for the event that none of the initially dangerous vertices arrives by $t$.
+Memorylessness gives
+\[
+ F(s)=\E[\ind_{A_s\cap C_s}e^{\delta B_s}].
+\]
+On $A_t$ we have $B_s\le B_t$.
+Given the final configuration on $A_t$, each of its dangerous vertices remains dangerous at $s$ if all other vertices of one chosen witness arrived by then.
+By \eqref{lasttwo} the conditional mean of $B_t-B_s$ is at most $(r-1)\delta B_t/t$.
+Thus replacing $e^{\delta B_s}$ by $e^{\delta B_t}$ on $A_t$ costs at most
+\[
+ (r-1)\delta^2 t^{-1}\E[\ind_{A_t}B_t e^{\delta B_t}],
+\]
+which meets \eqref{twoside} by \eqref{weighted}.
+
+For the remaining term integrate over first failures at $v\in(s,t]$.
+Before that failure $B_s\le B_{v-}$.
+On $C_s$ the arriving vertex could not have been dangerous at $s$, so a predecessor of the chosen witness arrived after $s$.
+Dropping the other restrictions of $C_s$ after making this deduction, the weighted failure contribution is at most
+\[
+ \int_s^t (r-1)\frac{v-s}{v}
+       \E[\ind_{A_v} B_v e^{\delta B_v}]\,dv.
+\]
+The factor $B_v$ sums the possible arriving vertices with their rates.
+The expectation uses the configuration at a deterministic time $v$, as in the rate calculation in Lemma~\ref{expose}.
+This is again within \eqref{twoside} by \eqref{weighted} and $\delta\le Ut/L$.
+\end{proof}
+
+
+\section{From one link to the full mean profile}\label{meanproof}
+
+First suppose \eqref{sparse} holds.
+Write $\mu=\sum_i p F_i(t)=\E J_t$ and, for each fixed $K\ge0$, take $L>K$. By concavity,
+\begin{equation}\label{aggregate}
+ \sum_i pF_i(t)^{1-K/L}\le m^{K/L}\mu^{1-K/L}=O_{K,\lambda}(1).
+\end{equation}
+Since $p(t_u)/p=1+O_U(1/L)$, summing Lemma~\ref{twosided} proves \eqref{strong}.
+Also \eqref{mgf} and fractional powers give
+$\int e^{K b}\,d\eta_N\le \sum_i p F_i(t)^{1-rK/L}$
+for $L\ge rK$. Similarly $\int e^{K a}\,d\eta_N=O_{K,\lambda}(1)$.
+This gives tightness, uniform integrability of every fixed exponential, and local uniform convergence of the Laplace transforms along weakly convergent subsequences. For the last assertion one may bound the derivatives on any compact interval by a larger exponential moment.
+
+For each $\epsilon>0$ the mass with $a>1+\epsilon$ is at most $m^{-\epsilon}$.
+By \eqref{mgf}, conditional on a given isolation, the probability that $b_i>ra_i+\epsilon$ is at most $e^{-\epsilon L/r}$.
+For the other side, fix $u>0$.
+Equation \eqref{growth} gives $F_i(t_u)/F_i(t)\le e^{-ua_i}$.
+Equation \eqref{forward} then implies
+\[
+ \Prb(b_i<a_i-\epsilon\mid i\in\calI_t)
+ \le e^{-u\epsilon}+e^{u(a_i-\epsilon)}(r-1)u/L .
+\]
+Restrict to $a_i\le2$, take the upper limit and then send $u$ to infinity.
+This proves the asserted support. Formula \eqref{strong} now gives the independent-sampling part of \eqref{lap}. If a profile is known on any open interval, its mixing measure is unique by differentiation at an interior point and polynomial approximation on $[0,r]$.
+
+\subsection{Transferring to fixed sizes}
+
+Put $k=\lfloor m+um/L\rfloor$ for $|u|\le U$.
+Conditional on a specified vertex being selected, the other $k-1$ vertices form a uniform set. Bracket that set by product samples on the remaining vertices at probabilities $p_\pm=(k\pm \sqrt m L)/N$ using an ordering and two binomial sizes.
+The probability of failure is at most $2e^{-cL^2}$ by binomial concentration for some $c>0$.
+Avoidance decreases with the set. Thus, writing $t_\pm=-\log(1-p_\pm)$, the mean at size $k$ is bounded below and above by
+\[
+ \frac{k}{Np_+}\E J_{t_+}-2k e^{-cL^2}
+ \quad\text{and}\quad
+ \frac{k}{Np_-}\E J_{t_-}+2k e^{-cL^2}.
+\]
+The errors involve $k$, even when $N$ is arbitrarily large.
+Uniformly, $L(t_\pm/t-1)=u+o(1)$ since $p\to0$, $L^2/\sqrt m\to0$ and $p/((1-p)t)\to1$.
+This proves the transfer.
+
+Conversely suppose only the mean at $\lfloor m\rfloor$ tends to $\lambda$.
+At $u=0$ restrict to links with $-\log F_i(t_-)\le 2L$.
+On those links \eqref{growth} gives $F_i(t_+)/F_i(t_-)=1+o(1)$ uniformly since $L(t_+/t_--1)=o(1)$.
+The discarded links cost at most $O(m e^{-2L})$ at all three times.
+The bracket forces the independent mean at $t$ to tend to $\lambda$.
+This proves necessity in both classification theorems.
+
+\section{Predicting the process from the current sample}\label{paths}
+
+At time $t$ keep only the current isolates.
+Attach an independent exponential clock of rate $t/L$ in the $u$ coordinate to each absent vertex.
+When its clock rings remove every current isolate for which it belongs to $D_i$.
+Ignore subsequent changes to these sets.
+Thus there is one common shock for every group of isolates with the same killing vertex.
+For any subset of initial isolates the probability of joint survival to $u$ in this model is
+$\exp(-u(t/L)|\bigcup_i D_i|)$, where the union is over that subset.
+
+\begin{theorem}[Conditional path approximation]\label{clock}
+For any $t>0$, scale $L>0$ and $U>0$, the expected conditional total variation distance between the true labelled isolate path on $[0,U]$ and the clock model given the current sample is at most
+\begin{equation}\label{cost}
+ \left(\frac{U}{L}+(r-1)\frac{U}{L+U}\right)\E J_t.
+\end{equation}
+Under \eqref{sparse} this tends to zero. No moment above the first is required.
+\end{theorem}
+\begin{proof}
+Couple the clocks to actual residual arrival times.
+For each initial isolate, use the first-failure argument of \eqref{forward} on its link.
+The probability of a mismatch, including initial selection and isolation, is at most
+$p F_i(t)(r-1)U/(L+U)$.
+An isolate born later must have avoided its link at $t$ and have arrived during the interval. Its probability is at most
+$(p(t_U)-p)F_i(t)\le pF_i(t)U/L$.
+Sum these bounds. Conditional on the exposed sample the residual clocks have exactly the independent law specified above, so the coupling bounds the expected conditional distance.
+\end{proof}
+
+\subsection{The entire sequence of ranks}\label{ord}
+
+Put $k=\lfloor m\rfloor$, $M=N-k$, $H=\lfloor Um/L\rfloor$.
+Given the first $k$ vertices of the ordering, form the same sets $D_i$ for its isolates.
+Attach to each absent vertex an independent exponential clock of rate $1/M$ per rank and inspect at integer steps $0,\ldots,H$. The rate mark of isolate $i$ on the window scale is now
+\[
+ \widehat b_i=\frac{m|D_i|}{ML},\qquad u_h=hL/m.
+\]
+
+\begin{theorem}[Prediction on uniform slices]\label{order}
+Under \eqref{sparse} this clock model approximates the entire labelled sequence at ranks $k$ through $k+H$ in expected conditional total variation to within $O_{r,U,\lambda}(1/L)$.
+The initial point measures of $(a_i,\widehat b_i)$ on the slice and $(a_i,b_i)$ in independent sampling can be coupled so that with probability tending to one the same vertices occur and the maximum difference of corresponding marks tends to zero in probability. Their intensities have the same subsequential weak limits.
+\end{theorem}
+
+\begin{proof}
+We first bound the expected sum of the rates on the slice.
+In the same ordering take an independent binomial size $K$ of mean $k-\sqrt m L$.
+With probability $1-o(1)$ it lies in $[k-2\sqrt m L,k]$.
+Given the $k$-set and such a size, each pair consisting of an isolate and a dangerous vertex in its link remains a pair in the smaller set with probability at least
+$(K)_r/(k)_r=1-O_r(L/\sqrt m)$.
+Indeed one need only retain the isolate and the other members of one completing link set. Here $(d)_r=d(d-1)\cdots(d-r+1)$.
+At the binomial size the expected sum of rates is bounded by \eqref{aggregate} and \eqref{mgf} applied at the slightly earlier time, where the mean tends to $\lambda$ by Section~\ref{meanproof}. The rate multipliers are asymptotically equivalent since $m/M\sim t$.
+Averaging gives
+\begin{equation}\label{bounded}
+ \E\sum_{i\text{ isolated at }k}\widehat b_i=O(1).
+\end{equation}
+
+For the coupling of initial marks, instead take a binomial size of mean $m$.
+With probability tending to one both sizes lie in the deterministic interval $[k-\lceil2\sqrt m L\rceil,k+\lceil2\sqrt m L\rceil]$.
+The endpoint means tend to $\lambda$. The birth probability at rank $d$ is $\E J^{\rm ord}_d/d$ by exchangeability and is nonincreasing by conditioning on the arriving vertex.
+Expected births in this interval are therefore $o(1)$, as are expected losses by subtraction.
+For the isolates present at the upper endpoint and already selected at the lower endpoint, dangerous sets can only grow between those endpoints.
+The thinning estimate just proved, applied at the upper endpoint, bounds the expected sum of the scaled increments by $O_r(L/\sqrt m)$ using \eqref{bounded} there.
+This proves the coupling assertion including the change in rate multiplier.
+To compare intensities, the independent measure has exponentially bounded tails in the marks.
+For isolates persisting throughout the deterministic interval the expected sum of scaled discrepancies is $o(1)$ by the same endpoint estimate. Points present at just part of the interval can be discarded from both measures at expected cost at most twice the expected number of births and losses.
+Outside this interval the expected counts are negligible by binomial concentration and the bound by sample size (use Cauchy--Schwarz).
+This proves convergence of the difference against every bounded Lipschitz function.
+
+Now predict the path from rank $k$.
+Expected births cost at most $H\E J^{\rm ord}_k/k$.
+For losses of original isolates, first use the \emph{actual} positions of dangerous vertices in the remaining permutation.
+A missed first loss at step $h$ must use a link member with another vertex arriving after rank $k$.
+Condition on the set at rank $k+h-1$, the next vertex, and the original isolate being among the first $k$.
+Given the preceding set, isolation just before loss ensures isolation from selection onwards.
+Choose one completing member from that set and the next vertex, independently of the earlier order.
+Its other at most $r-1$ vertices fall after rank $k$ with union probability at most $(r-1)(h-1)/(k+h-2)$.
+Summing the first-loss probabilities gives a cost $O_r(H/k)\E J^{\rm ord}_k$.
+
+Finally replace the permutation positions on the union of dangerous sets, of size $D$, by the independent rounded clocks.
+After $h$ matched steps with $d$ of these vertices left, the next permutation step selects one specific remaining vertex with probability $1/(M-h)$ each, or none.
+The clocks ring independently with probability $1-e^{-1/M}$ each.
+The one-step distance is at most $C(d^2/M^2+dh/M^2)$ for $h\le M/2$.
+Indeed compare the probabilities of each singleton, using
+$0\le M^{-1}-(1-e^{-1/M})\le1/(2M^2)$, and bound multiple rings by the sum over pairs. The empty probability is determined by the others.
+Couple successively until the first mismatch. The total cost is at most
+\[
+ \min(1,CH D^2/M^2)+CH^2D/M^2
+ \le C'(\sqrt H D/M+H^2D/M^2).
+\]
+Its expectation is $O_U(\sqrt{L/m}+m/(ML))=O_U(1/L)$ by \eqref{bounded} since $mD/(ML)\le\sum_i\widehat b_i$.
+This argument compares discrete sequences, with no total variation comparison of continuous and lattice-valued death times.
+\end{proof}
+
+\subsection{A bounded test for independence}
+
+Use either sampling rule. Write $J(u)$ for the true count at $t_u$ or at rank $k+\lfloor um/L\rfloor$ respectively.
+Let $b_i^*$ denote the corresponding initial rate and $w=t/L$ or $m/(ML)$ its multiplier, so $b_i^*=w|D_i|$.
+Use $u^*=u$ or $\lfloor um/L\rfloor L/m$, respectively.
+For a fixed $u_0>0$ define
+\begin{equation}\label{boundedtest}
+ T_N=\E\,2^{-J(u_0)}-
+ \E\prod_{i\ {\rm initially\ isolated}}
+       (1-\tfrac12 e^{-u_0^* b_i^*}).
+\end{equation}
+The first term is the probability that a fair independent thinning of the later isolates leaves none. The second uses only the distribution at the starting time.
+
+\begin{theorem}[One bounded observation]\label{criterion}
+Under \eqref{sparse} the following are equivalent.
+\begin{enumerate}
+\item $T_N\to0$ for one fixed $u_0>0$.
+\item $\max_{i\ne j}w|D_i\cap D_j|\to0$ in probability over initial isolates, with empty maximum zero.
+\item Independent exponential lifetimes with the initial rates, inspected at the corresponding times $u^*$, approximate the entire labelled path in expected conditional total variation on every bounded forward window.
+\item At one fixed positive time the conditional law of the labelled isolate indicators admits a product approximation with expected total variation error tending to zero. Its marginals may be chosen arbitrarily from the observed prefix.
+\end{enumerate}
+No Poisson limit or second moment assumption is needed.
+\end{theorem}
+
+\begin{proof}
+Given the initial sample, let $Y_i$ denote survival indicators in the common-clock model at time $u_0^*$.
+Their covariance for $i\ne j$ is
+\begin{equation}\label{cov}
+ C_{ij}=e^{-u_0^*(b_i^*+b_j^*)}
+       (e^{u_0^* w|D_i\cap D_j|}-1).
+\end{equation}
+The variables $1-Y_i/2$ are nonnegative and coordinatewise monotone in the same direction in the independent ring indicators.
+Products on disjoint index groups are therefore positively correlated. Indeed for one independent input the covariance is half the expected product of differences at two independent copies, and induction follows by conditioning on one input.
+Writing $j_0$ for the initial count and $\E_0$ for conditional expectation, grouping any pair first gives
+\[
+ \E_0\prod_i(1-Y_i/2)-\prod_i\E_0(1-Y_i/2)
+ \ \ge\ 2^{-j_0}C_{ij}.
+\]
+The left side is always nonnegative, including for fewer than two isolates. Its expectation differs from $T_N$ by $o(1)$ by Theorems~\ref{clock} and~\ref{order}.
+Both $j_0$ and the maximum rate are tight by the first moment bounds. On the event that both are at most $K$ the gap is at least
+$2^{-K}e^{-2u_0K}(u_0/2)\max_{i\ne j} w|D_i\cap D_j|$ for large $N$.
+This proves the first implication.
+
+If the maximum tends to zero, the ordered sum of scaled intersections tends to zero in probability by tightness of $j_0$.
+For each absent vertex affecting $d\ge2$ isolates, replace its clock by $d$ independent copies, keeping one original clock.
+The probability of any such ring by $U$ is at most $d Uw\le d(d-1)Uw$ for that vertex. The conditional coupling cost is at most the minimum of one and $U$ times the ordered sum.
+Its expectation vanishes. This proves the third assertion, which gives both the first and fourth.
+
+Finally if any product law is within conditional distance $\delta$ of the common-clock law at a fixed time, each pair covariance there is at most $3\delta$ in absolute value, by comparing the two individual probabilities and their joint probability.
+By the path comparison the fourth assertion makes the expected such distance tend to zero. Use \eqref{cov} at that time and tightness of the maximum rate to recover the second assertion.
+\end{proof}
+
+\begin{corollary}[Two Poisson snapshots]\label{test}
+Under \eqref{sparse}, suppose the initial rate point measure converges in distribution to a Poisson random measure of finite intensity $\xi$, in the weak topology on finite measures.
+For one $u_0>0$ suppose $J(u_0)$ converges in law to a Poisson variable of mean $\int e^{-u_0 b}\xi(db)$.
+Then the independent approximation of Theorem~\ref{criterion} holds.
+\end{corollary}
+\begin{proof}
+Both terms of \eqref{boundedtest} converge to $\exp(-\tfrac12\int e^{-u_0 b}\xi(db))$ by the Poisson generating function and the Laplace functional. For the latter apply weak convergence to the bounded continuous logarithm of each factor and exponentiate. Replacing $u_0^*$ by $u_0$ costs $o(1)$ since the factor converges uniformly and the initial count is tight.
+\end{proof}
+
+\paragraph{Why the initial mean alone is insufficient.}
+Take a complete bipartite graph with a side of size $\lfloor m/p\rfloor$ and the other of size $\lfloor\log(m)/t\rfloor$, where $p=1/m$ and here $m$ is an auxiliary integer.
+The actual expected sample size is $m+O(\log m)$.
+The expected number isolated on the large side tends to one and that on the small side tends to zero.
+Yet all isolates disappear in probability at the starting time since both sides are occupied with high probability. Conditional on the smaller side being empty, all present isolates on the large side share exactly the same dangerous vertices.
+
+
+\section{Realisation in connected uniform hypergraphs}\label{construct}
+
+We prove the converse of Theorem~\ref{spectrum}. In addition to the stated conclusions, the initial point measure of cost and rate marks can be made asymptotically Poisson with the prescribed intensity, and the independent approximation of Corollary~\ref{test} holds.
+For the converse of Theorem~\ref{classification} lift any given rate measure by $a=b/r$.
+
+\subsection{Independent random choices of links}
+
+First prescribe finitely many atoms $(a_i,b_i)$ with positive masses $\lambda_i$, using $i$ now for the type.
+Choose $x_i,y_i\ge0$ such that
+\[
+ x_i+y_i=a_i,\qquad x_i+ry_i=b_i.
+\]
+For $r=1$ take $y_i=0$.
+Use an integer $m\to\infty$ and set $p=m^{-2}$, $N=m^3$, $L=\log m$.
+Choose real constants $c_i$ so that $\sum_{a_i=1}\lambda_i e^{c_i}<1/2$, with $c_i=0$ whenever $a_i<1$.
+Give type $i$ a private set of
+\[
+ n_i=\left\lfloor\lambda_i e^{c_i}m^{a_i}/p\right\rfloor
+\]
+vertices, called roots. The remaining $C=N-\sum_i n_i$ vertices form a core of size at least $N/3$ for large $m$.
+Put in every $(r+1)$-set of the core.
+
+For each root of type $i$ split $c_i=c_i^x+c_i^y$ so a nonzero constant is assigned only to a positive coefficient.
+Independently for each root do the following, sampling with replacement.
+\begin{itemize}
+\item Choose $d_i=\lfloor(x_i L+c_i^x)/p\rfloor$ uniform core vertices.
+For each chosen vertex take every edge consisting of the root and $r$ core vertices including the chosen vertex.
+\item Choose $h_i=\lfloor(y_i L+c_i^y)/p^r\rfloor$ independent uniform $r$-subsets of the core.
+For each add the edge formed with the root.
+\item Add one more independent uniform $r$-subset with the root to ensure connectivity even at zero cost.
+\end{itemize}
+Merge duplicate edges. There are no edges containing two roots.
+For a core sample of size $k\ge r$, the probability over the link choices that a given root avoids its link is exactly
+\begin{equation}\label{core}
+ q_i(k)=(1-k/C)^{d_i}
+ \left(1-\binom{k}{r}/\binom{C}{r}\right)^{h_i+1}.
+\end{equation}
+
+Fix a real $u$. Except on an event of probability $e^{-\Omega(L^2)}$ the core sample size $k$ at $t_u$ is within $\sqrt m L$ of $Cp(t_u)$.
+Uniformly on this event,
+\[
+ k/(Cp)=1+u/L+O_U(p+L/\sqrt m),\qquad
+ \binom{k}{r}/\binom{C}{r}=(k/C)^r(1+O_r(1/m))
+\]
+for $|u|\le U$.
+Expanding the logarithms in \eqref{core}, with error $O_r(Lp)+o(1)$ from quadratic terms and rounding, gives
+\begin{equation}\label{profilecore}
+ q_i(k)=\exp(-a_i L-c_i-b_i u+o(1)).
+\end{equation}
+All sampled core vertices are nonisolated when $k\ge r+1$.
+Conditional on the core sample, after averaging over the hypergraph, isolates of the different types have independent binomial counts with parameters $(n_i,p(t_u)q_i(k))$ on this typical event.
+Thus at each fixed $u$ the type counts converge jointly to independent Poisson variables of means $\lambda_i e^{-b_i u}$, including convergence of every fixed joint moment.
+Indeed the conditional factorial moments give the claim there, and the exceptional probability beats every inverse power of $N=m^3$.
+
+\subsection{Fixing the hypergraphs}
+
+We justify the passage from the random design to deterministic simple hypergraphs.
+For any bounded function $f$ of the type counts and core isolate count at a fixed $u$, the variance over designs of its conditional expectation given the design is $o(1)$.
+To see this, take two independent vertex samples in the same design and compare them with samples in independent designs.
+Only the choices for selected roots matter, even for core isolation. Unless some root is selected in both samples the choices used in the two experiments are independent, conditional on the vertex samples.
+The exceptional probability is at most $Np(t_u)^2=O(1/m)$.
+This gives the variance claim by comparison of products, and truncation using higher moments gives convergence in probability of conditional moments as well.
+
+One further estimate locates the individual costs, since annealed count limits alone do not locate them.
+For a given root $v$ of type $i$, expectation over designs satisfies
+\begin{equation}\label{replica}
+ \E_{\rm design}F_v(t)^2=O_i(m^{-2a_i}).
+\end{equation}
+Use two independent core samples with typical sizes $k_1,k_2$.
+Their intersection $k_{12}$ is at most $L$ except with probability smaller than every inverse power of $m$, by the binomial bound with mean $Cp^2\le1/m$.
+In the two avoidance tests together, replace $k$ in the first factor of \eqref{core} by $k_1+k_2-k_{12}$ and the numerator in the second by
+$\binom{k_1}r+\binom{k_2}r-\binom{k_{12}}r$.
+The intersection terms cost $O_i(L^2/m+L(L/m)^r)$ in the exponent. The same expansion gives \eqref{replica}.
+
+For any fixed $\epsilon>0$ the expected isolation mass from roots with $F_v(t)>m^{-a_i+\epsilon}$ is at most
+$n_i p\,m^{a_i-\epsilon}O_i(m^{-2a_i})=O_i(m^{-\epsilon})$
+by \eqref{replica}. The mass with $F_v(t)<m^{-a_i-\epsilon}$ is at most $n_i p m^{-a_i-\epsilon}=O_i(m^{-\epsilon})$ for every design.
+Choose deterministic realisations by a diagonal argument over rational $u$, count vectors, integer moment orders and positive rational $\epsilon$.
+Indeed for each finite list all required errors tend to zero in probability, so one may let the list length and accuracy increase sufficiently slowly.
+In particular at time $t$ the expected mass with a cost error greater than $\epsilon$ tends to zero.
+
+For each type apply \eqref{strong} restricted to its roots.
+Every subsequential limiting rate measure has Laplace transform $\lambda_i e^{-b_i u}$ on rational $u$, hence is $\lambda_i\delta_{b_i}$ by continuity and uniqueness.
+The previous cost bound now gives the prescribed joint limit.
+In probability no isolate has either mark more than $\epsilon$ from its type marks, by the expected mass bound and tightness.
+The type counts at time $t$ therefore give the claimed Poisson random measure.
+The count limit at $u_0=1$ gives the second Poisson snapshot in Corollary~\ref{test}.
+
+Finally approximate an arbitrary measure on $\calT_r$ weakly by finite atomic ones of the same mass.
+For each successive atomic measure take a sufficiently large deterministic design so that the intensity measures and initial point process laws are within a vanishing weak-metric error of their targets, the mean at zero and the count law at one have vanishing errors, and $m$ increases to infinity.
+These targets converge by compactness of $\calT_r$ and the Poisson Laplace functional.
+Corollary~\ref{test} applies to the resulting sequence.
+This proves the converse and the path assertion for general measures.
+
+
+\section{Two applications}
+
+\subsection{When does observing a type help?}
+
+Take any finite list of positive masses $\lambda_i$ and rates $b_i\in[0,r]$, and the finite-type construction of Section~\ref{construct}. We observe the vector of isolate counts among the root types, or only its sum.
+At size $k=\lfloor m+um/L\rfloor$ compare a uniform $k$-set with independent sampling of mean $k$.
+Let $d_{\rm vec}$ and $d_{\rm sum}$ denote the corresponding total variation distances.
+Define $h=\lfloor m/L\rfloor$, $\tau=k(1-k/N)/(2h^2)$.
+For each fixed real $u$ let $X_i$ be independent Poisson variables of means $\alpha_i=\lambda_i e^{-b_i u}$ and put
+\[
+ Z=\sum_i X_i,\qquad
+ S=\left(\sum_i b_i(X_i-\alpha_i)\right)^2-\sum_i b_i^2\alpha_i.
+\]
+
+\begin{corollary}\label{types}
+For each fixed $u$,
+\[
+ \frac{2}{\tau}(d_{\rm vec}-d_{\rm sum})
+ \longrightarrow \E|S|-\E|\E(S\mid Z)|.
+\]
+The limiting gain vanishes at every $u$ if and only if all rates coincide.
+With distinct rates it is strictly positive on an open interval, already from the class $Z=1$.
+\end{corollary}
+\begin{proof}
+We use the uniform-slice inversion in \cite[Sections 3--4]{slice}.
+Its input for the first signed correction is a bounded third moment of the active count at independent mean $k-3h$, together with a local total variation approximation for the observed vector at means $k+wh$ for each fixed small $w$ by a family with bounded third norm derivative.
+Here $h/\sqrt k\to\infty$, $h/k\to0$, $k/N\to0$.
+For clarity the rational-time limits used in selecting the designs extend to these means.
+Their time coordinates are $u+w+o(1)$.
+For two fixed rational coordinates bracketing that limit couple by the same arrival order. A change anywhere between them requires a birth or a loss. Expected births are $O(1/L)$ by the proof of Theorem~\ref{clock}, and expected losses are the difference of the endpoint means plus expected births. First send $m$ to infinity, then shrink the bracket. This gives total variation convergence of the count vector.
+For moments at intermediate times, thinning to the lower endpoint retains each isolate with probability equal to the ratio of inclusion probabilities.
+Conditional Jensen bounds the later third moment by the earlier one times the inverse cube of that ratio, which tends to one.
+The independent Poisson family of means $\alpha_i e^{-b_i w}$ has bounded third norm derivative near zero by exponential tails.
+Thus the inversion gives the signed difference, independent minus uniform, equal to $\tau S$ times the reference Poisson law up to $o(\tau)$ in total absolute mass.
+Projection takes conditional expectation of its density, giving the formula.
+
+If all rates coincide then $S$ is a function of $Z$.
+Otherwise let $l<H$ be the smallest and largest rates and put
+$A(u)=\sum_i b_i\alpha_i$, $B(u)=\sum_i b_i^2\alpha_i$.
+The function $A+\sqrt B$ decreases continuously from infinity to zero as $u$ increases.
+If $l>0$, choose $u$ close to the point $A+\sqrt B=l$ on the side where
+$A-\sqrt B<l<A+\sqrt B<H$.
+If $l=0$, the same inequalities hold for large $u$, since $A^2\le B\sum_{b_i>0}\alpha_i=o(B)$.
+For a singleton of rate $l$ the score is then strictly negative, while for one of rate $H$ it is strictly positive.
+Both have positive probability, so the triangle inequality is strict on this class.
+\end{proof}
+
+\subsection{The square grid}
+
+Consider the triple system of collinear triples in an $n$ by $n$ square grid.
+Use the bounded extinction window of \cite{edge}, with
+\[
+ A=6/\pi^2,\qquad p=c/n,\quad
+ Ac^2\log n=\log n-W+v,\qquad W=\log(W\log n),\quad W>1,
+\]
+for fixed $v$ and $c>0$. Here $m=cn$, $L=\log(cn)$.
+The following consequence uses just static results in \cite[Sections 1, 3 and 4]{edge}.
+
+\begin{corollary}\label{square}
+For every fixed $U$, conditional on the sample at $p$ or the first $\lfloor cn\rfloor$ vertices, keeping its isolates with independent rate-two lifetimes in the $u$ coordinate approximates the entire labelled path on $[0,U]$ in expected conditional total variation, with error $o(1)$.
+\end{corollary}
+\begin{proof}
+The inclusion probability $p(t_u)$ replaces $c$ by
+$c(1+u/L+O_U(p/L))$, changing the window coordinate by $2u+o(1)$.
+The cited spatial mean, Poisson approximation and summed factorial estimates give a Poisson count limit of mean $\lambda=K(\pi/\sqrt6)e^{-v}$ at zero and convergence of the first three factorial moments at each fixed $u$ to those for a Poisson variable of mean $\lambda e^{-2u}$.
+By Theorem~\ref{spectrum} and uniqueness the rate intensity converges to $\lambda\delta_2$.
+The expected sum over isolates of $|b_i-2|$ tends to zero by the exponential moment bound.
+Together with count convergence this gives the initial Poisson point measure in Corollary~\ref{test}. For uniform ranks Theorem~\ref{order} transfers the initial marked limit. The Poisson count limit at the later rank follows from the same static estimates since the change of window coordinate is again $2u+o(1)$, including rounding.
+Finally two exponential clocks of rates $b_i$ and $2$ can be coupled on $[0,U]$ at cost at most $U|b_i-2|$ by adding a clock for the difference of rates. Sum and take expectations, using the bounded cost of one for the entire coupling on exceptional configurations. For the slice the sum of absolute rate errors tends to zero in probability by the mark coupling and tightness of the initial count.
+\end{proof}
+
+This application gives a route from static estimates to conditional trajectories in the bounded window.
+The project draft \cite{clocks} treats prediction in a wider regime.
+The present proof does not give its quantitative errors or the identities of the completing edges.
+
+\paragraph{Scope and reproducibility.}
+Sections 1--5 are self-contained. Section 6 uses the indicated project drafts.
+The \href{https://github.com/Dingmao-wx/random-no-three-in-line/tree/main/manuscripts/spectrum}{source directory} includes a finite arithmetic check. No external dataset is required.
+OpenAI Codex (GPT-6, December 2026, available through OpenAI) assisted with research, proofs, text and verification code using earlier project notes, manuscripts and the cited literature. This draft awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{EKL} D. Ellis, N. Keller and N. Lifshitz,
+\href{https://arxiv.org/abs/1702.01675}{On a biased edge isoperimetric inequality for the discrete cube}, arXiv:1702.01675.
+\bibitem{MO} A. W. Marshall and I. Olkin,
+\href{https://doi.org/10.1080/01621459.1967.10482885}{A multivariate exponential distribution},
+\emph{J. Amer. Statist. Assoc.} \textbf{62} (1967), 30--44.
+\bibitem{slice} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/bf1cb61a974e9d45b75bce5431401e612d163fd2/manuscripts/slices/slices.pdf}{Finite differences of isolation laws on uniform slices}, project draft, Sections 3--4.
+\bibitem{edge} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/bf1cb61a974e9d45b75bce5431401e612d163fd2/manuscripts/edge-law/edge-count.pdf}{What does the count of isolated lattice points miss?}, project draft.
+\bibitem{convex} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/bf1cb61a974e9d45b75bce5431401e612d163fd2/manuscripts/convex/convex.pdf}{Boundary layers and the last isolated point in convex lattice domains}, project draft.
+\bibitem{clocks} \href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/bf1cb61a974e9d45b75bce5431401e612d163fd2/manuscripts/clocks/clocks.pdf}{Predicting the disappearance of isolated points in a random grid}, project draft.
+\end{thebibliography}
+\end{document}
