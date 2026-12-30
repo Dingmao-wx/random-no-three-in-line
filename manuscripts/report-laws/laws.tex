@@ -51,10 +51,11 @@ share all their inputs. For isolates in an arbitrary bounded-rank
 hypergraph the resulting bound depends only on the expected fraction
 of sampled vertices that are isolated. It tends to zero whenever
 this fraction tends to zero. Disjoint cliques show the order is sharp.
-For polynomial-size circuits of fixed depth $d\ge2$ with $k\le
-N^{1-\delta}$ outputs, the largest distinguishing advantage between
-the middle slice and the uniform cube has order
-$k(\log N)^{2d-2}/N$. The lower bound uses disjoint read-once formulas.
+For a depth-$d$ network with $S$ gates, the optimal advantage
+from $k\le S$ adaptive observations in distinguishing the middle
+slice from the uniform cube has order
+$\min\{1,k\log^{2d-2}(eS/k)/N\}$ for fixed $d\ge2$.
+Fixed outputs and a test of their sum attain the same order.
 \end{abstract}
 
 \section{What can be learned about sample size?}
@@ -108,20 +109,34 @@ At zero use the continuous extension. There are no degree,
 codegree or higher moment assumptions.
 \end{theorem}
 
-\begin{theorem}[Circuits]\label{circuits}
-Fix $d\ge2$, $\delta>0$ and even $N$. For $1\le k\le N^{1-\delta}$
-the maximum of $\TV(Q_{N/2},P)$ for $k$ outputs of depth at most
-$d$ and polynomial size is of order
+\begin{theorem}[Gate and observation budgets]\label{circuits}
+Fix depth $d\ge2$. Let $N$ be even and $1\le k\le S$.
+Use a fixed network of at most $S$ unbounded fan-in AND and OR
+gates, with negations allowed on inputs. Depth counts layers of
+gates. Observe $k$ bits from this network, then apply any test.
+Put
 \[
-                  k(\log N)^{2d-2}/N .
+          T=\log(eS/k),\qquad \Lambda=\frac{k T^{2d-2}}{N}.
 \]
-More precisely the upper bound holds for size at most $N^a$
-for each fixed $a\ge1$, with a constant depending on $a,d$.
-The matching lower bound uses at most $N$ gates and disjoint
-read-once formulas, with a constant depending on $d,\delta$.
-Gates are unbounded fan-in AND and OR with negations allowed on
-inputs. Depth counts layers of gates.
+As $N\to\infty$, uniformly in both budgets, the largest possible
+$\TV(Q_{N/2},P)$ is
+\begin{equation}\label{budget}
+                    \Theta_d\big(\min\{1,\Lambda\}\big).
+\end{equation}
+The upper bound allows each observation to select any gate or
+input using the preceding answers. The lower bound uses fixed
+outputs, separate formulas with possibly repeated inputs, and
+only the number of positive answers. If $\Lambda\to\infty$,
+the optimal distance tends to one.
 \end{theorem}
+
+Here $Y$ is the transcript. A choice made adaptively is a function
+of earlier answers, with no other access to the sampled input.
+Random coins independent of the sample are also allowed, by
+conditioning on them. For example, with $S=N$ every $k=o(N)$
+gives vanishing distance. With $S=N^2$ the transition is already
+at order $N/(\log N)^{2d-2}$. The distinction between these two
+budgets disappears if one replaces $\log(eS/k)$ by $\log(eS)$.
 
 \paragraph{Relation to earlier work.}
 Filmus and Mossel \cite{FM} compare harmonic low-degree functions
@@ -131,10 +146,13 @@ allows arbitrary postprocessing of a vector. The second spectral
 moment is closely related to the second sensitivity moment
 \cite{GSTW}. We use this relation at general bias and a weighted
 version of the satisfiability coding argument \cite{PPZ,GSTW}.
-The upper bound for circuits uses Tal's Fourier tail theorem
-\cite{Tal}. The construction uses alternating amplification as
-in the coin problem \cite{coin}. Here the alternatives have the
-same coordinate means, so the first derivative cancels.
+Tal's spectral tail bound \cite{Tal} and
+Theorem~\ref{joint} give a bound with $\log(eS)$ for fixed outputs.
+To recover $\log(eS/k)$ and allow adaptive observations we use a
+second comparison based on the multi-switching method
+\cite{Hastad,Rossman}. The lower bound uses alternating amplification
+as in the coin problem \cite{coin}. Here the coordinate means agree,
+so the first derivative cancels.
 
 Section 7 of the companion manuscript \cite{pairs} compares reports
 under moment assumptions at a smaller size and gives clique examples.
@@ -142,8 +160,7 @@ We retain its discrete averaging identity and its idea of comparing
 edges with unchanged reports. Weighting the event at the middle
 sample by a product removes the exceptional-sample term. A count
 of mixed differences then works for arbitrary Boolean outputs.
-We give full proofs of the comparison and use a common calculation
-for both families of lower bounds. The one-sided relative estimate
+We give full proofs of the comparison. The one-sided relative estimate
 of \cite{pairs} has additional hypotheses and is not implied by
 \eqref{result}.
 
@@ -410,7 +427,7 @@ does not transfer relative entropy.
 
 \section{Sharpness for hypergraphs}
 
-We use one analytic calculation for graphs, higher rank and circuits.
+We use an analytic calculation for graphs and higher rank.
 Suppose $N$ is even and the report uses at most half the inputs.
 Write $G(z)$ for the vector of its probabilities at product
 parameter $z$, continued as polynomials. Use the sum of absolute
@@ -553,21 +570,245 @@ $A=r^3,B=h$ and restoring the other reports gives
 \]
 Hence even the rank dependence can be needed on uniform hypergraphs.
 
-\section{Many outputs of shallow circuits}
+\section{Comparison by random restrictions}\label{restrictions}
 
-\begin{proof}[Proof of Theorem~\ref{circuits}]
-For one coordinate computed by a depth-$d$ circuit of size
-at most $N^a$, Tal's theorem \cite{Tal} bounds the squared Fourier
-mass from level $s\ge1$ upwards by
-$C_d\exp(-c_{a,d}s/(\log N)^{d-1})$. Here the bias is $1/2$.
-Changing from sign to bit outputs affects only an absolute constant
-on positive levels. Summing these tails with weights $2s-1$ gives
-$\mathcal E_{1/2}(f)\ll_{a,d}(\log N)^{2d-2}$. Apply
-Theorem~\ref{joint} to the whole vector.
+We prove the upper bound in Theorem~\ref{circuits} by a second
+general criterion. Independently leave each input free with
+probability $\rho$ and otherwise fix it to a fair random bit.
+Write $R_\rho$ for the resulting restriction. For a map $Y$ with
+arbitrary finite range let $D(Y)$ denote its least deterministic
+decision tree depth, counting individual input reads. The tree must
+compute the entire report.
 
-\paragraph{Constructing one output.}
-We may suppose $0<\delta\le1$. Choose
-$l=\lfloor c_{d,\delta}\log N\rfloor$ with the constant small.
+\begin{theorem}\label{depth}
+For even $N$ and $0<\rho\le1$,
+\begin{equation}\label{depthbound}
+       \TV(Q_{N/2},P)\ll
+       \frac{1+\E D(Y|R_\rho)}{N\rho^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a report event, writing $q_j$ for its probability on the
+$j$-slice and $m=N/2$. Let $K\sim\Bin(N,1/2)$ be independent
+of the restriction. By symmetry of $K-m$ we need to bound the
+average of
+\[
+         q_m-\tfrac12(q_{m+s}+q_{m-s}),\qquad s=|K-m|.
+\]
+Let $r$ be the number of free inputs and $b$ the number fixed to
+one. Conditional on $r,b$, fill the free coordinates uniformly
+with $j-b$ ones. Whenever feasible the resulting full input is
+uniform on the $j$-slice by permutation symmetry. In particular
+we use the \emph{same} restriction for all three sizes, with
+different residual counts. No change of measure for the
+restriction is needed.
+
+We may assume $N\rho^2\ge 100$. Except on a set of probability
+$O(1/(N\rho^2))$ we have
+\[
+ r\ge N\rho/2,\qquad |b-(N-r)/2|\le r/8,\qquad s\le r/8 .
+\]
+Use Chebyshev first for $r$, then for $b$ given $r$ and for $K$.
+Thus the residual counts $m-b,m-b\pm s$ lie in $[r/4,3r/4]$.
+This exception depends only on $r,b,s$. After using symmetry to
+express the three probabilities as averages over restrictions,
+we may also discard restrictions of depth $u=D(Y|R_\rho)>r/8$,
+with additional cost at most $16\E u/(N\rho)$.
+
+For a remaining restriction pad the tree to $u$ distinct queries
+on each path, ignoring any extra answers. For any prescribed answer
+string with $a$ ones the probability on the residual $x$-slice is
+\[
+          H_a(x)=\frac{(x)_a(r-x)_{u-a}}{(r)_u},
+\]
+where subscripts denote falling factorials. This holds even for
+adaptive input reads by exchangeability. Use this formula also
+for real $x\in[r/4,3r/4]$. All probabilities are positive and
+their sum over strings is one by the polynomial identity at the
+$r+1$ integer arguments. Each satisfies
+\[
+ 0\le-(\log H_a)''\le64u/r^2,\qquad
+ H_a''=H_a\big((\log H_a)'^2+(\log H_a)''\big).
+\]
+Summing the second derivatives gives zero. Hence the sum of
+their absolute values is at most $128u/r^2$. The probability
+of our event, a sum over a fixed subset of strings, has the same
+derivative bound. Symmetric Taylor expansion now costs $O(us^2/r^2)$.
+Since $s$ is independent of the restriction and $\E s^2=N/4$,
+averaging proves \eqref{depthbound}.
+\end{proof}
+
+\subsection{Sharing a decision tree}
+
+We give the counting details of the multi-switching argument
+\cite{Hastad,Rossman}. The dependence on the family size matters
+when the number of observations is large. A width-$w$ DNF is an
+OR of terms, each a conjunction of at most $w$ literals. Use fixed
+orders and omit inconsistent terms and repetitions in a term.
+
+\begin{lemma}\label{switch}
+For an absolute constant $c>0$, apply a restriction with free
+probability $c/w$, $w\ge1$. Let $t\ge k\ge1$ be integers.
+\begin{enumerate}
+\item For $s$ width-$w$ DNFs, let $l$ be a positive integer with
+$l\ge\log(e\max(s,k)/k)$. Except with probability $2^{-4t}$,
+a common tree of depth less than $t$ leaves each DNF computable
+by its own tree of depth at most $l$ at each leaf.
+\item For any fixed strategy that asks at most $k$ width-$w$
+DNF questions, each chosen using only earlier answers, the
+restricted transcript has decision tree depth less than $t$
+except with probability $2^{-4t}$.
+\end{enumerate}
+Complements of the listed predicates are allowed.
+\end{lemma}
+
+\begin{proof}
+The canonical evaluation of a DNF takes the first term not yet
+falsified. If there is none, return zero. If the term is satisfied,
+return one. Otherwise query all remaining variables of the term
+in a block and repeat. Blocks have lengths between one and $w$.
+
+For the first assertion, at a current node take the least index
+whose restricted function has decision tree depth greater than
+$l$. If none exists, stop. Choose a canonical evaluation path of
+that function reaching at least $l$ queries, stopping just after
+the block reaching $l$. Query all the variables on this path,
+branching on their \emph{actual} values, and repeat on each branch.
+The chosen path is a witness and may differ from the actual branch.
+The indices used in successive stages are nondecreasing since
+further restrictions cannot increase minimum depth. Fix tie
+breaking throughout.
+
+If this tree reaches depth $t$, select such a path and finish its
+current stage. Let $T'\ge t$ be the number of queries in the selected
+stages and $g\le T'/l$ their number. Transform the restriction
+by fixing those $T'$ stars to the values satisfying their literals
+in the corresponding blocks. No variable is used twice. In addition
+record the following information:
+\begin{itemize}
+\item the block and stage boundaries, and both witness and actual
+answers, in $O(T')$ bits,
+\item the positions of the queried literals within each chosen term,
+with at most $w^{T'}$ possibilities,
+\item the nondecreasing stage indices. With $h=\lfloor T'/l\rfloor$
+there are at most $\binom{s+h}{h}$ possible lists, counting the
+empty list.
+\end{itemize}
+For $h>0$ the log of the last bound is at most
+\[
+ h\log(e(1+s/h))
+ \le (T'/l)\log(e(1+sl/T'))=O(T'),
+\]
+using monotonicity in $h$, $T'\ge k$, and the choice of $l$.
+This count gives the ratio $S/k$ in the result.
+
+To decode a block, the first satisfied term in the current formula
+is precisely the one used. Every earlier term was already falsified
+and all literals of this term are now true. The recorded positions
+identify the new variables. Replace their values by the witness
+answers before decoding the next block in the stage. At the end
+of the stage restore the actual answers throughout that stage.
+This restores all previous branch decisions while keeping future
+blocks encoded. After decoding, turn the identified variables
+back into stars to recover the original restriction.
+
+For the second assertion, evaluate the requested formulas in order
+by their canonical trees. Choose an actual path reaching $t$ and
+stop at the end of its current block. Use the same encoding with
+no separate witness answers. Record at most $k$ output bits
+(padding if necessary) to reconstruct the sequence of formulas,
+including questions requiring no new input reads. Give each block
+its question number in nondecreasing order. For $T'\ge t$ the
+number of choices is at most $\binom{k+T'}{T'}\le 2^{2T'}$.
+The decoder now knows each chosen formula before it must recover
+the corresponding term. In particular it need not enumerate
+all the gates accessible to the strategy.
+
+In either case, for fixed $T'$ the advice has at most $(Cw)^{T'}$
+possibilities. For free probability $p'=c/w$ the ratio of the
+original restriction probability to the encoded one is
+$(2p'/(1-p'))^{T'}$. Injectivity and summation over $T'\ge t$
+prove both bounds for sufficiently small absolute $c$.
+\end{proof}
+
+\subsection{From a network to a restricted transcript}
+
+Fix the network and a deterministic observation strategy. Let
+$l=\lceil\log(eS/k)\rceil$. Apply $d$ independent stages of
+restrictions to the remaining free variables, first with free
+probability $c$ and then with probability $c/l$ at each remaining
+stage. The resulting law is $R_\rho$ for
+$\rho=c^d/l^{d-1}$.
+
+For any integer $t\ge k$ we construct a common tree. At stage
+$i<d$, on every existing leaf simplify all gates of depth $i$
+by the first part of Lemma~\ref{switch}, with threshold $2^{i-1}t$.
+Initially a gate at depth one or its complement is a width-one
+DNF. On a successful leaf, all gates treated so far have individual
+trees of depth at most $l$ once the common path is fixed. Thus the
+next gate or its complement is an OR of functions with trees of
+depth at most $l$, hence a width-$l$ DNF by listing accepting
+paths. This also permits inputs from earlier layers. There is
+no bound needed on the number of terms.
+
+At the last stage all possible questions or their complements are
+width-$l$ DNFs at each leaf. Apply the second part of the lemma
+with threshold $2^{d-1}t$. A leaf fixes the path variables,
+so a fresh restriction is independent on the other variables.
+We can bound failure for all previous leaves before pruning those
+inconsistent with the new restriction. Before stage $i$ there are
+at most $2^{(2^{i-1}-1)t}$ leaves on success so far. The union
+bound therefore gives
+\[
+ \Pr\big(D(Y|R_\rho)>(2^d-1)t\big)
+ \le\sum_{i=1}^d 2^{(2^{i-1}-1)t-4\cdot 2^{i-1}t}
+ \ll 2^{-2t}.
+\]
+Integration of this tail gives $\E D(Y|R_\rho)=O_d(k)$.
+Theorem~\ref{depth} and the trivial bound one prove the upper
+bound of Theorem~\ref{circuits}. For randomized strategies first
+condition on their coins.
+
+\section{Fixed wiring for the lower bound}\label{lower}
+
+We use a distribution on wirings to prove the existence of a
+deterministic network. A formula template is a tree in which
+each leaf initially has its own input. Write $F(z)$ for its
+acceptance probability at independent input bias $z$. Take $j$
+copies of the template. Assign each leaf independently and
+uniformly to one of the $N$ input positions, with replacement,
+including across copies. Keep any input negations of the template.
+
+For a fixed input of weight $x$, averaging over this wiring makes
+the output count exactly $\Bin(j,F(x/N))$. In particular write
+$G(z)=U(F(z))$ where $U(v)=\Bin(j,v)$ as a polynomial vector.
+The two count laws averaged over wirings are
+\begin{equation}\label{mixed}
+                   G(1/2),\qquad \E G(K/N),
+                 \quad K\sim\Bin(N,1/2).
+\end{equation}
+Choose the event maximizing the difference for these two laws.
+Averaging its signed advantage shows that some fixed wiring does
+at least as well. No independence of the outputs for that wiring
+is asserted.
+
+\subsection{An amplifier with bounded size}
+
+For each real $1\le R$ we will use a template of depth at most $d$
+with at most $R$ gates. For a scale $D\asymp_d(\log(eR))^{d-1}$
+it satisfies at $z=1/2$
+\begin{equation}\label{scale}
+\begin{gathered}
+  q=F(1/2)\in[c_d,1-c_d],\quad |F'|\asymp_d D,\quad
+  |F''|\asymp_d D^2,\\
+  |F(z)-q|\ll_d D|z-1/2|\quad(|z-1/2|\le c_d/D)
+\end{gathered}
+\end{equation}
+where the last bound holds for complex $z$. For bounded $R$
+below a sufficiently large fixed threshold use $F(z)=z^2$,
+a single AND, and $D=1$. Otherwise set
+$l=\lfloor c'_d\log R\rfloor$ for a sufficiently small constant.
 Put $\epsilon=2^{-l}$,
 $b=\lfloor l(\log 2)/\epsilon\rfloor$, $t=1/(2\epsilon)$.
 Recursively set
@@ -579,10 +820,8 @@ Recursively set
 These are the probabilities of a bottom AND followed by layers
 that require every child to fail, on disjoint copies of the
 preceding formula. Push negations to the inputs by De Morgan's
-laws. There are $l b^{d-2} t$ leaves per output, so $k$ disjoint
-copies use at most $N/2$ inputs for all sufficiently large $N$.
-Indeed this leaf count is $O_d(l^{d-1}2^{(d-1)l})$.
-The number of internal gates is smaller than the leaf count.
+laws. There are $l b^{d-2} t$ leaves per output, so
+the number of gates is at most $R$ by the choice of $c'_d$.
 
 Let $D=l^{d-1}$. At $z=1/2$ we claim
 \begin{equation}\label{amp}
@@ -615,38 +854,107 @@ bounded by $O(b\epsilon)$ times the previous bound by the power
 series for $\log(1-u)$. Choose $c_d$ small for all the finitely
 many steps. The final power costs only $O(t\epsilon)=O(1)$.
 
-\paragraph{Combining the outputs.}
-The count has polynomial law $G(z)=U(F(z))$ for
-$U(v)=\Bin(k,v)$. Its conditional positions are uniform under
-both rules by symmetry of the input blocks. With $A=D\sqrt k$,
-$B=1$, Lemma~\ref{analytic} applies: $A^2=o(N)$ and
-$|F(z)-q|\ll_d 1/\sqrt k$ on the required disk. Since $q$ stays
-in a compact subinterval of $(0,1)$, the norm is at most
-$\exp(Ck|F(z)-q|^2)$ there.
+\subsection{A second-order change of the count law}
 
-It remains to check $\|G''(1/2)\|_1\asymp_d k D^2$.
-The upper bound follows from Cauchy's estimate.
-For bounded $k$ test against the fraction of successful outputs,
-whose mean is $F$. For $k\to\infty$ use
+Use any of the templates in \eqref{scale} and write $A=D\sqrt j$.
+On $|z-1/2|\le c/A$ for sufficiently small $c$ we have
+$\|G(z)\|_1=O_d(1)$. Indeed
+$(|v|+|1-v|)^j\le\exp(C_d j|v-q|^2)$ for $v=F(z)$ by
+expanding the two moduli at $q$ and $1-q$.
+Cauchy's estimate gives
+\[
+ \left\|G(x)-G(1/2)-G'(1/2)y-\tfrac12G''(1/2)y^2\right\|_1
+       \ll_d A^3 |y|^3,\qquad y=x-1/2,\quad x\in[0,1].
+\]
+On the half-radius disk sum the Taylor tail. Outside it use
+$\|G(x)\|_1=1$ and the coefficient bounds for the first two
+derivatives. Since $K/N$ has mean $1/2$, variance $1/(4N)$
+and third absolute centered moment $O(N^{-3/2})$ by the fourth
+moment bound, we get
+\begin{equation}\label{expansion}
+ \E G(K/N)-G(1/2)=\frac{G''(1/2)}{8N}
+                           +O_1\big((A^2/N)^{3/2}\big).
+\end{equation}
+The sign here is opposite to that in Lemma~\ref{analytic} because
+we subtract the slice law from the product law.
+
+We have $\|G''(1/2)\|_1\asymp_d j D^2$. Cauchy's estimate gives
+the upper bound. For bounded $j$ test against the fraction of
+positive outputs, whose mean is $F$. For $j\to\infty$ use
 $G''=(F')^2 U''(q)+F''U'(q)$. For $J\sim U(q)$,
 \[
-  \frac{U'(q)_J}{U(q)_J}=\frac{J-kq}{q(1-q)},\qquad
+  \frac{U'(q)_J}{U(q)_J}=\frac{J-jq}{q(1-q)},\qquad
   \frac{U''(q)_J}{U(q)_J}
-   =\left(\frac{J-kq}{q(1-q)}\right)^2
-                       -\frac J{q^2}-\frac{k-J}{(1-q)^2}.
+   =\left(\frac{J-jq}{q(1-q)}\right)^2
+                       -\frac J{q^2}-\frac{j-J}{(1-q)^2}.
 \]
-Thus $\|U'(q)\|_1=O(\sqrt k)$ and $\|U''(q)\|_1\asymp k$.
-Indeed the second ratio divided by $k$ converges in distribution
-to $(Z^2-1)/(q_0(1-q_0))$ for a standard normal $Z$ and
-$q_0=e^{-1/2}$, with bounded second moments. Now \eqref{amp}
-and the reverse triangle inequality give the lower bound.
-Lemma~\ref{analytic} finishes the proof.
-\end{proof}
+Thus $\|U'(q)\|_1=O_d(\sqrt j)$ and $\|U''(q)\|_1\asymp_d j$.
+Indeed along any subsequence where $q\to q_0$ the second ratio
+divided by $j$ converges in law to $(Z^2-1)/(q_0(1-q_0))$ for
+standard normal $Z$, with bounded second moments. Apply
+\eqref{scale} and the reverse triangle inequality.
+
+Choose $\eta>0$ sufficiently small depending on $d$.
+If $k\le\eta N$, take $j=k$ and choose $R$ by
+\[
+         \log(eR)=\min\{T,(\eta N/k)^{1/(2d-2)}\}.
+\]
+Then $1\le R\le S/k$ and $A^2/N\asymp_d\min(\Lambda,\eta)$.
+If $k>\eta N$, take $j=\lfloor\eta N\rfloor$ and $R=1$,
+padding with constant zeros if needed. In each case the total
+number of gates is at most $S$, and the error in \eqref{expansion}
+is at most half the norm of the leading term. Equation~\eqref{mixed}
+now gives the lower bound in \eqref{budget}.
+
+\subsection{Separation with many observations}
+
+Finally suppose $\Lambda\to\infty$. If $k\ge N$, observe all coordinates, padding with constant
+zeros, and test whether their sum is $N/2$. For $k<N$ it
+suffices by subsequences to handle $k\to\infty$ and bounded $k$.
+
+For $k\to\infty$ take $j=k$ and
+$\log(eR)=\min\{T,(N/\sqrt k)^{1/(2d-2)}\}$.
+Then $D=o(\sqrt N)$ and $D\sqrt{k/N}\to\infty$.
+On an interval $|x-1/2|\le c/D$ we have $|F'(x)|\gg_d D$
+by \eqref{scale} and Cauchy's estimate for the second derivative,
+reducing $c$ if needed. The random variable $K/N$ is in that
+interval with probability tending to one. By the central limit
+theorem $\sqrt k\,|F(K/N)-q|\to\infty$ in probability.
+In \eqref{mixed} the fraction of positives fluctuates about
+its conditional mean by $O_{\Pr}(1/\sqrt k)$ in either model.
+Testing whether the fraction lies within $b_N/\sqrt k$ of $q$
+for some sufficiently slowly growing $b_N\to\infty$ gives
+distance tending to one.
+
+For bounded $k$ a single two-sided test suffices. Take
+$l=\lfloor c'_d\log S\rfloor$, so $D=l^{d-1}\gg\sqrt N$
+with $D/\sqrt N\to\infty$. Keep the recursion for $u_j$, but
+replace the top gate by an OR of $\lfloor\delta/\epsilon\rfloor$
+copies of the predicate with probability $u_{d-1}(z)$ and as
+many copies on complemented inputs, for fixed $0<\delta<1/4$.
+This has the same depth and fits the budget for small enough
+$c'_d$, including padding. Under the averaged slice law its
+success probability is at most $2\delta+o(1)$.
+
+For every fixed real $y$,
+\[
+ \log\frac{u_{d-1}(1/2+y/D)}{u_{d-1}(1/2)}
+               \longrightarrow 2(-\log 2)^{d-2}y .
+\]
+Indeed the first log ratio is $2ly/D+O_y(l/D^2)$.
+For $j<d-1$ the log ratio at step $j$ is $O_y(l^j/D)=o(1)$,
+so expanding the next log ratio multiplies it by
+$-l(\log 2)(1+o(1))$. This includes $d=2$ with no recursion.
+Each $u_j$ is monotone. For $|x-1/2|\ge y/D$ with fixed $y>0$,
+one of the two orientations therefore has probability at least
+$\epsilon\exp(c_d y)$ for all sufficiently large $N$.
+The chance that $K/N$ misses this region tends to zero. Thus the
+limiting upper bound on the averaged cube failure probability is
+$\exp(-\delta\exp(c_d y))$. Let $y\to\infty$, then
+$\delta\downarrow0$. The fixed-wiring argument gives separation
+also here. This completes Theorem~\ref{circuits}.
 
 \paragraph{Scope.}
-The upper bound allows shared inputs. For the matching lower bound
-we used disjoint formulas and $k\le N^{1-\delta}$. The argument
-leaves open the optimal dependence for larger output lists.
 The grid application compares two laws of isolates and makes no
 assertion about the deterministic no-three-in-line maximum.
 OpenAI Codex (GPT-6) assisted with proofs, writing and checks.
@@ -663,6 +971,10 @@ U. Tripathi and S. Venkitesh,
 \href{https://arxiv.org/abs/1809.04092}{A fixed-depth size-hierarchy theorem for $\AC[\oplus]$ via the coin problem}.
 \bibitem{PPZ} R. Paturi, P. Pudl\'ak and F. Zane,
 \href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/PaturiPudlakZane_1997_focs.pdf}{Satisfiability coding lemma}, FOCS (1997).
+\bibitem{Hastad} J. H\aa stad,
+\href{https://doi.org/10.1137/120897432}{On the correlation of parity and small-depth circuits}, SIAM J. Comput. (2014).
+\bibitem{Rossman} B. Rossman,
+\href{https://www.math.utoronto.ca/rossman/criticality-circuits.pdf}{Criticality and decision tree size of $\AC$} (2017).
 \bibitem{Tal} A. Tal,
 \href{https://doi.org/10.4230/LIPIcs.CCC.2017.15}{Tight bounds on the Fourier spectrum of $\AC$},
 CCC (2017), 15:1--15:31.

@@ -1,0 +1,18 @@
+Exact real-parameter transcript checks: 1160
+Round trips, multi-stage, witness differs: common 1 1356 1356 1207
+Round trips, multi-stage, witness differs: common 2 920 328 827
+Round trips, multi-stage, witness differs: adaptive 1 978 710 0
+Wirings, signed mean and best for the chosen event: 256 53/512 1/8
+Copies, N, averaged TV, relative signed residual
+ 1    32 0.007812500 0.000000
+ 1   128 0.001953125 0.000000
+ 1   512 0.000488281 0.000000
+ 1  2048 0.000122070 0.000000
+ 4    32 0.032486028 0.107799
+ 4   128 0.008614369 0.026151
+ 4   512 0.002186221 0.006487
+ 4  2048 0.000548624 0.001618
+12    32 0.100627581 0.277313
+12   128 0.029166143 0.071165
+12   512 0.007591190 0.017904
+12  2048 0.001917400 0.004482
