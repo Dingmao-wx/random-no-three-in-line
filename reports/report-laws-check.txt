@@ -1,0 +1,19 @@
+Binomial kernels (including noncentral means): 630
+All 65536 maps from 3 inputs to 2 bits, all events, and mixed differences.
+Forced coordinates: 255 nonempty families in all six orders.
+Test                N  TV              relative residual
+cliques            72  2.67645176e-02  0.142771
+cliques           576  3.03265296e-03  0.016635
+cliques          4608  3.74613172e-04  0.002061
+rank four          50  6.70336172e-03  0.121271
+rank four         400  7.46300849e-04  0.013394
+rank four        3200  9.21903769e-05  0.001652
+depth 2            24  7.81043431e-02  0.160112
+depth 2           192  8.67762077e-03  0.017542
+depth 2          1536  1.07015626e-03  0.002165
+depth 3            72  4.58408321e-02  0.138289
+depth 3           576  5.03279652e-03  0.016665
+depth 3          4608  6.19904009e-04  0.002078
+depth 4           216  2.75478175e-02  0.088674
+depth 4          1728  3.17286328e-03  0.010947
+depth 4         13824  3.92803108e-04  0.001366

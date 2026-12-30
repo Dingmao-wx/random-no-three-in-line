@@ -12,6 +12,8 @@ For $m=n$ the discrepancy decays like $n^{1-12/\pi^2}/(\log n\log\log n)$. Its c
 
 [Theorem 7.1](../manuscripts/boundary-pairs/pairs.pdf#page=16) compares the entire labelled report for independent vertex sampling of mean $m$ and a uniform sample of size $m$. The hypotheses are $2m\le N\le m^C$, fixed rank, $1\le H\le m^{1-\gamma}$ and moment bounds at the single smaller size $m-\lfloor 2m/\log m\rfloor$. At that size the first moment is $O(H)$ and each higher fixed moment of order $s$ is at most $H^s m^{o(1)}$. These conditions must be checked for a new application. No bound on pair degrees or Poisson approximation is required. Directed lists of obstructions of bounded size also work.
 
+The [joint output paper](report-laws.md) removes the smaller-sample moment requirements for the total variation conclusion. Keep the additional hypotheses for the relative bound used in Section 9.
+
 The total variation error is $O(H\log^2(m)/m)$. A second conclusion bounds fixed-size probabilities from above by independent-sampling probabilities times $1+O_\epsilon(Hm^{-1+\epsilon})$, plus an error smaller than any fixed inverse power. The estimate is one-sided. On the grid the first error is $o(B)$ and the second bound controls large positive log likelihoods in the entropy comparison.
 
 [Proposition 7.2](../manuscripts/boundary-pairs/pairs.pdf#page=19) gives the leading constant for disjoint cliques with mean isolate count of order $m^\beta$ for each fixed $0\le\beta<1$. Hence the order cannot be improved uniformly on that class. This does not determine the precise cost on the square grid.

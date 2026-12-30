@@ -2,6 +2,8 @@
 
 Research drafts for independent review. The collection studies random samples of lattice points and finite hypergraphs. The deterministic no-three-in-line problem on the full square grid remains open in this work.
 
+**Can many Boolean outputs detect a fixed sample size?** [Theorems 1.1–1.3](manuscripts/report-laws/laws.pdf) compare joint laws by the second Fourier moments of the individual bits. For bounded-rank hypergraphs the expected fraction of sampled vertices that are isolated suffices. The same estimate gives sharp distinguishing bounds for polynomial-size shallow circuits with at most $N^{1-\delta}$ outputs. [Assumptions, sharpness and review notes](reports/report-laws.md).
+
 **What changes when vertices are shared?** [Four theorems on page 2](manuscripts/shared-hubs/hubs.pdf#page=2) give a detection criterion and classify a family of linear triple systems with private third vertices. [Two connected constructions](manuscripts/shared-hubs/hubs.pdf#page=8) agree on small sets of reports but give different optimal testing distances. [Assumptions and checks](reports/shared-hubs.md).
 
 **Boundary concentration of large legal sets.** [Theorems 1.1 and 1.2](manuscripts/facet/facet.pdf) quantify how much is lost by capping cell occupancies in a random grid. [Theorem 3.1](manuscripts/facet/facet.pdf#page=4) rules out an $L^3$ density on every side band for a minimizer of the cubic projection energy. [Scope, dependence on the location theorem and checks](reports/facet.md).

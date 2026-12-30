@@ -1,0 +1,674 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{26,59,82}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{ink}\shortname}
+\fancyhead[R]{\small\textsc{Research draft}}
+\fancyfoot[C]{\thepage}
+\newcommand{\paperheading}[1]{\thispagestyle{plain}
+{\noindent\small\textsc{\color{ink}Research draft}\par}
+\vspace{1.2em}{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{0.8em}
+}
+\newcommand{\shortname}{Joint Boolean outputs on a slice and on the cube}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\AC}{\mathrm{AC}^0}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\cost}{\mathcal E_p}
+\hypersetup{pdftitle={Joint Boolean outputs on a slice and on the cube}}
+\begin{document}
+\paperheading{Joint Boolean outputs on a slice\\and on the cube}
+\begin{abstract}
+How well can one tell whether a random set has a prescribed size
+by observing many Boolean functions of it? We bound the total
+variation distance between the joint output laws by the sum of the
+second Fourier moments of the individual bits divided by the
+expected sample size, up to a universal factor. The functions may
+share all their inputs. For isolates in an arbitrary bounded-rank
+hypergraph the resulting bound depends only on the expected fraction
+of sampled vertices that are isolated. It tends to zero whenever
+this fraction tends to zero. Disjoint cliques show the order is sharp.
+For polynomial-size circuits of fixed depth $d\ge2$ with $k\le
+N^{1-\delta}$ outputs, the largest distinguishing advantage between
+the middle slice and the uniform cube has order
+$k(\log N)^{2d-2}/N$. The lower bound uses disjoint read-once formulas.
+\end{abstract}
+
+\section{What can be learned about sample size?}
+
+Let $1\le m\le N/2$ be an integer and $p=m/N$. On subsets of $[N]$
+compare the uniform law on the $m$-slice with the product law of
+independent bits of parameter $p$. For a report $Y$ write $Q_j$
+for its law on the $j$-slice and $P$ for its law under the product
+measure. Use $\E_j$ for slice expectations and $\E_p$ for product
+expectations, distinguishing the parameters by context.
+Total variation is the supremum of absolute probability differences
+over all events of the report, with no restriction on the computation
+performed after seeing it.
+
+For a bit $f$ define
+\[
+ \cost(f)=\sum_{A\subseteq[N]} |A|^2 \widehat f_p(A)^2,\qquad
+ \widehat f_p(A)=\E_p\left[f(X)
+             \prod_{i\in A}\frac{X_i-p}{\sqrt{p(1-p)}}\right].
+\]
+\begin{theorem}[Joint output bound]\label{joint}
+For any finite collection of Boolean functions
+$Y=(f_1,\ldots,f_k)$ on the same $N$ bits, with values in $\{0,1\}$,
+\begin{equation}\label{result}
+                \TV(Q_m,P)\le \frac C m \sum_{i=1}^k\cost(f_i)
+\end{equation}
+for an absolute constant $C$. For $m>N/2$ and $m<N$ use $N-m$
+in the denominator by complementing the inputs.
+\end{theorem}
+
+In particular the cost of observing $k$ individual coordinates is
+$O(k/N)$ when $m\le N/2$. A degree-$D$ bit costs at most
+$CD^2\Var_p(f)/m$. The point of the sum is that the event tested
+on the outputs can be much more complicated than each output.
+For example a parity of queried bits can have degree equal to the
+number of queries. Applying an estimate to that parity alone would
+lose the linear dependence on the number of queries.
+
+\begin{theorem}[Isolated vertices]\label{isolates}
+Let $Y$ list the sampled vertices in no fully sampled edge of an
+arbitrary hypergraph of rank at most $r+1$, $r\ge1$.
+Write $\alpha_x$ for the probability that $x$ is isolated given
+that it is sampled under the product law, and $h=p\sum_x\alpha_x$.
+Then
+\begin{equation}\label{iso}
+ \TV(Q_m,P)\le
+ C\min\left\{h,\ \frac{r^2}{N}\sum_x\alpha_x\log^2(e/\alpha_x)\right\}
+ \le C\min\left\{h,\ r^2\frac h m\log^2(em/h)\right\}.
+\end{equation}
+At zero use the continuous extension. There are no degree,
+codegree or higher moment assumptions.
+\end{theorem}
+
+\begin{theorem}[Circuits]\label{circuits}
+Fix $d\ge2$, $\delta>0$ and even $N$. For $1\le k\le N^{1-\delta}$
+the maximum of $\TV(Q_{N/2},P)$ for $k$ outputs of depth at most
+$d$ and polynomial size is of order
+\[
+                  k(\log N)^{2d-2}/N .
+\]
+More precisely the upper bound holds for size at most $N^a$
+for each fixed $a\ge1$, with a constant depending on $a,d$.
+The matching lower bound uses at most $N$ gates and disjoint
+read-once formulas, with a constant depending on $d,\delta$.
+Gates are unbounded fan-in AND and OR with negations allowed on
+inputs. Depth counts layers of gates.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Filmus and Mossel \cite{FM} compare harmonic low-degree functions
+on the slice and cube and discuss the coordinate case. Our estimate
+uses full-cube Fourier coefficients, requires no harmonicity and
+allows arbitrary postprocessing of a vector. The second spectral
+moment is closely related to the second sensitivity moment
+\cite{GSTW}. We use this relation at general bias and a weighted
+version of the satisfiability coding argument \cite{PPZ,GSTW}.
+The upper bound for circuits uses Tal's Fourier tail theorem
+\cite{Tal}. The construction uses alternating amplification as
+in the coin problem \cite{coin}. Here the alternatives have the
+same coordinate means, so the first derivative cancels.
+
+Section 7 of the companion manuscript \cite{pairs} compares reports
+under moment assumptions at a smaller size and gives clique examples.
+We retain its discrete averaging identity and its idea of comparing
+edges with unchanged reports. Weighting the event at the middle
+sample by a product removes the exceptional-sample term. A count
+of mixed differences then works for arbitrary Boolean outputs.
+We give full proofs of the comparison and use a common calculation
+for both families of lower bounds. The one-sided relative estimate
+of \cite{pairs} has additional hypotheses and is not implied by
+\eqref{result}.
+
+\section{A comparison by deletions and additions}
+
+For a sample $S$ let $D(S)$ and $A(S)$ be the numbers of deletions
+and additions changing $Y$. Put $d(S)=D(S)/|S|$ and
+$a(S)=A(S)/(N-|S|)$, taking zero for a missing direction.
+Write $S-v=S\setminus\{v\}$ and $S+w=S\cup\{w\}$. Let $M(S)$
+count ordered pairs of distinct members $v,w$ for which some
+\emph{single} output bit has nonzero mixed difference
+\[
+ f(S)-f(S-v)-f(S-w)+f(S-\{v,w\}).
+\]
+Write $L_j=\E_j(D+M)$ and $L=\E_p(D+M)$. We will prove
+\begin{equation}\label{local}
+                       \TV(Q_m,P)\ll L/m .
+\end{equation}
+All constants in this section are absolute.
+
+\subsection{Mean changes of the move fractions}
+
+For $b=a,d$ write $g_b(S)$ for the average of $|b(S)-b(S-v)|$
+over $v\in S$ and take zero at the empty set.
+Throughout the central range $m/2\le j\le 3m/2$, for $m\ge16$,
+\begin{equation}\label{grad}
+ \E_j g_d\ll L_j/m^2,\qquad
+ \E_j g_a\ll (L_j+L_{j+1})/m^2.
+\end{equation}
+Indeed the removal of $v$ changes the status of deleting another
+member $w$ only if one of the two parallel $w$-edges changes the
+report and the other does not. A bit witnessing the change must
+then have nonzero mixed difference. The missing candidate $v$
+costs $D(S)$ in total. Thus
+$\sum_{v\in S}|D(S)-D(S-v)|\le D(S)+M(S)$.
+Normalizing costs an additional $d(S)/(j-1)$ in the average.
+
+For additions use the same square with upper sample $S+w$ for
+$w\notin S$. Summed over all $j$-sets the pairs $w,v$ now run
+over all ordered pairs of the upper sets. The new candidate $v$
+after deletion contributes exactly when its deletion changes $Y$.
+Hence
+\[
+ \E_j\sum_{v\in S}|A(S)-A(S-v)|
+ \le \E_j D+\frac{N-j}{j+1}\E_{j+1}M.
+\]
+Divide by $j(N-j+1)$ and add $\E_j a/(N-j+1)$ for normalization.
+Since $\E_j a=\E_{j+1}d$ by edge counting, this proves \eqref{grad}.
+
+\subsection{A weight that allows every sample}
+
+Fix any event of the report, with indicator $F(S)$. Put
+$q_j=\E_j F$ and
+\[
+             b_j=\E_j\big[F(1-a)(1-d)\big].
+\]
+For $1\le j<N$ the following inequality holds, even when every
+move in one direction changes the report:
+\begin{equation}\label{bend}
+ 2 b_j-b_{j-1}-b_{j+1}
+ \le \E_j g_d+\E_{j+1}g_a-\E_j[F(a-d)^2].
+\end{equation}
+Couple nested uniform samples $S_-,S,S_+$ of sizes $j-1,j,j+1$
+by a random ordering. At the upper endpoint, $1-d(S_+)$ is the
+conditional probability that $Y(S_+)=Y(S)$. Therefore
+\[
+ b_{j+1}
+ =\E\big[\ind_{\{Y(S_+)=Y(S)\}} F(S)(1-a(S_+))\big]
+ \ge \E_j[F(1-a)^2]-\E_{j+1} g_a .
+\]
+The inequality replaces $a(S_+)$ by $a(S)$ and conditions on $S$.
+At the lower endpoint the factor $1-a(S_-)$ similarly gives
+$b_{j-1}\ge\E_j[F(1-d)^2]-\E_j g_d$.
+Subtract and use
+$(1-a)^2+(1-d)^2-2(1-a)(1-d)=(a-d)^2$.
+This is where we avoid products of costs from distinct bits.
+
+\subsection{Averaging over the size}
+
+Let $K\sim\Bin(N,p)$, $w_j=\Pr(K=j)$ and
+$u_j=\E(K-j)_+-(m-j)_+$. For any sequence $t_0,\ldots,t_N$,
+\begin{align}
+ t_m-\E t_K
+   &=\sum_{j=1}^{N-1}u_j(2t_j-t_{j-1}-t_{j+1}),\label{kernel}\\
+ 0\le u_j&\le p(N-j)w_j=(1-p)(j+1)w_{j+1}.\label{upper}
+\end{align}
+Expand $t_k$ in its affine part and the functions $(k-j)_+$,
+with second differences as coefficients. Jensen gives nonnegativity.
+The difference $(k-j)_+-(m-j)_+$ is at most
+$(k-m)\ind_{\{k>j\}}$. Sum against $w_k$ and telescope using
+the binomial recursion to obtain \eqref{upper}.
+
+We record the end estimates, since an additive tail error could
+exceed the bound for a very rare report. Uniformly for $m\ge 64$,
+\begin{equation}\label{ends}
+ u_j\ll (j/m)w_j \quad(1\le j\le 2m/3),\qquad
+ u_j\ll w_{j+1}\quad(4m/3\le j<N).
+\end{equation}
+For the first use $u_j=\E(j-K)_+$ and
+$w_{i-1}/w_i=i(1-p)/((N-i+1)p)\le i/m$ for $i\le m$.
+The first step costs at most $j/m$ and the rest form a geometric
+sum with a linear weight. For the second use $\E(K-j)_+$ and
+$w_{i+1}/w_i\le m/(i+1)$ for $i\ge m$.
+
+Set $t_j=b_j$ for $m/2\le j\le3m/2$ and $t_j=q_j$ elsewhere.
+The central loss satisfies
+\begin{equation}\label{middle}
+               q_m-t_m\le \E_m d+\E_{m+1}d\ll L/m .
+\end{equation}
+In fact for $I=\{j:|j-m|\le\sqrt m\}$ one has $w_j\gg m^{-1/2}$
+on $I$ by Stirling's bounds at the mode and the consecutive ratios
+$1+O(m^{-1/2})$ in this interval, uniformly in $N\ge2m$.
+The ordinary average of $\E_j d$ on $I$ is therefore $O(L/m)$.
+Its total variation along this interval is at most
+$\sum_{j\in I}\E_j g_d\ll L/m^{3/2}$ by \eqref{grad}.
+This proves \eqref{middle}.
+
+If all three indices of a term in \eqref{kernel} are central,
+its contribution is at most
+\[
+          C w_j(L_j+L_{j+1}+L_{j+2})/m
+\]
+by \eqref{bend}, \eqref{grad} and $u_j\le m w_j$. These terms sum
+to $O(L/m)$ since adjacent masses are comparable in the central
+range extended by two indices.
+If all three indices are outside, use
+$|q_i-q_{i-1}|\le\E_i d\le L_i/i$. On the low side
+\eqref{ends} gives a bound $C(w_j L_j+w_{j+1}L_{j+1})/m$
+since $w_j\le w_{j+1}$. The same bound holds on the high side
+using $w_{j+1}\le w_j$ and $j\ge m$.
+At the at most four crossing indices use this last comparison of
+$q$-differences and, for each central neighbor $i$ including $j$
+when applicable, add
+$|q_i-b_i|\le L_i/i+L_{i+1}/(i+1)$.
+Here \eqref{ends} gives $u_j=O(w_j)$ and the adjacent masses
+are comparable. Thus the entire sum is bounded above by $O(L/m)$.
+Since $t_K\le q_K$, \eqref{middle} gives \eqref{local} by taking
+the supremum of $q_m-\E q_K$.
+
+For $m<64$, $w_m$ is bounded below by an absolute positive constant
+by the binomial formula. Two independent product samples differ
+in their reports with probability at most $2\E_p D$: resample one
+coordinate at a time, counting the two orientations of a changed
+edge. Conditioning the first sample on size $m$ costs at most
+$1/w_m$. Enlarging the absolute constant proves \eqref{local} here too.
+
+\section{From mixed differences to rare reports}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+For a bit $f$ let $\partial_i f$ be its value at input $i$ set to
+one minus its value there at zero, with other inputs unchanged.
+For distinct $i,j$ use $\partial_{ij}=\partial_i\partial_j$.
+By integrality a nonzero difference has square at least one.
+Independence of the differentiated coordinates gives
+\[
+ L\le\sum_{f\in (f_1,\ldots,f_k)}
+ \left(p\sum_i\E_p(\partial_i f)^2+
+         p^2\sum_{i\ne j}\E_p(\partial_{ij} f)^2\right),
+\]
+where outputs are counted with multiplicity. Put $v=p(1-p)$.
+Differentiating a basis function in a coordinate of its support
+removes that coordinate and multiplies by $1/\sqrt v$.
+Consequently the two terms for each $f$ sum to
+\[
+ \sum_A\left(\frac{|A|}{1-p}
+        +\frac{|A|(|A|-1)}{(1-p)^2}\right)\widehat f_p(A)^2
+          \le 4\cost(f).
+\]
+Apply \eqref{local}. Complementation preserves the squared
+coefficients when the bias is also complemented.
+\end{proof}
+
+\paragraph{A local formula.}
+At $x$ let $s_f(x)$ be the sum over input coordinates of the
+probabilities that resampling just that coordinate changes $f$.
+Thus a pivotal bit contributes $p$ at zero and $1-p$ at one.
+If $E_i$ averages in coordinate $i$, the operator
+$\sum_i(I-E_i)$ has eigenvalues $|A|$ on the product basis.
+For Boolean $f$ all summands applied to $f$ have the same sign
+at any given $x$. Thus
+\begin{equation}\label{sense}
+                  \cost(f)=\E_p s_f^2.
+\end{equation}
+The square is taken before averaging. This lets one use the
+theorem without computing Fourier coefficients.
+
+\begin{lemma}[Certificates of failure]\label{coding}
+Suppose $f$ is a conjunction of clauses of width at most $r\ge1$
+with arbitrary signs, and write $\alpha=\Pr_p(f=1)>0$. Then
+\[
+ \E_p[\ind_{\{f=1\}}\exp(s_f/r)]\le1,\qquad
+ \cost(f)\le 3r^2\alpha\log^2(e/\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Use the random order argument of \cite{PPZ}. For a fixed input
+order, generate an assignment one bit at a time. If all satisfying
+extensions of the current prefix force the next bit, take it
+deterministically. Otherwise use an independent bit of parameter
+$p$, also using this rule if there is no satisfying extension.
+
+At a satisfying assignment $x$, divide its probability under this
+procedure by its product probability. The log ratio is the sum
+of $-\log\Pr_p(X_i=x_i)$ over forced bits. For each pivotal
+coordinate fix a clause it alone satisfies. In a uniform random
+order, with probability at least $1/r$ it is last in that clause,
+hence forced. Since $-\log t\ge1-t$, the expected log ratio is
+at least $s_f(x)/r$. Exponentiate by Jensen and sum against product
+probabilities over satisfying assignments. For each order the
+resulting total probability is at most one.
+
+Set $b=\log(1/\alpha)$. On satisfying inputs the conditional
+tail of $s_f/r$ at $t$ is at most $\min(1,e^{b-t})$.
+Its first two conditional moments are at most $b+1$ and
+$b^2+2b+2$. On failing inputs one violated clause bounds $s_f$
+by $r$. The integrals of $s_f$ on the two sides are equal by
+reversibility of resampling. Hence \eqref{sense} is at most
+$r^2\alpha(b^2+3b+3)$, as claimed.
+\end{proof}
+
+\paragraph{Several required vertices.}
+Suppose bit $i$ requires all $b_i$ specified coordinates to be
+one, and a separate test on the remaining coordinates as in
+Lemma~\ref{coding}, of width $r_i$ and probability $\alpha_i$.
+Put $\rho_i=p^{b_i}\alpha_i$. The two factors have disjoint
+inputs within each bit. Their squared Fourier coefficients
+multiply, and $(u+v)^2\le2u^2+2v^2$ for the degrees. The first
+factor has squared norm $p^{b_i}$ and degree at most $b_i$. Thus
+\begin{equation}\label{tag}
+ \TV(Q_m,P)\ll\frac1m\sum_{i:\rho_i>0}\rho_i
+        \big(b_i^2+r_i^2\log^2(e/\alpha_i)\big).
+\end{equation}
+There is no disjointness assumption between bits. For example, to
+report every connected component of a prescribed order $b$ in
+an induced subgraph, index the bits by connected $b$-sets $T$.
+Require occupation of $T$ and vacancy of its external neighborhood.
+Here $\alpha_T=(1-p)^{|N(T)\setminus T|}$ and $r_T=1$.
+
+\begin{proof}[Proof of Theorem~\ref{isolates}]
+Take $b_x=1$. Forbid all the sets $e\setminus\{x\}$ for edges $e$
+through $x$, omitting identically zero bits. Use \eqref{tag}
+and the concavity of $t\log^2(e/t)$ on $[0,1]$.
+For the bound by $Ch$, condition on the presence of $x$.
+The remaining test is decreasing, so its probability at size
+$m-1$ is at most $\alpha_x/\Pr(\Bin(N-1,p)\le m-1)$.
+The denominator is bounded below: in $\Bin(N,p)$ the interval
+$[m-\sqrt m,m-1]$ has probability bounded below by the estimates
+used in \eqref{middle}, and removing one trial only helps.
+For bounded $m$ use the probability of zero. Sum over $x$ and
+bound the distance by the sum of the probabilities of nonempty
+reports. The proof also works for different directed lists of
+forbidden sets at each vertex.
+\end{proof}
+
+\paragraph{Back to the square grid.}
+Sample $m$ points from an $n$ by $n$ grid or retain each with
+probability $m/n^2$. Report the points belonging to no sampled
+collinear triple. In the regime of \cite{pairs} put
+$B=h^2\log n\log\log n/n$. If $m/n$ tends to a positive constant
+and $h$ grows at least as a positive power of $n$, then \eqref{iso}
+gives $\TV(Q_m,P)=o(B)$. For this conclusion one no longer needs
+any joint estimates on prescribed isolates. This argument alone
+does not transfer relative entropy.
+
+\section{Sharpness for hypergraphs}
+
+We use one analytic calculation for graphs, higher rank and circuits.
+Suppose $N$ is even and the report uses at most half the inputs.
+Write $G(z)$ for the vector of its probabilities at product
+parameter $z$, continued as polynomials. Use the sum of absolute
+values for its norm. Write $G_0=G(1/2)$.
+
+\begin{lemma}[Conditioning at the mean]\label{analytic}
+Let one distinguished report value have probability at least $1-B$
+under $G_0$, $0<B\le1$ (one may always take $B=1$). Suppose for
+$1\le A=o(\sqrt N)$ and some constant $c>0$ that
+\[
+           \sup_{|z-1/2|\le c/A}\|G(z)-G_0\|_1\ll B .
+\]
+Then as signed measures,
+\[
+             Q_{N/2}-G_0=-\frac{G''(1/2)}{8N}+o_1(BA^2/N).
+\]
+Here $o_1$ bounds total absolute mass and $B$ may tend to zero.
+\end{lemma}
+\begin{proof}
+By extracting the central coefficient, average
+$G(z(t))-G_0$ against $\cos(t/2)^N$ on $[-\pi,\pi]$, normalized
+to integral one, with $z(t)=e^{it}/(1+e^{it})$.
+Indeed the weighted vector before subtraction is the joint
+characteristic sum for the centered input size with reports
+separated. Endpoint products are interpreted by continuity.
+
+For $|t|\le c'/A$ with $c'$ small, Cauchy's formula bounds the
+remainder after degree two in $z-1/2$ in norm by $O(BA^3|t|^3)$
+and the second derivative by $O(BA^2)$. Now
+$z(t)-1/2=(i/2)\tan(t/2)$ is odd, and its square is
+$-t^2/16+O(t^4)$. The normalized weight has second moment
+$(4+o(1))/N$ and absolute moments of fixed order $s$ bounded by
+$O_s(N^{-s/2})$ by rescaling and Gaussian domination.
+The same second moment equivalent holds on this central interval.
+
+Outside the interval, factor out the unused coordinates.
+On the remaining coordinates the difference of the report unit
+vector and $G_0$ has expected norm at most $4B$, by comparison
+with the distinguished value. Thus the weighted difference has
+norm at most $4B|\cos(t/2)|^{N/2}$. Its normalized tail is
+$O(B\exp(-c''N/A^2))=o(BA^2/N)$. This proves the lemma.
+\end{proof}
+
+\subsection{Disjoint cliques at every sparse scale}
+
+Take $k=\lfloor N/(2l)\rfloor$ disjoint cliques of size $l$,
+where $l\to\infty$ and $l\le N/2$. Join the remaining vertices
+into one further clique. Set $q=l2^{-l}$ and $\lambda=kq$.
+A clique contributes one isolate exactly at occupancy one.
+Hence $h\asymp\lambda$ and $\log(em/h)\asymp l$ at $m=N/2$.
+
+\begin{proposition}\label{clique}
+For these graphs
+\[
+             \TV(Q_m,P)\asymp \lambda\min(1,l^2/N).
+\]
+If $l=o(\sqrt N)$ then, for $J\sim\Bin(k,q)$,
+\begin{equation}\label{eqclique}
+ \TV(Q_m,P)=\frac{l^2}{4N}\E|\lambda-(J-\lambda)^2|
+                       +o(\lambda l^2/N).
+\end{equation}
+\end{proposition}
+\begin{proof}
+First suppose $l=o(\sqrt N)$. Reports from the extra clique
+cost $O(N2^{-N/2})$ under either law by the one-site comparison
+in Theorem~\ref{isolates}. By symmetry, given the count on the
+first $k$ cliques the conditional locations have the same law in
+both models. Thus compare just that count. At parameter $z$ its
+law is $U(q(z))$ where $q(z)=lz(1-z)^{l-1}$ and
+$U(v)_j=\binom kj v^j(1-v)^{k-j}$.
+
+Apply Lemma~\ref{analytic} with
+$A=l\max(1,\sqrt\lambda)$ and $B=\min(1,\lambda)$, using zero
+as the distinguished value. Indeed $A^2/N\ll l^2/N+l^2 2^{-l}=o(1)$.
+On the stated disk with $c$ small, $v=q(z)$ satisfies
+$|v-q|\ll ql|z-1/2|$ and $|v-q|\le q/2$. Hence
+\[
+   \|U(v)\|_1=(|v|+|1-v|)^k\le \exp(Ck|v-q|^2/q)=O(1)
+\]
+by cancellation of the linear terms of the moduli.
+When $\lambda\le1$, comparing with the point mass at zero
+improves the bound on the difference to $O(kq)=O(\lambda)$ by
+expanding the binomial or telescoping the product.
+
+Let $W=(J-\lambda)/(1-q)$. Differentiating entries at $z=1/2$
+gives the ratio of the second derivative to the corresponding mass:
+\[
+      (4-2l)^2\left(W^2-\frac{q(k-J)}{(1-q)^2}\right)-4lW .
+\]
+Indeed $q\partial_q\log U(q)=W$, and the first two derivatives of
+$\log q(z)$ at $1/2$ are $4-2l,-4l$. Since
+$\E|J-\lambda|\le 2\lambda$, $\E(J-\lambda)^2\le\lambda$
+and $q\to0$, the last display equals $4l^2((J-\lambda)^2-\lambda)$
+up to $o(l^2\lambda)$ in first absolute moment. Taking half the
+absolute mass proves \eqref{eqclique}.
+The expectation in \eqref{eqclique} is of order $\lambda$.
+For $\lambda\to0$ use $J=0$ for a lower bound. For a positive
+finite limit or divergence use respectively the Poisson limit
+or the standardized normal limit, with uniform integrability
+from the bounded standardized fourth moments.
+
+If $l\ge c\sqrt N$ for fixed $c>0$, then $\lambda\to0$.
+The ratio of the single-clique probabilities at fixed and random
+size is
+\[
+         \prod_{i=0}^{l-2}\frac{N-2i}{N-1-i}
+                       \le \exp(-\Omega(l^2/N)),
+\]
+by taking logarithms, bounding the first term by $O(1/N)$ on
+that scale and summing the negative terms. Under independence
+the chance of any report among the first $k$ cliques is
+$\lambda+O(\lambda^2)$. At fixed size use the union bound with
+this ratio. The upper bound follows from Theorem~\ref{isolates}.
+The two cases suffice by subsequences.
+\end{proof}
+
+This includes, for instance, $l$ of order $\log\log N$, where
+the mean can be larger than every fixed sublinear power of $N$.
+At the other extreme the minimum with $h$ matters for extremely
+rare reports.
+
+\subsection{The rank factor}
+
+Let $r\to\infty$, $b=r^2 2^r$, $N=2(1+br)$ and $m=N/2$.
+Use one center and $b$ disjoint groups of $r$ vertices. A group
+with the center forms an edge. Also take every $(r+1)$-set
+avoiding the center as an edge. A noncentral report requires at most
+$r$ sampled noncentral vertices. This is impossible at fixed size
+and costs $\exp(-\Omega(N))$ at bias $1/2$. The center has report
+probability at input bias $z$ given by
+$F(z)=z(1-z^r)^b$. Thus $h\sim F(1/2)\sim e^{-r^2}/2$.
+For $|z-1/2|\le c/r^3$, $|z^r-2^{-r}|\ll 2^{-r}/r^2$,
+so $|F(z)|\ll h$. At $1/2$,
+$(\log F)'\sim-2r^3$ and $(\log F)''=O(r^4)$.
+Applying Lemma~\ref{analytic} to the center alone with
+$A=r^3,B=h$ and restoring the other reports gives
+\[
+ \TV(Q_m,P)\sim h r^6/(2N)\asymp
+            r^2(h/m)\log^2(em/h).
+\]
+Hence even the rank dependence can be needed on uniform hypergraphs.
+
+\section{Many outputs of shallow circuits}
+
+\begin{proof}[Proof of Theorem~\ref{circuits}]
+For one coordinate computed by a depth-$d$ circuit of size
+at most $N^a$, Tal's theorem \cite{Tal} bounds the squared Fourier
+mass from level $s\ge1$ upwards by
+$C_d\exp(-c_{a,d}s/(\log N)^{d-1})$. Here the bias is $1/2$.
+Changing from sign to bit outputs affects only an absolute constant
+on positive levels. Summing these tails with weights $2s-1$ gives
+$\mathcal E_{1/2}(f)\ll_{a,d}(\log N)^{2d-2}$. Apply
+Theorem~\ref{joint} to the whole vector.
+
+\paragraph{Constructing one output.}
+We may suppose $0<\delta\le1$. Choose
+$l=\lfloor c_{d,\delta}\log N\rfloor$ with the constant small.
+Put $\epsilon=2^{-l}$,
+$b=\lfloor l(\log 2)/\epsilon\rfloor$, $t=1/(2\epsilon)$.
+Recursively set
+\[
+ u_1(z)=z^l,\qquad u_{j+1}(z)=(1-u_j(z))^b
+            \quad(1\le j<d-1),\qquad
+ F(z)=(1-u_{d-1}(z))^t.
+\]
+These are the probabilities of a bottom AND followed by layers
+that require every child to fail, on disjoint copies of the
+preceding formula. Push negations to the inputs by De Morgan's
+laws. There are $l b^{d-2} t$ leaves per output, so $k$ disjoint
+copies use at most $N/2$ inputs for all sufficiently large $N$.
+Indeed this leaf count is $O_d(l^{d-1}2^{(d-1)l})$.
+The number of internal gates is smaller than the leaf count.
+
+Let $D=l^{d-1}$. At $z=1/2$ we claim
+\begin{equation}\label{amp}
+        q=F(1/2)\to e^{-1/2},\qquad
+           |F'|\asymp_d D,\qquad |F''|\asymp_d D^2.
+\end{equation}
+First $u_j(1/2)=\epsilon(1+O_d(l^{j-1}\epsilon))$ for $j\ge2$
+by expanding $b\log(1-u_{j-1})$, with $u_1(1/2)=\epsilon$.
+Writing $a_j=(\log u_j)'$ at $1/2$ gives
+\[
+ a_1=2l,\qquad a_{j+1}=-\frac{bu_j}{1-u_j}a_j
+                       \sim-l(\log 2)a_j .
+\]
+Also $(\log u_j)''=o(a_j^2)$. This holds at $j=1$ and the
+recursion bounds the next second log derivative by
+$O(l)(|(\log u_j)''|+a_j^2)$. Consequently with $a_*=a_{d-1}$,
+\[
+     F'/F\sim-a_*/2,\qquad
+     F''/F=(1/4-1/2+o(1))a_*^2 .
+\]
+This proves \eqref{amp}. The factor $1/2$ in $t$ keeps the
+second derivative away from cancellation.
+
+On the complex disk $|z-1/2|\le c_d/D$,
+$|F(z)-q|\ll_d D|z-1/2|$ for sufficiently small $c_d$.
+For detail, the ratios $u_j(z)/u_j(1/2)$ have logarithms of
+modulus $O_d(l^j |z-1/2|)$, starting from $l\log(2z)$.
+As long as this modulus is at most one, the next log ratio is
+bounded by $O(b\epsilon)$ times the previous bound by the power
+series for $\log(1-u)$. Choose $c_d$ small for all the finitely
+many steps. The final power costs only $O(t\epsilon)=O(1)$.
+
+\paragraph{Combining the outputs.}
+The count has polynomial law $G(z)=U(F(z))$ for
+$U(v)=\Bin(k,v)$. Its conditional positions are uniform under
+both rules by symmetry of the input blocks. With $A=D\sqrt k$,
+$B=1$, Lemma~\ref{analytic} applies: $A^2=o(N)$ and
+$|F(z)-q|\ll_d 1/\sqrt k$ on the required disk. Since $q$ stays
+in a compact subinterval of $(0,1)$, the norm is at most
+$\exp(Ck|F(z)-q|^2)$ there.
+
+It remains to check $\|G''(1/2)\|_1\asymp_d k D^2$.
+The upper bound follows from Cauchy's estimate.
+For bounded $k$ test against the fraction of successful outputs,
+whose mean is $F$. For $k\to\infty$ use
+$G''=(F')^2 U''(q)+F''U'(q)$. For $J\sim U(q)$,
+\[
+  \frac{U'(q)_J}{U(q)_J}=\frac{J-kq}{q(1-q)},\qquad
+  \frac{U''(q)_J}{U(q)_J}
+   =\left(\frac{J-kq}{q(1-q)}\right)^2
+                       -\frac J{q^2}-\frac{k-J}{(1-q)^2}.
+\]
+Thus $\|U'(q)\|_1=O(\sqrt k)$ and $\|U''(q)\|_1\asymp k$.
+Indeed the second ratio divided by $k$ converges in distribution
+to $(Z^2-1)/(q_0(1-q_0))$ for a standard normal $Z$ and
+$q_0=e^{-1/2}$, with bounded second moments. Now \eqref{amp}
+and the reverse triangle inequality give the lower bound.
+Lemma~\ref{analytic} finishes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+The upper bound allows shared inputs. For the matching lower bound
+we used disjoint formulas and $k\le N^{1-\delta}$. The argument
+leaves open the optimal dependence for larger output lists.
+The grid application compares two laws of isolates and makes no
+assertion about the deterministic no-three-in-line maximum.
+OpenAI Codex (GPT-6) assisted with proofs, writing and checks.
+This draft awaits independent review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{FM} Y. Filmus and E. Mossel,
+\href{https://arxiv.org/abs/1507.02713}{Harmonicity and invariance on slices of the Boolean cube}.
+\bibitem{GSTW} P. Gopalan, R. Servedio, A. Tal and A. Wigderson,
+\href{https://arxiv.org/abs/1604.07432}{Degree and sensitivity: tails of two distributions}.
+\bibitem{coin} N. Limaye, K. Sreenivasaiah, S. Srinivasan,
+U. Tripathi and S. Venkitesh,
+\href{https://arxiv.org/abs/1809.04092}{A fixed-depth size-hierarchy theorem for $\AC[\oplus]$ via the coin problem}.
+\bibitem{PPZ} R. Paturi, P. Pudl\'ak and F. Zane,
+\href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/PaturiPudlakZane_1997_focs.pdf}{Satisfiability coding lemma}, FOCS (1997).
+\bibitem{Tal} A. Tal,
+\href{https://doi.org/10.4230/LIPIcs.CCC.2017.15}{Tight bounds on the Fourier spectrum of $\AC$},
+CCC (2017), 15:1--15:31.
+\bibitem{pairs}
+\href{https://github.com/Dingmao-wx/random-no-three-in-line/blob/2a1c9cc823d2f02c091da6cac0aac59611f6b2e8/manuscripts/boundary-pairs/pairs.pdf}{Detecting dependence among isolated lattice points},
+project research draft, Section 7.
+\end{thebibliography}
+\endgroup
+\end{document}
