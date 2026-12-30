@@ -1,0 +1,32 @@
+SharedHubs.half_polynomial (x : ℝ) :
+  SharedHubs.sixth x 1 (2 * x) 3 (8 * x) 15 = -4 * x ^ 2 * (7 - 30 * x ^ 2 + 30 * (x ^ 2) ^ 2)
+SharedHubs.quadratic_lower (v : ℝ) (hv : 7 / 11 ≤ v) : 7 / 121 ≤ 7 - 30 * v + 30 * v ^ 2
+SharedHubs.half_negative (x : ℝ) (hx : x ^ 2 = 2 / Real.pi) : SharedHubs.sixth x 1 (2 * x) 3 (8 * x) 15 < 0
+SharedHubs.centered_formula (b c d f : ℝ) :
+  SharedHubs.sixth 0 b c d 0 f = f - 15 * (d - 3 * b ^ 2) * b - 10 * c ^ 2 - 15 * b ^ 3
+SharedHubs.root_nonneg {y : ℝ} (h : SharedHubs.RootCondition y) : 0 ≤ y
+SharedHubs.exponent_upper (x u t : ℝ) (hu : 0 ≤ u) (ht : 0 ≤ t) :
+  (t / 2 + u) * |x| - (t / 2 + u) ^ 2 / 2 ≤ t * |x| / 2 - t ^ 2 / 8 + x ^ 2 / 2
+SharedHubs.eventual_obstruction {x : ℝ} (hx : x ^ 2 = 2 / Real.pi) {a b c d e f : ℕ → ℝ}
+  (ha : Filter.Tendsto a Filter.atTop (nhds x)) (hb : Filter.Tendsto b Filter.atTop (nhds 1))
+  (hc : Filter.Tendsto c Filter.atTop (nhds (2 * x))) (hd : Filter.Tendsto d Filter.atTop (nhds 3))
+  (he : Filter.Tendsto e Filter.atTop (nhds (8 * x))) (hf : Filter.Tendsto f Filter.atTop (nhds 15)) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ¬SharedHubs.RootCondition (SharedHubs.sixth (a n) (b n) (c n) (d n) (e n) (f n))
+SharedHubs.toggle_involution.{u_1} {α : Type u_1} [DecidableEq α] (j : α) : Function.Involutive (SharedHubs.toggle j)
+SharedHubs.toggle_restriction.{u_1} {α : Type u_1} [DecidableEq α] (s rows : Finset α) (j : α) (h : j ∉ rows) :
+  SharedHubs.toggle j s ∩ rows = s ∩ rows
+SharedHubs.toggle_parity.{u_1} {α : Type u_1} [DecidableEq α] (j : α) (s : Finset α) :
+  (SharedHubs.toggle j s).card % 2 = 1 - s.card % 2
+SharedHubs.roots_to_condition (u v w y : ℝ) (f : ℕ → ℝ) (hf : ∀ (n : ℕ), 0 < n → 0 ≤ f n)
+  (h : ∀ (n : ℕ), 0 < n → SharedHubs.sixth 0 (u / ↑n) (v / ↑n) (w / ↑n + 3 * (u / ↑n) ^ 2) 0 (f n) = y / ↑n) :
+  SharedHubs.RootCondition y
+SharedHubs.sum_squares_bound.{u_1} {α : Type u_1} (s : Finset α) (f : α → ℝ) (C b : ℝ) (hb : 0 ≤ b)
+  (hs : ∑ i ∈ s, f i ≤ C) (hf : ∀ i ∈ s, 0 ≤ f i ∧ f i ≤ b) : ∑ i ∈ s, f i ^ 2 ≤ b * C
+SharedHubs.directional_bounds.{u_1} {α : Type u_1} (s : Finset α) (x q : α → ℝ) (b C : ℝ) (hb : 0 ≤ b)
+  (hx : ∀ i ∈ s, 0 ≤ x i) (hq : ∀ i ∈ s, 0 ≤ q i) (hc : ∑ i ∈ s, q i ≤ C) :
+  SharedHubs.retained s x q b ≤ (1 + b) * SharedHubs.clipped s x q ∧
+    SharedHubs.clipped s x q ≤ SharedHubs.retained s x q b + C / (1 + b)
+SharedHubs.even_no_cover.{u_1, u_2} {α : Type u_1} {β : Type u_2} (rows : Finset α) (cols : Finset β) (a : α → β → ℕ)
+  (L : β → ℕ) (hr : Odd rows.card) (hc : ∀ j ∈ cols, Even (∑ i ∈ rows, a i j)) :
+  ¬∀ i ∈ rows, ∑ j ∈ cols, a i j * L j = 1
+SharedHubs.separation_constant : 81 / 1000 < 5 * Real.exp (-2) / 8 - 8 * Real.exp (-8)

@@ -915,3 +915,6 @@ name = "BoundaryPairs"
 
 [[lean_lib]]
 name = "IsolateExperiments"
+
+[[lean_lib]]
+name = "SharedHubs"
