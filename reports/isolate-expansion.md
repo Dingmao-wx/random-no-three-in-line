@@ -20,3 +20,19 @@
 The [earlier work on prediction](../manuscripts/linear-paths/linear-paths.pdf) asks for conditional future lifetimes. The [boundary article](../manuscripts/edge-law/edge-count.pdf) treats a different unbounded-codegree geometry. This manuscript applies to neither the full collinear-triple host nor the deterministic extremal problem.
 
 Run `python -B manuscripts/isolate-expansion/check_expansion.py` from the repository root. The script compares 2,203 fixed-size joint probabilities with explicit subset enumeration. It also checks mixed coefficients, the three-class example and the lifted designs for $q=2,3,4$. These are exact finite identities. The asymptotic results remain research claims for independent review.
+
+## Lean scope
+
+[Module](../lean/IsolateExpansion.lean) · [Statements](isolate-expansion-statements.txt) · [Axiom report](isolate-expansion-axioms.txt)
+
+The first two lemmas check the negative quadratic moment and the cross term in the fixed-size log shift. The two decompositions separate the same interaction from the two count coefficients. The finite weighted results give the Gram identity, the common-neighbour row mean and the fixed-size row mean for symmetric matrices with constant weighted row sums.
+
+For Corollary 1.3 take U to be the centred codegree matrix divided by N. In the spectral lemmas the Gram matrix is U times its transpose, hence R/N in the manuscript notation. The lower bound uses an eigenvector with unit squared norm and the entry cap B²/N for this Gram matrix. The upper bound takes the squared operator inequality as input and uses Cauchy–Schwarz twice. The module proves the finite inequalities for these inputs. It assumes the spectral data and does not prove the asymptotic expansion, the coefficient extraction estimates or the component approximation.
+
+Inside `lean/` with the pinned dependencies run
+
+~~~sh
+lake build IsolateExpansion
+lake env lean --trust=0 CheckIsolateExpansion.lean
+lake env lean --trust=0 PrintIsolateExpansion.lean
+~~~

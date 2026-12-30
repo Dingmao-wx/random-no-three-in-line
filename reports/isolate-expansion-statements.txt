@@ -1,0 +1,26 @@
+IsolateExpansion.quadratic (m n : ℝ) (hn : n ≠ 0) (h : n - 1 ≠ 0) :
+  m * (m - 1) / (n * (n - 1)) - (m / n) ^ 2 = -(m / n) * (1 - m / n) / (n - 1)
+IsolateExpansion.shift_pair (m x y a b : ℝ) :
+  IsolateExpansion.shift m (x + y) (a + b) - IsolateExpansion.shift m x a - IsolateExpansion.shift m y b = -x * y / m
+IsolateExpansion.bern_decomposition (m t c a ρ : ℝ) :
+  IsolateExpansion.bern m t c a = (ρ ^ 2 * t ^ 2 - ρ * t) / m + IsolateExpansion.interaction m t c a ρ
+IsolateExpansion.fixed_decomposition (m t c a ρ : ℝ) :
+  IsolateExpansion.fixed m t c a ρ = (ρ * t - 1) / m + IsolateExpansion.interaction m t c a ρ
+IsolateExpansion.gram_identity.{u_1} {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (A : ι → ι → ℝ) (hw : ∑ z ∈ s, w z = 1)
+  (ρ : ℝ) (ha : ∀ (x : ι), ∑ z ∈ s, w z * A x z = ρ) (x y : ι) :
+  ∑ z ∈ s, w z * ((A x z - ρ) * (A y z - ρ)) = IsolateExpansion.common s w A x y - ρ ^ 2
+IsolateExpansion.common_row.{u_1} {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (A : ι → ι → ℝ) (ρ : ℝ)
+  (ha : ∀ (x : ι), ∑ z ∈ s, w z * A x z = ρ) (hs : ∀ (x y : ι), A x y = A y x) (x : ι) :
+  ∑ y ∈ s, w y * IsolateExpansion.common s w A x y = ρ ^ 2
+IsolateExpansion.fixed_row.{u_1} {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (A : ι → ι → ℝ) (hw : ∑ z ∈ s, w z = 1)
+  (ρ : ℝ) (ha : ∀ (x : ι), ∑ z ∈ s, w z * A x z = ρ) (hs : ∀ (x y : ι), A x y = A y x) (m t : ℝ) (x : ι) :
+  ∑ y ∈ s, w y * IsolateExpansion.fixed m t (IsolateExpansion.common s w A x y) (A x y) ρ = (ρ * t - 1) / m
+IsolateExpansion.gram_eigenvector.{u_1} {ι : Type u_1} (s : Finset ι) (U : ι → ι → ℝ) (v : ι → ℝ) (t : ℝ)
+  (hs : ∀ (i j : ι), U i j = U j i) (he : ∀ i ∈ s, ∑ j ∈ s, U i j * v j = t * v i) (i : ι) (hi : i ∈ s) :
+  ∑ j ∈ s, (∑ k ∈ s, U i k * U j k) * v j = t ^ 2 * v i
+IsolateExpansion.spectral_lower.{u_1} {ι : Type u_1} (s : Finset ι) (R : ι → ι → ℝ) (v : ι → ℝ) (t cap : ℝ)
+  (hv : ∑ i ∈ s, v i ^ 2 = 1) (he : ∀ i ∈ s, ∑ j ∈ s, R i j * v j = t ^ 2 * v i)
+  (hb : ∀ i ∈ s, ∀ j ∈ s, |R i j| ≤ cap) : t ^ 4 ≤ cap * ∑ i ∈ s, ∑ j ∈ s, |R i j|
+IsolateExpansion.spectral_upper.{u_1} {ι : Type u_1} (s : Finset ι) (U : ι → ι → ℝ) (t : ℝ)
+  (hop : ∀ (v : ι → ℝ), ∑ i ∈ s, (∑ j ∈ s, U i j * v j) ^ 2 ≤ t ^ 2 * ∑ j ∈ s, v j ^ 2) :
+  (∑ i ∈ s, ∑ j ∈ s, |∑ k ∈ s, U i k * U j k|) ^ 2 ≤ ↑s.card ^ 2 * (t ^ 2 * ∑ j ∈ s, ∑ k ∈ s, U j k ^ 2)
