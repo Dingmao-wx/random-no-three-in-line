@@ -61,3 +61,18 @@ lake build BoundaryPairs
 lake env lean --trust=0 CheckBoundaryPairs.lean
 lake env lean --trust=0 PrintBoundaryPairs.lean
 ~~~
+
+### Finite comparison in the current Section 7
+
+[SliceCurvature](../lean/SliceCurvature.lean) · [16 statements](slice-curvature-statements.txt) · [Axiom trace](slice-curvature-axioms.txt)
+
+* `reciprocal_square`, `cap_lipschitz` and `switch_endpoint` give the scalar identity and the weighted error on changing endpoints. `curvature` proves (7.4) given the two transported bounds. The unchanged-edge counting argument that supplies those hypotheses remains in the paper.
+* `exchange` retains both boundary terms. `reconstruct` expands any test on a finite integer interval in positive parts of linear functions. `mixture` proves the identity of (7.5) for any finitely supported law with integer mean. Its last summand at the upper endpoint has zero kernel weight.
+* `kernel_bounds` proves positivity and the bound by a centered tail. `upper_tail` evaluates the tail sum under the consecutive binomial mass identity. `variance_transfer` gives the uniform bound by half the variance times a curvature bound on the full interval. The paper retains the kernel weights for the central interval and treats the tails separately. `weighted_step` treats a single contribution to the relative bound.
+* The counting of attainable labels, tail estimates, Fourier inversion and limiting arguments are outside the formal proof. The 16 new axiom lists contain only propext, Classical.choice and Quot.sound.
+
+~~~sh
+lake build SliceCurvature
+lake env lean --trust=0 CheckSliceCurvature.lean
+lake env lean --trust=0 PrintSliceCurvature.lean
+~~~

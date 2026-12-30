@@ -921,3 +921,6 @@ name = "SharedHubs"
 
 [[lean_lib]]
 name = "FacetPressure"
+
+[[lean_lib]]
+name = "SliceCurvature"

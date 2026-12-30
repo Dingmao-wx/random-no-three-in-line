@@ -1,0 +1,42 @@
+SliceCurvature.cap_nonneg (x : ℝ) : 0 ≤ SliceCurvature.cap x
+SliceCurvature.cap_control (x : ℝ) : (1 - x) * SliceCurvature.cap x ≤ 1
+SliceCurvature.cap_lipschitz (x y : ℝ) : SliceCurvature.cap x - SliceCurvature.cap y ≤ 4 * |x - y|
+SliceCurvature.reciprocal_square (a d : ℝ) (ha : a ≤ 1 / 2) (hd : d ≤ 1 / 2) :
+  (1 - a) * SliceCurvature.cap d + (1 - d) * SliceCurvature.cap a - 2 = (a - d) ^ 2 / ((1 - a) * (1 - d))
+SliceCurvature.local_cost (a d f : ℝ) (ha : a ≤ 1) (hd : d ≤ 1) (hf : 0 ≤ f) (hf' : f ≤ 1) :
+  2 * f ≤
+    f * ((1 - a) * SliceCurvature.cap d) + f * ((1 - d) * SliceCurvature.cap a) + 2 * SliceCurvature.exceptional a d
+SliceCurvature.switch_endpoint.{u_1} {ι : Type u_1} (I : Finset ι) (w x y : ι → ℝ) (hw : ∀ i ∈ I, 0 ≤ w i) :
+  ∑ i ∈ I, w i * SliceCurvature.cap (x i) ≤ ∑ i ∈ I, w i * SliceCurvature.cap (y i) + 4 * ∑ i ∈ I, w i * |x i - y i|
+SliceCurvature.curvature.{u_1} {ι : Type u_1} (I : Finset ι) (w a d f : ι → ℝ) (plus minus gD gA : ℝ)
+  (hw : ∀ i ∈ I, 0 ≤ w i) (ha : ∀ i ∈ I, a i ≤ 1) (hd : ∀ i ∈ I, d i ≤ 1) (hf : ∀ i ∈ I, 0 ≤ f i)
+  (hf' : ∀ i ∈ I, f i ≤ 1) (hp : ∑ i ∈ I, w i * (f i * ((1 - a i) * SliceCurvature.cap (d i))) ≤ plus + 4 * gD)
+  (hm : ∑ i ∈ I, w i * (f i * ((1 - d i) * SliceCurvature.cap (a i))) ≤ minus + 4 * gA) :
+  2 * ∑ i ∈ I, w i * f i - plus - minus ≤ 4 * gD + 4 * gA + 2 * ∑ i ∈ I, w i * SliceCurvature.exceptional (a i) (d i)
+SliceCurvature.exchange (n : ℕ) (q u : ℕ → ℝ) :
+  ∑ i ∈ Finset.range n, u (i + 1) * SliceCurvature.bend q i =
+    ∑ i ∈ Finset.range n, q (i + 1) * SliceCurvature.bend u i + u 0 * q 1 - u 1 * q 0 + u (n + 1) * q n -
+      u n * q (n + 1)
+SliceCurvature.kernel_identity (n : ℕ) (q u p w : ℕ → ℝ) (h0 : u 0 = 0) (hn : u (n + 1) = 0) (hl : u 1 = w 0)
+  (hr : u n = w (n + 1)) (he : ∀ i ∈ Finset.range n, SliceCurvature.bend u i = p (i + 1) - w (i + 1)) :
+  ∑ i ∈ Finset.range n, p (i + 1) * q (i + 1) -
+      (w 0 * q 0 + ∑ i ∈ Finset.range n, w (i + 1) * q (i + 1) + w (n + 1) * q (n + 1)) =
+    ∑ i ∈ Finset.range n, u (i + 1) * SliceCurvature.bend q i
+SliceCurvature.upper_tail (n : ℕ) (m p : ℝ) (w : ℕ → ℝ) (hmean : p * ↑n = m)
+  (hw : ∀ i < n, p * (↑n - ↑i) * w i = (1 - p) * (↑i + 1) * w (i + 1)) (j : ℕ) (hj : j ≤ n) :
+  ∑ i ∈ Finset.Ico j n, (↑i + 1 - m) * w (i + 1) = p * (↑n - ↑j) * w j
+SliceCurvature.hinge_bend (k i : ℕ) : SliceCurvature.bend (SliceCurvature.hinge k) i = if k = i + 1 then -1 else 0
+SliceCurvature.reconstruct (n k : ℕ) (q : ℕ → ℝ) (hk : k ≤ n) :
+  ∑ i ∈ Finset.range n, SliceCurvature.hinge k (i + 1) * SliceCurvature.bend q i = q 0 + ↑k * (q 1 - q 0) - q k
+SliceCurvature.mixture (n m : ℕ) (I : Finset ℕ) (w q : ℕ → ℝ) (hm : m ≤ n) (hI : ∀ k ∈ I, k ≤ n) (ht : ∑ k ∈ I, w k = 1)
+  (hμ : ∑ k ∈ I, w k * ↑k = ↑m) :
+  q m - ∑ k ∈ I, w k * q k = ∑ i ∈ Finset.range n, SliceCurvature.kernel I w m (i + 1) * SliceCurvature.bend q i
+SliceCurvature.kernel_bounds (I : Finset ℕ) (w : ℕ → ℝ) (m j : ℕ) (hw : ∀ k ∈ I, 0 ≤ w k) (ht : ∑ k ∈ I, w k = 1)
+  (hμ : ∑ k ∈ I, w k * ↑k = ↑m) :
+  0 ≤ SliceCurvature.kernel I w m j ∧ SliceCurvature.kernel I w m j ≤ ∑ k ∈ I, w k * if j < k then ↑k - ↑m else 0
+SliceCurvature.variance_transfer (n m : ℕ) (I : Finset ℕ) (w q : ℕ → ℝ) (C : ℝ) (hm : m ≤ n) (hI : ∀ k ∈ I, k ≤ n)
+  (hw : ∀ k ∈ I, 0 ≤ w k) (ht : ∑ k ∈ I, w k = 1) (hμ : ∑ k ∈ I, w k * ↑k = ↑m)
+  (hc : ∀ i ∈ Finset.range n, SliceCurvature.bend q i ≤ C) :
+  q m - ∑ k ∈ I, w k * q k ≤ C / 2 * ∑ k ∈ I, w k * (↑k - ↑m) ^ 2
+SliceCurvature.weighted_step (u q r a b M C e x : ℝ) (hu : 0 ≤ u) (hq : 0 ≤ q) (hr : 0 ≤ r) (hc : 0 ≤ C)
+  (ha : u ≤ M * a) (hb : u ≤ M * b) (hx : x ≤ C * (q + r) + e) : u * x ≤ C * M * (a * q + b * r) + u * e
