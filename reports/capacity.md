@@ -28,3 +28,21 @@ The solver uses rational minimum cuts. Run `python -B manuscripts/capacity/check
 * Theorem 3.1 uses [Theorems 10.1 and 11.1 of the companion grid draft](https://github.com/Dingmao-wx/random-no-three-in-line/blob/6128ab2a18b41ffdefbdc8986b9dc3283c544c78/manuscripts/grid/grid.pdf#page=45). It transfers Hausdorff convergence to a common limiting shape for all near-optima of a strictly positive continuous weight. Equation (3.1) retains the unknown Hausdorff error. The theorem gives neither an intersection estimate nor a new range of sampling probabilities.
 
 For related finite density decompositions see [Chekuri, Quanrud and Torres](https://chekuri.cs.illinois.edu/papers/densest-subgraph-soda22.pdf). The nested optimisation and cut methods have precedents. The claims to review here are the feasible rescaling of the entire chain, the mass guarantee, the stability estimate and the application to weighted shapes. This comparison does not settle priority.
+
+### Lean formalisation
+
+[Module](../lean/Capacity.lean) · [Statements](capacity-statements.txt) · [Axiom report](capacity-axioms.txt)
+
+The module uses nonnegative vectors, an additive mass functional M and a real-valued energy E. The assumptions in `Laws` include natural-degree homogeneity and increasing increments. In `Chain`, each step must supply the optimality inequality `Priced` for the proposed block, a positive multiplier $t$ with $t^r q=t$, and nondecreasing multipliers. The initial prefix D need not be used in the output.
+
+* `split`, `extension` and `chain_invariant` prove feasibility for all fractional restrictions of every output prefix of such a chain. They do not require disjoint blocks.
+* `cubic_tangent` and `cubic_chain_bound` prove the cubic Jensen estimate by induction. Given a chain with D zero, total price at most e and $u\ge0$ with $u^2 e=M(A)$, `cubic_extension` gives feasibility and output mass at least $u M(A)$. In this statement e is an input bound on cost. Supplying this bound from the price construction is part of the paper.
+* `cubic_gap`, `nested_prices` and `holder_step` verify scalar inequalities from the proofs.
+
+The module does not construct an optimal chain, verify the cut implementation, take measure limits or prove the grid convergence and Fourier arguments.
+
+~~~sh
+lake build Capacity
+lake env lean --trust=0 CheckCapacity.lean
+lake env lean --trust=0 PrintCapacity.lean
+~~~

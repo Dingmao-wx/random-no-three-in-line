@@ -1,0 +1,19 @@
+Capacity.split.{u_1} {ι : Type u_1} {x y B : Capacity.Vec ι} {t : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (ht : 0 < t)
+  (h : y ≤ x + Capacity.scale t B) (hb : 0 ≤ B) : ∃ u w, 0 ≤ u ∧ u ≤ x ∧ 0 ≤ w ∧ w ≤ B ∧ y = u + Capacity.scale t w
+Capacity.extension.{u_1} {ι : Type u_1} {E M : Capacity.Vec ι → ℝ} {r : ℕ} (h : Capacity.Laws E M r)
+  {x A B : Capacity.Vec ι} {q t : ℝ} (hx : 0 ≤ x) (hb : 0 ≤ B) (ht : 0 < t) (hc : t ^ r * q = t)
+  (hprev : x ≤ Capacity.scale t A) (hq : Capacity.Priced E M A B q) (hf : Capacity.Feasible E M x) :
+  Capacity.Feasible E M (x + Capacity.scale t B)
+Capacity.chain_invariant.{u_1} {ι : Type u_1} {E M : Capacity.Vec ι → ℝ} {r : ℕ} (h : Capacity.Laws E M r)
+  {D A x : Capacity.Vec ι} {s cost : ℝ} (chain : Capacity.Chain E M r D A x s cost) :
+  0 ≤ A ∧ 0 ≤ x ∧ x ≤ Capacity.scale s A ∧ Capacity.Feasible E M x
+Capacity.cubic_tangent (q t u : ℝ) (ht : 0 < t) (hu : 0 ≤ u) (hc : t ^ 3 * q = t) : 3 * u ≤ 2 * t + u ^ 3 * q
+Capacity.cubic_chain_bound.{u_1} {ι : Type u_1} {E M : Capacity.Vec ι → ℝ} (h : Capacity.Laws E M 3)
+  {D A x : Capacity.Vec ι} {s cost : ℝ} (chain : Capacity.Chain E M 3 D A x s cost) (u : ℝ) (hu : 0 ≤ u) :
+  3 * u * (M A - M D) ≤ 2 * M x + u ^ 3 * cost
+Capacity.cubic_gap (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : |y - x| ^ 3 ≤ y ^ 3 - x ^ 3 - 3 * x ^ 2 * (y - x)
+Capacity.cubic_extension.{u_1} {ι : Type u_1} {E M : Capacity.Vec ι → ℝ} (h : Capacity.Laws E M 3)
+  {A x : Capacity.Vec ι} {s cost e u : ℝ} (chain : Capacity.Chain E M 3 0 A x s cost) (hu : 0 ≤ u) (he : cost ≤ e)
+  (heq : u ^ 2 * e = M A) : Capacity.Feasible E M x ∧ u * M A ≤ M x
+Capacity.nested_prices (p q gain m : ℝ) (h : p < q) (hm : 0 ≤ m) (hl : q * m ≤ gain) (hu : gain ≤ p * m) : m = 0
+Capacity.holder_step (a β c d g : ℝ) (hd : 0 < d) (h : a * β * d ^ 3 ≤ c * g * d) : a * β * d ^ 2 ≤ c * g

@@ -894,3 +894,6 @@ name = "Hypertree"
 
 [[lean_lib]]
 name = "Reconstruction"
+
+[[lean_lib]]
+name = "Capacity"
