@@ -52,3 +52,23 @@ lake build IsolationSpectrum
 lake env lean --trust=0 CheckIsolationSpectrum.lean
 lake env lean --trust=0 PrintIsolationSpectrum.lean
 ~~~
+
+## Finite formalisation of Section 6
+
+[Lean source](../lean/IsolationEntrance.lean) · [15 statements](spectrum-entrance-statements.txt) · [Axiom report](spectrum-entrance-axioms.txt)
+
+The functions in this module are real observables of independent Bernoulli bits, with an arbitrary finite list of parameters in $[0,1]$. The recursive energy is the sum over coordinates of $p_i(1-p_i)$ times the expected squared positive change upon setting that bit to one. The proof splits on the first bit, computes the covariance of the two conditional means and uses Jensen on their positive changes.
+
+For every $t\ge0$, `balance_nonneg` proves
+
+$$2t\,\operatorname{Cov}(F,G)+t^2(\operatorname{Var}(F)+\operatorname{Var}(G))+\mathcal E_+(F)+\mathcal E_+(G)\ge0.$$
+
+This is the symmetric quadratic consequence of (6.7) needed for positive association in the limit. The formal proof derives it directly. The theorem `clipped_variance` gives the variance inequality of Proposition 6.3 for nonnegative parts $x,y$ clipped at a nonnegative level $a$, assuming a bound $Q$ on their combined energy. In the application $a$ is the mean of $x+y$.
+
+The hypergraph verification of the energy hypothesis, the estimate of the mean absolute deviation by the void probability, and the process limits remain manuscript arguments.
+
+~~~sh
+lake build IsolationEntrance
+lake env lean --trust=0 CheckIsolationEntrance.lean
+lake env lean --trust=0 PrintIsolationEntrance.lean
+~~~

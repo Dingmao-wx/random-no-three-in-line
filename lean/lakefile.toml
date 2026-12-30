@@ -870,3 +870,6 @@ name = "EdgeCount"
 
 [[lean_lib]]
 name = "IsolationSpectrum"
+
+[[lean_lib]]
+name = "IsolationEntrance"

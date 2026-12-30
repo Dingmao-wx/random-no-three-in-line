@@ -1,0 +1,54 @@
+IsolationEntrance.avg_mono (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs)
+  (h : ∀ (s : List Bool), f s ≤ g s) : IsolationEntrance.avg ps f ≤ IsolationEntrance.avg ps g
+IsolationEntrance.avg_affine (ps : List ↑IsolationEntrance.Rate) (f : IsolationEntrance.Obs) (a b : ℝ) :
+  (IsolationEntrance.avg ps fun s => a * f s + b) = a * IsolationEntrance.avg ps f + b
+IsolationEntrance.avg_delta (ps : List ↑IsolationEntrance.Rate) (f : IsolationEntrance.Obs) :
+  IsolationEntrance.avg ps (IsolationEntrance.delta f) =
+    IsolationEntrance.avg ps (IsolationEntrance.branch f true) -
+      IsolationEntrance.avg ps (IsolationEntrance.branch f false)
+IsolationEntrance.tangent (a x : ℝ) (ha : 0 ≤ a) : 2 * a * x - a ^ 2 ≤ IsolationEntrance.sqp x
+IsolationEntrance.jensen (ps : List ↑IsolationEntrance.Rate) (f : IsolationEntrance.Obs) :
+  IsolationEntrance.sqp (IsolationEntrance.avg ps f) ≤ IsolationEntrance.avg ps fun s => IsolationEntrance.sqp (f s)
+IsolationEntrance.cov_step (p : ↑IsolationEntrance.Rate) (ps : List ↑IsolationEntrance.Rate)
+  (f g : IsolationEntrance.Obs) :
+  IsolationEntrance.cov (p :: ps) f g =
+    (1 - ↑p) * IsolationEntrance.cov ps (IsolationEntrance.branch f false) (IsolationEntrance.branch g false) +
+        ↑p * IsolationEntrance.cov ps (IsolationEntrance.branch f true) (IsolationEntrance.branch g true) +
+      ↑p * (1 - ↑p) *
+        (IsolationEntrance.avg ps (IsolationEntrance.delta f) * IsolationEntrance.avg ps (IsolationEntrance.delta g))
+IsolationEntrance.scalar (x y t : ℝ) (ht : 0 ≤ t) :
+  0 ≤ 2 * t * (x * y) + t ^ 2 * (x * x + y * y) + IsolationEntrance.sqp x + IsolationEntrance.sqp y
+IsolationEntrance.innovation (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs) (t : ℝ) (ht : 0 ≤ t) :
+  0 ≤
+    (2 * t *
+            (IsolationEntrance.avg ps (IsolationEntrance.delta f) *
+              IsolationEntrance.avg ps (IsolationEntrance.delta g)) +
+          t ^ 2 *
+            (IsolationEntrance.avg ps (IsolationEntrance.delta f) *
+                IsolationEntrance.avg ps (IsolationEntrance.delta f) +
+              IsolationEntrance.avg ps (IsolationEntrance.delta g) *
+                IsolationEntrance.avg ps (IsolationEntrance.delta g)) +
+        IsolationEntrance.avg ps fun s => IsolationEntrance.sqp (IsolationEntrance.delta f s)) +
+      IsolationEntrance.avg ps fun s => IsolationEntrance.sqp (IsolationEntrance.delta g s)
+IsolationEntrance.balance_nonneg (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs) (t : ℝ)
+  (ht : 0 ≤ t) : 0 ≤ IsolationEntrance.balance ps f g t
+IsolationEntrance.variance_bound (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs) (V Q : ℝ)
+  (hv : IsolationEntrance.cov ps f f + IsolationEntrance.cov ps g g + 2 * IsolationEntrance.cov ps f g ≤ V)
+  (he : IsolationEntrance.energy ps f + IsolationEntrance.energy ps g ≤ Q) :
+  IsolationEntrance.cov ps f f + IsolationEntrance.cov ps g g ≤ 2 * V + 4 * Q
+IsolationEntrance.avg_add (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs) :
+  (IsolationEntrance.avg ps fun s => f s + g s) = IsolationEntrance.avg ps f + IsolationEntrance.avg ps g
+IsolationEntrance.var_sum (ps : List ↑IsolationEntrance.Rate) (f g : IsolationEntrance.Obs) :
+  (IsolationEntrance.cov ps (fun s => f s + g s) fun s => f s + g s) =
+    IsolationEntrance.cov ps f f + IsolationEntrance.cov ps g g + 2 * IsolationEntrance.cov ps f g
+IsolationEntrance.clipped_point (x y a : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) :
+  (min x a + min y a - a) ^ 2 ≤ a * |x + y - a|
+IsolationEntrance.var_center (ps : List ↑IsolationEntrance.Rate) (f : IsolationEntrance.Obs) (a : ℝ) :
+  IsolationEntrance.cov ps f f ≤ IsolationEntrance.avg ps fun s => (f s - a) ^ 2
+IsolationEntrance.clipped_variance (ps : List ↑IsolationEntrance.Rate) (x y : IsolationEntrance.Obs) (a Q : ℝ)
+  (hx : ∀ (s : List Bool), 0 ≤ x s) (hy : ∀ (s : List Bool), 0 ≤ y s) (ha : 0 ≤ a)
+  (he : ((IsolationEntrance.energy ps fun s => min (x s) a) + IsolationEntrance.energy ps fun s => min (y s) a) ≤ Q) :
+  let f := fun s => min (x s) a;
+  let g := fun s => min (y s) a;
+  IsolationEntrance.cov ps f f + IsolationEntrance.cov ps g g ≤
+    2 * (a * IsolationEntrance.avg ps fun s => |x s + y s - a|) + 4 * Q
