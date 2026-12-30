@@ -14,3 +14,28 @@ BoundaryPairs.complement_surplus.{u_1} {ι : Type u_1} (s : Finset ι) (r z : ι
   (hz : ∀ i ∈ s, 0 < z i) : c * ∑ i ∈ s, r i - ∑ i ∈ s, r i * |Real.log (z i) - c| ≤ ∑ i ∈ s, r i * (z i - 1)
 BoundaryPairs.union_cost.{u_1} {ι : Type u_1} (s : Finset ι) (k : ι → ℝ) (h : ∀ i ∈ s, k i ∈ Set.Icc 0 1) :
   1 - ∏ i ∈ s, (1 - k i) ≤ ∑ i ∈ s, k i
+BoundaryPairs.psi_bounds (u : ℝ) (hu : 0 ≤ u) : 0 ≤ u * Real.log u - u + 1 ∧ u * Real.log u - u + 1 ≤ (u - 1) ^ 2
+BoundaryPairs.log_mass_bound (p r : ℝ) (hp : 0 < p) (hr : 0 < r) :
+  p * |Real.log (p / r)| ≤ p * Real.log (p / r) + 2 * max (r - p) 0
+BoundaryPairs.change_of_law (p r u : ℝ) (hp : 0 < p) (hr : 0 < r) (hu : 0 ≤ u) :
+  p * u * Real.log (p * u / r) - p * Real.log (p / r) - (p * u - p) =
+    p * (u * Real.log u - u + 1) + p * (u - 1) * Real.log (p / r)
+BoundaryPairs.tilt_identity.{u_1} {ι : Type u_1} (s : Finset ι) (p r : ι → ℝ) (j : ι → ℕ) (t Z : ℝ) (ht : 0 < t)
+  (hZ : 0 < Z) (hs : ∑ i ∈ s, p i = 1) (hp : ∀ i ∈ s, 0 ≤ p i) (hr : ∀ i ∈ s, 0 < r i) :
+  (BoundaryPairs.entropySum s p fun i => r i * t ^ j i / Z) =
+    BoundaryPairs.entropySum s p r - (∑ i ∈ s, p i * ↑(j i)) * Real.log t + Real.log Z
+BoundaryPairs.entropy_atom (p r u δ b : ℝ) (hp : 0 < p) (hr : 0 < r) (hu : 0 ≤ u) (hd : 0 ≤ δ) (he : |u - 1| ≤ δ + b) :
+  |p * u * Real.log (p * u / r) - p * Real.log (p / r) - (p * u - p)| ≤
+    p * (δ + b) ^ 2 + δ * (p * Real.log (p / r) + 2 * max (r - p) 0) + p * b * |Real.log (p / r)|
+BoundaryPairs.entropy_transfer.{u_1} {ι : Type u_1} (s : Finset ι) (p r u b : ι → ℝ) (δ : ℝ) (hp : ∀ i ∈ s, 0 < p i)
+  (hr : ∀ i ∈ s, 0 < r i) (hu : ∀ i ∈ s, 0 ≤ u i) (hd : 0 ≤ δ) (he : ∀ i ∈ s, |u i - 1| ≤ δ + b i)
+  (hm : ∑ i ∈ s, p i * u i = ∑ i ∈ s, p i) :
+  |BoundaryPairs.entropySum s (fun i => p i * u i) r - BoundaryPairs.entropySum s p r| ≤
+    ∑ i ∈ s, p i * (δ + b i) ^ 2 + δ * (BoundaryPairs.entropySum s p r + 2 * ∑ i ∈ s, max (r i - p i) 0) +
+      ∑ i ∈ s, p i * b i * |Real.log (p i / r i)|
+BoundaryPairs.flow_step (a b μ d e c : ℝ) (hb : 0 ≤ b) (he : 0 ≤ e) (hd : 0 ≤ d) (hμ : 1 / 2 ≤ μ - d)
+  (ha : (μ - d) * a ≤ c + e) (hc : c ≤ (μ + d) * b + e) : a ≤ (1 + 4 * d) * b + 4 * e
+BoundaryPairs.flow_iteration (a : ℕ → ℝ) (t e : ℝ) (ht : 0 ≤ t) (h : ∀ (i : ℕ), a (i + 1) ≤ t * a i + e) (k : ℕ) :
+  a k ≤ t ^ k * a 0 + e * ∑ i ∈ Finset.range k, t ^ i
+BoundaryPairs.upper_exception (x y d e : ℝ) (hd : 0 < d) (he : x ≤ (1 + d) * y + e) (ht : (1 + 2 * d) * y ≤ x) :
+  y ≤ e / d

@@ -8,3 +8,12 @@ import BoundaryPairs
 #check BoundaryPairs.row_loss
 #check BoundaryPairs.complement_surplus
 #check BoundaryPairs.union_cost
+#check BoundaryPairs.psi_bounds
+#check BoundaryPairs.log_mass_bound
+#check BoundaryPairs.change_of_law
+#check BoundaryPairs.tilt_identity
+#check BoundaryPairs.entropy_atom
+#check BoundaryPairs.entropy_transfer
+#check BoundaryPairs.flow_step
+#check BoundaryPairs.flow_iteration
+#check BoundaryPairs.upper_exception

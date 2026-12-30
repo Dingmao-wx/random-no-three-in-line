@@ -40,8 +40,11 @@ Run Python 3.10 or later with `python -B manuscripts/boundary-pairs/check_pairs.
 * `height_fraction` and `axial_share` use Mathlib bounds for $\pi$ and $e$. Given $G\ge1$ the scalar ratio on page 2 is strictly below $43/100$. Identifying $G$ with the integral of the squared density and proving that this ratio is the correct limit are paper steps.
 * `list_test` bounds the absolute half-sum of differences for an empty outcome and a finite list of other outcomes. The upper bound uses an envelope for discrepancies of the wrong sign. `singleton_error` and `discarded_mass` give auxiliary bounds for the lists.
 * `row_loss` sums weighted losses given a row bound. `complement_surplus` bounds probability surplus on a finite event from log likelihood control. `union_cost` handles the complementary product bound.
+* `psi_bounds`, `log_mass_bound`, `change_of_law`, `entropy_atom` and `entropy_transfer` prove a finite entropy comparison. Work on the support of the Bernoulli pattern law, with p the mass there, r the reference mass and u the ratio of the fixed-size mass to p. Bound the deviation of u from one by a uniform error plus an exceptional envelope b. The two terms involving b can be estimated using polynomial bounds and the negligible exceptional mass. Points outside this support have zero mass under both sampling rules.
+* `tilt_identity` gives the change in log density integrated against a probability law for an arbitrary integer statistic. Its application takes the normalizer to be the expectation in (9.2).
+* `flow_step`, `flow_iteration` and `upper_exception` give the one-step inequality, iteration and exceptional tail calculation for Section 7.3.
 
-These eight results cover finite inequalities. The joint approximation, lattice asymptotics, deconditioning and product-law infimum are not formalized here. From the lean directory run
+These 17 theorems cover finite inequalities and identities. The joint approximation, lattice asymptotics, concentration on the slice, limiting entropy and optimality claims remain paper proofs. From the lean directory run
 
 ~~~sh
 lake build BoundaryPairs
